@@ -85,7 +85,7 @@
 - **Abilities / weaknesses:** Follow ichor perfectly. Die within days away from the Seams.
 - **Danger level:** None, though their dust causes Seamrot over time
 - **Intelligence:** None
-- **Uses (hunting, taming, materials):** Relic hunters follow them to find relics
+- **Uses (hunting, taming, materials):** Diggers follow them to find leavings [[11 > Leavings]]
 - **Legends and folklore:** A Seam moth landing on you means a being is watching.
 - **Connected entries:** [[09 > Seamrot]]
 

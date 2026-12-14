@@ -219,7 +219,7 @@
 
 ### Relic Brokers of Lastlight `[CANON]`
 - **Type:** Trading company
-- **Goals:** Buy relics cheap and sell them dear.
+- **Goals:** Buy relics cheap and sell them dear — almost all of them leavings [[11 > Leavings]].
 - **Leader(s):** A board of five brokers
 - **Structure / ranks:** Brokers, appraisers, guides, diggers
 - **Headquarters:** Lastlight [[04 > Lastlight]]
@@ -230,7 +230,7 @@
 - **Allies:** House Kessel
 - **Enemies:** The Deep Clans
 - **History:** Formed during the 1311 AV relic rush.
-- **Secrets:** Three of the five board members have died touching relics; their seats were filled quietly.
+- **Secrets:** Three of the five board members have died touching leavings; their seats were filled quietly. The Board has promised the Bare Crown to House Kessel [[19 > A Letter to the Board of Lastlight]].
 - **Current state:** Rich, and fighting over Sunken Varrow.
 - **Connected entries:** [[11 > Relics of the Ancients]]
 

@@ -79,7 +79,7 @@ _Entry template:_
 - **Trade routes and partners:** The Hollow Sea lanes (Varrow–Ashward), the Vell barges, the Deep Roads (Deep Clans to everyone), the Drownland salt trade
 - **Banking and debt:** House Kessel holds most of Varrow's debts, including the crown's
 - **Wealth and class divisions:** Engine owners are getting rich fast while farmhands lose work to engines
-- **Markets and black markets:** The Cold Markets for cooling the dead; Broker Row in Lastlight for relics; a black market in warm corpses for the Warm Hand
+- **Markets and black markets:** The Cold Markets for cooling the dead; Broker Row in Lastlight for leavings and relics; a black market in warm corpses for the Warm Hand
 
 ## Social Classes
 - **Royals and nobles** — land, titles, debts

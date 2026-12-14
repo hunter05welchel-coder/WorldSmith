@@ -11,6 +11,8 @@
 
 
 ## A
+- **A Letter to the Board of Lastlight** — term — Business letter — 19 — _also heard as: —_
+- **A Note Under Tomas Reed's Door** — term — Note in pencil on the back of a broker's receipt — 19 — _also heard as: —_
 - **The Age of Crowns** — event/era — The founding of Varrow, the Swallowing of Old Varrow, the Tide Wars, the War of Ash, the Cold Law — 12 — _also heard as: —_
 - **Aldric Varrow III** — person/being — King of Varrow — 08 — _also heard as: —_
 - **The Ancients** — person/being — Deities of unfathomable purpose who created the world — 08 — _also heard as: —_
@@ -34,6 +36,7 @@
 - **Bloodbirch** — creature/plant — White birch that bleeds red sap when cut — 09 — _also heard as: —_
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
 - **The Blossom Sisters** — faction — Healing order of Merci — 07 — _also heard as: —_
+- **The Broker Row Price Board** — term — Public notice, painted, with prices chalked fresh each morning — 19 — _also heard as: —_
 - **Brood** — person/being — Being of birth, change, and mutation; holds up the slow change of one thing into another — the force by… — 08 — _also heard as: —_
 
 ## C
@@ -56,6 +59,7 @@
 - **Deepfolk** — people — Human lineage adapted to life underground — 05 — _also heard as: —_
 - **Deepfolk Culture** — culture/religion/language — The Deepfolk of the Spine and the Sink — 06 — _also heard as: —_
 - **The Dicecasters** — faction — Wandering followers of Vail — 07 — _also heard as: —_
+- **The Digger's Last Pages** — term — Journal pages — 19 — _also heard as: —_
 - **The Draw** — concept — what people call magic in-world — 10 — _also heard as: —_
 - **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_
 - **The Dreaming** — realm/concept — Where minds go when bodies sleep; held up by Lull — 02 — _also heard as: —_
@@ -64,6 +68,7 @@
 
 ## E
 - **Ebb** — person/being — Being of time, memory, and endings; holds up the flow of time — 08 — _also heard as: —_
+- **The Ember Answer** — term — Pamphlet, printed with no name on it — 19 — _also heard as: —_
 - **Ember Moss** — creature/plant — Orange moss that feels warm to the touch — 09 — _also heard as: —_
 - **The Engine Age** — event/era — The Thace Engine, the Engine Race, the Lastlight relic rush, the Greywater Fever — 12 — _also heard as: —_
 - **The Engine Race** — situation — Varrow and the Ash Concord are racing to build more engines and to buy up all the stillglass — 14 — _also heard as: —_
@@ -73,6 +78,7 @@
 - **The Firelock** — power/magic/invention — A black-powder gun fired by a spark — 10 — _also heard as: —_
 - **The First Engine** — event/era — 12 Ember, 1290 AV — 12 — _also heard as: —_
 - **The Founding of Varrow** — event/era — 1 Frostwake, year 0 — 12 — _also heard as: —_
+- **From the Book of Four Debts** — term — Scripture — sayings about what each being takes — 19 — _also heard as: —_
 - **Frosthold** — place — Fortress-town — 04 — _also heard as: —_
 
 ## G
@@ -92,6 +98,7 @@
 - **Heave** — power/magic/invention — Moves things and moves heat: lifts, pushes, throws, lights fires, freezes water. The most common power in… — 10 — _also heard as: —_
 - **The Held Breath** — faction — Penitent order of Dread — 07 — _also heard as: —_
 - **Hesper Coldwell** — person/being — Commander of the Wardens of the Cold — 08 — _also heard as: —_
+- **Hesper Coldwell's Field Book** — term — Warden's field book — 19 — _also heard as: —_
 - **Hollowborn** — people — Human lineage changed by generations of living near ichor — 05 — _also heard as: —_
 - **Hollowborn Culture** — culture/religion/language — Hollowborn families — 06 — _also heard as: —_
 - **The Hot Wells** — place — Natural reactor ground — 04 — _also heard as: —_
@@ -118,7 +125,8 @@
 ## L
 - **Lantern College** — faction — School and guild of magic — 07 — _also heard as: —_
 - **Lastlight** — place — Boomtown — 04 — _also heard as: —_
-- **The Lastlight Relic Rush** — situation — A collapse exposed a new Seam in the Sink's walls full of relics, and thousands have come to dig. Hunters… — 14 — _also heard as: —_
+- **The Lastlight Relic Rush** — situation — A collapse exposed a new Seam in the Sink's walls full of leavings, and thousands have come to dig.… — 14 — _also heard as: —_
+- **Leavings** — item/material — Anything soaked in ichor so deeply it has changed — black ichor-glass, warm crystal, fused metal, the… — 11 — _also heard as: —_
 - **The Long Dark** — event/era — The first peoples, the first worship, the Tidekin and Ashkin finding their homes — 12 — _also heard as: —_
 - **Lull** — person/being — Being of sleep and dreams; holds up the Dreaming, where minds go when bodies sleep, and the reason every… — 08 — _also heard as: Lol_
 - **Lullweed** — creature/plant — A soft blue-grey herb with heavy, drooping flowers — 09 — _also heard as: —_
@@ -136,8 +144,12 @@
 - **Mother Cindral** — person/being — Leader of the Warm Hand — 08 — _also heard as: —_
 - **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
 
+## N
+- **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
+
 ## O
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
+- **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
 - **Orlen Thace** — person/being — Head of the Lantern College and inventor of the Thace Engine — 08 — _also heard as: —_
 
 ## P
@@ -182,9 +194,12 @@
 
 ## T
 - **Temper** — power/magic/invention — Puts will and energy into objects — enchanted tools and armor, and stores of energy others can draw on… — 10 — _also heard as: —_
+- **Testimony of the Faceless** — term — Spoken testimony, written down by a Fifth Seat cell — 19 — _also heard as: —_
 - **Tether** — power/magic/invention — Links two or more willing people so they share strength, feel each other's pain and emotions, and can… — 10 — _also heard as: Teather_
 - **The Thace Engine** — power/magic/invention — Turns energy stored in tempered stillglass into steady motion — the first engine that runs on magic… — 10 — _also heard as: —_
+- **The Thirteenth Stone** — term — Children's skipping rhyme — 19 — _also heard as: —_
 - **The Tide Courts** — faction — Elected council of sea clans — 07 — _also heard as: —_
+- **The Tide-Queen's Letter** — term — Private letter, unsigned — 19 — _also heard as: —_
 - **Tidekin** — people — Human lineage adapted to the sea — 05 — _also heard as: —_
 - **Tidekin Culture** — culture/religion/language — The Tidekin of the Drownlands — 06 — _also heard as: —_
 - **Tidespeak** — culture/religion/language — The Tidekin — 06 — _also heard as: —_
@@ -209,6 +224,7 @@
 ## W
 - **Wailers** — creature/plant — Ambush fish — 09 — _also heard as: —_
 - **The War of Ash** — event/era — 1104 – 1131 AV — 12 — _also heard as: —_
+- **The Ward Ledger of Saltmere** — term — Hospital record — 19 — _also heard as: —_
 - **Warden's Hook** — item/material — Polearm — 11 — _also heard as: —_
 - **Wardens of the Cold** — faction — Order of necromancer hunters — 07 — _also heard as: —_
 - **The Warm Barrens** — region/feature — East of the Sink, at Ossland's eastern edge — 03 — _also heard as: —_

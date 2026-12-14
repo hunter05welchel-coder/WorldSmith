@@ -62,7 +62,7 @@
 - **Also known as:** The Cold Hand, Warden-Commander
 - **Role / title:** Commander of the Wardens of the Cold
 - **People / species:** Human
-- **Age and birth date:** 44; born 19 Longdark, 1268 AV
+- **Age and birth date:** 43, turning 44 on 19 Longdark; born 19 Longdark, 1268 AV
 - **Appearance:** Broad and weathered, with frost-white hair cut to the scalp and frostbite scars across both cheeks from years of pulling heat out of corpses. Always wears grey and carries a coldbox on her back.
 - **Personality:** Blunt, tireless, and grimly funny. Believes the only good corpse is a cold one.
 - **Voice / speech habits:** Short sentences. Counts the dead out loud.
@@ -192,7 +192,7 @@
 ### Tomas Reed `[CANON]`
 - **Who they are:** Relic broker in Lastlight and Sable Wren's only friend there.
 - **Where:** Lastlight
-- **Notable trait:** Missing three fingers from a relic he touched.
+- **Notable trait:** Missing three fingers from a leaving he touched.
 
 ## Historical Figures (dead or legendary)
 

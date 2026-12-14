@@ -293,7 +293,7 @@ _Entry template:_
 
 ### Hum-stones `[CANON]`
 - **What it does:** Two pieces of the same ichor-soaked crystal hum together when either is tapped, at any distance — used to send simple signals. Real physics doesn't allow instant signals over distance; these work only because ichor sits outside physics.
-- **Who made it:** Unknown; fragments found in the Sink. Every attempt to copy them in ordinary stillglass has failed.
+- **Who made it:** No one — they're leavings [[11 > Leavings]], fragments of ichor-soaked crystal found in the Sink. Every attempt to copy them in ordinary stillglass has failed.
 - **When:** First found 1304 AV
 - **How common it is:** Fewer than twenty pairs exist; each is worth a fortune
 

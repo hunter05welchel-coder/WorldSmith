@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-14 | 19, 01, 02, 03, 04, 07, 08, 09, 10, 11, 12, 13, 14 | File 19 started with fourteen in-world documents: the Cold Law, the Tide-Queen's letter, Corin Kessel's letter, Sable's note, Hesper's field book, the Saltmere ward ledger, a digger's last pages, Thace's lecture and the Ember answer, the Book of Four Debts, two songs, the Broker Row price board, and the testimony of the faceless. Writing them turned up three problems, now fixed (C5–C7). Leavings added to 11. |
 | 2026-12-14 | 03, 04, 11 | The 3D map of Marrow: land shaped from what's written (coasts, the Spine, the Sink, the Ashward volcanoes, the Seams, rivers). Every region, feature, place, and placed relic given a map pin. |
 | 2026-12-14 | 05, 08, 11 | Portraits for the 17 beings, the main characters, the seven relics, and the six peoples. Every other entry gets a painted silhouette card in the app. |
 | 2026-12-14 | 11, 04, 07, 08, 12, 14 | Relic 6, the Heartstone Key, designed from Hunter's overview (made by Strata; Old Brann has borne it since 871 AV). All seven relics done. |
@@ -47,6 +48,9 @@ _Places where new info conflicts with existing canon. Hunter decides._
 | C2 — Vail is omnipotent, but every spell has a cost. | 08 > Vail, 10 > Magic | Resolved 2026-12-13 — the Ancients pay no price |
 | C3 — Hum-stones signal instantly at any distance, which real physics doesn't allow. | 10 > Hum-stones | Resolved 2026-12-14 — they work only because they're ichor, which sits outside physics; ordinary copies fail |
 | C4 — The Deepfolk's eyes and ears couldn't change in the 180 years since the War of Ash. | 05 > Deepfolk | Resolved 2026-12-14 — they've lived underground since the Long Dark; war refugees only swelled their numbers |
+| C5 — There are only seven relics, but the relic rush, the Relic Brokers, and several characters treated relics as common finds. | 11 > Relics of the Ancients, 14 > The Lastlight Relic Rush, 07 > Relic Brokers of Lastlight, 08 > Tomas Reed | Resolved 2026-12-14 (Claude; Hunter can reverse it) — only seven relics exist. The common finds are leavings, ichor-soaked spatter of the Creation, which diggers and brokers call relics anyway [[11 > Leavings]] |
+| C6 — Hesper Coldwell was listed as 44, but her birthday (19 Longdark) comes after today's date (9 Longdark, 1312 AV). | 08 > Hesper Coldwell | Resolved 2026-12-14 — she's 43, turning 44 in ten days |
+| C7 — 12 said every crown signed the Cold Law; 07 and 13 say the Pale Holds never did. | 12 > The Cold Law | Resolved 2026-12-14 — the Pale Holds never signed |
 
 ## Ideas Awaiting Hunter
 _Claude's proposals that aren't canon yet._
@@ -83,7 +87,7 @@ _Anything replaced or removed, kept for history._
 - Q16 How the spectrum shows — every spell sits on it; casters lean by habit, and it shows on their bodies.
 - Q17 The special energy — ichor, the beings' leftover power.
 - Q19 Learning more than one power — possible; a second takes years, a third is almost unheard of.
-- Q20 In-world documents — they'll get their own file (19) when the first is written.
+- Q20 In-world documents — file 19, started 2026-12-14.
 - Ideas adopted 2026-12-14: I1 (gifts carry something of the giver), I2 (every mortal spell feeds Vail), I3 (natural reactor ground — the Hot Wells), I4 (rival schools — Ledger and Ember), I7 (casters lean on the spectrum), I8 (creation costs more), I9 (skill is efficiency), I11 (drawing from surroundings), I12 (stored energy), I13 (shared and forbidden draws), I14 (ichor), I17 (ley lines — the Seams). Rejected earlier: I15.
 - Q3 Was Vail truly the first being — no (Hunter, 2026-12-14). Who was is Q21.
 - Q18 The individual relics — six designed 2026-12-14 from Hunter's overviews; the sixth is Q22.

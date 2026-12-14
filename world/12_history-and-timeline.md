@@ -76,7 +76,7 @@ _Entry template:_
 ### The Cold Law `[CANON]`
 - **Date:** 1135 AV
 - **Location:** Greyhallow
-- **Who was involved:** Every crown of Ossland and the Ashward
+- **Who was involved:** Every crown of Ossland and the Ashward except the Pale Holds, whose dead freeze anyway. Its text: [[19 > The Cold Law]]
 - **What happened:** After Pall casters raised the war dead in their thousands, the realms outlawed Pall everywhere, required every corpse to be cooled, and founded the Wardens of the Cold. The agreement is called the Cold Accord.
 - **Cause:** The husk plagues after the War of Ash
 - **Consequences:** The Cold Rites became universal; Pall went underground

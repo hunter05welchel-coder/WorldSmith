@@ -84,7 +84,7 @@
 - **Population / who lives here:** About 4,000 relic hunters, brokers, guides, and thieves
 - **Ruler / owner / faction in control:** The Relic Brokers of Lastlight [[07 > Relic Brokers of Lastlight]]
 - **Important people here:** Sable Wren, Tomas Reed
-- **History:** A small mining camp until a collapse in 1311 AV opened a new Seam full of relics.
+- **History:** A small mining camp until a collapse in 1311 AV opened a new Seam full of leavings — and the Unfallen, the first true relic found in three hundred years.
 - **Secrets / hidden things:** Arc's storms keep circling it, and the brokers don't know why.
 - **Current state:** In the middle of a relic rush.
 - **Connected entries:** [[14 > The Lastlight Relic Rush]]

@@ -54,7 +54,7 @@ _Entry template:_
 - **Notable landmarks:** Lastlight on the rim, Sunken Varrow at the bottom
 - **Who lives here:** Relic hunters, Deepfolk in the walls, Hollowborn guides
 - **Who controls it:** No one. Varrow and the Deep Clans both claim it.
-- **Resources:** Relics exposed in the collapsing walls; Seamstone
+- **Resources:** Leavings exposed in the collapsing walls, Seamstone, and — rarely — a true relic
 - **Dangers:** Sudden collapses, falls, Sink crawlers, other relic hunters
 - **Neighbors:** The Spine to the west, the Warm Barrens to the east
 - **Connected entries:** [[08 > Maw]], [[12 > The Swallowing of Old Varrow]], [[14 > The Lastlight Relic Rush]]
@@ -119,7 +119,7 @@ _Entry template:_
 - **Notable landmarks:** The Hot Wells, the great Seam crossing
 - **Who lives here:** Hollowborn camps and exiles
 - **Who controls it:** No one. It's where Varrow sends its exiles.
-- **Resources:** Seamstone, relics, ichor
+- **Resources:** Seamstone, leavings, ichor
 - **Dangers:** Seamrot, the Hot Wells, exiles
 - **Neighbors:** The Sink to the west
 - **Connected entries:** [[04 > The Hot Wells]], [[08 > Brood]]
@@ -158,7 +158,7 @@ _Entry template:_
 - **Type:** Lines of ichor
 - **Where:** Across all the lands, thickest in the Warm Barrens and under the Sink
 - **Details:** Invisible lines where the beings' leftover power runs, like veins under the world. Hollowborn can feel them; Seam moths follow them.
-- **Significance:** Relics tend to be found where Seams cross
+- **Significance:** Leavings — and, rarely, true relics — are found where Seams cross
 - **Map pin:** 77.0, 42.0
 
 ### The Widow's Tides `[CANON]`

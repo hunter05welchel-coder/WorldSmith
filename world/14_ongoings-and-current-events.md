@@ -36,10 +36,10 @@ _Entry template:_
 
 ### The Lastlight Relic Rush `[CANON]`
 - **Started:** Rot, 1311 AV
-- **What is happening:** A collapse exposed a new Seam in the Sink's walls full of relics, and thousands have come to dig. Hunters are reaching Sunken Varrow's upper streets for the first time.
+- **What is happening:** A collapse exposed a new Seam in the Sink's walls full of leavings, and thousands have come to dig. Hunters are reaching Sunken Varrow's upper streets for the first time.
 - **Who is involved:** The Relic Brokers of Lastlight, the Deep Clans, House Kessel, Sable Wren
 - **Where:** Lastlight and the Sink [[04 > Lastlight]]
-- **Stakes:** Relics no one understands are pouring into the world. The Unfallen came out first [[11 > The Unfallen]], and diggers are tunneling toward Sunken Varrow's palace, where the Bare Crown was lost [[11 > The Bare Crown]].
+- **Stakes:** Leavings no one understands are pouring into the world, and true relics are coming up for the first time in three hundred years. The Unfallen came out first [[11 > The Unfallen]], and diggers are tunneling toward Sunken Varrow's palace, where the Bare Crown was lost [[11 > The Bare Crown]].
 - **Current state:** Lawless. The Deep Clans are fighting brokers who dig into their walls.
 - **Last updated:** 9 Longdark, 1312 AV
 
@@ -88,7 +88,7 @@ _Entry template:_
 ## Rumors and Whispers
 _What people believe, true or not._
 - There are more beings than four. (True.)
-- A relic in the Sink can stop time. (Unknown.)
+- A relic in the Sink can stop time. (False — strong leavings make clocks drift, which started it.)
 - Someone in Varrow has been carrying Vail's Tooth for twenty years. (Unknown.)
 - The faceless of the Fifth Seat have spoken with gods no temple knows. (True.)
 - Old Brann of Karrow Deep was clan-father when the Tide Wars began. (True — he bears the Heartstone Key.)

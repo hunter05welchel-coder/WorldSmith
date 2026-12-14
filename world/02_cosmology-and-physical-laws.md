@@ -16,7 +16,7 @@
 
 ### Ichor `[CANON]`
 - The leftover power of the beings' making. Like the beings, it sits outside physics — the only thing in the world that does.
-- It runs along the Seams [[03 > The Seams]] and soaks the relics.
+- It runs along the Seams [[03 > The Seams]] and soaks the relics and the leavings [[11 > Leavings]].
 - Long exposure causes Seamrot and, over generations, changes people (the Hollowborn).
 
 ### The Creation (fission version) `[RETIRED]`

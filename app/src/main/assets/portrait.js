@@ -39,6 +39,7 @@
     if (n === '13') return 'government';
     if (n === '14') return 'situation';
     if (n === '02') return 'cosmos';
+    if (n === '19') return 'document';
     return /person|people/.test(all) ? 'person' : 'sigil';
   }
 
@@ -269,6 +270,43 @@
     sigil(g, r, pal); ground(g, r, 0.92); P(g); g.beginPath(); g.ellipse(150, H * 0.82, 40, 70, 0, 0, 7); g.fill(); for (let k = 0; k < 4; k++) g.fillRect(118 + k * 18, H * 0.62, 12, 60);
   }
 
+  function documentCard(g, r, t, pal) {
+    ground(g, r, 0.9);
+    const paper = hexA(pal[3], 0.92), ink = 'rgba(20,14,10,0.75)';
+    const lines = (x, y, w, n, gap) => { g.fillStyle = ink; for (let i = 0; i < n; i++) { const lw = w * (0.55 + r() * 0.45); g.fillRect(x, y + i * gap, lw, 3); } };
+    const seal = (x, y, rad) => { g.fillStyle = '#7a1712'; g.beginPath(); for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, rr = rad * (0.85 + r() * 0.25); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.fill(); g.fillStyle = 'rgba(255,200,170,0.35)'; g.beginPath(); g.arc(x - rad * 0.25, y - rad * 0.25, rad * 0.35, 0, 7); g.fill(); };
+    g.save(); g.translate(150, H * 0.46); g.rotate((r() - 0.5) * 0.12); g.translate(-150, -H * 0.46);
+    if (/letter|note/.test(t)) {
+      const small = /note/.test(t);
+      const w = small ? 150 : 200, h = small ? 120 : 250, x = 150 - w / 2, y = H * 0.5 - h / 2;
+      g.fillStyle = paper; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + (small ? 6 : 0)); g.lineTo(x + w - 4, y + h); g.lineTo(x + 3, y + h - 5); g.fill();
+      lines(x + 16, y + 22, w - 32, small ? 6 : 13, 15);
+      if (!small) seal(150, y + h - 20, 18);
+    } else if (/board|notice|price/.test(t)) {
+      P(g); g.fillRect(40, 70, 220, 230); g.fillRect(60, 300, 12, 70); g.fillRect(228, 300, 12, 70);
+      g.fillStyle = paper; g.fillRect(62, 92, 176, 186); lines(76, 110, 148, 11, 15);
+      g.fillStyle = INK; [[66, 96], [232, 96], [66, 272], [232, 272]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); });
+    } else if (/journal|book|ledger|record|pages|scripture|debts/.test(t)) {
+      g.fillStyle = INK; g.beginPath(); g.moveTo(26, 150); g.lineTo(150, 170); g.lineTo(274, 150); g.lineTo(274, 330); g.lineTo(150, 350); g.lineTo(26, 330); g.fill();
+      g.fillStyle = paper; g.beginPath(); g.moveTo(36, 152); g.quadraticCurveTo(95, 150, 147, 168); g.lineTo(147, 338); g.quadraticCurveTo(95, 320, 36, 322); g.fill();
+      g.beginPath(); g.moveTo(264, 152); g.quadraticCurveTo(205, 150, 153, 168); g.lineTo(153, 338); g.quadraticCurveTo(205, 320, 264, 322); g.fill();
+      lines(48, 180, 88, 9, 15); lines(164, 186, 88, 9, 15);
+      if (/scripture|debts/.test(t)) { const gl = g.createRadialGradient(240, 110, 0, 240, 110, 60); gl.addColorStop(0, hexA(pal[3], 0.8)); gl.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gl; g.fillRect(180, 50, 120, 120); P(g); g.fillRect(234, 110, 12, 40); }
+      if (/pages|digger/.test(t)) { g.fillStyle = 'rgba(70,10,8,0.55)'; g.beginPath(); g.ellipse(210, 300, 30, 18, 0.4, 0, 7); g.fill(); }
+    } else if (/song|ballad|rhyme/.test(t)) {
+      g.fillStyle = paper; g.fillRect(70, 70, 160, 250);
+      g.fillStyle = ink; for (let k = 0; k < 4; k++) for (let i = 0; i < 5; i++) g.fillRect(84, 92 + k * 56 + i * 7, 132, 1.5);
+      for (let i = 0; i < 18; i++) { const x = 92 + r() * 118, y = 90 + Math.floor(r() * 4) * 56 + r() * 26; g.beginPath(); g.ellipse(x, y, 4, 3, -0.4, 0, 7); g.fill(); g.fillRect(x + 3, y - 14, 1.5, 14); }
+    } else if (/testimony/.test(t)) {
+      g.fillStyle = paper; g.fillRect(70, 70, 160, 250); lines(86, 96, 128, 13, 16);
+      g.fillStyle = 'rgba(8,6,5,0.9)'; g.beginPath(); g.moveTo(150, 120); for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI * 2; g.lineTo(150 + Math.cos(a) * (40 + r() * 22), 210 + Math.sin(a) * (40 + r() * 22)); } g.fill();
+    } else {
+      g.fillStyle = paper; g.fillRect(60, 60, 180, 270); lines(78, 86, 144, 14, 15);
+      seal(150, 300, 22); g.fillStyle = '#7a1712'; g.fillRect(140, 318, 8, 46); g.fillRect(154, 318, 8, 40);
+    }
+    g.restore();
+  }
+
   function drawInto(g, e, doc) {
     const kind = kindOf(e, doc);
     const text = (e.name + ' ' + e.fields.map(f => f.label + ' ' + f.value).join(' ')).slice(0, 1600);
@@ -299,6 +337,7 @@
     else if (kind === 'event') { if (/engine/.test(t)) chimneys(g, r, pal); else if (/war|battle|siege/.test(t)) { ground(g, r); crowd(g, r, 5); P(g); g.lineWidth = 3; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(40 + i * 45, H * 0.82); g.lineTo(50 + i * 45, H * 0.3); g.stroke(); } } else if (/swallow|flood|fell/.test(t)) { place(g, r, 'ruin', pal); } else { ground(g, r); figure(g, r, { crown: /found|crown/.test(t) }); } }
     else if (kind === 'government') { ground(g, r); P(g); g.fillRect(110, H * GROUND - 220, 80, 220); g.fillRect(90, H * GROUND - 80, 120, 80); figure(g, r, { scale: 0.55, crown: true }); }
     else if (kind === 'situation') { if (/fever/.test(t)) { ground(g, r); crowd(g, r, 3); g.fillStyle = hexA(pal[3], 0.4); for (let i = 0; i < 140; i++) { g.beginPath(); g.arc(r() * W, H * (0.2 + r() * 0.5), 1.5, 0, 7); g.fill(); } } else if (/engine/.test(t)) chimneys(g, r, pal); else if (/rush|relic/.test(t)) place(g, r, 'boomtown', pal); else if (/expedition/.test(t)) place(g, r, 'reactor', pal); else { ground(g, r); crowd(g, r, 4); } }
+    else if (kind === 'document') documentCard(g, r, t, pal);
     else if (kind === 'cosmos' && /quiet|void|hush/.test(t)) { g.fillStyle = '#000'; g.beginPath(); g.arc(150, H * 0.42, 80, 0, 7); g.fill(); g.strokeStyle = hexA(pal[3], 0.5); g.lineWidth = 2; g.beginPath(); g.arc(150, H * 0.42, 84, 0, 7); g.stroke(); ground(g, r, 0.9); }
     else if (kind === 'cosmos' && /dream/.test(t)) { g.fillStyle = hexA(pal[3], 0.9); for (let i = 0; i < 70; i++) { g.beginPath(); g.arc(r() * W, r() * H * 0.7, 1.3, 0, 7); g.fill(); } g.beginPath(); g.ellipse(150, H * 0.4, 60, 22, 0, 0, Math.PI); g.lineWidth = 3; g.strokeStyle = hexA(pal[3], 0.9); g.stroke(); ground(g, r, 0.9); figure(g, r, { scale: 0.6, tilt: 0.5 }); }
     else if (kind === 'cosmos' && /ichor|seam/.test(t)) { ground(g, r, 0.6); g.strokeStyle = hexA(pal[3], 0.9); g.lineWidth = 3; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(r() * W, H * 0.6); g.bezierCurveTo(r() * W, H * 0.75, r() * W, H * 0.85, r() * W, H); g.stroke(); } }

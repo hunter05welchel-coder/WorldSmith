@@ -1,0 +1,257 @@
+# 19 — In-World Documents
+
+**Purpose:** Texts written inside the world — laws, letters, journals, lectures, scripture, songs, and notices. Each one is written by someone with their own view, and may be biased, wrong, or hiding something. The last fields record the truth for the archive.
+
+## Entry Template
+### [Document Title] `[status]`
+- **Type:** —
+- **Written by:** — (link to 07/08)
+- **Written for:** —
+- **Date:** —
+- **Where it's kept:** — (link to 04)
+- **Text:** — (the document itself)
+- **What it gets wrong or hides:** —
+- **Connected entries:** —
+
+---
+
+## Laws, Decrees, and Treaties
+
+### The Cold Law `[CANON]`
+- **Type:** Law and treaty — the text of the Cold Accord
+- **Written by:** The Crown Council of Varrow, with envoys of the Ash Concord, the Tide Courts, and the Deep Clans [[07 > Kingdom of Varrow]]
+- **Written for:** Every realm that signed it, and every person in them
+- **Date:** 1 Frostwake, 1135 AV — Founding Day
+- **Where it's kept:** The original hangs in the Cooling Halls of the Coldhouse [[04 > The Coldhouse]]; copies are nailed up in every Cold Market.
+- **Text:** Let the dead be cold, so the living may sleep.
+  First. Every body shall be cooled within one day of death, by a licensed cooler or a Warden of the Cold, before it is mourned, buried, or burned.
+  Second. No one shall raise, drive, or bind the dead by the Draw. Whoever does shall be burned alive, so that nothing of them can be raised in turn.
+  Third. The Wardens of the Cold are founded to keep this law. A Warden may enter any house, ship, or grave where a warm body is kept, and no lord may bar the door.
+  Fourth. Every family shall pay its cooler. Where a family cannot pay, the crown of that land shall pay, so that no body lies warm for want of a coin.
+  Fifth. A body that cannot be cooled shall be burned whole.
+  Sixth. Every signing realm shall hand anyone who breaks this law to the Wardens, whatever their rank or blood.
+  Signed under the grey tower at Greyhallow by the Crown of Varrow, the Ash Concord, the Tide Courts, and the Deep Clans.
+- **What it gets wrong or hides:** The Fourth article has never been paid in the Drownlands. Families who can't afford a cooler hide their dead, and the Warm Hand buys them. The Pale Holds never signed — their dead freeze anyway. And the Wardens break the Second article themselves: they keep a living necromancer in the Ice Cells to learn from.
+- **Connected entries:** [[12 > The Cold Law]], [[07 > Wardens of the Cold]], [[06 > The Cold Rites]], [[13 > Diplomacy, Treaties, and Alliances]]
+
+## Letters and Private Notes
+
+### The Tide-Queen's Letter `[CANON]`
+- **Type:** Private letter, unsigned
+- **Written by:** Imara Salt, Tide-Queen [[08 > Imara Salt]]
+- **Written for:** Mother Cindral of the Warm Hand [[08 > Mother Cindral]]
+- **Date:** 14 Ashfall, 1312 AV
+- **Where it's kept:** Sewn into the lining of Mother Cindral's wool wrap. No one else has read it.
+- **Text:** Mother,
+  The cooling boats can't keep up. The Wardens cool thirty a day and we lose fifty. The pits behind the salt pans are full again, and the smell has reached the Court.
+  Take them, as before. Same tide, same landing under the Drowned Bell. The trapdoor will be open. Your salt will be in the usual cask — double this month, for the trouble.
+  I don't want to know what you do with them. I ask two things. Don't take the children. And don't let anything walk where my people can see it.
+  Burn this.
+- **What it gets wrong or hides:** She says she doesn't want to know, but her second request shows she does. Mother Cindral didn't burn it — a Tide-Queen's handwriting is worth more than salt. And she has never kept the first request.
+- **Connected entries:** [[07 > The Tide Courts]], [[07 > The Warm Hand]], [[04 > The Drowned Bell]], [[14 > The Warm Hand Rising]]
+
+### A Letter to the Board of Lastlight `[CANON]`
+- **Type:** Business letter
+- **Written by:** Corin Kessel [[08 > Corin Kessel]]
+- **Written for:** The board of the Relic Brokers of Lastlight [[07 > Relic Brokers of Lastlight]]
+- **Date:** 2 Longdark, 1312 AV
+- **Where it's kept:** In the Board's strongbox on Broker Row, Lastlight [[04 > Lastlight]]; a copy at Kessel Hall
+- **Text:** To the Board, with House Kessel's regards.
+  First, my condolences on your losses this season. I'm told the new members are settling in.
+  Second, business. House Kessel will take first refusal on anything your diggers bring out of the palace of Sunken Varrow — a crown above all. Name your price and we will pay it, or we will buy the debts of whoever won't name one.
+  Third, the guide. You know the one: pale, gloved, answers questions with questions. Bring her to Greyhallow unharmed, with whatever she has found, and I will forgive the Board's loans for the year. Harm her and I call them in by Frostwake.
+  Forgive the shaky hand. My clerk fell from the gallery this morning, and the one before him choked at breakfast. I am writing my own letters for a while.
+  Everything has a price,
+  C. K.
+- **What it gets wrong or hides:** Corin wants the Bare Crown so no one can lie to him, and Sable Wren so he can see what others hide. He doesn't say that both clerks died of his Hazard debt — or that the debt will come next for whoever stands closest to him.
+- **Connected entries:** [[07 > House Kessel]], [[11 > The Bare Crown]], [[08 > Sable Wren]], [[14 > The Chosen of Lastlight]]
+
+### A Note Under Tomas Reed's Door `[CANON]`
+- **Type:** Note in pencil on the back of a broker's receipt
+- **Written by:** Sable Wren [[08 > Sable Wren]]
+- **Written for:** Tomas Reed [[08 > Tomas Reed]]
+- **Date:** 7 Longdark, 1312 AV
+- **Where it's kept:** Folded in Tomas Reed's boot. He meant to burn it.
+- **Text:** Did you tell anyone?
+  Someone asked for me by my hands today. Not my name — my hands. Who else knows how many joints they have?
+  And the crew on the fourth shelf, the one that says it's digging east — why is their tunnel hidden under a Mirage, running west, straight at the palace? Can nobody else see the paint on the air? Am I the only one?
+  Why does the storm always come when I go down?
+  Should I stop going down?
+  Don't answer. Just be at the lift at first bell, and bring the long rope.
+- **What it gets wrong or hides:** No one told. The rumors come from what she sees that others can't. The storms are Arc, which hunts whoever Luxna chooses. The western tunnel is real: a broker crew hiding its route to the palace and the Bare Crown under an unlicensed Mirage-worker's veil.
+- **Connected entries:** [[08 > Luxna]], [[08 > Arc]], [[10 > 5. Mirage]], [[04 > Sunken Varrow]]
+
+## Journals and Records
+
+### Hesper Coldwell's Field Book `[CANON]`
+- **Type:** Warden's field book
+- **Written by:** Hesper Coldwell [[08 > Hesper Coldwell]]
+- **Written for:** Herself, and the Wardens' records
+- **Date:** 3–9 Longdark, 1312 AV (these pages)
+- **Where it's kept:** In her coat; finished books go to the Coldhouse archive [[04 > The Coldhouse]]
+- **Text:** 3 Longdark. Saltmere, west pits. Cooled 34. Burned 6 too far gone to cool. Sister Ysolde's boats bring more than we can take. Told her so. She cried. I didn't.
+  4 Longdark. Tracks in the mud below the Drowned Bell. Bare feet, dragging. Husk. Three days dead at most, still warm in the chest when we caught it. Cut the tendons behind both knees so it couldn't walk. Somewhere across the flats a woman screamed. Whoever raised it felt that. Good.
+  5 Longdark. Cooled 41. Lost a recruit to the fever. Cooled her myself. Her hands were warm. Mine weren't.
+  6 Longdark. Warmer's kit in a stilt house: heated stones, wool, a needle and gut thread for sewing stones into chests. Burned the house. The family said they rented the loft to a midwife. Description fits. She was here a week ago. We are always a week behind.
+  7 Longdark. Burned my palm on the lantern again. Didn't feel it until I smelled it.
+  8 Longdark. Cooled 38. Thirty-eight. Thirty-eight.
+  9 Longdark. Bodies on the Tide Court's list: 52. Bodies at the cooling boats: 31. Asked where 21 went. The clerk said the sea. The sea doesn't take bodies off a locked boat.
+- **What it gets wrong or hides:** She's right about the 21 — that's the Tide-Queen's deal. The woman who screamed was one of Mother Cindral's raisers, not Cindral herself. And nothing in any of her books mentions the necromancer she once let go.
+- **Connected entries:** [[07 > Wardens of the Cold]], [[10 > Coldcall]], [[09 > Husks]], [[14 > The Greywater Fever]]
+
+### The Ward Ledger of Saltmere `[CANON]`
+- **Type:** Hospital record
+- **Written by:** Sister Ysolde [[08 > Sister Ysolde]]
+- **Written for:** The elder sisters at the Weeping Grove [[07 > The Blossom Sisters]]
+- **Date:** Longdark, 1312 AV
+- **Where it's kept:** The Blossom Sisters' fever hospital in Saltmere [[04 > Saltmere]]
+- **Text:** Beds: 300. Sick in them: 412. The rest on the floor.
+  Healed this month by Quicken: 61. Each came out thin as a rake and a year older. Two did not survive the healing itself — the fever had already eaten what the healing needed to build with. We feed them before we heal them now. There is not enough food.
+  Sisters lost: four to the fever, two to the healing. They gave from their own bodies past the third stage. One sister's teeth came out in her hands while she worked. She finished the patient.
+  Another has asked leave to walk to Greyroot. I gave it.
+  The cooling boats leave our dock full. Fewer reach the Wardens than leave. I have written this to the Tide Court three times.
+  Merci forgives. The bill still comes.
+- **What it gets wrong or hides:** The sister walking to Greyroot is going to die among the birches, as healers who give too much do — Ysolde knows and doesn't write it. Ysolde herself is past the second stage.
+- **Connected entries:** [[10 > 3. Quicken]], [[10 > Magic]], [[07 > The Blossom Sisters]], [[14 > The Greywater Fever]]
+
+### The Digger's Last Pages `[CANON]`
+- **Type:** Journal pages
+- **Written by:** An unnamed relic digger who signed only "R."
+- **Written for:** Himself
+- **Date:** Rot, 1312 AV
+- **Where it's kept:** Found on a body on the fifth shelf of the Sink, sold on Broker Row, now in the Lantern College library [[04 > Greyhallow]]
+- **Text:** Day 9. Fifth shelf. The new Seam runs through the wall like a vein of warm fat. My Seamstone chip hums all day now. My gums bleed. The old hands say that's normal.
+  Day 11. Watched a flyer go over on one of the floating stones, kicking his legs like a hanged man, laughing. Halfway across, his stone ran dry. He didn't scream. He just looked surprised all the way down.
+  Day 12. Fog at the bottom, thick as milk. Things moving in it with too many legs. Moths everywhere — the old hands say they gather where something's about to come out of the wall.
+  Day 13. Pulled a relic the size of a fist: black glass, warm as a hand. My watch has run wrong since I touched it. The brokers will pay a year's wages.
+  Day 14. My fingers won't close. The skin where I held it has gone grey and soft. Wrapped it in wet cloth. Wrapped my hand too.
+  Day 15. It's warmer than yesterday. I'm colder. I tapped it to hear it ring, and something inside the wall rang back
+- **What it gets wrong or hides:** It wasn't a relic. It was a leaving — half of a hum-stone, its pair still buried in the wall. What killed him was Seamrot from carrying it against his skin. The brokers took the glass off his body and sold it to House Kessel; the other half is still in the wall.
+- **Connected entries:** [[11 > Leavings]], [[10 > Hum-stones]], [[09 > Seamrot]], [[09 > Seam Moths]], [[11 > The Unfallen]]
+
+## Scholarly Works
+
+### On the Cost of Things `[CANON]`
+- **Type:** Lecture, printed for students
+- **Written by:** Orlen Thace [[08 > Orlen Thace]]
+- **Written for:** First-year students of the Ledger School [[07 > Lantern College]]
+- **Date:** First printed 1298 AV; read aloud every Frostwake since
+- **Where it's kept:** The Lantern College, Greyhallow; every student owns a copy
+- **Text:** Forget what your grandmother told you. Nothing in the Draw is free, and nothing is mysterious that cannot be measured.
+  A spell is work. Work needs energy. Energy comes from somewhere and goes somewhere. When a beginner lights a candle with Heave, the flame's heat is pulled out of the room, and the beginner's own body pays for the pulling — with sugar, then fat, then muscle, then teeth. I have watched a student draw himself down to a husk lighting one candle, because he wasted ninety-nine parts in a hundred as noise and light and sweat.
+  That waste is the whole of skill. A master is not someone with more power. A master is someone who wastes less of it.
+  So you will learn to draw from your hand before your body, from your room before your hand, and from stillglass before anything living. And you will write down every cost, in this ledger, every time.
+  When a spell gives back more than its cost allows, you have made a mistake in your sums. Find it.
+  [In the margin of Thace's own copy, in his hand:] 1290 to 1311. Every stillglass engine returns 104 parts for every 100 put in. Every one. Where is the mistake?
+- **What it gets wrong or hides:** There's no mistake. The best stillglass grows near the Seams and holds a trace of ichor, which sits outside physics and adds a little the sums can't hold. The Ember School would call it proof. Thace hasn't told anyone.
+- **Connected entries:** [[10 > Magic]], [[10 > The Thace Engine]], [[11 > Stillglass]], [[19 > The Ember Answer]]
+
+### The Ember Answer `[CANON]`
+- **Type:** Pamphlet, printed with no name on it
+- **Written by:** Ember School scholars of the Lantern College [[07 > Lantern College]]
+- **Written for:** Ledger students — slipped inside their copies of *On the Cost of Things*
+- **Date:** 1306 AV
+- **Where it's kept:** Banned at the College; copies pass hand to hand
+- **Text:** Master Thace says every spell is sums. Then let him sum this.
+  Why does a will move anything at all? Why does wanting a thing tilt the smallest grains of the world toward it? His ledger tells us what a spell costs. It cannot tell us why there is a spell.
+  Ask a dying Heave caster where his power came from, and he will say the room. Ask who made the room obey. The Ledger has no line for that.
+  Four beings gave us the powers we know. Every spell is a prayer they answer with physics. "Measure everything," says the College. We agree. Measure the hand on the scale.
+  [Written on the back of one copy:] Only eight of the ten powers have a maker anyone can name. Who made Heave? Who made the Vigil?
+- **What it gets wrong or hides:** Half right. The beings hold up the physics every spell runs on — but a spell isn't a prayer, and no being answers it. Heave was made by Surge and the Vigil by Hush, neither known to mortals. That handwritten question is how Ember scholars end up in the Fifth Seat.
+- **Connected entries:** [[10 > Magic]], [[07 > The Fifth Seat]], [[08 > Surge]], [[08 > Hush]], [[19 > On the Cost of Things]]
+
+## Scripture, Songs, and Rhymes
+
+### From the Book of Four Debts `[CANON]`
+- **Type:** Scripture — sayings about what each being takes
+- **Written by:** Unknown; sayings gathered over centuries
+- **Written for:** Anyone who honors the four
+- **Date:** The oldest sayings come from the Long Dark; first written down about 200 AV
+- **Where it's kept:** In temples, sickhouses, and gambling halls everywhere; the oldest copy at the Gallows Field [[04 > The Gallows Field]]
+- **Text:** The Debt of Dread. Dread takes the scream. Give it a little pain freely, and it will not take the great one by force. Hold your breath; the debt is paid.
+  The Debt of Merci. Merci takes the grudge. Bury what you cannot forgive beneath the birch, and she will carry it. But what she carries, you may never take back.
+  The Debt of Luxna. Luxna takes the eyes. Ask what you will of the dark, and leave the door open for her. Never look for the one who answers.
+  The Debt of Vail. Vail takes the house. Everything you build, it will own one day. Throw the dice, and thank it for the years between.
+  Four debts. Pay them and live. Refuse them, and they are collected.
+- **What it gets wrong or hides:** It counts only four debts. Every being collects something — Maw takes what falls, Ebb takes the years, Hush takes every soul — but no temple knows them. The Fifth Seat's copies have a fifth heading with nothing under it.
+- **Connected entries:** [[06 > Worship of the Ancients]], [[08 > Dread]], [[08 > Merci]], [[08 > Luxna]], [[08 > Vail]]
+
+### The Night the City Fell `[CANON]`
+- **Type:** Ballad
+- **Written by:** Unknown
+- **Written for:** Every Varric child learns it
+- **Date:** Sung since soon after 412 AV
+- **Where it's kept:** Sung rather than kept; printed in every Varric songbook
+- **Text:** Nine bells rang in Old Varrow,
+  and the lamps were burning low;
+  sixty thousand went to sleep
+  with nowhere else to go.
+  The ground drew in a long, slow breath,
+  the towers bowed like grain,
+  and down went king and cradle both
+  and never rose again.
+  Don't dig, don't dig in Varrow, child;
+  the dark keeps what it took.
+  The ground was hungry once before.
+  Don't give it cause to look.
+- **What it gets wrong or hides:** The ground wasn't hungry. Maw opened its mouth on purpose, for something in the Founder's Tomb. The last verse is a warning to children, and all of Lastlight is ignoring it.
+- **Connected entries:** [[12 > The Swallowing of Old Varrow]], [[04 > Sunken Varrow]], [[08 > Maw]]
+
+### The Thirteenth Stone `[CANON]`
+- **Type:** Children's skipping rhyme
+- **Written by:** The children of Lastlight
+- **Written for:** Skipping games in the mud lanes
+- **Date:** 1311–1312 AV
+- **Where it's kept:** Sung in Lastlight [[04 > Lastlight]]
+- **Text:** Twelve stones came out of the wall:
+  four for the banker, fat and tall,
+  two for the fire and one for the school,
+  five for the liar who sold them all.
+  Thirteen stones were in the wall —
+  which is the one that didn't fall?
+  Up, up, up it goes,
+  over the clouds where nobody knows!
+- **What it gets wrong or hides:** There were only twelve. The count is right: four to House Kessel, two stolen by the Ash Concord, one to the Lantern College, five sold to buyers the brokers won't name. The rhyme makes flyers look up as they cross the Sink — and looking up is when flyers fall.
+- **Connected entries:** [[11 > The Unfallen]], [[07 > House Kessel]], [[07 > Relic Brokers of Lastlight]]
+
+## Notices and Testimony
+
+### The Broker Row Price Board `[CANON]`
+- **Type:** Public notice, painted, with prices chalked fresh each morning
+- **Written by:** The Relic Brokers of Lastlight [[07 > Relic Brokers of Lastlight]]
+- **Written for:** Diggers coming up out of the Sink
+- **Date:** As chalked on 9 Longdark, 1312 AV
+- **Where it's kept:** Painted on the wall of Broker Row, Lastlight [[04 > Lastlight]]
+- **Text:** FOUND IS OWNED — BY WHOEVER HOLDS A BROKER'S LICENSE.
+  Buying today:
+  Seamstone chips, warm: 3 marks the handful.
+  Relics, small, that hum or stay warm: 2 crowns and up.
+  Relics that make a watch run wrong: 10 crowns. Bring the watch.
+  Hum-stone crystal, either half: name your price, then see us first.
+  Anything from the palace of Sunken Varrow: see the Board. Do not open it. Do not wear it.
+  Lift Yard rules:
+  Ropes are checked at the top, not the bottom.
+  No lamps below the fourth shelf without a warning call first.
+  FLYERS — CHECK YOUR STONE BEFORE YOU STEP OFF.
+  Bodies brought up warm are cooled at the digger's cost. (Cold Law.)
+  The Board is not responsible for what you touch.
+- **What it gets wrong or hides:** Almost everything it calls a relic is a leaving. "Do not wear it" is about the Bare Crown — the Board knows what it is and has promised it to House Kessel. The warning call is for the Deepfolk in the walls, who treat an unannounced lamp as an insult and sometimes cut the rope.
+- **Connected entries:** [[11 > Leavings]], [[11 > The Bare Crown]], [[11 > The Unfallen]], [[14 > The Lastlight Relic Rush]]
+
+### Testimony of the Faceless `[CANON]`
+- **Type:** Spoken testimony, written down by a Fifth Seat cell
+- **Written by:** One of the faceless, a survivor of the Black Tongue; written down by the other two members of the cell [[07 > The Fifth Seat]]
+- **Written for:** New members of the Fifth Seat, read to them before their own asking
+- **Date:** 1279 AV
+- **Where it's kept:** Copied by hand; every cell of three keeps one
+- **Text:** The water was cold to my chest. Then the Tongue came over my head, and I was inside a mouth.
+  It hurt the way being born must hurt. My lips went first. Then I wasn't in my body anymore. I was somewhere wide and dark, and it was full.
+  I asked what we always ask: who else is there?
+  Something answered with a pull. Not a voice. Everything I am leaned toward it, the way water leans toward a drain — a throat with no bottom. It wasn't angry. It was hungry, the way a stone is heavy.
+  Something answered in my mother's voice. My mother has been dead eleven years. It told me to sleep.
+  Something answered like a furnace door opening. I don't think it was answering me. I think I was standing too near the work.
+  And something answered with nothing at all — a silence so big the others were small inside it. I think everything is small inside it.
+  Then the counter laid me back into the water, and I came up screaming, with no lips left to scream through.
+  There are more than four. I have heard them. Someone is missing from every temple in the world.
+- **What it gets wrong or hides:** The faceless heard Maw, Lull, Kiln, and Hush. Hush wasn't answering either — it is simply what everything else sits inside. The Fifth Seat thinks the silence was a fifth god waiting to be found. It was the first.
+- **Connected entries:** [[11 > The Black Tongue]], [[07 > The Fifth Seat]], [[08 > Maw]], [[08 > Lull]], [[08 > Kiln]], [[08 > Hush]]

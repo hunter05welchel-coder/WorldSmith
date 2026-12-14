@@ -3,6 +3,7 @@
    Map coordinates are 0..1 west→east (x) and north→south (y); entries store them ×100 as "Map pin: x, y". */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { makeGlobe, mapToDir, dirToMap, dirOf, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX } from './globe.js';
 
 const S = 1000;          // the map is S world units across
 const HS = 95;           // a height of 1.0 is HS units tall (mountains are exaggerated, like a painted map)
@@ -37,6 +38,14 @@ const CSS = `
 .wm-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#efe7da;font:14px system-ui;padding:9px 10px;border-radius:8px}
 .wm-menu button:active{background:#2a221e}
 .wm-menu .h{font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#9b8f82;padding:6px 10px 2px}
+.wm-gl{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;z-index:2;cursor:pointer;will-change:transform}
+.wm-gl i{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:2px solid #ffd98a;box-shadow:0 0 12px rgba(255,217,138,.7);animation:wmpulse 2.4s ease-in-out infinite}
+.wm-gl span{position:absolute;left:32px;top:4px;white-space:nowrap;font:600 13px system-ui;color:#ffe7b0;text-shadow:0 1px 3px #000,0 0 8px #000}
+@keyframes wmpulse{50%{transform:scale(1.35);opacity:.55}}
+.wm-cap{position:absolute;left:12px;bottom:12px;z-index:2;max-width:70%;font:12.5px/1.4 system-ui;color:#cfc3b3;background:rgba(20,17,15,.72);border:1px solid #3a302a;border-radius:10px;padding:7px 10px;pointer-events:none}
+.wm-cap b{font:400 16px Georgia,serif;color:#efe7da}
+.wm-flash{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .45s ease-out}
+.wm-toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:6;background:rgba(24,20,18,.95);border:1px solid #3a302a;color:#efe7da;font:13px system-ui;padding:8px 12px;border-radius:10px;pointer-events:none;transition:opacity .4s}
 .wm-msg{position:absolute;inset:0;display:grid;place-items:center;color:#9b8f82;font:14px system-ui;text-align:center;padding:30px}
 `;
 
@@ -327,7 +336,7 @@ export function mount(el, opts) {
   controls.rotateSpeed = 0.55; controls.zoomSpeed = 1.1; controls.panSpeed = 0.9;
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
-  const start = opts.view || { x: 0.5, y: 0.47, dist: 820, az: 0, polar: 0.72 };
+  const start = opts.view && opts.view.x != null ? opts.view : { x: 0.5, y: 0.47, dist: 820, az: 0, polar: 0.72 };
   controls.target.copy(toWorld(start.x, start.y, 0));
   camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(start.dist, start.polar, start.az));
   controls.update();
@@ -345,7 +354,7 @@ export function mount(el, opts) {
   root.appendChild(compass);
   const timeEl = document.createElement('div'); timeEl.className = 'wm-time'; root.appendChild(timeEl);
   const ui = document.createElement('div'); ui.className = 'wm-ui';
-  ui.innerHTML = '<button data-a="in" aria-label="Zoom in">+</button><button data-a="out" aria-label="Zoom out">−</button><button data-a="time" aria-label="Time of day">☀</button><button data-a="list" aria-label="Places">☰</button><button data-a="layers" aria-label="Layers">◎</button>';
+  ui.innerHTML = '<button data-a="in" aria-label="Zoom in">+</button><button data-a="out" aria-label="Zoom out">−</button><button data-a="time" aria-label="Time of day">☀</button><button data-a="globe" aria-label="Globe">🌐</button><button data-a="list" aria-label="Places">☰</button><button data-a="layers" aria-label="Layers">◎</button>';
   root.appendChild(ui);
   const card = document.createElement('div'); card.className = 'wm-card'; card.style.display = 'none'; root.appendChild(card);
   let banner = null;
@@ -358,7 +367,12 @@ export function mount(el, opts) {
   ui.addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return; ev.stopPropagation();
     const a = b.dataset.a;
-    if (a === 'in' || a === 'out') { zoomBy(a === 'in' ? 0.7 : 1.4); }
+    if (a === 'in' || a === 'out') {
+      if (mode === 'globe') globeZoom(a === 'in' ? 0.6 : 1.7);
+      else if (a === 'out' && camera.position.distanceTo(controls.target) >= controls.maxDistance * 0.985) toGlobe(0.3);
+      else zoomBy(a === 'in' ? 0.7 : 1.4);
+    }
+    if (a === 'globe') { if (mode === 'globe') flyDown(); else toGlobe(2.6); }
     if (a === 'time') { timeMode = (timeMode + 1) % TIMES.length; b.textContent = TIMES[timeMode][1]; b.classList.toggle('on', timeMode > 0); if (TIMES[timeMode][0] === 'day') clock = 0.42; if (TIMES[timeMode][0] === 'dusk') clock = 0.765; if (TIMES[timeMode][0] === 'night') clock = 0.02; }
     if (a === 'layers') {
       if (menu) return closeMenu();
@@ -374,7 +388,7 @@ export function mount(el, opts) {
       const groups = [['place', 'Places'], ['relic', 'Relics'], ['region', 'Regions'], ['feature', 'Rivers and landmarks'], ['other', 'Others']];
       menu.innerHTML = groups.map(([k, t]) => { const ms = marks.filter(m => (m.pin.kind === k || (k === 'other' && !['place', 'relic', 'region', 'feature', 'sea'].includes(m.pin.kind))) && m.pin.ref);
         return ms.length ? `<div class="h">${t}</div>` + ms.sort((a, b) => a.pin.name.localeCompare(b.pin.name)).map(m => `<button data-i="${marks.indexOf(m)}">${m.pin.name.replace(/</g, '&lt;')}</button>`).join('') : ''; }).join('');
-      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-i]'); if (!l) return; const m = marks[+l.dataset.i]; closeMenu(); select(m); flyTo(m.w, m.pin.kind === 'region' ? 420 : 170); });
+      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-i]'); if (!l) return; const m = marks[+l.dataset.i]; closeMenu(); if (mode === 'globe') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, m.pin.kind === 'region' ? 420 : 170); });
       root.appendChild(menu);
     }
   });
@@ -418,8 +432,88 @@ export function mount(el, opts) {
   function zoomBy(f) { const off = camera.position.clone().sub(controls.target); const d = Math.min(controls.maxDistance, Math.max(controls.minDistance, off.length() * f)); camera.position.copy(controls.target).add(off.setLength(d)); }
 
   // --- sizing
-  function resize() { const w = root.clientWidth || 1, h = root.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-  const ro = new ResizeObserver(resize); ro.observe(root); resize();
+  function resize() { const w = root.clientWidth || 1, h = root.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (typeof globe !== 'undefined') globe.resize(w, h); }
+  const ro = new ResizeObserver(resize); ro.observe(root);
+
+  // --- the globe: zoom out past the map and Marrow turns into a planet the known lands are a speck on
+  const globe = makeGlobe(renderer, { albedoSrc: T.texture, heightAt: D.at, depth: depthTex, glow: terrainMat.uniforms.uGlow.value }, pins);
+  const G = globe.G;
+  let mode = 'map', outAcc = 0, outT = 0;
+  const glEl = document.createElement('div'); glEl.className = 'wm-gl'; glEl.innerHTML = '<i></i><span>The Known Lands</span>'; glEl.style.display = 'none'; root.appendChild(glEl);
+  const cap = document.createElement('div'); cap.className = 'wm-cap'; cap.style.display = 'none';
+  cap.innerHTML = '<b>Marrow</b><br>About as wide as Jupiter. Everything anyone knows is the marked corner — the rest is uncharted.'; root.appendChild(cap);
+  const flash = document.createElement('div'); flash.className = 'wm-flash'; root.appendChild(flash);
+  let toastEl = null;
+  function toast(t) { if (toastEl) toastEl.remove(); toastEl = document.createElement('div'); toastEl.className = 'wm-toast'; toastEl.textContent = t; root.appendChild(toastEl); const me = toastEl; setTimeout(() => { me.style.opacity = 0; setTimeout(() => me.remove(), 450); }, 1800); }
+  function doFlash() { flash.style.transition = 'none'; flash.style.background = skyU.uNight.value > 0.5 ? '#0b0e16' : '#8ea3b8'; flash.style.opacity = 1; flash.getBoundingClientRect(); flash.style.transition = ''; flash.style.opacity = 0; }
+  function showGlobeUI(on) {
+    overlay.style.display = on ? 'none' : ''; compass.style.display = on ? 'none' : ''; cap.style.display = on ? '' : 'none';
+    glEl.style.display = on ? '' : 'none'; if (on) { select(null); closeMenu(); }
+    controls.enabled = !on;
+  }
+  function toGlobe(alt) {
+    if (opts.placing || mode === 'globe') return;
+    const t = controls.target, ll = latLonOf(mapToDir(t.x / S + 0.5, t.z / S + 0.5));
+    G.lat = ll.lat; G.lon = ll.lon; G.alt = ALT_HAND * 1.06; G.roll = -controls.getAzimuthalAngle(); G.anim = null;
+    mode = 'globe'; outAcc = 0; showGlobeUI(true); doFlash();
+    if (alt) G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: G.lat, lon: G.lon, alt }, t: 0, dur: 1.6 };
+  }
+  function toMap(x, y) {
+    if (mode === 'map') return;
+    if (x == null) { const m = dirToMap(dirOf(G.lat, G.lon)); x = Math.min(0.9, Math.max(0.1, m.x)); y = Math.min(0.9, Math.max(0.1, m.y)); }
+    mode = 'map'; G.anim = null; showGlobeUI(false); doFlash();
+    controls.target.copy(toWorld(x, y, 0));
+    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(controls.maxDistance * 0.96, 0.36, 0));
+    controls.update();
+  }
+  function globeZoom(f) {
+    if (G.anim) return;
+    if (f < 1) {   // zooming in steers toward the known lands — nothing else is charted
+      const k = Math.min(1, (1 - f) * 2.4 * sstep(1.0, 0.05, G.alt));
+      G.lat += (LAT0 - G.lat) * k; G.lon += wrapAng(LON0 - G.lon) * k;
+    }
+    G.alt = Math.min(ALT_MAX, Math.max(ALT_HAND, G.alt * f));
+    if (G.alt <= ALT_HAND * 1.001) {
+      const ang = dirOf(G.lat, G.lon).angleTo(globe.C);
+      if (ang < GW * 0.45) toMap(); else toast('Uncharted — nothing has been written here yet.');
+    }
+  }
+  function flyDown() {
+    if (mode !== 'globe') return;
+    G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: LAT0, lon: LON0, alt: ALT_HAND }, t: 0, dur: Math.min(3, 1.2 + Math.log(G.alt / ALT_HAND) * 0.3), done: () => toMap(0.5, 0.5) };
+  }
+  glEl.addEventListener('click', ev => { ev.stopPropagation(); if (dragged < 6) flyDown(); });
+  // wheel: in the map, keep scrolling out past the farthest view to reach the globe; on the globe, zoom
+  root.addEventListener('wheel', e => {
+    if (e.target.closest && e.target.closest('.wm-menu,.wm-card')) return;
+    if (mode === 'globe') { e.preventDefault(); e.stopImmediatePropagation(); globeZoom(Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.0016))); return; }
+    const dist = camera.position.distanceTo(controls.target);
+    if (e.deltaY > 0 && dist >= controls.maxDistance * 0.985) { if (++outAcc >= 3) toGlobe(); } else outAcc = 0;
+  }, { capture: true, passive: false });
+  // touch and mouse on the globe: drag to turn it, pinch to zoom; pinching out past the map's farthest view reaches the globe
+  const ptrs = new Map(); let pinch0 = 0, dragged = 0;
+  const onUI = e => e.target.closest && e.target.closest('button,.wm-menu,.wm-card,.wm-banner');
+  const pdist = () => { const a = [...ptrs.values()]; return a.length < 2 ? 0 : Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); };
+  root.addEventListener('pointerdown', e => { if (onUI(e)) return; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); pinch0 = pdist(); dragged = 0; if (mode === 'globe') G.anim = null; });
+  root.addEventListener('pointermove', e => {
+    const p = ptrs.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; dragged += Math.abs(dx) + Math.abs(dy);
+    if (ptrs.size === 2) {
+      const d = pdist();
+      if (pinch0 && d) {
+        if (mode === 'globe') globeZoom(pinch0 / d);
+        else if (d < pinch0 * 0.985 && camera.position.distanceTo(controls.target) >= controls.maxDistance * 0.985) { outT += pinch0 / d - 1; if (outT > 0.12) { outT = 0; toGlobe(); } }
+      }
+      pinch0 = d; return;
+    }
+    if (mode === 'globe' && ptrs.size === 1) {
+      const k = 0.85 * Math.min(G.alt, 1.6) / (root.clientHeight || 1);
+      G.lat = Math.max(-1.45, Math.min(1.45, G.lat + dy * k)); G.lon -= dx * k / Math.max(0.2, Math.cos(G.lat));
+    }
+  });
+  const pend = e => { ptrs.delete(e.pointerId); pinch0 = pdist(); };
+  root.addEventListener('pointerup', pend); root.addEventListener('pointercancel', pend);
+  resize();
 
   // --- time of day
   const v3 = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
@@ -464,6 +558,18 @@ export function mount(el, opts) {
     if (TIMES[timeMode][0] === 'live') { clock += dt / DAY_SECONDS; if (clock >= 1) { clock -= 1; dayNo++; } }
     timeTick += dt; if (timeTick > 0.25) { setTime(clock, dayNo); timeTick = 0; }
 
+    if (mode === 'globe') {
+      const tk = dt * 1.1 * Math.min(G.alt, 1.4);
+      if (keys.w || keys.arrowup) G.lat = Math.min(1.45, G.lat + tk); if (keys.s || keys.arrowdown) G.lat = Math.max(-1.45, G.lat - tk);
+      if (keys.d || keys.arrowright) G.lon += tk / Math.cos(G.lat); if (keys.a || keys.arrowleft) G.lon -= tk / Math.cos(G.lat);
+      if (keys['+'] || keys['='] || keys.r) globeZoom(1 - dt * 1.4); if (keys['-'] || keys.f) globeZoom(1 + dt * 1.4);
+      globe.update(dt, clock, dayNo + clock, layers.clouds);
+      const w = root.clientWidth, h = root.clientHeight, sp = G.alt > 0.045 ? globe.project(globe.C, w, h) : null;
+      if (sp) { glEl.style.display = ''; glEl.style.transform = `translate(${sp.x}px,${sp.y}px)`; glEl.style.opacity = sstep(0.045, 0.12, G.alt); } else glEl.style.display = 'none';
+      cap.style.opacity = sstep(0.12, 0.5, G.alt);
+      return;
+    }
+
     // keyboard: pan, turn, zoom
     const az = controls.getAzimuthalAngle(), sp = camera.position.distanceTo(controls.target) * 0.9 * dt;
     const fwd = new THREE.Vector3(-Math.sin(az), 0, -Math.cos(az)), right = new THREE.Vector3(Math.cos(az), 0, -Math.sin(az));
@@ -472,7 +578,9 @@ export function mount(el, opts) {
     if (keys.d || keys.arrowright) mv.add(right); if (keys.a || keys.arrowleft) mv.sub(right);
     if (mv.lengthSq()) { mv.setLength(sp); controls.target.add(mv); camera.position.add(mv); }
     if (keys.q || keys.e) { const ang = (keys.q ? 1 : -1) * dt * 1.2; const off = camera.position.clone().sub(controls.target); off.applyAxisAngle(new THREE.Vector3(0, 1, 0), ang); camera.position.copy(controls.target).add(off); }
-    if (keys['+'] || keys['='] || keys.r) zoomBy(1 - dt * 1.5); if (keys['-'] || keys.f) zoomBy(1 + dt * 1.5);
+    if (keys['+'] || keys['='] || keys.r) zoomBy(1 - dt * 1.5);
+    if (keys['-'] || keys.f) { if (camera.position.distanceTo(controls.target) >= controls.maxDistance * 0.985) { outT += dt; if (outT > 0.4) { outT = 0; toGlobe(); } } else zoomBy(1 + dt * 1.5); }
+    if (!opts.placing) controls.maxPolarAngle = 1.32 - 0.92 * sstep(700, 1120, camera.position.distanceTo(controls.target));
 
     if (fly) {
       fly.t = Math.min(1, fly.t + dt / 1.2); const k = fly.t < 0.5 ? 4 * fly.t ** 3 : 1 - (-2 * fly.t + 2) ** 3 / 2;
@@ -545,17 +653,20 @@ export function mount(el, opts) {
     });
   }
   setTime(clock, dayNo);
+  if (opts.view && opts.view.globe && !opts.placing) { toGlobe(); Object.assign(G, opts.view.globe); flash.style.opacity = 0; }
   raf = requestAnimationFrame(frame);
 
   return {
-    flyTo(name) { const m = marks.find(x => x.pin.name === name); if (m) { select(m); flyTo(m.w, 170); } },
-    view() { const t = controls.target; return { x: t.x / S + 0.5, y: t.z / S + 0.5, dist: camera.position.distanceTo(t), az: controls.getAzimuthalAngle(), polar: controls.getPolarAngle() }; },
+    flyTo(name) { const m = marks.find(x => x.pin.name === name); if (m) { if (mode === 'globe') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, 170); } },
+    globe(alt, lat, lon) { if (mode !== 'globe') toGlobe(); G.anim = null; if (alt) G.alt = alt; if (lat != null) G.lat = lat; if (lon != null) G.lon = lon; },
+    mode() { return mode; },
+    view() { if (mode === 'globe') return { globe: { lat: G.lat, lon: G.lon, alt: G.alt } }; const t = controls.target; return { x: t.x / S + 0.5, y: t.z / S + 0.5, dist: camera.position.distanceTo(t), az: controls.getAzimuthalAngle(), polar: controls.getPolarAngle() }; },
     renderOnce(t) { if (t != null) { timeMode = 1; clock = t; } setTime(clock, dayNo); last = performance.now() - 16; step(performance.now()); },
     pause() { alive = false; cancelAnimationFrame(raf); },
     unmount() {
       alive = false; cancelAnimationFrame(raf); ro.disconnect();
       window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
-      controls.dispose();
+      controls.dispose(); globe.dispose();
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { Object.values(o.material.uniforms || {}).forEach(u => u && u.value && u.value.isTexture && u.value.dispose()); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
       renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) { }
       root.remove();

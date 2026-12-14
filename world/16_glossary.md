@@ -122,7 +122,7 @@
 - **Husks** — creature/plant — Raised dead — 09 — _also heard as: —_
 
 ## I
-- **Ichor** — realm/concept — The leftover power of the beings' making. Like the beings, it sits outside physics — the only thing in the… — 02 — _also heard as: Icor, Iker_
+- **Ichor** — realm/concept — The leftover power of the beings' making. Like the beings, it sits outside physics — the only substance in… — 02 — _also heard as: Icor, Iker_
 - **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
 - **Ione Varga** — person/being — A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember… — 08 — _also heard as: —_
 - **The Ironguard** — faction — Royal army — 07 — _also heard as: —_
@@ -207,6 +207,7 @@
 - **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_
 - **Sink Crawlers** — creature/plant — Giant cave arthropod — 09 — _also heard as: —_
 - **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
+- **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
 - **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
 - **Spore-speech** — culture/religion/language — The Mycel — 06 — _also heard as: —_
 - **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_

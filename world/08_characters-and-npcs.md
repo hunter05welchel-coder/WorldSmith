@@ -394,7 +394,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Enemies:** Reach. Kiln, whose stars it devours.
 - **Backstory:** During the Creation, Maw gave matter weight so the world could hold together.
 - **Secrets:** The Sink was a mouth that opened on purpose. Old Varrow wasn't swallowed by accident.
-- **Current situation:** Slowly winning. Everything is falling toward it.
+- **Current situation:** Slowly winning. Everything is falling toward it — Marrow included, held up only by Reach [[02 > The Size of Marrow]].
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[03 > The Sink]], [[12 > The Swallowing of Old Varrow]], [[11 > The Black Tongue]]
 - **Picture:** images/maw.jpg
@@ -432,7 +432,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Voice / speech habits:** Always arrives late and faint, as if shouted from the far side of a valley.
 - **Home / where found:** The spaces between — open plains, empty sky, the night between stars.
 - **Faction(s):** None. Unknown to mortals.
-- **Skills and abilities:** Holds up space; can stretch distances. The extra cost of casting at a distance is called "the long toll."
+- **Skills and abilities:** Holds up space; can stretch distances. The extra cost of casting at a distance is called "the long toll." Holds Marrow itself apart against its own weight — without Reach, a world that big would crush itself [[02 > The Size of Marrow]].
 - **Goals and motivations:** To keep everything apart so nothing is swallowed by Maw.
 - **Fears and weaknesses:** Maw pulling everything into one point.
 - **Family and relationships:** No family.

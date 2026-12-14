@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-14 | 01, 02, 03, 08, 12 | Marrow is enormous (Hunter chose the middle way): about as wide as Jupiter, held apart against its own weight by Reach. The known lands are one small corner, the rest uncharted (C8). The 3D map becomes a globe. |
 | 2026-12-14 | 08, 07, 04, 13, 14, 19 | Every faction given a face: Garrick Hale (Lord Marshal), Vessa Thorne (the Scarred Mother), Oren Vass (First Penitent), the Eldest Still, Mirren Cole (the prisoner in the Ice Cells), Ambrose Fell (spymaster), Teshka the Unbent (Ash Concord), Asta Ninewinters (Pale Holds), Dace Mallory (Relic Brokers), Ione Varga (Ember School); Rowan Lamplighter, founder of the Lantern College. |
 | 2026-12-14 | 04, 03, 09, 12 | New places with map pins: Vellmouth, Kretmouth, Rimegate, the Silent Stair, the Shrine of Five Seats. New features: the Hollow Sea, the Western Deep, the Rimewater, the Rime Wall, the Deep Roads. New creatures and plants: Rimewhales, blindfish, coldcrows, vent lizards, Pale lichen, widow's lace. Full history entries for the Lantern College's founding, the Tide Wars, the Saltmere Flood, and the Ledger–Ember Split. |
 | 2026-12-14 | 19, 01, 02, 03, 04, 07, 08, 09, 10, 11, 12, 13, 14 | File 19 started with fourteen in-world documents: the Cold Law, the Tide-Queen's letter, Corin Kessel's letter, Sable's note, Hesper's field book, the Saltmere ward ledger, a digger's last pages, Thace's lecture and the Ember answer, the Book of Four Debts, two songs, the Broker Row price board, and the testimony of the faceless. Writing them turned up three problems, now fixed (C5–C7). Leavings added to 11. |
@@ -53,6 +54,7 @@ _Places where new info conflicts with existing canon. Hunter decides._
 | C5 — There are only seven relics, but the relic rush, the Relic Brokers, and several characters treated relics as common finds. | 11 > Relics of the Ancients, 14 > The Lastlight Relic Rush, 07 > Relic Brokers of Lastlight, 08 > Tomas Reed | Resolved 2026-12-14 (Claude's fix; Hunter approved) — only seven relics exist. The common finds are leavings, ichor-soaked spatter of the Creation, which diggers and brokers call relics anyway [[11 > Leavings]] |
 | C6 — Hesper Coldwell was listed as 44, but her birthday (19 Longdark) comes after today's date (9 Longdark, 1312 AV). | 08 > Hesper Coldwell | Resolved 2026-12-14 — she's 43, turning 44 in ten days |
 | C7 — 12 said every crown signed the Cold Law; 07 and 13 say the Pale Holds never did. | 12 > The Cold Law | Resolved 2026-12-14 — the Pale Holds never signed |
+| C8 — Hunter wanted Marrow enormous (about three dozen Jupiters), but canon says physics works as ours, and a rocky world that size would crush itself. | 01, 02 > Natural / Physical Laws | Resolved 2026-12-14 — Hunter chose a middle way. Claude set it at about Jupiter's width, held apart by Reach. Its size is now the one openly physics-breaking fact besides ichor and the beings' gifts. The Rimewater became the top of the known world, not the whole world. |
 
 ## Ideas Awaiting Hunter
 _Claude's proposals that aren't canon yet._
@@ -62,6 +64,8 @@ _Claude's proposals that aren't canon yet._
 
 ## Retired Canon
 _Anything replaced or removed, kept for history._
+- 2026-12-14 — **Natural law**: "Ichor and the beings' gifts are the only things that sit outside physics." Replaced: the world's size sits outside physics too [[02 > The Size of Marrow]].
+- 2026-12-14 — **The Rimewater**: "a frozen sea at the top of the world." Now the top of the known world.
 - 2026-12-14 — **Vail's age**: "In-world, believed to be the first being. Whether that's true is undecided `[UNSURE]`." Hunter decided: Vail was not the first.
 - 2026-12-14 — **Relics of the Ancients**: "Individual Relics — none designed yet, waiting on Hunter." Replaced by the seven relics.
 - 2026-12-14 — **Dread's look**: "a cloaked wendigo that always carries a scythe." Retired as its true form because it didn't fit the vibe (Hunter's call). Kept as the folk image mortals carve. New true form: a vast web of raw nerve stretched through the dark. [[08 > Dread]]

@@ -1,0 +1,172 @@
+/* Marrow as a globe. The planet is about as wide as Jupiter (canon: 02 > The Size of Marrow), so the whole
+   known world — the 3D map, about 940 km across — is a speck on it. Zooming in on the globe hands off to the
+   detailed map; zooming out of the map hands back. Everything past the known lands is uncharted and drawn as such. */
+import * as THREE from 'three';
+
+export const PLANET_KM = 69911;           // radius, km
+export const MAP_KM = 940;                 // width of the detailed map, km
+export const W = MAP_KM / PLANET_KM;       // the map's width as an angle on the globe (radians)
+export const LAT0 = 52 * Math.PI / 180, LON0 = 0;
+export const ALT_HAND = 0.0165;            // camera height (in planet radii) where globe and map meet
+export const ALT_MAX = 6.5;
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+export const dirOf = (lat, lon, v = new THREE.Vector3()) => v.set(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon));
+const northOf = (lat, lon) => new THREE.Vector3(-Math.sin(lat) * Math.sin(lon), Math.cos(lat), -Math.sin(lat) * Math.cos(lon));
+const C = dirOf(LAT0, LON0), E = new THREE.Vector3(Math.cos(LON0), 0, -Math.sin(LON0)), N = northOf(LAT0, LON0);
+export const mapToDir = (x, y) => C.clone().addScaledVector(E, (x - 0.5) * W).addScaledVector(N, -(y - 0.5) * W).normalize();
+export function dirToMap(d) { const cd = d.dot(C); return { x: 0.5 + d.dot(E) / cd / W, y: 0.5 - d.dot(N) / cd / W, front: cd > 0 }; }
+export const latLonOf = d => ({ lat: Math.asin(clamp(d.y, -1, 1)), lon: Math.atan2(d.x, d.z) });
+export const wrapAng = a => Math.atan2(Math.sin(a), Math.cos(a));
+
+const NOISE = `
+float h3(vec3 p){ p = fract(p*0.3183099 + 0.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
+  return mix(mix(mix(h3(i), h3(i+vec3(1,0,0)), f.x), mix(h3(i+vec3(0,1,0)), h3(i+vec3(1,1,0)), f.x), f.y),
+             mix(mix(h3(i+vec3(0,0,1)), h3(i+vec3(1,0,1)), f.x), mix(h3(i+vec3(0,1,1)), h3(i+vec3(1,1,1)), f.x), f.y), f.z); }
+float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a*n3(p); p = p*2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; } return s; }`;
+
+const planetVS = `varying vec3 vP; varying vec3 vV;
+void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`;
+const planetFS = `
+uniform sampler2D uAlb, uDep, uGlow; uniform vec3 uC, uE, uN, uSun; uniform float uW, uTime, uClouds, uAlt;
+varying vec3 vP; varying vec3 vV;
+${NOISE}
+void main(){
+  vec3 d = normalize(vP);
+  float ndl = dot(d, uSun), day = smoothstep(-0.1, 0.2, ndl);
+  // the uncharted world: dim and mottled — nothing here has been written yet
+  float m = fbm(d*4.0)*0.7 + fbm(d*19.0 + 3.0)*0.3;
+  vec3 unk = mix(vec3(0.030, 0.048, 0.066), vec3(0.085, 0.10, 0.11), smoothstep(0.38, 0.72, m));
+  float cd = dot(d, uC);
+  vec2 uv = cd > 0.0 ? vec2(dot(d, uE), dot(d, uN)) / cd / uW : vec2(1e3);
+  float r = max(abs(uv.x), abs(uv.y));
+  vec3 sea = vec3(0.05, 0.11, 0.15);
+  vec3 col = mix(unk, sea, smoothstep(4.0, 0.6, r));
+  float known = 0.0, glow = 0.0;
+  if (r < 0.5) {
+    vec2 mp = vec2(0.5 + uv.x, 0.5 - uv.y);
+    float dep = texture2D(uDep, mp).r;
+    vec3 water = mix(mix(vec3(0.20, 0.31, 0.32), sea, smoothstep(0.0, 0.5, dep)), sea, smoothstep(0.3, 0.5, r));
+    vec2 mi = vec2(mp.x, 1.0 - mp.y);   // images are stored bottom-up, the depth grid top-down
+    vec3 kc = mix(texture2D(uAlb, mi).rgb, water, smoothstep(0.0, 0.006, dep));
+    known = smoothstep(0.5, 0.47, r);
+    col = mix(col, kc, known);
+    glow = texture2D(uGlow, mi).r * known;
+  }
+  vec3 lit = col*(0.035 + 1.15*max(ndl, 0.0)) + col*vec3(0.30, 0.10, 0.03)*smoothstep(0.22, 0.0, abs(ndl));
+  // weather over the whole world, thinner over the known lands and gone when you're down near the map
+  float cl = fbm(d*13.0 + vec3(uTime*0.004, 0.0, uTime*0.002)) * 0.75 + fbm(d*41.0 - vec3(0.0, uTime*0.003, 0.0)) * 0.25;
+  float cloud = smoothstep(0.54, 0.72, cl) * uClouds * mix(0.8, 0.15, smoothstep(3.0, 0.4, r)) * smoothstep(0.02, 0.14, uAlt);
+  vec3 cc = vec3(0.92, 0.93, 0.95)*(0.03 + 1.05*max(ndl, 0.0)) + vec3(0.40, 0.15, 0.05)*smoothstep(0.22, 0.0, abs(ndl))*0.4;
+  lit = mix(lit, cc, cloud*0.85);
+  lit += vec3(1.0, 0.35, 0.08)*glow*(1.0 - day)*1.4;            // the Ashward's lava, seen from space at night
+  float rim = pow(1.0 - max(dot(normalize(cameraPosition - vP), d), 0.0), 5.0);
+  lit = mix(lit, vec3(0.30, 0.48, 0.85)*(0.15 + 0.85*day), rim*0.45*smoothstep(-0.3, 0.3, ndl));
+  gl_FragColor = vec4(lit, 1.0);
+}`;
+const atmoVS = `varying vec3 vN; varying vec3 vV; varying vec3 vW;
+void main(){ vW = normalize(position); vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`;
+const atmoFS = `uniform vec3 uSun; varying vec3 vN; varying vec3 vV; varying vec3 vW;
+void main(){ float f = 1.0 - max(dot(normalize(vN), normalize(vV)), 0.0); float a = pow(f, 3.0);
+  float s = dot(vW, uSun), lit = smoothstep(-0.3, 0.3, s);
+  vec3 c = mix(vec3(0.28, 0.48, 0.9), vec3(1.0, 0.55, 0.3), smoothstep(0.35, 0.0, s)*lit);
+  gl_FragColor = vec4(c*a*lit*1.3, 1.0); }`;
+const lightsVS = `uniform vec3 uSun; uniform float uVis, uPx; varying float vA;
+void main(){ vA = smoothstep(0.05, -0.15, dot(normalize(position), uSun))*uVis; vec4 mv = modelViewMatrix*vec4(position,1.0); gl_PointSize = 3.0*uPx; gl_Position = projectionMatrix*mv; }`;
+const lightsFS = `varying float vA; void main(){ vec2 q = gl_PointCoord - 0.5; float a = smoothstep(0.5, 0.1, length(q))*vA; if (a < 0.01) discard; gl_FragColor = vec4(vec3(1.0, 0.72, 0.38)*a, 1.0); }`;
+
+export function makeGlobe(renderer, tex, pins) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.0015, 400);
+  const sun = new THREE.Vector3(0, 0, 1);
+  // the painted map, with every patch of sea painted over as water (so islands stay dark when shrunk to a few pixels)
+  const albC = document.createElement('canvas'); albC.width = albC.height = 1024;
+  const albT = new THREE.CanvasTexture(albC); albT.colorSpace = THREE.NoColorSpace; albT.anisotropy = 4;
+  const img = new Image();
+  img.onload = () => {
+    const g = albC.getContext('2d'); g.drawImage(img, 0, 0, 1024, 1024);
+    const id = g.getImageData(0, 0, 1024, 1024), px = id.data;
+    for (let y = 0; y < 1024; y++) for (let x = 0; x < 1024; x++) {
+      const h = tex.heightAt((x + 0.5) / 1024, (y + 0.5) / 1024);
+      if (h < 0) { const k = Math.min(1, -h / 0.18), i = (y * 1024 + x) * 4; px[i] = 51 - 38 * k; px[i + 1] = 79 - 51 * k; px[i + 2] = 82 - 44 * k; }
+    }
+    g.putImageData(id, 0, 0); albT.needsUpdate = true;
+  };
+  img.src = tex.albedoSrc;
+  const pu = { uAlb: { value: albT }, uDep: { value: tex.depth }, uGlow: { value: tex.glow }, uC: { value: C }, uE: { value: E }, uN: { value: N },
+    uSun: { value: sun }, uW: { value: W }, uTime: { value: 0 }, uClouds: { value: 1 }, uAlt: { value: 1 } };
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), new THREE.ShaderMaterial({ vertexShader: planetVS, fragmentShader: planetFS, uniforms: pu }));
+  scene.add(planet);
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.03, 128, 64), new THREE.ShaderMaterial({ vertexShader: atmoVS, fragmentShader: atmoFS,
+    uniforms: { uSun: { value: sun } }, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
+  scene.add(atmo);
+
+  // the sun's light for the moons, and the moons themselves (not to scale)
+  const dl = new THREE.DirectionalLight(0xffffff, 2.2); scene.add(dl); scene.add(new THREE.AmbientLight(0xffffff, 0.04));
+  const widow = new THREE.Mesh(new THREE.SphereGeometry(0.3, 48, 24), new THREE.MeshLambertMaterial({ color: 0xd9d6cc })); scene.add(widow);
+  const ember = new THREE.Mesh(new THREE.SphereGeometry(0.1, 32, 16), new THREE.MeshLambertMaterial({ color: 0xb8553a })); scene.add(ember);
+
+  // stars
+  const sg = new THREE.BufferGeometry(), sp = [], sc = [];
+  let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 2600; i++) { const v = new THREE.Vector3(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1).normalize().multiplyScalar(150); sp.push(v.x, v.y, v.z); const b = 0.25 + r() ** 3 * 0.9; sc.push(b, b, b * (0.9 + r() * 0.2)); }
+  sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3));
+  scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, depthWrite: false })));
+
+  // the lights of the known places at night
+  const lg = new THREE.BufferGeometry(), lp = [];
+  pins.filter(p => p.kind === 'place').forEach(p => { const d = mapToDir(p.x, p.y).multiplyScalar(1.0004); lp.push(d.x, d.y, d.z); });
+  lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+  const lights = new THREE.Points(lg, new THREE.ShaderMaterial({ vertexShader: lightsVS, fragmentShader: lightsFS, uniforms: { uSun: { value: sun }, uVis: { value: 1 }, uPx: { value: 1 } },
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(lights);
+
+  const G = { lat: LAT0, lon: LON0, alt: 2.6, roll: 0, anim: null };
+  const tmp = new THREE.Vector3();
+
+  function setSky(t, day) {   // same clock as the map: noon over the known lands at t = 0.5
+    const lonS = LON0 - (t - 0.5) * Math.PI * 2, lat = 8 * Math.PI / 180;
+    dirOf(lat, lonS, sun);
+    dl.position.copy(sun).multiplyScalar(10);
+    const at = (phase, dist, incl) => dirOf(incl, LON0 - (t + phase - 0.5) * Math.PI * 2, new THREE.Vector3()).multiplyScalar(dist);
+    widow.position.copy(at(0.5 + day / 29.5, 4.6, 0.09));
+    ember.position.copy(at(0.42 + day / 9, 2.7, -0.05));
+  }
+  function place() {
+    const d = dirOf(G.lat, G.lon);
+    camera.position.copy(d).multiplyScalar(1 + G.alt);
+    const up = northOf(G.lat, G.lon).applyAxisAngle(d, G.roll);
+    camera.up.copy(up); camera.lookAt(0, 0, 0);
+  }
+  return {
+    G, scene, camera, C,
+    resize(w, h) { camera.aspect = w / h; camera.updateProjectionMatrix(); lights.material.uniforms.uPx.value = renderer.getPixelRatio(); },
+    update(dt, t, day, cloudsOn) {
+      pu.uTime.value += dt; pu.uAlt.value = G.alt; pu.uClouds.value = cloudsOn ? 1 : 0;
+      G.roll *= Math.exp(-dt * 1.6);
+      if (G.anim) {
+        const a = G.anim; a.t = Math.min(1, a.t + dt / a.dur); const k = a.t < 0.5 ? 4 * a.t ** 3 : 1 - (-2 * a.t + 2) ** 3 / 2;
+        G.lat = a.from.lat + (a.to.lat - a.from.lat) * k; G.lon = a.from.lon + wrapAng(a.to.lon - a.from.lon) * k;
+        G.alt = Math.exp(Math.log(a.from.alt) + (Math.log(a.to.alt) - Math.log(a.from.alt)) * k);
+        if (a.t >= 1) { G.anim = null; if (a.done) a.done(); }
+      }
+      setSky(t, day);
+      lights.material.uniforms.uVis.value = Math.min(1, 0.4 / G.alt) * (G.alt < 0.03 ? G.alt / 0.03 : 1);
+      place();
+      renderer.render(scene, camera);
+    },
+    // where a point on the planet lands on screen (for the label), or null if it's round the back
+    project(d, w, h) {
+      const camDir = tmp.copy(camera.position).normalize();
+      if (d.dot(camDir) < 0.08) return null;
+      const p = d.clone().project(camera);
+      if (p.z > 1) return null;
+      return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h };
+    },
+    sunDir: sun,
+    dispose() {
+      scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    },
+  };
+}

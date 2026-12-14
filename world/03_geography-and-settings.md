@@ -4,8 +4,8 @@
 
 ## World Map Summary
 - **Landmasses / continents:** Ossland, the great northern continent; the Ashward, a volcanic island chain to the south; and the Drownlands, a sinking archipelago and marsh coast along Ossland's west side.
-- **Oceans and seas:** The Hollow Sea between Ossland and the Ashward; the Western Deep beyond the Drownlands; the Rimewater, a frozen sea at the top of the world.
-- **Overall layout (which is north of which):** Ossland fills the north, with the Pale at its frozen top and the Spine running down its middle. The Drownlands crumble off its west coast. The Ashward lies south across the Hollow Sea. The Sink is in east-central Ossland, and the Warm Barrens lie east of it.
+- **Oceans and seas:** The Hollow Sea between Ossland and the Ashward; the Western Deep beyond the Drownlands; the Rimewater, a frozen sea at the top of the known world.
+- **Overall layout (which is north of which):** Ossland fills the north, with the Pale at its frozen top and the Spine running down its middle. The Drownlands crumble off its west coast. The Ashward lies south across the Hollow Sea. The Sink is in east-central Ossland, and the Warm Barrens lie east of it. All of it is one small corner of an enormous world; past the seas around it, the world is uncharted [[02 > The Size of Marrow]].
 
 ## Regions
 _Entry template:_

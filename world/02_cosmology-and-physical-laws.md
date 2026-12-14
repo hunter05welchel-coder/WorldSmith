@@ -15,9 +15,17 @@
 - Each being holds up part of what exists — gravity (Maw), time (Ebb), space (Reach), the binding of atoms (Kiln), light and charge (Arc), motion and heat (Surge), the void (Hush), change (Brood), inheritance (Kin), water's movement (Undertow), the small life of rot (Blight), stone (Strata), sleep (Lull), and the experiences of fear, love, wonder, and chance (Dread, Merci, Luxna, Vail).
 
 ### Ichor `[CANON]`
-- The leftover power of the beings' making. Like the beings, it sits outside physics — the only thing in the world that does.
+- The leftover power of the beings' making. Like the beings, it sits outside physics — the only substance in the world that does.
 - It runs along the Seams [[03 > The Seams]] and soaks the relics and the leavings [[11 > Leavings]].
 - Long exposure causes Seamrot and, over generations, changes people (the Hollowborn).
+
+### The Size of Marrow `[CANON]`
+- Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than a hundred times Earth's surface.
+- By real physics, a rocky world that big would crush itself, and its gravity would flatten anyone standing on it. Reach holds the world apart against its own weight. The pull underfoot is what Maw wins of that standoff — a little stronger than Earth's [[08 > Reach]], [[08 > Maw]].
+- Everything else about its size follows real physics. The horizon is about three times farther than on Earth: from a tall tower, mountains hundreds of miles away stand on the skyline.
+- Everything anyone knows — Ossland, the Ashward, the Drownlands, about a thousand kilometers from end to end — covers about one sixty-thousandth of its surface, and spans less than a degree of latitude. The known lands' different climates come from height, sea currents, and the volcanoes, not latitude: a cold current out of the far north freezes the Rimewater and the high plateau of the Pale, and the Ashward's heat is its own fire.
+- In-world, almost no one knows. In 1289 AV a Ledger scholar measured the world from noon shadows in Greyhallow and Cinderhaven, the way Eratosthenes measured Earth, and got a number so large the Lantern College refused to print it.
+- Beyond the Western Deep, the Rimewater, and the seas south of the Ashward, the world is uncharted.
 
 ### The Creation (fission version) `[RETIRED]`
 - Retired 2026-12-13. Hunter changed creation from nuclear fission to fusion.
@@ -35,7 +43,7 @@ _Entry template:_
 - **What it is:** The physical world
 - **How it connects to other realms:** Sleepers drift into the Dreaming; the dead pass into the Quiet
 - **Who or what lives there:** Every living thing
-- **Special rules:** Real physics, plus ichor
+- **Special rules:** Real physics, plus ichor — and its size, which only Reach makes possible [[02 > The Size of Marrow]]
 
 ### The Dreaming `[CANON]`
 - **What it is:** Where minds go when bodies sleep; held up by Lull
@@ -71,7 +79,7 @@ _Gravity, light, death, life, healing, aging, energy, anything that differs from
 - The Ancients are not bound by these laws; the laws depend on them. `[CANON]`
 - Magic works through real-world physics and could exist in our world. `[CANON]` [[10 > Magic]]
 - Magic can't create energy from nothing; its power always comes from somewhere. `[CANON]`
-- Ichor and the beings' gifts are the only things that sit outside physics. `[CANON]`
+- Ichor, the beings' gifts, and the world's own size are the only things that sit outside physics. Marrow is far too big to hold itself together; Reach holds it apart against its own weight [[02 > The Size of Marrow]]. `[CANON]`
 
 ## Weather and Elemental Forces
 - Weather works as in our world. Storms come from Arc and Surge's work, though no one knows it.

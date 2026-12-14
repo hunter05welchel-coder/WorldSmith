@@ -10,7 +10,7 @@
 - **Tone (grim, hopeful, whimsical, etc.):** Very gruesome `[CANON]`
 - **Central themes:** Every power has a price. What holds the world up goes unseen and unthanked. Knowledge against fear. Creation and destruction without good or evil. Being noticed by the gods is a blessing and a terror.
 - **Level of magic / technology:** Magic is real, works through real-world physics, and always has a cost `[CANON]` — see [[10 > Magic]]. Technology is early industrial, and magic-powered engines have just started an engine age.
-- **Scale (one planet, many worlds, many planes):** One planet, Marrow, circling a single sun with two moons, in a universe like ours. Beside it are the Dreaming and the Quiet [[02 > Planes, Realms, and Dimensions]].
+- **Scale (one planet, many worlds, many planes):** One planet, Marrow — about as wide as Jupiter, eleven times Earth's width, with over a hundred times Earth's surface — circling a single sun with two moons, in a universe like ours. Everything anyone knows is one small corner of it [[02 > The Size of Marrow]]. `[CANON]` Beside it are the Dreaming and the Quiet [[02 > Planes, Realms, and Dimensions]].
 
 ## Canon Rules
 _Rules Hunter sets about how the world works as a story, not physics._

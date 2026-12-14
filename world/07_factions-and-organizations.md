@@ -105,7 +105,7 @@
 - **Allies:** Trade with everyone
 - **Enemies:** Relic hunters who dig into their walls
 - **History:** The old cave clans united into one alliance when refugees from the War of Ash flooded the Deep Roads.
-- **Secrets:** They know about the cave under Karrow Deep and have sealed it twice.
+- **Secrets:** They know about the cave under Karrow Deep and have sealed it twice. Their clan-father, Old Brann, can't die: he bears the Heartstone Key.
 - **Current state:** Getting rich, and fighting relic hunters in the Sink.
 - **Connected entries:** [[05 > Deepfolk]]
 

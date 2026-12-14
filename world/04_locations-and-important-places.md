@@ -68,7 +68,7 @@
 - **Ruler / owner / faction in control:** The Deep Clans [[07 > The Deep Clans]]
 - **Important people here:** Old Brann
 - **History:** An ancient Deepfolk city, greatly expanded by refugees from the War of Ash; the largest underground city in the world.
-- **Secrets / hidden things:** The lowest level breaks into a cave that no one who has gone down has come back from.
+- **Secrets / hidden things:** The lowest level breaks into a cave that no one who has gone down has come back from — except, once, Brann, with the Heartstone Key in his chest [[11 > The Heartstone Key]].
 - **Current state:** Rich from selling stillglass crystal to both Varrow and the Ash Concord.
 - **Connected entries:** [[05 > Deepfolk]]
 

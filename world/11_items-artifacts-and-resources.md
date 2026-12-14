@@ -27,10 +27,10 @@
 - **Legends about it:** Every relic hunter has a story about the one that took their friend.
 - **Connected entries:** [[03 > The Seams]], [[07 > Relic Brokers of Lastlight]]
 - **How they're made in this project:** Hunter designs each relic himself — he gives the overview, and Claude fills in the detail.
-- **The seven relics:** 1 [[11 > The Bare Crown]] · 2 [[11 > Vail's Tooth]] · 3 [[11 > The Starheart]] · 4 [[11 > The Yokebloom]] · 5 [[11 > The Black Tongue]] · 6 — waiting on Hunter · 7 [[11 > The Unfallen]]
+- **The seven relics:** 1 [[11 > The Bare Crown]] · 2 [[11 > Vail's Tooth]] · 3 [[11 > The Starheart]] · 4 [[11 > The Yokebloom]] · 5 [[11 > The Black Tongue]] · 6 [[11 > The Heartstone Key]] · 7 [[11 > The Unfallen]]
 
 ## The Seven Relics
-_Hunter gives each relic's overview; Claude fills in the detail. Relic 6 is still to come._
+_Hunter gives each relic's overview; Claude fills in the detail._
 
 ### The Bare Crown `[CANON]`
 - **Type:** Relic — a crown, counted among weapons
@@ -105,6 +105,22 @@ _Hunter gives each relic's overview; Claude fills in the detail. Relic 6 is stil
 - **Weaknesses / curses / costs:** Every use costs flesh, and every death feeds it. The Fifth Seat keeps it large by feeding it the condemned. Any water — fresh, salt, or rain — destroys whatever part it touches.
 - **Legends about it:** The faceless say every being has answered at least once, and that one of them asked to be let in.
 - **Connected entries:** [[08 > Maw]], [[08 > Undertow]], [[07 > The Fifth Seat]], [[03 > The Gullet]]
+
+### The Heartstone Key `[CANON]`
+- **Type:** Relic — a key
+- **Appearance:** A jagged, razor-sharp key as long as a hand, black and glassy like obsidian. Its bow is shaped like a skull, and its teeth are broken edges rather than a pattern.
+- **Powers / properties:**
+  - Stabbed through the chest into the heart, it turns the heart to obsidian from the inside out, and then the rest of the vitals with it: the brain and the whole skeleton. Those can no longer be damaged by anything.
+  - It grants immortality. The bearer lives as long as the key stays in their heart — years, centuries, or forever.
+  - The stone heart keeps beating, slow and heavy, with a faint grinding sound.
+  - The rest of the body is still flesh. Bearers still feel pain, hunger, and exhaustion, still run out of stamina, and can still be beaten, held down, and chained. Nothing kills them, but they can be overpowered.
+- **How to tell a bearer:** Shirtless, the key's skull bow sits in their chest over the heart, with a black, glassy web spreading across the skin around it. More easily, their eyes turn black with a purple sheen.
+- **Creator and origin:** Strata, who wants everything laid down, pressed, and kept. It's one of the oldest relics, buried before any mortal lived — what Strata does to the dead over millions of years, the key does to the living in a moment.
+- **History of owners:** It lay in the cave beneath the lowest level of Karrow Deep. Everyone who went down into that cave died there, except one: a young Deepfolk miner named Brann, who climbed back out in 871 AV with the key in his chest. He is now Old Brann, clan-father of Karrow Deep.
+- **Current location / holder:** In Old Brann's heart. The Deep Clans keep it secret; he never bares his chest, and among Deepfolk, with their large dark eyes, his black-purple ones pass without much notice.
+- **Weaknesses / curses / costs:** If the key is pulled out, every piece of obsidian crumbles to black sand at once — heart, brain, and bones — and the bearer collapses into an empty bag of skin. Anyone strong enough to pin a bearer down can kill them this way. The stab itself feels like dying, because for a moment it is. And a bearer outlives everyone they love.
+- **Legends about it:** Deepfolk say the black sand left by a dead bearer still beats faintly for a day.
+- **Connected entries:** [[08 > Strata]], [[08 > Old Brann]], [[04 > Karrow Deep]], [[07 > The Deep Clans]]
 
 ### The Unfallen `[CANON]`
 - **Type:** Relic — a set of twelve floating stones

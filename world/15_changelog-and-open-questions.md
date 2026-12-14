@@ -6,6 +6,8 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-14 | 11, 04, 07, 08, 12, 14 | Relic 6, the Heartstone Key, designed from Hunter's overview (made by Strata; Old Brann has borne it since 871 AV). All seven relics done. |
+| 2026-12-14 | 08, 15 | Hush was the first being (Hunter chose Claude's idea I18). Yoke confirmed: a permanent bond while the taker still lives and acts. |
 | 2026-12-14 | 11, 01, 07, 08, 09, 12, 13, 14 | Six of the seven relics designed from Hunter's overviews: the Bare Crown, Vail's Tooth, the Starheart, the Yokebloom, the Black Tongue, the Unfallen. Carried through the beings who made them, the factions and beasts that use them, the law, the timeline, and the relic rush. Relic 6 is still to come. |
 | 2026-12-14 | 08, 15 | Vail was not the first being (Hunter). |
 | 2026-12-14 | 12 | Fixed a leftover line in the War of Ash that still said the Deepfolk fled underground then (they've been underground since the Long Dark — C4). |
@@ -33,9 +35,7 @@ _Newest first. One line per update._
 _Gaps Claude has flagged. Answered questions move to the bottom with the answer._
 | # | Question | Related file / entry | Status |
 |---|----------|----------------------|--------|
-| Q21 | Vail wasn't the first being. Who was — or was there no first? (Vail knows.) | 08 > Vail | Open |
-| Q22 | Relic 6: Hunter listed relics 1–5 and 7. What's the sixth? | 11 > Relics of the Ancients | Open |
-| Q23 | The Yokebloom: Claude read "permanent trance" as a bond that never breaks while takers and tamed beasts still live and act, plus thinned doses for one-night use. Is that right, or should a full dose leave people in a trance for good? | 11 > The Yokebloom | Open |
+| — | No open questions right now. | — | — |
 
 ## Contradictions Flagged
 _Places where new info conflicts with existing canon. Hunter decides._
@@ -50,7 +50,7 @@ _Places where new info conflicts with existing canon. Hunter decides._
 _Claude's proposals that aren't canon yet._
 | # | Idea | Would affect | Status |
 |---|------|--------------|--------|
-| I18 | Hush was the first being — the emptiness the others built the world inside. | 08 > Hush, 08 > Vail | Awaiting Hunter |
+| — | No ideas waiting right now. | — | — |
 
 ## Retired Canon
 _Anything replaced or removed, kept for history._
@@ -86,3 +86,6 @@ _Anything replaced or removed, kept for history._
 - Q3 Was Vail truly the first being — no (Hunter, 2026-12-14). Who was is Q21.
 - Q18 The individual relics — six designed 2026-12-14 from Hunter's overviews; the sixth is Q22.
 - I16 Relics punishing anyone a being hasn't chosen — decided relic by relic: the Starheart burns the unworthy, the Black Tongue eats everyone, the others don't care who holds them.
+- Q21 Who was the first being — Hush (Hunter adopted idea I18, 2026-12-14). Mortals still believe it was Vail.
+- Q22 Relic 6 — the Heartstone Key (Hunter, 2026-12-14).
+- Q23 Yoke — a full dose makes a permanent bond, and the taker or tamed beast still lives and acts (Hunter confirmed Claude's reading, 2026-12-14).

@@ -88,6 +88,7 @@
 ## H
 - **Hazard** — power/magic/invention — Tilts chance: makes an arrow miss, a rope hold, a fever break — 10 — _also heard as: —_
 - **The Heartlands of Varrow** — region/feature — South-central Ossland, west of the Spine — 03 — _also heard as: —_
+- **The Heartstone Key** — item/material — Relic — a key — 11 — _also heard as: —_
 - **Heave** — power/magic/invention — Moves things and moves heat: lifts, pushes, throws, lights fires, freezes water. The most common power in… — 10 — _also heard as: —_
 - **The Held Breath** — faction — Penitent order of Dread — 07 — _also heard as: —_
 - **Hesper Coldwell** — person/being — Commander of the Wardens of the Cold — 08 — _also heard as: —_
@@ -136,7 +137,7 @@
 - **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
 
 ## O
-- **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — 08 — _also heard as: —_
+- **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
 - **Orlen Thace** — person/being — Head of the Lantern College and inventor of the Thace Engine — 08 — _also heard as: —_
 
 ## P

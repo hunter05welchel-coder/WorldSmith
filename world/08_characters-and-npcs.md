@@ -163,9 +163,9 @@
 - **Notable trait:** Begging the mainland for fever aid while quietly paying the Warm Hand to take her dead.
 
 ### Old Brann `[CANON]`
-- **Who they are:** Clan-father of Karrow Deep, the eldest of the Deep Clans.
+- **Who they are:** Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key, which has kept him alive since 871 AV [[11 > The Heartstone Key]].
 - **Where:** Karrow Deep
-- **Notable trait:** Nearly blind in daylight; reads faces by touch.
+- **Notable trait:** Nearly blind in daylight; reads faces by touch. His eyes are black with a purple sheen, and he never bares his chest.
 
 ### Sister Ysolde `[CANON]`
 - **Who they are:** Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer.
@@ -307,7 +307,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Allies:** Ebb, whether Ebb likes it or not. Hush, whose silence trembles with Vail's possibility. Brood. Blight.
 - **Enemies:** Kiln, which builds order for Vail to wear down.
 - **Backstory:** One of the creators of the world. Believed in-world to be the first. It wasn't — and it has never corrected anyone.
-- **Secrets:** Vail knows it wasn't the first, and knows who was. It has never said.
+- **Secrets:** Vail knows it wasn't the first — Hush was. It has never said.
 - **Current situation:** Everywhere, always.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 7. Hazard]], [[10 > 8. Wither]], [[04 > The Crossroads of Seven Ruins]], [[11 > Vail's Tooth]]
@@ -448,7 +448,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Also known as:** No name among mortals. Masters of the Vigil call the presence they sense "the Quiet One," and the afterlife "the Quiet."
 - **Role / title:** Being of silence, emptiness, and peace; holds up the void — the empty space between everything, which is never truly empty
 - **People / species:** Being
-- **Age and birth date:** Has no birth. Hush is the emptiness the others built the world inside.
+- **Age and birth date:** Has no birth. Hush is the emptiness the others built the world inside — the first being of all.
 - **Appearance:** A shape cut out of the world, where sound dies. People who come near forget how to breathe.
 - **Personality:** Peaceful and distant — the only being that wants nothing.
 - **Voice / speech habits:** Has never spoken. Near it, people hear their own thoughts far too loudly.
@@ -593,10 +593,10 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Allies:** Maw. Ebb.
 - **Enemies:** Surge.
 - **Backstory:** During the Creation, Strata laid down the first ground.
-- **Secrets:** Strata holds the oldest relics, buried before any mortal lived.
+- **Secrets:** Strata holds the oldest relics, buried before any mortal lived. One of them, the Heartstone Key, is now in a living man's heart.
 - **Current situation:** The Spine is rising, slowly.
 - **Alive / dead / unknown:** Exists.
-- **Connected entries:** [[03 > The Spine]]
+- **Connected entries:** [[03 > The Spine]], [[11 > The Heartstone Key]]
 
 ## Relationship Map
 _Who is tied to whom and how._

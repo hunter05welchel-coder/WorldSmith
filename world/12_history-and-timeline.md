@@ -134,6 +134,7 @@ _One line per event, oldest first._
 | Year 0 | Varric crowned; Varrow founded | [[12 > The Founding of Varrow]] |
 | 412 AV | The Swallowing of Old Varrow; the Bare Crown lost with it | [[12 > The Swallowing of Old Varrow]] |
 | 600 AV | Lantern College founded | [[07 > Lantern College]] |
+| 871 AV | Brann climbs out of the cave under Karrow Deep with the Heartstone Key in his heart | [[11 > The Heartstone Key]] |
 | 902–915 AV | The Tide Wars | [[12 > Wars and Conflicts]] |
 | 1009 AV | The Saltmere Flood; the Black Tongue brought up from the Gullet | [[12 > Disasters and Catastrophes]] |
 | 1102 AV | The last smith to lift the Starheart dies | [[11 > The Starheart]] |

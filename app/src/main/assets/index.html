@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Worldsmith</title>
+<meta name="theme-color" content="#0E0C0B">
 <style>
 :root{--ink:#0e0c0b;--card:#181412;--card2:#211b18;--line:#2e2622;--bone:#e8e0d4;--mute:#9b8f82;--blood:#a3342b;--blood2:#c4473c;--gold:#c9a96e;--ok:#7f9a6a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -111,10 +112,21 @@ body.fullmap main{padding:0;max-width:none}
 <script>
 'use strict';
 /* ---------- platform: the Android app gives us Native; a desktop browser falls back for previews ---------- */
+const IN_BROWSER = !window.Native, webImg = {};
+/* In a browser (the Chromebook web app): installable, works offline, and the Back key goes back inside the app. */
+if (IN_BROWSER && location.protocol === 'https:') {
+  const m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.webmanifest'; document.head.appendChild(m);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+}
+if (IN_BROWSER) {
+  history.pushState({ ws: 1 }, '');
+  addEventListener('popstate', () => { if (window.__back) window.__back(); history.pushState({ ws: 1 }, ''); });
+}
 const N = window.Native || {
-  getPref: k => localStorage.getItem('p_' + k) || '', setPref: (k, v) => localStorage.setItem('p_' + k, v),
-  readFile: k => localStorage.getItem('f_' + k) || '', writeFile: (k, v) => localStorage.setItem('f_' + k, v),
-  appVersion: () => 'preview', openUrl: u => window.open(u, '_blank'), copy: t => navigator.clipboard && navigator.clipboard.writeText(t),
+  getPref: k => localStorage.getItem('p_' + k) || '', setPref: (k, v) => { try { localStorage.setItem('p_' + k, v); } catch (e) { } },
+  readFile: k => (k.startsWith('img_') ? webImg[k] : localStorage.getItem('f_' + k)) || '',
+  writeFile: (k, v) => { if (k.startsWith('img_')) { webImg[k] = v; return; } try { localStorage.setItem('f_' + k, v); } catch (e) { } },
+  appVersion: () => 'web', openUrl: u => window.open(u, '_blank'), copy: t => navigator.clipboard && navigator.clipboard.writeText(t),
   http: (id, m, u, h, b) => fetch(u, { method: m, headers: JSON.parse(h || '{}'), body: b || undefined })
     .then(r => r.text().then(t => window.__http(id, r.status, t))).catch(e => window.__http(id, 0, String(e)))
 };
@@ -255,7 +267,7 @@ async function checkUpdate() {
   const rel = J(r), have = N.appVersion(), latest = (rel.tag_name || '').replace(/^v/, '');
   const num = v => v.split('.').map(Number);
   const [a1, a2] = num(have), [b1, b2] = num(latest);
-  S.update = have !== 'preview' && latest && (b1 > a1 || (b1 === a1 && b2 > a2)) ? { v: latest, url: rel.html_url } : null;
+  S.update = have !== 'preview' && have !== 'web' && latest && (b1 > a1 || (b1 === a1 && b2 > a2)) ? { v: latest, url: rel.html_url } : null;
 }
 
 async function sync(quiet) {

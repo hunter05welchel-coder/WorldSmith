@@ -95,7 +95,7 @@ _Entry template:_
 - **The Saltmere Pact** (915 AV) — ended the Tide Wars and recognized the Tide Courts.
 
 ## Espionage and Intrigue
-- **The King's Listeners** — Varrow's spies, including licensed Mirage-workers.
+- **The King's Listeners** — Varrow's spies, led by Ambrose Fell [[08 > Ambrose Fell]], including licensed Mirage-workers.
 - **House Kessel's agents** — watching the king's health and buying his officers.
 - **The Ash Concord's Glassworks** — steal engine designs from the Lantern College.
 - **The Tide-Queen's secret** — her deal with the Warm Hand.

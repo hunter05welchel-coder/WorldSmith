@@ -168,6 +168,36 @@ _Entry template:_
 - **Significance:** Flood whole villages; higher every year
 - **Map pin:** 10.0, 53.0
 
+### The Hollow Sea `[CANON]`
+- **Type:** Sea
+- **Where:** Between Ossland and the Ashward
+- **Details:** Warm, busy, and storm-prone in summer, with the Gullet at its heart. The trade lanes curve around the Gullet's whirlpools.
+- **Significance:** Every war between Varrow and the Ashward has been fought on it [[12 > The War of Ash]].
+
+### The Western Deep `[CANON]`
+- **Type:** Ocean
+- **Where:** West of the Drownlands
+- **Details:** Open ocean no ship has crossed. Ships that sailed west came back starving after months of empty water, or didn't come back.
+- **Significance:** The edge of the known world.
+
+### The Rimewater `[CANON]`
+- **Type:** Frozen sea
+- **Where:** North of the Pale
+- **Details:** Pack ice most of the year. Rimewhales feed along its edge in summer [[09 > Rimewhales]].
+- **Significance:** Source of the Pale's whale oil.
+
+### The Rime Wall `[CANON]`
+- **Type:** Ridge
+- **Where:** Across northern Ossland, between Greyroot and the Pale
+- **Details:** A long ridge of ice-capped rock with only a few passes. Varrow fortified the easiest one at Rimegate [[04 > Rimegate]].
+- **Significance:** The old border between Varrow and the Pale Holds.
+
+### The Deep Roads `[CANON]`
+- **Type:** Tunnel network
+- **Where:** Under the Spine, from Karrow Deep to the walls of the Sink and down toward both coasts
+- **Details:** Cart-wide Deepfolk tunnels, lit only at the junctions — some cut by hand, some far older and natural.
+- **Significance:** The only road through the Spine in winter. The Deep Clans charge a toll [[07 > The Deep Clans]].
+
 ## Roads, Routes, and Travel
 - **Main routes:** The King's Road from Greyhallow to the Spine passes; the Vell barge route; the Hollow Sea shipping lanes to Cinderhaven; the Deep Roads under the Spine; the tide-paths of the Drownlands, usable only at low tide
 - **Travel methods:** Walking, horse, ox cart, barge, sailing ship, the first engine-driven ships, and Deepfolk tunnel carts

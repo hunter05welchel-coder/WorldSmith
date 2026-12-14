@@ -148,7 +148,7 @@
 
 ### The Ember Answer `[CANON]`
 - **Type:** Pamphlet, printed with no name on it
-- **Written by:** Ember School scholars of the Lantern College [[07 > Lantern College]]
+- **Written by:** Ember School scholars of the Lantern College, led by Ione Varga [[08 > Ione Varga]]
 - **Written for:** Ledger students — slipped inside their copies of *On the Cost of Things*
 - **Date:** 1306 AV
 - **Where it's kept:** Banned at the College; copies pass hand to hand

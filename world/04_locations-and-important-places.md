@@ -90,6 +90,34 @@
 - **Connected entries:** [[14 > The Lastlight Relic Rush]]
 - **Map pin:** 64.1, 41.8
 
+### Vellmouth `[CANON]`
+- **Type:** Port town
+- **Region:** The Heartlands of Varrow, where the Vell meets the sea [[03 > The Heartlands of Varrow]]
+- **Description:** A grey harbor town of mud, tar, and barge smoke, with the Coldhouse squatting on the hill above it and its cold smoke drifting over the roofs.
+- **Notable buildings / districts:** The River Gate, the barge docks, the old siege walls, the Burning Yard outside town
+- **Population / who lives here:** About 12,000 — humans, Tidekin sailors, and now thousands of fever refugees
+- **Ruler / owner / faction in control:** A royal reeve for the Kingdom of Varrow [[07 > Kingdom of Varrow]]
+- **Important people here:** Hesper Coldwell, when she's at the Coldhouse; Lord Marshal Garrick Hale's river camps upstream
+- **History:** Where the War of Ash ended — Queen Oriel rotted from the hands inward at the Siege of Vellmouth in 1131 AV.
+- **Secrets / hidden things:** Fever barges from the Drownlands unload at night downstream of the Ironguard's line, for a price.
+- **Current state:** Packed with refugees from the Drownlands. The Ironguard turns back every barge heading upriver.
+- **Connected entries:** [[04 > The Coldhouse]], [[12 > The War of Ash]], [[14 > The Greywater Fever]]
+- **Map pin:** 19.8, 55.2
+
+### Kretmouth `[CANON]`
+- **Type:** Mining and guard town
+- **Region:** The Ashward [[03 > The Ashward]]
+- **Description:** Black-stone houses stacked up the side of a volcano around the mouth of the deep caves. The ground hums, and the air tastes of sulfur. The Ashkin call it the Mouth of Kret.
+- **Notable buildings / districts:** The Cave Gate, the Yoke Vaults, the sulfur works, the ashhound pens
+- **Population / who lives here:** About 6,000 Ashkin miners and guards
+- **Ruler / owner / faction in control:** The Ash Concord [[07 > The Ash Concord]], through the Gate-keepers, a guild sworn to guard the caves
+- **Important people here:** The Gate-keepers
+- **History:** Grew up around the cave mouth centuries ago. The yoke trade made it rich.
+- **Secrets / hidden things:** The vaults hold far less yoke than the Concord tells the crowns — maybe a season's worth — and the next bloom isn't until 1351 AV.
+- **Current state:** Guarded more tightly than Cinderhaven. Varrow's spies have been caught here twice this year.
+- **Connected entries:** [[11 > The Yokebloom]], [[09 > Ashhounds]]
+- **Map pin:** 61.5, 86.0
+
 ## Fortresses, Castles, and Strongholds
 
 ### The Coldhouse `[CANON]`
@@ -101,7 +129,7 @@
 - **Ruler / owner / faction in control:** Wardens of the Cold [[07 > Wardens of the Cold]]
 - **Important people here:** Hesper Coldwell
 - **History:** Built after the Cold Law of 1135 AV, on the ruins of the fort where Queen Oriel died.
-- **Secrets / hidden things:** The Ice Cells hold a necromancer the Wardens have kept alive for forty years, because she knows something they need.
+- **Secrets / hidden things:** The Ice Cells hold a necromancer the Wardens have kept alive for forty years, because she can feel her way along a husk to whoever raised it [[08 > Mirren Cole]].
 - **Current state:** Overwhelmed with fever dead from the Drownlands.
 - **Connected entries:** [[12 > The Cold Law]]
 - **Map pin:** 18.2, 56.6
@@ -119,6 +147,20 @@
 - **Current state:** Quiet; refusing Varrow's offers to buy its whale oil for engines.
 - **Connected entries:** [[05 > Humans]]
 - **Map pin:** 37.0, 15.0
+
+### Rimegate `[CANON]`
+- **Type:** Border fort
+- **Region:** The Rime Wall, between Greyroot and the Pale [[03 > The Rime Wall]]
+- **Description:** A squat Ironguard fort plugging the one easy pass through the Rime Wall. Its gate is iced shut half the year.
+- **Notable buildings / districts:** The Ice Gate, the signal tower, the raider gibbets
+- **Population / who lives here:** About 600 Ironguard soldiers in a good year; half that now
+- **Ruler / owner / faction in control:** The Ironguard [[07 > The Ironguard]]
+- **Important people here:** A new captain every winter — none has lasted two
+- **History:** Built in 1188 AV after a Pale raid burned villages as far south as Greyroot.
+- **Secrets / hidden things:** Its soldiers trade firelock powder to Pale raiders for furs, and the raiders simply use other passes.
+- **Current state:** First snows. Half the garrison was sent to the fever line on the Vell.
+- **Connected entries:** [[07 > The Pale Holds]], [[03 > The Pale]]
+- **Map pin:** 37.0, 23.6
 
 ## Sacred Sites and Temples
 
@@ -164,6 +206,20 @@
 - **Connected entries:** [[08 > Vail]]
 - **Map pin:** 58.5, 50.5
 
+### The Silent Stair `[CANON]`
+- **Type:** Monastery
+- **Region:** The northern Spine [[03 > The Spine]]
+- **Description:** A monastery cut into a sheer cliff, reached by nine hundred steps with no rail. Its cells are open to the wind, and no one speaks inside.
+- **Notable buildings / districts:** The Nine Hundred Steps; the Sitting Ledge, where the Still sit in the snow; the Hall of Those Who Stayed, where masters who never came back from the Vigil still sit, frozen by the mountain air
+- **Population / who lives here:** About 80 of the Quiet
+- **Ruler / owner / faction in control:** The Quiet [[07 > The Quiet]]
+- **Important people here:** The Eldest Still [[08 > The Eldest Still]]
+- **History:** Older than Varrow. No one knows who cut the steps.
+- **Secrets / hidden things:** Several of the Still have seen the same vision of the Sink opening wider. The Eldest Still has sent no warning — the Vigil breaks the moment you want something, even to save people.
+- **Current state:** Snowed in until spring.
+- **Connected entries:** [[10 > 10. Vigil]], [[08 > Hush]]
+- **Map pin:** 52.0, 15.5
+
 ## Ruins and Lost Places
 
 ### Sunken Varrow `[CANON]`
@@ -179,6 +235,20 @@
 - **Current state:** Relic hunters are reaching its upper streets for the first time.
 - **Connected entries:** [[12 > The Swallowing of Old Varrow]], [[08 > Maw]]
 - **Map pin:** 66.5, 44.5
+
+### The Shrine of Five Seats `[CANON]`
+- **Type:** Ruined shrine
+- **Region:** A bald hill on the northern edge of Greyroot [[03 > Greyroot]]
+- **Description:** A ring of standing stones above the birches, with five stone seats carved facing inward. Four are worn smooth by kneeling worshippers. The fifth is untouched.
+- **Notable buildings / districts:** The Five Seats, the Kneeling Stones, the hollow behind the fifth seat
+- **Population / who lives here:** No one. Pilgrims of the four come in daylight; the Fifth Seat comes at night.
+- **Ruler / owner / faction in control:** No one; Varrow claims the land
+- **Important people here:** None living there
+- **History:** Raised in the Long Dark, before writing — the oldest place of worship anyone knows. The Fifth Seat takes its name from it [[07 > The Fifth Seat]].
+- **Secrets / hidden things:** Sound dies at the fifth seat — no wind, no birdsong, not even your own heartbeat. Whoever carved it had felt Hush.
+- **Current state:** Woodcutters cutting fuel for the engines have reached the foot of the hill.
+- **Connected entries:** [[08 > Hush]], [[19 > Testimony of the Faceless]], [[12 > Prophecies and Legends]]
+- **Map pin:** 27.0, 26.5
 
 ## Dungeons, Caves, and Dangerous Places
 

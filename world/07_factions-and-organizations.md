@@ -44,7 +44,7 @@
 ### The Ash Concord `[CANON]`
 - **Type:** Council of forge-states
 - **Goals:** Overtake Varrow in engines and win back the respect lost in the War of Ash.
-- **Leader(s):** A council of nine forge-masters
+- **Leader(s):** A council of nine forge-masters; Teshka the Unbent speaks for them [[08 > Teshka the Unbent]]
 - **Structure / ranks:** Forge-masters, guild-smiths, journeymen, laborers
 - **Headquarters:** Cinderhaven [[04 > Cinderhaven]]
 - **Territory / reach:** The whole Ashward
@@ -78,7 +78,7 @@
 ### The Pale Holds `[CANON]`
 - **Type:** Clan confederation
 - **Goals:** Stay free, stay fed, and stay out of the south's wars.
-- **Leader(s):** The Moot of clan-chiefs
+- **Leader(s):** The Moot of clan-chiefs; its eldest is Asta Ninewinters [[08 > Asta Ninewinters]]
 - **Structure / ranks:** Chiefs, hearth-holders, hunters, thralls
 - **Headquarters:** Frosthold [[04 > Frosthold]]
 - **Territory / reach:** The Pale
@@ -160,14 +160,14 @@
 - **Allies:** Every crown; the Blossom Sisters
 - **Enemies:** The Warm Hand, body-snatchers
 - **History:** Founded by the Cold Law of 1135 AV.
-- **Secrets:** They keep a living necromancer in the Ice Cells to learn from.
+- **Secrets:** They keep a living necromancer in the Ice Cells to learn from — Mirren Cole, who can feel her way along a husk to its raiser [[08 > Mirren Cole]].
 - **Current state:** Stretched thin by the fever.
 - **Connected entries:** [[12 > The Cold Law]]
 
 ### The Ironguard `[CANON]`
 - **Type:** Royal army
 - **Goals:** Defend Varrow.
-- **Leader(s):** The Lord Marshal, appointed by the king
+- **Leader(s):** Lord Marshal Garrick Hale [[08 > Garrick Hale]], appointed by the king
 - **Structure / ranks:** Marshal, captains, sergeants, soldiers; Heave and Tether casters in every company
 - **Headquarters:** Greyhallow
 - **Territory / reach:** Varrow and its borders
@@ -196,14 +196,14 @@
 - **Allies:** The crown
 - **Enemies:** The Ash Concord's Forgewrights; each other
 - **History:** Founded 600 AV. The Ledger–Ember split happened in 1201 AV.
-- **Secrets:** The Ember School quietly worships Luxna.
+- **Secrets:** The Ember School quietly worships Luxna. Its hidden head is the lecturer Ione Varga [[08 > Ione Varga]].
 - **Current state:** Planning the Warm Barrens expedition.
 - **Connected entries:** [[10 > Magic]], [[14 > The Warm Barrens Expedition]]
 
 ### The Tithers' Guild `[CANON]`
 - **Type:** Guild of tithers
 - **Goals:** Sell pain relief to anyone who can pay.
-- **Leader(s):** The Guild-Mistress, called the Scarred Mother
+- **Leader(s):** Guild-Mistress Vessa Thorne, called the Scarred Mother [[08 > Vessa Thorne]]
 - **Structure / ranks:** Masters, journeymen, carriers (who take the pain for money)
 - **Headquarters:** Greyhallow
 - **Territory / reach:** Every big city
@@ -220,7 +220,7 @@
 ### Relic Brokers of Lastlight `[CANON]`
 - **Type:** Trading company
 - **Goals:** Buy relics cheap and sell them dear — almost all of them leavings [[11 > Leavings]].
-- **Leader(s):** A board of five brokers
+- **Leader(s):** A board of five brokers, chaired by Dace Mallory [[08 > Dace Mallory]]
 - **Structure / ranks:** Brokers, appraisers, guides, diggers
 - **Headquarters:** Lastlight [[04 > Lastlight]]
 - **Territory / reach:** The Sink and the relic black markets
@@ -239,7 +239,7 @@
 ### The Held Breath `[CANON]`
 - **Type:** Penitent order of Dread
 - **Goals:** Offer small pains to Dread so the world is spared great ones.
-- **Leader(s):** The First Penitent
+- **Leader(s):** The First Penitent, Oren Vass [[08 > Oren Vass]]
 - **Structure / ranks:** Penitents, bearers, novices
 - **Headquarters:** The Gallows Field [[04 > The Gallows Field]]
 - **Territory / reach:** Battlefields, prisons, and sickhouses everywhere
@@ -318,7 +318,7 @@
 - **Resources and strength:** Small but clever, and they hold the Black Tongue [[11 > The Black Tongue]]
 - **Allies:** Some Ember School scholars
 - **Enemies:** Every temple
-- **History:** Named for an empty fifth seat carved beside four in an old shrine.
+- **History:** Named for the empty fifth seat carved beside four at the Shrine of Five Seats [[04 > The Shrine of Five Seats]].
 - **Secrets:** They have a hum-stone that once hummed with no partner. They feed the Black Tongue the condemned to keep it large, and through it they've heard beings no temple has a name for.
 - **Current state:** Excited about what's coming out of the Sink.
 - **Connected entries:** [[08 > The Ancients]]
@@ -328,9 +328,9 @@
 ### The Quiet `[CANON]`
 - **Type:** Monastic order of Vigil practitioners
 - **Goals:** Reach stillness and see what's coming.
-- **Leader(s):** The Eldest Still, whoever has gone deepest and returned
+- **Leader(s):** The Eldest Still, whoever has gone deepest and returned [[08 > The Eldest Still]]
 - **Structure / ranks:** Still ones, sitters, novices
-- **Headquarters:** Mountain monasteries in the Spine
+- **Headquarters:** Mountain monasteries in the Spine; the greatest is the Silent Stair [[04 > The Silent Stair]]
 - **Territory / reach:** Remote places
 - **Membership and who can join:** Anyone who gives up their possessions
 - **Symbol / colors / motto:** An empty circle · undyed cloth · none — they don't speak it

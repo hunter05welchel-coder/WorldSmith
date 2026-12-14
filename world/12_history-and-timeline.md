@@ -64,6 +64,33 @@ _Entry template:_
 - **Consequences:** The capital moved to Greyhallow. The Sink became a place of dread, and centuries later a place of relics.
 - **How it's remembered:** Every Varric child learns the ballad "The Night the City Fell."
 
+### The Founding of the Lantern College `[CANON]`
+- **Date:** 600 AV
+- **Location:** Greyhallow [[04 > Greyhallow]]
+- **Who was involved:** Rowan Lamplighter [[08 > Rowan Lamplighter]]
+- **What happened:** A lamplighter's daughter began teaching Heave to the city's lamplighters in a rented hall, writing down what every spell cost. Her school became the Lantern College.
+- **Cause:** Lamplighters kept dying from drawing on their own bodies.
+- **Consequences:** Magic began to be taught from written ledgers as well as by apprenticeship [[07 > Lantern College]].
+- **How it's remembered:** Every new student lights a lamp from her pole on their first night.
+
+### The Tide Wars `[CANON]`
+- **Date:** 902 – 915 AV
+- **Location:** The Drownlands [[03 > The Drownlands]]
+- **Who was involved:** The Kingdom of Varrow; the Tidekin boat clans [[07 > The Tide Courts]]
+- **What happened:** Varrow marched on the Drownlands three times for its salt. Each time the Tidekin pulled back across the flats and waited for the Widow's Tide, which drowned whole companies in their armor.
+- **Cause:** Varrow wanted the salt trade and the coast.
+- **Consequences:** The Saltmere Pact of 915 AV recognized the Tide Courts. Varrow still claims the coast.
+- **How it's remembered:** The Tidekin call it the Drowning of the Iron. Varrow calls it the Salt Wars and doesn't teach it.
+
+### The Saltmere Flood `[CANON]`
+- **Date:** The Widow's Night, 1009 AV
+- **Location:** Saltmere [[04 > Saltmere]]
+- **Who was involved:** The Tidekin of old stone Saltmere; Undertow, though no one knows
+- **What happened:** The highest Widow's Tide on record broke over the stone town's sea wall and never went back out. The town was rebuilt on stilts above its own drowned streets.
+- **Cause:** In-world, the moons. In truth, Undertow is pulling the coast in [[08 > Undertow]].
+- **Consequences:** Tidekin build on stilts everywhere now. Divers searching the drowned town and the Gullet brought up the Black Tongue the same year, and nine of them died doing it [[11 > The Black Tongue]].
+- **How it's remembered:** The old church bell, now hung under the Drowned Bell tavern, rings by itself when the tide reaches it.
+
 ### The War of Ash `[CANON]`
 - **Date:** 1104 – 1131 AV
 - **Location:** The Hollow Sea, the Heartlands, Vellmouth
@@ -72,6 +99,15 @@ _Entry template:_
 - **Cause:** A fight over the Hollow Sea trade and Ashkin pride
 - **Consequences:** The Treaty of Cinders banned Wither in war. War refugees fled into the Deepfolk's tunnels and swelled the Deep Clans. Over 200,000 died.
 - **How it's remembered:** The Gallows Field shrine; bitterness on both sides
+
+### The Ledger–Ember Split `[CANON]`
+- **Date:** 1201 AV
+- **Location:** The Lantern College, Greyhallow
+- **Who was involved:** The College's lecturers [[07 > Lantern College]]
+- **What happened:** A Heave master died mid-lecture drawing heat from the hall, and the frost left on the wall looked to many like an open eye. Half the College called it a measuring error; half called it a being looking back. They never made peace, and the Ledger and Ember Schools have taught apart ever since.
+- **Cause:** An old argument over whether the beings take part in every spell
+- **Consequences:** Two rival schools; the Ember School drifted quietly into worshipping Luxna [[08 > Luxna]].
+- **How it's remembered:** The frosted wall was plastered over. Ember students still touch the spot for luck.
 
 ### The Cold Law `[CANON]`
 - **Date:** 1135 AV
@@ -92,7 +128,7 @@ _Entry template:_
 - **How it's remembered:** As Engine Day, a new holiday
 
 ## Wars and Conflicts
-- **The Tide Wars** (902 – 915 AV): Varrow tried to take the Drownlands and failed; the Tide Courts stayed free.
+- **The Tide Wars** (902 – 915 AV): see above.
 - **The War of Ash** (1104 – 1131 AV): see above.
 
 ## Founding Events
@@ -118,7 +154,7 @@ _Entry template:_
 
 ## Disasters and Catastrophes
 - **The Swallowing of Old Varrow** (412 AV) — see above.
-- **The Saltmere Flood** (1009 AV) — the sea took the old stone town under modern Saltmere.
+- **The Saltmere Flood** (1009 AV) — see above.
 - **The Greywater Fever** — outbreaks in 1270 AV and 1311 AV – now; see [[14 > The Greywater Fever]].
 
 ## Prophecies and Legends
@@ -133,15 +169,17 @@ _One line per event, oldest first._
 | The beginning | The Ancients create the world | [[12 > The Creation]] |
 | Year 0 | Varric crowned; Varrow founded | [[12 > The Founding of Varrow]] |
 | 412 AV | The Swallowing of Old Varrow; the Bare Crown lost with it | [[12 > The Swallowing of Old Varrow]] |
-| 600 AV | Lantern College founded | [[07 > Lantern College]] |
+| 600 AV | Lantern College founded | [[12 > The Founding of the Lantern College]] |
 | 871 AV | Brann climbs out of the cave under Karrow Deep with the Heartstone Key in his heart | [[11 > The Heartstone Key]] |
-| 902–915 AV | The Tide Wars | [[12 > Wars and Conflicts]] |
-| 1009 AV | The Saltmere Flood; the Black Tongue brought up from the Gullet | [[12 > Disasters and Catastrophes]] |
+| 902–915 AV | The Tide Wars | [[12 > The Tide Wars]] |
+| 1009 AV | The Saltmere Flood; the Black Tongue brought up from the Gullet | [[12 > The Saltmere Flood]] |
 | 1102 AV | The last smith to lift the Starheart dies | [[11 > The Starheart]] |
 | 1104–1131 AV | The War of Ash | [[12 > The War of Ash]] |
 | 1135 AV | The Cold Law and the Wardens founded | [[12 > The Cold Law]] |
 | 1150 AV | The Fifth Seat steals the Black Tongue | [[11 > The Black Tongue]] |
-| 1201 AV | Lantern College splits into Ledger and Ember | [[07 > Lantern College]] |
+| 1188 AV | Rimegate built after a Pale raid reaches Greyroot | [[04 > Rimegate]] |
+| 1201 AV | Lantern College splits into Ledger and Ember | [[12 > The Ledger–Ember Split]] |
+| 1272 AV | Mirren Cole captured and locked in the Ice Cells | [[08 > Mirren Cole]] |
 | 1251 AV | The Yokebloom's last bloom (next due 1351 AV) | [[11 > The Yokebloom]] |
 | 1271 AV | Aldric Varrow III crowned | [[08 > Aldric Varrow III]] |
 | 1288 AV | Vail's Tooth last seen, in Saltmere | [[11 > Vail's Tooth]] |

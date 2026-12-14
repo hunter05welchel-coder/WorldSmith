@@ -177,6 +177,56 @@
 - **Where:** Saltmere
 - **Notable trait:** Skeletally thin — she heals the dying with her own body's stores.
 
+### Garrick Hale `[CANON]`
+- **Who they are:** Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn [[07 > The Ironguard]].
+- **Where:** Greyhallow, and the river camps along the Vell
+- **Notable trait:** House Kessel bought his debts last spring. He hasn't decided yet what that makes him.
+
+### Vessa Thorne `[CANON]`
+- **Who they are:** Guild-Mistress of the Tithers' Guild, called the Scarred Mother. She moves the king's heart pain into prisoners herself [[07 > The Tithers' Guild]].
+- **Where:** Greyhallow
+- **Notable trait:** Her skin is a map of other people's wounds, and her ledger records whose each scar was.
+
+### Oren Vass `[CANON]`
+- **Who they are:** First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth execution [[07 > The Held Breath]].
+- **Where:** The Gallows Field
+- **Notable trait:** Has held his breath until he fainted more than three hundred times. He speaks only in a whisper.
+
+### The Eldest Still `[CANON]`
+- **Who they are:** Head of the Quiet — whoever has gone deepest into the Vigil and come back. The current one gave up her name with her possessions [[07 > The Quiet]].
+- **Where:** The Silent Stair, in the northern Spine [[04 > The Silent Stair]]
+- **Notable trait:** Has seen the Sink open wider in the Vigil three times. Each time she came back missing a memory; the last was her mother's face.
+
+### Mirren Cole `[CANON]`
+- **Who they are:** The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk suffers, so a Pall caster holding a piece of a husk can feel which way its raiser is — and she's the only one the Wardens have [[04 > The Coldhouse]].
+- **Where:** The Ice Cells, the Coldhouse
+- **Notable trait:** Frostbitten to the knuckles. Hesper Coldwell brings her pieces of the Saltmere husks, and twice now she has pointed the wrong way.
+
+### Ambrose Fell `[CANON]`
+- **Who they are:** Master of the King's Listeners, Varrow's spies, and a licensed Mirage-worker [[13 > Espionage and Intrigue]].
+- **Where:** The Ashen Keep, Greyhallow
+- **Notable trait:** He started the rumor that the king is already dead, to see who would move first. Mirage's price has him seeing faces in the walls; he keeps a list of which ones are real.
+
+### Teshka the Unbent `[CANON]`
+- **Who they are:** Speaker of the nine forge-masters of the Ash Concord and master of the Glassworks, where the stolen Thace Engine is being copied [[07 > The Ash Concord]].
+- **Where:** Cinderhaven
+- **Notable trait:** Against custom, she tries to lift the Starheart every Long Burn. In thirty years it has never moved for her. She knows why, and has never told anyone which flawed piece she let leave her forge [[11 > The Starheart]].
+
+### Asta Ninewinters `[CANON]`
+- **Who they are:** Eldest of the clan-chiefs at the Moot of the Pale Holds, and the voice that keeps turning down Varrow's offers for whale oil [[07 > The Pale Holds]].
+- **Where:** Frosthold
+- **Notable trait:** Has survived nine nights alone in winter. Coming of age asks for one.
+
+### Dace Mallory `[CANON]`
+- **Who they are:** Chair of the Relic Brokers' board, and the only founding member still alive [[07 > Relic Brokers of Lastlight]].
+- **Where:** Broker Row, Lastlight
+- **Notable trait:** Never takes his gloves off. He has promised the Bare Crown to House Kessel, and plans to sell it twice.
+
+### Ione Varga `[CANON]`
+- **Who they are:** A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember Answer* [[19 > The Ember Answer]].
+- **Where:** Greyhallow
+- **Notable trait:** Keeps a sealed room in her house with its door always left open, for Luxna. She's in quiet contact with a Fifth Seat cell.
+
 ## Minor NPCs
 
 ### Mags Tolle `[CANON]`
@@ -195,6 +245,11 @@
 - **Notable trait:** Missing three fingers from a leaving he touched.
 
 ## Historical Figures (dead or legendary)
+
+### Rowan Lamplighter `[CANON]`
+- **Who they are:** A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern College in 600 AV [[12 > The Founding of the Lantern College]].
+- **Where:** Greyhallow; buried beneath the College library.
+- **Notable trait:** The open-eyed lantern on the College's symbol is her lamp.
 
 ### Varric the Founder `[CANON]`
 - **Who they are:** First king of Varrow, crowned in year 0 of the calendar.

@@ -89,6 +89,54 @@
 - **Legends and folklore:** A Seam moth landing on you means a being is watching.
 - **Connected entries:** [[09 > Seamrot]]
 
+### Rimewhales `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Whale
+- **Appearance and size:** Grey-white whales as long as three ships, thick with blubber, with no back fin to catch on ice
+- **Habitat:** The Rimewater [[03 > The Rimewater]]
+- **Diet and behavior:** Strain tiny sea life through baleen. Sing through the ice all winter.
+- **Abilities / weaknesses:** Break ice a hand thick by surfacing under it. Live more than two hundred years, as real bowhead whales do.
+- **Danger level:** Low — unless you harpoon one near its calf
+- **Intelligence:** Clever animal
+- **Uses (hunting, taming, materials):** Oil, bone, and meat — the Pale's wealth, and the oil Varrow wants for its engines
+- **Legends and folklore:** The oldest Rimewhales were swimming before the Cold Law. Pale hunters say they remember every harpoon.
+- **Connected entries:** [[07 > The Pale Holds]]
+
+### Blindfish `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Cave fish
+- **Appearance and size:** Pale, eyeless fish as long as a forearm, with see-through skin
+- **Habitat:** The underground rivers of the Spine and the Deep Roads [[03 > The Deep Roads]]
+- **Diet and behavior:** Cave shrimp and whatever washes down from above
+- **Abilities / weaknesses:** Feel the faintest movement in the water. No eyes at all, like real cave fish.
+- **Danger level:** None
+- **Intelligence:** None
+- **Uses (hunting, taming, materials):** A Deepfolk staple, smoked or raw
+- **Legends and folklore:** A blindfish swimming upstream means the mountain is about to move.
+- **Connected entries:** [[05 > Deepfolk]]
+
+### Coldcrows `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Bird
+- **Appearance and size:** Big grey-backed crows
+- **Habitat:** Anywhere people die — cities, battlefields, the Drownlands
+- **Diet and behavior:** Carrion. They flock to the newly dead and lose interest once a body is cooled and the smell stops rising.
+- **Abilities / weaknesses:** Smell a warm corpse from miles away
+- **Danger level:** Low
+- **Intelligence:** Very clever
+- **Uses (hunting, taming, materials):** Wardens follow coldcrow flocks to uncooled bodies — a flock circling a house means someone is hiding their dead.
+- **Legends and folklore:** "A coldcrow on the roof means someone inside is still warm."
+- **Connected entries:** [[07 > Wardens of the Cold]], [[06 > The Cold Rites]]
+
+### Vent Lizards `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Lizard
+- **Appearance and size:** Black, hand-long lizards with grey, crusted scales
+- **Habitat:** The hot vents of the Ashward [[03 > The Ashward]]
+- **Diet and behavior:** Insects drawn to the warmth
+- **Abilities / weaknesses:** Bask on rock too hot to touch. Die within hours in the cold.
+- **Danger level:** None
+- **Intelligence:** Animal
+- **Uses (hunting, taming, materials):** Ashkin children keep them as pets; dried skins are luck charms.
+- **Legends and folklore:** A vent lizard leaving its vent means the volcano is waking.
+- **Connected entries:** [[05 > Ashkin]]
+
 ## Domesticated Animals and Mounts
 
 ### Pale Elk `[CANON]`
@@ -154,9 +202,23 @@
 - **Uses (food, medicine, poison, magic):** Ground into flour for Tidekin bread; woven into roofs
 - **Rarity:** Common
 
+### Pale Lichen `[CANON]`
+- **Appearance:** A grey-green crust on rock and wind-scoured ground
+- **Where it grows:** The Pale [[03 > The Pale]]
+- **Uses (food, medicine, poison, magic):** The Pale elk's main food; boiled into a bitter famine soup in bad winters
+- **Rarity:** Common
+
+### Widow's Lace `[CANON]`
+- **Appearance:** A small white marsh flower that opens only when the Widow's Tide floods the flats at night
+- **Where it grows:** The tidal flats of the Drownlands [[03 > The Drownlands]]
+- **Uses (food, medicine, poison, magic):** Worn on the Widow's Night; Mirage-workers chew its bitter root to sharpen their focus
+- **Rarity:** Rare
+
 ## Ecosystems and Food Chains
 - **Greyroot:** Birches and cherries above; the Mycel under everything, eating whatever dies.
-- **The Sink:** Fog, lichen, blind insects, Sink crawlers, and whatever falls in.
+- **The Sink:** Fog, lichen, blind insects, Sink crawlers, Seam moths, and whatever falls in.
+- **The Pale and the Rimewater:** Pale lichen, Pale elk, seals, and Rimewhales at the ice edge.
+- **Under the Spine:** Blindfish and cave shrimp in the dark rivers, eaten by the Deepfolk.
 - **The Drownlands:** Saltreed, shellfish, fish, wailers, and sea birds — and the fever in the standing water.
 - **The Ashward:** Ember moss, lizards, and ashhounds scavenging the vents.
 

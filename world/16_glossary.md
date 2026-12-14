@@ -15,6 +15,7 @@
 - **A Note Under Tomas Reed's Door** — term — Note in pencil on the back of a broker's receipt — 19 — _also heard as: —_
 - **The Age of Crowns** — event/era — The founding of Varrow, the Swallowing of Old Varrow, the Tide Wars, the War of Ash, the Cold Law — 12 — _also heard as: —_
 - **Aldric Varrow III** — person/being — King of Varrow — 08 — _also heard as: —_
+- **Ambrose Fell** — person/being — Master of the King's Listeners, Varrow's spies, and a licensed Mirage-worker  — 08 — _also heard as: —_
 - **The Ancients** — person/being — Deities of unfathomable purpose who created the world — 08 — _also heard as: —_
 - **Ancients, the** — out-of-world label — Hunter's name for the gods; never used in-world — 01 — _also heard as: —_
 - **Anselm the Unlucky** — person/being — The first recorded Hazard master — 08 — _also heard as: —_
@@ -26,6 +27,7 @@
 - **Ashsteel** — item/material — Dark steel smelted with volcanic minerals; strong and slow to rust — 11 — _also heard as: —_
 - **Ashtongue** — culture/religion/language — The Ashkin — 06 — _also heard as: —_
 - **The Ashward** — region/feature — A chain of volcanic islands south of Ossland, across the Hollow Sea — 03 — _also heard as: —_
+- **Asta Ninewinters** — person/being — Eldest of the clan-chiefs at the Moot of the Pale Holds, and the voice that keeps turning down Varrow's… — 08 — _also heard as: —_
 - **AV** — calendar — years After Varric's crowning — 12 — _also heard as: —_
 
 ## B
@@ -33,6 +35,7 @@
 - **Being** — concept — the in-world word for the gods Hunter calls the Ancients — 08 — _also heard as: —_
 - **The Black Tongue** — item/material — Relic — a living liquid — 11 — _also heard as: —_
 - **Blight** — person/being — Being of sickness and small life; holds up the tiny living things — germs, molds, and rot — that break the… — 08 — _also heard as: —_
+- **Blindfish** — creature/plant — Cave fish — 09 — _also heard as: —_
 - **Bloodbirch** — creature/plant — White birch that bleeds red sap when cut — 09 — _also heard as: —_
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
 - **The Blossom Sisters** — faction — Healing order of Merci — 07 — _also heard as: —_
@@ -48,13 +51,16 @@
 - **The Cold Rites** — culture/religion/language — Almost everyone in realms that signed the Cold Accord — 06 — _also heard as: —_
 - **The Coldbox** — power/magic/invention — A tempered box that pulls heat out of whatever is inside it — food, medicine, or a corpse — 10 — _also heard as: —_
 - **Coldcall** — power/magic/invention — Pulls the heat out of a body or object until it frosts over. The Wardens' standard way of making a corpse… — 10 — _also heard as: —_
+- **Coldcrows** — creature/plant — Bird — 09 — _also heard as: —_
 - **The Coldhouse** — place — Fortress — 04 — _also heard as: —_
 - **Corin Kessel** — person/being — Heir of House Kessel and owner of most of Varrow's engine foundries; wants the throne — 08 — _also heard as: —_
 - **The Crossroads of Seven Ruins** — place — Ruined crossroads shrine — 04 — _also heard as: —_
 
 ## D
+- **Dace Mallory** — person/being — Chair of the Relic Brokers' board, and the only founding member still alive  — 08 — _also heard as: —_
 - **The Debt Roll** — power/magic/invention — Makes one unlikely thing happen right now — a missed shot, a held rope — 10 — _also heard as: —_
 - **The Deep Clans** — faction — Underground clan alliance — 07 — _also heard as: —_
+- **The Deep Roads** — region/feature — Tunnel network — 03 — _also heard as: —_
 - **Deepcant** — culture/religion/language — The Deepfolk — 06 — _also heard as: —_
 - **Deepfolk** — people — Human lineage adapted to life underground — 05 — _also heard as: —_
 - **Deepfolk Culture** — culture/religion/language — The Deepfolk of the Spine and the Sink — 06 — _also heard as: —_
@@ -68,6 +74,7 @@
 
 ## E
 - **Ebb** — person/being — Being of time, memory, and endings; holds up the flow of time — 08 — _also heard as: —_
+- **The Eldest Still** — person/being — Head of the Quiet — whoever has gone deepest into the Vigil and come back. The current one gave up her… — 08 — _also heard as: —_
 - **The Ember Answer** — term — Pamphlet, printed with no name on it — 19 — _also heard as: —_
 - **Ember Moss** — creature/plant — Orange moss that feels warm to the touch — 09 — _also heard as: —_
 - **The Engine Age** — event/era — The Thace Engine, the Engine Race, the Lastlight relic rush, the Greywater Fever — 12 — _also heard as: —_
@@ -77,12 +84,14 @@
 - **The Fifth Seat** — faction — Heretic society — 07 — _also heard as: —_
 - **The Firelock** — power/magic/invention — A black-powder gun fired by a spark — 10 — _also heard as: —_
 - **The First Engine** — event/era — 12 Ember, 1290 AV — 12 — _also heard as: —_
+- **The Founding of the Lantern College** — event/era — 600 AV — 12 — _also heard as: —_
 - **The Founding of Varrow** — event/era — 1 Frostwake, year 0 — 12 — _also heard as: —_
 - **From the Book of Four Debts** — term — Scripture — sayings about what each being takes — 19 — _also heard as: —_
 - **Frosthold** — place — Fortress-town — 04 — _also heard as: —_
 
 ## G
 - **The Gallows Field** — place — Battlefield shrine — 04 — _also heard as: —_
+- **Garrick Hale** — person/being — Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn  — 08 — _also heard as: —_
 - **Grafting** — power/magic/invention — Regrows lost flesh — even a finger — by growing it out of the patient's own body — 10 — _also heard as: —_
 - **Gravecap** — creature/plant — Pale grey mushrooms that grow on corpses — 09 — _also heard as: —_
 - **Greybacks** — creature/plant — Draft oxen — 09 — _also heard as: —_
@@ -99,6 +108,7 @@
 - **The Held Breath** — faction — Penitent order of Dread — 07 — _also heard as: —_
 - **Hesper Coldwell** — person/being — Commander of the Wardens of the Cold — 08 — _also heard as: —_
 - **Hesper Coldwell's Field Book** — term — Warden's field book — 19 — _also heard as: —_
+- **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
 - **Hollowborn** — people — Human lineage changed by generations of living near ichor — 05 — _also heard as: —_
 - **Hollowborn Culture** — culture/religion/language — Hollowborn families — 06 — _also heard as: —_
 - **The Hot Wells** — place — Natural reactor ground — 04 — _also heard as: —_
@@ -114,6 +124,7 @@
 ## I
 - **Ichor** — realm/concept — The leftover power of the beings' making. Like the beings, it sits outside physics — the only thing in the… — 02 — _also heard as: Icor, Iker_
 - **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
+- **Ione Varga** — person/being — A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember… — 08 — _also heard as: —_
 - **The Ironguard** — faction — Royal army — 07 — _also heard as: —_
 
 ## K
@@ -121,12 +132,14 @@
 - **Kiln** — person/being — Being of binding, the forge, and the hearts of stars; holds up the force that binds the centers of atoms,… — 08 — _also heard as: Kill_
 - **Kin** — person/being — Being of blood, inheritance, and oaths; holds up inheritance — how parents pass themselves into children… — 08 — _also heard as: —_
 - **Kingdom of Varrow** — faction — Kingdom — 07 — _also heard as: —_
+- **Kretmouth** — place — Mining and guard town — 04 — _also heard as: —_
 
 ## L
 - **Lantern College** — faction — School and guild of magic — 07 — _also heard as: —_
 - **Lastlight** — place — Boomtown — 04 — _also heard as: —_
 - **The Lastlight Relic Rush** — situation — A collapse exposed a new Seam in the Sink's walls full of leavings, and thousands have come to dig.… — 14 — _also heard as: —_
 - **Leavings** — item/material — Anything soaked in ichor so deeply it has changed — black ichor-glass, warm crystal, fused metal, the… — 11 — _also heard as: —_
+- **The Ledger–Ember Split** — event/era — 1201 AV — 12 — _also heard as: —_
 - **The Long Dark** — event/era — The first peoples, the first worship, the Tidekin and Ashkin finding their homes — 12 — _also heard as: —_
 - **Lull** — person/being — Being of sleep and dreams; holds up the Dreaming, where minds go when bodies sleep, and the reason every… — 08 — _also heard as: Lol_
 - **Lullweed** — creature/plant — A soft blue-grey herb with heavy, drooping flowers — 09 — _also heard as: —_
@@ -141,6 +154,7 @@
 - **Maw** — person/being — Being of weight, falling, and hunger; holds up gravity — the pull of every piece of matter on every other — 08 — _also heard as: —_
 - **Merci** — person/being — Being of forgiveness, love, and hope — 08 — _also heard as: Mercy_
 - **Mirage** — power/magic/invention — Works on perception: illusions, turning unseen, false sounds and feelings — and seeing through other… — 10 — _also heard as: —_
+- **Mirren Cole** — person/being — The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk… — 08 — _also heard as: —_
 - **Mother Cindral** — person/being — Leader of the Warm Hand — 08 — _also heard as: —_
 - **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
 
@@ -150,6 +164,7 @@
 ## O
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
 - **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
+- **Oren Vass** — person/being — First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth… — 08 — _also heard as: —_
 - **Orlen Thace** — person/being — Head of the Lantern College and inventor of the Thace Engine — 08 — _also heard as: —_
 
 ## P
@@ -157,6 +172,7 @@
 - **Pale Culture** — culture/religion/language — The clans of the Pale — 06 — _also heard as: —_
 - **Pale Elk** — creature/plant — Mount and herd animal — 09 — _also heard as: —_
 - **The Pale Holds** — faction — Clan confederation — 07 — _also heard as: —_
+- **Pale Lichen** — creature/plant — A grey-green crust on rock and wind-scoured ground — 09 — _also heard as: —_
 - **Pall** — power/magic/invention — Necromancy. Raises and drives the dead, binds remains together, and draws the last strength out of the dying — 10 — _also heard as: —_
 - **Pell Grubb** — person/being — Body-snatcher who sells warm corpses to the Warm Hand — 08 — _also heard as: —_
 - **Princess Maren Varrow** — person/being — The king's only heir, 19, a gifted Tether caster who bonds with her guards — 08 — _also heard as: —_
@@ -170,16 +186,24 @@
 - **Reach** — person/being — Being of distance, space, and separation; holds up space itself — 08 — _also heard as: —_
 - **Relic Brokers of Lastlight** — faction — Trading company — 07 — _also heard as: —_
 - **Relics of the Ancients** — item/material — Ungodly tools and special relics from the gods — 11 — _also heard as: —_
+- **The Rime Wall** — region/feature — Ridge — 03 — _also heard as: —_
+- **Rimegate** — place — Border fort — 04 — _also heard as: —_
+- **The Rimewater** — region/feature — Frozen sea — 03 — _also heard as: —_
+- **Rimewhales** — creature/plant — Whale — 09 — _also heard as: —_
+- **Rowan Lamplighter** — person/being — A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern… — 08 — _also heard as: —_
 
 ## S
 - **Sable Wren** — person/being — Relic guide in Lastlight; one of the chosen — 08 — _also heard as: —_
 - **Saltmere** — place — City on stilts; seat of the Tide Courts — 04 — _also heard as: —_
+- **The Saltmere Flood** — event/era — The Widow's Night, 1009 AV — 12 — _also heard as: —_
 - **Saltreed** — creature/plant — Tall grey-green reeds with salty stems — 09 — _also heard as: —_
 - **The Scorch Line** — region/feature — Landmark — 03 — _also heard as: —_
 - **Seam Moths** — creature/plant — Insect — 09 — _also heard as: —_
 - **Seamrot** — creature/plant — Sickness from too long near ichor or the Hot Wells: hair falls out, gums bleed, and the skin blisters and… — 09 — _also heard as: —_
 - **The Seams** — region/feature — Lines of ichor — 03 — _also heard as: —_
 - **Seamstone** — item/material — Rock soaked in ichor; faintly warm, and it hums when a relic is near — 11 — _also heard as: —_
+- **The Shrine of Five Seats** — place — Ruined shrine — 04 — _also heard as: —_
+- **The Silent Stair** — place — Monastery — 04 — _also heard as: —_
 - **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_
 - **Sink Crawlers** — creature/plant — Giant cave arthropod — 09 — _also heard as: —_
 - **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
@@ -194,11 +218,13 @@
 
 ## T
 - **Temper** — power/magic/invention — Puts will and energy into objects — enchanted tools and armor, and stores of energy others can draw on… — 10 — _also heard as: —_
+- **Teshka the Unbent** — person/being — Speaker of the nine forge-masters of the Ash Concord and master of the Glassworks, where the stolen Thace… — 08 — _also heard as: —_
 - **Testimony of the Faceless** — term — Spoken testimony, written down by a Fifth Seat cell — 19 — _also heard as: —_
 - **Tether** — power/magic/invention — Links two or more willing people so they share strength, feel each other's pain and emotions, and can… — 10 — _also heard as: Teather_
 - **The Thace Engine** — power/magic/invention — Turns energy stored in tempered stillglass into steady motion — the first engine that runs on magic… — 10 — _also heard as: —_
 - **The Thirteenth Stone** — term — Children's skipping rhyme — 19 — _also heard as: —_
 - **The Tide Courts** — faction — Elected council of sea clans — 07 — _also heard as: —_
+- **The Tide Wars** — event/era — 902 – 915 AV — 12 — _also heard as: —_
 - **The Tide-Queen's Letter** — term — Private letter, unsigned — 19 — _also heard as: —_
 - **Tidekin** — people — Human lineage adapted to the sea — 05 — _also heard as: —_
 - **Tidekin Culture** — culture/religion/language — The Tidekin of the Drownlands — 06 — _also heard as: —_
@@ -219,6 +245,9 @@
 - **Varric Culture** — culture/religion/language — Humans of the Kingdom of Varrow — 06 — _also heard as: —_
 - **Varric the Founder** — person/being — First king of Varrow, crowned in year 0 of the calendar — 08 — _also heard as: —_
 - **The Vell** — region/feature — River — 03 — _also heard as: —_
+- **Vellmouth** — place — Port town — 04 — _also heard as: —_
+- **Vent Lizards** — creature/plant — Lizard — 09 — _also heard as: —_
+- **Vessa Thorne** — person/being — Guild-Mistress of the Tithers' Guild, called the Scarred Mother. She moves the king's heart pain into… — 08 — _also heard as: —_
 - **Vigil** — power/magic/invention — Quiets the self until it nearly merges with everything. Gives glimpses of possible futures and far places,… — 10 — _also heard as: —_
 
 ## W
@@ -233,6 +262,8 @@
 - **The Warm Hand Rising** — situation — The Warm Hand is raising fever victims as husks faster than the Wardens can stop them — 14 — _also heard as: —_
 - **Warm Raising** — power/magic/invention — Raises a freshly dead body as a husk that obeys simple commands — 10 — _also heard as: —_
 - **The Weeping Grove** — place — Sacred grove — 04 — _also heard as: —_
+- **The Western Deep** — region/feature — Ocean — 03 — _also heard as: —_
+- **Widow's Lace** — creature/plant — A small white marsh flower that opens only when the Widow's Tide floods the flats at night — 09 — _also heard as: —_
 - **The Widow's Tides** — region/feature — Tidal event — 03 — _also heard as: —_
 - **Wither** — power/magic/invention — Speeds decay: rusts metal, rots flesh, crumbles stone, spoils food, ages anything it touches — 10 — _also heard as: —_
 - **Worship of the Ancients** — culture/religion/language — Some people; not everyone worships. Dread's followers are soldiers, executioners, and the chronically ill;… — 06 — _also heard as: —_

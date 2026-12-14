@@ -92,7 +92,7 @@ _What people believe, true or not._
 - Someone in Varrow has been carrying Vail's Tooth for twenty years. (Unknown.)
 - The faceless of the Fifth Seat have spoken with gods no temple knows. (True.)
 - Old Brann of Karrow Deep was clan-father when the Tide Wars began. (True — he bears the Heartstone Key.)
-- The king is already dead, and a Mirage-worker hides it. (False.)
+- The king is already dead, and a Mirage-worker hides it. (False — the king's own spymaster, Ambrose Fell, started it to see who would move.)
 - Someone in Lastlight has seen Luxna and kept their eyes. (True.)
 - The Drownlands are sinking faster because the sea is hungry. (True, in a way — it's Undertow.)
 

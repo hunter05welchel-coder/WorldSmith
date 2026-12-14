@@ -65,11 +65,18 @@ public class MainActivity extends Activity {
         web.loadUrl("file:///android_asset/index.html");
     }
 
+    /** Back goes back inside the app (closes a sheet, then the previous screen); on the home screen it leaves. */
     @Override
     public void onBackPressed() {
-        web.evaluateJavascript("window.__back ? window.__back() : false", r -> {
-            if (!"true".equals(r)) finish();
+        web.evaluateJavascript("(window.__back&&window.__back())?1:0", v -> {
+            if (!"1".equals(v)) moveTaskToBack(true);
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.evaluateJavascript("window.__resume&&window.__resume()", null);
     }
 
     private void openUrl(String url) {

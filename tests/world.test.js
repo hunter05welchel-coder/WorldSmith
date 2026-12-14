@@ -69,9 +69,28 @@ ok(filled['Alive / dead / unknown'] === 'Alive' && filled['Secrets'] === '—', 
 ok(W.resolveLink(files, '08 > Dread').entry.name === 'Dread', 'link to entry');
 ok(W.resolveLink(files, '10 > 1. Pall').entry, 'link to numbered entry');
 ok(W.search(files, 'wendigo').length > 0, 'search finds field text');
-console.log('world logic: ' + n + ' checks passed');
+
+// Every section of every file: opening the text editor and saving without changes leaves the file exactly as it was,
+// and adding an entry with the section's first kind lands in that section without disturbing anything else.
+files.filter(d => !d.path.includes('reference/')).forEach(d => {
+  const text = d.lines.join('\n');
+  d.sections.forEach(sec => {
+    ok(W.setSectionBody(text, d.path, sec.title, W.sectionBody(d, sec)) === text, 'unchanged save keeps ' + d.num + ' > ' + sec.title);
+    const kinds = W.templatesFor(d, sec);
+    if (!kinds.length || /template/i.test(sec.title) || ['15', '16'].includes(d.num)) return;
+    const labels = W.templateLabels(kinds[0]);
+    const vals = W.autofill(files, d, Object.fromEntries(labels.map(l => [l, ''])), Math.random, sec.title);
+    const after = W.parse(d.path, W.addEntry(text, d.path, sec.title, 'Zz Test', 'DRAFT', labels.map(l => ({ label: l, value: vals[l] }))));
+    const added = W.entries(after).find(e => e.name === 'Zz Test');
+    ok(added && added.section.title === sec.title && added.fields.length === labels.length, 'add to ' + d.num + ' > ' + sec.title);
+    ok(W.entries(after).length === W.entries(d).length + 1, 'nothing else lost in ' + d.num + ' > ' + sec.title);
+  });
+});
+const rl = W.applyOp('see [[08 > Dread]] and [[08 > Dread]], not [[10 > Dread]]', { type: 'relink', num: '08', from: 'Dread', to: 'The Dread' });
+ok(rl === 'see [[08 > The Dread]] and [[08 > The Dread]], not [[10 > Dread]]', 'rename updates links');
 
 // Links that point nowhere are reported (not a failure: Hunter's edits shouldn't break the app build).
 const broken = new Set();
 files.forEach(d => d.lines.forEach(l => { for (const m of l.matchAll(/\[\[(.+?)\]\]/g)) if (!W.resolveLink(files, m[1])) broken.add(d.num + ': ' + m[1]); }));
 if (broken.size) console.warn('Links that point nowhere:\n  ' + [...broken].join('\n  '));
+console.log('world logic: ' + n + ' checks passed');

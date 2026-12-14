@@ -57,6 +57,7 @@ input.t:focus,textarea.t:focus,select.t:focus{border-color:var(--blood)}
 .hint{font-size:12px;color:#7b6f64;margin-top:3px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;max-width:90%}
+.bar.sticky{position:sticky;bottom:0;background:var(--ink);margin:12px -14px 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .fab{position:fixed;right:18px;bottom:22px;width:56px;height:56px;border-radius:28px;background:var(--blood);color:#fff;border:0;font-size:30px;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:6}
 .dot{width:8px;height:8px;border-radius:4px;background:var(--ok);flex:none}.dot.busy{background:var(--gold)}.dot.off{background:#6c6158}.dot.err{background:var(--blood2)}
 .premise{font-family:Georgia,serif;color:#cfc5b8;font-size:15.5px;margin:6px 0 2px}
@@ -178,12 +179,13 @@ async function sync(quiet) {
     await Promise.all([checkReview(), checkUpdate()]);
     if (!quiet) toast('Up to date');
   } catch (e) { S.error = e.message || String(e); if (!quiet) toast(S.error); }
-  S.syncing = false; rebuild(); dot(); render();
+  S.syncing = false; rebuild(); dot(); refresh();
   if (S.again) { S.again = false; sync(true); }
 }
 
-function change(op, summary) {
-  S.queue.push({ op, summary, at: Date.now() }); saveQueue(); rebuild(); render();
+function change(op, summary, noRender) {
+  S.queue.push({ op, summary, at: Date.now() }); saveQueue(); rebuild();
+  if (!noRender) { const y = window.scrollY; render(); window.scrollTo(0, y); }
   sync(true);
 }
 
@@ -193,11 +195,29 @@ const $ = s => document.querySelector(s);
 const enc = encodeURIComponent, dec = decodeURIComponent;
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 function dot() { const d = $('#dot'); d.className = 'dot ' + (S.syncing ? 'busy' : S.error ? 'err' : !S.token ? 'off' : ''); d.title = S.error || ''; }
-function go(h) { location.hash = h; }
+const NAV = { cur: '/', stack: [] };
+function go(h, replace) {
+  h = String(h).replace(/^#/, '') || '/';
+  if (!replace && h !== NAV.cur) NAV.stack.push({ r: NAV.cur, y: window.scrollY });
+  NAV.cur = h; closeSheet(); render(); window.scrollTo(0, 0);
+}
+function back() {
+  if ($('#sheet')) { closeSheet(); return true; }
+  if (NAV.stack.length) { const p = NAV.stack.pop(); NAV.cur = p.r; render(); window.scrollTo(0, p.y); return true; }
+  if (NAV.cur !== '/') { NAV.cur = '/'; render(); window.scrollTo(0, 0); return true; }
+  return false;
+}
+const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
+/* Redraw after a sync without losing what's on screen: never under an open form, sheet or keyboard. */
+function refresh() {
+  if ($('#sheet') || typing() || /^\/(add|edit|raw|settings)\//.test(NAV.cur + '/')) return;
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
 
 function inline(s) {
   return esc(s)
-    .replace(/\[\[(.+?)\]\]/g, (m, t) => `<a class="lk" data-link="${esc(t)}">${esc(t.split('>').pop().trim())}</a>`)
+    // the text is already escaped here, so "08 > Dread" arrives as "08 &gt; Dread"
+    .replace(/\[\[(.+?)\]\]/g, (m, t) => `<a class="lk" data-link="${t}">${t.split('&gt;').pop().trim()}</a>`)
     .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" data-ext="1">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])_(.+?)_(?=[\s.,;:)]|$)/g, '$1<i>$2</i>')
     .replace(/`\[(\w+)\]`/g, '<span class="chip $1">$1</span>').replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -236,17 +256,18 @@ function vHome() {
   $('#title').textContent = 'Worldsmith';
   const files = S.docs.filter(d => !d.path.includes('reference/')), refs = S.docs.filter(d => d.path.includes('reference/'));
   let h = `<h1>${esc(worldName())}</h1><div class="premise">${esc(premise())}</div>`;
-  h += `<div style="margin-top:12px"><input class="search" id="q" type="search" enterkeyhint="search" placeholder="Search everything…" autocomplete="off"></div>`;
-  if (!S.token) h += `<div class="banner gold"><div class="b"><b>Connect to GitHub</b><br><span class="small muted">Add your token once so Worldsmith can read and save the world.</span></div><button class="btn s" onclick="go('#/settings')">Set up</button></div>`;
+  h += `<form id="qf" style="margin-top:12px"><input class="search" id="q" type="search" enterkeyhint="search" placeholder="Search everything…" autocomplete="off"></form>`;
+  if (!S.token) h += `<div class="banner gold"><div class="b"><b>Connect to GitHub</b><br><span class="small muted">Add your token once so Worldsmith can read and save the world.</span></div><button class="btn s" onclick="go('/settings')">Set up</button></div>`;
   if (S.update) h += `<div class="banner gold"><div class="b"><b>Worldsmith ${esc(S.update.v)} is out</b><br><span class="small muted">Download it from GitHub to update.</span></div><button class="btn s" onclick="N.openUrl('${esc(S.update.url)}')">Get it</button></div>`;
+  if (S.error && !S.queue.length && S.token) h += `<div class="banner red"><div class="b"><b>Couldn't sync</b><br><span class="small">${esc(S.error)}</span></div><button class="btn s g" onclick="sync()">Retry</button></div>`;
   if (S.queue.length) h += `<div class="banner red"><div class="b">${S.queue.length} change${S.queue.length > 1 ? 's' : ''} waiting to upload${S.error ? ' — ' + esc(S.error) : ''}</div><button class="btn s g" onclick="sync()">Retry</button></div>`;
-  if (S.unreviewed.length) h += `<div class="banner"><div class="b">${S.unreviewed.length} change${S.unreviewed.length > 1 ? 's' : ''} Claude hasn't reviewed yet</div><button class="btn s g" onclick="go('#/changes')">See</button></div>`;
+  if (S.unreviewed.length) h += `<div class="banner"><div class="b">${S.unreviewed.length} change${S.unreviewed.length > 1 ? 's' : ''} Claude hasn't reviewed yet</div><button class="btn s g" onclick="go('/changes')">See</button></div>`;
   if (!S.docs.length) h += `<p class="muted">${S.token ? 'Loading the world…' : 'Nothing here yet.'}</p>`;
   h += '<div class="grid">' + files.map(d => `<a class="tile" href="#/f/${enc(d.path)}"><span class="n">${esc(d.num)}</span><span class="nm">${esc(d.title)}</span><span class="c">${World.entries(d).length || ''} ${World.entries(d).length ? 'entries' : ''}</span></a>`).join('') + '</div>';
   if (refs.length) h += '<h2>Reference</h2>' + refs.map(d => `<a class="row" href="#/f/${enc(d.path)}"><div class="b"><div class="nm">${esc(d.title)}</div></div></a>`).join('');
   h += `<p class="small muted" style="margin-top:20px">${S.lastSync ? 'Last synced ' + new Date(S.lastSync).toLocaleString() : ''}</p>`;
   $('#view').innerHTML = h;
-  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) go('#/s/' + enc(e.target.value.trim())); });
+  $('#qf').onsubmit = e => { e.preventDefault(); const v = $('#q').value.trim(); $('#q').blur(); if (v) go('/s/' + enc(v)); };
 }
 
 function vFile(path) {
@@ -261,8 +282,8 @@ function vFile(path) {
     const introEnd = firstBlock.length ? Math.min(...firstBlock) : sec.end;
     const intro = d.lines.slice(sec.start + 1, introEnd).filter(l => !/^_.*_$/.test(l.trim()) && l.trim() !== '---');
     h += `<div class="sec"><div class="hd"><h2>${esc(sec.title)}</h2>` +
-      (canAdd ? `<button class="btn s g" onclick="go('#/add/${enc(d.path)}/${enc(sec.title)}')">+ Add</button>` : '') +
-      (ref || d.num === '16' ? '' : `<button class="ib" style="font-size:16px" aria-label="Edit text" onclick="go('#/raw/${enc(d.path)}/${enc(sec.title)}')">✎</button>`) + '</div>';
+      (canAdd ? `<button class="btn s g" onclick="go('/add/${enc(d.path)}/${enc(sec.title)}')">+ Add</button>` : '') +
+      (ref || d.num === '16' ? '' : `<button class="ib" style="font-size:16px" aria-label="Edit text" onclick="go('/raw/${enc(d.path)}/${enc(sec.title)}')">✎</button>`) + '</div>';
     if (intro.some(l => l.trim())) h += md(intro.join('\n'));
     h += sec.entries.map(e => `<a class="row" href="${entryHref(d, e)}"><div class="b"><div class="nm">${esc(e.name)}</div><div class="sum">${esc(summary(e))}</div></div><span class="chip ${e.status}">${e.status}</span></a>`).join('');
     if (!sec.entries.length && sec.templates.length) {
@@ -281,7 +302,7 @@ function vEntry(path, name) {
   const mentions = World.search(S.docs, e.name.replace(/\s*\(.*\)$/, '')).filter(r => r.entry !== e && r.field).slice(0, 12);
   let h = `<div class="crumb">${esc(d.title)} › ${esc(e.section.title)}</div><div style="display:flex;align-items:center;gap:10px"><h1 style="flex:1">${esc(e.name)}</h1><span class="chip ${e.status}">${e.status}</span></div>`;
   h += e.fields.map((f, i) => `<div class="field" onclick="editField(${i})"><div class="l"><span>${esc(f.label)}</span><span>✎</span></div><div class="v ${f.value === '—' || !f.value ? 'empty' : ''}">${f.value === '—' || !f.value ? 'Not filled in yet' : md(f.value)}</div></div>`).join('');
-  h += `<div class="bar"><button class="btn g s" onclick="go('#/edit/${enc(d.path)}/${enc(e.name)}')">Edit all</button><button class="btn g s" onclick="addField()">+ Field</button><button class="btn g s" onclick="statusSheet()">Status</button><button class="btn g s" onclick="renameEntry()">Rename</button>${e.status !== 'RETIRED' ? '<button class="btn g s" onclick="retire()">Retire</button>' : ''}</div>`;
+  h += `<div class="bar"><button class="btn g s" onclick="go('/edit/${enc(d.path)}/${enc(e.name)}')">Edit all</button><button class="btn g s" onclick="addField()">+ Field</button><button class="btn g s" onclick="statusSheet()">Status</button><button class="btn g s" onclick="renameEntry()">Rename</button>${e.status !== 'RETIRED' ? '<button class="btn g s" onclick="retire()">Retire</button>' : ''}</div>`;
   if (mentions.length) h += '<h3>Mentioned in</h3>' + mentions.map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}"><div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.field.label)}</div></div></a>`).join('');
   $('#view').innerHTML = h;
   window.editField = i => fieldSheet(d, e, e.fields[i].label, e.fields[i].value);
@@ -290,8 +311,13 @@ function vEntry(path, name) {
   window.setSt = s => change({ type: 'status', path: d.path, entry: e.name, status: s }, `${e.name} set to ${s}`);
   window.renameEntry = () => ask('Rename', 'New name', e.name).then(n => {
     if (!n || n === e.name) return;
-    change({ type: 'rename', path: d.path, entry: e.name, name: n }, `renamed ${e.name} to ${n}`);
-    location.replace(entryHref(d, { name: n }));
+    if (World.entries(d).some(x => x.name.toLowerCase() === n.toLowerCase())) return toast('That name is already used here');
+    change({ type: 'rename', path: d.path, entry: e.name, name: n }, `renamed ${e.name} to ${n}`, true);
+    // Keep every [[link]] to it working: update links in every file that has one.
+    const link = '[[' + d.num + ' > ' + e.name + ']]';
+    S.docs.filter(x => x.lines.join('\n').includes(link)).forEach(x =>
+      change({ type: 'relink', path: x.path, num: d.num, from: e.name, to: n }, `updated links to ${n} in ${x.title}`, true));
+    go(entryHref(d, { name: n }), true);
   });
   window.retire = () => {
     ask('Retire ' + e.name, 'Why it\'s no longer true (it stays in the files for history, never deleted)', '', true).then(why => {
@@ -305,16 +331,17 @@ function vEntry(path, name) {
 function inputFor(d, label, value, id) {
   const p = World.presets(S.docs, d, label), v = value === '—' ? '' : value || '';
   const dl = p.list.length ? `<datalist id="dl${id}">${p.list.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : '';
-  const long = !p.list.length || /\n/.test(v) || v.length > 60;
-  const el = long ? `<textarea class="t" id="${id}" rows="${Math.min(8, Math.max(2, Math.ceil(v.length / 38)))}">${esc(v)}</textarea>`
+  // pick-one lists get a single line; anything that could run long gets a box that grows as you type
+  const long = !p.list.length || /\n/.test(v) || v.length > (p.fixed ? 60 : 30);
+  const el = long ? `<textarea class="t grow" id="${id}" rows="1">${esc(v)}</textarea>`
     : `<input class="t" id="${id}" value="${esc(v)}" ${p.list.length ? `list="dl${id}"` : ''} autocomplete="off">`;
-  const hint = p.fixed ? 'Pick one or type your own. Left blank, one is picked for you.' : p.list.length ? 'Suggestions as you type.' : /^age/i.test(label) ? 'Left blank, an age and birth date are picked for you.' : '';
+  const hint = p.fixed ? 'Pick one or type your own. Left blank, one is picked for you.' : p.list.length && !long ? 'Suggestions as you type.' : /^age/i.test(label) ? 'Left blank, an age and birth date are picked for you.' : '';
   return el + dl + (hint ? `<div class="hint">${hint}</div>` : '');
 }
 
 function fieldSheet(d, e, label, value) {
   sheet(`<h3>${esc(e.name)}</h3><label class="f">${esc(label)}</label>${inputFor(d, label, value, 'fv')}<div class="bar"><button class="btn" id="ok">Save</button><button class="btn g" onclick="closeSheet()">Cancel</button></div>`);
-  setTimeout(() => $('#fv').focus(), 50);
+  setTimeout(() => { const f = $('#fv'); if (f) f.focus(); }, 50);
   $('#ok').onclick = () => {
     let v = $('#fv').value;
     if (!v.trim()) v = World.autofill(S.docs, d, Object.assign(Object.fromEntries(e.fields.map(f => [f.label, f.value])), { [label]: '' }), null, e.section.title)[label];
@@ -335,39 +362,39 @@ function vForm(path, secTitle, entryName) {
   if (!editing && tpls.length > 1) h += `<label class="f">Kind</label><select class="t" id="tpl">${tpls.map((t, i) => `<option value="${i}" ${i === ti ? 'selected' : ''}>${esc(t.name.replace(/[\[\]]/g, '').replace(/ Name$/, ''))} (${t.fields.length} fields)</option>`).join('')}</select>`;
   if (!editing) h += `<label class="f">Name</label><input class="t" id="nm" autocomplete="off"><label class="f">Status</label><select class="t" id="st">${World.STATUSES.map(s => `<option>${s}</option>`).join('')}</select>`;
   h += labels.map((l, i) => `<label class="f">${esc(l)}</label>${inputFor(d, l, editing ? World.field(editing, l) : '', 'x' + i)}`).join('');
-  h += `<p class="hint">Blank fields are filled for you where there's a list to pick from. The rest stay blank for Claude to fill in when you ask for a review.</p><div class="bar"><button class="btn" id="save">${editing ? 'Save changes' : 'Add'}</button><button class="btn g" onclick="history.back()">Cancel</button></div>`;
+  h += `<p class="hint">Blank fields are filled for you where there's a list to pick from. The rest stay blank for Claude to fill in when you ask for a review.</p><div class="bar sticky"><button class="btn" id="save">${editing ? 'Save changes' : 'Add'}</button><button class="btn g" onclick="back()">Cancel</button></div>`;
   $('#view').innerHTML = h;
   if ($('#tpl')) $('#tpl').onchange = ev => { N.setPref('tpl_' + d.num + '_' + sec.title, ev.target.value); vForm(path, secTitle); };
   $('#save').onclick = () => {
     const vals = {}; labels.forEach((l, i) => vals[l] = $('#x' + i).value);
     if (editing) {
       const changed = labels.filter(l => (vals[l].trim() || '—') !== (World.field(editing, l) || '—'));
-      if (!changed.length) return history.back();
+      if (!changed.length) return back();
       const filled = World.autofill(S.docs, d, vals, null, sec.title);
       change({ type: 'fields', path: d.path, entry: editing.name, fields: changed.map(l => ({ label: l, value: filled[l] })) }, `edited ${editing.name} (${changed.length} field${changed.length > 1 ? 's' : ''})`);
-      return history.back();
+      return back();
     }
     const name = $('#nm').value.trim(); if (!name) { toast('Give it a name first'); return; }
     if (World.entries(d).some(x => x.name.toLowerCase() === name.toLowerCase())) { toast('That name is already used here'); return; }
     const filled = World.autofill(S.docs, d, vals, null, sec.title);
     change({ type: 'add', path: d.path, section: sec.title, name, status: $('#st').value, fields: labels.map(l => ({ label: l, value: filled[l] })) }, `added ${name} to ${sec.title}`);
-    location.replace(entryHref(d, { name }));
+    go(entryHref(d, { name }), true);
   };
 }
 
 function vRaw(path, secTitle) {
   const d = doc(path), sec = d && d.sections.find(s => s.title === secTitle); if (!sec) return vHome();
   $('#title').textContent = 'Edit ' + sec.title;
-  $('#view').innerHTML = `<div class="crumb">${esc(d.title)}</div><h1>${esc(sec.title)}</h1><p class="small muted">The section exactly as it's written. Keep the <code>- **Field:** value</code> and <code>### Name \`[STATUS]\`</code> patterns so the app can read it.</p><textarea class="t" id="raw" style="min-height:60vh;font:13px/1.45 ui-monospace,monospace">${esc(World.sectionBody(d, sec))}</textarea><div class="bar"><button class="btn" id="save">Save</button><button class="btn g" onclick="history.back()">Cancel</button></div>`;
-  $('#save').onclick = () => { change({ type: 'section', path: d.path, section: sec.title, body: $('#raw').value }, `edited the ${sec.title} section of ${d.title}`); history.back(); };
+  $('#view').innerHTML = `<div class="crumb">${esc(d.title)}</div><h1>${esc(sec.title)}</h1><p class="small muted">The section exactly as it's written. Keep the <code>- **Field:** value</code> and <code>### Name \`[STATUS]\`</code> patterns so the app can read it.</p><textarea class="t" id="raw" style="min-height:60vh;font:13px/1.45 ui-monospace,monospace">${esc(World.sectionBody(d, sec))}</textarea><div class="bar sticky"><button class="btn" id="save">Save</button><button class="btn g" onclick="back()">Cancel</button></div>`;
+  $('#save').onclick = () => { change({ type: 'section', path: d.path, section: sec.title, body: $('#raw').value }, `edited the ${sec.title} section of ${d.title}`); back(); };
 }
 
 function vSearch(q) {
   $('#title').textContent = 'Search';
   const res = World.search(S.docs, q);
-  $('#view').innerHTML = `<input class="search" id="q" value="${esc(q)}" autocomplete="off"><p class="small muted">${res.length} found</p>` +
+  $('#view').innerHTML = `<form id="qf"><input class="search" id="q" type="search" enterkeyhint="search" value="${esc(q)}" autocomplete="off"></form><p class="small muted">${res.length} found</p>` +
     res.map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}"><div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.doc.title)}${r.field ? ' · ' + esc(r.field.label) : ''}</div></div><span class="chip ${r.entry.status}">${r.entry.status}</span></a>`).join('');
-  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') location.replace('#/s/' + enc(e.target.value.trim())); });
+  $('#qf').onsubmit = e => { e.preventDefault(); const v = $('#q').value.trim(); $('#q').blur(); if (v) go('/s/' + enc(v), true); };
 }
 
 function vChanges() {
@@ -387,13 +414,13 @@ function vSettings() {
   <div class="bar"><button class="btn s g" onclick="N.openUrl('https://github.com/settings/personal-access-tokens/new')">Make a token on GitHub</button></div>
   <label class="f">Repository</label><input class="t" id="rp" value="${esc(S.repo)}" autocomplete="off">
   <label class="f">Branch</label><input class="t" id="br" value="${esc(S.branch)}" autocomplete="off">
-  <div class="bar"><button class="btn" id="sv">Save and sync</button><button class="btn g" onclick="go('#/changes')">Changes</button></div>
+  <div class="bar"><button class="btn" id="sv">Save and sync</button><button class="btn g" onclick="go('/changes')">Changes</button></div>
   <p class="small muted">Worldsmith ${esc(N.appVersion())} · ${S.lastSync ? 'last synced ' + new Date(S.lastSync).toLocaleString() : 'not synced yet'}${S.error ? '<br>Last problem: ' + esc(S.error) : ''}</p>
   <div class="bar"><button class="btn s g" onclick="checkUpdate().then(()=>{render();toast(S.update?'Update available':'You have the newest version')})">Check for update</button><button class="btn s g" onclick="N.openUrl('https://github.com/'+S.repo+'/releases/latest')">Releases page</button></div>`;
   $('#sv').onclick = () => {
     S.token = $('#tk').value.trim(); S.repo = $('#rp').value.trim().replace(/^https:\/\/github.com\//, ''); S.branch = $('#br').value.trim() || 'main';
     N.setPref('token', S.token); N.setPref('repo', S.repo); N.setPref('branch', S.branch);
-    toast('Saved'); sync(); go('#/');
+    toast('Saved'); sync(); NAV.stack = []; go('/', true);
   };
 }
 
@@ -401,7 +428,7 @@ function vSettings() {
 function ask(title, label, value, allowEmpty) {
   return new Promise(res => {
     sheet(`<h3>${esc(title)}</h3><label class="f">${esc(label)}</label><input class="t" id="ask" value="${esc(value)}" autocomplete="off"><div class="bar"><button class="btn" id="askok">OK</button><button class="btn g" id="askno">Cancel</button></div>`);
-    const i = $('#ask'); setTimeout(() => i.focus(), 50);
+    const i = $('#ask'); setTimeout(() => { if (document.body.contains(i)) i.focus(); }, 50);
     const done = v => { closeSheet(); res(v); };
     $('#askok').onclick = () => { const v = i.value.trim(); if (v || allowEmpty) done(v); };
     $('#askno').onclick = () => done(null);
@@ -412,8 +439,7 @@ function sheet(html) { closeSheet(); const s = document.createElement('div'); s.
 function closeSheet() { const s = $('#sheet'); if (s) s.remove(); }
 
 function render() {
-  const h = location.hash.slice(2).split('/').map(dec);
-  window.scrollTo(0, 0);
+  const h = NAV.cur.replace(/^\//, '').split('/').map(dec);
   switch (h[0]) {
     case 'f': return vFile(h[1]);
     case 'e': return vEntry(h[1], h[2]);
@@ -426,15 +452,21 @@ function render() {
     default: return vHome();
   }
 }
-window.__back = () => { if ($('#sheet')) { closeSheet(); return true; } if (location.hash && location.hash !== '#/' && location.hash !== '#') { history.back(); return true; } return false; };
-$('#back').onclick = () => { if (!window.__back()) go('#/'); };
-$('#gear').onclick = () => go('#/settings');
-window.addEventListener('hashchange', render);
+window.__back = back;
+window.__resume = () => { if (Date.now() - S.lastSync > 30000) sync(true); };
+$('#back').onclick = () => back();
+$('#gear').onclick = () => go('/settings');
+$('#dot').onclick = () => { if (!S.token) return go('/settings'); toast(S.error ? S.error : 'Syncing…'); sync(); };
 document.addEventListener('click', ev => {
   const a = ev.target.closest('a'); if (!a) return;
+  const href = a.getAttribute('href') || '';
+  if (href.startsWith('#/')) { ev.preventDefault(); go(href); return; }
   if (a.dataset.link) { ev.preventDefault(); const r = World.resolveLink(S.docs, a.dataset.link); if (!r) return toast('Nothing called that yet'); go(r.entry ? entryHref(r.doc, r.entry) : '#/f/' + enc(r.doc.path)); }
   else if (a.dataset.ext) { ev.preventDefault(); N.openUrl(a.href); }
 });
+const grow = t => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; };
+document.addEventListener('input', ev => { if (ev.target.classList && ev.target.classList.contains('grow')) grow(ev.target); });
+new MutationObserver(() => document.querySelectorAll('textarea.grow').forEach(grow)).observe(document.body, { childList: true, subtree: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - S.lastSync > 60000) sync(true); });
 
 rebuild(); dot(); render(); sync(true);

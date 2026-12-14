@@ -166,6 +166,7 @@
       case 'fields': return op.fields.reduce((t, f) => setField(t, op.path, op.entry, f.label, f.value), text);
       case 'status': return setStatus(text, op.path, op.entry, op.status);
       case 'rename': return rename(text, op.path, op.entry, op.name);
+      case 'relink': return text.split('[[' + op.num + ' > ' + op.from + ']]').join('[[' + op.num + ' > ' + op.to + ']]');
       case 'retire': return setStatus(setField(text, op.path, op.entry, 'Retired', op.note), op.path, op.entry, 'RETIRED');
       case 'add': return addEntry(text, op.path, op.section, op.name, op.status, op.fields, op.level);
       case 'section': return setSectionBody(text, op.path, op.section, op.body);

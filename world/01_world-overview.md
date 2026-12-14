@@ -1,0 +1,38 @@
+# 01 — World Overview
+
+**Purpose:** The top-level identity of the world. Everything else hangs off this.
+
+## Core Identity
+- **World name:** Marrow `[CANON]`
+- **Alternate names / what inhabitants call it:** "The Bone" in common slang; the Ashkin call it "the Anvil"
+- **One-sentence premise:** In Marrow, magic follows the same physics as our world and is paid for in heat, life, and flesh, while beings who stand outside physics watch from beyond the laws they hold up.
+- **Genre / feel:** Grim dark fantasy grounded in real science, with cosmic horror at the edges and an early-industrial engine age
+- **Tone (grim, hopeful, whimsical, etc.):** Very gruesome `[CANON]`
+- **Central themes:** Every power has a price. What holds the world up goes unseen and unthanked. Knowledge against fear. Creation and destruction without good or evil. Being noticed by the gods is a blessing and a terror.
+- **Level of magic / technology:** Magic is real, works through real-world physics, and always has a cost `[CANON]` — see [[10 > Magic]]. Technology is early industrial, and magic-powered engines have just started an engine age.
+- **Scale (one planet, many worlds, many planes):** One planet, Marrow, circling a single sun with two moons, in a universe like ours. Beside it are the Dreaming and the Quiet [[02 > Planes, Realms, and Dimensions]].
+
+## Canon Rules
+_Rules Hunter sets about how the world works as a story, not physics._
+- Every piece of magic must fit both this world's canon and the reference video notes [[17 > Video Notes]]. Never forget the video. `[CANON]`
+- "The Ancients" is Hunter's out-of-world name for the gods. Inside the world, no one calls them that — they are simply known as beings, each by its own name. In-world text never uses "the Ancients." `[CANON]`
+- Every entry gets every field filled in. `[CANON]`
+- Everything must fit one vibe: real physics, cosmic beings, gruesome costs. Anything that doesn't fit gets reworked, with the old version kept in 15 as retired canon. `[CANON]`
+- Hunter handed filling in the world to Claude on 2026-12-14. Claude's additions are canon until Hunter changes them; big changes of direction get checked with Hunter first. `[CANON]`
+- Hunter designs every relic himself. `[CANON]`
+- Everything stays modular: when something changes, every connected entry is updated so the world stays logical. `[CANON]`
+
+## Things That Must Never Exist Here
+- Magic without a cost — except a being's gift
+- A soul brought back from the dead
+- Gods who are simply good or evil
+- Energy from nothing
+- Relics that come in general types
+
+## Inspirations / Reference Points
+- Lord of the Rings, Game of Thrones, Star Trek, Harry Potter — the scale Hunter is aiming for `[CANON]`
+- Worldbuilding With Aaron Kersh, "Building a Magic System From Scratch | Quantum Thaumaturgy" — the model for "real" magic; full notes in [[17 > Video Notes]] `[CANON]`
+
+## Notes
+- The world data lives in the Worldsmith repository on GitHub. The Worldsmith app and this project read the same files.
+- Status tags: `[CANON]` settled · `[DRAFT]` being worked out · `[UNSURE]` Hunter isn't certain · `[RETIRED]` no longer true, kept for history.

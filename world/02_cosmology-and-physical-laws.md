@@ -1,0 +1,89 @@
+# 02 — Cosmology and Physical Laws
+
+**Purpose:** How the universe is built and what rules nature follows.
+
+## Creation and Origin
+### The Creation `[CANON]`
+- The world was created by the Ancients [[08 > The Ancients]], deities of unfathomable purpose.
+- They brought life into being using fusion and the elements. Kiln forged the elements; Merci brought life out of them.
+- The world was built inside Hush — the void the others filled.
+- Event record: [[12 > The Creation]]
+
+### The Ancients and Physics `[CANON]`
+- The Ancients work outside physics altogether.
+- Physics relies on the Ancients, and the universe relies on physics, so the Ancients are bigger than all of it.
+- Each being holds up part of what exists — gravity (Maw), time (Ebb), space (Reach), the binding of atoms (Kiln), light and charge (Arc), motion and heat (Surge), the void (Hush), change (Brood), inheritance (Kin), water's movement (Undertow), the small life of rot (Blight), stone (Strata), sleep (Lull), and the experiences of fear, love, wonder, and chance (Dread, Merci, Luxna, Vail).
+
+### Ichor `[CANON]`
+- The leftover power of the beings' making. Like the beings, it sits outside physics — the only thing in the world that does.
+- It runs along the Seams [[03 > The Seams]] and soaks the relics.
+- Long exposure causes Seamrot and, over generations, changes people (the Hollowborn).
+
+### The Creation (fission version) `[RETIRED]`
+- Retired 2026-12-13. Hunter changed creation from nuclear fission to fusion.
+- Old line: "They brought life into being using nuclear fission and the elements."
+
+## Planes, Realms, and Dimensions
+_Entry template:_
+### [Name] `[status]`
+- **What it is:** —
+- **How it connects to other realms:** —
+- **Who or what lives there:** —
+- **Special rules:** —
+
+### Marrow `[CANON]`
+- **What it is:** The physical world
+- **How it connects to other realms:** Sleepers drift into the Dreaming; the dead pass into the Quiet
+- **Who or what lives there:** Every living thing
+- **Special rules:** Real physics, plus ichor
+
+### The Dreaming `[CANON]`
+- **What it is:** Where minds go when bodies sleep; held up by Lull
+- **How it connects to other realms:** Every sleeper enters it; the dreams of the dead linger there a while before passing on
+- **Who or what lives there:** Dreamers, lingering dreams of the dead, Lull
+- **Special rules:** Nothing there can touch the body — except Lull, which can keep a sleeper there forever
+
+### The Quiet `[CANON]`
+- **What it is:** The afterlife — Hush's silence, where every soul goes when the body dies
+- **How it connects to other realms:** One way only. Nothing comes back.
+- **Who or what lives there:** The souls of the dead; Hush
+- **Special rules:** No soul ever returns — which is why Pall can move bodies but never bring anyone back
+
+## Sky and Celestial Bodies
+_Suns, moons, stars, comets, eclipses, and what they mean._
+- **The sun** — a single yellow star. Ashkin call it "the Great Forge."
+- **The Widow** — the large pale moon. Its pull drives the great tides.
+- **The Ember** — a small reddish moon that circles fast, every nine days.
+- **The Widow's Tides** — when both moons line up, the tides surge far higher than normal.
+- **Eclipses** — when the Widow passes over the Ember, people say "the Widow swallows the Ember," an old omen that the ground will open.
+- **Stars** — the same kind of distant suns as ours. Scholars of the Ledger School are beginning to measure them.
+
+## Time
+- **Length of a day / year:** A day is 26 hours; a year is 388 days.
+- **Seasons:** Four, like ours, from the world's tilt — harsh winters in the Pale, a wet storm season in the Drownlands, an ash season in the Ashward.
+- **Calendar system:** The Varric Reckoning (full detail in 12)
+- **Anything odd about how time works:** Time runs as in our world, held up by Ebb. Near strong ichor, clocks drift and no one can explain why.
+
+## Natural / Physical Laws
+_Gravity, light, death, life, healing, aging, energy, anything that differs from real-world rules._
+- Physics works the same as in the real world. `[CANON]`
+- Nuclear fission and the elements work the same as in the real world. `[CANON]`
+- The Ancients are not bound by these laws; the laws depend on them. `[CANON]`
+- Magic works through real-world physics and could exist in our world. `[CANON]` [[10 > Magic]]
+- Magic can't create energy from nothing; its power always comes from somewhere. `[CANON]`
+- Ichor and the beings' gifts are the only things that sit outside physics. `[CANON]`
+
+## Weather and Elemental Forces
+- Weather works as in our world. Storms come from Arc and Surge's work, though no one knows it.
+- Dead calms before big storms; Tidekin say the sea is holding its breath.
+- Careless Heave draws leave frost scars in summer and dead zones where nothing grows.
+- The Ashward has an ash season, when volcanic ash falls like snow.
+
+## Life, Death, and the Afterlife
+- When a body dies, its soul passes into the Quiet and never returns.
+- The body keeps its energy only while it's warm — which is why Pall needs fresh corpses and why the Cold Rites cool every body.
+- Lull holds the dreams of the dead a little while, so the dead sometimes visit sleepers.
+- Masters of the Vigil who never return went into the Quiet whole, without dying first.
+
+## Open Rules Still Undefined
+- None right now.

@@ -1,0 +1,105 @@
+# 14 — Ongoings and Current Events
+
+**Purpose:** The living present. What is happening in the world right now and what is in motion.
+
+## Current Date in the World
+- 9 Longdark, 1312 AV — early winter
+
+## Active Situations
+_Entry template:_
+### [Situation Name] `[status]`
+- **Started:** —
+- **What is happening:** —
+- **Who is involved:** — (link to 07/08)
+- **Where:** — (link to 03/04)
+- **Stakes:** —
+- **Current state:** —
+- **Last updated:** —
+
+### The Greywater Fever `[CANON]`
+- **Started:** Ashfall, 1311 AV (its first outbreak since 1270 AV)
+- **What is happening:** A grey, drowning fever is killing about one in three people it touches in the Drownlands, and moving up the Vell toward Greyhallow.
+- **Who is involved:** The Tide Courts, the Blossom Sisters, the Wardens of the Cold, the Warm Hand; Blight, though no one knows
+- **Where:** The Drownlands, Saltmere, the lower Vell [[03 > The Drownlands]]
+- **Stakes:** Tens of thousands of lives; if it reaches Greyhallow, the engine age stalls.
+- **Current state:** Saltmere is under quarantine. The Wardens can't cool the dead fast enough, and the Warm Hand is raising them.
+- **Last updated:** 9 Longdark, 1312 AV
+
+### The Engine Race `[CANON]`
+- **Started:** 1290 AV, sharpened in 1309 AV when the Ash Concord launched its first engine ship
+- **What is happening:** Varrow and the Ash Concord are racing to build more engines and to buy up all the stillglass.
+- **Who is involved:** King Aldric Varrow III, Orlen Thace, the Ash Concord, House Kessel, the Deep Clans
+- **Where:** Greyhallow, Cinderhaven, Karrow Deep
+- **Stakes:** Whoever controls the engines will rule the next age.
+- **Current state:** Stillglass prices have tripled. Varrow's treasury is nearly empty.
+- **Last updated:** 9 Longdark, 1312 AV
+
+### The Lastlight Relic Rush `[CANON]`
+- **Started:** Rot, 1311 AV
+- **What is happening:** A collapse exposed a new Seam in the Sink's walls full of relics, and thousands have come to dig. Hunters are reaching Sunken Varrow's upper streets for the first time.
+- **Who is involved:** The Relic Brokers of Lastlight, the Deep Clans, House Kessel, Sable Wren
+- **Where:** Lastlight and the Sink [[04 > Lastlight]]
+- **Stakes:** Relics no one understands are pouring into the world.
+- **Current state:** Lawless. The Deep Clans are fighting brokers who dig into their walls.
+- **Last updated:** 9 Longdark, 1312 AV
+
+### The Warm Hand Rising `[CANON]`
+- **Started:** About 1292 AV; surging since the fever returned
+- **What is happening:** The Warm Hand is raising fever victims as husks faster than the Wardens can stop them.
+- **Who is involved:** Mother Cindral, Hesper Coldwell, Imara Salt (secretly)
+- **Where:** The Drownlands' fever pits
+- **Stakes:** If the Warm Hand gets enough husks, it may move on the cities.
+- **Current state:** The Wardens are losing ground.
+- **Last updated:** 9 Longdark, 1312 AV
+
+### The Chosen of Lastlight `[CANON]`
+- **Started:** Rumors began in Highsun, 1312 AV
+- **What is happening:** Word is spreading that a Hollowborn guide in Lastlight was chosen by a being.
+- **Who is involved:** Sable Wren, Luxna, Corin Kessel, the Warm Hand, the king
+- **Where:** Lastlight
+- **Stakes:** Whoever controls a chosen one controls a power no law can touch.
+- **Current state:** Sable hasn't been named yet — but people are asking.
+- **Last updated:** 9 Longdark, 1312 AV
+
+### The Warm Barrens Expedition `[CANON]`
+- **Started:** Planned for Thaw, 1313 AV
+- **What is happening:** The Lantern College is preparing to study the Hot Wells, hoping to tap its heat for engines.
+- **Who is involved:** Orlen Thace, the Ledger and Ember Schools
+- **Where:** The Hot Wells [[04 > The Hot Wells]]
+- **Stakes:** Cheap power for engines — or a lot of scholars dying of Seamrot.
+- **Current state:** Hiring Hollowborn guides.
+- **Last updated:** 9 Longdark, 1312 AV
+
+## Active Wars and Conflicts
+- No open wars. The Wardens of the Cold are fighting the Warm Hand in the Drownlands; the Deep Clans are skirmishing with relic hunters in the Sink; Pale raiders cross the Rime Wall in hard winters.
+
+## Political Tensions
+- The king's failing health and House Kessel's grab for the throne.
+- The Ash Concord's engine ships threatening Varrow's sea trade.
+- The Tide Courts demanding fever aid Varrow won't send.
+- Varrow and the Deep Clans both claiming the Sink.
+
+## Quests, Missions, and Journeys in Progress
+- Hesper Coldwell is hunting Mother Cindral through the fever pits.
+- Mother Cindral is searching for a relic that stops decay.
+- Sable Wren is guiding diggers into Sunken Varrow.
+- The Lantern College is gathering its Warm Barrens expedition.
+
+## Rumors and Whispers
+_What people believe, true or not._
+- There are more beings than four. (True.)
+- A relic in the Sink can stop time. (Unknown.)
+- The king is already dead, and a Mirage-worker hides it. (False.)
+- Someone in Lastlight has seen Luxna and kept their eyes. (True.)
+- The Drownlands are sinking faster because the sea is hungry. (True, in a way — it's Undertow.)
+
+## Threats on the Horizon
+- The fever reaching Greyhallow.
+- An engine's stillglass cracking and leveling a foundry district.
+- The Sink opening wider, as the Quiet's visions show.
+- A war over the chosen one.
+
+## Resolved Situations
+_Moved here once finished, with how they ended._
+- **The War of Ash** — ended 1131 AV with the Treaty of Cinders and Queen Oriel's death.
+- **The Tide Wars** — ended 915 AV with the Saltmere Pact.

@@ -1,0 +1,216 @@
+# 16 — Glossary
+
+**Purpose:** Every proper name and special term, with the confirmed spelling. Because Hunter dictates by voice, this is the spelling authority. This file is rebuilt from the other files by `tools/glossary.py`.
+
+## Spelling Rules
+- Confirm the spelling of every new name before recording it.
+- List common misspellings or speech-to-text mishears so they can be recognized later.
+
+## Entry Format
+**Term** — type (person, place, faction, object, concept) — one-line meaning — file where it lives — _also heard as: (mishears)_
+
+
+## A
+- **The Age of Crowns** — event/era — The founding of Varrow, the Swallowing of Old Varrow, the Tide Wars, the War of Ash, the Cold Law — 12 — _also heard as: —_
+- **Aldric Varrow III** — person/being — King of Varrow — 08 — _also heard as: —_
+- **The Ancients** — person/being — Deities of unfathomable purpose who created the world — 08 — _also heard as: —_
+- **Ancients, the** — out-of-world label — Hunter's name for the gods; never used in-world — 01 — _also heard as: —_
+- **Anselm the Unlucky** — person/being — The first recorded Hazard master — 08 — _also heard as: —_
+- **Arc** — person/being — Being of lightning, attraction, and light; holds up the push and pull between charges — lightning,… — 08 — _also heard as: —_
+- **The Ash Concord** — faction — Council of forge-states — 07 — _also heard as: —_
+- **Ashhounds** — creature/plant — Wild dog — 09 — _also heard as: —_
+- **Ashkin** — people — Human lineage adapted to the volcanic south — 05 — _also heard as: —_
+- **Ashkin Culture** — culture/religion/language — The Ashkin of the Ashward — 06 — _also heard as: —_
+- **Ashsteel** — item/material — Dark steel smelted with volcanic minerals; strong and slow to rust — 11 — _also heard as: —_
+- **Ashtongue** — culture/religion/language — The Ashkin — 06 — _also heard as: —_
+- **The Ashward** — region/feature — A chain of volcanic islands south of Ossland, across the Hollow Sea — 03 — _also heard as: —_
+- **AV** — calendar — years After Varric's crowning — 12 — _also heard as: —_
+
+## B
+- **Being** — concept — the in-world word for the gods Hunter calls the Ancients — 08 — _also heard as: —_
+- **Blight** — person/being — Being of sickness and small life; holds up the tiny living things — germs, molds, and rot — that break the… — 08 — _also heard as: —_
+- **Bloodbirch** — creature/plant — White birch that bleeds red sap when cut — 09 — _also heard as: —_
+- **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
+- **The Blossom Sisters** — faction — Healing order of Merci — 07 — _also heard as: —_
+- **Brood** — person/being — Being of birth, change, and mutation; holds up the slow change of one thing into another — the force by… — 08 — _also heard as: —_
+
+## C
+- **The Choir** — faction — Mycel networks acting together — 07 — _also heard as: —_
+- **Choir-walkers** — creature/plant — Corpses moved by the Mycel — 09 — _also heard as: —_
+- **The Chosen of Lastlight** — situation — Word is spreading that a Hollowborn guide in Lastlight was chosen by a being — 14 — _also heard as: —_
+- **Cinderhaven** — place — City; capital of the Ash Concord — 04 — _also heard as: —_
+- **The Cold Law** — event/era — 1135 AV — 12 — _also heard as: —_
+- **The Cold Rites** — culture/religion/language — Almost everyone in realms that signed the Cold Accord — 06 — _also heard as: —_
+- **The Coldbox** — power/magic/invention — A tempered box that pulls heat out of whatever is inside it — food, medicine, or a corpse — 10 — _also heard as: —_
+- **Coldcall** — power/magic/invention — Pulls the heat out of a body or object until it frosts over. The Wardens' standard way of making a corpse… — 10 — _also heard as: —_
+- **The Coldhouse** — place — Fortress — 04 — _also heard as: —_
+- **Corin Kessel** — person/being — Heir of House Kessel and owner of most of Varrow's engine foundries; wants the throne — 08 — _also heard as: —_
+- **The Crossroads of Seven Ruins** — place — Ruined crossroads shrine — 04 — _also heard as: —_
+
+## D
+- **The Debt Roll** — power/magic/invention — Makes one unlikely thing happen right now — a missed shot, a held rope — 10 — _also heard as: —_
+- **The Deep Clans** — faction — Underground clan alliance — 07 — _also heard as: —_
+- **Deepcant** — culture/religion/language — The Deepfolk — 06 — _also heard as: —_
+- **Deepfolk** — people — Human lineage adapted to life underground — 05 — _also heard as: —_
+- **Deepfolk Culture** — culture/religion/language — The Deepfolk of the Spine and the Sink — 06 — _also heard as: —_
+- **The Dicecasters** — faction — Wandering followers of Vail — 07 — _also heard as: —_
+- **The Draw** — concept — what people call magic in-world — 10 — _also heard as: —_
+- **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_
+- **The Dreaming** — realm/concept — Where minds go when bodies sleep; held up by Lull — 02 — _also heard as: —_
+- **The Drowned Bell** — place — Tavern — 04 — _also heard as: —_
+- **The Drownlands** — region/feature — Ossland's west coast and the islands off it — 03 — _also heard as: —_
+
+## E
+- **Ebb** — person/being — Being of time, memory, and endings; holds up the flow of time — 08 — _also heard as: —_
+- **Ember Moss** — creature/plant — Orange moss that feels warm to the touch — 09 — _also heard as: —_
+- **The Engine Age** — event/era — The Thace Engine, the Engine Race, the Lastlight relic rush, the Greywater Fever — 12 — _also heard as: —_
+- **The Engine Race** — situation — Varrow and the Ash Concord are racing to build more engines and to buy up all the stillglass — 14 — _also heard as: —_
+
+## F
+- **The Fifth Seat** — faction — Heretic society — 07 — _also heard as: —_
+- **The Firelock** — power/magic/invention — A black-powder gun fired by a spark — 10 — _also heard as: —_
+- **The First Engine** — event/era — 12 Ember, 1290 AV — 12 — _also heard as: —_
+- **The Founding of Varrow** — event/era — 1 Frostwake, year 0 — 12 — _also heard as: —_
+- **Frosthold** — place — Fortress-town — 04 — _also heard as: —_
+
+## G
+- **The Gallows Field** — place — Battlefield shrine — 04 — _also heard as: —_
+- **Grafting** — power/magic/invention — Regrows lost flesh — even a finger — by growing it out of the patient's own body — 10 — _also heard as: —_
+- **Gravecap** — creature/plant — Pale grey mushrooms that grow on corpses — 09 — _also heard as: —_
+- **Greybacks** — creature/plant — Draft oxen — 09 — _also heard as: —_
+- **Greyhallow** — place — Capital city — 04 — _also heard as: —_
+- **Greyroot** — region/feature — North-central Ossland, between the Heartlands and the Pale — 03 — _also heard as: —_
+- **Greywater Fever** — creature/plant — A fever spread through standing water. The skin goes grey, the lungs fill, and the sick cough up grey froth — 09 — _also heard as: —_
+- **The Gullet** — region/feature — Ocean trench — 03 — _also heard as: —_
+
+## H
+- **Hazard** — power/magic/invention — Tilts chance: makes an arrow miss, a rope hold, a fever break — 10 — _also heard as: —_
+- **The Heartlands of Varrow** — region/feature — South-central Ossland, west of the Spine — 03 — _also heard as: —_
+- **Heave** — power/magic/invention — Moves things and moves heat: lifts, pushes, throws, lights fires, freezes water. The most common power in… — 10 — _also heard as: —_
+- **The Held Breath** — faction — Penitent order of Dread — 07 — _also heard as: —_
+- **Hesper Coldwell** — person/being — Commander of the Wardens of the Cold — 08 — _also heard as: —_
+- **Hollowborn** — people — Human lineage changed by generations of living near ichor — 05 — _also heard as: —_
+- **Hollowborn Culture** — culture/religion/language — Hollowborn families — 06 — _also heard as: —_
+- **The Hot Wells** — place — Natural reactor ground — 04 — _also heard as: —_
+- **House Kessel** — faction — Noble house — 07 — _also heard as: —_
+- **House Varrow** — faction — Royal house — 07 — _also heard as: —_
+- **Hum-stones** — power/magic/invention — Two pieces of the same ichor-soaked crystal hum together when either is tapped, at any distance — used to… — 10 — _also heard as: —_
+- **Humans** — people — Species — 05 — _also heard as: —_
+- **Hush** — person/being — Being of silence, emptiness, and peace; holds up the void — the empty space between everything, which is… — 08 — _also heard as: —_
+- **Husk** — creature — a body raised by Pall — 09 — _also heard as: —_
+- **Husk-lung** — creature/plant — A cough caught from breathing the dust of things decayed by Wither; the lungs slowly rot — 09 — _also heard as: —_
+- **Husks** — creature/plant — Raised dead — 09 — _also heard as: —_
+
+## I
+- **Ichor** — realm/concept — The leftover power of the beings' making. Like the beings, it sits outside physics — the only thing in the… — 02 — _also heard as: Icor, Iker_
+- **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
+- **The Ironguard** — faction — Royal army — 07 — _also heard as: —_
+
+## K
+- **Karrow Deep** — place — Underground city — 04 — _also heard as: —_
+- **Kiln** — person/being — Being of binding, the forge, and the hearts of stars; holds up the force that binds the centers of atoms,… — 08 — _also heard as: Kill_
+- **Kin** — person/being — Being of blood, inheritance, and oaths; holds up inheritance — how parents pass themselves into children… — 08 — _also heard as: —_
+- **Kingdom of Varrow** — faction — Kingdom — 07 — _also heard as: —_
+
+## L
+- **Lantern College** — faction — School and guild of magic — 07 — _also heard as: —_
+- **Lastlight** — place — Boomtown — 04 — _also heard as: —_
+- **The Lastlight Relic Rush** — situation — A collapse exposed a new Seam in the Sink's walls full of relics, and thousands have come to dig. Hunters… — 14 — _also heard as: —_
+- **The Long Dark** — event/era — The first peoples, the first worship, the Tidekin and Ashkin finding their homes — 12 — _also heard as: —_
+- **Lull** — person/being — Being of sleep and dreams; holds up the Dreaming, where minds go when bodies sleep, and the reason every… — 08 — _also heard as: Lol_
+- **Lullweed** — creature/plant — A soft blue-grey herb with heavy, drooping flowers — 09 — _also heard as: —_
+- **Luxna** — person/being — Being of curiosity, pride, and wonder — 08 — _also heard as: Lux na, Luxnah_
+
+## M
+- **Magic** — power/magic/invention — Real magic that works through real-world physics (energy, matter, probability) and could exist in our… — 10 — _also heard as: —_
+- **Magic from the Ancients** — power/magic/invention — Magic granted to a mortal by a being — 10 — _also heard as: —_
+- **Mags Tolle** — person/being — Owner of the Drowned Bell tavern — 08 — _also heard as: —_
+- **The Making** — event/era — The Creation — 12 — _also heard as: —_
+- **Marrow** — realm/concept — The physical world — 02 — _also heard as: Mirror_
+- **Maw** — person/being — Being of weight, falling, and hunger; holds up gravity — the pull of every piece of matter on every other — 08 — _also heard as: —_
+- **Merci** — person/being — Being of forgiveness, love, and hope — 08 — _also heard as: Mercy_
+- **Mirage** — power/magic/invention — Works on perception: illusions, turning unseen, false sounds and feelings — and seeing through other… — 10 — _also heard as: —_
+- **Mother Cindral** — person/being — Leader of the Warm Hand — 08 — _also heard as: —_
+- **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
+
+## O
+- **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — 08 — _also heard as: —_
+- **Orlen Thace** — person/being — Head of the Lantern College and inventor of the Thace Engine — 08 — _also heard as: —_
+
+## P
+- **The Pale** — region/feature — The far north of Ossland — 03 — _also heard as: —_
+- **Pale Culture** — culture/religion/language — The clans of the Pale — 06 — _also heard as: —_
+- **Pale Elk** — creature/plant — Mount and herd animal — 09 — _also heard as: —_
+- **The Pale Holds** — faction — Clan confederation — 07 — _also heard as: —_
+- **Pall** — power/magic/invention — Necromancy. Raises and drives the dead, binds remains together, and draws the last strength out of the dying — 10 — _also heard as: —_
+- **Pell Grubb** — person/being — Body-snatcher who sells warm corpses to the Warm Hand — 08 — _also heard as: —_
+- **Princess Maren Varrow** — person/being — The king's only heir, 19, a gifted Tether caster who bonds with her guards — 08 — _also heard as: —_
+
+## Q
+- **Queen Oriel the Burned** — person/being — Ash Concord war-queen who led the War of Ash with Wither armies — 08 — _also heard as: —_
+- **Quicken** — power/magic/invention — Speeds growth: makes plants grow and move, closes wounds by regrowing flesh, mends bone — 10 — _also heard as: —_
+- **The Quiet** — realm/concept — The afterlife — Hush's silence, where every soul goes when the body dies — 02 — _also heard as: —_
+
+## R
+- **Reach** — person/being — Being of distance, space, and separation; holds up space itself — 08 — _also heard as: —_
+- **Relic Brokers of Lastlight** — faction — Trading company — 07 — _also heard as: —_
+- **Relics of the Ancients** — item/material — Ungodly tools and special relics from the gods — 11 — _also heard as: —_
+
+## S
+- **Sable Wren** — person/being — Relic guide in Lastlight; one of the chosen — 08 — _also heard as: —_
+- **Saltmere** — place — City on stilts; seat of the Tide Courts — 04 — _also heard as: —_
+- **Saltreed** — creature/plant — Tall grey-green reeds with salty stems — 09 — _also heard as: —_
+- **The Scorch Line** — region/feature — Landmark — 03 — _also heard as: —_
+- **Seam Moths** — creature/plant — Insect — 09 — _also heard as: —_
+- **Seamrot** — creature/plant — Sickness from too long near ichor or the Hot Wells: hair falls out, gums bleed, and the skin blisters and… — 09 — _also heard as: —_
+- **The Seams** — region/feature — Lines of ichor — 03 — _also heard as: —_
+- **Seamstone** — item/material — Rock soaked in ichor; faintly warm, and it hums when a relic is near — 11 — _also heard as: —_
+- **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_
+- **Sink Crawlers** — creature/plant — Giant cave arthropod — 09 — _also heard as: —_
+- **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
+- **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
+- **Spore-speech** — culture/religion/language — The Mycel — 06 — _also heard as: —_
+- **Stillglass** — item/material — A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if… — 11 — _also heard as: —_
+- **Strata** — person/being — Being of stone, burial, and deep time; holds up the slow making of rock — layer on layer, pressure turning… — 08 — _also heard as: Strada_
+- **Sunken Varrow** — place — Swallowed city — 04 — _also heard as: —_
+- **Surge** — person/being — Being of motion, heat, and restlessness; holds up motion — and heat, which is the motion of the tiniest… — 08 — _also heard as: —_
+- **The Swallowing of Old Varrow** — event/era — The night of 9 Deepcold, 412 AV — 12 — _also heard as: —_
+
+## T
+- **Temper** — power/magic/invention — Puts will and energy into objects — enchanted tools and armor, and stores of energy others can draw on… — 10 — _also heard as: —_
+- **Tether** — power/magic/invention — Links two or more willing people so they share strength, feel each other's pain and emotions, and can… — 10 — _also heard as: Teather_
+- **The Thace Engine** — power/magic/invention — Turns energy stored in tempered stillglass into steady motion — the first engine that runs on magic… — 10 — _also heard as: —_
+- **The Tide Courts** — faction — Elected council of sea clans — 07 — _also heard as: —_
+- **Tidekin** — people — Human lineage adapted to the sea — 05 — _also heard as: —_
+- **Tidekin Culture** — culture/religion/language — The Tidekin of the Drownlands — 06 — _also heard as: —_
+- **Tidespeak** — culture/religion/language — The Tidekin — 06 — _also heard as: —_
+- **Tithe** — power/magic/invention — Moves pain, wounds, and sickness from one body to another. Its casters are called tithers — 10 — _also heard as: Tide_
+- **Tither** — person — a caster of Tithe — 10 — _also heard as: —_
+- **The Tithers' Guild** — faction — Guild of tithers — 07 — _also heard as: —_
+- **Tomas Reed** — person/being — Relic broker in Lastlight and Sable Wren's only friend there — 08 — _also heard as: —_
+
+## U
+- **Undertow** — person/being — Being of water, tides, and drowning; holds up how water moves — currents, tides, and the weight of the deep — 08 — _also heard as: —_
+
+## V
+- **Vail** — person/being — Being of entropy, possibility, and omnipotence — 08 — _also heard as: Veil, Vale_
+- **Varric** — culture/religion/language — Most of Ossland; the common trade tongue everywhere — 06 — _also heard as: —_
+- **Varric Culture** — culture/religion/language — Humans of the Kingdom of Varrow — 06 — _also heard as: —_
+- **Varric the Founder** — person/being — First king of Varrow, crowned in year 0 of the calendar — 08 — _also heard as: —_
+- **The Vell** — region/feature — River — 03 — _also heard as: —_
+- **Vigil** — power/magic/invention — Quiets the self until it nearly merges with everything. Gives glimpses of possible futures and far places,… — 10 — _also heard as: —_
+
+## W
+- **Wailers** — creature/plant — Ambush fish — 09 — _also heard as: —_
+- **The War of Ash** — event/era — 1104 – 1131 AV — 12 — _also heard as: —_
+- **Warden's Hook** — item/material — Polearm — 11 — _also heard as: —_
+- **Wardens of the Cold** — faction — Order of necromancer hunters — 07 — _also heard as: —_
+- **The Warm Barrens** — region/feature — East of the Sink, at Ossland's eastern edge — 03 — _also heard as: —_
+- **The Warm Barrens Expedition** — situation — The Lantern College is preparing to study the Hot Wells, hoping to tap its heat for engines — 14 — _also heard as: —_
+- **The Warm Hand** — faction — Necromancer cult — 07 — _also heard as: —_
+- **The Warm Hand Rising** — situation — The Warm Hand is raising fever victims as husks faster than the Wardens can stop them — 14 — _also heard as: —_
+- **Warm Raising** — power/magic/invention — Raises a freshly dead body as a husk that obeys simple commands — 10 — _also heard as: —_
+- **The Weeping Grove** — place — Sacred grove — 04 — _also heard as: —_
+- **The Widow's Tides** — region/feature — Tidal event — 03 — _also heard as: —_
+- **Wither** — power/magic/invention — Speeds decay: rusts metal, rots flesh, crumbles stone, spoils food, ages anything it touches — 10 — _also heard as: —_
+- **Worship of the Ancients** — culture/religion/language — Some people; not everyone worships. Dread's followers are soldiers, executioners, and the chronically ill;… — 06 — _also heard as: —_

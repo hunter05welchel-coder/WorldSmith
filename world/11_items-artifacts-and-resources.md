@@ -46,7 +46,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Weaknesses / curses / costs:** It costs nothing to use. The price is knowing: wearers hear every kind lie their families tell and every flattering lie at court, and most end their lives trusting no one. Luxna studies everyone the wearer meets through the crown's eyes.
 - **Legends about it:** It's counted among weapons because a ruler who can't be lied to is armed against everyone. Courtiers say Varric's last words were "Not you too."
 - **Connected entries:** [[08 > Luxna]], [[08 > Varric the Founder]], [[04 > Sunken Varrow]], [[14 > The Lastlight Relic Rush]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123511_c0004212-1073-4432-bcc0-a4d5dab05f27.png
+- **Picture:** images/the-bare-crown.jpg
 
 ### Vail's Tooth `[CANON]`
 - **Type:** Relic — a dagger
@@ -60,7 +60,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Weaknesses / curses / costs:** A little of every withering comes back to the hand that holds it. Long-time holders have grey, shrunken hands that look a hundred years old.
 - **Legends about it:** Dicecasters say whoever holds it is never alone, because Vail is holding the other end.
 - **Connected entries:** [[08 > Vail]], [[10 > 8. Wither]], [[04 > Saltmere]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123714_17e90274-90ae-4feb-9170-197a25d7754a.png
+- **Picture:** images/vails-tooth.jpg
 
 ### The Starheart `[CANON]`
 - **Type:** Relic — a smith's hammer
@@ -76,7 +76,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Weaknesses / curses / costs:** An unworthy hand that grips it too long is cooked to the bone. A worthy smith who knowingly lets a flawed piece leave the forge feels the hammer grow heavy, and if they don't make it right, it never lifts for them again.
 - **Legends about it:** The Ashkin say the Starheart is waiting for the one smith who can finish what it started. No one knows what that is.
 - **Connected entries:** [[08 > Kiln]], [[04 > Cinderhaven]], [[05 > Ashkin]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123518_6de25b20-f06a-43f1-ac9a-1a34ed94ef2d.png
+- **Picture:** images/the-starheart.jpg
 
 ### The Yokebloom `[CANON]`
 - **Type:** Relic — a living plant, and the paste made from it, called yoke
@@ -93,7 +93,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Weaknesses / curses / costs:** Who the taker sees first is luck. There are stories of nobles bonded for life to a servant, a horse, or a rat. The bond can't be broken: when one side dies, the other wastes away. Yoking anything without a crown's leave is a crime everywhere.
 - **Legends about it:** People say Merci made it so no one would ever have to be alone. Crowns use it so no beast can ever say no.
 - **Connected entries:** [[08 > Merci]], [[03 > The Ashward]], [[10 > 4. Tether]], [[13 > Law and Justice]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123801_d20addff-a958-4c25-b15a-6f98a0b9dee6.png
+- **Picture:** images/the-yokebloom.jpg
 
 ### The Black Tongue `[CANON]`
 - **Type:** Relic — a living liquid
@@ -109,7 +109,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Weaknesses / curses / costs:** Every use costs flesh, and every death feeds it. The Fifth Seat keeps it large by feeding it the condemned. Any water — fresh, salt, or rain — destroys whatever part it touches.
 - **Legends about it:** The faceless say every being has answered at least once, and that one of them asked to be let in.
 - **Connected entries:** [[08 > Maw]], [[08 > Undertow]], [[07 > The Fifth Seat]], [[03 > The Gullet]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123517_feed8240-1a7e-4ecf-9542-6ae15b4a59b9.png
+- **Picture:** images/the-black-tongue.jpg
 
 ### The Heartstone Key `[CANON]`
 - **Type:** Relic — a key
@@ -126,7 +126,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Weaknesses / curses / costs:** If the key is pulled out, every piece of obsidian crumbles to black sand at once — heart, brain, and bones — and the bearer collapses into an empty bag of skin. Anyone strong enough to pin a bearer down can kill them this way. The stab itself feels like dying, because for a moment it is. And a bearer outlives everyone they love.
 - **Legends about it:** Deepfolk say the black sand left by a dead bearer still beats faintly for a day.
 - **Connected entries:** [[08 > Strata]], [[08 > Old Brann]], [[04 > Karrow Deep]], [[07 > The Deep Clans]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123807_35abf70f-587b-4bec-8354-b0d69f5f6197.png
+- **Picture:** images/the-heartstone-key.jpg
 
 ### The Unfallen `[CANON]`
 - **Type:** Relic — a set of twelve floating stones
@@ -142,7 +142,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Weaknesses / curses / costs:** A stone that runs dry is just a stone, and a flyer whose stone runs dry falls. Flyers die this way every month in Lastlight. No known tool has scratched one; whether the Starheart could crack one, and what would come out, no one wants to find out.
 - **Legends about it:** Children in Lastlight say there were thirteen, and the thirteenth is still falling upward somewhere above the clouds.
 - **Connected entries:** [[08 > Reach]], [[10 > 6. Temper]], [[04 > Lastlight]], [[14 > The Lastlight Relic Rush]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123521_b502a5ef-315b-4657-a1fc-dd2c6a064507.png
+- **Picture:** images/the-unfallen.jpg
 
 ## Weapons and Armor
 

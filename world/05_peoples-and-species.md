@@ -32,7 +32,7 @@
 - **Origin / creation story:** Most believe Merci shaped the first people out of birch and blossom. The truth is older: Merci brought life out of the elements Kiln forged, and humans came from that life.
 - **Famous members:** King Aldric Varrow III, Hesper Coldwell, Orlen Thace, Mother Cindral
 - **Connected entries:** [[07 > Kingdom of Varrow]], [[06 > Varric Culture]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123804_261ec0fd-1d10-4759-a19a-16b88b24b8a8.png
+- **Picture:** images/humans.jpg
 
 ### Hollowborn `[CANON]`
 - **Type (race, species, ancestry, hybrid):** Human lineage changed by generations of living near ichor
@@ -46,7 +46,7 @@
 - **Origin / creation story:** Families who lived too long beside the warm ground and the Seams began giving birth to changed children. Brood made them, and they are its favorite work, though no mortal knows that.
 - **Famous members:** Sable Wren
 - **Connected entries:** [[08 > Brood]], [[09 > Seamrot]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123802_2bea8df3-f635-44c8-a47f-97a0f2640585.png
+- **Picture:** images/hollowborn.jpg
 
 ### Deepfolk `[CANON]`
 - **Type (race, species, ancestry, hybrid):** Human lineage adapted to life underground
@@ -60,7 +60,7 @@
 - **Origin / creation story:** Cave clans who went underground in the Long Dark, thousands of years ago. Their eyes and ears changed over that long time, the way real cave-dwelling animals' do. Refugees from the War of Ash later swelled their numbers.
 - **Famous members:** Old Brann
 - **Connected entries:** [[07 > The Deep Clans]], [[03 > The Spine]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123845_d8bb1a86-16d3-4150-aa52-9ee0acc1d915.png
+- **Picture:** images/deepfolk.jpg
 
 ### Tidekin `[CANON]`
 - **Type (race, species, ancestry, hybrid):** Human lineage adapted to the sea
@@ -74,7 +74,7 @@
 - **Origin / creation story:** Coastal humans who have dived for food in the Drownlands for thousands of years. Their bodies changed to match — the same way real sea-diving peoples' have.
 - **Famous members:** Imara Salt
 - **Connected entries:** [[07 > The Tide Courts]], [[08 > Undertow]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123850_dfbf76f6-ade8-41ec-b4bc-e31e868bd355.png
+- **Picture:** images/tidekin.jpg
 
 ### Ashkin `[CANON]`
 - **Type (race, species, ancestry, hybrid):** Human lineage adapted to the volcanic south
@@ -88,7 +88,7 @@
 - **Origin / creation story:** Their stories say they were the first people Kiln's forge touched. That's closer to true than they know.
 - **Famous members:** Queen Oriel the Burned
 - **Connected entries:** [[07 > The Ash Concord]], [[08 > Kiln]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123528_834dc3f2-851c-4fab-9cf1-bdbaf6ca37cc.png
+- **Picture:** images/ashkin.jpg
 
 ### The Mycel `[CANON]`
 - **Type (race, species, ancestry, hybrid):** Species — a thinking fungal network
@@ -102,7 +102,7 @@
 - **Origin / creation story:** Unknown to mortals. It's Blight's child — rot that learned to think.
 - **Famous members:** The Greyroot Choir
 - **Connected entries:** [[08 > Blight]], [[07 > The Choir]], [[09 > Choir-walkers]]
-- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123847_eddc8ec5-0299-436b-a646-0c34b105e844.png
+- **Picture:** images/the-mycel.jpg
 
 ## Relations Between Peoples
 _Alliances, hatreds, treaties, old grudges._

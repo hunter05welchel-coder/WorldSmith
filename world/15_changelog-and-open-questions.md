@@ -6,6 +6,8 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-14 | 03, 04, 11 | The 3D map of Marrow: land shaped from what's written (coasts, the Spine, the Sink, the Ashward volcanoes, the Seams, rivers). Every region, feature, place, and placed relic given a map pin. |
+| 2026-12-14 | 05, 08, 11 | Portraits for the 17 beings, the main characters, the seven relics, and the six peoples. Every other entry gets a painted silhouette card in the app. |
 | 2026-12-14 | 11, 04, 07, 08, 12, 14 | Relic 6, the Heartstone Key, designed from Hunter's overview (made by Strata; Old Brann has borne it since 871 AV). All seven relics done. |
 | 2026-12-14 | 08, 15 | Hush was the first being (Hunter chose Claude's idea I18). Yoke confirmed: a permanent bond while the taker still lives and acts. |
 | 2026-12-14 | 11, 01, 07, 08, 09, 12, 13, 14 | Six of the seven relics designed from Hunter's overviews: the Bare Crown, Vail's Tooth, the Starheart, the Yokebloom, the Black Tongue, the Unfallen. Carried through the beings who made them, the factions and beasts that use them, the law, the timeline, and the relic rush. Relic 6 is still to come. |

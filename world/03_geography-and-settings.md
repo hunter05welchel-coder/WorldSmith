@@ -32,6 +32,7 @@ _Entry template:_
 - **Dangers:** Greywater Fever moving upriver; Warm Hand cells; engine explosions
 - **Neighbors:** The Spine to the east, the Drownlands to the west, Greyroot to the north
 - **Connected entries:** [[04 > Greyhallow]], [[07 > Kingdom of Varrow]]
+- **Map pin:** 33.0, 60.0
 
 ### The Spine `[CANON]`
 - **Location on the map:** A mountain range running north to south down the middle of Ossland
@@ -44,6 +45,7 @@ _Entry template:_
 - **Dangers:** Cave-ins, Sink crawlers, earthquakes
 - **Neighbors:** The Heartlands to the west, the Sink to the east, the Pale to the north
 - **Connected entries:** [[04 > Karrow Deep]], [[08 > Strata]]
+- **Map pin:** 53.0, 24.0
 
 ### The Sink `[CANON]`
 - **Location on the map:** East-central Ossland
@@ -56,6 +58,7 @@ _Entry template:_
 - **Dangers:** Sudden collapses, falls, Sink crawlers, other relic hunters
 - **Neighbors:** The Spine to the west, the Warm Barrens to the east
 - **Connected entries:** [[08 > Maw]], [[12 > The Swallowing of Old Varrow]], [[14 > The Lastlight Relic Rush]]
+- **Map pin:** 66.5, 39.5
 
 ### The Pale `[CANON]`
 - **Location on the map:** The far north of Ossland
@@ -68,6 +71,7 @@ _Entry template:_
 - **Dangers:** Cold, hunger, Pale elk stampedes
 - **Neighbors:** Greyroot and the Spine to the south
 - **Connected entries:** [[07 > The Pale Holds]]
+- **Map pin:** 40.0, 12.0
 
 ### Greyroot `[CANON]`
 - **Location on the map:** North-central Ossland, between the Heartlands and the Pale
@@ -80,6 +84,7 @@ _Entry template:_
 - **Dangers:** Choir-walkers, getting lost, the faces in the birches
 - **Neighbors:** The Heartlands to the south, the Pale to the north
 - **Connected entries:** [[04 > The Weeping Grove]], [[05 > The Mycel]]
+- **Map pin:** 30.0, 30.0
 
 ### The Drownlands `[CANON]`
 - **Location on the map:** Ossland's west coast and the islands off it
@@ -92,6 +97,7 @@ _Entry template:_
 - **Dangers:** Greywater Fever, the Widow's Tides, wailers, the Warm Hand
 - **Neighbors:** The Heartlands to the east, the Western Deep beyond
 - **Connected entries:** [[04 > Saltmere]], [[08 > Undertow]], [[14 > The Greywater Fever]]
+- **Map pin:** 18.0, 40.0
 
 ### The Ashward `[CANON]`
 - **Location on the map:** A chain of volcanic islands south of Ossland, across the Hollow Sea
@@ -104,6 +110,7 @@ _Entry template:_
 - **Dangers:** Eruptions, poison fumes, ashhounds
 - **Neighbors:** Ossland across the Hollow Sea
 - **Connected entries:** [[04 > Cinderhaven]], [[08 > Kiln]]
+- **Map pin:** 55.0, 95.0
 
 ### The Warm Barrens `[CANON]`
 - **Location on the map:** East of the Sink, at Ossland's eastern edge
@@ -116,6 +123,7 @@ _Entry template:_
 - **Dangers:** Seamrot, the Hot Wells, exiles
 - **Neighbors:** The Sink to the west
 - **Connected entries:** [[04 > The Hot Wells]], [[08 > Brood]]
+- **Map pin:** 81.0, 36.0
 
 ## Rivers, Mountains, Forests, Deserts, and Other Features
 _Entry template:_
@@ -130,30 +138,35 @@ _Entry template:_
 - **Where:** From the Spine west through the Heartlands to the sea at Vellmouth
 - **Details:** Wide, slow, and brown; the kingdom's main road for barges
 - **Significance:** Greyhallow stands on it, and the Greywater Fever is traveling up it
+- **Map pin:** 28.0, 54.8
 
 ### The Scorch Line `[CANON]`
 - **Type:** Landmark
 - **Where:** Across the Spine
 - **Details:** A glassy black line burned straight through solid rock for two hundred miles
 - **Significance:** Where Luxna fled from Arc's light; the source of the "orange stripe" stories
+- **Map pin:** 54.5, 25.5
 
 ### The Gullet `[CANON]`
 - **Type:** Ocean trench
 - **Where:** The middle of the Hollow Sea
 - **Details:** So deep no line has touched the bottom; ships avoid the whirlpools above it
 - **Significance:** Where the drowned are said to go; Undertow and Maw both pull here
+- **Map pin:** 55.5, 76.5
 
 ### The Seams `[CANON]`
 - **Type:** Lines of ichor
 - **Where:** Across all the lands, thickest in the Warm Barrens and under the Sink
 - **Details:** Invisible lines where the beings' leftover power runs, like veins under the world. Hollowborn can feel them; Seam moths follow them.
 - **Significance:** Relics tend to be found where Seams cross
+- **Map pin:** 77.0, 42.0
 
 ### The Widow's Tides `[CANON]`
 - **Type:** Tidal event
 - **Where:** The Drownlands coast
 - **Details:** When both moons line up, the tide rises far higher than normal
 - **Significance:** Flood whole villages; higher every year
+- **Map pin:** 10.0, 53.0
 
 ## Roads, Routes, and Travel
 - **Main routes:** The King's Road from Greyhallow to the Spine passes; the Vell barge route; the Hollow Sea shipping lanes to Cinderhaven; the Deep Roads under the Spine; the tide-paths of the Drownlands, usable only at low tide

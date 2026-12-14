@@ -87,6 +87,11 @@ input.t:focus,textarea.t:focus,select.t:focus{border-color:var(--blood)}
 .pin span{margin-top:3px;background:rgba(14,12,11,.85);color:var(--bone);font-size:11px;padding:1px 5px;border-radius:5px;white-space:nowrap}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
 .legend{display:flex;gap:12px;font-size:12px;color:var(--mute);margin:8px 0;flex-wrap:wrap}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.th{width:42px;height:56px;object-fit:cover;border-radius:7px;flex:none;background:#000;border:1px solid var(--line)}
+.picnote{font-size:12px;color:#7b6f64;margin:-2px 0 8px}
+body.fullmap main{padding:0;max-width:none}
+#map3d{position:relative;height:calc(100vh - 57px);height:calc(100dvh - 57px)}
+#map3d .wm-msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:30px}
 .book h1.file{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
 @media print{
   header,.noprint,.toast,.sheet{display:none!important}
@@ -102,6 +107,7 @@ input.t:focus,textarea.t:focus,select.t:focus{border-color:var(--blood)}
 <header><button class="ib" id="back" aria-label="Back">‹</button><div class="t" id="title">Worldsmith</div><span class="dot off" id="dot"></span><button class="ib" id="gear" aria-label="Settings">⚙</button></header>
 <main id="view"></main>
 <script src="world.js"></script>
+<script src="portrait.js"></script>
 <script>
 'use strict';
 /* ---------- platform: the Android app gives us Native; a desktop browser falls back for previews ---------- */
@@ -318,7 +324,7 @@ function back() {
 const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
 /* Redraw after a sync without losing what's on screen: never under an open form, sheet or keyboard. */
 function refresh() {
-  if ($('#sheet') || typing() || /^\/(add|edit|raw|settings|newfile|place|map|web|book)\//.test(NAV.cur + '/')) return;
+  if ($('#sheet') || typing() || /^\/(add|edit|raw|settings|newfile|place|map|mapf|web|book)\//.test(NAV.cur + '/')) return;
   const y = window.scrollY; render(); window.scrollTo(0, y);
 }
 
@@ -396,7 +402,7 @@ function vFile(path) {
       (canAdd ? `<button class="btn s g" onclick="go('/add/${enc(d.path)}/${enc(sec.title)}')">+ Add</button>` : '') +
       (ref || d.num === '16' ? '' : `<button class="ib" style="font-size:16px" aria-label="Edit text" onclick="go('/raw/${enc(d.path)}/${enc(sec.title)}')">✎</button>`) + '</div>';
     if (intro.some(l => l.trim())) h += md(intro.join('\n'));
-    h += sec.entries.map(e => `<a class="row" href="${entryHref(d, e)}"><div class="b"><div class="nm">${esc(e.name)}</div><div class="sum">${esc(summary(e))}</div></div><span class="chip ${e.status}">${e.status}</span></a>`).join('');
+    h += sec.entries.map(e => `<a class="row" href="${entryHref(d, e)}">${thumb(d, e)}<div class="b"><div class="nm">${esc(e.name)}</div><div class="sum">${esc(summary(e))}</div></div><span class="chip ${e.status}">${e.status}</span></a>`).join('');
     if (!sec.entries.length && sec.templates.length) {
       const after = d.lines.slice(sec.templates[sec.templates.length - 1].end, sec.end).filter(l => l.trim() !== '---');
       if (after.some(l => l.trim())) h += md(after.join('\n'));
@@ -404,7 +410,7 @@ function vFile(path) {
     h += '</div>';
   });
   if (!fixedFile) h += `<div class="bar" style="margin-top:22px"><button class="btn s g" id="newsec">+ New section</button></div>`;
-  $('#view').innerHTML = h;
+  $('#view').innerHTML = h; fillThumbs();
   if ($('#newsec')) $('#newsec').onclick = () => ask('New section in ' + d.title, 'Section name', '').then(t => {
     if (!t) return; if (d.sections.some(x => x.title.toLowerCase() === t.toLowerCase())) return toast('There\'s already a section called that');
     change({ type: 'newsection', path: d.path, title: t }, `added the ${t} section to ${d.title}`);
@@ -418,14 +424,14 @@ function vEntry(path, name) {
   const mentions = World.search(S.docs, e.name.replace(/\s*\(.*\)$/, '')).filter(r => r.entry !== e && r.field).slice(0, 12);
   let h = `<div class="crumb">${esc(d.title)} › ${esc(e.section.title)}</div><div style="display:flex;align-items:center;gap:10px"><h1 style="flex:1">${esc(e.name)}</h1><span class="chip ${e.status}">${e.status}</span></div>`;
   const pic = World.pictureOf(e), pinned = World.field(e, 'Map pin');
-  if (pic) h += `<div class="picwrap" id="picw"><p class="small muted">Loading picture…</p></div>`;
-  if (pinned && pinned !== '—') h += `<p class="small"><a href="#/map">⌖ On the map</a></p>`;
+  h += `<div class="picwrap" id="picw"></div>`;
+  if (pinned && pinned !== '—') h += `<p class="small"><a href="#/mapf/${enc(d.path)}/${enc(e.name)}">⌖ Show on the map</a></p>`;
   const shown = e.fields.map((f, i) => [f, i]).filter(([f]) => f.label !== 'Picture' && f.label !== 'Map pin');
   h += shown.map(([f, i]) => `<div class="field" onclick="editField(${i})"><div class="l"><span>${esc(f.label)}</span><span>✎</span></div><div class="v ${f.value === '—' || !f.value ? 'empty' : ''}">${f.value === '—' || !f.value ? 'Not filled in yet' : md(f.value)}</div></div>`).join('');
   h += `<div class="bar"><button class="btn g s" onclick="go('/edit/${enc(d.path)}/${enc(e.name)}')">Edit all</button><button class="btn g s" onclick="addField()">+ Field</button><button class="btn g s" onclick="addPicture()">${pic ? 'Change picture' : '+ Picture'}</button><button class="btn g s" onclick="statusSheet()">Status</button><button class="btn g s" onclick="renameEntry()">Rename</button><button class="btn g s" onclick="moveSheet()">Move</button><button class="btn g s" onclick="go('/place/${enc(d.path)}/${enc(e.name)}')">${pinned && pinned !== '—' ? 'Move pin' : 'Pin on map'}</button>${e.status !== 'RETIRED' ? '<button class="btn g s" onclick="retire()">Retire</button>' : ''}</div>`;
   if (mentions.length) h += '<h3>Mentioned in</h3>' + mentions.map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}"><div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.field.label)}</div></div></a>`).join('');
   $('#view').innerHTML = h;
-  if (pic) loadImage('world/' + pic).then(u => { const w = $('#picw'); if (w) w.innerHTML = u ? `<img class="pic" src="${u}" alt="">` : '<p class="small muted">Picture not downloaded yet — it will show after the next sync.</p>'; });
+  pictureUrl(e, d).then(u => { const w = $('#picw'); if (w && u) w.innerHTML = `<img class="pic" src="${u}" alt="">` + (pic ? '' : '<div class="picnote">A painted card drawn for this entry. Tap "+ Picture" to use your own.</div>'); });
   window.addPicture = () => pickImage(1600).then(img => {
     if (!img) return;
     const path = 'world/images/' + World.slug(e.name) + '-' + Date.now().toString(36) + '.jpg', g = newGroup();
@@ -573,7 +579,8 @@ function vSearch(q) {
     const qq = $('#q').value.trim(), any = qq || F.statuses.length || F.file;
     const res = any ? World.filter(S.docs.filter(x => !x.path.includes('reference/')), { q: qq, statuses: F.statuses, file: F.file, field: F.field }) : [];
     $('#res').innerHTML = !any ? '<p class="small muted">Type words, or pick a status or a file. Examples: tap UNSURE to see everything still undecided; type Hollowborn and pick the "People / species" field to see every Hollowborn.</p>'
-      : `<p class="small muted">${res.length} found</p>` + res.slice(0, 200).map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}"><div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.doc.title)}${r.field ? ' · ' + esc(r.field.label) + ': ' + esc(r.field.value.split('\n')[0]) : ''}</div></div><span class="chip ${r.entry.status}">${r.entry.status}</span></a>`).join('');
+      : `<p class="small muted">${res.length} found</p>` + res.slice(0, 200).map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}">${thumb(r.doc, r.entry)}<div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.doc.title)}${r.field ? ' · ' + esc(r.field.label) + ': ' + esc(r.field.value.split('\n')[0]) : ''}</div></div><span class="chip ${r.entry.status}">${r.entry.status}</span></a>`).join('');
+    fillThumbs();
   };
   show();
   $('#q').oninput = show;
@@ -647,6 +654,25 @@ async function loadImage(path) {
     if (b.status === 200) { u = 'data:image/' + (/\.png$/i.test(path) ? 'png' : 'jpeg') + ';base64,' + J(b).content.replace(/\s/g, ''); N.writeFile('img_' + path, u); }
   }
   return (imgMem[path] = u || '');
+}
+
+/* Every entry has a picture: its own (in the repo or a web link) or a painted silhouette card drawn here. */
+function pictureUrl(e, d) {
+  const pic = World.pictureOf(e);
+  if (/^https?:/.test(pic)) return Promise.resolve(pic);
+  if (pic) return loadImage('world/' + pic).then(u => u || Portrait.draw(e, d));
+  return Promise.resolve(Portrait.draw(e, d));
+}
+const thumb = (d, e) => `<img class="th" data-p="${enc(d.path)}" data-n="${enc(e.name)}" alt="">`;
+let thumbRun = 0;
+function fillThumbs() {
+  const run = ++thumbRun, imgs = [...document.querySelectorAll('img.th:not([src])')];
+  (function next(i) {
+    if (run !== thumbRun || i >= imgs.length) return;
+    const im = imgs[i], d = doc(dec(im.dataset.p)), e = d && World.entries(d).find(x => x.name === dec(im.dataset.n));
+    if (!e) return next(i + 1);
+    pictureUrl(e, d).then(u => { if (u) im.src = u; setTimeout(() => next(i + 1), World.pictureOf(e) ? 0 : 8); });
+  })(0);
 }
 
 /* ---------- pan and pinch-zoom (map and web) ---------- */
@@ -746,61 +772,47 @@ function vWeb() {
   select(null);
 }
 
-/* ---------- map ---------- */
-function vMap(placePath, placeName) {
-  const placing = placePath ? World.entries(doc(placePath) || { sections: [] }).find(x => x.name === placeName) : null;
-  $('#title').textContent = placing ? 'Pin ' + placing.name : 'Map';
-  const m = World.worldMap(S.docs);
-  if (!m) {
-    $('#view').innerHTML = `<h1>Map</h1><p class="muted">There's no map picture yet. Add one — a photo of a drawn map, or any image of Marrow — and you can pin places on it.</p><div class="bar"><button class="btn" id="addmap">Add a map picture</button></div>`;
-    $('#addmap').onclick = () => addMapPicture();
-    return;
-  }
-  const pins = World.pins(S.docs);
-  $('#view').innerHTML = (placing ? `<div class="banner gold noprint"><div class="b">Tap the map where <b>${esc(placing.name)}</b> is.</div><button class="btn s g" onclick="back()">Cancel</button></div>` : '') +
-    `<div class="pz" id="pz"><div class="pz-in" id="pzi"><p class="small muted" style="padding:20px">Loading the map…</p></div></div>` +
-    (placing ? '' : `<p class="small muted">${pins.length} pinned. Open any place or person and tap "Pin on map" to add one. <a href="${entryHref(m.doc, m.entry)}">Map entry</a> · <a href="#" id="chg">Change map picture</a></p>`);
-  if ($('#chg')) $('#chg').onclick = ev => { ev.preventDefault(); addMapPicture(); };
-  loadImage('world/' + m.picture).then(u => {
-    const inner = $('#pzi'); if (!inner) return;
-    if (!u) { inner.innerHTML = '<p class="small muted" style="padding:20px">The map picture hasn\'t downloaded yet. Sync and try again.</p>'; return; }
-    const im = new Image();
-    im.onload = () => {
-      const w = im.naturalWidth, h = im.naturalHeight;
-      inner.style.width = w + 'px'; inner.style.height = h + 'px';
-      inner.innerHTML = `<img src="${u}" width="${w}" height="${h}" style="display:block;pointer-events:none" alt="">` +
-        pins.map((p, i) => `<div class="pin" data-p="${i}" style="left:${p.x}%;top:${p.y}%"><i></i><span>${esc(p.entry.name)}</span></div>`).join('');
-      const pz = panZoom($('#pz'), inner, w, h, (x, y, target) => {
-        if (placing) {
-          const r = inner.getBoundingClientRect(), px = (x - r.left) / r.width * 100, py = (y - r.top) / r.height * 100;
-          if (px < 0 || px > 100 || py < 0 || py > 100) return;
-          change({ type: 'field', path: placePath, entry: placing.name, label: 'Map pin', value: px.toFixed(1) + ', ' + py.toFixed(1) }, `pinned ${placing.name} on the map`, true);
-          back(); toast('Pinned', 'Undo', undo); return;
-        }
-        const pin = target && target.closest && target.closest('[data-p]');
-        if (pin) { const p = pins[+pin.dataset.p]; go(entryHref(p.doc, p.entry)); }
-      });
-      const scalePins = () => inner.querySelectorAll('.pin').forEach(el => { el.style.transform = `translate(-50%,-100%) scale(${1 / pz.st.k})`; el.style.transformOrigin = '50% 100%'; });
-      scalePins(); new MutationObserver(scalePins).observe(inner, { attributes: true, attributeFilter: ['style'] });
-    };
-    im.src = u;
+/* ---------- the 3D map ---------- */
+let MAP = null, MAPVIEW = null;
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const had = document.querySelector(`script[data-src="${src}"]`);
+    if (had) return had.dataset.done ? res() : had.addEventListener('load', res);
+    const s = document.createElement('script'); s.src = src; s.dataset.src = src;
+    s.onload = () => { s.dataset.done = 1; res(); }; s.onerror = rej; document.head.appendChild(s);
   });
 }
-function addMapPicture() {
-  pickImage(2400).then(img => {
-    if (!img) return;
-    const path = 'world/images/map-' + Date.now().toString(36) + '.jpg', g = newGroup();
-    N.writeFile('img_' + path, img.url);
-    change({ type: 'image', path, b64: img.b64 }, 'added a map picture', true, g);
-    const m = World.worldMap(S.docs) || (() => { for (const d of S.docs) for (const e of World.entries(d)) if (e.name === 'World Map') return { doc: d, entry: e }; return null; })();
-    if (m) change({ type: 'field', path: m.doc.path, entry: 'World Map', label: 'Picture', value: path.replace(/^world\//, '') }, 'changed the map picture', true, g);
-    else {
-      const d03 = S.docs.find(x => x.num === '03'); if (!d03) return toast('File 03 is missing');
-      if (!d03.sections.some(x => x.title === 'Map')) change({ type: 'newsection', path: d03.path, title: 'Map' }, 'added a Map section to Geography', true, g);
-      change({ type: 'add', path: d03.path, section: 'Map', name: 'World Map', status: 'CANON', fields: [{ label: 'Picture', value: path.replace(/^world\//, '') }, { label: 'What it shows', value: '' }] }, 'added the world map', true, g);
-    }
-    render(); toast('Map added', 'Undo', undo);
+function unmountMap() { if (MAP) { try { MAPVIEW = MAP.view(); } catch (e) { } MAP.unmount(); MAP = null; } document.body.classList.remove('fullmap'); }
+function mapPins() {
+  return World.pins(S.docs).filter(p => !p.doc.path.includes('reference/')).map(p => {
+    const d = p.doc, e = p.entry, sec = e.section.title;
+    const kind = d.num === '03' ? (/region/i.test(sec) ? 'region' : 'feature') : d.num === '04' ? 'place' : d.num === '11' && /relic/i.test(sec) ? 'relic' : 'other';
+    const clean = v => (v || '').replace(/\[\[.*?\]\]/g, '').replace(/\s+/g, ' ').trim();
+    const type = clean(World.field(e, 'Type'));
+    const where = clean(World.field(e, 'Region') || World.field(e, 'Where'));
+    const sub = [type, where].filter(v => v && v !== '—').join(' · ') || clean(summary(e));
+    return { name: e.name, kind, type, x: p.x / 100, y: p.y / 100, ref: { path: d.path, name: e.name }, sub: sub.slice(0, 110) };
   });
+}
+function vMap(placePath, placeName, focusName) {
+  $('#title').textContent = placeName ? 'Pin ' + placeName : 'Map of ' + worldName();
+  document.body.classList.add('fullmap');
+  $('#view').innerHTML = '<div id="map3d"><div class="wm-msg">Loading the map…</div></div>';
+  const want = NAV.cur;
+  loadScript('map/terrain.js').then(() => loadScript('map.bundle.js')).then(() => {
+    const el = $('#map3d'); if (!el || NAV.cur !== want) return;
+    el.innerHTML = '';
+    MAP = WorldMap.mount(el, {
+      pins: mapPins(), view: MAPVIEW, placing: placeName || null,
+      onOpen: ref => { const d = doc(ref.path); if (d) go(entryHref(d, { name: ref.name })); },
+      portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
+      onPlace: (x, y) => {
+        change({ type: 'field', path: placePath, entry: placeName, label: 'Map pin', value: (x * 100).toFixed(1) + ', ' + (y * 100).toFixed(1) }, `pinned ${placeName} on the map`, true);
+        back(); toast('Pinned', 'Undo', undo);
+      },
+    });
+    if (focusName) setTimeout(() => { if (MAP) MAP.flyTo(focusName); }, 250);
+  }).catch(() => { const el = $('#map3d'); if (el) el.innerHTML = '<div class="wm-msg">The map couldn\'t load.</div>'; });
 }
 
 /* ---------- the whole world as one book (save as PDF) ---------- */
@@ -856,6 +868,7 @@ function sheet(html) { closeSheet(); const s = document.createElement('div'); s.
 function closeSheet() { const s = $('#sheet'); if (s) s.remove(); }
 
 function render() {
+  unmountMap();
   const h = NAV.cur.replace(/^\//, '').split('/').map(dec);
   switch (h[0]) {
     case 'f': return vFile(h[1]);
@@ -869,6 +882,7 @@ function render() {
     case 'timeline': return vTimeline();
     case 'web': return vWeb();
     case 'map': return vMap();
+    case 'mapf': return vMap(null, null, h[2]);
     case 'place': return vMap(h[1], h[2]);
     case 'book': return vBook();
     case 'newfile': return vNewFile();

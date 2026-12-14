@@ -47,6 +47,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Legends about it:** It's counted among weapons because a ruler who can't be lied to is armed against everyone. Courtiers say Varric's last words were "Not you too."
 - **Connected entries:** [[08 > Luxna]], [[08 > Varric the Founder]], [[04 > Sunken Varrow]], [[14 > The Lastlight Relic Rush]]
 - **Picture:** images/the-bare-crown.jpg
+- **Map pin:** 66.7, 45.0
 
 ### Vail's Tooth `[CANON]`
 - **Type:** Relic — a dagger
@@ -77,6 +78,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Legends about it:** The Ashkin say the Starheart is waiting for the one smith who can finish what it started. No one knows what that is.
 - **Connected entries:** [[08 > Kiln]], [[04 > Cinderhaven]], [[05 > Ashkin]]
 - **Picture:** images/the-starheart.jpg
+- **Map pin:** 51.5, 87.8
 
 ### The Yokebloom `[CANON]`
 - **Type:** Relic — a living plant, and the paste made from it, called yoke
@@ -94,6 +96,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Legends about it:** People say Merci made it so no one would ever have to be alone. Crowns use it so no beast can ever say no.
 - **Connected entries:** [[08 > Merci]], [[03 > The Ashward]], [[10 > 4. Tether]], [[13 > Law and Justice]]
 - **Picture:** images/the-yokebloom.jpg
+- **Map pin:** 60.0, 84.8
 
 ### The Black Tongue `[CANON]`
 - **Type:** Relic — a living liquid
@@ -127,6 +130,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Legends about it:** Deepfolk say the black sand left by a dead bearer still beats faintly for a day.
 - **Connected entries:** [[08 > Strata]], [[08 > Old Brann]], [[04 > Karrow Deep]], [[07 > The Deep Clans]]
 - **Picture:** images/the-heartstone-key.jpg
+- **Map pin:** 53.8, 40.4
 
 ### The Unfallen `[CANON]`
 - **Type:** Relic — a set of twelve floating stones
@@ -143,6 +147,7 @@ _Hunter gives each relic's overview; Claude fills in the detail._
 - **Legends about it:** Children in Lastlight say there were thirteen, and the thirteenth is still falling upward somewhere above the clouds.
 - **Connected entries:** [[08 > Reach]], [[10 > 6. Temper]], [[04 > Lastlight]], [[14 > The Lastlight Relic Rush]]
 - **Picture:** images/the-unfallen.jpg
+- **Map pin:** 64.5, 41.2
 
 ## Weapons and Armor
 

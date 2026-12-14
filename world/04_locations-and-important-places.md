@@ -32,6 +32,7 @@
 - **Secrets / hidden things:** The Warm Hand has a cell in the Foundry Ward that buys bodies from engine accidents.
 - **Current state:** Booming with engine work, and terrified the Greywater Fever will reach it up the Vell.
 - **Connected entries:** [[14 > The Engine Race]]
+- **Map pin:** 38.5, 52.8
 
 ### Cinderhaven `[CANON]`
 - **Type:** City; capital of the Ash Concord
@@ -45,6 +46,7 @@
 - **Secrets / hidden things:** The Glassworks are building a copy of the Thace Engine from stolen drawings.
 - **Current state:** Racing Varrow to build engines and buy up stillglass.
 - **Connected entries:** [[14 > The Engine Race]]
+- **Map pin:** 52.8, 89.2
 
 ### Saltmere `[CANON]`
 - **Type:** City on stilts; seat of the Tide Courts
@@ -58,6 +60,7 @@
 - **Secrets / hidden things:** The Tide-Queen pays the Warm Hand to take away fever corpses at night.
 - **Current state:** Under quarantine, choked with the sick.
 - **Connected entries:** [[14 > The Greywater Fever]]
+- **Map pin:** 16.9, 47.0
 
 ### Karrow Deep `[CANON]`
 - **Type:** Underground city
@@ -71,6 +74,7 @@
 - **Secrets / hidden things:** The lowest level breaks into a cave that no one who has gone down has come back from — except, once, Brann, with the Heartstone Key in his chest [[11 > The Heartstone Key]].
 - **Current state:** Rich from selling stillglass crystal to both Varrow and the Ash Concord.
 - **Connected entries:** [[05 > Deepfolk]]
+- **Map pin:** 53.5, 40.0
 
 ### Lastlight `[CANON]`
 - **Type:** Boomtown
@@ -84,6 +88,7 @@
 - **Secrets / hidden things:** Arc's storms keep circling it, and the brokers don't know why.
 - **Current state:** In the middle of a relic rush.
 - **Connected entries:** [[14 > The Lastlight Relic Rush]]
+- **Map pin:** 64.1, 41.8
 
 ## Fortresses, Castles, and Strongholds
 
@@ -99,6 +104,7 @@
 - **Secrets / hidden things:** The Ice Cells hold a necromancer the Wardens have kept alive for forty years, because she knows something they need.
 - **Current state:** Overwhelmed with fever dead from the Drownlands.
 - **Connected entries:** [[12 > The Cold Law]]
+- **Map pin:** 18.2, 56.6
 
 ### Frosthold `[CANON]`
 - **Type:** Fortress-town
@@ -112,6 +118,7 @@
 - **Secrets / hidden things:** The Ice Barrows hold every chief who ever ruled the Pale, perfectly preserved.
 - **Current state:** Quiet; refusing Varrow's offers to buy its whale oil for engines.
 - **Connected entries:** [[05 > Humans]]
+- **Map pin:** 37.0, 15.0
 
 ## Sacred Sites and Temples
 
@@ -127,6 +134,7 @@
 - **Secrets / hidden things:** The faces in the bark are people who followed the blossoms too far.
 - **Current state:** Woodcutters for the engines are getting closer every month.
 - **Connected entries:** [[08 > Merci]]
+- **Map pin:** 33.0, 32.0
 
 ### The Gallows Field `[CANON]`
 - **Type:** Battlefield shrine
@@ -140,6 +148,7 @@
 - **Secrets / hidden things:** The ground is still full of bones no one cooled — but cold for two hundred years, so useless to the Warm Hand.
 - **Current state:** Busy with pilgrims since the fever began.
 - **Connected entries:** [[08 > Dread]], [[12 > The War of Ash]]
+- **Map pin:** 43.0, 60.0
 
 ### The Crossroads of Seven Ruins `[CANON]`
 - **Type:** Ruined crossroads shrine
@@ -153,6 +162,7 @@
 - **Secrets / hidden things:** The seventh town fell because its people tried to bargain with Vail.
 - **Current state:** Crowded with gamblers betting on the Engine Race.
 - **Connected entries:** [[08 > Vail]]
+- **Map pin:** 58.5, 50.5
 
 ## Ruins and Lost Places
 
@@ -168,6 +178,7 @@
 - **Secrets / hidden things:** Maw opened the Sink on purpose, and something in the Founder's Tomb is why.
 - **Current state:** Relic hunters are reaching its upper streets for the first time.
 - **Connected entries:** [[12 > The Swallowing of Old Varrow]], [[08 > Maw]]
+- **Map pin:** 66.5, 44.5
 
 ## Dungeons, Caves, and Dangerous Places
 
@@ -183,6 +194,7 @@
 - **Secrets / hidden things:** A skilled Heave caster can draw enormous heat here — and dies of Seamrot within a year.
 - **Current state:** The Lantern College is planning an expedition.
 - **Connected entries:** [[09 > Seamrot]], [[14 > The Warm Barrens Expedition]]
+- **Map pin:** 79.5, 49.0
 
 ## Taverns, Markets, and Gathering Spots
 
@@ -198,6 +210,7 @@
 - **Secrets / hidden things:** The cellar trapdoor opens onto a boat the Warm Hand uses.
 - **Current state:** Still open through the quarantine.
 - **Connected entries:** [[08 > Mags Tolle]]
+- **Map pin:** 17.1, 47.9
 
 ## Other Important Places
 - The Cold Market in Greyhallow, where families bring their dead to be cooled before burial (part of [[04 > Greyhallow]]).

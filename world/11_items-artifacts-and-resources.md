@@ -26,10 +26,100 @@
 - **Weaknesses / curses / costs:** Each relic has its own.
 - **Legends about it:** Every relic hunter has a story about the one that took their friend.
 - **Connected entries:** [[03 > The Seams]], [[07 > Relic Brokers of Lastlight]]
-- **How they're made in this project:** Hunter designs each relic himself, one at a time, using the Artifact Entry Template above.
+- **How they're made in this project:** Hunter designs each relic himself — he gives the overview, and Claude fills in the detail.
+- **The seven relics:** 1 [[11 > The Bare Crown]] · 2 [[11 > Vail's Tooth]] · 3 [[11 > The Starheart]] · 4 [[11 > The Yokebloom]] · 5 [[11 > The Black Tongue]] · 6 — waiting on Hunter · 7 [[11 > The Unfallen]]
 
-#### Individual Relics
-- None designed yet — waiting on Hunter.
+## The Seven Relics
+_Hunter gives each relic's overview; Claude fills in the detail. Relic 6 is still to come._
+
+### The Bare Crown `[CANON]`
+- **Type:** Relic — a crown, counted among weapons
+- **Appearance:** A thin band of pale, smooth metal like polished bone, with a ring of tiny lidded eyes worked into it. The eyes stay shut. When someone lies to the wearer, they open — so everyone in the room sees the lie too.
+- **Powers / properties:** Grants "the Truth": a passive sense that tells the wearer, every time, when someone is lying to them. It works without effort or casting.
+  - It tells only that something is a lie, not what the truth is.
+  - It catches lies, not mistakes. Someone who believes what they're saying isn't lying, even if they're wrong.
+  - It only works on lies spoken to the wearer, in person.
+  - A lie arrives as a cold pressure behind the wearer's eyes.
+- **Creator and origin:** Luxna, which wants to know everything about everyone while staying unknown itself.
+- **History of owners:** Legend says Varric the Founder wore it, and no one who lied to him lived. It passed down the kings of Varrow until 412 AV, when it was lost in the Swallowing of Old Varrow.
+- **Current location / holder:** Buried with the palace of Sunken Varrow at the bottom of the Sink. Relic hunters are digging toward it.
+- **Weaknesses / curses / costs:** It costs nothing to use. The price is knowing: wearers hear every kind lie their families tell and every flattering lie at court, and most end their lives trusting no one. Luxna studies everyone the wearer meets through the crown's eyes.
+- **Legends about it:** It's counted among weapons because a ruler who can't be lied to is armed against everyone. Courtiers say Varric's last words were "Not you too."
+- **Connected entries:** [[08 > Luxna]], [[08 > Varric the Founder]], [[04 > Sunken Varrow]], [[14 > The Lastlight Relic Rush]]
+
+### Vail's Tooth `[CANON]`
+- **Type:** Relic — a dagger
+- **Appearance:** A short, narrow blade of dull grey metal with no guard. Its edges always look slightly blurred, as if it's in several places at once, and no two people describe its handle the same way.
+- **Powers / properties:**
+  - When no one is holding it, anyone can see it. The moment someone picks it up, it vanishes from every eye but theirs.
+  - Its cuts wither. The flesh around even a scratch starts to age and rot within minutes and spreads outward, like Wither cast into the wound. It only speeds what flesh would do anyway, so cold slows it, and cutting the rot away in time stops it.
+- **Creator and origin:** Vail. When someone holds the Tooth, it exists in only one of all the ways things could be: the holder's. Everyone else sees the version of the world where no knife is there.
+- **History of owners:** Passed hand to hand among assassins for centuries. Its last known holder was found in 1288 AV in a locked room in Saltmere, rotted to the bone, with the dagger lying in plain sight on the floor.
+- **Current location / holder:** Unknown. It hasn't been seen since 1288 AV. Either it's hidden well, or someone has been holding it all this time.
+- **Weaknesses / curses / costs:** A little of every withering comes back to the hand that holds it. Long-time holders have grey, shrunken hands that look a hundred years old.
+- **Legends about it:** Dicecasters say whoever holds it is never alone, because Vail is holding the other end.
+- **Connected entries:** [[08 > Vail]], [[10 > 8. Wither]], [[04 > Saltmere]]
+
+### The Starheart `[CANON]`
+- **Type:** Relic — a smith's hammer
+- **Appearance:** A blackened haft wrapped in ashsteel wire. The head is a cage of fused slag around a fist-sized core of white fire — the heart of a star — too bright to look at straight. It hums like a furnace, and the air above it shimmers.
+- **Powers / properties:**
+  - It's always exactly as hot as the work in front of it needs, from softening gold to working ashsteel. It never cools, and it never burns a worthy hand.
+  - Metal worked with it comes out flawless. Blades forged under it don't chip, crack, or dull.
+  - The core is real star-matter, which weighs as much as a mountain in a space the size of a fist. In a worthy hand the Starheart weighs as much as an ordinary hammer. For everyone else it weighs what it truly does, and won't move.
+- **Who is worthy:** A maker who has never knowingly passed off flawed work as sound. Kiln judges makers by their work and nothing else — not birth, not strength, not goodness.
+- **Creator and origin:** Kiln. It's the hammer Kiln worked the forge of the Creation with, set down before the work was finished — the unfinished thing in Kiln's secret.
+- **History of owners:** It fell in the Ashward before there were people, and the Ashkin built Cinderhaven's Thousand Forges around the spot. Only nine smiths in recorded history have lifted it. The last died in 1102 AV, two years before the War of Ash, and the blades she left behind armed the Concord's war-queens.
+- **Current location / holder:** Where it fell, at the heart of the Thousand Forges in Cinderhaven. Every Ashkin smith tries to lift it once, on the day they become a master.
+- **Weaknesses / curses / costs:** An unworthy hand that grips it too long is cooked to the bone. A worthy smith who knowingly lets a flawed piece leave the forge feels the hammer grow heavy, and if they don't make it right, it never lifts for them again.
+- **Legends about it:** The Ashkin say the Starheart is waiting for the one smith who can finish what it started. No one knows what that is.
+- **Connected entries:** [[08 > Kiln]], [[04 > Cinderhaven]], [[05 > Ashkin]]
+
+### The Yokebloom `[CANON]`
+- **Type:** Relic — a living plant, and the paste made from it, called yoke
+- **Appearance:** A single pale, leafless flower as wide as a cart wheel, with fleshy petals warm as skin and veins that glow faint orange. It grows from bare hot rock in total darkness, in cave systems miles below the Ashward's volcanoes. Every stem in those caves grows from one root.
+- **Powers / properties:**
+  - It blooms for one night every hundred years. The petals are ground into a thick, sweet, amber paste: yoke.
+  - A full dose of yoke drops the taker into a trance and bonds them, on a level beyond the body, with the first living thing they see. The bond is permanent. They feel each other always, and the taker bends to the other's will for the rest of their life.
+  - Fed to a beast, yoke tames it. The beast does the bidding of the one person it saw first, and no one else.
+  - Unlike Tether, the bond doesn't need consent. That's why it's a relic and not a power.
+- **How it's used:** Kingdoms tame the great beasts of the land with it. These yoking rites are kept for kings and the highest nobles, because a beast will serve only one person. People also take thinned yoke for pleasure: two people take it together and make sure they see each other first — "going under together." Thinned yoke gives one night of shared trance that people describe as becoming one with each other and the stars. Yoke that isn't thinned enough bonds them for life.
+- **Creator and origin:** Merci, who brought life out of the elements Kiln forged — the bloom grows in Kiln's heat. It's Tether made into a flower, without Tether's rules.
+- **History of owners:** The Ash Concord controls the caves and has traded yoke to crowns for centuries. The last bloom was in 1251 AV, and the next is due in 1351 AV. Every realm's store is running low.
+- **Current location / holder:** The caves beneath the Ashward, guarded by the Ash Concord. Stored yoke sits in royal vaults. Varrow keeps a yoked Sink Crawler beneath the Ashen Keep, and the Concord's war-queens ride yoked Ashhounds.
+- **Weaknesses / curses / costs:** Who the taker sees first is luck. There are stories of nobles bonded for life to a servant, a horse, or a rat. The bond can't be broken: when one side dies, the other wastes away. Yoking anything without a crown's leave is a crime everywhere.
+- **Legends about it:** People say Merci made it so no one would ever have to be alone. Crowns use it so no beast can ever say no.
+- **Connected entries:** [[08 > Merci]], [[03 > The Ashward]], [[10 > 4. Tether]], [[13 > Law and Justice]]
+
+### The Black Tongue `[CANON]`
+- **Type:** Relic — a living liquid
+- **Appearance:** About a bucketful of black liquid, bright as a mirror, that bristles into needle spikes and ripples like iron filings on a magnet. It moves on its own, crawling toward warmth and breath. It's kept sealed in a stillglass jar — it can't eat anything that was never alive.
+- **Powers / properties:**
+  - The moment it touches anything living, or anything that once lived (wood, leather, bone), it flows over it and swallows it whole in seconds. Then it dissolves it slowly and painfully, from the outside in, over hours.
+  - While someone is inside it, they can speak directly with beings from outside the world — any being, not only the four mortals know. A being may answer, refuse, ask for something in return, or grant a favor. Most say nothing.
+  - What it eats completely, it keeps: the Tongue grows with every body it finishes.
+- **How to survive it:** The only way is water. The asker sits in a tub of water up to the chest and lets the Tongue swallow their head; it won't touch the water below. A second person counts, then lays them back under the surface before it's had them long enough to do lasting damage. The Tongue hisses, steams, and dissolves wherever it meets the water. Survivors come up with no hair, no lips, and skin like melted wax — and the Tongue comes out smaller every time.
+- **Creator and origin:** Maw, the endless throat. Inside the Tongue, the asker is inside Maw — the closest a living thing can come to the beings outside physics without dying. Water undoes it because Undertow, Maw's ally, carries everything in water down to Maw. The part that touches water simply goes home.
+- **History of owners:** Brought up out of the Gullet by Tidekin divers in 1009 AV, the year of the Saltmere Flood; nine divers died bringing it up. Stolen from the Tide Courts by the Fifth Seat in 1150 AV.
+- **Current location / holder:** The Fifth Seat. Its leaders are survivors of it, called the faceless.
+- **Weaknesses / curses / costs:** Every use costs flesh, and every death feeds it. The Fifth Seat keeps it large by feeding it the condemned. Any water — fresh, salt, or rain — destroys whatever part it touches.
+- **Legends about it:** The faceless say every being has answered at least once, and that one of them asked to be let in.
+- **Connected entries:** [[08 > Maw]], [[08 > Undertow]], [[07 > The Fifth Seat]], [[03 > The Gullet]]
+
+### The Unfallen `[CANON]`
+- **Type:** Relic — a set of twelve floating stones
+- **Appearance:** Smooth grey-blue stones, from the size of a walnut to the size of a fist, cold to the touch and ringed with a faint frost-light. Let go of one and it hangs in the air where you left it.
+- **Powers / properties:**
+  - Each stone holds energy forever. Nothing leaks out over time; energy only leaves when someone draws it out on purpose. (Every tempered object fades. The Unfallen never do.)
+  - The more energy a stone holds, the more weight it can carry. A baseball-sized stone with enough in it can lift a grown man and carry him through the air.
+  - In everything else they follow real physics. Holding a weight still costs nothing. Climbing spends energy — more the heavier the load and the higher it goes. Coming back down puts energy back in.
+  - They're charged with Temper, or simply by forcing a stone downward against its lift: the push is stored.
+- **Creator and origin:** Reach, which keeps things apart so Maw can't pull everything into one point. Each stone is a small refusal to fall.
+- **History of owners:** The first relics out of the new Seam at Lastlight in 1311 AV, found together in a hollow in the rock. The Relic Brokers sold them one at a time. House Kessel bought four, and the Lantern College bought one, which Orlen Thace is studying for the engines. Ash Concord agents stole two. The other five went to buyers whose names the brokers won't give.
+- **Current location / holder:** Scattered among those owners.
+- **Weaknesses / curses / costs:** A stone that runs dry is just a stone, and a flyer whose stone runs dry falls. Flyers die this way every month in Lastlight. No known tool has scratched one; whether the Starheart could crack one, and what would come out, no one wants to find out.
+- **Legends about it:** Children in Lastlight say there were thirteen, and the thirteenth is still falling upward somewhere above the clouds.
+- **Connected entries:** [[08 > Reach]], [[10 > 6. Temper]], [[04 > Lastlight]], [[14 > The Lastlight Relic Rush]]
 
 ## Weapons and Armor
 

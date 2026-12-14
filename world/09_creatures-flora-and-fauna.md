@@ -49,7 +49,7 @@
 - **Abilities / weaknesses:** Tough shell; feel footsteps from far away. Blind, and hate bright light.
 - **Danger level:** High
 - **Intelligence:** Animal
-- **Uses (hunting, taming, materials):** Their shells make light armor; Deepfolk eat their legs
+- **Uses (hunting, taming, materials):** Their shells make light armor; Deepfolk eat their legs. Varrow's kings keep one yoked beneath the Ashen Keep [[11 > The Yokebloom]]
 - **Legends and folklore:** Lastlight guides say they gather wherever a relic is about to be found.
 - **Connected entries:** [[04 > Lastlight]]
 
@@ -73,7 +73,7 @@
 - **Abilities / weaknesses:** Can walk on hot rock and breathe sulfur fumes. Dislike cold water.
 - **Danger level:** Moderate
 - **Intelligence:** Clever animal
-- **Uses (hunting, taming, materials):** Ashkin raise tamed ones as guard dogs
+- **Uses (hunting, taming, materials):** Ashkin raise tamed ones as guard dogs. The Concord's war-queens ride yoked ones [[11 > The Yokebloom]]
 - **Legends and folklore:** An ashhound howling at a forge means the forge will crack.
 - **Connected entries:** [[05 > Ashkin]]
 

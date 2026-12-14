@@ -132,15 +132,19 @@ _One line per event, oldest first._
 |------|-------|------|
 | The beginning | The Ancients create the world | [[12 > The Creation]] |
 | Year 0 | Varric crowned; Varrow founded | [[12 > The Founding of Varrow]] |
-| 412 AV | The Swallowing of Old Varrow | [[12 > The Swallowing of Old Varrow]] |
+| 412 AV | The Swallowing of Old Varrow; the Bare Crown lost with it | [[12 > The Swallowing of Old Varrow]] |
 | 600 AV | Lantern College founded | [[07 > Lantern College]] |
 | 902–915 AV | The Tide Wars | [[12 > Wars and Conflicts]] |
-| 1009 AV | The Saltmere Flood | [[12 > Disasters and Catastrophes]] |
+| 1009 AV | The Saltmere Flood; the Black Tongue brought up from the Gullet | [[12 > Disasters and Catastrophes]] |
+| 1102 AV | The last smith to lift the Starheart dies | [[11 > The Starheart]] |
 | 1104–1131 AV | The War of Ash | [[12 > The War of Ash]] |
 | 1135 AV | The Cold Law and the Wardens founded | [[12 > The Cold Law]] |
+| 1150 AV | The Fifth Seat steals the Black Tongue | [[11 > The Black Tongue]] |
 | 1201 AV | Lantern College splits into Ledger and Ember | [[07 > Lantern College]] |
+| 1251 AV | The Yokebloom's last bloom (next due 1351 AV) | [[11 > The Yokebloom]] |
 | 1271 AV | Aldric Varrow III crowned | [[08 > Aldric Varrow III]] |
+| 1288 AV | Vail's Tooth last seen, in Saltmere | [[11 > Vail's Tooth]] |
 | 1290 AV | The first Thace Engine | [[12 > The First Engine]] |
 | 1304 AV | First hum-stones found in the Sink | [[10 > Hum-stones]] |
 | 1310 AV | Sable Wren chosen by Luxna (kept secret; rumors spread in 1312) | [[08 > Sable Wren]] |
-| 1311 AV | New Seam opens in the Sink; Greywater Fever returns | [[14 > The Lastlight Relic Rush]] |
+| 1311 AV | New Seam opens in the Sink and the Unfallen are found; Greywater Fever returns | [[14 > The Lastlight Relic Rush]] |

@@ -68,7 +68,7 @@ _Entry template:_
 - Kingdom of Varrow · The Ash Concord · The Tide Courts · The Pale Holds · The Deep Clans
 
 ## Law and Justice
-- **Crimes and punishments:** Pall — burning alive, so the body can never be raised. Drawing from an unwilling person — hanging. Mirage on the unwilling — the eyes put out. Leaving a corpse uncooled — a heavy fine. Grave robbing and body snatching — hanging. Theft — branding or fines.
+- **Crimes and punishments:** Pall — burning alive, so the body can never be raised. Drawing from an unwilling person — hanging. Mirage on the unwilling — the eyes put out. Leaving a corpse uncooled — a heavy fine. Grave robbing and body snatching — hanging. Yoking anything without a crown's leave — the hand that fed the yoke is cut off. Theft — branding or fines.
 - **Courts and judges:** Royal judges in Varrow; forge-masters in the Ashward; clan-speakers in the Drownlands; the Moot in the Pale; oath-holders below ground.
 - **Trial customs:** In Varrow, an accused person may demand "trial by tithe": a tither moves the victim's wound into the accused. If the accused is innocent, people say, Dread won't let the wound take. Most die anyway.
 - **Outlaws and exiles:** Exiles are sent to the Warm Barrens, where Seamrot usually finishes them.

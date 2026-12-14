@@ -39,7 +39,7 @@ _Entry template:_
 - **What is happening:** A collapse exposed a new Seam in the Sink's walls full of relics, and thousands have come to dig. Hunters are reaching Sunken Varrow's upper streets for the first time.
 - **Who is involved:** The Relic Brokers of Lastlight, the Deep Clans, House Kessel, Sable Wren
 - **Where:** Lastlight and the Sink [[04 > Lastlight]]
-- **Stakes:** Relics no one understands are pouring into the world.
+- **Stakes:** Relics no one understands are pouring into the world. The Unfallen came out first [[11 > The Unfallen]], and diggers are tunneling toward Sunken Varrow's palace, where the Bare Crown was lost [[11 > The Bare Crown]].
 - **Current state:** Lawless. The Deep Clans are fighting brokers who dig into their walls.
 - **Last updated:** 9 Longdark, 1312 AV
 
@@ -89,6 +89,8 @@ _Entry template:_
 _What people believe, true or not._
 - There are more beings than four. (True.)
 - A relic in the Sink can stop time. (Unknown.)
+- Someone in Varrow has been carrying Vail's Tooth for twenty years. (Unknown.)
+- The faceless of the Fifth Seat have spoken with gods no temple knows. (True.)
 - The king is already dead, and a Mirage-worker hides it. (False.)
 - Someone in Lastlight has seen Luxna and kept their eyes. (True.)
 - The Drownlands are sinking faster because the sea is hungry. (True, in a way — it's Undertow.)

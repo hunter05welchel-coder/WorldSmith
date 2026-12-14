@@ -265,7 +265,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Secrets:** There is one thing Merci has never forgiven. No one knows what it is.
 - **Current situation:** Greyroot is being cut for engine fuel, and she has forgiven that too.
 - **Alive / dead / unknown:** Exists.
-- **Connected entries:** [[10 > 3. Quicken]], [[10 > 4. Tether]], [[04 > The Weeping Grove]]
+- **Connected entries:** [[10 > 3. Quicken]], [[10 > 4. Tether]], [[04 > The Weeping Grove]], [[11 > The Yokebloom]]
 
 ### Luxna `[CANON]`
 - **Also known as:** The Unseen, the Question
@@ -288,13 +288,13 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Secrets:** The orange stripe in the stories comes from something real: the one time Arc's light almost caught it, Luxna fled across the world and left a scorched line in the rock that still runs through the Spine.
 - **Current situation:** Watching mortals study magic with great interest — and watching Sable Wren.
 - **Alive / dead / unknown:** Exists.
-- **Connected entries:** [[10 > 5. Mirage]], [[10 > 6. Temper]], [[08 > Sable Wren]]
+- **Connected entries:** [[10 > 5. Mirage]], [[10 > 6. Temper]], [[08 > Sable Wren]], [[11 > The Bare Crown]]
 
 ### Vail `[CANON]`
 - **Also known as:** The First (in-world belief), the Dice, Every-Way
 - **Role / title:** Being of entropy, possibility, and omnipotence
 - **People / species:** Being
-- **Age and birth date:** In-world, believed to be the first being. Whether that's true is undecided `[UNSURE]`.
+- **Age and birth date:** Has no birth. In-world, believed to be the first being. It wasn't.
 - **Appearance:** Never the same twice. Vail looks like every way it could look at once — a shape flickering between forms too fast to hold, its edges fraying into dust. Where it stands, things age, crumble, and sometimes bloom. Stare too long and your own face starts flickering between the faces you could have had.
 - **Personality:** Unknowable and amused. It doesn't care which outcome happens, only that there are outcomes.
 - **Voice / speech habits:** Every possible word at once — a hiss of overlapping voices that somehow settles into one sentence.
@@ -306,11 +306,11 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Family and relationships:** No family. Bound to Ebb: Ebb carries time, but time only runs forward because Vail's entropy only runs one way.
 - **Allies:** Ebb, whether Ebb likes it or not. Hush, whose silence trembles with Vail's possibility. Brood. Blight.
 - **Enemies:** Kiln, which builds order for Vail to wear down.
-- **Backstory:** One of the creators of the world. Believed in-world to be the first.
-- **Secrets:** Vail knows whether it was truly the first — and has never said.
+- **Backstory:** One of the creators of the world. Believed in-world to be the first. It wasn't — and it has never corrected anyone.
+- **Secrets:** Vail knows it wasn't the first, and knows who was. It has never said.
 - **Current situation:** Everywhere, always.
 - **Alive / dead / unknown:** Exists.
-- **Connected entries:** [[10 > 7. Hazard]], [[10 > 8. Wither]], [[04 > The Crossroads of Seven Ruins]]
+- **Connected entries:** [[10 > 7. Hazard]], [[10 > 8. Wither]], [[04 > The Crossroads of Seven Ruins]], [[11 > Vail's Tooth]]
 
 ### Maw `[CANON]`
 - **Also known as:** No name among mortals. Miners call the pull they feel in the deep "the Deep Hunger."
@@ -332,7 +332,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Secrets:** The Sink was a mouth that opened on purpose. Old Varrow wasn't swallowed by accident.
 - **Current situation:** Slowly winning. Everything is falling toward it.
 - **Alive / dead / unknown:** Exists.
-- **Connected entries:** [[03 > The Sink]], [[12 > The Swallowing of Old Varrow]]
+- **Connected entries:** [[03 > The Sink]], [[12 > The Swallowing of Old Varrow]], [[11 > The Black Tongue]]
 
 ### Ebb `[CANON]`
 - **Also known as:** No name among mortals. People speak of "the ebb of years" without knowing it's someone.
@@ -376,7 +376,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Secrets:** The stars are so far apart because Reach pushed them away to protect them from Maw.
 - **Current situation:** Still stretching. The world grows a little farther apart every year — just as the real universe is expanding.
 - **Alive / dead / unknown:** Exists.
-- **Connected entries:** [[08 > Maw]], [[10 > 9. Heave]]
+- **Connected entries:** [[08 > Maw]], [[10 > 9. Heave]], [[11 > The Unfallen]]
 
 ### Kiln `[CANON]`
 - **Also known as:** No name among mortals. Smiths call a furnace that burns too hot "kiln-touched."
@@ -395,10 +395,10 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Allies:** Merci.
 - **Enemies:** Maw, which devours its stars. Vail, which wears down its work. Undertow.
 - **Backstory:** Worked the forge of the Creation: forged the elements by fusion, and Merci brought life out of them.
-- **Secrets:** Kiln left something unfinished in the forge of creation. It may be one of the relics.
+- **Secrets:** Kiln left something unfinished in the forge of creation. Its hammer, the Starheart, still waits for someone to finish it.
 - **Current situation:** Tending the stars.
 - **Alive / dead / unknown:** Exists.
-- **Connected entries:** [[02 > The Creation]], [[03 > The Ashward]]
+- **Connected entries:** [[02 > The Creation]], [[03 > The Ashward]], [[11 > The Starheart]]
 
 ### Arc `[CANON]`
 - **Also known as:** No name among mortals. Storm sailors speak of "the crackle."

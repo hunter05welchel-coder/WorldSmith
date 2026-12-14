@@ -6,6 +6,8 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-14 | 11, 01, 07, 08, 09, 12, 13, 14 | Six of the seven relics designed from Hunter's overviews: the Bare Crown, Vail's Tooth, the Starheart, the Yokebloom, the Black Tongue, the Unfallen. Carried through the beings who made them, the factions and beasts that use them, the law, the timeline, and the relic rush. Relic 6 is still to come. |
+| 2026-12-14 | 08, 15 | Vail was not the first being (Hunter). |
 | 2026-12-14 | All | Hunter handed filling the world to Claude. Every blank field in every file filled. World named Marrow. Added regions, places, six peoples, cultures, languages, nineteen factions, characters, creatures, plants, diseases, materials, calendar, history, governments, laws, economy, and current events. |
 | 2026-12-14 | 08 | Two-families idea cut. The seven new beings made canon; six more added: Brood, Lull, Kin, Undertow, Blight, Strata. Dread, Merci, and Luxna given true forms that fit the vibe; their old looks kept as mortal folk images. |
 | 2026-12-14 | 10 | The ten powers made canon and renamed: Pall, Tithe, Quicken, Tether, Mirage, Temper, Hazard, Wither, Heave, Vigil. Magic is called "the Draw" in-world. Ichor named. Open questions about magic settled. |
@@ -30,8 +32,9 @@ _Newest first. One line per update._
 _Gaps Claude has flagged. Answered questions move to the bottom with the answer._
 | # | Question | Related file / entry | Status |
 |---|----------|----------------------|--------|
-| Q3 | Was Vail truly the first being? (Hunter left this undecided on purpose.) | 08 > Vail | Open |
-| Q18 | The individual relics — what each one looks like, does, costs, and where it's found. Hunter designs these himself. | 11 > Relics of the Ancients | Open |
+| Q21 | Vail wasn't the first being. Who was — or was there no first? (Vail knows.) | 08 > Vail | Open |
+| Q22 | Relic 6: Hunter listed relics 1–5 and 7. What's the sixth? | 11 > Relics of the Ancients | Open |
+| Q23 | The Yokebloom: Claude read "permanent trance" as a bond that never breaks while takers and tamed beasts still live and act, plus thinned doses for one-night use. Is that right, or should a full dose leave people in a trance for good? | 11 > The Yokebloom | Open |
 
 ## Contradictions Flagged
 _Places where new info conflicts with existing canon. Hunter decides._
@@ -46,10 +49,12 @@ _Places where new info conflicts with existing canon. Hunter decides._
 _Claude's proposals that aren't canon yet._
 | # | Idea | Would affect | Status |
 |---|------|--------------|--------|
-| I16 | Relics punish anyone a being hasn't chosen | 11 > Relics of the Ancients | Left to Hunter, relic by relic |
+| I18 | Hush was the first being — the emptiness the others built the world inside. | 08 > Hush, 08 > Vail | Awaiting Hunter |
 
 ## Retired Canon
 _Anything replaced or removed, kept for history._
+- 2026-12-14 — **Vail's age**: "In-world, believed to be the first being. Whether that's true is undecided `[UNSURE]`." Hunter decided: Vail was not the first.
+- 2026-12-14 — **Relics of the Ancients**: "Individual Relics — none designed yet, waiting on Hunter." Replaced by the seven relics.
 - 2026-12-14 — **Dread's look**: "a cloaked wendigo that always carries a scythe." Retired as its true form because it didn't fit the vibe (Hunter's call). Kept as the folk image mortals carve. New true form: a vast web of raw nerve stretched through the dark. [[08 > Dread]]
 - 2026-12-14 — **Merci's look**: "a tall, woodlike temptress of cherry blossom and birch who always carries a birch-wood bow staff." Retired as her true form to fit the vibe; kept as the folk image. New true form: a vast, endlessly healing body of pale new tissue that blossoms where it closes over wounds. [[08 > Merci]]
 - 2026-12-14 — **Luxna's look**: "a white wolf with an orange stripe down its back." Retired as its true form to fit the vibe; kept as the folk image, and the stripe now has a real cause (the Scorch Line). "Never seen by mortal eyes" stays canon. [[08 > Luxna]]
@@ -77,3 +82,6 @@ _Anything replaced or removed, kept for history._
 - Q19 Learning more than one power — possible; a second takes years, a third is almost unheard of.
 - Q20 In-world documents — they'll get their own file (19) when the first is written.
 - Ideas adopted 2026-12-14: I1 (gifts carry something of the giver), I2 (every mortal spell feeds Vail), I3 (natural reactor ground — the Hot Wells), I4 (rival schools — Ledger and Ember), I7 (casters lean on the spectrum), I8 (creation costs more), I9 (skill is efficiency), I11 (drawing from surroundings), I12 (stored energy), I13 (shared and forbidden draws), I14 (ichor), I17 (ley lines — the Seams). Rejected earlier: I15.
+- Q3 Was Vail truly the first being — no (Hunter, 2026-12-14). Who was is Q21.
+- Q18 The individual relics — six designed 2026-12-14 from Hunter's overviews; the sixth is Q22.
+- I16 Relics punishing anyone a being hasn't chosen — decided relic by relic: the Starheart burns the unworthy, the Black Tongue eats everyone, the others don't care who holds them.

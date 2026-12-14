@@ -137,7 +137,7 @@
 - **Territory / reach:** Most of Varrow's foundries and banks
 - **Membership and who can join:** By blood or marriage
 - **Symbol / colors / motto:** A gold coin on a gear · gold and brown · "Everything Has a Price"
-- **Resources and strength:** Money, and the crown's debts
+- **Resources and strength:** Money, the crown's debts, and four of the Unfallen [[11 > The Unfallen]]
 - **Allies:** Merchants, the Relic Brokers of Lastlight
 - **Enemies:** House Varrow
 - **History:** Rose from moneylenders to the kingdom's biggest creditor during the engine boom.
@@ -309,17 +309,17 @@
 ### The Fifth Seat `[CANON]`
 - **Type:** Heretic society
 - **Goals:** Prove there are more beings than the four.
-- **Leader(s):** Unknown
+- **Leader(s):** The faceless — members who have survived the Black Tongue. Their names are unknown.
 - **Structure / ranks:** Cells of three
 - **Headquarters:** Unknown
 - **Territory / reach:** Scholars and relic hunters everywhere
 - **Membership and who can join:** By invitation
 - **Symbol / colors / motto:** An empty chair · none worn openly · "Someone Is Missing"
-- **Resources and strength:** Small but clever
+- **Resources and strength:** Small but clever, and they hold the Black Tongue [[11 > The Black Tongue]]
 - **Allies:** Some Ember School scholars
 - **Enemies:** Every temple
 - **History:** Named for an empty fifth seat carved beside four in an old shrine.
-- **Secrets:** They have a hum-stone that once hummed with no partner.
+- **Secrets:** They have a hum-stone that once hummed with no partner. They feed the Black Tongue the condemned to keep it large, and through it they've heard beings no temple has a name for.
 - **Current state:** Excited about what's coming out of the Sink.
 - **Connected entries:** [[08 > The Ancients]]
 

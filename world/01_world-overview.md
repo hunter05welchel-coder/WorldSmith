@@ -19,7 +19,7 @@ _Rules Hunter sets about how the world works as a story, not physics._
 - Every entry gets every field filled in. `[CANON]`
 - Everything must fit one vibe: real physics, cosmic beings, gruesome costs. Anything that doesn't fit gets reworked, with the old version kept in 15 as retired canon. `[CANON]`
 - Hunter handed filling in the world to Claude on 2026-12-14. Claude's additions are canon until Hunter changes them; big changes of direction get checked with Hunter first. `[CANON]`
-- Hunter designs every relic himself. `[CANON]`
+- Hunter designs every relic himself: he gives the overview, Claude fills in the detail. There are seven. `[CANON]`
 - Everything stays modular: when something changes, every connected entry is updated so the world stays logical. `[CANON]`
 
 ## Things That Must Never Exist Here

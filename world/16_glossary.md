@@ -27,7 +27,9 @@
 - **AV** — calendar — years After Varric's crowning — 12 — _also heard as: —_
 
 ## B
+- **The Bare Crown** — item/material — Relic — a crown, counted among weapons — 11 — _also heard as: —_
 - **Being** — concept — the in-world word for the gods Hunter calls the Ancients — 08 — _also heard as: —_
+- **The Black Tongue** — item/material — Relic — a living liquid — 11 — _also heard as: —_
 - **Blight** — person/being — Being of sickness and small life; holds up the tiny living things — germs, molds, and rot — that break the… — 08 — _also heard as: —_
 - **Bloodbirch** — creature/plant — White birch that bleeds red sap when cut — 09 — _also heard as: —_
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
@@ -170,6 +172,7 @@
 - **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
 - **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
 - **Spore-speech** — culture/religion/language — The Mycel — 06 — _also heard as: —_
+- **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_
 - **Stillglass** — item/material — A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if… — 11 — _also heard as: —_
 - **Strata** — person/being — Being of stone, burial, and deep time; holds up the slow making of rock — layer on layer, pressure turning… — 08 — _also heard as: Strada_
 - **Sunken Varrow** — place — Swallowed city — 04 — _also heard as: —_
@@ -191,9 +194,11 @@
 
 ## U
 - **Undertow** — person/being — Being of water, tides, and drowning; holds up how water moves — currents, tides, and the weight of the deep — 08 — _also heard as: —_
+- **The Unfallen** — item/material — Relic — a set of twelve floating stones — 11 — _also heard as: —_
 
 ## V
 - **Vail** — person/being — Being of entropy, possibility, and omnipotence — 08 — _also heard as: Veil, Vale_
+- **Vail's Tooth** — item/material — Relic — a dagger — 11 — _also heard as: —_
 - **Varric** — culture/religion/language — Most of Ossland; the common trade tongue everywhere — 06 — _also heard as: —_
 - **Varric Culture** — culture/religion/language — Humans of the Kingdom of Varrow — 06 — _also heard as: —_
 - **Varric the Founder** — person/being — First king of Varrow, crowned in year 0 of the calendar — 08 — _also heard as: —_
@@ -214,3 +219,6 @@
 - **The Widow's Tides** — region/feature — Tidal event — 03 — _also heard as: —_
 - **Wither** — power/magic/invention — Speeds decay: rusts metal, rots flesh, crumbles stone, spoils food, ages anything it touches — 10 — _also heard as: —_
 - **Worship of the Ancients** — culture/religion/language — Some people; not everyone worships. Dread's followers are soldiers, executioners, and the chronically ill;… — 06 — _also heard as: —_
+
+## Y
+- **The Yokebloom** — item/material — Relic — a living plant, and the paste made from it, called yoke — 11 — _also heard as: —_

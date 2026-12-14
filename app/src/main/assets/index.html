@@ -61,6 +61,41 @@ input.t:focus,textarea.t:focus,select.t:focus{border-color:var(--blood)}
 .fab{position:fixed;right:18px;bottom:22px;width:56px;height:56px;border-radius:28px;background:var(--blood);color:#fff;border:0;font-size:30px;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:6}
 .dot{width:8px;height:8px;border-radius:4px;background:var(--ok);flex:none}.dot.busy{background:var(--gold)}.dot.off{background:#6c6158}.dot.err{background:var(--blood2)}
 .premise{font-family:Georgia,serif;color:#cfc5b8;font-size:15.5px;margin:6px 0 2px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.tools button{background:var(--card);border:1px solid var(--line);color:var(--bone);border-radius:12px;padding:10px 4px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tools button b{font-size:19px;font-weight:normal}.tools button:active{background:var(--card2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tg{background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 11px;font-size:12.5px}
+.tg.on{background:#2a1a17;border-color:var(--blood);color:var(--bone)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pic{width:100%;max-height:62vh;object-fit:contain;border-radius:12px;background:#000;margin:8px 0;display:block}
+.picwrap{position:relative;min-height:40px}
+.fw .l{display:flex;align-items:center;gap:4px;margin:12px 0 4px}.fw .l label{flex:1;margin:0}
+.mini{background:var(--card2);border:1px solid var(--line);color:var(--bone);border-radius:8px;width:32px;height:28px;font-size:14px}
+.tl{position:relative;margin:8px 0 0 8px;padding-left:22px;border-left:2px solid var(--line)}
+.tl .age{margin:18px 0 8px -32px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.tl .age b{font-family:Georgia,serif;font-weight:normal;font-size:17px}.tl .age span{display:block;font-size:12px;color:var(--mute)}
+.tl .ev{position:relative;margin:10px 0}.tl .ev:before{content:'';position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:6px;background:var(--blood);border:2px solid var(--ink)}
+.tl .ev .y{font-size:12px;color:var(--gold);letter-spacing:.04em}.tl .gap{font-size:12px;color:#6c6158;margin:6px 0;font-style:italic}
+.tl .now:before{background:var(--gold)}
+.pz{position:relative;overflow:hidden;touch-action:none;background:#0a0908;border:1px solid var(--line);border-radius:12px;height:calc(100vh - 190px);min-height:320px}
+.pz-in{position:absolute;left:0;top:0;transform-origin:0 0}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:38px;height:38px;border-radius:10px;background:rgba(24,20,18,.9);border:1px solid var(--line);color:var(--bone);font-size:20px}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:auto}
+.pin i{width:14px;height:14px;border-radius:7px 7px 7px 0;transform:rotate(-45deg);background:var(--blood2);border:2px solid #fff;display:block}
+.pin span{margin-top:3px;background:rgba(14,12,11,.85);color:var(--bone);font-size:11px;padding:1px 5px;border-radius:5px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mute);margin:8px 0;flex-wrap:wrap}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.book h1.file{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+@media print{
+  header,.noprint,.toast,.sheet{display:none!important}
+  html,body,main{background:#fff!important;color:#111!important}
+  main{padding:0;max-width:none}
+  .book h1.file{page-break-before:always;border:0}
+  .book h1,.book h2,.book h3{color:#111}.book a,.lk{color:#111;border:0}.chip{color:#444!important;border-color:#aaa!important}
+  .md th{background:#eee!important}.md td,.md th{border-color:#bbb!important}.muted{color:#555!important}
+}
 </style>
 </head>
 <body>
@@ -90,18 +125,31 @@ const S = {
   base: {},      // path -> {text, sha}: the world as last seen on GitHub
   queue: [],     // changes made here that haven't reached GitHub yet
   docs: [],      // parsed world, base + queued changes
-  syncing: false, lastSync: 0, error: '', unreviewed: [], update: null
+  syncing: false, lastSync: 0, error: '', unreviewed: [], update: null,
+  images: {},    // path -> sha for pictures in the repo (downloaded only when shown)
+  history: [],   // uploaded changes, newest last, for Undo
+  pendingLog: [],// changelog lines still to be written into file 15
+  filter: { statuses: [], file: '', field: '' }
 };
-try { const c = JSON.parse(N.readFile('cache.json') || '{}'); S.base = c.base || {}; S.lastSync = c.at || 0; } catch (e) { }
+try { const c = JSON.parse(N.readFile('cache.json') || '{}'); S.base = c.base || {}; S.lastSync = c.at || 0; S.images = c.images || {}; } catch (e) { }
+try { S.history = JSON.parse(N.readFile('history.json') || '[]'); } catch (e) { }
+try { S.pendingLog = JSON.parse(N.readFile('pendinglog.json') || '[]'); } catch (e) { }
 try { S.queue = JSON.parse(N.readFile('queue.json') || '[]'); } catch (e) { }
 try { S.unreviewed = JSON.parse(N.readFile('unreviewed.json') || '[]'); } catch (e) { }
-const saveCache = () => N.writeFile('cache.json', JSON.stringify({ base: S.base, at: S.lastSync }));
+const saveCache = () => N.writeFile('cache.json', JSON.stringify({ base: S.base, at: S.lastSync, images: S.images }));
+const saveHistory = () => { S.history = S.history.slice(-80); N.writeFile('history.json', JSON.stringify(S.history)); };
+const savePending = () => N.writeFile('pendinglog.json', JSON.stringify(S.pendingLog));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const numOf = p => (/(\d\d)_/.exec(p) || [])[1] || p;
 const saveQueue = () => N.writeFile('queue.json', JSON.stringify(S.queue));
 
 function rebuild() {
   const local = {};
   Object.keys(S.base).forEach(p => local[p] = S.base[p].text);
-  S.queue.forEach(q => { try { local[q.op.path] = World.applyOp(local[q.op.path] || '', q.op); } catch (e) { q.failed = String(e.message || e); } });
+  S.queue.forEach(q => {
+    if (q.op.type === 'image') return;
+    try { local[q.op.path] = World.applyOp(local[q.op.path] || '', q.op); } catch (e) { q.failed = String(e.message || e); }
+  });
   S.docs = Object.keys(local).filter(p => /\.md$/.test(p)).sort((a, b) => (a.includes('reference/') - b.includes('reference/')) || a.localeCompare(b))
     .map(p => World.parse(p, local[p]));
 }
@@ -119,7 +167,9 @@ const J = r => { try { return JSON.parse(r.body); } catch (e) { return {}; } };
 async function pull() {
   const r = await gh('GET', `/repos/${S.repo}/git/trees/${S.branch}?recursive=1`);
   if (r.status !== 200) throw new Error(r.status === 401 ? 'GitHub turned the token down' : r.status === 404 ? 'Repo or branch not found (or the token can\'t see it)' : r.status ? 'GitHub error ' + r.status : 'No connection');
-  const tree = J(r).tree.filter(t => t.type === 'blob' && /^world\/.*\.md$/.test(t.path));
+  const all = J(r).tree || [];
+  all.filter(t => t.type === 'blob' && /^world\/images\//.test(t.path)).forEach(t => { S.images[t.path] = t.sha; });
+  const tree = all.filter(t => t.type === 'blob' && /^world\/.*\.md$/.test(t.path));
   const seen = {};
   await Promise.all(tree.map(async t => {
     seen[t.path] = 1;
@@ -129,25 +179,57 @@ async function pull() {
     S.base[t.path] = { text: b64dec(J(b).content), sha: t.sha };
   }));
   Object.keys(S.base).forEach(p => { if (!seen[p]) delete S.base[p]; });
-  const rv = J(r).tree.find(t => t.path === 'REVIEWED');
+  const rv = all.find(t => t.path === 'REVIEWED');
   S.reviewedBlob = rv ? rv.sha : '';
 }
 
+const contentsUrl = p => `/repos/${S.repo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`;
+/* Save one file's new text, replaying the change on the newest copy if it changed on GitHub meanwhile. */
+async function putText(p, make, message) {
+  for (let tries = 0; ; tries++) {
+    const cur = S.base[p] || { text: '', sha: undefined };
+    const text = make(cur.text);
+    if (text === cur.text) return null;
+    const r = await gh('PUT', contentsUrl(p), { message, content: b64enc(text), sha: cur.sha, branch: S.branch });
+    if (r.status === 200 || r.status === 201) { S.base[p] = { text, sha: J(r).content.sha }; return { before: cur.text, after: text }; }
+    if ((r.status === 409 || r.status === 422) && tries < 2) { await pull(); continue; }
+    throw new Error(r.status ? 'GitHub refused a save (' + r.status + ')' : 'No connection');
+  }
+}
 async function push() {
   while (S.queue.length) {
     const q = S.queue[0], p = q.op.path;
-    let tries = 0, done = false;
-    while (!done) {
-      const cur = S.base[p] || { text: '', sha: undefined };
-      let text;
-      try { text = World.applyOp(cur.text, q.op); } catch (e) { q.failed = String(e.message || e); saveQueue(); throw new Error('A change couldn\'t be applied: ' + q.summary); }
-      const r = await gh('PUT', `/repos/${S.repo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`, { message: 'Worldsmith: ' + q.summary, content: b64enc(text), sha: cur.sha, branch: S.branch });
-      if (r.status === 200 || r.status === 201) { S.base[p] = { text, sha: J(r).content.sha }; done = true; }
-      else if ((r.status === 409 || r.status === 422) && tries++ < 2) await pull(); // someone (Claude) changed it meanwhile: replay on the newer text
-      else throw new Error(r.status ? 'GitHub refused a save (' + r.status + ')' : 'No connection');
+    if (q.op.type === 'image') {
+      const r = await gh('PUT', contentsUrl(p), { message: 'Worldsmith: ' + q.summary, content: q.op.b64, sha: S.images[p], branch: S.branch });
+      if (r.status !== 200 && r.status !== 201) throw new Error(r.status ? 'GitHub refused a picture (' + r.status + ')' : 'No connection');
+      S.images[p] = J(r).content.sha;
+    } else {
+      if (q.op.type === 'raw' && q.op.expect != null && (S.base[p] || { text: '' }).text !== q.op.expect) {
+        S.queue.shift(); saveQueue(); toast('Couldn\'t undo: that file changed since'); continue;
+      }
+      let res;
+      try { res = await putText(p, t => World.applyOp(t, q.op), 'Worldsmith: ' + q.summary); }
+      catch (e) { if (/refused|connection/i.test(e.message)) throw e; q.failed = String(e.message || e); saveQueue(); throw new Error('A change couldn\'t be applied: ' + q.summary); }
+      if (res) { S.history.push({ group: q.group, summary: q.summary, path: p, before: res.before, after: res.after, at: Date.now() }); saveHistory(); }
+      if (!/_(15|16)_|\/1[56]_/.test(p)) { S.pendingLog.push({ date: today(), files: numOf(p), what: '(app) ' + q.summary }); savePending(); }
     }
     S.queue.shift(); saveQueue(); saveCache();
   }
+  await autoKeep();
+}
+/* Keep the changelog (15) and glossary (16) up to date with what was changed here. Not part of Undo. */
+async function autoKeep() {
+  const f15 = Object.keys(S.base).find(p => /^world\/15_/.test(p)), f16 = Object.keys(S.base).find(p => /^world\/16_/.test(p));
+  if (f15 && S.pendingLog.length) {
+    const rows = S.pendingLog.slice().reverse();
+    await putText(f15, t => World.applyOp(t, { type: 'log', rows }), `Worldsmith auto: logged ${rows.length} change${rows.length > 1 ? 's' : ''} in the changelog`);
+    S.pendingLog = []; savePending();
+  }
+  if (f16) {
+    const docs = Object.keys(S.base).filter(p => /\.md$/.test(p)).map(p => World.parse(p, S.base[p].text));
+    await putText(f16, () => World.buildGlossary(docs), 'Worldsmith auto: glossary rebuilt');
+  }
+  saveCache();
 }
 
 async function checkReview() {
@@ -183,17 +265,43 @@ async function sync(quiet) {
   if (S.again) { S.again = false; sync(true); }
 }
 
-function change(op, summary, noRender) {
-  S.queue.push({ op, summary, at: Date.now() }); saveQueue(); rebuild();
-  if (!noRender) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+let groupN = 0;
+const newGroup = () => Date.now().toString(36) + '-' + (++groupN);
+function change(op, summary, noRender, group) {
+  S.queue.push({ op, summary, at: Date.now(), group: group || newGroup() }); saveQueue(); rebuild();
+  if (!noRender) { const y = window.scrollY; render(); window.scrollTo(0, y); toast('Saved', 'Undo', undo); }
   sync(true);
 }
+
+/* Undo the most recent change (everything that was done together, like a rename and its links). */
+function lastGroup() { const q = S.queue[S.queue.length - 1]; if (q) return { group: q.group, summary: q.summary, queued: true }; const h = S.history[S.history.length - 1]; return h ? { group: h.group, summary: h.summary } : null; }
+function undo() {
+  const g = lastGroup(); if (!g) return toast('Nothing to undo');
+  if (g.queued) {
+    S.queue = S.queue.filter(q => q.group !== g.group); saveQueue(); rebuild(); refreshKeep(); toast('Undone: ' + g.summary); return;
+  }
+  const items = S.history.filter(h => h.group === g.group), paths = [...new Set(items.map(h => h.path))];
+  for (const p of paths) {
+    const mine = items.filter(h => h.path === p);
+    if ((S.base[p] || { text: '' }).text !== mine[mine.length - 1].after) return toast('Can\'t undo: that file has changed since');
+  }
+  S.history = S.history.filter(h => h.group !== g.group); saveHistory();
+  const ng = newGroup();
+  paths.forEach(p => { const mine = items.filter(h => h.path === p); change({ type: 'raw', path: p, text: mine[0].before, expect: mine[mine.length - 1].after }, 'undid: ' + g.summary, true, ng); });
+  refreshKeep(); toast('Undone: ' + g.summary);
+}
+function refreshKeep() { const y = window.scrollY; render(); window.scrollTo(0, y); }
 
 /* ---------- small helpers ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const $ = s => document.querySelector(s);
 const enc = encodeURIComponent, dec = decodeURIComponent;
-function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function toast(t, action, fn) {
+  document.querySelectorAll('.toast').forEach(x => x.remove());
+  const d = document.createElement('div'); d.className = 'toast'; d.textContent = t;
+  if (action) { const b = document.createElement('button'); b.textContent = action; b.style.cssText = 'margin-left:12px;background:none;border:0;color:var(--gold);font-weight:600;font-size:14px'; b.onclick = () => { d.remove(); fn(); }; d.appendChild(b); }
+  document.body.appendChild(d); setTimeout(() => d.remove(), action ? 4500 : 2600);
+}
 function dot() { const d = $('#dot'); d.className = 'dot ' + (S.syncing ? 'busy' : S.error ? 'err' : !S.token ? 'off' : ''); d.title = S.error || ''; }
 const NAV = { cur: '/', stack: [] };
 function go(h, replace) {
@@ -210,7 +318,7 @@ function back() {
 const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
 /* Redraw after a sync without losing what's on screen: never under an open form, sheet or keyboard. */
 function refresh() {
-  if ($('#sheet') || typing() || /^\/(add|edit|raw|settings)\//.test(NAV.cur + '/')) return;
+  if ($('#sheet') || typing() || /^\/(add|edit|raw|settings|newfile|place|map|web|book)\//.test(NAV.cur + '/')) return;
   const y = window.scrollY; render(); window.scrollTo(0, y);
 }
 
@@ -263,6 +371,9 @@ function vHome() {
   if (S.queue.length) h += `<div class="banner red"><div class="b">${S.queue.length} change${S.queue.length > 1 ? 's' : ''} waiting to upload${S.error ? ' — ' + esc(S.error) : ''}</div><button class="btn s g" onclick="sync()">Retry</button></div>`;
   if (S.unreviewed.length) h += `<div class="banner"><div class="b">${S.unreviewed.length} change${S.unreviewed.length > 1 ? 's' : ''} Claude hasn't reviewed yet</div><button class="btn s g" onclick="go('/changes')">See</button></div>`;
   if (!S.docs.length) h += `<p class="muted">${S.token ? 'Loading the world…' : 'Nothing here yet.'}</p>`;
+  else h += `<div class="tools">
+    <button onclick="go('/s/')"><b>⚲</b>Filter</button><button onclick="go('/timeline')"><b>⌛</b>Timeline</button><button onclick="go('/web')"><b>✣</b>Who's tied</button>
+    <button onclick="go('/map')"><b>⌖</b>Map</button><button onclick="go('/book')"><b>❏</b>Book / PDF</button><button onclick="go('/newfile')"><b>＋</b>New category</button></div>`;
   h += '<div class="grid">' + files.map(d => `<a class="tile" href="#/f/${enc(d.path)}"><span class="n">${esc(d.num)}</span><span class="nm">${esc(d.title)}</span><span class="c">${World.entries(d).length || ''} ${World.entries(d).length ? 'entries' : ''}</span></a>`).join('') + '</div>';
   if (refs.length) h += '<h2>Reference</h2>' + refs.map(d => `<a class="row" href="#/f/${enc(d.path)}"><div class="b"><div class="nm">${esc(d.title)}</div></div></a>`).join('');
   h += `<p class="small muted" style="margin-top:20px">${S.lastSync ? 'Last synced ' + new Date(S.lastSync).toLocaleString() : ''}</p>`;
@@ -292,7 +403,12 @@ function vFile(path) {
     }
     h += '</div>';
   });
+  if (!fixedFile) h += `<div class="bar" style="margin-top:22px"><button class="btn s g" id="newsec">+ New section</button></div>`;
   $('#view').innerHTML = h;
+  if ($('#newsec')) $('#newsec').onclick = () => ask('New section in ' + d.title, 'Section name', '').then(t => {
+    if (!t) return; if (d.sections.some(x => x.title.toLowerCase() === t.toLowerCase())) return toast('There\'s already a section called that');
+    change({ type: 'newsection', path: d.path, title: t }, `added the ${t} section to ${d.title}`);
+  });
 }
 
 function vEntry(path, name) {
@@ -301,10 +417,23 @@ function vEntry(path, name) {
   $('#title').textContent = e.name;
   const mentions = World.search(S.docs, e.name.replace(/\s*\(.*\)$/, '')).filter(r => r.entry !== e && r.field).slice(0, 12);
   let h = `<div class="crumb">${esc(d.title)} › ${esc(e.section.title)}</div><div style="display:flex;align-items:center;gap:10px"><h1 style="flex:1">${esc(e.name)}</h1><span class="chip ${e.status}">${e.status}</span></div>`;
-  h += e.fields.map((f, i) => `<div class="field" onclick="editField(${i})"><div class="l"><span>${esc(f.label)}</span><span>✎</span></div><div class="v ${f.value === '—' || !f.value ? 'empty' : ''}">${f.value === '—' || !f.value ? 'Not filled in yet' : md(f.value)}</div></div>`).join('');
-  h += `<div class="bar"><button class="btn g s" onclick="go('/edit/${enc(d.path)}/${enc(e.name)}')">Edit all</button><button class="btn g s" onclick="addField()">+ Field</button><button class="btn g s" onclick="statusSheet()">Status</button><button class="btn g s" onclick="renameEntry()">Rename</button>${e.status !== 'RETIRED' ? '<button class="btn g s" onclick="retire()">Retire</button>' : ''}</div>`;
+  const pic = World.pictureOf(e), pinned = World.field(e, 'Map pin');
+  if (pic) h += `<div class="picwrap" id="picw"><p class="small muted">Loading picture…</p></div>`;
+  if (pinned && pinned !== '—') h += `<p class="small"><a href="#/map">⌖ On the map</a></p>`;
+  const shown = e.fields.map((f, i) => [f, i]).filter(([f]) => f.label !== 'Picture' && f.label !== 'Map pin');
+  h += shown.map(([f, i]) => `<div class="field" onclick="editField(${i})"><div class="l"><span>${esc(f.label)}</span><span>✎</span></div><div class="v ${f.value === '—' || !f.value ? 'empty' : ''}">${f.value === '—' || !f.value ? 'Not filled in yet' : md(f.value)}</div></div>`).join('');
+  h += `<div class="bar"><button class="btn g s" onclick="go('/edit/${enc(d.path)}/${enc(e.name)}')">Edit all</button><button class="btn g s" onclick="addField()">+ Field</button><button class="btn g s" onclick="addPicture()">${pic ? 'Change picture' : '+ Picture'}</button><button class="btn g s" onclick="statusSheet()">Status</button><button class="btn g s" onclick="renameEntry()">Rename</button><button class="btn g s" onclick="moveSheet()">Move</button><button class="btn g s" onclick="go('/place/${enc(d.path)}/${enc(e.name)}')">${pinned && pinned !== '—' ? 'Move pin' : 'Pin on map'}</button>${e.status !== 'RETIRED' ? '<button class="btn g s" onclick="retire()">Retire</button>' : ''}</div>`;
   if (mentions.length) h += '<h3>Mentioned in</h3>' + mentions.map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}"><div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.field.label)}</div></div></a>`).join('');
   $('#view').innerHTML = h;
+  if (pic) loadImage('world/' + pic).then(u => { const w = $('#picw'); if (w) w.innerHTML = u ? `<img class="pic" src="${u}" alt="">` : '<p class="small muted">Picture not downloaded yet — it will show after the next sync.</p>'; });
+  window.addPicture = () => pickImage(1600).then(img => {
+    if (!img) return;
+    const path = 'world/images/' + World.slug(e.name) + '-' + Date.now().toString(36) + '.jpg', g = newGroup();
+    N.writeFile('img_' + path, img.url);
+    change({ type: 'image', path, b64: img.b64 }, `added a picture of ${e.name}`, true, g);
+    change({ type: 'field', path: d.path, entry: e.name, label: 'Picture', value: path.replace(/^world\//, '') }, `set the picture of ${e.name}`, false, g);
+  });
+  window.moveSheet = () => moveEntry(d, e);
   window.editField = i => fieldSheet(d, e, e.fields[i].label, e.fields[i].value);
   window.addField = () => ask('New field on ' + e.name, 'Field name', '').then(l => { if (l) fieldSheet(d, e, l, ''); });
   window.statusSheet = () => sheet(`<h3>Status of ${esc(e.name)}</h3>` + World.STATUSES.map(s => `<button class="btn ${s === e.status ? '' : 'g'}" style="width:100%;margin:5px 0" onclick="closeSheet();setSt('${s}')">${s}</button>`).join(''));
@@ -312,11 +441,12 @@ function vEntry(path, name) {
   window.renameEntry = () => ask('Rename', 'New name', e.name).then(n => {
     if (!n || n === e.name) return;
     if (World.entries(d).some(x => x.name.toLowerCase() === n.toLowerCase())) return toast('That name is already used here');
-    change({ type: 'rename', path: d.path, entry: e.name, name: n }, `renamed ${e.name} to ${n}`, true);
+    const g = newGroup();
+    change({ type: 'rename', path: d.path, entry: e.name, name: n }, `renamed ${e.name} to ${n}`, true, g);
     // Keep every [[link]] to it working: update links in every file that has one.
     const link = '[[' + d.num + ' > ' + e.name + ']]';
     S.docs.filter(x => x.lines.join('\n').includes(link)).forEach(x =>
-      change({ type: 'relink', path: x.path, num: d.num, from: e.name, to: n }, `updated links to ${n} in ${x.title}`, true));
+      change({ type: 'relink', path: x.path, num: d.num, from: e.name, to: n }, `updated links to ${n} in ${x.title}`, true, g));
     go(entryHref(d, { name: n }), true);
   });
   window.retire = () => {
@@ -325,6 +455,28 @@ function vEntry(path, name) {
       const today = new Date().toISOString().slice(0, 10);
       change({ type: 'retire', path: d.path, entry: e.name, note: today + ' — ' + (why || 'no longer true') }, `retired ${e.name}`);
     });
+  };
+}
+
+function moveEntry(d, e) {
+  const targets = S.docs.filter(x => !x.path.includes('reference/') && !['15', '16'].includes(x.num));
+  const secsOf = x => x.sections.filter(sc => !/template/i.test(sc.title) || sc.entries.length).map(sc => sc.title);
+  sheet(`<h3>Move ${esc(e.name)}</h3><label class="f">To file</label><select class="t" id="mvf">${targets.map(x => `<option value="${esc(x.path)}" ${x === d ? 'selected' : ''}>${esc(x.num)} — ${esc(x.title)}</option>`).join('')}</select>
+    <label class="f">Section</label><select class="t" id="mvs"></select><div class="bar"><button class="btn" id="mvok">Move</button><button class="btn g" onclick="closeSheet()">Cancel</button></div>`);
+  const fill = () => { const x = doc($('#mvf').value); $('#mvs').innerHTML = secsOf(x).map(t => `<option ${x === d && t === e.section.title ? 'selected' : ''}>${esc(t)}</option>`).join(''); };
+  $('#mvf').onchange = fill; fill();
+  $('#mvok').onclick = () => {
+    const to = doc($('#mvf').value), sec = $('#mvs').value; closeSheet();
+    if (to === d && sec === e.section.title) return;
+    if (to === d) { change({ type: 'move', path: d.path, entry: e.name, section: sec }, `moved ${e.name} to ${sec}`); return; }
+    if (World.entries(to).some(x => x.name === e.name)) return toast(to.title + ' already has an entry called ' + e.name);
+    const g = newGroup(), block = World.removeEntry(d.lines.join('\n'), d.path, e.name).block;
+    change({ type: 'paste', path: to.path, section: sec, block }, `moved ${e.name} into ${to.title} › ${sec}`, true, g);
+    change({ type: 'cut', path: d.path, entry: e.name }, `moved ${e.name} out of ${d.title}`, true, g);
+    const link = '[[' + d.num + ' > ' + e.name + ']]';
+    S.docs.filter(x => x.lines.join('\n').includes(link)).forEach(x =>
+      change({ type: 'relink', path: x.path, num: d.num, from: e.name, to: e.name, toNum: to.num }, `updated links to ${e.name} in ${x.title}`, true, g));
+    go(entryHref(to, e), true); toast('Moved', 'Undo', undo);
   };
 }
 
@@ -361,12 +513,28 @@ function vForm(path, secTitle, entryName) {
   let h = `<div class="crumb">${esc(d.title)} › ${esc(sec.title)}</div><h1>${editing ? esc(editing.name) : 'New entry'}</h1>`;
   if (!editing && tpls.length > 1) h += `<label class="f">Kind</label><select class="t" id="tpl">${tpls.map((t, i) => `<option value="${i}" ${i === ti ? 'selected' : ''}>${esc(t.name.replace(/[\[\]]/g, '').replace(/ Name$/, ''))} (${t.fields.length} fields)</option>`).join('')}</select>`;
   if (!editing) h += `<label class="f">Name</label><input class="t" id="nm" autocomplete="off"><label class="f">Status</label><select class="t" id="st">${World.STATUSES.map(s => `<option>${s}</option>`).join('')}</select>`;
-  h += labels.map((l, i) => `<label class="f">${esc(l)}</label>${inputFor(d, l, editing ? World.field(editing, l) : '', 'x' + i)}`).join('');
+  h += labels.map((l, i) => `<div class="fw" data-i="${i}" data-label="${esc(l)}"><div class="l"><label class="f">${esc(l)}</label>${editing ? `<button class="mini" data-mv="-1" aria-label="Move up">↑</button><button class="mini" data-mv="1" aria-label="Move down">↓</button><button class="mini" data-rm="1" aria-label="Remove field">✕</button>` : ''}</div>${inputFor(d, l, editing ? World.field(editing, l) : '', 'x' + i)}</div>`).join('');
   h += `<p class="hint">Blank fields are filled for you where there's a list to pick from. The rest stay blank for Claude to fill in when you ask for a review.</p><div class="bar sticky"><button class="btn" id="save">${editing ? 'Save changes' : 'Add'}</button><button class="btn g" onclick="back()">Cancel</button></div>`;
   $('#view').innerHTML = h;
   if ($('#tpl')) $('#tpl').onchange = ev => { N.setPref('tpl_' + d.num + '_' + sec.title, ev.target.value); vForm(path, secTitle); };
+  $('#view').onclick = ev => {
+    const b = ev.target.closest('.mini'); if (!b) return; ev.preventDefault();
+    const w = b.closest('.fw');
+    if (b.dataset.rm) { w.remove(); toast('Field removed — it\'s gone when you save'); return; }
+    const sib = b.dataset.mv === '-1' ? w.previousElementSibling : w.nextElementSibling;
+    if (sib && sib.classList.contains('fw')) { if (b.dataset.mv === '-1') sib.before(w); else sib.after(w); }
+  };
   $('#save').onclick = () => {
-    const vals = {}; labels.forEach((l, i) => vals[l] = $('#x' + i).value);
+    const vals = {}; labels.forEach((l, i) => { const x = $('#x' + i); vals[l] = x ? x.value : ''; });
+    const order = [...document.querySelectorAll('.fw')].map(w => labels[+w.dataset.i]);
+    if (editing && order.join('\u0001') !== labels.join('\u0001')) {
+      const changed = order.filter(l => (vals[l].trim() || '—') !== (World.field(editing, l) || '—'));
+      const filled = World.autofill(S.docs, d, Object.fromEntries(changed.map(l => [l, vals[l]])), null, sec.title);
+      const fields = order.map(l => ({ label: l, value: changed.includes(l) ? filled[l] : (World.field(editing, l) || '—') }));
+      const gone = labels.filter(l => !order.includes(l));
+      change({ type: 'entry', path: d.path, entry: editing.name, fields }, `edited ${editing.name}` + (gone.length ? ` (removed ${gone.join(', ')})` : ' (reordered fields)'));
+      return back();
+    }
     if (editing) {
       const changed = labels.filter(l => (vals[l].trim() || '—') !== (World.field(editing, l) || '—'));
       if (!changed.length) return back();
@@ -390,21 +558,43 @@ function vRaw(path, secTitle) {
 }
 
 function vSearch(q) {
-  $('#title').textContent = 'Search';
-  const res = World.search(S.docs, q);
-  $('#view').innerHTML = `<form id="qf"><input class="search" id="q" type="search" enterkeyhint="search" value="${esc(q)}" autocomplete="off"></form><p class="small muted">${res.length} found</p>` +
-    res.map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}"><div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.doc.title)}${r.field ? ' · ' + esc(r.field.label) : ''}</div></div><span class="chip ${r.entry.status}">${r.entry.status}</span></a>`).join('');
-  $('#qf').onsubmit = e => { e.preventDefault(); const v = $('#q').value.trim(); $('#q').blur(); if (v) go('/s/' + enc(v), true); };
+  $('#title').textContent = 'Search & filter';
+  const F = S.filter, files = S.docs.filter(x => !x.path.includes('reference/'));
+  const pool = F.file ? files.filter(x => x.num === F.file) : files, count = {};
+  pool.forEach(x => World.entries(x).forEach(e => e.fields.forEach(f => { count[f.label] = (count[f.label] || 0) + 1; })));
+  const labels = Object.keys(count).filter(l => count[l] >= (F.file ? 1 : 3) && l !== 'Picture' && l !== 'Map pin').sort((a, b) => a.localeCompare(b));
+  if (F.field && !labels.includes(F.field)) labels.unshift(F.field);
+  $('#view').innerHTML = `<form id="qf"><input class="search" id="q" type="search" enterkeyhint="search" value="${esc(q)}" placeholder="Words to look for (optional)" autocomplete="off"></form>
+    <div class="chips">${World.STATUSES.map(st => `<button class="tg ${F.statuses.includes(st) ? 'on' : ''}" data-st="${st}">${st}</button>`).join('')}</div>
+    <div class="two"><select class="t" id="ff"><option value="">All files</option>${files.map(x => `<option value="${esc(x.num)}" ${x.num === F.file ? 'selected' : ''}>${esc(x.num)} ${esc(x.title)}</option>`).join('')}</select>
+    <select class="t" id="fl"><option value="">Any field</option>${labels.map(l => `<option ${l === F.field ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+    <div id="res"></div>`;
+  const show = () => {
+    const qq = $('#q').value.trim(), any = qq || F.statuses.length || F.file;
+    const res = any ? World.filter(S.docs.filter(x => !x.path.includes('reference/')), { q: qq, statuses: F.statuses, file: F.file, field: F.field }) : [];
+    $('#res').innerHTML = !any ? '<p class="small muted">Type words, or pick a status or a file. Examples: tap UNSURE to see everything still undecided; type Hollowborn and pick the "People / species" field to see every Hollowborn.</p>'
+      : `<p class="small muted">${res.length} found</p>` + res.slice(0, 200).map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}"><div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.doc.title)}${r.field ? ' · ' + esc(r.field.label) + ': ' + esc(r.field.value.split('\n')[0]) : ''}</div></div><span class="chip ${r.entry.status}">${r.entry.status}</span></a>`).join('');
+  };
+  show();
+  $('#q').oninput = show;
+  $('#qf').onsubmit = e => { e.preventDefault(); $('#q').blur(); NAV.cur = '/s/' + enc($('#q').value.trim()); };
+  document.querySelectorAll('.tg').forEach(b => b.onclick = () => { const st = b.dataset.st; F.statuses = F.statuses.includes(st) ? F.statuses.filter(x => x !== st) : F.statuses.concat(st); b.classList.toggle('on'); show(); });
+  $('#ff').onchange = () => { F.file = $('#ff').value; F.field = ''; NAV.cur = '/s/' + enc($('#q').value.trim()); vSearch($('#q').value.trim()); };
+  $('#fl').onchange = () => { F.field = $('#fl').value; show(); };
 }
 
 function vChanges() {
   $('#title').textContent = 'Changes';
   let h = '<h1>Changes</h1>';
-  h += '<h2>Waiting to upload</h2>' + (S.queue.length ? S.queue.map(q => `<div class="row"><div class="b"><div>${esc(q.summary)}</div><div class="sum">${new Date(q.at).toLocaleString()}${q.failed ? ' · ' + esc(q.failed) : ''}</div></div></div>`).join('') + '<button class="btn s g" onclick="sync()">Upload now</button>' : '<p class="muted">Nothing — everything is on GitHub.</p>');
+  const lg = lastGroup();
+  if (lg) h += `<div class="card"><div class="small muted">Last change</div><div>${esc(lg.summary)}</div><div class="bar" style="margin:8px 0 0"><button class="btn s" onclick="undo()">Undo it</button></div></div>`;
+  h += '<h2>Waiting to upload</h2>' + (S.queue.length ? S.queue.map((q, i) => `<div class="row"><div class="b"><div>${esc(q.summary)}</div><div class="sum">${new Date(q.at).toLocaleString()}${q.failed ? ' · ' + esc(q.failed) : ''}</div></div>${q.failed ? `<button class="btn s g" onclick="dropQueued(${i})">Discard</button>` : ''}</div>`).join('') + '<button class="btn s g" onclick="sync()">Upload now</button>' : '<p class="muted">Nothing — everything is on GitHub.</p>');
   h += '<h2>Not reviewed by Claude yet</h2>' + (S.unreviewed.length ? S.unreviewed.map(c => `<div class="row"><div class="b"><div>${esc(c.msg)}</div><div class="sum">${new Date(c.at).toLocaleString()}</div></div></div>`).join('') +
     `<p class="small muted">Ask Claude to review your Worldsmith changes. Claude reads them from GitHub, fills in blanks, carries each change through the rest of the world, and marks them reviewed.</p><button class="btn s" onclick="N.copy('Review my Worldsmith changes and make everything line up.');toast('Copied — paste it to Claude')">Copy a note for Claude</button>` : '<p class="muted">Claude is up to date.</p>');
   $('#view').innerHTML = h;
 }
+
+function dropQueued(i) { const q = S.queue[i]; if (!q) return; S.queue = S.queue.filter(x => x.group !== q.group); saveQueue(); rebuild(); render(); toast('Discarded'); sync(true); }
 
 function vSettings() {
   $('#title').textContent = 'Settings';
@@ -421,6 +611,233 @@ function vSettings() {
     S.token = $('#tk').value.trim(); S.repo = $('#rp').value.trim().replace(/^https:\/\/github.com\//, ''); S.branch = $('#br').value.trim() || 'main';
     N.setPref('token', S.token); N.setPref('repo', S.repo); N.setPref('branch', S.branch);
     toast('Saved'); sync(); NAV.stack = []; go('/', true);
+  };
+}
+
+
+/* ---------- pictures ---------- */
+function pickImage(max) {
+  return new Promise(res => {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = () => {
+      const f = inp.files && inp.files[0]; if (!f) return res(null);
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+          c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          const url = c.toDataURL('image/jpeg', 0.82); res({ url, b64: url.split(',')[1] });
+        };
+        im.onerror = () => { toast('That picture couldn\'t be opened'); res(null); };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+    };
+    inp.click();
+  });
+}
+const imgMem = {};
+async function loadImage(path) {
+  if (imgMem[path]) return imgMem[path];
+  let u = N.readFile('img_' + path);
+  if (!u && S.images[path] && S.token) {
+    const b = await gh('GET', `/repos/${S.repo}/git/blobs/${S.images[path]}`);
+    if (b.status === 200) { u = 'data:image/' + (/\.png$/i.test(path) ? 'png' : 'jpeg') + ';base64,' + J(b).content.replace(/\s/g, ''); N.writeFile('img_' + path, u); }
+  }
+  return (imgMem[path] = u || '');
+}
+
+/* ---------- pan and pinch-zoom (map and web) ---------- */
+function panZoom(box, inner, w, h, onTap) {
+  const st = { x: 0, y: 0, k: 1 }, pts = new Map(); let start = null, moved = 0;
+  const apply = () => { inner.style.transform = `translate(${st.x}px,${st.y}px) scale(${st.k})`; };
+  const fit = () => { const bw = box.clientWidth, bh = box.clientHeight; st.k = Math.min(bw / w, bh / h); st.x = (bw - w * st.k) / 2; st.y = (bh - h * st.k) / 2; apply(); };
+  const zoomAt = (f, cx, cy) => { const k = Math.max(0.2, Math.min(8, st.k * f)); st.x = cx - (cx - st.x) * k / st.k; st.y = cy - (cy - st.y) * k / st.k; st.k = k; apply(); };
+  box.onpointerdown = e => { box.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 1) { start = { x: e.clientX, y: e.clientY, t: Date.now(), target: e.target }; moved = 0; } };
+  box.onpointermove = e => {
+    if (!pts.has(e.pointerId)) return;
+    const prev = pts.get(e.pointerId), cur = { x: e.clientX, y: e.clientY };
+    if (pts.size === 1) { st.x += cur.x - prev.x; st.y += cur.y - prev.y; moved += Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y); apply(); }
+    else if (pts.size === 2) {
+      const [a, b] = [...pts.values()], o = pts.get([...pts.keys()].find(k => k !== e.pointerId));
+      const d0 = Math.hypot(prev.x - o.x, prev.y - o.y), d1 = Math.hypot(cur.x - o.x, cur.y - o.y), r = box.getBoundingClientRect();
+      if (d0 > 0) zoomAt(d1 / d0, (cur.x + o.x) / 2 - r.left, (cur.y + o.y) / 2 - r.top);
+      moved += 99; void a; void b;
+    }
+    pts.set(e.pointerId, cur);
+  };
+  box.onpointerup = box.onpointercancel = e => {
+    pts.delete(e.pointerId);
+    if (!pts.size && start && moved < 10 && Date.now() - start.t < 600 && e.type === 'pointerup') onTap(e.clientX, e.clientY, start.target);
+    if (!pts.size) start = null;
+  };
+  box.onwheel = e => { e.preventDefault(); const r = box.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); };
+  const z = document.createElement('div'); z.className = 'zoom';
+  z.innerHTML = '<button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Fit" style="font-size:15px">⤢</button>';
+  z.onpointerdown = e => e.stopPropagation();
+  const [zi, zo, zf] = z.children, mid = () => [box.clientWidth / 2, box.clientHeight / 2];
+  zi.onclick = () => zoomAt(1.4, ...mid()); zo.onclick = () => zoomAt(1 / 1.4, ...mid()); zf.onclick = fit;
+  box.appendChild(z); fit();
+  return { fit, st };
+}
+
+/* ---------- timeline ---------- */
+function vTimeline() {
+  $('#title').textContent = 'Timeline';
+  const t = World.timeline(S.docs);
+  const d12 = S.docs.find(x => x.num === '12');
+  if (!t.events.length) { $('#view').innerHTML = '<p class="muted">File 12 has no master timeline yet.</p>'; return; }
+  const numeric = t.ages.filter(a => /^\s*\d/.test(a.text));
+  const ageFor = ev => {
+    if (ev.y == null) return t.ages[0];
+    let found = null; numeric.forEach(a => { if (ev.y >= a.start) found = a; });
+    return found || t.ages.filter(a => !/^\s*\d/.test(a.text)).pop() || t.ages[0];
+  };
+  let h = '<h1>Timeline</h1><p class="small muted">Oldest first. Tap an event to open it.</p><div class="tl">';
+  const groups = new Map(t.ages.map(a => [a, []]));
+  t.events.forEach(ev => { const a = ageFor(ev); if (a) groups.get(a).push(ev); });
+  t.ages.forEach(a => {
+    h += `<a class="age" href="${entryHref(d12, a.entry)}" style="display:block;color:inherit"><b>${esc(a.name)}</b><span>${esc(a.text)}</span></a>`;
+    let last = null;
+    groups.get(a).forEach(ev => {
+      if (last != null && ev.y != null && ev.y - last >= 100) h += `<div class="gap">… ${ev.y - last} years …</div>`;
+      const r = ev.link && World.resolveLink(S.docs, ev.link);
+      const href = r ? (r.entry ? entryHref(r.doc, r.entry) : '#/f/' + enc(r.doc.path)) : '';
+      h += `<div class="ev">${href ? `<a href="${href}" style="color:inherit;display:block">` : ''}<div class="y">${esc(ev.date)}</div><div>${inline(ev.what)}</div>${href ? '</a>' : ''}</div>`;
+      if (ev.y != null) last = ev.y2 || ev.y;
+    });
+  });
+  const c = World.calendar(S.docs), d14 = S.docs.find(x => x.num === '14'), s14 = d14 && d14.sections.find(x => /current date/i.test(x.title));
+  const nowTxt = s14 && World.sectionBody(d14, s14).split('\n').map(l => l.replace(/^[-*]\s*/, '').trim()).find(Boolean);
+  h += `<div class="ev now"><div class="y">NOW</div><div>${esc(nowTxt || c.year + ' AV')}</div></div></div>`;
+  $('#view').innerHTML = h;
+}
+
+/* ---------- who is tied to whom ---------- */
+const WEB = { show: { being: true, mortal: true, faction: true } };
+function vWeb() {
+  $('#title').textContent = "Who's tied to whom";
+  const all = World.relations(S.docs);
+  const keep = all.nodes.filter(n => WEB.show[n.group]);
+  const idx = new Map(keep.map((n, i) => [n.id, i]));
+  const g = { nodes: keep.map(n => Object.assign({}, n)), edges: all.edges.filter(e => idx.has(e.a) && idx.has(e.b)).map(e => ({ a: idx.get(e.a), b: idx.get(e.b), kind: e.kind })) };
+  const W_ = Math.max(360, Math.round(Math.sqrt(g.nodes.length) * 85)), H_ = Math.round(W_ * 1.3); World.layout(g, W_, H_);
+  const col = { being: '#c9a96e', mortal: '#e8e0d4', faction: '#8fb3d9' };
+  let svg = `<svg width="${W_}" height="${H_}" viewBox="0 0 ${W_} ${H_}" xmlns="http://www.w3.org/2000/svg">`;
+  g.edges.forEach((e, i) => { const a = g.nodes[e.a], b = g.nodes[e.b]; svg += `<line data-e="${i}" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${e.kind === 'ally' ? '#7f9a6a' : '#c4473c'}" stroke-width="2" stroke-opacity=".55"/>`; });
+  g.nodes.forEach((n, i) => { svg += `<g data-n="${i}"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.group === 'being' ? 10 : 8}" fill="${col[n.group]}" stroke="#0e0c0b" stroke-width="2"/><text x="${n.x.toFixed(1)}" y="${(n.y + 22).toFixed(1)}" text-anchor="middle" font-size="13" fill="#e8e0d4" stroke="#0e0c0b" stroke-width="3.5" paint-order="stroke" font-family="system-ui">${esc(n.name)}</text><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="22" fill="transparent"/></g>`; });
+  svg += '</svg>';
+  $('#view').innerHTML = `<div class="chips">${[['being', 'Beings'], ['mortal', 'People'], ['faction', 'Factions']].map(([k, l]) => `<button class="tg ${WEB.show[k] ? 'on' : ''}" data-g="${k}">${l}</button>`).join('')}</div>
+    <div class="legend"><span><i style="background:#7f9a6a"></i>allies</span><span><i style="background:#c4473c"></i>enemies</span><span>${g.nodes.length} shown · ${g.edges.length} ties · from the Allies and Enemies fields</span></div>
+    <div class="pz" id="pz"><div class="pz-in" id="pzi">${svg}</div></div><div id="sel"></div>`;
+  document.querySelectorAll('.tg').forEach(b => b.onclick = () => { WEB.show[b.dataset.g] = !WEB.show[b.dataset.g]; vWeb(); });
+  const select = i => {
+    document.querySelectorAll('#pzi line').forEach(l => { const e = g.edges[+l.dataset.e]; const on = i == null || e.a === i || e.b === i; l.setAttribute('stroke-opacity', on ? (i == null ? '.55' : '1') : '.08'); l.setAttribute('stroke-width', on && i != null ? '4' : '2'); });
+    document.querySelectorAll('#pzi g').forEach(x => { const j = +x.dataset.n; const on = i == null || j === i || g.edges.some(e => (e.a === i && e.b === j) || (e.b === i && e.a === j)); x.style.opacity = on ? 1 : .2; });
+    if (i == null) { $('#sel').innerHTML = '<p class="small muted">Tap someone to see their ties. Pinch or use + and − to zoom; drag to move.</p>'; return; }
+    const n = g.nodes[i], tie = k => g.edges.filter(e => e.kind === k && (e.a === i || e.b === i)).map(e => g.nodes[e.a === i ? e.b : e.a]);
+    const list = arr => arr.length ? arr.map(m => `<a href="${entryHref(m.doc, m.entry)}">${esc(m.name)}</a>`).join(', ') : '—';
+    $('#sel').innerHTML = `<div class="card"><div style="display:flex;align-items:center;gap:8px"><b class="serif" style="flex:1;font-size:18px">${esc(n.name)}</b><a class="btn s g" href="${entryHref(n.doc, n.entry)}">Open</a></div>
+      <div class="small" style="margin-top:6px"><span class="muted">Allies:</span> ${list(tie('ally'))}</div><div class="small"><span class="muted">Enemies:</span> ${list(tie('enemy'))}</div></div>`;
+  };
+  panZoom($('#pz'), $('#pzi'), W_, H_, (x, y, target) => { const n = target && target.closest && target.closest('[data-n]'); select(n ? +n.dataset.n : null); });
+  select(null);
+}
+
+/* ---------- map ---------- */
+function vMap(placePath, placeName) {
+  const placing = placePath ? World.entries(doc(placePath) || { sections: [] }).find(x => x.name === placeName) : null;
+  $('#title').textContent = placing ? 'Pin ' + placing.name : 'Map';
+  const m = World.worldMap(S.docs);
+  if (!m) {
+    $('#view').innerHTML = `<h1>Map</h1><p class="muted">There's no map picture yet. Add one — a photo of a drawn map, or any image of Marrow — and you can pin places on it.</p><div class="bar"><button class="btn" id="addmap">Add a map picture</button></div>`;
+    $('#addmap').onclick = () => addMapPicture();
+    return;
+  }
+  const pins = World.pins(S.docs);
+  $('#view').innerHTML = (placing ? `<div class="banner gold noprint"><div class="b">Tap the map where <b>${esc(placing.name)}</b> is.</div><button class="btn s g" onclick="back()">Cancel</button></div>` : '') +
+    `<div class="pz" id="pz"><div class="pz-in" id="pzi"><p class="small muted" style="padding:20px">Loading the map…</p></div></div>` +
+    (placing ? '' : `<p class="small muted">${pins.length} pinned. Open any place or person and tap "Pin on map" to add one. <a href="${entryHref(m.doc, m.entry)}">Map entry</a> · <a href="#" id="chg">Change map picture</a></p>`);
+  if ($('#chg')) $('#chg').onclick = ev => { ev.preventDefault(); addMapPicture(); };
+  loadImage('world/' + m.picture).then(u => {
+    const inner = $('#pzi'); if (!inner) return;
+    if (!u) { inner.innerHTML = '<p class="small muted" style="padding:20px">The map picture hasn\'t downloaded yet. Sync and try again.</p>'; return; }
+    const im = new Image();
+    im.onload = () => {
+      const w = im.naturalWidth, h = im.naturalHeight;
+      inner.style.width = w + 'px'; inner.style.height = h + 'px';
+      inner.innerHTML = `<img src="${u}" width="${w}" height="${h}" style="display:block;pointer-events:none" alt="">` +
+        pins.map((p, i) => `<div class="pin" data-p="${i}" style="left:${p.x}%;top:${p.y}%"><i></i><span>${esc(p.entry.name)}</span></div>`).join('');
+      const pz = panZoom($('#pz'), inner, w, h, (x, y, target) => {
+        if (placing) {
+          const r = inner.getBoundingClientRect(), px = (x - r.left) / r.width * 100, py = (y - r.top) / r.height * 100;
+          if (px < 0 || px > 100 || py < 0 || py > 100) return;
+          change({ type: 'field', path: placePath, entry: placing.name, label: 'Map pin', value: px.toFixed(1) + ', ' + py.toFixed(1) }, `pinned ${placing.name} on the map`, true);
+          back(); toast('Pinned', 'Undo', undo); return;
+        }
+        const pin = target && target.closest && target.closest('[data-p]');
+        if (pin) { const p = pins[+pin.dataset.p]; go(entryHref(p.doc, p.entry)); }
+      });
+      const scalePins = () => inner.querySelectorAll('.pin').forEach(el => { el.style.transform = `translate(-50%,-100%) scale(${1 / pz.st.k})`; el.style.transformOrigin = '50% 100%'; });
+      scalePins(); new MutationObserver(scalePins).observe(inner, { attributes: true, attributeFilter: ['style'] });
+    };
+    im.src = u;
+  });
+}
+function addMapPicture() {
+  pickImage(2400).then(img => {
+    if (!img) return;
+    const path = 'world/images/map-' + Date.now().toString(36) + '.jpg', g = newGroup();
+    N.writeFile('img_' + path, img.url);
+    change({ type: 'image', path, b64: img.b64 }, 'added a map picture', true, g);
+    const m = World.worldMap(S.docs) || (() => { for (const d of S.docs) for (const e of World.entries(d)) if (e.name === 'World Map') return { doc: d, entry: e }; return null; })();
+    if (m) change({ type: 'field', path: m.doc.path, entry: 'World Map', label: 'Picture', value: path.replace(/^world\//, '') }, 'changed the map picture', true, g);
+    else {
+      const d03 = S.docs.find(x => x.num === '03'); if (!d03) return toast('File 03 is missing');
+      if (!d03.sections.some(x => x.title === 'Map')) change({ type: 'newsection', path: d03.path, title: 'Map' }, 'added a Map section to Geography', true, g);
+      change({ type: 'add', path: d03.path, section: 'Map', name: 'World Map', status: 'CANON', fields: [{ label: 'Picture', value: path.replace(/^world\//, '') }, { label: 'What it shows', value: '' }] }, 'added the world map', true, g);
+    }
+    render(); toast('Map added', 'Undo', undo);
+  });
+}
+
+/* ---------- the whole world as one book (save as PDF) ---------- */
+function vBook() {
+  $('#title').textContent = 'Book';
+  const files = S.docs.filter(d => !d.path.includes('reference/')).concat(S.docs.filter(d => d.path.includes('reference/')));
+  let h = `<div class="noprint banner gold"><div class="b">The whole world on one page. <b>Save as PDF</b> opens Android's print screen — choose "Save as PDF" there.</div><button class="btn s" id="pr">Save as PDF</button></div>
+    <div class="book"><h1 style="font-size:40px;margin-top:30px">${esc(worldName())}</h1><p class="premise">${esc(premise())}</p><p class="small muted">${new Date().toLocaleDateString()}</p>
+    <h2>Contents</h2><ol>${files.map(d => `<li>${esc(d.num ? d.num + ' — ' : '')}${esc(d.title)}</li>`).join('')}</ol>`;
+  files.forEach(d => {
+    h += `<h1 class="file">${esc(d.num ? d.num + ' — ' : '')}${esc(d.title)}</h1>` + (d.purpose ? `<p class="muted small">${inline(d.purpose)}</p>` : '');
+    d.sections.forEach(sec => {
+      if (/template/i.test(sec.title) && !sec.entries.length) return;
+      let body = World.sectionBody(d, sec);
+      if (sec.templates.length) body = body.split('\n').filter((l, i) => { const n = sec.start + 1 + i; return !sec.templates.some(t => n >= t.start && n < t.end); }).join('\n');
+      h += `<h2>${esc(sec.title)}</h2>` + md(body.split('\n').filter(l => !/^- \*\*(Picture|Map pin):\*\*/.test(l)).join('\n'));
+    });
+  });
+  $('#view').innerHTML = h + '</div>';
+  $('#pr').onclick = () => { if (N.print) N.print(worldName()); else window.print(); };
+}
+
+/* ---------- a whole new category (a new file) ---------- */
+function vNewFile() {
+  $('#title').textContent = 'New category';
+  $('#view').innerHTML = `<h1>New category</h1><p class="small muted">A new file of its own, like "Ships" or "Songs". It gets a number after the others.</p>
+    <label class="f">Name</label><input class="t" id="nf" placeholder="Ships" autocomplete="off">
+    <label class="f">What it holds</label><textarea class="t grow" id="np" rows="1" placeholder="Every named ship and who sails it."></textarea>
+    <label class="f">Fields every entry gets (one per line)</label><textarea class="t grow" id="nl" rows="6">Type\nDescription\nWhere\nHistory\nSecrets\nConnected entries</textarea>
+    <div class="bar sticky"><button class="btn" id="save">Create</button><button class="btn g" onclick="back()">Cancel</button></div>`;
+  $('#save').onclick = () => {
+    const name = $('#nf').value.trim(); if (!name) return toast('Give it a name first');
+    if (S.docs.some(d => d.title.toLowerCase() === name.toLowerCase())) return toast('There\'s already a file called that');
+    const labels = $('#nl').value.split('\n').map(x => x.trim()).filter(Boolean); if (!labels.length) return toast('Add at least one field');
+    const num = World.nextFileNum(S.docs), path = 'world/' + num + '_' + World.slug(name) + '.md';
+    change({ type: 'raw', path, text: World.newFileText(num, name, $('#np').value, labels, name) }, `created a new category: ${name}`, true);
+    go('/f/' + enc(path), true); toast('Created', 'Undo', undo);
   };
 }
 
@@ -449,6 +866,12 @@ function render() {
     case 's': return vSearch(h[1] || '');
     case 'changes': return vChanges();
     case 'settings': return vSettings();
+    case 'timeline': return vTimeline();
+    case 'web': return vWeb();
+    case 'map': return vMap();
+    case 'place': return vMap(h[1], h[2]);
+    case 'book': return vBook();
+    case 'newfile': return vNewFile();
     default: return vHome();
   }
 }

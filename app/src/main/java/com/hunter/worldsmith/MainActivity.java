@@ -10,6 +10,9 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
+import android.webkit.ValueCallback;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -41,6 +44,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newFixedThreadPool(4);
+    private ValueCallback<Uri[]> pickCallback;
+    private static final int PICK = 42;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -59,7 +64,21 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            // Lets the page's "+ Picture" open the phone's photo picker.
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (pickCallback != null) pickCallback.onReceiveValue(null);
+                pickCallback = cb;
+                try {
+                    startActivityForResult(params.createIntent(), PICK);
+                } catch (Exception e) {
+                    pickCallback = null;
+                    return false;
+                }
+                return true;
+            }
+        });
         web.addJavascriptInterface(new Bridge(), "Native");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
@@ -71,6 +90,16 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("(window.__back&&window.__back())?1:0", v -> {
             if (!"1".equals(v)) moveTaskToBack(true);
         });
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        if (request == PICK && pickCallback != null) {
+            pickCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
+            pickCallback = null;
+            return;
+        }
+        super.onActivityResult(request, result, data);
     }
 
     @Override
@@ -113,6 +142,15 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface public void openUrl(String url) { main.post(() -> MainActivity.this.openUrl(url)); }
+
+        /** Opens Android's print screen for what's on the page, where "Save as PDF" makes the PDF. */
+        @JavascriptInterface public void print(String name) {
+            main.post(() -> {
+                PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                String job = (name == null || name.isEmpty() ? "Worldsmith" : name);
+                pm.print(job, web.createPrintDocumentAdapter(job), new PrintAttributes.Builder().build());
+            });
+        }
 
         @JavascriptInterface public void copy(String text) {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);

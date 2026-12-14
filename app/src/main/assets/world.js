@@ -159,6 +159,239 @@
     return doc.lines.slice(sec.start + 1, end).join('\n');
   }
 
+
+  /* ---------- moving, removing and rewriting ---------- */
+  function entryRange(doc, name) {
+    const e = entries(doc).find(x => x.name === name);
+    if (!e) throw new Error('Entry not found: ' + name);
+    let end = e.end; while (end > e.start + 1 && (doc.lines[end - 1] || '').trim() === '') end--;
+    return { e, start: e.start, end };
+  }
+  function removeEntry(text, path, name) {
+    const doc = parse(path, text), r = entryRange(doc, name), lines = doc.lines.slice();
+    const block = lines.slice(r.start, r.end);
+    let to = r.end; while (to < lines.length && lines[to].trim() === '') to++;
+    lines.splice(r.start, to - r.start);
+    return { text: lines.join('\n'), block };
+  }
+  function insertBlock(text, path, secTitle, block) {
+    const doc = parse(path, text), sec = doc.sections.find(s => s.title === secTitle);
+    if (!sec) throw new Error('Section not found: ' + secTitle);
+    const lines = doc.lines.slice();
+    let at = sec.end;
+    while (at > sec.start + 1 && (lines[at - 1] || '').trim() === '') at--;
+    if ((lines[at - 1] || '').trim() === '---') { at--; while (at > sec.start + 1 && lines[at - 1].trim() === '') at--; }
+    const lvl = sec.entries[0] ? sec.entries[0].level : 3;
+    block = block.slice(); block[0] = block[0].replace(/^#+/, '#'.repeat(lvl));
+    const ph = lines.slice(sec.start + 1, sec.end).findIndex(l => l.trim() === '- —');
+    if (!sec.entries.length && ph >= 0 && !sec.templates.length) lines.splice(sec.start + 1 + ph, 1, ...block);
+    else lines.splice(at, 0, '', ...block);
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n');
+  }
+  function fieldLines(label, value) { return ('- **' + label + ':** ' + cleanValue(value)).split('\n'); }
+  /* Rewrite an entry's fields in the given order; fields left out are removed. Other lines in the entry stay. */
+  function rewriteFields(text, path, name, fields) {
+    const doc = parse(path, text), ent = findEntry(doc, name);
+    if (!ent) throw new Error('Entry not found: ' + name);
+    const lines = doc.lines.slice();
+    if (!ent.fields.length) return addFieldsAfterHead();
+    const first = ent.fields[0].line, last = ent.fields[ent.fields.length - 1].endLine;
+    const keep = [];
+    for (let i = first; i < last; i++) if (!ent.fields.some(f => i >= f.line && i < f.endLine)) keep.push(lines[i]);
+    lines.splice(first, last - first, ...fields.flatMap(f => fieldLines(f.label, f.value)), ...keep);
+    return lines.join('\n');
+    function addFieldsAfterHead() { lines.splice(ent.start + 1, 0, ...fields.flatMap(f => fieldLines(f.label, f.value))); return lines.join('\n'); }
+  }
+  function addSection(text, title) {
+    return text.replace(/\s+$/, '') + '\n\n## ' + title.trim() + '\n- —\n';
+  }
+  function newFileText(num, name, purpose, labels, firstSection) {
+    return ['# ' + num + ' — ' + name.trim(), '', '**Purpose:** ' + (purpose.trim() || '—'), '', '## Entry Template',
+      '### [' + name.trim().replace(/s$/, '') + ' Name] `[status]`', ...labels.map(l => '- **' + l + ':** —'), '', '## ' + (firstSection || name).trim(), '- —', ''].join('\n');
+  }
+  function relink(text, num, from, to, toNum) {
+    return text.split('[[' + num + ' > ' + from + ']]').join('[[' + (toNum || num) + ' > ' + to + ']]');
+  }
+
+  /* ---------- the changelog (file 15) ---------- */
+  function logChanges(text, rows) {
+    const lines = text.split('\n');
+    const h = lines.findIndex(l => /^## Changelog/.test(l));
+    if (h < 0) return text;
+    const sep = lines.findIndex((l, i) => i > h && /^\|[-\s|]+\|$/.test(l.trim()));
+    if (sep < 0) return text;
+    const esc = v => String(v).replace(/\|/g, '/').replace(/\n/g, ' ');
+    lines.splice(sep + 1, 0, ...rows.map(r => '| ' + r.date + ' | ' + esc(r.files) + ' | ' + esc(r.what) + ' |'));
+    return lines.join('\n');
+  }
+
+  /* ---------- the glossary (file 16) — same output as tools/glossary.py ---------- */
+  const G_TYPE = { '02': 'realm/concept', '03': 'region/feature', '04': 'place', '05': 'people', '06': 'culture/religion/language',
+    '07': 'faction', '08': 'person/being', '09': 'creature/plant', '10': 'power/magic/invention', '11': 'item/material',
+    '12': 'event/era', '13': 'government', '14': 'situation' };
+  const G_KEYS = ['Role / title', 'Location on the map', 'Type (animal, monster, spirit, beast, etc.)', 'Type', 'Type (race, species, ancestry, hybrid):', 'What it is', 'What it does', 'Who they are',
+    'Properties', 'Effect', 'Form of rule', 'What is happening', 'Who practices it', 'Followers', 'Speakers', 'Appearance', 'Appearance and size', 'Defining events', 'Date'].map(k => k.replace(/:+$/, ''));
+  const G_MISHEARS = { Merci: 'Mercy', Vail: 'Veil, Vale', Luxna: 'Lux na, Luxnah', Marrow: 'Mirror', Ichor: 'Icor, Iker',
+    Tithe: 'Tide', Tether: 'Teather', Kiln: 'Kill', Hush: '—', Strata: 'Strada', Lull: 'Lol' };
+  const G_EXTRA = [['Marrow', 'world', 'the world itself', '01'], ['Ichor', 'concept', "the beings' leftover power; sits outside physics", '02'],
+    ['The Draw', 'concept', 'what people call magic in-world', '10'], ['Husk', 'creature', 'a body raised by Pall', '09'],
+    ['Tither', 'person', 'a caster of Tithe', '10'], ['AV', 'calendar', "years After Varric's crowning", '12'],
+    ['Being', 'concept', 'the in-world word for the gods Hunter calls the Ancients', '08'],
+    ['Ancients, the', 'out-of-world label', "Hunter's name for the gods; never used in-world", '01']];
+  const G_SKIP = new Set(['Rules shared by all ten', 'The Ancients and Physics', 'The Creation (fission version)', 'The Creation']);
+  function buildGlossary(files) {
+    const norm = n => n.toLowerCase().startsWith('the ') ? n.slice(4) : n;
+    const all = [];
+    files.filter(d => /^world\/\d\d_/.test(d.path)).sort((a, b) => a.path < b.path ? -1 : 1).forEach(d => {
+      const num = d.path.slice(6, 8);
+      if (num === '01' || num === '15' || num === '16') return;
+      const lines = d.lines;
+      lines.forEach((l, i) => {
+        const m = /^#{3,4} (.+?) `\[(\w+)\]`/.exec(l);
+        if (!m || m[1].startsWith('[') || G_SKIP.has(m[1])) return;
+        const name = m[1].replace(/^\d+\. /, '').split(' — ')[0].split(' (')[0].trim();
+        let meaning = '';
+        for (let j = i + 1; j < Math.min(i + 25, lines.length); j++) {
+          if (lines[j].startsWith('#')) break;
+          const mm = /^- \*\*(.+?):?\*\*:? ?(.*)/.exec(lines[j]);
+          if (mm && G_KEYS.includes(mm[1].replace(/:+$/, '')) && mm[2]) {
+            meaning = mm[2].replace(/\[\[.*?\]\]/g, '').trim().replace(/\.+$/, ''); break;
+          }
+          if (!mm && lines[j].startsWith('- ') && !meaning) meaning = lines[j].slice(2).replace(/\[\[.*?\]\]/g, '').trim().replace(/\.+$/, '');
+        }
+        if ([...meaning].length > 110) { const cut = [...meaning].slice(0, 107).join(''); const k = cut.lastIndexOf(' '); meaning = (k >= 0 ? cut.slice(0, k) : cut) + '…'; }
+        all.push([name, G_TYPE[num] || 'term', meaning, num, m[2]]);
+      });
+    });
+    G_EXTRA.forEach(e => all.push([e[0], e[1], e[2], e[3], 'CANON']));
+    const key = e => norm(e[0]).toLowerCase();
+    const sorted = all.map((e, i) => [e, i]).sort((a, b) => key(a[0]) < key(b[0]) ? -1 : key(a[0]) > key(b[0]) ? 1 : a[1] - b[1]).map(x => x[0]);
+    const seen = new Set(), uniq = [];
+    sorted.forEach(e => { const k = key(e); if (!seen.has(k)) { seen.add(k); uniq.push(e); } });
+    const out = ['# 16 — Glossary', '', '**Purpose:** Every proper name and special term, with the confirmed spelling. Because Hunter dictates by voice, this is the spelling authority. This file is rebuilt from the other files by `tools/glossary.py`.', '',
+      '## Spelling Rules', '- Confirm the spelling of every new name before recording it.', '- List common misspellings or speech-to-text mishears so they can be recognized later.', '',
+      '## Entry Format', '**Term** — type (person, place, faction, object, concept) — one-line meaning — file where it lives — _also heard as: (mishears)_', ''];
+    let letter = null;
+    uniq.forEach(([n, t, mn, num, st]) => {
+      const L = norm(n)[0].toUpperCase();
+      if (L !== letter) { letter = L; out.push('', '## ' + L); }
+      const tag = st === 'CANON' ? '' : ' `[' + st + ']`';
+      out.push('- **' + n + '**' + tag + ' — ' + t + ' — ' + (mn || '—') + ' — ' + num + ' — _also heard as: ' + (G_MISHEARS[n] || '—') + '_');
+    });
+    return out.join('\n') + '\n';
+  }
+
+  /* ---------- filters ---------- */
+  function filter(files, o) {
+    const q = (o.q || '').trim().toLowerCase(), out = [];
+    files.forEach(doc => {
+      if (o.file && doc.num !== o.file) return;
+      entries(doc).forEach(e => {
+        if (o.statuses && o.statuses.length && !o.statuses.includes(e.status)) return;
+        if (!q) return out.push({ doc, entry: e, score: 3 });
+        const pool = o.field ? e.fields.filter(f => f.label === o.field) : e.fields;
+        const inName = !o.field && e.name.toLowerCase().includes(q);
+        const hit = pool.find(f => f.value.toLowerCase().includes(q));
+        if (inName || hit) out.push({ doc, entry: e, field: inName ? null : hit, score: inName ? (e.name.toLowerCase().startsWith(q) ? 0 : 1) : 2 });
+      });
+    });
+    return out.sort((a, b) => a.score - b.score || (a.doc.num < b.doc.num ? -1 : a.doc.num > b.doc.num ? 1 : 0) || a.entry.name.localeCompare(b.entry.name));
+  }
+
+  /* ---------- timeline (file 12) ---------- */
+  function yearOf(t) {
+    t = String(t);
+    let m = /(\d+)\s*(?:[–-]\s*(\d+))?\s*AV/.exec(t);
+    if (m) return { y: +m[1], y2: m[2] ? +m[2] : null };
+    m = /year\s*(\d+)/i.exec(t); if (m) return { y: +m[1], y2: null };
+    if (/now/i.test(t)) { const n = /(\d+)/.exec(t); return n ? { y: +n[1], y2: null } : null; }
+    return null;
+  }
+  function timeline(files) {
+    const d = files.find(f => f.num === '12'); if (!d) return { ages: [], events: [], now: 0 };
+    const now = calendar(files).year;
+    const ageSec = d.sections.find(s => /^Ages and Eras$/.test(s.title));
+    const ages = (ageSec ? ageSec.entries : []).map(e => { const se = field(e, 'Start and end'); const y = yearOf(se); return { name: e.name, entry: e, text: se, start: y ? y.y : null, end: /now/i.test(se) ? now : (y && y.y2 != null ? y.y2 : null) }; });
+    const events = [];
+    const L = d.lines, h = L.findIndex(l => /^## Master Timeline/.test(l));
+    if (h >= 0) for (let i = h + 1; i < L.length && !/^## /.test(L[i]); i++) {
+      const c = L[i].trim(); if (!/^\|/.test(c) || /^\|[-\s|]+\|$/.test(c)) continue;
+      const cells = c.replace(/^\||\|$/g, '').split('|').map(x => x.trim());
+      if (/^date$/i.test(cells[0])) continue;
+      const y = yearOf(cells[0]), link = (/\[\[(.+?)\]\]/.exec(cells[2] || '') || [])[1] || null;
+      events.push({ date: cells[0], what: cells[1] || '', link, y: y ? y.y : null, y2: y ? y.y2 : null });
+    }
+    return { ages, events, now };
+  }
+
+  /* ---------- who is tied to whom (allies and enemies) ---------- */
+  function relations(files, nums) {
+    nums = nums || ['08', '07'];
+    const nodes = [];
+    files.filter(d => nums.includes(d.num)).forEach(d => d.sections.forEach(sec => sec.entries.forEach(e => {
+      if (e.status === 'RETIRED' || !e.fields.length || /\(group\)/.test(e.name)) return;
+      nodes.push({ id: nodes.length, name: e.name, doc: d, entry: e, group: d.num === '07' ? 'faction' : /gods|beings/i.test(sec.title) ? 'being' : 'mortal' });
+    })));
+    const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pats = nodes.map(n => { const core = n.name.replace(/^the /i, '').replace(/\s*\(.*\)$/, ''); return new RegExp('(^|[^A-Za-z])(the\\s+)?' + escRe(core) + '(?![A-Za-z])'); });
+    const edges = [], seen = {};
+    nodes.forEach(a => [['Allies', 'ally'], ['Enemies', 'enemy']].forEach(([label, kind]) => {
+      const v = field(a.entry, label); if (!v || v === '—') return;
+      nodes.forEach((b, j) => {
+        if (b === a || !pats[j].test(v)) return;
+        const k = Math.min(a.id, b.id) + '-' + Math.max(a.id, b.id) + kind;
+        if (seen[k]) return; seen[k] = 1; edges.push({ a: a.id, b: b.id, kind });
+      });
+    }));
+    return { nodes, edges };
+  }
+  /* Lay out a graph with a simple force simulation (deterministic, so it looks the same every time).
+     Nodes push apart, ties pull together, and a pull toward the middle keeps loners on the page. */
+  function layout(g, w, h) {
+    const n = g.nodes.length; if (!n) return;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    g.nodes.forEach((p, i) => { const a = i / n * Math.PI * 2; p.x = w / 2 + Math.cos(a) * w * 0.3 + rnd() * 5; p.y = h / 2 + Math.sin(a) * h * 0.3 + rnd() * 5; });
+    const k = 0.75 * Math.sqrt(w * h / n), N = 500, G = 0.4;
+    for (let it = 0; it < N; it++) {
+      const t = Math.max(1, w / 8 * (1 - it / N));
+      g.nodes.forEach(p => { p.dx = 0; p.dy = 0; });
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const a = g.nodes[i], b = g.nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.max(0.5, Math.hypot(dx, dy)), f = k * k / d;
+        a.dx += dx / d * f; a.dy += dy / d * f; b.dx -= dx / d * f; b.dy -= dy / d * f;
+      }
+      g.edges.forEach(e => {
+        const a = g.nodes[e.a], b = g.nodes[e.b], dx = a.x - b.x, dy = a.y - b.y, d = Math.max(0.5, Math.hypot(dx, dy)), f = d * d / k;
+        a.dx -= dx / d * f; a.dy -= dy / d * f; b.dx += dx / d * f; b.dy += dy / d * f;
+      });
+      g.nodes.forEach(p => {
+        const cx = p.x - w / 2, cy = (p.y - h / 2) * w / h;
+        p.dx -= cx * G * k / 10; p.dy -= cy * G * k / 10 * h / w;
+        const m = Math.hypot(p.dx, p.dy); if (m > 0) { p.x += p.dx / m * Math.min(m, t); p.y += p.dy / m * Math.min(m, t); }
+        p.x = Math.max(30, Math.min(w - 30, p.x)); p.y = Math.max(30, Math.min(h - 30, p.y));
+      });
+    }
+  }
+
+  /* ---------- map pins and pictures ---------- */
+  function pins(files) {
+    const out = [];
+    files.forEach(doc => entries(doc).forEach(e => {
+      const m = /(-?[\d.]+)\s*,\s*(-?[\d.]+)/.exec(field(e, 'Map pin')); if (m) out.push({ doc, entry: e, x: +m[1], y: +m[2] });
+    }));
+    return out;
+  }
+  function pictureOf(e) { const v = field(e, 'Picture'); return v && v !== '—' ? v.split(/[\s,]+/)[0] : ''; }
+  function worldMap(files) {
+    for (const d of files) for (const e of entries(d)) if (e.name === 'World Map' && pictureOf(e)) return { doc: d, entry: e, picture: pictureOf(e) };
+    return null;
+  }
+  function nextFileNum(files) {
+    const used = files.map(d => +d.num).filter(n => n > 0);
+    let n = Math.max(19, ...used) + 1;
+    return String(n).padStart(2, '0');
+  }
+  function slug(s) { return String(s).toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'item'; }
+
   /* Apply one queued change to a file's current text (used again if the file changed meanwhile). */
   function applyOp(text, op) {
     switch (op.type) {
@@ -166,7 +399,15 @@
       case 'fields': return op.fields.reduce((t, f) => setField(t, op.path, op.entry, f.label, f.value), text);
       case 'status': return setStatus(text, op.path, op.entry, op.status);
       case 'rename': return rename(text, op.path, op.entry, op.name);
-      case 'relink': return text.split('[[' + op.num + ' > ' + op.from + ']]').join('[[' + op.num + ' > ' + op.to + ']]');
+      case 'relink': return relink(text, op.num, op.from, op.to, op.toNum);
+      case 'move': return insertBlock(removeEntry(text, op.path, op.entry).text, op.path, op.section, removeEntry(text, op.path, op.entry).block);
+      case 'cut': return removeEntry(text, op.path, op.entry).text;
+      case 'paste': return insertBlock(text, op.path, op.section, op.block);
+      case 'delfield': { const d = parse(op.path, text), e = findEntry(d, op.entry); if (!e) throw new Error('Entry not found: ' + op.entry);
+        return rewriteFields(text, op.path, op.entry, e.fields.filter(f => f.label !== op.label)); }
+      case 'entry': return rewriteFields(text, op.path, op.entry, op.fields);
+      case 'newsection': return addSection(text, op.title);
+      case 'log': return logChanges(text, op.rows);
       case 'retire': return setStatus(setField(text, op.path, op.entry, 'Retired', op.note), op.path, op.entry, 'RETIRED');
       case 'add': return addEntry(text, op.path, op.section, op.name, op.status, op.fields, op.level);
       case 'section': return setSectionBody(text, op.path, op.section, op.body);
@@ -300,6 +541,8 @@
   }
 
   const World = { STATUSES, parse, entries, field, templatesFor, templateLabels, setField, setStatus, rename, addEntry,
-    setSectionBody, sectionBody, applyOp, presets, autofill, calendar, search, resolveLink, cleanValue };
+    setSectionBody, sectionBody, applyOp, presets, autofill, calendar, search, resolveLink, cleanValue,
+    removeEntry, insertBlock, rewriteFields, addSection, newFileText, relink, logChanges, buildGlossary, filter, timeline, yearOf,
+    relations, layout, pins, pictureOf, worldMap, nextFileNum, slug };
   if (typeof module !== 'undefined') module.exports = World; else root.World = World;
 })(this);

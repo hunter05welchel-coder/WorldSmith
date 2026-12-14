@@ -89,6 +89,72 @@ files.filter(d => !d.path.includes('reference/')).forEach(d => {
 const rl = W.applyOp('see [[08 > Dread]] and [[08 > Dread]], not [[10 > Dread]]', { type: 'relink', num: '08', from: 'Dread', to: 'The Dread' });
 ok(rl === 'see [[08 > The Dread]] and [[08 > The Dread]], not [[10 > Dread]]', 'rename updates links');
 
+
+// Glossary: the app builds exactly what tools/glossary.py builds.
+const glossJs = W.buildGlossary(files);
+ok(glossJs === fs.readFileSync(path.join(dir, '16_glossary.md'), 'utf8'), 'app glossary matches the checked-in glossary');
+try {
+  const os = require('os'), cp = require('child_process');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gl-'));
+  fs.readdirSync(dir).filter(f => f.endsWith('.md')).forEach(f => fs.copyFileSync(path.join(dir, f), path.join(tmp, f)));
+  cp.execSync('python3 ' + JSON.stringify(path.join(__dirname, '..', 'tools', 'glossary.py')) + ' ' + JSON.stringify(tmp));
+  ok(fs.readFileSync(path.join(tmp, '16_glossary.md'), 'utf8') === glossJs, 'app glossary matches tools/glossary.py');
+} catch (e) { if (!/ENOENT|not found/.test(String(e))) throw e; }
+
+// Moving an entry inside a file, and between files.
+const mv = W.applyOp(t08, { type: 'move', path: f08.path, entry: 'Pell Grubb', section: 'Major Characters' });
+const pgm = W.entries(W.parse(f08.path, mv)).find(e => e.name === 'Pell Grubb');
+ok(pgm.section.title === 'Major Characters' && W.field(pgm, 'Where') === 'The Drownlands', 'move within a file keeps the entry whole');
+ok(W.entries(W.parse(f08.path, mv)).length === W.entries(f08).length, 'move loses nothing');
+const cut = W.removeEntry(t08, f08.path, 'Pell Grubb');
+const t09 = files.find(f => f.num === '09').lines.join('\n');
+const pasted = W.applyOp(t09, { type: 'paste', path: 'world/09_x.md', section: 'Creatures and Monsters', block: cut.block });
+ok(W.entries(W.parse('world/09_x.md', pasted)).find(e => e.name === 'Pell Grubb').section.title === 'Creatures and Monsters', 'paste into another file');
+ok(!W.entries(W.parse(f08.path, cut.text)).some(e => e.name === 'Pell Grubb') && W.entries(W.parse(f08.path, cut.text)).length === W.entries(f08).length - 1, 'cut removes only that entry');
+ok(W.relink('a [[08 > Pell Grubb]] b', '08', 'Pell Grubb', 'Pell Grubb', '09') === 'a [[09 > Pell Grubb]] b', 'links follow a moved entry');
+
+// Removing and reordering fields.
+const df = W.applyOp(t08, { type: 'delfield', path: f08.path, entry: 'Dread', label: 'Voice / speech habits' });
+const dd = W.entries(W.parse(f08.path, df)).find(e => e.name === 'Dread');
+ok(!dd.fields.some(f => f.label === 'Voice / speech habits') && dd.fields.length === dread.fields.length - 1, 'remove a field');
+const order = dread.fields.map(f => ({ label: f.label, value: f.value })).reverse();
+const ro = W.entries(W.parse(f08.path, W.applyOp(t08, { type: 'entry', path: f08.path, entry: 'Dread', fields: order }))).find(e => e.name === 'Dread');
+ok(ro.fields[0].label === dread.fields[dread.fields.length - 1].label && ro.fields.length === dread.fields.length, 'reorder fields');
+ok(W.entries(W.parse(f08.path, W.applyOp(t08, { type: 'entry', path: f08.path, entry: 'Dread', fields: order }))).length === W.entries(f08).length, 'reorder loses nothing');
+
+// New sections and whole new categories.
+const ns = W.parse(f08.path, W.applyOp(t08, { type: 'newsection', path: f08.path, title: 'Pirates' }));
+ok(ns.sections.some(x => x.title === 'Pirates'), 'new section');
+const nfText = W.newFileText('20', 'Ships', 'Every named ship.', ['Type', 'Captain', 'Home port'], 'Ships');
+const nf = W.parse('world/20_ships.md', nfText);
+ok(nf.title === 'Ships' && W.templatesFor(nf, nf.sections.find(x => x.title === 'Ships'))[0].fields.length === 3, 'new category has its template');
+const nf2 = W.parse('world/20_ships.md', W.addEntry(nfText, 'world/20_ships.md', 'Ships', 'The Gull', 'CANON', [{ label: 'Type', value: 'Sloop' }]));
+ok(W.entries(nf2).length === 1 && !/## Ships\n- —/.test(nf2.lines.join('\n')), 'first entry in a new category');
+ok(W.nextFileNum(files) === '20', 'new categories start at 20');
+
+// Changelog lines land at the top of the table.
+const t15 = files.find(f => f.num === '15').lines.join('\n');
+const lg = W.applyOp(t15, { type: 'log', rows: [{ date: '2026-12-15', files: '08', what: '(app) edited Dread › Personality' }] });
+ok(/\|---------------------------\|\n\| 2026-12-15 \| 08 \| \(app\) edited Dread › Personality \|/.test(lg), 'changelog row added at the top');
+
+// Filters, timeline, web.
+ok(W.filter(files, { statuses: ['UNSURE'] }).every(r => r.entry.status === 'UNSURE'), 'filter by status');
+const hb = W.filter(files, { q: 'Hollowborn', field: 'People / species' });
+ok(hb.length >= 1 && hb.every(r => /Hollowborn/.test(W.field(r.entry, 'People / species'))), 'filter by field: ' + hb.map(r => r.entry.name).join(', '));
+ok(W.filter(files, { file: '11' }).length === W.entries(files.find(f => f.num === '11')).length, 'filter by file');
+const tl = W.timeline(files);
+ok(tl.ages.length === 4 && tl.events.length >= 15 && tl.events.some(e => e.y === 412), 'timeline: ' + tl.ages.length + ' ages, ' + tl.events.length + ' events');
+ok(tl.ages.find(a => a.name === 'The Engine Age').end === 1312, 'the Engine Age runs to now');
+const g = W.relations(files);
+ok(g.nodes.length > 30 && g.edges.length > 30, 'web: ' + g.nodes.length + ' people/beings/factions, ' + g.edges.length + ' ties');
+const named = (a, b, k) => g.edges.some(e => e.kind === k && [g.nodes[e.a].name, g.nodes[e.b].name].sort().join('|') === [a, b].sort().join('|'));
+ok(named('Dread', 'Merci', 'enemy') && named('Hesper Coldwell', 'Mother Cindral', 'enemy') && named('Arc', 'Surge', 'ally'), 'web finds known ties');
+ok(!g.edges.some(e => g.nodes[e.a].name === 'Kin' && /Kingdom/.test(g.nodes[e.b].name)), 'short names don\'t match inside words');
+const LW = Math.round(Math.sqrt(g.nodes.length) * 85), LH = Math.round(LW * 1.3); W.layout(g, LW, LH);
+ok(g.nodes.every(n => n.x >= 30 && n.x <= LW - 30 && n.y >= 30 && n.y <= LH - 30), 'web layout stays in bounds');
+ok(g.nodes.filter(n => n.x <= 31 || n.x >= LW - 31 || n.y <= 31 || n.y >= LH - 31).length <= 3, 'web layout doesn\'t pile nodes on the edges');
+ok(g.nodes.every((a, i) => g.nodes.every((b, j) => i === j || Math.hypot(a.x - b.x, a.y - b.y) > 15)), 'no two nodes on top of each other');
+
 // Links that point nowhere are reported (not a failure: Hunter's edits shouldn't break the app build).
 const broken = new Set();
 files.forEach(d => d.lines.forEach(l => { for (const m of l.matchAll(/\[\[(.+?)\]\]/g)) if (!W.resolveLink(files, m[1])) broken.add(d.num + ': ' + m[1]); }));

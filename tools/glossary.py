@@ -1,4 +1,5 @@
-"""Builds world/16_glossary.md from every named entry in the world files."""
+"""Builds world/16_glossary.md from every named entry in the world files.
+The app has the same builder (buildGlossary in app/src/main/assets/world.js); keep the two in step — tests compare them."""
 import glob, re, os, sys
 root = sys.argv[1]
 TYPE = {"02":"realm/concept","03":"region/feature","04":"place","05":"people","06":"culture/religion/language",
@@ -16,7 +17,7 @@ EXTRA = [("Marrow","world","the world itself","01"),("Ichor","concept","the bein
 SKIP = {"Rules shared by all ten","The Ancients and Physics","The Creation (fission version)","The Creation"}
 norm = lambda n: n[4:] if n.lower().startswith("the ") else n
 entries = []
-for f in sorted(glob.glob(os.path.join(root,"[0-1][0-9]_*.md"))):
+for f in sorted(glob.glob(os.path.join(root,"[0-9][0-9]_*.md"))):
     num = os.path.basename(f)[:2]
     if num in ("01","15","16"): continue
     lines = open(f).read().split("\n")

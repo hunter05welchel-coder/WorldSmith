@@ -56,6 +56,7 @@
 - **Current situation:** Weakening, racing the Ash Concord for stillglass, and hearing rumors of a chosen woman in the Sink.
 - **Alive / dead / unknown:** Alive
 - **Connected entries:** [[07 > House Varrow]], [[10 > Inventions and Devices]], [[14 > The Engine Race]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123630_2fd646a7-6dc3-4249-9d52-c7e2ecbae127.png
 
 ### Hesper Coldwell `[CANON]`
 - **Also known as:** The Cold Hand, Warden-Commander
@@ -78,6 +79,7 @@
 - **Current situation:** Hunting the Warm Hand through the fever pits of the Drownlands.
 - **Alive / dead / unknown:** Alive
 - **Connected entries:** [[10 > 1. Pall]], [[14 > The Warm Hand Rising]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123722_2c969d79-e7ee-4637-a1b1-998e4dabb062.png
 
 ### Sable Wren `[CANON]`
 - **Also known as:** The Pale Guide, the Woman Luxna Watches
@@ -100,6 +102,7 @@
 - **Current situation:** Guiding the Lastlight relic rush while rumors of a chosen woman spread.
 - **Alive / dead / unknown:** Alive
 - **Connected entries:** [[10 > Magic from the Ancients]], [[14 > The Chosen of Lastlight]], [[05 > Hollowborn]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123719_761758c5-9072-4fc6-98e3-3f5b101acc10.png
 
 ### Orlen Thace `[CANON]`
 - **Also known as:** Master Thace, the Ledger
@@ -122,6 +125,7 @@
 - **Current situation:** Preparing a College expedition to the Warm Barrens to study the warm ground.
 - **Alive / dead / unknown:** Alive
 - **Connected entries:** [[10 > 6. Temper]], [[11 > Stillglass]], [[14 > The Engine Race]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123723_346b4f3b-922e-42b1-b64d-9c8976f0c288.png
 
 ### Mother Cindral `[CANON]`
 - **Also known as:** The Warm Mother, the Woman Who Keeps Them Warm
@@ -144,6 +148,7 @@
 - **Current situation:** Raising fever victims in the Drownlands faster than the Wardens can cool them.
 - **Alive / dead / unknown:** Alive
 - **Connected entries:** [[10 > 1. Pall]], [[14 > The Warm Hand Rising]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123504_2ef0ffae-6578-4ef9-b107-58b6df59b699.png
 
 ## Supporting Characters
 
@@ -243,6 +248,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Strong. The Greywater Fever feeds it.
 - **Alive / dead / unknown:** Exists. Beings don't live or die.
 - **Connected entries:** [[10 > 1. Pall]], [[10 > 2. Tithe]], [[04 > The Gallows Field]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123433_f0dc1859-4f18-455e-8767-28585dc34559.png
 
 ### Merci `[CANON]`
 - **Also known as:** The Blossom Mother, She Who Lets Go
@@ -266,6 +272,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Greyroot is being cut for engine fuel, and she has forgiven that too.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 3. Quicken]], [[10 > 4. Tether]], [[04 > The Weeping Grove]], [[11 > The Yokebloom]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123626_c5955dfd-58bf-4b2a-9eae-824e245839d3.png
 
 ### Luxna `[CANON]`
 - **Also known as:** The Unseen, the Question
@@ -289,6 +296,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Watching mortals study magic with great interest — and watching Sable Wren.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 5. Mirage]], [[10 > 6. Temper]], [[08 > Sable Wren]], [[11 > The Bare Crown]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123432_2dd54cd2-b47b-4738-9b83-fe6ad0fc1de8.png
 
 ### Vail `[CANON]`
 - **Also known as:** The First (in-world belief), the Dice, Every-Way
@@ -311,6 +319,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Everywhere, always.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 7. Hazard]], [[10 > 8. Wither]], [[04 > The Crossroads of Seven Ruins]], [[11 > Vail's Tooth]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123442_c28356af-c621-4a43-a919-98bc1b5283f3.png
 
 ### Maw `[CANON]`
 - **Also known as:** No name among mortals. Miners call the pull they feel in the deep "the Deep Hunger."
@@ -333,6 +342,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Slowly winning. Everything is falling toward it.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[03 > The Sink]], [[12 > The Swallowing of Old Varrow]], [[11 > The Black Tongue]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123439_3e0733e3-4dda-4618-b04a-f41e6cc1f284.png
 
 ### Ebb `[CANON]`
 - **Also known as:** No name among mortals. People speak of "the ebb of years" without knowing it's someone.
@@ -355,6 +365,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Grieving.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[08 > Vail]], [[02 > Time]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123616_e5aa9382-8ddf-4422-aa2a-a913dac4f2c4.png
 
 ### Reach `[CANON]`
 - **Also known as:** No name among mortals. Travelers curse "the long road" without knowing it's someone.
@@ -377,6 +388,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Still stretching. The world grows a little farther apart every year — just as the real universe is expanding.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[08 > Maw]], [[10 > 9. Heave]], [[11 > The Unfallen]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123443_9afb96b0-79a9-4b80-b444-499df4ed9cad.png
 
 ### Kiln `[CANON]`
 - **Also known as:** No name among mortals. Smiths call a furnace that burns too hot "kiln-touched."
@@ -399,6 +411,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Tending the stars.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[02 > The Creation]], [[03 > The Ashward]], [[11 > The Starheart]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123431_b794e83e-ba0e-486f-93b7-45164dcf3def.png
 
 ### Arc `[CANON]`
 - **Also known as:** No name among mortals. Storm sailors speak of "the crackle."
@@ -421,6 +434,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Circling Lastlight in storm after storm.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[08 > Luxna]], [[08 > Surge]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123629_5c354612-7a5a-47e2-a0ff-e4f41e11a39d.png
 
 ### Surge `[CANON]`
 - **Also known as:** No name among mortals. People speak of fever and unrest without knowing it's someone.
@@ -443,6 +457,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Everywhere. The most used power in the world is its work, and no mortal knows.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 9. Heave]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123445_f05179d9-39de-4182-ab77-9f6254e1f139.png
 
 ### Hush `[CANON]`
 - **Also known as:** No name among mortals. Masters of the Vigil call the presence they sense "the Quiet One," and the afterlife "the Quiet."
@@ -465,6 +480,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Waiting.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 10. Vigil]], [[02 > Life, Death, and the Afterlife]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123618_c128638e-9e20-4cce-b151-3e583e8f6d71.png
 
 ### Brood `[CANON]`
 - **Also known as:** No name among mortals. People blame its work on "bad blood" or "the change."
@@ -487,6 +503,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Busy in the Warm Barrens.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[05 > Hollowborn]], [[03 > The Warm Barrens]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123434_04acecd3-1496-4d54-b3a5-06b2d37950c6.png
 
 ### Lull `[CANON]`
 - **Also known as:** No name among mortals. Dreamers speak of "the soft weight."
@@ -509,6 +526,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** Heavy over the fever wards of the Drownlands.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[02 > Planes, Realms, and Dimensions]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123632_d65f2fa0-a9fb-478b-a476-89709976edcc.png
 
 ### Kin `[CANON]`
 - **Also known as:** No name among mortals. Noble houses swear by "the blood" without knowing it's someone.
@@ -531,6 +549,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** The noble houses' obsession with pure blood serves it, though they don't know it.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[07 > Noble Houses and Dynasties]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123710_c69b6e0d-6313-4964-ba36-0eec3ec6a322.png
 
 ### Undertow `[CANON]`
 - **Also known as:** No name among mortals. Tidekin leave offerings "to the Pull."
@@ -553,6 +572,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** The Widow's Tides are higher every year.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[03 > The Drownlands]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123513_f1187fa7-a626-4546-85fc-eeac47f7bdd1.png
 
 ### Blight `[CANON]`
 - **Also known as:** No name among mortals. People call sickness "the grey."
@@ -575,6 +595,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** The Greywater Fever is its work.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[05 > The Mycel]], [[09 > Diseases and Plagues]], [[14 > The Greywater Fever]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123629_157f9579-a989-4648-ad3c-0dd474c52f73.png
 
 ### Strata `[CANON]`
 - **Also known as:** No name among mortals. Miners call earthquakes "the long groan."
@@ -597,6 +618,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Current situation:** The Spine is rising, slowly.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[03 > The Spine]], [[11 > The Heartstone Key]]
+- **Picture:** https://d8j0ntlcm91z4.cloudfront.net/user_3JZaOQKvDPIfUqknDkYWxDInqxZ/hf_20261214_123458_1270145d-924f-4c14-997d-0403d4ff03d0.png
 
 ## Relationship Map
 _Who is tied to whom and how._

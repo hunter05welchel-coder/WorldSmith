@@ -1,0 +1,29 @@
+name: Import pictures
+on:
+  push:
+    branches: [main]
+    paths: ['world/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pictures
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import picture links into the repo
+        run: |
+          grep -rqE '^- \*\*Picture:\*\* https?://' world || { echo "No picture links to import."; exit 0; }
+          pip install --quiet pillow
+          python3 tools/import_pictures.py world
+          if [ -n "$(git status --porcelain world)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add world
+            git commit -m "Worldsmith auto: imported pictures"
+            git pull --rebase
+            git push
+          fi

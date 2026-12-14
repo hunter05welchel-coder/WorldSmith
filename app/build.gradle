@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+
+android {
+    namespace 'com.hunter.worldsmith'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.hunter.worldsmith'
+        minSdk 26
+        targetSdk 34
+        versionCode buildNumber
+        versionName "1.${buildNumber}"
+    }
+
+    // One fixed key for every build, so a new build installs over the old one instead of forcing
+    // an uninstall. The private key is kept encrypted in the repo (signing.enc); the build unlocks
+    // it with the WORLDSMITH_SIGNING secret on GitHub, which nobody can read back.
+    def ownKey = System.getenv('WORLDSMITH_KEYSTORE')
+    signingConfigs {
+        shared {
+            if (ownKey) {
+                storeFile file(ownKey)
+                storePassword System.getenv('WORLDSMITH_SIGNING')
+                keyAlias 'worldsmith'
+                keyPassword System.getenv('WORLDSMITH_SIGNING')
+            }
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.shared }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}

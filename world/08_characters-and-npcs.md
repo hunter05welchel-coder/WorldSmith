@@ -464,7 +464,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Secrets:** Masters of the Vigil who never return went to Hush whole, without dying first.
 - **Current situation:** Waiting.
 - **Alive / dead / unknown:** Exists.
-- **Connected entries:** [[10 > 10. The Vigil]], [[02 > Life, Death, and the Afterlife]]
+- **Connected entries:** [[10 > 10. Vigil]], [[02 > Life, Death, and the Afterlife]]
 
 ### Brood `[CANON]`
 - **Also known as:** No name among mortals. People blame its work on "bad blood" or "the change."

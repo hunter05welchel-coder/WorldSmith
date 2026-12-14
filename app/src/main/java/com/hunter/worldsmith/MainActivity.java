@@ -1,0 +1,145 @@
+package com.hunter.worldsmith;
+
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.Iterator;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/**
+ * Worldsmith: the screens are the web page in assets/index.html. This activity hosts it and gives
+ * it four things a page can't do on its own: keep files on the phone, keep settings, talk to
+ * GitHub without browser restrictions, and open links in the browser.
+ */
+public class MainActivity extends Activity {
+
+    private WebView web;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService io = Executors.newFixedThreadPool(4);
+
+    @Override
+    protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        web = new WebView(this);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(true);
+        web.setBackgroundColor(0xFF0E0C0B);
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                if (url.startsWith("file:")) return false;
+                openUrl(url);
+                return true;
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient());
+        web.addJavascriptInterface(new Bridge(), "Native");
+        setContentView(web);
+        web.loadUrl("file:///android_asset/index.html");
+    }
+
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript("window.__back ? window.__back() : false", r -> {
+            if (!"true".equals(r)) finish();
+        });
+    }
+
+    private void openUrl(String url) {
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) { }
+    }
+
+    private SharedPreferences prefs() { return getSharedPreferences("worldsmith", Context.MODE_PRIVATE); }
+
+    private static String readAll(InputStream in) throws java.io.IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[16384];
+        int n;
+        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+        return out.toString("UTF-8");
+    }
+
+    private class Bridge {
+        @JavascriptInterface public String getPref(String k) { return prefs().getString(k, ""); }
+        @JavascriptInterface public void setPref(String k, String v) { prefs().edit().putString(k, v).apply(); }
+
+        @JavascriptInterface public String readFile(String name) {
+            File f = new File(getFilesDir(), name.replaceAll("[^A-Za-z0-9._-]", "_"));
+            if (!f.exists()) return "";
+            try (InputStream in = new FileInputStream(f)) { return readAll(in); } catch (Exception e) { return ""; }
+        }
+
+        @JavascriptInterface public void writeFile(String name, String text) {
+            File f = new File(getFilesDir(), name.replaceAll("[^A-Za-z0-9._-]", "_"));
+            try (OutputStream out = new FileOutputStream(f)) { out.write(text.getBytes(StandardCharsets.UTF_8)); } catch (Exception ignored) { }
+        }
+
+        @JavascriptInterface public String appVersion() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "?"; }
+        }
+
+        @JavascriptInterface public void openUrl(String url) { main.post(() -> MainActivity.this.openUrl(url)); }
+
+        @JavascriptInterface public void copy(String text) {
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("Worldsmith", text));
+        }
+
+        /** Makes a web request off the main thread and answers with window.__http(id, status, body). */
+        @JavascriptInterface public void http(String id, String method, String url, String headers, String body) {
+            io.execute(() -> {
+                int status = 0;
+                String text;
+                HttpURLConnection c = null;
+                try {
+                    c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setRequestMethod(method);
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(30000);
+                    JSONObject h = new JSONObject(headers == null || headers.isEmpty() ? "{}" : headers);
+                    for (Iterator<String> it = h.keys(); it.hasNext(); ) { String k = it.next(); c.setRequestProperty(k, h.getString(k)); }
+                    if (body != null && !body.isEmpty()) {
+                        c.setDoOutput(true);
+                        try (OutputStream out = c.getOutputStream()) { out.write(body.getBytes(StandardCharsets.UTF_8)); }
+                    }
+                    status = c.getResponseCode();
+                    InputStream in = status >= 400 ? c.getErrorStream() : c.getInputStream();
+                    text = in == null ? "" : readAll(in);
+                } catch (Exception e) {
+                    text = String.valueOf(e.getMessage());
+                } finally {
+                    if (c != null) c.disconnect();
+                }
+                final String js = "window.__http(" + JSONObject.quote(id) + "," + status + "," + JSONObject.quote(text) + ")";
+                main.post(() -> web.evaluateJavascript(js, null));
+            });
+        }
+    }
+}

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Worldsmith</title>
+<style>
+:root{--ink:#0e0c0b;--card:#181412;--card2:#211b18;--line:#2e2622;--bone:#e8e0d4;--mute:#9b8f82;--blood:#a3342b;--blood2:#c4473c;--gold:#c9a96e;--ok:#7f9a6a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--ink);color:var(--bone);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal;letter-spacing:.01em}
+h1{font-size:28px;margin:0}h2{font-size:21px;margin:22px 0 8px}h3{font-size:18px;margin:16px 0 6px}
+a{color:var(--gold);text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:rgba(14,12,11,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:56px}
+header .t{flex:1;min-width:0;font-family:Georgia,serif;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{background:none;border:0;color:var(--bone);font-size:22px;width:40px;height:40px;border-radius:20px;display:grid;place-items:center;flex:none}
+.ib:active{background:var(--card2)}
+main{padding:12px 14px 96px;max-width:760px;margin:0 auto}
+.muted{color:var(--mute)}.small{font-size:13px}
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--bone);font-size:16px;outline:none}
+.search:focus{border-color:var(--blood)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.tile:active,.row:active{background:var(--card2)}
+.tile .n{color:var(--blood2);font-size:12px;letter-spacing:.08em}.tile .c{font-size:12px;color:var(--mute)}
+.tile .nm{font-family:Georgia,serif;font-size:16px;line-height:1.25}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0}
+.row .b{flex:1;min-width:0}.row .nm{font-family:Georgia,serif;font-size:17px}
+.row .sum{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:10.5px;letter-spacing:.08em;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--mute);flex:none}
+.chip.CANON{color:var(--gold);border-color:#5a4a2c}.chip.DRAFT{color:#8fb3d9;border-color:#2c4258}.chip.UNSURE{color:#d9b48f;border-color:#58432c}.chip.RETIRED{color:#777;text-decoration:line-through}
+.banner{border-radius:12px;padding:11px 12px;margin:10px 0;display:flex;gap:10px;align-items:center;font-size:14px;border:1px solid var(--line);background:var(--card)}
+.banner.red{border-color:#5a2420;background:#1f1210}.banner.gold{border-color:#5a4a2c;background:#1d1810}
+.banner .b{flex:1}
+.btn{background:var(--blood);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600}
+.btn.g{background:var(--card2);color:var(--bone);border:1px solid var(--line);font-weight:500}
+.btn.s{padding:7px 10px;font-size:13px}
+.btn:active{filter:brightness(1.2)}
+.btn:disabled{opacity:.5}
+.field{border-bottom:1px solid var(--line);padding:10px 2px}
+.field .l{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.field .v{margin-top:3px;white-space:normal;overflow-wrap:anywhere}
+.field .v.empty{color:#6c6158;font-style:italic}
+.md p{margin:6px 0}.md ul,.md ol{margin:6px 0;padding-left:20px}.md li{margin:3px 0}
+.md table{border-collapse:collapse;width:100%;font-size:13.5px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}.md th{background:var(--card2)}
+.md code{background:var(--card2);padding:0 4px;border-radius:4px;font-size:.9em}
+.lk{color:var(--gold);border-bottom:1px dotted #6b5a3a}
+.sec{margin-top:18px}.sec>.hd{display:flex;align-items:center;gap:8px}.sec>.hd h2{flex:1;margin:0}
+.crumb{font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet .in{background:var(--card);border-top:1px solid var(--line);width:100%;max-width:760px;border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+label.f{display:block;margin:12px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+input.t,textarea.t,select.t{width:100%;background:var(--ink);color:var(--bone);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font:inherit;outline:none}
+textarea.t{min-height:44px;resize:vertical}
+input.t:focus,textarea.t:focus,select.t:focus{border-color:var(--blood)}
+.hint{font-size:12px;color:#7b6f64;margin-top:3px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;max-width:90%}
+.fab{position:fixed;right:18px;bottom:22px;width:56px;height:56px;border-radius:28px;background:var(--blood);color:#fff;border:0;font-size:30px;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:6}
+.dot{width:8px;height:8px;border-radius:4px;background:var(--ok);flex:none}.dot.busy{background:var(--gold)}.dot.off{background:#6c6158}.dot.err{background:var(--blood2)}
+.premise{font-family:Georgia,serif;color:#cfc5b8;font-size:15.5px;margin:6px 0 2px}
+</style>
+</head>
+<body>
+<header><button class="ib" id="back" aria-label="Back">‹</button><div class="t" id="title">Worldsmith</div><span class="dot off" id="dot"></span><button class="ib" id="gear" aria-label="Settings">⚙</button></header>
+<main id="view"></main>
+<script src="world.js"></script>
+<script>
+'use strict';
+/* ---------- platform: the Android app gives us Native; a desktop browser falls back for previews ---------- */
+const N = window.Native || {
+  getPref: k => localStorage.getItem('p_' + k) || '', setPref: (k, v) => localStorage.setItem('p_' + k, v),
+  readFile: k => localStorage.getItem('f_' + k) || '', writeFile: (k, v) => localStorage.setItem('f_' + k, v),
+  appVersion: () => 'preview', openUrl: u => window.open(u, '_blank'), copy: t => navigator.clipboard && navigator.clipboard.writeText(t),
+  http: (id, m, u, h, b) => fetch(u, { method: m, headers: JSON.parse(h || '{}'), body: b || undefined })
+    .then(r => r.text().then(t => window.__http(id, r.status, t))).catch(e => window.__http(id, 0, String(e)))
+};
+const waiting = {}; let reqN = 0;
+window.__http = (id, status, body) => { const w = waiting[id]; if (w) { delete waiting[id]; w({ status, body }); } };
+function http(method, url, body, headers) {
+  const id = 'r' + (++reqN);
+  return new Promise(res => { waiting[id] = res; N.http(id, method, url, JSON.stringify(headers || {}), body ? JSON.stringify(body) : ''); });
+}
+
+/* ---------- state ---------- */
+const S = {
+  repo: N.getPref('repo') || 'hunter05welchel-coder/WorldSmith', branch: N.getPref('branch') || 'main', token: N.getPref('token'),
+  base: {},      // path -> {text, sha}: the world as last seen on GitHub
+  queue: [],     // changes made here that haven't reached GitHub yet
+  docs: [],      // parsed world, base + queued changes
+  syncing: false, lastSync: 0, error: '', unreviewed: [], update: null
+};
+try { const c = JSON.parse(N.readFile('cache.json') || '{}'); S.base = c.base || {}; S.lastSync = c.at || 0; } catch (e) { }
+try { S.queue = JSON.parse(N.readFile('queue.json') || '[]'); } catch (e) { }
+try { S.unreviewed = JSON.parse(N.readFile('unreviewed.json') || '[]'); } catch (e) { }
+const saveCache = () => N.writeFile('cache.json', JSON.stringify({ base: S.base, at: S.lastSync }));
+const saveQueue = () => N.writeFile('queue.json', JSON.stringify(S.queue));
+
+function rebuild() {
+  const local = {};
+  Object.keys(S.base).forEach(p => local[p] = S.base[p].text);
+  S.queue.forEach(q => { try { local[q.op.path] = World.applyOp(local[q.op.path] || '', q.op); } catch (e) { q.failed = String(e.message || e); } });
+  S.docs = Object.keys(local).filter(p => /\.md$/.test(p)).sort((a, b) => (a.includes('reference/') - b.includes('reference/')) || a.localeCompare(b))
+    .map(p => World.parse(p, local[p]));
+}
+const doc = p => S.docs.find(d => d.path === p);
+const worldName = () => { const d = S.docs.find(x => x.num === '01'); const m = d && /World name:\*\*\s*([^`\n]+)/.exec(d.lines.join('\n')); return m ? m[1].trim() : 'Your world'; };
+const premise = () => { const d = S.docs.find(x => x.num === '01'); const m = d && /One-sentence premise:\*\*\s*(.+)/.exec(d.lines.join('\n')); return m ? m[1].trim() : ''; };
+
+/* ---------- GitHub ---------- */
+const API = 'https://api.github.com';
+const gh = (m, path, body) => http(m, API + path, body, { Authorization: 'Bearer ' + S.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json', 'User-Agent': 'Worldsmith' });
+const b64enc = s => btoa(unescape(encodeURIComponent(s)));
+const b64dec = s => decodeURIComponent(escape(atob(s.replace(/\s/g, ''))));
+const J = r => { try { return JSON.parse(r.body); } catch (e) { return {}; } };
+
+async function pull() {
+  const r = await gh('GET', `/repos/${S.repo}/git/trees/${S.branch}?recursive=1`);
+  if (r.status !== 200) throw new Error(r.status === 401 ? 'GitHub turned the token down' : r.status === 404 ? 'Repo or branch not found (or the token can\'t see it)' : r.status ? 'GitHub error ' + r.status : 'No connection');
+  const tree = J(r).tree.filter(t => t.type === 'blob' && /^world\/.*\.md$/.test(t.path));
+  const seen = {};
+  await Promise.all(tree.map(async t => {
+    seen[t.path] = 1;
+    if (S.base[t.path] && S.base[t.path].sha === t.sha) return;
+    const b = await gh('GET', `/repos/${S.repo}/git/blobs/${t.sha}`);
+    if (b.status !== 200) throw new Error('Couldn\'t download ' + t.path);
+    S.base[t.path] = { text: b64dec(J(b).content), sha: t.sha };
+  }));
+  Object.keys(S.base).forEach(p => { if (!seen[p]) delete S.base[p]; });
+  const rv = J(r).tree.find(t => t.path === 'REVIEWED');
+  S.reviewedBlob = rv ? rv.sha : '';
+}
+
+async function push() {
+  while (S.queue.length) {
+    const q = S.queue[0], p = q.op.path;
+    let tries = 0, done = false;
+    while (!done) {
+      const cur = S.base[p] || { text: '', sha: undefined };
+      let text;
+      try { text = World.applyOp(cur.text, q.op); } catch (e) { q.failed = String(e.message || e); saveQueue(); throw new Error('A change couldn\'t be applied: ' + q.summary); }
+      const r = await gh('PUT', `/repos/${S.repo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`, { message: 'Worldsmith: ' + q.summary, content: b64enc(text), sha: cur.sha, branch: S.branch });
+      if (r.status === 200 || r.status === 201) { S.base[p] = { text, sha: J(r).content.sha }; done = true; }
+      else if ((r.status === 409 || r.status === 422) && tries++ < 2) await pull(); // someone (Claude) changed it meanwhile: replay on the newer text
+      else throw new Error(r.status ? 'GitHub refused a save (' + r.status + ')' : 'No connection');
+    }
+    S.queue.shift(); saveQueue(); saveCache();
+  }
+}
+
+async function checkReview() {
+  const r = await gh('GET', `/repos/${S.repo}/commits?sha=${S.branch}&path=world&per_page=60`);
+  if (r.status !== 200) return;
+  let marker = '';
+  if (S.reviewedBlob) { const b = await gh('GET', `/repos/${S.repo}/git/blobs/${S.reviewedBlob}`); if (b.status === 200) marker = b64dec(J(b).content).trim(); }
+  const list = [];
+  for (const c of J(r)) { if (marker && c.sha.startsWith(marker.slice(0, 7))) break; if (/^Worldsmith:/.test(c.commit.message)) list.push({ msg: c.commit.message.replace(/^Worldsmith:\s*/, ''), at: c.commit.author.date }); }
+  S.unreviewed = list;
+  N.writeFile('unreviewed.json', JSON.stringify(S.unreviewed));
+}
+
+async function checkUpdate() {
+  const r = await gh('GET', `/repos/${S.repo}/releases/latest`);
+  if (r.status !== 200) return;
+  const rel = J(r), have = N.appVersion(), latest = (rel.tag_name || '').replace(/^v/, '');
+  const num = v => v.split('.').map(Number);
+  const [a1, a2] = num(have), [b1, b2] = num(latest);
+  S.update = have !== 'preview' && latest && (b1 > a1 || (b1 === a1 && b2 > a2)) ? { v: latest, url: rel.html_url } : null;
+}
+
+async function sync(quiet) {
+  if (!S.token) return;
+  if (S.syncing) { S.again = true; return; }
+  S.syncing = true; S.error = ''; dot();
+  try {
+    await pull(); await push(); saveCache(); S.lastSync = Date.now(); saveCache();
+    await Promise.all([checkReview(), checkUpdate()]);
+    if (!quiet) toast('Up to date');
+  } catch (e) { S.error = e.message || String(e); if (!quiet) toast(S.error); }
+  S.syncing = false; rebuild(); dot(); render();
+  if (S.again) { S.again = false; sync(true); }
+}
+
+function change(op, summary) {
+  S.queue.push({ op, summary, at: Date.now() }); saveQueue(); rebuild(); render();
+  sync(true);
+}
+
+/* ---------- small helpers ---------- */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = s => document.querySelector(s);
+const enc = encodeURIComponent, dec = decodeURIComponent;
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function dot() { const d = $('#dot'); d.className = 'dot ' + (S.syncing ? 'busy' : S.error ? 'err' : !S.token ? 'off' : ''); d.title = S.error || ''; }
+function go(h) { location.hash = h; }
+
+function inline(s) {
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g, (m, t) => `<a class="lk" data-link="${esc(t)}">${esc(t.split('>').pop().trim())}</a>`)
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" data-ext="1">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])_(.+?)_(?=[\s.,;:)]|$)/g, '$1<i>$2</i>')
+    .replace(/`\[(\w+)\]`/g, '<span class="chip $1">$1</span>').replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function md(text) {
+  const L = String(text).split('\n'); let out = '', list = null;
+  const close = () => { if (list) { out += '</' + list + '>'; list = null; } };
+  for (let i = 0; i < L.length; i++) {
+    const l = L[i];
+    if (/^\s*\|/.test(l)) {
+      close(); const rows = [];
+      while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++]); i--;
+      const cells = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      out += '<table>' + rows.filter(r => !/^\s*\|[\s:|-]+\|\s*$/.test(r)).map((r, k) => '<tr>' + cells(r).map(c => k ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`).join('') + '</tr>').join('') + '</table>';
+      continue;
+    }
+    let m;
+    if ((m = /^(#{3,4}) (.*)$/.exec(l))) { close(); out += `<h3>${inline(m[2])}</h3>`; continue; }
+    if ((m = /^\s*[-*] (.*)$/.exec(l))) { if (list !== 'ul') { close(); out += '<ul>'; list = 'ul'; } out += `<li>${inline(m[1])}</li>`; continue; }
+    if ((m = /^\s*\d+\. (.*)$/.exec(l))) { if (list !== 'ol') { close(); out += '<ol>'; list = 'ol'; } out += `<li>${inline(m[1])}</li>`; continue; }
+    close();
+    if (l.trim() === '---') { out += '<hr style="border:0;border-top:1px solid var(--line)">'; continue; }
+    if (l.trim()) out += `<p>${inline(l)}</p>`;
+  }
+  close(); return '<div class="md">' + out + '</div>';
+}
+function summary(e) {
+  const pref = ['Role / title', 'Who they are', 'Type', 'What it does', 'What it is', 'What is happening', 'Location on the map', 'Description', 'Goals', 'Effect', 'Properties', 'Form of rule'];
+  for (const k of pref) { const v = World.field(e, k); if (v && v !== '—') return v.split('\n')[0]; }
+  const f = e.fields.find(x => x.value && x.value !== '—'); return f ? f.value.split('\n')[0] : '';
+}
+const entryHref = (d, e) => '#/e/' + enc(d.path) + '/' + enc(e.name);
+
+/* ---------- views ---------- */
+function vHome() {
+  $('#title').textContent = 'Worldsmith';
+  const files = S.docs.filter(d => !d.path.includes('reference/')), refs = S.docs.filter(d => d.path.includes('reference/'));
+  let h = `<h1>${esc(worldName())}</h1><div class="premise">${esc(premise())}</div>`;
+  h += `<div style="margin-top:12px"><input class="search" id="q" type="search" enterkeyhint="search" placeholder="Search everything…" autocomplete="off"></div>`;
+  if (!S.token) h += `<div class="banner gold"><div class="b"><b>Connect to GitHub</b><br><span class="small muted">Add your token once so Worldsmith can read and save the world.</span></div><button class="btn s" onclick="go('#/settings')">Set up</button></div>`;
+  if (S.update) h += `<div class="banner gold"><div class="b"><b>Worldsmith ${esc(S.update.v)} is out</b><br><span class="small muted">Download it from GitHub to update.</span></div><button class="btn s" onclick="N.openUrl('${esc(S.update.url)}')">Get it</button></div>`;
+  if (S.queue.length) h += `<div class="banner red"><div class="b">${S.queue.length} change${S.queue.length > 1 ? 's' : ''} waiting to upload${S.error ? ' — ' + esc(S.error) : ''}</div><button class="btn s g" onclick="sync()">Retry</button></div>`;
+  if (S.unreviewed.length) h += `<div class="banner"><div class="b">${S.unreviewed.length} change${S.unreviewed.length > 1 ? 's' : ''} Claude hasn't reviewed yet</div><button class="btn s g" onclick="go('#/changes')">See</button></div>`;
+  if (!S.docs.length) h += `<p class="muted">${S.token ? 'Loading the world…' : 'Nothing here yet.'}</p>`;
+  h += '<div class="grid">' + files.map(d => `<a class="tile" href="#/f/${enc(d.path)}"><span class="n">${esc(d.num)}</span><span class="nm">${esc(d.title)}</span><span class="c">${World.entries(d).length || ''} ${World.entries(d).length ? 'entries' : ''}</span></a>`).join('') + '</div>';
+  if (refs.length) h += '<h2>Reference</h2>' + refs.map(d => `<a class="row" href="#/f/${enc(d.path)}"><div class="b"><div class="nm">${esc(d.title)}</div></div></a>`).join('');
+  h += `<p class="small muted" style="margin-top:20px">${S.lastSync ? 'Last synced ' + new Date(S.lastSync).toLocaleString() : ''}</p>`;
+  $('#view').innerHTML = h;
+  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) go('#/s/' + enc(e.target.value.trim())); });
+}
+
+function vFile(path) {
+  const d = doc(path); if (!d) return vHome();
+  $('#title').textContent = d.title;
+  const ref = d.path.includes('reference/'), fixedFile = ref || ['15', '16'].includes(d.num);
+  let h = `<div class="crumb">${esc(d.num || 'Reference')}</div><h1>${esc(d.title)}</h1>` + (d.purpose ? `<p class="muted small">${inline(d.purpose)}</p>` : '');
+  d.sections.forEach(sec => {
+    if (/template/i.test(sec.title) && !sec.entries.length) return;   // template sections are what the Add form is built from
+    const canAdd = !fixedFile && World.templatesFor(d, sec).length;
+    const firstBlock = [sec.entries[0], sec.templates[0]].filter(Boolean).map(x => x.start);
+    const introEnd = firstBlock.length ? Math.min(...firstBlock) : sec.end;
+    const intro = d.lines.slice(sec.start + 1, introEnd).filter(l => !/^_.*_$/.test(l.trim()) && l.trim() !== '---');
+    h += `<div class="sec"><div class="hd"><h2>${esc(sec.title)}</h2>` +
+      (canAdd ? `<button class="btn s g" onclick="go('#/add/${enc(d.path)}/${enc(sec.title)}')">+ Add</button>` : '') +
+      (ref || d.num === '16' ? '' : `<button class="ib" style="font-size:16px" aria-label="Edit text" onclick="go('#/raw/${enc(d.path)}/${enc(sec.title)}')">✎</button>`) + '</div>';
+    if (intro.some(l => l.trim())) h += md(intro.join('\n'));
+    h += sec.entries.map(e => `<a class="row" href="${entryHref(d, e)}"><div class="b"><div class="nm">${esc(e.name)}</div><div class="sum">${esc(summary(e))}</div></div><span class="chip ${e.status}">${e.status}</span></a>`).join('');
+    if (!sec.entries.length && sec.templates.length) {
+      const after = d.lines.slice(sec.templates[sec.templates.length - 1].end, sec.end).filter(l => l.trim() !== '---');
+      if (after.some(l => l.trim())) h += md(after.join('\n'));
+    }
+    h += '</div>';
+  });
+  $('#view').innerHTML = h;
+}
+
+function vEntry(path, name) {
+  const d = doc(path), e = d && World.entries(d).find(x => x.name === name);
+  if (!e) { $('#view').innerHTML = '<p class="muted">That entry isn\'t here anymore.</p>'; return; }
+  $('#title').textContent = e.name;
+  const mentions = World.search(S.docs, e.name.replace(/\s*\(.*\)$/, '')).filter(r => r.entry !== e && r.field).slice(0, 12);
+  let h = `<div class="crumb">${esc(d.title)} › ${esc(e.section.title)}</div><div style="display:flex;align-items:center;gap:10px"><h1 style="flex:1">${esc(e.name)}</h1><span class="chip ${e.status}">${e.status}</span></div>`;
+  h += e.fields.map((f, i) => `<div class="field" onclick="editField(${i})"><div class="l"><span>${esc(f.label)}</span><span>✎</span></div><div class="v ${f.value === '—' || !f.value ? 'empty' : ''}">${f.value === '—' || !f.value ? 'Not filled in yet' : md(f.value)}</div></div>`).join('');
+  h += `<div class="bar"><button class="btn g s" onclick="go('#/edit/${enc(d.path)}/${enc(e.name)}')">Edit all</button><button class="btn g s" onclick="addField()">+ Field</button><button class="btn g s" onclick="statusSheet()">Status</button><button class="btn g s" onclick="renameEntry()">Rename</button>${e.status !== 'RETIRED' ? '<button class="btn g s" onclick="retire()">Retire</button>' : ''}</div>`;
+  if (mentions.length) h += '<h3>Mentioned in</h3>' + mentions.map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}"><div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.field.label)}</div></div></a>`).join('');
+  $('#view').innerHTML = h;
+  window.editField = i => fieldSheet(d, e, e.fields[i].label, e.fields[i].value);
+  window.addField = () => ask('New field on ' + e.name, 'Field name', '').then(l => { if (l) fieldSheet(d, e, l, ''); });
+  window.statusSheet = () => sheet(`<h3>Status of ${esc(e.name)}</h3>` + World.STATUSES.map(s => `<button class="btn ${s === e.status ? '' : 'g'}" style="width:100%;margin:5px 0" onclick="closeSheet();setSt('${s}')">${s}</button>`).join(''));
+  window.setSt = s => change({ type: 'status', path: d.path, entry: e.name, status: s }, `${e.name} set to ${s}`);
+  window.renameEntry = () => ask('Rename', 'New name', e.name).then(n => {
+    if (!n || n === e.name) return;
+    change({ type: 'rename', path: d.path, entry: e.name, name: n }, `renamed ${e.name} to ${n}`);
+    location.replace(entryHref(d, { name: n }));
+  });
+  window.retire = () => {
+    ask('Retire ' + e.name, 'Why it\'s no longer true (it stays in the files for history, never deleted)', '', true).then(why => {
+      if (why === null) return;
+      const today = new Date().toISOString().slice(0, 10);
+      change({ type: 'retire', path: d.path, entry: e.name, note: today + ' — ' + (why || 'no longer true') }, `retired ${e.name}`);
+    });
+  };
+}
+
+function inputFor(d, label, value, id) {
+  const p = World.presets(S.docs, d, label), v = value === '—' ? '' : value || '';
+  const dl = p.list.length ? `<datalist id="dl${id}">${p.list.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : '';
+  const long = !p.list.length || /\n/.test(v) || v.length > 60;
+  const el = long ? `<textarea class="t" id="${id}" rows="${Math.min(8, Math.max(2, Math.ceil(v.length / 38)))}">${esc(v)}</textarea>`
+    : `<input class="t" id="${id}" value="${esc(v)}" ${p.list.length ? `list="dl${id}"` : ''} autocomplete="off">`;
+  const hint = p.fixed ? 'Pick one or type your own. Left blank, one is picked for you.' : p.list.length ? 'Suggestions as you type.' : /^age/i.test(label) ? 'Left blank, an age and birth date are picked for you.' : '';
+  return el + dl + (hint ? `<div class="hint">${hint}</div>` : '');
+}
+
+function fieldSheet(d, e, label, value) {
+  sheet(`<h3>${esc(e.name)}</h3><label class="f">${esc(label)}</label>${inputFor(d, label, value, 'fv')}<div class="bar"><button class="btn" id="ok">Save</button><button class="btn g" onclick="closeSheet()">Cancel</button></div>`);
+  setTimeout(() => $('#fv').focus(), 50);
+  $('#ok').onclick = () => {
+    let v = $('#fv').value;
+    if (!v.trim()) v = World.autofill(S.docs, d, Object.assign(Object.fromEntries(e.fields.map(f => [f.label, f.value])), { [label]: '' }), null, e.section.title)[label];
+    closeSheet(); change({ type: 'field', path: d.path, entry: e.name, label, value: v }, `edited ${e.name} › ${label}`);
+  };
+}
+
+function vForm(path, secTitle, entryName) {
+  const d = doc(path); if (!d) return vHome();
+  const editing = entryName ? World.entries(d).find(x => x.name === entryName) : null;
+  const sec = editing ? editing.section : d.sections.find(s => s.title === secTitle);
+  if (!sec) return vHome();
+  const tpls = World.templatesFor(d, sec);
+  let ti = +(N.getPref('tpl_' + d.num + '_' + sec.title) || 0); if (!tpls[ti]) ti = 0;
+  const labels = editing ? editing.fields.map(f => f.label) : World.templateLabels(tpls[ti] || { fields: [] });
+  $('#title').textContent = editing ? 'Edit ' + editing.name : 'Add to ' + sec.title;
+  let h = `<div class="crumb">${esc(d.title)} › ${esc(sec.title)}</div><h1>${editing ? esc(editing.name) : 'New entry'}</h1>`;
+  if (!editing && tpls.length > 1) h += `<label class="f">Kind</label><select class="t" id="tpl">${tpls.map((t, i) => `<option value="${i}" ${i === ti ? 'selected' : ''}>${esc(t.name.replace(/[\[\]]/g, '').replace(/ Name$/, ''))} (${t.fields.length} fields)</option>`).join('')}</select>`;
+  if (!editing) h += `<label class="f">Name</label><input class="t" id="nm" autocomplete="off"><label class="f">Status</label><select class="t" id="st">${World.STATUSES.map(s => `<option>${s}</option>`).join('')}</select>`;
+  h += labels.map((l, i) => `<label class="f">${esc(l)}</label>${inputFor(d, l, editing ? World.field(editing, l) : '', 'x' + i)}`).join('');
+  h += `<p class="hint">Blank fields are filled for you where there's a list to pick from. The rest stay blank for Claude to fill in when you ask for a review.</p><div class="bar"><button class="btn" id="save">${editing ? 'Save changes' : 'Add'}</button><button class="btn g" onclick="history.back()">Cancel</button></div>`;
+  $('#view').innerHTML = h;
+  if ($('#tpl')) $('#tpl').onchange = ev => { N.setPref('tpl_' + d.num + '_' + sec.title, ev.target.value); vForm(path, secTitle); };
+  $('#save').onclick = () => {
+    const vals = {}; labels.forEach((l, i) => vals[l] = $('#x' + i).value);
+    if (editing) {
+      const changed = labels.filter(l => (vals[l].trim() || '—') !== (World.field(editing, l) || '—'));
+      if (!changed.length) return history.back();
+      const filled = World.autofill(S.docs, d, vals, null, sec.title);
+      change({ type: 'fields', path: d.path, entry: editing.name, fields: changed.map(l => ({ label: l, value: filled[l] })) }, `edited ${editing.name} (${changed.length} field${changed.length > 1 ? 's' : ''})`);
+      return history.back();
+    }
+    const name = $('#nm').value.trim(); if (!name) { toast('Give it a name first'); return; }
+    if (World.entries(d).some(x => x.name.toLowerCase() === name.toLowerCase())) { toast('That name is already used here'); return; }
+    const filled = World.autofill(S.docs, d, vals, null, sec.title);
+    change({ type: 'add', path: d.path, section: sec.title, name, status: $('#st').value, fields: labels.map(l => ({ label: l, value: filled[l] })) }, `added ${name} to ${sec.title}`);
+    location.replace(entryHref(d, { name }));
+  };
+}
+
+function vRaw(path, secTitle) {
+  const d = doc(path), sec = d && d.sections.find(s => s.title === secTitle); if (!sec) return vHome();
+  $('#title').textContent = 'Edit ' + sec.title;
+  $('#view').innerHTML = `<div class="crumb">${esc(d.title)}</div><h1>${esc(sec.title)}</h1><p class="small muted">The section exactly as it's written. Keep the <code>- **Field:** value</code> and <code>### Name \`[STATUS]\`</code> patterns so the app can read it.</p><textarea class="t" id="raw" style="min-height:60vh;font:13px/1.45 ui-monospace,monospace">${esc(World.sectionBody(d, sec))}</textarea><div class="bar"><button class="btn" id="save">Save</button><button class="btn g" onclick="history.back()">Cancel</button></div>`;
+  $('#save').onclick = () => { change({ type: 'section', path: d.path, section: sec.title, body: $('#raw').value }, `edited the ${sec.title} section of ${d.title}`); history.back(); };
+}
+
+function vSearch(q) {
+  $('#title').textContent = 'Search';
+  const res = World.search(S.docs, q);
+  $('#view').innerHTML = `<input class="search" id="q" value="${esc(q)}" autocomplete="off"><p class="small muted">${res.length} found</p>` +
+    res.map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}"><div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.doc.title)}${r.field ? ' · ' + esc(r.field.label) : ''}</div></div><span class="chip ${r.entry.status}">${r.entry.status}</span></a>`).join('');
+  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') location.replace('#/s/' + enc(e.target.value.trim())); });
+}
+
+function vChanges() {
+  $('#title').textContent = 'Changes';
+  let h = '<h1>Changes</h1>';
+  h += '<h2>Waiting to upload</h2>' + (S.queue.length ? S.queue.map(q => `<div class="row"><div class="b"><div>${esc(q.summary)}</div><div class="sum">${new Date(q.at).toLocaleString()}${q.failed ? ' · ' + esc(q.failed) : ''}</div></div></div>`).join('') + '<button class="btn s g" onclick="sync()">Upload now</button>' : '<p class="muted">Nothing — everything is on GitHub.</p>');
+  h += '<h2>Not reviewed by Claude yet</h2>' + (S.unreviewed.length ? S.unreviewed.map(c => `<div class="row"><div class="b"><div>${esc(c.msg)}</div><div class="sum">${new Date(c.at).toLocaleString()}</div></div></div>`).join('') +
+    `<p class="small muted">Ask Claude to review your Worldsmith changes. Claude reads them from GitHub, fills in blanks, carries each change through the rest of the world, and marks them reviewed.</p><button class="btn s" onclick="N.copy('Review my Worldsmith changes and make everything line up.');toast('Copied — paste it to Claude')">Copy a note for Claude</button>` : '<p class="muted">Claude is up to date.</p>');
+  $('#view').innerHTML = h;
+}
+
+function vSettings() {
+  $('#title').textContent = 'Settings';
+  $('#view').innerHTML = `<h1>Settings</h1>
+  <label class="f">GitHub token</label><input class="t" id="tk" type="password" value="${esc(S.token)}" autocomplete="off">
+  <div class="hint">A fine-grained token with <b>Contents: Read and write</b> on the WorldSmith repository only. It stays on this phone.</div>
+  <div class="bar"><button class="btn s g" onclick="N.openUrl('https://github.com/settings/personal-access-tokens/new')">Make a token on GitHub</button></div>
+  <label class="f">Repository</label><input class="t" id="rp" value="${esc(S.repo)}" autocomplete="off">
+  <label class="f">Branch</label><input class="t" id="br" value="${esc(S.branch)}" autocomplete="off">
+  <div class="bar"><button class="btn" id="sv">Save and sync</button><button class="btn g" onclick="go('#/changes')">Changes</button></div>
+  <p class="small muted">Worldsmith ${esc(N.appVersion())} · ${S.lastSync ? 'last synced ' + new Date(S.lastSync).toLocaleString() : 'not synced yet'}${S.error ? '<br>Last problem: ' + esc(S.error) : ''}</p>
+  <div class="bar"><button class="btn s g" onclick="checkUpdate().then(()=>{render();toast(S.update?'Update available':'You have the newest version')})">Check for update</button><button class="btn s g" onclick="N.openUrl('https://github.com/'+S.repo+'/releases/latest')">Releases page</button></div>`;
+  $('#sv').onclick = () => {
+    S.token = $('#tk').value.trim(); S.repo = $('#rp').value.trim().replace(/^https:\/\/github.com\//, ''); S.branch = $('#br').value.trim() || 'main';
+    N.setPref('token', S.token); N.setPref('repo', S.repo); N.setPref('branch', S.branch);
+    toast('Saved'); sync(); go('#/');
+  };
+}
+
+/* ---------- sheet, routing, links ---------- */
+function ask(title, label, value, allowEmpty) {
+  return new Promise(res => {
+    sheet(`<h3>${esc(title)}</h3><label class="f">${esc(label)}</label><input class="t" id="ask" value="${esc(value)}" autocomplete="off"><div class="bar"><button class="btn" id="askok">OK</button><button class="btn g" id="askno">Cancel</button></div>`);
+    const i = $('#ask'); setTimeout(() => i.focus(), 50);
+    const done = v => { closeSheet(); res(v); };
+    $('#askok').onclick = () => { const v = i.value.trim(); if (v || allowEmpty) done(v); };
+    $('#askno').onclick = () => done(null);
+    i.onkeydown = ev => { if (ev.key === 'Enter') $('#askok').click(); };
+  });
+}
+function sheet(html) { closeSheet(); const s = document.createElement('div'); s.className = 'sheet'; s.id = 'sheet'; s.innerHTML = `<div class="in">${html}</div>`; s.onclick = ev => { if (ev.target === s) closeSheet(); }; document.body.appendChild(s); }
+function closeSheet() { const s = $('#sheet'); if (s) s.remove(); }
+
+function render() {
+  const h = location.hash.slice(2).split('/').map(dec);
+  window.scrollTo(0, 0);
+  switch (h[0]) {
+    case 'f': return vFile(h[1]);
+    case 'e': return vEntry(h[1], h[2]);
+    case 'add': return vForm(h[1], h[2]);
+    case 'edit': return vForm(h[1], null, h[2]);
+    case 'raw': return vRaw(h[1], h[2]);
+    case 's': return vSearch(h[1] || '');
+    case 'changes': return vChanges();
+    case 'settings': return vSettings();
+    default: return vHome();
+  }
+}
+window.__back = () => { if ($('#sheet')) { closeSheet(); return true; } if (location.hash && location.hash !== '#/' && location.hash !== '#') { history.back(); return true; } return false; };
+$('#back').onclick = () => { if (!window.__back()) go('#/'); };
+$('#gear').onclick = () => go('#/settings');
+window.addEventListener('hashchange', render);
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('a'); if (!a) return;
+  if (a.dataset.link) { ev.preventDefault(); const r = World.resolveLink(S.docs, a.dataset.link); if (!r) return toast('Nothing called that yet'); go(r.entry ? entryHref(r.doc, r.entry) : '#/f/' + enc(r.doc.path)); }
+  else if (a.dataset.ext) { ev.preventDefault(); N.openUrl(a.href); }
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - S.lastSync > 60000) sync(true); });
+
+rebuild(); dot(); render(); sync(true);
+</script>
+</body>
+</html>

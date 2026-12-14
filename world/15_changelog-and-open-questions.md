@@ -8,6 +8,7 @@ _Newest first. One line per update._
 |------|------|---------------------------|
 | 2026-12-14 | 11, 01, 07, 08, 09, 12, 13, 14 | Six of the seven relics designed from Hunter's overviews: the Bare Crown, Vail's Tooth, the Starheart, the Yokebloom, the Black Tongue, the Unfallen. Carried through the beings who made them, the factions and beasts that use them, the law, the timeline, and the relic rush. Relic 6 is still to come. |
 | 2026-12-14 | 08, 15 | Vail was not the first being (Hunter). |
+| 2026-12-14 | 12 | Fixed a leftover line in the War of Ash that still said the Deepfolk fled underground then (they've been underground since the Long Dark — C4). |
 | 2026-12-14 | All | Hunter handed filling the world to Claude. Every blank field in every file filled. World named Marrow. Added regions, places, six peoples, cultures, languages, nineteen factions, characters, creatures, plants, diseases, materials, calendar, history, governments, laws, economy, and current events. |
 | 2026-12-14 | 08 | Two-families idea cut. The seven new beings made canon; six more added: Brood, Lull, Kin, Undertow, Blight, Strata. Dread, Merci, and Luxna given true forms that fit the vibe; their old looks kept as mortal folk images. |
 | 2026-12-14 | 10 | The ten powers made canon and renamed: Pall, Tithe, Quicken, Tether, Mirage, Temper, Hazard, Wither, Heave, Vigil. Magic is called "the Draw" in-world. Ichor named. Open questions about magic settled. |

@@ -70,7 +70,7 @@ _Entry template:_
 - **Who was involved:** The Kingdom of Varrow; the Ashward under Queen Oriel the Burned
 - **What happened:** The Ashward invaded Varrow with Wither battalions that rotted crops, walls, and soldiers. Varrow held, and finally won at the Siege of Vellmouth, where Queen Oriel rotted from the hands inward.
 - **Cause:** A fight over the Hollow Sea trade and Ashkin pride
-- **Consequences:** The Treaty of Cinders banned Wither in war. The Deepfolk fled underground. Over 200,000 died.
+- **Consequences:** The Treaty of Cinders banned Wither in war. War refugees fled into the Deepfolk's tunnels and swelled the Deep Clans. Over 200,000 died.
 - **How it's remembered:** The Gallows Field shrine; bitterness on both sides
 
 ### The Cold Law `[CANON]`

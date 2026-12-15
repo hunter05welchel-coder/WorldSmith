@@ -76,11 +76,11 @@
 - **Connected entries:** [[07 > House Varrow]], [[10 > Inventions and Devices]], [[14 > The Engine Race]]
 - **Drives:** To see Varrow run on engines before he dies; to beat the Ash Concord to the stillglass; to hand the crown to Maren and keep it from House Kessel; to learn whether the chosen woman in the Sink is real, and whether she can be used or must be feared; to hide how sick he is.
 - **Temper:** Bold 6 · Ambitious 9 · Honest 4 · Kind 3 · Devout 2 · Loyal 6 · Rash 4
-- **Bonds:** Princess Maren: close (+2) — he loves her and doubts she's ready · Orlen Thace: close (+2) · Ambrose Fell: friendly (+1) · Hesper Coldwell: friendly (+1) · Garrick Hale: friendly (+1) · Vessa Thorne: wary (−1), but he needs her · Corin Kessel: hostile (−2) · Teshka the Unbent: hostile (−2)
+- **Bonds:** Princess Maren: close (+2) — he loves her and doubts she's ready · Orlen Thace: close (+2) · Ambrose Fell: friendly (+1) · Hesper Coldwell: friendly (+1) · Garrick Hale: friendly (+1) · Vessa Thorne: wary (−1), but he needs her · Corin Kessel: hostile (−2) · Teshka the Unbent: hostile (−2) · Tallow: bound by yoke — he calls it Warden
 - **Magic:** Heave, trained but weak. He hasn't cast since the draw that blackened his left hand.
 - **Health:** His heart is failing. With the pain moved away he barely feels it, so it could stop without warning; his physicians privately give him a year or two.
-- **Means:** The crown: about 40,000 crowns in the treasury, the Ironguard, the King's Listeners, the Lantern College, and the Ashen Keep — and about 2.2 million crowns owed to House Kessel.
-- **Knows:** The treasury is nearly empty and Kessel is buying up his debts. The Concord stole the engine drawings. The fever is moving up the Vell. A woman in the Sink is said to be chosen. He doesn't know that Kessel owns Garrick Hale's debts, or that his own spymaster started the rumor of his death.
+- **Means:** The crown: about 40,000 crowns in the treasury, the Ironguard, the King's Listeners, the Lantern College, the Ashen Keep and his yoked crawler Tallow [[08 > Tallow]] — and about 2.2 million crowns owed to House Kessel.
+- **Knows:** The treasury is nearly empty and Kessel is buying up his debts. The Concord stole the engine drawings. The fever is moving up the Vell. A woman in the Sink is said to be chosen. The royal yoke vault under the Keep holds only two doses. He doesn't know that Kessel owns Garrick Hale's debts, or that his own spymaster started the rumor of his death.
 - **Speaks:** Varric.
 - **Picture:** images/aldric-varrow-iii.jpg
 
@@ -360,7 +360,7 @@
 - **Magic:** Mirage, skilled and licensed.
 - **Health:** Mirage's price: he sees faces in the walls, and keeps a list of which ones are real.
 - **Means:** The King's Listeners: about 300 informants and 20 licensed Mirage-workers.
-- **Knows:** He started the rumor of the king's death, and House Kessel has moved fastest on it so far.
+- **Knows:** He started the rumor of the king's death, and House Kessel has moved fastest on it so far. Three Listeners he sent into Cinderhaven's Glassworks never came back, and he doesn't know why.
 - **Speaks:** Varric; Tidespeak and Ashtongue, both well; trader's Deepcant.
 - **Picture:** images/ambrose-fell.jpg
 
@@ -370,10 +370,10 @@
 - **Notable trait:** Against custom, she tries to lift the Starheart every Long Burn. In thirty years it has never moved for her. She knows why, and has never told anyone which flawed piece she let leave her forge [[11 > The Starheart]].
 - **Drives:** To overtake Varrow in engines; to finish copying the Thace Engine; to win back the honor lost in the War of Ash; to lift the Starheart; to keep the yoke shortage secret.
 - **Temper:** Bold 8 · Ambitious 9 · Honest 4 · Kind 3 · Devout 5 · Loyal 7 · Rash 4
-- **Bonds:** Old Brann: friendly (+1) · Orlen Thace: wary (−1), though she admires his work · the king: hostile (−2)
+- **Bonds:** Old Brann: friendly (+1) · Orlen Thace: wary (−1), though she admires his work · the king: hostile (−2) · Orra Cinderhand: close (+2) · Drusa Tidebreaker: wary (−1) · Grask: bound by yoke
 - **Magic:** Temper, master.
 - **Health:** About 58 and strong.
-- **Means:** The voice of the nine forge-masters, the Glassworks, the Concord's navy of about 140 ships, and about 380,000 crowns a year.
+- **Means:** The voice of the nine forge-masters, the Glassworks and its yoked basilisk Grask [[08 > Grask]], the Concord's navy of about 140 ships, and about 380,000 crowns a year.
 - **Knows:** Why the Starheart won't move for her. The yoke vaults hold only a season's worth.
 - **Speaks:** Ashtongue (her own tongue); Varric, fluently, for dealing with the crowns.
 - **Picture:** images/teshka-the-unbent.jpg
@@ -496,7 +496,7 @@
 - **Notable trait:** Lost his left eye to a stillglass crack and wears the shard in an ashsteel ring.
 - **Drives:** To go to war with Varrow while the Concord has more engine ships; to take the mouth of the Vell; to replace Teshka as speaker; to prove Ashkin forges beat Varric engines.
 - **Temper:** Bold 9 · Ambitious 8 · Honest 5 · Kind 2 · Devout 4 · Loyal 6 · Rash 7
-- **Bonds:** Teshka the Unbent: wary (−1) · the king: hostile (−2)
+- **Bonds:** Teshka the Unbent: wary (−1) · the king: hostile (−2) · Drusa Tidebreaker: close (+2)
 - **Magic:** Heave, skilled.
 - **Health:** One-eyed and strong.
 - **Means:** His forge-state builds most of the Concord's engine ships.
@@ -510,13 +510,41 @@
 - **Notable trait:** Has never told anyone exactly how much yoke is left — not even the council.
 - **Drives:** To guard the caves; to keep the yoke shortage hidden; to be ready for the bloom in 1351 AV.
 - **Temper:** Bold 5 · Ambitious 3 · Honest 7 · Kind 4 · Devout 7 · Loyal 10 · Rash 1
-- **Bonds:** Teshka the Unbent: close (+2) · Ruk the Hollow-Eyed: wary (−1)
+- **Bonds:** Teshka the Unbent: close (+2) · Ruk the Hollow-Eyed: wary (−1) · Orra Cinderhand: friendly (+1)
 - **Magic:** Heave, skilled; she pulls the heat out of the caves' air to breathe.
 - **Health:** Her lungs are scarred from forty years in the hot caves.
 - **Means:** The Gate-keepers — about 400 sworn — the yoke caves, and Kretmouth's harbor.
 - **Knows:** Exactly how much yoke is left: about a season's worth at the rate the crowns are buying.
 - **Speaks:** Ashtongue (her own tongue); Varric, from Kretmouth's harbor trade.
 - **Picture:** images/ama-the-quiet-hand.jpg
+
+### Drusa Tidebreaker `[CANON]`
+- **Who they are:** War-queen of the fleet, 44 — she leads the Ash Concord's marines, about 3,000 of them, aboard its ships [[07 > The Ash Concord]].
+- **Where:** Aboard the fleet, or at the Ash Docks in Cinderhaven [[04 > Cinderhaven]]
+- **Notable trait:** Rides her yoked ashhound, Hogt'eg, onto the enemy's deck first in every boarding, and has never lost a ship she boarded [[08 > Hogt'eg]].
+- **Drives:** To lead the Concord's first war with Varrow since Oriel; to take the mouth of the Vell; to win back the honor lost in the War of Ash; to outrank Orra Cinderhand.
+- **Temper:** Bold 9 · Ambitious 7 · Honest 6 · Kind 3 · Devout 4 · Loyal 6 · Rash 6
+- **Bonds:** Ruk the Hollow-Eyed: close (+2) · Teshka the Unbent: wary (−1) · Orra Cinderhand: wary (−1) · Hogt'eg: bound by yoke
+- **Magic:** Temper, skilled — she tempers her own blades.
+- **Health:** Strong, salt-scarred, and missing two fingers of her left hand to a boarding axe.
+- **Means:** The Concord's marines, about 3,000; Hogt'eg; the fleet's respect.
+- **Knows:** The Concord has 14 engine ships to Varrow's 9. She doesn't know how little yoke is left.
+- **Speaks:** Ashtongue (her own tongue); rough Varric, learned from prisoners.
+- **Picture:** images/drusa-tidebreaker.jpg
+
+### Orra Cinderhand `[CANON]`
+- **Who they are:** War-queen of the slopes, 46 — she leads the Ash Concord's soldiers on land, about 6,000 of them, who hold the islands [[07 > The Ash Concord]].
+- **Where:** Cinderhaven [[04 > Cinderhaven]]
+- **Notable trait:** Her right hand is scarred black and glossy from the day she held a cracking crucible shut long enough to save a forge. Her old ashhound, Kida, still lies at her feet [[08 > Kida]].
+- **Drives:** To keep the islands safe; to keep the Concord out of a war it could lose; to stand by Teshka; to find yoke for a new hound before Kida dies.
+- **Temper:** Bold 6 · Ambitious 4 · Honest 8 · Kind 5 · Devout 6 · Loyal 9 · Rash 2
+- **Bonds:** Teshka the Unbent: close (+2) · Ama the Quiet Hand: friendly (+1) · Drusa Tidebreaker: wary (−1) · Ruk the Hollow-Eyed: wary (−1) · Kida: bound by yoke
+- **Magic:** None.
+- **Health:** At 46 she's old for an Ashkin, and the fumes have started on her lungs.
+- **Means:** The Concord's soldiers, about 6,000; the island forts; Kida.
+- **Knows:** She asked for yoke for a new hound last year and was refused without a reason. She suspects the vaults are lower than anyone says.
+- **Speaks:** Ashtongue (her own tongue); a little Varric.
+- **Picture:** images/orra-cinderhand.jpg
 
 ### Orm Blackwater `[CANON]`
 - **Who they are:** A clan-chief of the Pale, 45, who takes Pall raiders south on purpose.
@@ -689,7 +717,7 @@
 - **Picture:** images/tomas-reed.jpg
 
 ## Named Beasts
-_A creature with a name of its own — a king's yoked dragon, a beast everyone knows — is a character like any person, with a mind (Hunter, 2026-12-15) [[01 > Canon Rules]]. None has a name yet._
+_A creature with a name of its own — a king's yoked dragon, a beast everyone knows — is a character like any person, with a mind (Hunter, 2026-12-15) [[01 > Canon Rules]]. A beast's temper counts only what an animal has: Bold, Kind, Loyal, and Rash. A yoked beast is Loyal 10 to the one it serves and to no one else [[11 > The Yokebloom]]._
 
 ### [Beast's Name] `[status]`
 - **Kind:** — (link to 09)
@@ -697,10 +725,58 @@ _A creature with a name of its own — a king's yoked dragon, a beast everyone k
 - **Where:** —
 - **Notable trait:** —
 - **Drives:** —
-- **Temper:** —
+- **Temper:** — (Bold · Kind · Loyal · Rash)
 - **Bonds:** —
 - **Health:** —
 - **Knows:** —
+
+### Grask `[CANON]`
+- **Kind:** Barrens Basilisk [[09 > Barrens Basilisks]]
+- **Bound to / kept by:** Teshka the Unbent, by yoke, since 1299 AV [[08 > Teshka the Unbent]]
+- **Where:** The Glassworks on Cinderhaven's highest terrace, sprawled on the warm floor of the annealing hall [[04 > Cinderhaven]]
+- **Notable trait:** The only basilisk anyone has ever yoked. A Concord ship took it as a hatchling off the Warm Barrens coast, and Teshka yoked it the year she was made master of the Glassworks. Its name is Ashtongue for "secret." It guards the Glassworks, where the stolen Thace Engine is being copied; three Varric spies stand stiffened in the Glassworks yard where its venom left them, and Teshka has never let them be taken down. Varric sailors call it the Glassworks Basilisk.
+- **Drives:** To lie in the heat; to strike anyone who comes into the Glassworks at night without Teshka; to eat.
+- **Temper:** Bold 6 · Kind 0 · Loyal 10 · Rash 3
+- **Bonds:** Teshka: bound by yoke — it does her bidding and no one else's. The Glassworks' smiths keep well back from it, and it tolerates them because she does.
+- **Health:** Thirteen years old, three metres long, and fat on goats. Never sluggish, because Cinderhaven's nights are never cold.
+- **Knows:** The smell of everyone who works the Glassworks; every warm crack on the top terrace; Teshka's step.
+- **Picture:** images/grask.jpg
+
+### Hogt'eg `[CANON]`
+- **Kind:** Ashhound [[09 > Ashhounds]]
+- **Bound to / kept by:** Drusa Tidebreaker, war-queen of the fleet, by yoke, since 1306 AV [[08 > Drusa Tidebreaker]]
+- **Where:** Wherever Drusa goes: aboard the fleet, or in the war-pens at Cinderhaven's Ash Docks
+- **Notable trait:** The biggest ashhound bred in a generation, a hand taller than any wolf, and grey as old smoke, which is what its name means in Ashtongue; Varric sailors call it Smoke. Every ashhound hates cold water, but this one goes over the side behind Drusa in every boarding, because she wills it to.
+- **Drives:** To stay at Drusa's side; to fight; to hunt.
+- **Temper:** Bold 9 · Kind 2 · Loyal 10 · Rash 7
+- **Bonds:** Drusa: bound by yoke · Kida: they fight on sight.
+- **Health:** Eight years old and strong, with a torn left ear and salt sores it never lets heal.
+- **Knows:** Drusa's moods before she does; the smell of a storm coming over the sea.
+- **Picture:** images/hogteg.jpg
+
+### Kida `[CANON]`
+- **Kind:** Ashhound [[09 > Ashhounds]]
+- **Bound to / kept by:** Orra Cinderhand, war-queen of the slopes, by yoke, since 1300 AV [[08 > Orra Cinderhand]]
+- **Where:** The war-pens on Cinderhaven's middle terraces, and the island roads at Orra's side [[04 > Cinderhaven]]
+- **Notable trait:** An old black hound with ember-red cracks in her grey skin; Kida is Ashtongue for "ember." Orra no longer rides her into the field, but she won't let another hound near her queen. When she dies there may be no yoke left for another [[11 > The Yokebloom]].
+- **Drives:** To guard Orra; to lie by the vents.
+- **Temper:** Bold 6 · Kind 4 · Loyal 10 · Rash 2
+- **Bonds:** Orra: bound by yoke · Hogt'eg: hostile.
+- **Health:** Thirteen, old for an ashhound: grey in the muzzle and stiff in the hips.
+- **Knows:** Every road on Cinderhaven's island; Orra's step from three terraces away.
+- **Picture:** images/kida.jpg
+
+### Tallow `[CANON]`
+- **Kind:** Sink Crawler [[09 > Sink Crawlers]]
+- **Bound to / kept by:** King Aldric Varrow III, by yoke, since his crowning in 1271 AV [[08 > Aldric Varrow III]]
+- **Where:** The undercroft beneath the Ashen Keep in Greyhallow, where it guards the royal yoke vault [[04 > Greyhallow]]
+- **Notable trait:** Every king of Varrow yokes a Sink Crawler at his crowning, and this one is Aldric's: pale as candle fat, the size of a small pony, its shell gone yellow at the edges. The Keep's servants named it Tallow. The king, who calls everyone by their trade, calls it Warden. Condemned traitors are sometimes taken down to it instead of to the gallows.
+- **Drives:** To guard the dark beneath the Keep; to know the king's step; to eat.
+- **Temper:** Bold 7 · Kind 1 · Loyal 10 · Rash 2
+- **Bonds:** King Aldric: bound by yoke — it does his bidding and no one else's.
+- **Health:** About 45 years old, old for a crawler, and slowing. When its king dies it will stop eating and lie by his body, as yoked beasts do; Varrow's custom is to kill a dead king's crawler and lay its shell in his tomb [[11 > The Yokebloom]].
+- **Knows:** Every footstep in the undercroft, the king's above all. Lately his step is slower.
+- **Picture:** images/tallow.jpg
 
 ## Historical Figures (dead or legendary)
 

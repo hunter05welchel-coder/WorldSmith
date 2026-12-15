@@ -6,9 +6,9 @@ TYPE = {"02":"realm/concept","03":"region/feature","04":"place","05":"people","0
         "07":"faction","08":"person/being","09":"creature/plant","10":"power/magic/invention","11":"item/material",
         "12":"event/era","13":"government","14":"situation"}
 MEAN_KEYS = ["Role / title","Location on the map","Type (animal, monster, spirit, beast, etc.)","Type","Type (race, species, ancestry, hybrid):","What it is","What it does","Who they are",
-             "Properties","Effect","Form of rule","What is happening","Who practices it","Followers","Speakers","Appearance","Appearance and size","Defining events","Date"]
+             "Properties","Effect","Form of rule","What is happening","Who practices it","Followers","Speakers","Appearance","Appearance and size","Defining events","Date","Kind"]
 MISHEARS = {"Merci":"Mercy","Vail":"Veil, Vale","Luxna":"Lux na, Luxnah","Marrow":"Mirror","Ichor":"Icor, Iker",
-            "Tithe":"Tide","Tether":"Teather","Kiln":"Kill","Hush":"—","Strata":"Strada","Lull":"Lol"}
+            "Tithe":"Tide","Tether":"Teather","Kiln":"Kill","Hush":"—","Strata":"Strada","Lull":"Lol","Hogt'eg":"Hog teg, Hogtag, Smoke","Grask":"Grasp"}
 EXTRA = [("Marrow","world","the world itself","01"),("Ichor","concept","the beings' leftover power; sits outside physics","02"),
          ("The Draw","concept","what people call magic in-world","10"),("Husk","creature","a body raised by Pall","09"),
          ("Tither","person","a caster of Tithe","10"),("AV","calendar","years After Varric's crowning","12"),

@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 08, 09, 11, 07, 04 | Hunter: the yoked beasts get names and full entries (Q25). New in 08 > Named Beasts: Tallow (King Aldric's Sink Crawler), Grask (Teshka the Unbent's Barrens Basilisk — Hunter wanted a ruler to hold one; Claude chose Teshka), Hogt'eg and Kida (the war-queens' ashhounds). New war-queens Drusa Tidebreaker (fleet) and Orra Cinderhand (slopes); the Concord still names war-queens in war. Filled in: every king of Varrow yokes a crawler at his crowning; a yoked beast starves by its master's body when the master dies; Varrow's yoke vault holds two doses; three Varric spies stiffened in the Glassworks yard. Barrens Basilisks' Type now says yoke can bind one. |
 | 2026-12-15 | 09 | Hunter: creatures, dragons, domesticated animals and mounts, plants, and fungi are all one section, Creatures, Flora, and Fauna, under one template. Each Type says whether it can be domesticated or ridden. A Dragons entry gathers the family. |
 | 2026-12-15 | 01, 09, 11, 08, 03 | Hunter: nothing from our world comes over unchanged; creatures use real biology plus Marrow's magic under the same laws; named creatures are characters (new 08 section, Named Beasts); dragons of every kind, unique to Marrow; big dragons fly by eating floatstone as young ones, kept lifting by their own heat. New: floatstone (11) — a natural rock that rises while hot, drifting up from the Ashward's vents (Hunter). Eleven dragon kinds (09): ashdrakes, cliff wyverns, stormdrakes, Barrens basilisks, cherry drakes, sootwings, mirewyrms, deepwyrms, icewyrms, dark drakes, Sink hydras — Brood's oldest work. |
 | 2026-12-15 | 04 | Town layouts (setup item 12): every place got Layout (where it sits, size, walls, gates, streets, where each landmark stands, building count) and Look, built from existing canon. Places grow and change once time runs. |
@@ -74,7 +75,6 @@ _Newest first. One line per update._
 _Gaps Claude has flagged. Answered questions move to the bottom with the answer._
 | # | Question | Related file / entry | Status |
 |---|----------|----------------------|--------|
-| Q25 | Does any ruler or noble hold a yoked dragon or another beast with a name? (Varrow's yoked Sink Crawler and the war-queens' yoked ashhounds have no names yet.) | 08 > Named Beasts | Open |
 
 ## Contradictions Flagged
 _Places where new info conflicts with existing canon. Hunter decides._
@@ -118,6 +118,7 @@ _Anything replaced or removed, kept for history._
 
 ## Answered Questions
 - Q24 Do the beings know the Observer is real — they know there was once an Observer, but last knew of it trillions of years ago; to them it's almost an urban legend (Hunter, 2026-12-15).
+- Q25 Named yoked beasts — yes: they're characters with full entries (Hunter, 2026-12-15). Tallow, Grask, Hogt'eg, and Kida; a ruler holds a yoked Barrens Basilisk (Hunter), and Claude chose Teshka the Unbent.
 - Q1 World name — Marrow.
 - Q2 How the beings are related — see the Relationship Map in 08.
 - Q4 More than four beings — yes; seventeen recorded.

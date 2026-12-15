@@ -35,7 +35,7 @@
 - **Ruler / owner / faction in control:** King Aldric Varrow III [[07 > Kingdom of Varrow]]
 - **Important people here:** Aldric Varrow III, Princess Maren Varrow, Orlen Thace, Corin Kessel, Sefa Kessel, Bertram Aske, Lys Merrow, Ambrose Fell, Vessa Thorne, Ione Varga
 - **History:** Became the capital after Old Varrow was swallowed by the Sink in 412 AV. Besieged but never taken in the War of Ash.
-- **Secrets / hidden things:** The Warm Hand has a cell in the Foundry Ward that buys bodies from engine accidents.
+- **Secrets / hidden things:** The Warm Hand has a cell in the Foundry Ward that buys bodies from engine accidents. Beneath the Ashen Keep, the king's yoked crawler Tallow guards the royal yoke vault, which holds only two doses [[08 > Tallow]].
 - **Current state:** Booming with engine work, and terrified the Greywater Fever will reach it up the Vell.
 - **Connected entries:** [[14 > The Engine Race]]
 - **Map pin:** 38.5, 52.8
@@ -52,7 +52,7 @@
 - **Ruler / owner / faction in control:** The Ash Concord [[07 > The Ash Concord]]
 - **Important people here:** The forge-masters of the Concord: Teshka the Unbent [[08 > Teshka the Unbent]], Ruk the Hollow-Eyed [[08 > Ruk the Hollow-Eyed]], and seven more
 - **History:** Capital of the Ashward since before the calendar. Queen Oriel launched the War of Ash from here.
-- **Secrets / hidden things:** The Glassworks are building a copy of the Thace Engine from stolen drawings.
+- **Secrets / hidden things:** The Glassworks are building a copy of the Thace Engine from stolen drawings. Teshka's yoked basilisk, Grask, guards it, and three Varric spies stand stiffened in its yard [[08 > Grask]].
 - **Current state:** Racing Varrow to build engines and buy up stillglass.
 - **Connected entries:** [[14 > The Engine Race]]
 - **Map pin:** 52.8, 89.2

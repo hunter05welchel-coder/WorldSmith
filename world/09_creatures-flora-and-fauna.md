@@ -42,13 +42,13 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Abilities / weaknesses:** Can walk on hot rock and breathe sulfur fumes. Dislike cold water.
 - **Danger level:** Moderate
 - **Intelligence:** Clever animal
-- **Uses (hunting, taming, materials):** Ashkin raise tamed ones as guard dogs. The Concord's war-queens ride yoked ones [[11 > The Yokebloom]]
+- **Uses (hunting, taming, materials):** Ashkin raise tamed ones as guard dogs. The Concord's war-queens ride yoked ones: Drusa Tidebreaker's Hogt'eg and Orra Cinderhand's Kida [[08 > Hogt'eg]] [[08 > Kida]] [[11 > The Yokebloom]]
 - **Legends and folklore:** An ashhound howling at a forge means the forge will crack.
 - **Connected entries:** [[05 > Ashkin]]
 - **Picture:** images/ashhounds.jpg
 
 ### Barrens Basilisks `[CANON]`
-- **Type:** Dragon — a wingless, six-legged venom dragon (our stories' basilisk, whose look turns you to stone — but here it's the venom, and it's slow). Wild; can't be domesticated or ridden.
+- **Type:** Dragon — a wingless, six-legged venom dragon (our stories' basilisk, whose look turns you to stone — but here it's the venom, and it's slow). Wild; can't be domesticated or ridden, though yoke can bind one — Teshka the Unbent has [[08 > Grask]].
 - **Appearance and size:** Low, broad lizards three metres long, ochre and rust like the badlands, with a crown of horn and eyes ringed in bright yellow. They have six legs, a change of Brood's no other dragon carries.
 - **Habitat:** The Warm Barrens [[03 > The Warm Barrens]]
 - **Numbers and range:** About two thousand, spread thin through the badlands, thickest around the edges of the Hot Wells.
@@ -56,7 +56,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Abilities / weaknesses:** They spit venom into the eyes from several metres, as real spitting cobras do. The venom pulls the lime out of the blood and lays it down in the flesh: over days the victim's muscles stiffen into stony knots, spreading from the wound, until they can't move or breathe. It kills in about a week and leaves a body rigid as a statue. Bleeding the wound early and drinking milk slows it. Cold nights make them sluggish.
 - **Danger level:** Extreme
 - **Intelligence:** Animal
-- **Uses (hunting, taming, materials):** The venom sells quietly in Lastlight. The Hollowborn use the hides for water bags.
+- **Uses (hunting, taming, materials):** The venom sells quietly in Lastlight. The Hollowborn use the hides for water bags. Only one has ever been yoked: Grask, who guards Cinderhaven's Glassworks [[08 > Grask]].
 - **Legends and folklore:** Everyone in Varrow knows a basilisk's look turns you to stone. It doesn't; the spit does, slowly. Exiles sent to the Barrens fear them more than the heat.
 - **Connected entries:** [[05 > Hollowborn]], [[04 > The Hot Wells]]
 - **Picture:** images/barrens-basilisks.jpg
@@ -358,12 +358,12 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Type:** Giant cave arthropod — wild; can be tamed only with yoke
 - **Appearance and size:** Pale, blind, many-legged, and armored like a woodlouse the size of a pony
 - **Habitat:** The Sink and the deep caves of the Spine [[03 > The Sink]]
-- **Numbers and range:** A few thousand in the Sink and the deep caves of the Spine. They hunt alone in the fog and the dark, and come up toward the rim in hard winters. Varrow keeps one yoked beneath the Ashen Keep [[11 > The Yokebloom]].
+- **Numbers and range:** A few thousand in the Sink and the deep caves of the Spine. They hunt alone in the fog and the dark, and come up toward the rim in hard winters. They live sixty years or more. Varrow keeps one yoked beneath the Ashen Keep [[08 > Tallow]].
 - **Diet and behavior:** Scavengers that will happily eat the living. Hunt by vibration.
 - **Abilities / weaknesses:** Tough shell; feel footsteps from far away. Blind, and hate bright light.
 - **Danger level:** High
 - **Intelligence:** Animal
-- **Uses (hunting, taming, materials):** Their shells make light armor; Deepfolk eat their legs. Varrow's kings keep one yoked beneath the Ashen Keep [[11 > The Yokebloom]]
+- **Uses (hunting, taming, materials):** Their shells make light armor; Deepfolk eat their legs. Every king of Varrow yokes one at his crowning and keeps it beneath the Ashen Keep; King Aldric's is Tallow [[08 > Tallow]] [[11 > The Yokebloom]]
 - **Legends and folklore:** Lastlight guides say they gather wherever a relic is about to be found.
 - **Connected entries:** [[04 > Lastlight]]
 - **Picture:** images/sink-crawlers.jpg

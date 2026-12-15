@@ -50,7 +50,7 @@
 - **Type:** Council of forge-states
 - **Goals:** Overtake Varrow in engines and win back the respect lost in the War of Ash.
 - **Leader(s):** A council of nine forge-masters; Teshka the Unbent speaks for them [[08 > Teshka the Unbent]]
-- **Structure / ranks:** Forge-masters, guild-smiths, journeymen, laborers
+- **Structure / ranks:** Forge-masters, guild-smiths, journeymen, laborers. In war the council names war-queens — a title older than Oriel, always held by a woman, who rides a yoked ashhound. There are two now: Drusa Tidebreaker of the fleet and Orra Cinderhand of the slopes [[08 > Drusa Tidebreaker]] [[08 > Orra Cinderhand]].
 - **Headquarters:** Cinderhaven [[04 > Cinderhaven]]
 - **Territory / reach:** The whole Ashward
 - **Membership and who can join:** Ashkin by birth; outsiders by guild apprenticeship

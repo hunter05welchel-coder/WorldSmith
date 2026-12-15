@@ -6,6 +6,8 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 04 | Town layouts (setup item 12): every place got Layout (where it sits, size, walls, gates, streets, where each landmark stands, building count) and Look, built from existing canon. Places grow and change once time runs. |
+| 2026-12-15 | LIVING-WORLD | Hunter: the look of people and towns up close is Arcane mixed with The Seven Deadly Sins. |
 | 2026-12-15 | LIVING-WORLD | Hunter: zoomed-in towns are 3D, seen from high enough that people don't need fine detail; people look real but animated like western anime-style characters; town layouts accurate and canon, and they change and grow like real towns. Setup item 12 added: town layouts. |
 | 2026-12-15 | LIVING-WORLD | Hunter: closer on the map means more detail — tapping a city zooms in to its people, buildings, and everything else, to watch things happen. Recorded in the plan (watching stage). |
 | 2026-12-15 | 21 (app) | Hunter: a Translator in the app — English into all four languages and back, with new words kept in the dictionaries. |

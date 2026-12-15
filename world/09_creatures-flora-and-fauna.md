@@ -253,6 +253,7 @@
 - **Under the Spine:** Blindfish and cave shrimp in the dark rivers, eaten by the Deepfolk.
 - **The Drownlands:** Saltreed, shellfish, fish, wailers, and sea birds — and the fever in the standing water.
 - **The Ashward:** Ember moss, lizards, and ashhounds scavenging the vents.
+- **New kinds of life:** Once time runs, a being may make a new creature, plant, or sickness. It starts only where the being puts it, and spreads the way any living thing does — traded, carried, escaped, gone wild — until it's a native somewhere new [[01 > Canon Rules]].
 
 ## Diseases and Plagues
 

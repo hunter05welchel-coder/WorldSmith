@@ -65,7 +65,7 @@
 ---
 
 ## The Ten Powers
-_There are ten types of power, each created by a being, and not all of them are dark._
+_There are ten types of power, each created by a being, and not all of them are dark. Once time runs, a being may make another [[01 > Canon Rules]]._
 
 ### Rules shared by all ten `[CANON]`
 - Each power was created by a being. Eight come from the four beings mortals know. Two come from beings mortals have never heard of — Surge and Hush — so in-world, their makers are a mystery.

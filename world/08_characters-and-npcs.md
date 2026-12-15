@@ -214,6 +214,7 @@
 - **Health:** Young and healthy, with three new scars this year from her guards' wounds. If one of them dies, she shares the death.
 - **Means:** The heir's household and guard and the crown's name, but little money of her own.
 - **Knows:** Her father is ill, but not how ill, and not that his pain is moved into prisoners. She knows the rumor of his death is false.
+- **Picture:** images/princess-maren-varrow.jpg
 
 ### Corin Kessel `[CANON]`
 - **Who they are:** Heir of House Kessel and owner of most of Varrow's engine foundries; wants the throne.
@@ -226,6 +227,7 @@
 - **Health:** Healthy. His Hazard debt kills whoever stands closest to him — two clerks this season — and will come for him in the end.
 - **Means:** House Kessel: 23 foundries, 6 banks, 420,000 crowns a year, about 2.2 million crowns of the crown's debt, a guard of 300, and four of the Unfallen.
 - **Knows:** The crown is nearly broke. A pale, gloved guide in Lastlight sees what others can't. The Bare Crown lies in the palace of Sunken Varrow.
+- **Picture:** images/corin-kessel.jpg
 
 ### Imara Salt `[CANON]`
 - **Who they are:** Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes.
@@ -238,6 +240,7 @@
 - **Health:** Healthy so far, with the fever all around her.
 - **Means:** The Tide Courts: about 4,000 boats, 60 armed ships, and 5,000 clan fighters, half of them sick; a salt-scrip treasury almost spent on the fever.
 - **Knows:** The Warm Hand takes the bodies, and she pays for it. Ysolde has written to the Court three times about the missing dead, and Hesper is counting. She doesn't know Cindral kept her letter, or that Cindral takes the children anyway.
+- **Picture:** images/imara-salt.jpg
 
 ### Old Brann `[CANON]`
 - **Who they are:** Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key, which has kept him alive since 871 AV [[11 > The Heartstone Key]].
@@ -250,6 +253,7 @@
 - **Health:** Can't be killed while the key stays in his heart, though he can still be overpowered and chained. Nearly blind in daylight.
 - **Means:** The Deep Clans: about 480,000 Deepfolk, 6,000 tunnel guards, 450,000 crowns a year, and the Deep Roads.
 - **Knows:** What lies in the cave below Karrow Deep, as far as anyone who came back can know. He suspects what Sable Wren is.
+- **Picture:** images/old-brann.jpg
 
 ### Sister Ysolde `[CANON]`
 - **Who they are:** Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer.
@@ -262,6 +266,7 @@
 - **Health:** Past the second stage of drawing on her own body: shaking, nosebleeds, and fainting, with the third stage starting. Skeletally thin.
 - **Means:** The Saltmere fever hospital: 300 beds, 412 sick, a few dozen sisters, and too little food.
 - **Knows:** Fewer bodies reach the Wardens than leave her dock. She has written to the Tide Court three times, with no answer.
+- **Picture:** images/sister-ysolde.jpg
 
 ### Garrick Hale `[CANON]`
 - **Who they are:** Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn [[07 > The Ironguard]].
@@ -274,6 +279,7 @@
 - **Health:** Sound for 58, and tired.
 - **Means:** The Ironguard's 30,000 soldiers, 6,000 of them on the Vell; his own debts belong to House Kessel.
 - **Knows:** Kessel owns his debts. He doesn't know that some of his men take money to let fever barges unload at night below his line.
+- **Picture:** images/garrick-hale.jpg
 
 ### Vessa Thorne `[CANON]`
 - **Who they are:** Guild-Mistress of the Tithers' Guild, called the Scarred Mother. She moves the king's heart pain into prisoners herself [[07 > The Tithers' Guild]].
@@ -286,6 +292,7 @@
 - **Health:** Covered in other people's scars, and carrying old pains she caught.
 - **Means:** The Tithers' Guild — about 600 tithers, 9,000 carriers, and 160,000 crowns a year — and a ledger of every noble's injuries.
 - **Knows:** How sick the king really is: three prisoners have died of his heart pain. Only his physicians know as much.
+- **Picture:** images/vessa-thorne.jpg
 
 ### Oren Vass `[CANON]`
 - **Who they are:** First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth execution [[07 > The Held Breath]].
@@ -298,6 +305,7 @@
 - **Health:** Three hundred faintings have left his hands trembling and his memory slipping for small things.
 - **Means:** The Held Breath: about 40,000 penitents, 300 bearers, and alms.
 - **Knows:** A hundred executions' worth of how people die. He believes Dread listens, and he's right.
+- **Picture:** images/oren-vass.jpg
 
 ### The Eldest Still `[CANON]`
 - **Who they are:** Head of the Quiet — whoever has gone deepest into the Vigil and come back. The current one gave up her name with her possessions [[07 > The Quiet]].
@@ -310,6 +318,7 @@
 - **Health:** About 70, frail, with memories missing from each deep Vigil. Snowed in at the Silent Stair until spring.
 - **Means:** The Quiet: about 1,100 members in 14 monasteries. She owns nothing.
 - **Knows:** She has seen the Sink open wider three times, and has sent no warning.
+- **Picture:** images/the-eldest-still.jpg
 
 ### Mirren Cole `[CANON]`
 - **Who they are:** The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk suffers, so a Pall caster holding a piece of a husk can feel which way its raiser is — and she's the only one the Wardens have [[04 > The Coldhouse]].
@@ -322,6 +331,7 @@
 - **Health:** About 70, frail from forty winters in the Ice Cells, frostbitten to the knuckles.
 - **Means:** Nothing but what Hesper brings her, and what she knows.
 - **Knows:** Both times she pointed the wrong way, she did it on purpose.
+- **Picture:** images/mirren-cole.jpg
 
 ### Ambrose Fell `[CANON]`
 - **Who they are:** Master of the King's Listeners, Varrow's spies, and a licensed Mirage-worker [[13 > Espionage and Intrigue]].
@@ -334,6 +344,7 @@
 - **Health:** Mirage's price: he sees faces in the walls, and keeps a list of which ones are real.
 - **Means:** The King's Listeners: about 300 informants and 20 licensed Mirage-workers.
 - **Knows:** He started the rumor of the king's death, and House Kessel has moved fastest on it so far.
+- **Picture:** images/ambrose-fell.jpg
 
 ### Teshka the Unbent `[CANON]`
 - **Who they are:** Speaker of the nine forge-masters of the Ash Concord and master of the Glassworks, where the stolen Thace Engine is being copied [[07 > The Ash Concord]].
@@ -346,6 +357,7 @@
 - **Health:** About 58 and strong.
 - **Means:** The voice of the nine forge-masters, the Glassworks, the Concord's navy of about 140 ships, and about 380,000 crowns a year.
 - **Knows:** Why the Starheart won't move for her. The yoke vaults hold only a season's worth.
+- **Picture:** images/teshka-the-unbent.jpg
 
 ### Asta Ninewinters `[CANON]`
 - **Who they are:** Eldest of the clan-chiefs at the Moot of the Pale Holds, and the voice that keeps turning down Varrow's offers for whale oil [[07 > The Pale Holds]].
@@ -358,6 +370,7 @@
 - **Health:** About 68, and hard as winter.
 - **Means:** The Moot's voice, about 12,000 spears if the clans are called, and Frosthold's stores.
 - **Knows:** She suspects some chiefs send Pall raiders south on purpose.
+- **Picture:** images/asta-ninewinters.jpg
 
 ### Dace Mallory `[CANON]`
 - **Who they are:** Chair of the Relic Brokers' board, and the only founding member still alive [[07 > Relic Brokers of Lastlight]].
@@ -370,6 +383,7 @@
 - **Health:** Sound, as far as anyone knows. No one has seen his hands.
 - **Means:** Chair of the Relic Brokers' board: about 140 brokers and 400 hired fighters, and a share of the 250,000 crowns' worth of leavings that passes through Broker Row each year.
 - **Knows:** The hidden crew on the fourth shelf is his: its tunnel runs under a Mirage toward the palace and the Bare Crown, and the rest of the board doesn't know.
+- **Picture:** images/dace-mallory.jpg
 
 ### Ione Varga `[CANON]`
 - **Who they are:** A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember Answer* [[19 > The Ember Answer]].
@@ -382,6 +396,7 @@
 - **Health:** Healthy, in her forties.
 - **Means:** A lecturer's pay, and the hidden loyalty of the Ember School, about one in three of the College.
 - **Knows:** She wrote most of The Ember Answer, and she is in contact with a Fifth Seat cell.
+- **Picture:** images/ione-varga.jpg
 
 ### Edric Pike `[CANON]`
 - **Who they are:** The royal reeve of Vellmouth, 52.
@@ -394,6 +409,7 @@
 - **Health:** Sound, and terrified of the fever.
 - **Means:** The reeve's office: Vellmouth's harbor dues, about 30 town watch, and about 1,800 crowns hidden away from the night barges.
 - **Knows:** He arranges the night unloadings below the Ironguard's line and pays the soldiers to look away. He doesn't know the barges are how the fever is getting past the line.
+- **Picture:** images/edric-pike.jpg
 
 ### Ilse Harrow `[CANON]`
 - **Who they are:** This winter's captain at Rimegate, 34, holding the gate with half a garrison.
@@ -406,6 +422,7 @@
 - **Health:** Healthy.
 - **Means:** About 300 soldiers where there should be 600, the signal tower, and a winter's stores.
 - **Knows:** The Ice Gate will close within days. The Pale comes south in hard winters. She's heard nothing from the Pale since Ashfall.
+- **Picture:** images/ilse-harrow.jpg
 
 ### Bertram Aske `[CANON]`
 - **Who they are:** Lord Chancellor of Varrow and head of the royal council, 74. If the crown has no living child, the council's seven seats choose the next ruler from the royal blood.
@@ -418,6 +435,7 @@
 - **Health:** Gout in both feet; his mind is as sharp as ever.
 - **Means:** The royal council, and the king's seal on the days the king is too ill to use it.
 - **Knows:** Three of the council's seven seats owe House Kessel money. If Maren died, Kessel could buy the crown outright.
+- **Picture:** images/bertram-aske.jpg
 
 ### Lys Merrow `[CANON]`
 - **Who they are:** The king's physician, 49.
@@ -430,6 +448,7 @@
 - **Health:** Sound.
 - **Means:** The royal infirmary and its apothecary.
 - **Knows:** The king has a year or two. Someone is moving his pain away, which is why he doesn't feel how bad it is, and she suspects the Tithers' Guild.
+- **Picture:** images/lys-merrow.jpg
 
 ### Sefa Kessel `[CANON]`
 - **Who they are:** Corin Kessel's younger sister, 38, next in line for House Kessel.
@@ -442,6 +461,7 @@
 - **Health:** Healthy, and careful to stay that way.
 - **Means:** Runs three of House Kessel's six banks.
 - **Knows:** How big Corin's Hazard debt really is. She keeps a list of everyone it has killed.
+- **Picture:** images/sefa-kessel.jpg
 
 ### Ruk the Hollow-Eyed `[CANON]`
 - **Who they are:** A forge-master of the Ash Concord, 51, and the loudest voice for war with Varrow.
@@ -454,6 +474,7 @@
 - **Health:** One-eyed and strong.
 - **Means:** His forge-state builds most of the Concord's engine ships.
 - **Knows:** The Concord has 14 engine ships to Varrow's 9, and Concord spies say Varrow's treasury is nearly empty.
+- **Picture:** images/ruk-the-hollow-eyed.jpg
 
 ### Ama the Quiet Hand `[CANON]`
 - **Who they are:** Head of the Gate-keepers, the guild sworn to guard the yoke caves, 63.
@@ -466,6 +487,7 @@
 - **Health:** Her lungs are scarred from forty years in the hot caves.
 - **Means:** The Gate-keepers — about 400 sworn — the yoke caves, and Kretmouth's harbor.
 - **Knows:** Exactly how much yoke is left: about a season's worth at the rate the crowns are buying.
+- **Picture:** images/ama-the-quiet-hand.jpg
 
 ### Orm Blackwater `[CANON]`
 - **Who they are:** A clan-chief of the Pale, 45, who takes Pall raiders south on purpose.
@@ -478,6 +500,7 @@
 - **Health:** Strong.
 - **Means:** The Blackwater clan, about 600 spears, and a band of about a dozen Pall casters who raid with him. The cold protects his own dead from them.
 - **Knows:** Rimegate's garrison is down to half. There's an old goat path over the Rime Wall that stays open after the Ice Gate shuts.
+- **Picture:** images/orm-blackwater.jpg
 
 ### Hild Seventusk `[CANON]`
 - **Who they are:** A clan-chief of the Pale, 50, who wants to sell whale oil to Varrow for grain.
@@ -490,6 +513,7 @@
 - **Health:** Healthy.
 - **Means:** The Seventusk clan, about 400 spears, 12 whaling boats, and a hold full of oil no one will buy.
 - **Knows:** Her clan's stores won't last until Thaw.
+- **Picture:** images/hild-seventusk.jpg
 
 ### Corra Brine `[CANON]`
 - **Who they are:** A clan-speaker of the Tide Courts, 41, who wants to be the next Tide-Queen.
@@ -502,6 +526,7 @@
 - **Health:** Healthy so far.
 - **Means:** The Brine clan's 200 boats and a seat on the Court.
 - **Knows:** The cooling boats leave full and arrive light. She suspects someone on the Court.
+- **Picture:** images/corra-brine.jpg
 
 ### Hessa Lark `[CANON]`
 - **Who they are:** The newest member of the Relic Brokers' board, 33, seated this season after the last one died.
@@ -514,6 +539,7 @@
 - **Health:** Healthy.
 - **Means:** A seat on the board, 30 diggers, and her partner's savings.
 - **Knows:** One crew's reports don't match its spoil heaps.
+- **Picture:** images/hessa-lark.jpg
 
 ### Shale `[CANON]`
 - **Who they are:** Clan-mother of the Deepfolk who live in the Sink's western walls, 60.
@@ -526,6 +552,7 @@
 - **Health:** Strong.
 - **Means:** Her clan of about 9,000 in the Sink's walls, and about 600 tunnel guards.
 - **Knows:** Broker crews broke into her clan's tunnels twice this month.
+- **Picture:** images/shale.jpg
 
 ### Noll Ferrow `[CANON]`
 - **Who they are:** Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits.
@@ -538,6 +565,7 @@
 - **Health:** Sound.
 - **Means:** About 400 wardens at the Coldhouse, the Ice Cells, and the archive.
 - **Knows:** He suspects Mirren pointed the wrong way on purpose, and can't prove it.
+- **Picture:** images/noll-ferrow.jpg
 
 ### Lira Shoal `[CANON]`
 - **Who they are:** A raiser of the Warm Hand, 29.
@@ -550,6 +578,7 @@
 - **Health:** Her knees give out under her.
 - **Means:** A cell of five and fourteen husks.
 - **Knows:** The landing under the Drowned Bell, and where Mother Cindral sleeps.
+- **Picture:** images/lira-shoal.jpg
 
 ### Corwin Lott `[CANON]`
 - **Who they are:** A Dicecaster and master of Hazard, 39, who sells luck at the Crossroads of Seven Ruins.
@@ -562,6 +591,7 @@
 - **Health:** Untouched so far.
 - **Means:** About 600 crowns of winnings and a crowd of followers.
 - **Knows:** The bill always comes. He's read Anselm the Unlucky's story.
+- **Picture:** images/corwin-lott.jpg
 
 ### Grey Plover `[CANON]`
 - **Who they are:** Eldest of a Hollowborn family that camps at the edge of the Warm Barrens, 41 — old for a Hollowborn.
@@ -574,6 +604,7 @@
 - **Health:** Coughing. She's lived longer than most of her people.
 - **Means:** Three carts, a family of 19, and the oldest Seam maps her people carry.
 - **Knows:** The Seams of the Barrens by memory. The Hot Wells kill whoever stays.
+- **Picture:** images/grey-plover.jpg
 
 ## Minor NPCs
 
@@ -588,6 +619,7 @@
 - **Health:** Sound.
 - **Means:** The Drowned Bell, her staff, a few crowns, and a jar of teeth.
 - **Knows:** Something leaves through the trapdoor under her tavern on certain tides. She doesn't ask what.
+- **Picture:** images/mags-tolle.jpg
 
 ### Pell Grubb `[CANON]`
 - **Who they are:** Body-snatcher who sells warm corpses to the Warm Hand.
@@ -600,6 +632,7 @@
 - **Health:** A cough he says isn't the fever.
 - **Means:** A cart, a heated box big enough for a child, and whatever the last body paid.
 - **Knows:** Which fever houses have someone dying, and the tides when the trapdoor opens.
+- **Picture:** images/pell-grubb.jpg
 
 ### Tomas Reed `[CANON]`
 - **Who they are:** Relic broker in Lastlight and Sable Wren's only friend there.
@@ -612,6 +645,7 @@
 - **Health:** Missing three fingers from a leaving.
 - **Means:** A broker's license and small savings.
 - **Knows:** Sable is chosen. Someone is asking for her by her hands. He kept her note.
+- **Picture:** images/tomas-reed.jpg
 
 ## Historical Figures (dead or legendary)
 
@@ -619,21 +653,25 @@
 - **Who they are:** A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern College in 600 AV [[12 > The Founding of the Lantern College]].
 - **Where:** Greyhallow; buried beneath the College library.
 - **Notable trait:** The open-eyed lantern on the College's symbol is her lamp.
+- **Picture:** images/rowan-lamplighter.jpg
 
 ### Varric the Founder `[CANON]`
 - **Who they are:** First king of Varrow, crowned in year 0 of the calendar.
 - **Where:** Buried in Sunken Varrow, now somewhere at the bottom of the Sink.
 - **Notable trait:** The calendar counts from his crowning.
+- **Picture:** images/varric-the-founder.jpg
 
 ### Queen Oriel the Burned `[CANON]`
 - **Who they are:** Ash Concord war-queen who led the War of Ash with Wither armies.
 - **Where:** Died at the Siege of Vellmouth, 1131 AV.
 - **Notable trait:** Rotted from the hands inward during her last battle.
+- **Picture:** images/queen-oriel-the-burned.jpg
 
 ### Anselm the Unlucky `[CANON]`
 - **Who they are:** The first recorded Hazard master.
 - **Where:** Greyhallow, about 300 AV.
 - **Notable trait:** Won every bet for thirty years, then his whole street collapsed in one night.
+- **Picture:** images/anselm-the-unlucky.jpg
 
 ## Gods, Spirits, and Beings of Power
 

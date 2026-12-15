@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 01 | Hunter: Marrow runs in real time (one real hour is one Marrow hour), only while he's watching — when he looks away, everything stops and no one inside notices. He can speed time up but never pause it or turn it back, and can always return to normal speed. Replaces one real hour per Marrow day. |
 | 2026-12-15 | 01, 08, 09, 10 | Hunter: beings can make new laws of the world and new things of every kind — peoples, sicknesses, creatures, plants, hazards, places. A creation starts where the being puts it and spreads only the way such a thing would (a blessed kingdom's new animal stays there until it's sold, given, or escapes and goes wild as a new species). The ten powers are ten so far. |
 | 2026-12-15 | 13, 06, 14, 20 | World fundamentals: laws and customs. Each realm's law (Varric, Concord, Tide, Pale, Oath-Law, and Broker Rule in Lastlight): who makes it, what's forbidden, punishments, what's allowed only there, how strictly it's kept, and who it falls hardest on. Each culture got its customs that shape choices. New details: the Tide-Queen is elected at the turn of the year in the Dead Days; the Pale Moot meets at Sunreturn; Pale thralls serve seven winters. Two Deeds corrected to match canon (Ashkin burn their dead in the volcano; Varric couples marry under an iron arch). |
 | 2026-12-15 | 20 | Hunter approved the Deeds' feel; the 27 are now [CANON]. Added 65 more across building, land and food, work and craft, trade, travel, family, faith, magic, crime, politics, war, knowledge, beasts, health and care, and culture — 92 in all — plus three catalogues: things that can be built, things that can be made, and ways to make a living. |
@@ -86,6 +87,7 @@ _Claude's proposals that aren't canon yet._
 
 ## Retired Canon
 _Anything replaced or removed, kept for history._
+- 2026-12-15 — **The Stillness and time speed**: "Hunter starts time once, and it never stops or speeds up: one real hour is one Marrow day." Replaced (Hunter): real time, only while he watches; he can speed it up but never pause or turn it back.
 - 2026-12-14 — **Relics**: "Hunter designs every relic himself … There are seven." Replaced (Hunter): the seven he designed exist as the world begins, and once time runs the beings can make new ones.
 - 2026-12-14 — **Natural law**: "Ichor and the beings' gifts are the only things that sit outside physics." Replaced: the world's size sits outside physics too [[02 > The Size of Marrow]].
 - 2026-12-14 — **The Rimewater**: "a frozen sea at the top of the world." Now the top of the known world.

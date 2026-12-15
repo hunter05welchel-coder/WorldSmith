@@ -223,6 +223,60 @@ _In-world, people call it a being's gift or touch, never "of the Ancients."_
 - **Known practitioners:** Sable Wren, chosen by Luxna [[08 > Sable Wren]]
 - **Connected entries:** [[06 > Worship of the Ancients]]
 
+## Magic in Numbers
+_The figures the living world runs on. Energy is counted in **meals**: one meal is the energy of one good meal, about 800 food calories. A spell needs a set amount of energy; the caster pays that amount divided by their skill, because the unskilled waste most of what they draw._
+
+### Who Casts `[CANON]`
+- **Never cast:** about 19 people in 20.
+- **Woke it on their own:** a few in every hundred, through strong emotion or need. Most never learn more than a trick or two, and every cast comes out of their own body.
+- **Trade casters:** about 1 in 50 — dockworkers, smiths, soldiers, coolers, midwives — trained enough to draw from what they hold. Nearly all of them use Heave.
+- **Licensed mages:** about 1 in 2,000, skilled enough to draw from their surroundings. Varrow has about 3,000 [[07 > Lantern College]].
+- **Masters:** perhaps 150 in the whole known world, drawing from stored energy.
+- **The chosen:** one known — Sable Wren [[08 > Sable Wren]].
+- **Which powers:** of every 20 casters, about 12 use Heave, 2 Quicken, 2 Temper, 1 Tether, 1 Tithe, 1 Hazard, and 1 one of the rare four (Mirage, Wither, Pall, or Vigil).
+
+### The Skill Ladder in Numbers `[CANON]`
+- **Raw:** draws from their own body and wastes about 19 parts in 20. A spell that needs half a meal costs them 10.
+- **Trained:** draws from what they hold and wastes about 4 parts in 5. One or two years of apprenticeship.
+- **Skilled:** draws from their surroundings and wastes about half. About seven years.
+- **Master:** draws from stored energy and wastes about 1 part in 10. Twenty years or more, and most never get there.
+- **A second power:** about five more years of study. A third is almost unheard of.
+
+### What a Body Can Pay `[CANON]`
+- **Drawn from your own body in one day:** the first stage (hunger and cold) at about 1 meal, the second (shaking, nosebleeds, fainting) at about 3, the third (the body feeding on itself) at about 8, and death at about 15 for a grown adult — fewer for a child, the old, or the sick.
+- **Recovery:** with food and rest, about 2 meals' worth a day. Third-stage damage — grey skin, lost teeth and hair — never heals.
+- **What a hand can hold:** a bunch of flowers gives about a tenth of a meal, a rabbit about 1 before it dies, a sheep about 20. A good fire gives what its fuel gives.
+- **Sharing:** a tether or a ritual splits the cost evenly among everyone in it [[10 > 4. Tether]].
+
+### What Common Casts Cost `[CANON]`
+_Energy the spell needs. A raw caster pays about 20 times this, a trained one 5 times, a skilled one twice, a master a little over it._
+- **Heave:** lighting a candle or a pipe, a crumb (a fiftieth of a meal). Lifting a grown man for a moment, a crumb. Throwing a stone hard enough to kill, a twentieth of a meal — and the caster takes the same kick. Boiling a pot of water, half a meal. Coldcall on a body, about a third of a meal to move two meals' worth of heat into the air [[10 > Coldcall]]. Recoil, not energy, is what limits Heave: throwing a stone as fast as a firelock ball kicks the caster like a firelock, and throwing a cannonball would break them.
+- **Quicken:** closing a deep cut, half a meal, and the patient loses about 2 meals of their own stores and ages about a week. Mending a broken bone, 2 meals; the patient loses a week of weight and ages about three months. Healing the Greywater Fever, 4 meals; the patient loses a season of weight and ages about a year [[19 > The Ward Ledger of Saltmere]].
+- **Tithe:** moving a day's pain, a tenth of a meal; moving a wound, a quarter. The tither feels it for an instant either way.
+- **Tether:** making one, half a meal per person; holding it costs nothing. A trained caster can hold two or three others; a gifted one about eight [[08 > Princess Maren Varrow]].
+- **Mirage:** hiding from one careless watcher for a minute, a twentieth of a meal. Fooling a crowd for an hour, about 5 meals and a week of faces in the walls. A strong will costs about twice as much to fool as a weak one.
+- **Temper:** see Stillglass and Engines in Numbers.
+- **Hazard:** bending a 1-in-10 chance is cheap — a tenth of a meal — and comes back as a bad day. A 1-in-100 bend comes back as an injury; a 1-in-1,000 bend comes back as a death, often of someone standing near. The debt comes due within about a season.
+- **Wither:** cheap, because breaking things down gives energy back — rotting a door through costs a crumb. Each great withering ages the caster about a week.
+- **Pall:** raising a husk takes about 1 meal, drawn from the warm body itself. Keeping it moving costs the raiser about a quarter of a meal a day. Husks last days to weeks [[09 > Husks]].
+- **Vigil:** the trance cuts the body's needs to about a tenth. Each deep glimpse costs a memory [[08 > The Eldest Still]].
+
+### Stillglass and Engines in Numbers `[CANON]`
+- **A fist of charged stillglass** holds about 6 meals. Cracked, it releases all of it at once — enough to kill everyone in a room [[11 > Stillglass]].
+- **How tempering fades:** stillglass loses about a tenth of its charge a month, metal about a tenth a week, wood about a tenth a day.
+- **Charging:** a skilled Temper caster drawing from a furnace fills about 4 fists a day; a master about 20. Charging houses are the engine age's real bottleneck.
+- **A mill-sized Thace engine** works as hard as about fifty men and empties about a fist an hour. An engine ship empties about 25 fists an hour, which is why there are so few of them [[10 > The Thace Engine]].
+
+### How Often Magic Kills `[CANON]`
+- **Raw casters:** about 1 in 100 dies of their own casting each year — far more in a famine or a plague, when desperate people cast.
+- **Trade casters:** about 1 in 1,000 a year, mostly from recoil or frozen blood.
+- **Licensed mages and masters:** rarely by the draw. They die of what their power leaves in them — recoil, rot, other people's scars, the faces in the walls, or a Vigil they never come back from.
+
+### Discovery and Invention `[CANON]`
+- **Where new ways come from:** study, accident, desperation, copying a rival, or a being's gift. Every one follows magic's laws: the energy comes from somewhere, and every power keeps its price.
+- **How often:** each year, about 1 licensed mage in 200 finds a real new use of their power, and about 1 master in 20. The Lantern College turns out a few a year. Most are small, like a better coldbox; about 1 in 30 changes the world, like the Thace Engine.
+- **How they spread:** copied, taught, sold, stolen, or kept secret — and sometimes lost with the person who found them.
+
 ## Spells, Techniques, and Abilities
 _Entry template:_
 ### [Name] `[status]`

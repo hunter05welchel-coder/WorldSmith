@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 10 | World fundamentals: magic in numbers. Who casts (about 19 in 20 never do; a few in a hundred wake it raw; about 1 in 50 trade casters, nearly all Heave; about 1 in 2,000 licensed; perhaps 150 masters), the skill ladder as efficiency, what a body can pay before it dies (counted in meals), what common casts cost for each power, stillglass and engines in numbers, how often magic kills, and how new ways are discovered. |
 | 2026-12-15 | 07, 09 | Painted pictures for all 19 factions, each shown at work in its own place under its own banner. The Ashhounds' picture was redone to match their canon look: hairless, with cracked skin. |
 | 2026-12-15 | 04, 09 | Painted pictures for all 18 places and all 22 creatures, plants, and sicknesses, in the same natural style. |
 | 2026-12-15 | 08 | Painted pictures for every character, 43 in all, made with Higgsfield. At Hunter's request they're natural moments (at work, mid-argument, seen from behind, close up or far off) rather than the same posed portrait. The five main characters' old portraits were replaced to match. |

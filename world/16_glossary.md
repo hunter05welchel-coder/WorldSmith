@@ -76,6 +76,7 @@
 - **Deepfolk Culture** — culture/religion/language — The Deepfolk of the Spine and the Sink — 06 — _also heard as: —_
 - **The Dicecasters** — faction — Wandering followers of Vail — 07 — _also heard as: —_
 - **The Digger's Last Pages** — term — Journal pages — 19 — _also heard as: —_
+- **Discovery and Invention** — power/magic/invention — — — 10 — _also heard as: —_
 - **The Draw** — concept — what people call magic in-world — 10 — _also heard as: —_
 - **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_
 - **The Dreaming** — realm/concept — Where minds go when bodies sleep; held up by Lull — 02 — _also heard as: —_
@@ -131,6 +132,7 @@
 - **The Hot Wells** — place — Natural reactor ground — 04 — _also heard as: —_
 - **House Kessel** — faction — Noble house — 07 — _also heard as: —_
 - **House Varrow** — faction — Royal house — 07 — _also heard as: —_
+- **How Often Magic Kills** — power/magic/invention — — — 10 — _also heard as: —_
 - **Hum-stones** — power/magic/invention — Two pieces of the same ichor-soaked crystal hum together when either is tapped, at any distance — used to… — 10 — _also heard as: —_
 - **Humans** — people — Species — 05 — _also heard as: —_
 - **Hush** — person/being — Being of silence, emptiness, and peace; holds up the void — the empty space between everything, which is… — 08 — _also heard as: —_
@@ -241,11 +243,13 @@
 - **The Sink Fogs** — region/feature — — — 03 — _also heard as: —_
 - **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
 - **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
+- **The Skill Ladder in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
 - **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
 - **Spore-speech** — culture/religion/language — The Mycel — 06 — _also heard as: —_
 - **The Spring Floods** — region/feature — — — 03 — _also heard as: —_
 - **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_
 - **Stillglass** — item/material — A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if… — 11 — _also heard as: —_
+- **Stillglass and Engines in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
 - **Strata** — person/being — Being of stone, burial, and deep time; holds up the slow making of rock — layer on layer, pressure turning… — 08 — _also heard as: Strada_
 - **Sunken Varrow** — place — Swallowed city — 04 — _also heard as: —_
 - **Surge** — person/being — Being of motion, heat, and restlessness; holds up motion — and heat, which is the motion of the tiniest… — 08 — _also heard as: —_
@@ -299,6 +303,9 @@
 - **Warm Raising** — power/magic/invention — Raises a freshly dead body as a husk that obeys simple commands — 10 — _also heard as: —_
 - **The Weeping Grove** — place — Sacred grove — 04 — _also heard as: —_
 - **The Western Deep** — region/feature — Ocean — 03 — _also heard as: —_
+- **What a Body Can Pay** — power/magic/invention — — — 10 — _also heard as: —_
+- **What Common Casts Cost** — power/magic/invention — — — 10 — _also heard as: —_
+- **Who Casts** — power/magic/invention — — — 10 — _also heard as: —_
 - **Widow's Lace** — creature/plant — A small white marsh flower that opens only when the Widow's Tide floods the flats at night — 09 — _also heard as: —_
 - **The Widow's Tides** — region/feature — Tidal event — 03 — _also heard as: —_
 - **Wither** — power/magic/invention — Speeds decay: rusts metal, rots flesh, crumbles stone, spoils food, ages anything it touches — 10 — _also heard as: —_

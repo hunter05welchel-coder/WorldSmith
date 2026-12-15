@@ -27,7 +27,8 @@ Marrow will run on its own. Until then it waits in **the Stillness**: time stopp
   - **Outcomes.** Doing something isn't the same as doing it well. Builders run out of money, cut corners, overreach, or build something that falls down in the first winter storm.
 - **Currents vs. Deeds.** Deeds are what people choose to do. Currents are what the world does whether anyone chooses or not — weather, tides, sickness, hunger, trade flows, decay — and they carry every Deed's results onward.
 - **Watching.** The app gets a **Chronicle** of what's happening, the map shows movement and change (ships, armies, towns growing, borders moving), and important moments can be watched in place on the 3D map as glowing outlines with subtitles.
-- **Off camera.** Everything happens everywhere at once. Each place keeps its own running record (its people, stores, buildings, news, and what happened there each day), so any place can be opened at any time and shows exactly where its story stands. News travels at the speed of a rider, a ship, or a rumor: what one place knows about another can be days or months out of date.
+- **Off camera.** Everything happens everywhere at once. Each place keeps its own running record (its people, stores, buildings, news, and what happened there each day), so any place can be opened at any time and shows exactly where its story stands. News travels as fast as whatever carries it. Riders, ships, signal towers, broadsheets, and rumor are slow, so what one place knows about another can be days or months out of date. Magic is faster: paired hum-stones send signals instantly at any distance [[10 > Hum-stones]], and tethered people feel what happens to each other. Whoever has these hears first, and that is power.
+- **New ways (Hunter, 2026-12-14):** magic exists, so people can invent new ways of doing things: sending word, traveling, healing, farming, building, fighting. Inventions follow the same laws as all magic (the power always comes from somewhere, and every power has its price), and they can come from study, accident, desperation, or a being's gift. An invention spreads the way any idea does: copied, sold, stolen, kept secret, or lost. Because a new way can change how fast news, people, and goods move, the world can speed up as it gets smarter.
 
 ## Expansions
 Content added like DLC, never by changing the present:
@@ -42,7 +43,7 @@ Content added like DLC, never by changing the present:
 3. **Travel and weather** — roads, sea lanes, distances, speeds, seasons, each region's year of weather, and the exact schedule of the moons and the Widow's Tides. ✓ (first pass)
 4. **Factions** — goals, strength, wealth, armies, and how they feel about one another, as numbers. ✓ (first pass, with wages and prices)
 5. **Named people as minds** — drives, fears, bonds, skills, magic, health, supplies, and where they are.
-6. **Magic in numbers** — how much each power can do and what it costs, so casting can be simulated fairly.
+6. **Magic in numbers** — how much each power can do and what it costs, so casting can be simulated fairly, plus how new uses and inventions get discovered.
 7. **Creatures and sickness** — populations, ranges, behavior, and how fast diseases like the Greywater Fever spread.
 
 Every item on this list needs a solid first pass, not every last thing: section expansions can deepen any part of the world later.

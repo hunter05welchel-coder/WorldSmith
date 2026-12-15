@@ -5,7 +5,7 @@
 ## World Map Summary
 - **Landmasses / continents:** Ossland, the great northern continent; the Ashward, a volcanic island chain to the south; and the Drownlands, a sinking archipelago and marsh coast along Ossland's west side.
 - **Oceans and seas:** The Hollow Sea between Ossland and the Ashward; the Western Deep beyond the Drownlands; the Rimewater, a frozen sea at the top of the known world.
-- **Overall layout (which is north of which):** Ossland fills the north, with the Pale at its frozen top and the Spine running down its middle. The Drownlands crumble off its west coast. The Ashward lies south across the Hollow Sea. The Sink is in east-central Ossland, and the Warm Barrens lie east of it. All of it is one small corner of an enormous world; past the seas around it, the world is uncharted [[02 > The Size of Marrow]].
+- **Overall layout (which is north of which):** Ossland fills the north, with the Pale at its frozen top and the Spine running down its middle. The Drownlands crumble off its west coast. The Ashward lies south across the Hollow Sea. The Sink is in east-central Ossland, and the Warm Barrens lie east of it. All of it is one small corner of an enormous world; past the seas around it, the world is uncharted [[02 > The Size of Marrow]]. Reach keeps every one of those seas stretched so they never end [[03 > The Western Deep]].
 
 ## Regions
 _Entry template:_
@@ -148,7 +148,7 @@ _Entry template:_
 - **Resources:** Seamstone, leavings, ichor
 - **Food and trade:** Grows almost nothing. Lives on smuggled food and on selling Seamstone and leavings to Lastlight.
 - **Dangers:** Seamrot, the Hot Wells, exiles
-- **Neighbors:** The Sink to the west
+- **Neighbors:** The Sink to the west; to the east, the sea beyond Ossland's edge, which no one has crossed
 - **Connected entries:** [[04 > The Hot Wells]], [[08 > Brood]]
 - **Map pin:** 81.0, 36.0
 
@@ -204,13 +204,13 @@ _Entry template:_
 ### The Western Deep `[CANON]`
 - **Type:** Ocean
 - **Where:** West of the Drownlands
-- **Details:** Open ocean no ship has crossed. Ships that sailed west came back starving after months of empty water, or didn't come back. It never ends: Reach keeps it stretched, so however far a ship sails, the far shore stays exactly as far away as when it set out (Hunter, 2026-12-15) [[08 > Reach]]. The swells, the sky, and the empty horizon never change. Sailors say the west has no far shore; no one knows why.
+- **Details:** Open ocean no ship has crossed. Ships that sailed west came back starving after months of empty water, or didn't come back. It never ends: Reach keeps it stretched, so however far a ship sails, the far shore stays exactly as far away as when it set out (Hunter, 2026-12-15) [[08 > Reach]]. The swells, the sky, and the empty horizon never change. Sailors say the west has no far shore; no one knows why. The same is true of every sea around the known lands.
 - **Significance:** The edge of the known world, for as long as Reach holds it.
 
 ### The Rimewater `[CANON]`
 - **Type:** Frozen sea
 - **Where:** North of the Pale
-- **Details:** Pack ice most of the year. Rimewhales feed along its edge in summer [[09 > Rimewhales]].
+- **Details:** Pack ice most of the year. Rimewhales feed along its edge in summer [[09 > Rimewhales]]. Past the ice, Reach keeps it stretched like every sea around the known lands; no one who has gone north across it has found the other side [[08 > Reach]].
 - **Significance:** Source of the Pale's whale oil.
 
 ### The Rime Wall `[CANON]`

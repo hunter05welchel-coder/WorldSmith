@@ -25,7 +25,7 @@
 - Everything else about its size follows real physics. The horizon is about three times farther than on Earth: from a tall tower, mountains hundreds of miles away stand on the skyline.
 - Everything anyone knows — Ossland, the Ashward, the Drownlands, about a thousand kilometers from end to end — covers about one sixty-thousandth of its surface, and spans less than a degree of latitude. They lie about 40 degrees north of Marrow's equator. Their different climates come from height, sea currents, and the volcanoes, not latitude: a cold current out of the far north freezes the Rimewater and the high plateau of the Pale, a warm current running up the west coast makes the Drownlands hot, wet, and stormy, and the Ashward's heat is its own fire.
 - In-world, almost no one knows. In 1289 AV a Ledger scholar measured the world from noon shadows in Greyhallow and Cinderhaven, the way Eratosthenes measured Earth, and got a number so large the Lantern College refused to print it.
-- Beyond the Western Deep, the Rimewater, and the seas south of the Ashward, the world is uncharted.
+- Beyond the Western Deep, the Rimewater, and the seas south of the Ashward, the world is uncharted. No one has crossed any of them: Reach keeps every sea around the known lands stretched, so their far shores never come any nearer (Hunter, 2026-12-15) [[08 > Reach]].
 
 ### The Creation (fission version) `[RETIRED]`
 - Retired 2026-12-13. Hunter changed creation from nuclear fission to fusion.

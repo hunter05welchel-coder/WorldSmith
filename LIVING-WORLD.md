@@ -37,7 +37,7 @@ Marrow will run on its own. Until then it waits in **the Stillness**: time stopp
 
 ## Expansions
 Content added like DLC, never by changing the present:
-- The far seas: Reach keeps the Western Deep stretched so it never ends, which is why no ship has ever crossed it (Hunter, 2026-12-15). An expansion later opens the way and adds new lands.
+- The far seas: Reach keeps every sea around the known lands stretched so none of them ends — the Western Deep, the Rimewater past the ice, the seas south and east — which is why no one has ever crossed them (Hunter, 2026-12-15). An expansion later opens the way and adds new lands.
 - New islands and peoples beyond.
 - Far future: a moon with its own people, and the means to reach it.
 - **Section expansions (Hunter, 2026-12-14):** any part of the world can get an expansion made just to deepen it: foods and crops, animals, creatures, sicknesses, magic, peoples, cultures, faiths, places, factions, crafts, items, Deeds, and anything else. So the setup needs a solid first pass of everything, not every last thing. Their content enters the way it would in a living world, without changing what has already happened: a species no one had written down is found, a sickness breaks out, a crop is bred or a craft invented, a hidden order steps into the open, or a trader brings something from far away.
@@ -53,7 +53,7 @@ Content added like DLC, never by changing the present:
 
 Every item on this list needs a solid first pass, not every last thing: section expansions can deepen any part of the world later.
 8. **The beings once time runs** — what they notice, when they grant gifts, how rarely they act.
-9. **The edges** — what holds the far seas closed until an expansion opens them. ✓ (the west: Reach stretches the Western Deep)
+9. **The edges** — what holds the far seas closed until an expansion opens them. ✓ (Reach stretches every sea around the known lands)
 10. **Laws and customs** — the rules that bend people's choices.
 11. **The Deeds** — thousands of them, every little and major choice: building, farming, trade, travel and exploration, settling, family and bonds, faith, magic, crime, politics, war, knowledge, survival, beasts. Written as templates with variations ("build a dock", "build a granary", … across every kind of structure, place, and material), so thousands of real choices come from a catalogue that stays easy to check.
 

@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-14 | 01, 08 | The beings (Hunter): each knows what and who it is and its place in the world, always knows what is happening, and acts only when it decides to, however it decides. Luxna's knowing made the deeper kind (C12). |
 | 2026-12-14 | 03, 02, 07, 13, 14 | World fundamentals, part two: every region's year of weather, and eleven weather patterns (the Spring Floods, the Pass Storms, the Sink Fogs, the Pale Whiteouts, the Rime Freeze, the Drownland Storm Season, the Ash Season, the Hollow Sea Gales, the Barrens Cloudbursts, Bad Years, Arc's Storms). Every faction given numbers (people, fighters, ships, money, debts) and a standing toward the others on a scale from at war (−3) to sworn (+3). What the coins are worth, wages, and prices. The weather as time stands stopped. |
 | 2026-12-14 | 03, 05, 06, 12, 02 | World fundamentals, part one: population of every region and people (about 7.6 million in the known world); what each region grows, sells, and buys; travel speeds and times checked against the map; eight routes with map paths; seasons; the moons' cycles; the Widow's Tides every 144 days (next: 16 Deepcold, 1312 AV); the known lands placed about 40° north. Three fixes (C9–C11). |
 | 2026-12-14 | 01, 14 | The Stillness: time is stopped at 9 Longdark, 1312 AV until the setup is done. Then Hunter starts it once: one real hour is one Marrow day, nothing scripted, Hunter watches and adds expansions. |
@@ -61,6 +62,7 @@ _Places where new info conflicts with existing canon. Hunter decides._
 | C9 — Humans were nine in ten people while Deepfolk, Tidekin, and Ashkin were each one in twenty — more than everyone. | 05 > Peoples and Species | Resolved 2026-12-14 — real numbers: humans about 5.8 million (three in four), Ashkin 680,000, Tidekin 580,000, Deepfolk 480,000, Hollowborn 4,000 |
 | C10 — "Greyhallow to the Spine passes, 9 days by horse" didn't match the map, where the passes are three days away. | 03 > Roads, Routes, and Travel | Resolved 2026-12-14 — the 9 days is the whole King's Road, over the passes to Lastlight |
 | C11 — The Pale's Sunreturn ("when the sun rises after the long dark") needs polar night, which the known lands — all within one degree of latitude on a world this big — can't have in only one place. | 06 > Pale Culture, 02 > The Size of Marrow | Resolved 2026-12-14 — the known lands lie about 40° north; Sunreturn marks the end of the winter whiteout on the high Pale |
+| C12 — The beings always know what is happening (Hunter), but Luxna's gift is "knows anything it has studied" and its goal is to know everything, which would mean nothing if every being already knew it all. | 01 > Canon Rules, 08 > The Ancients (group), 08 > Luxna | Resolved 2026-12-14 — every being sees what happens; Luxna alone knows the inside of what it has studied: secrets, thoughts, and how things work |
 
 ## Ideas Awaiting Hunter
 _Claude's proposals that aren't canon yet._

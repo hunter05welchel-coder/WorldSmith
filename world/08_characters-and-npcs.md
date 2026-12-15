@@ -276,6 +276,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Who they are:** Deities of unfathomable purpose who created the world [[02 > The Creation]]
 - **Nature:** They work outside physics altogether. Physics relies on them, and the universe relies on physics.
 - **Costs:** They don't pay any price for their power.
+- **What they know:** Each knows what and who it is and its place in the world, and always knows what is happening in it — every deed, every death, where everyone is. Each acts only when it decides to, in whatever way it decides [[01 > Canon Rules]]. What happens inside minds and behind what's hidden is Luxna's to know [[08 > Luxna]].
 - **How many:** Many more than the four mortals know — seventeen are recorded here. In-world, some theorize there are more than four (a belief the Fifth Seat is persecuted for).
 - **Worship:** Some people worship some of them [[06 > Worship of the Ancients]]
 - **Role in magic:** They made the ten powers, and they can grant free magic to mortals they notice — "one in a billion." [[10 > Magic from the Ancients]]
@@ -340,7 +341,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Voice / speech habits:** Never heard directly. It speaks as questions that appear in your own thoughts, in your own voice.
 - **Home / where found:** Unexplored places — the edges of maps, unopened tombs, the bottom of the Sink.
 - **Faction(s):** Followed by scholars and explorers; worshipped quietly inside the Lantern College's Ember School.
-- **Skills and abilities:** Knows anything it has studied and can't be seen. Made Mirage and Temper. Works outside physics, pays no price, and can grant free magic to the rare mortal it chooses — most recently Sable Wren.
+- **Skills and abilities:** Like every being, it always knows what is happening. Beyond that, it knows the inside of anything it has studied — secrets, thoughts, how things work — and it can't be seen. Made Mirage and Temper. Works outside physics, pays no price, and can grant free magic to the rare mortal it chooses — most recently Sable Wren.
 - **Goals and motivations:** To know everything, and never be known.
 - **Fears and weaknesses:** Being seen. Its pride.
 - **Family and relationships:** No family.

@@ -22,6 +22,7 @@ _Rules Hunter sets about how the world works as a story, not physics._
 - Hunter designs every relic himself: he gives the overview, Claude fills in the detail. There are seven. Everything else dug out of the Seams is a leaving, not a relic — though diggers call them relics too [[11 > Leavings]]. `[CANON]`
 - Everything stays modular: when something changes, every connected entry is updated so the world stays logical. `[CANON]`
 - **The Stillness.** Time in Marrow is stopped at 9 Longdark, 1312 AV while the whole world is set up. When the setup is done, Hunter starts time once, and it never stops or speeds up: one real hour is one Marrow day. From then on nothing is scripted — people, factions, and creatures act from who they are and what they have, and the world's Currents carry the results on. Hunter watches, and adds expansions (new lands, seas, beings), but never changes the present. `[CANON]`
+- **The beings (Hunter, 2026-12-14).** Every being knows what and who it is and its place in the world, and always knows what is happening in it. Each acts only when it decides to, in whatever way it decides; no rule sets how often. Knowing what happens isn't the same as noticing someone: the beings turn toward very few mortals [[06 > Worship of the Ancients]]. `[CANON]`
 
 ## Things That Must Never Exist Here
 - Magic without a cost — except a being's gift

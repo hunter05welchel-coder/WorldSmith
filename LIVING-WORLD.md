@@ -4,7 +4,8 @@ Marrow will run on its own. Until then it waits in **the Stillness**: time stopp
 
 ## Hunter's decisions (2026-12-14)
 - **Time speed:** one real hour is one Marrow day (a Marrow year is about 16 real days). It can never change once started.
-- **Voices:** AI writes every conversation and thought you watch, with a monthly spending cap. When the cap is reached, the world keeps going and lines are built from rules until the next month.
+- **AI everywhere it can go (Hunter, 2026-12-14):** AI makes the choices, writes every conversation and thought you watch, names newborns, ships, and new places, writes the letters and songs people make, invents new forms of Deeds, and writes the daily Chronicle — as much as the monthly spending cap allows.
+- **How the cap is spent:** the most important and most interesting moments get AI first — a king's decision before a fisherman's, a first contact before a market day. When the month's budget runs out, rules carry everything until the next month. Nothing stops; it only gets plainer. Raising the cap buys more AI.
 - **Hunter's role once time starts:** watch, and add expansions. The present is never edited.
 - **When time starts:** when the setup checklist below is done. World fundamentals come first, and time doesn't start until every possible Deed — every little and major choice anyone could make — is written.
 

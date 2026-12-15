@@ -717,7 +717,7 @@
 - **Picture:** images/tomas-reed.jpg
 
 ## Named Beasts
-_A creature with a name of its own — a king's yoked dragon, a beast everyone knows — is a character like any person, with a mind (Hunter, 2026-12-15) [[01 > Canon Rules]]. A beast's temper counts only what an animal has: Bold, Kind, Loyal, and Rash. A yoked beast is Loyal 10 to the one it serves and to no one else [[11 > The Yokebloom]]._
+_A creature with a name of its own — a king's yoked dragon, a beast everyone knows — is a character like any person, with a mind (Hunter, 2026-12-15) [[01 > Canon Rules]]. A beast's temper counts only what an animal has: Bold, Kind, Loyal, and Rash. A yoked beast is Loyal 10 to the one it serves and to no one else [[11 > The Yokebloom]]. The leviathans are the beings' companions, one for each being, and are Loyal 10 to it by nature (Hunter, 2026-12-15) [[09 > Leviathans]]._
 
 ### [Beast's Name] `[status]`
 - **Kind:** — (link to 09)
@@ -730,6 +730,90 @@ _A creature with a name of its own — a king's yoked dragon, a beast everyone k
 - **Health:** —
 - **Knows:** —
 
+### Brand `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Kiln, whose companion it has been since the Creation [[08 > Kiln]]
+- **Where:** The undersea volcanic rifts of the uncharted south
+- **Notable trait:** A whale of white-hot slag that never cools, its insides glowing through cracks in its hide; the sea boils above it. New islands rise where it rests. Ashkin legend says the Ashward rose where a burning whale lay down to sleep, and that's true [[03 > The Ashward]].
+- **Drives:** To make; to raise new land from the deep; to follow Kiln's will.
+- **Temper:** Bold 7 · Kind 4 · Loyal 10 · Rash 5
+- **Bonds:** Kiln: devoted (+3) · Fathom: hostile (−2) — Undertow would boil it away, and it would boil the sea · Flicker: hostile (−2)
+- **Health:** Doesn't age. Ichor carries its weight; its own heat would kill anything else.
+- **Knows:** Every vent and rift on the sea floor, and the shape of every island it raised.
+- **Picture:** images/brand.jpg
+
+### Clutch `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Brood, whose companion it has been since the Creation [[08 > Brood]]
+- **Where:** The shallow seas and reefs of the uncharted world
+- **Notable trait:** An ever-changing mother beast, crusted with colonies of its own young, each brood different from the last. Some of the world's strangest sea creatures started as young it shed.
+- **Drives:** To birth; to change; to follow Brood's will.
+- **Temper:** Bold 6 · Kind 5 · Loyal 10 · Rash 6
+- **Bonds:** Brood: devoted (+3) · Kith: hostile (−2) · Flicker: friendly (+1)
+- **Health:** Doesn't age, but never looks the same twice. Ichor carries its weight.
+- **Knows:** Every young it has ever shed, and where each went.
+- **Picture:** images/clutch.jpg
+
+### Drowse `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Lull, whose companion it has been since the Creation [[08 > Lull]]
+- **Where:** The calm seas of the uncharted world
+- **Notable trait:** A whale-thing that floats asleep forever on still water. Dreams rise from it as mist. Sailors who come near fall asleep, and some never wake.
+- **Drives:** For everything to rest; to sleep; to follow Lull's will.
+- **Temper:** Bold 2 · Kind 6 · Loyal 10 · Rash 1
+- **Bonds:** Lull: devoted (+3) · Rush: hostile (−2) · Yore: friendly (+1)
+- **Health:** Doesn't age. Ichor carries its weight; it has not woken since the Creation.
+- **Knows:** Every dream it has drifted through.
+- **Picture:** images/drowse.jpg
+
+### Fathom `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Undertow, whose companion it has been since the Creation [[08 > Undertow]]
+- **Where:** The sea floor beneath the uncharted coasts
+- **Notable trait:** A drowned colossus as big as an island, woven of thousands of pale, pruned hands, dragging itself along the sea floor. Rip currents and whirlpools follow it. Where it settles, the coast slowly sinks.
+- **Drives:** To take the land back into the sea; to follow Undertow's will.
+- **Temper:** Bold 6 · Kind 1 · Loyal 10 · Rash 3
+- **Bonds:** Undertow: devoted (+3) · Brand: hostile (−2) · Gulf: friendly (+1)
+- **Health:** Doesn't age. Ichor carries its weight.
+- **Knows:** Every coast it has pulled in, and the drowned it carries.
+- **Picture:** images/fathom.jpg
+
+### Fester `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Blight, whose companion it has been since the Creation [[08 > Blight]]
+- **Where:** Wherever the sea's dead gather
+- **Notable trait:** A floating whale-fall: a leviathan of mold, sores, spores and flies that feeds on the sea's dead. Plagues of fish follow it, and the water around it goes grey.
+- **Drives:** For everything that dies to be eaten and returned; to follow Blight's will.
+- **Temper:** Bold 5 · Kind 2 · Loyal 10 · Rash 4
+- **Bonds:** Blight: devoted (+3) · Haven: hostile (−2) · Clutch: friendly (+1)
+- **Health:** Doesn't age; rots and regrows at once. Ichor carries its weight.
+- **Knows:** Where every dead thing in the sea is.
+- **Picture:** images/fester.jpg
+
+### Flicker `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Vail, whose companion it has been since the Creation [[08 > Vail]]
+- **Where:** Everywhere; it follows no route
+- **Notable trait:** Never the same shape twice — a mass that is every sea creature it could be at once, flickering between fins, tentacles, shells and scales too fast to hold. Where it passes, coral crumbles to dust and then, sometimes, blooms.
+- **Drives:** For every possibility to happen; to wander; to follow Vail's will.
+- **Temper:** Bold 6 · Kind 3 · Loyal 10 · Rash 8
+- **Bonds:** Vail: devoted (+3) · Brand: hostile (−2) — it wears down what Brand builds · Clutch: friendly (+1)
+- **Health:** Doesn't age — or ages every way at once. Ichor carries its weight.
+- **Knows:** Every way things could go, and doesn't care which.
+- **Picture:** images/flicker.jpg
+
+### Fork `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Arc, whose companion it has been since the Creation [[08 > Arc]]
+- **Where:** The great storms of the uncharted world
+- **Notable trait:** A storm serpent miles long, lightning branching under its blistered skin, riding the highest storms. It has hunted Peer since the Creation, the way Arc hunts Luxna.
+- **Drives:** To find Peer; to ride the storms; to follow Arc's will.
+- **Temper:** Bold 9 · Kind 2 · Loyal 10 · Rash 9
+- **Bonds:** Arc: devoted (+3) · Peer: hates (−3) · Rush: close (+2)
+- **Health:** Doesn't age. Ichor carries its weight; lightning feeds it.
+- **Knows:** The shape of every storm on Marrow, and that Peer is always just ahead.
+- **Picture:** images/fork.jpg
+
 ### Grask `[CANON]`
 - **Kind:** Barrens Basilisk [[09 > Barrens Basilisks]]
 - **Bound to / kept by:** Teshka the Unbent, by yoke, since 1299 AV [[08 > Teshka the Unbent]]
@@ -741,6 +825,30 @@ _A creature with a name of its own — a king's yoked dragon, a beast everyone k
 - **Health:** Thirteen years old, three metres long, and fat on goats. Never sluggish, because Cinderhaven's nights are never cold.
 - **Knows:** The smell of everyone who works the Glassworks; every warm crack on the top terrace; Teshka's step.
 - **Picture:** images/grask.jpg
+
+### Gulf `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Maw, whose companion it has been since the Creation [[08 > Maw]]
+- **Where:** The deepest trenches of the uncharted oceans
+- **Notable trait:** A throat with a fish around it: a mouth wider than its own body, ringed with teeth that glow like dead stars. Whirlpools mark where it feeds. Tidekin say something rose from the Gullet once in the Long Dark and swallowed every boat on the water; they're right [[03 > The Gullet]].
+- **Drives:** To swallow; to pull everything down; to follow Maw's will.
+- **Temper:** Bold 9 · Kind 0 · Loyal 10 · Rash 6
+- **Bonds:** Maw: devoted (+3) · Span: hostile (−2) · Fathom: friendly (+1)
+- **Health:** Doesn't age. Ichor carries its weight; it has never been full.
+- **Knows:** Everything it has swallowed, and where the deepest water is.
+- **Picture:** images/gulf.jpg
+
+### Haven `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Merci, whose companion it has been since the Creation [[08 > Merci]]
+- **Where:** The warm seas of the uncharted south
+- **Notable trait:** A whale-shaped giant two kilometres long whose back is pale new flesh smooth as birch bark, grown over with birch and cherry trees in bloom — a drifting grove. Wounded sea creatures heal in its shadow, and drowned bodies it finds are grown over with blossom.
+- **Drives:** To heal what's hurt; to forgive, even Shiver; to follow Merci's will.
+- **Temper:** Bold 4 · Kind 10 · Loyal 10 · Rash 2
+- **Bonds:** Merci: devoted (+3) · Shiver: friendly (+1), though it hurts what she heals · Fester: wary (−1)
+- **Health:** Doesn't age. Ichor carries its weight; its flesh heals almost as fast as it's cut.
+- **Knows:** Every wound in the water near it, and how to close it.
+- **Picture:** images/haven.jpg
 
 ### Hogt'eg `[CANON]`
 - **Kind:** Ashhound [[09 > Ashhounds]]
@@ -766,6 +874,90 @@ _A creature with a name of its own — a king's yoked dragon, a beast everyone k
 - **Knows:** Every road on Cinderhaven's island; Orra's step from three terraces away.
 - **Picture:** images/kida.jpg
 
+### Kith `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Kin, whose companion it has been since the Creation [[08 > Kin]]
+- **Where:** The open seas of the uncharted world
+- **Notable trait:** A mother and her calves that have never parted, each hide carrying the faces of every ancestor. Harm one, and all of them come for you.
+- **Drives:** To keep the line together; to avenge any harm; to follow Kin's will.
+- **Temper:** Bold 7 · Kind 5 · Loyal 10 · Rash 6
+- **Bonds:** Kin: devoted (+3) · Clutch: hostile (−2) · Haven: friendly (+1)
+- **Health:** Doesn't age. Ichor carries their weight; none of them has ever died.
+- **Knows:** Every face in its line, and every wrong ever done to them.
+- **Picture:** images/kith.jpg
+
+### Lode `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Strata, whose companion it has been since the Creation [[08 > Strata]]
+- **Where:** Deep in the rock beneath the uncharted continents
+- **Notable trait:** It swims through solid stone the way a whale swims through water, so slowly that one dive takes centuries. Its body is layered like rock, with fossils pressed into it. Earthquakes mark where it turns. Deepfolk stories tell of something vast that moves through the rock far below the deepest mine [[08 > Strata]].
+- **Drives:** For everything to be laid down and kept; to follow Strata's will.
+- **Temper:** Bold 3 · Kind 3 · Loyal 10 · Rash 0
+- **Bonds:** Strata: devoted (+3) · Rush: hostile (−2) · Yore: friendly (+1)
+- **Health:** Doesn't age. Ichor carries its weight through the rock.
+- **Knows:** Every layer of stone it has moved through, and what lies buried in them.
+- **Picture:** images/lode.jpg
+
+### Mute `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Hush, whose companion it has been since the Creation [[08 > Hush]]
+- **Where:** The black water of the deepest open ocean
+- **Notable trait:** A vast silent ray gliding in the dark, where sound dies. Whales stop singing when it passes. It has never been heard, and like Hush, it wants nothing.
+- **Drives:** Nothing.
+- **Temper:** Bold 3 · Kind 5 · Loyal 10 · Rash 0
+- **Bonds:** Hush: devoted (+3) · Rush: hostile (−2) · Shiver: friendly (+1)
+- **Health:** Doesn't age. Ichor carries its weight.
+- **Knows:** Silence.
+- **Picture:** images/mute.jpg
+
+### Peer `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Luxna, whose companion it has been since the Creation [[08 > Luxna]]
+- **Where:** The high air over the uncharted continents, above the clouds
+- **Notable trait:** A pale, long-bodied sky serpent covered in eyes that all look outward. Like Luxna, it has never let itself be seen: it keeps just outside sight. The only signs are white scales that fall from clear skies, and the feeling of being studied.
+- **Drives:** To see everything and never be seen; to stay ahead of Fork; to follow Luxna's will.
+- **Temper:** Bold 5 · Kind 4 · Loyal 10 · Rash 3
+- **Bonds:** Luxna: devoted (+3) · Fork: hostile (−2) — it has hunted Peer since the Creation · Span: friendly (+1)
+- **Health:** Doesn't age. Ichor carries its weight on the high winds.
+- **Knows:** Everything it has watched, which is a great deal.
+- **Picture:** images/peer.jpg
+
+### Rush `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Surge, whose companion it has been since the Creation [[08 > Surge]]
+- **Where:** Everywhere warm water runs
+- **Notable trait:** A vast streamlined beast that can't stop swimming. It drives currents and raises waves, and leaves boiling foam in its wake. Ocean currents bend around where it has been.
+- **Drives:** For nothing to stop; to race; to follow Surge's will.
+- **Temper:** Bold 8 · Kind 3 · Loyal 10 · Rash 10
+- **Bonds:** Surge: devoted (+3) · Mute: hostile (−2) · Fork: close (+2)
+- **Health:** Doesn't age. Ichor carries its weight; it has never rested.
+- **Knows:** Every current on Marrow, because it made half of them.
+- **Picture:** images/rush.jpg
+
+### Shiver `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Dread, whose companion it has been since the Creation [[08 > Dread]]
+- **Where:** The lightless trenches and cold seas far north of the Rimewater ice
+- **Notable trait:** An eel of raw, flayed flesh about a kilometre long, trailing nerve-strands that twitch with every pain in the water around it. Whales flee before it. Pale whalers who hear a held scream through the ice say the Ice-Screamer is passing below; they don't know its name.
+- **Drives:** To go where pain gathers in the deep; to be felt; to follow Dread's will.
+- **Temper:** Bold 8 · Kind 1 · Loyal 10 · Rash 5
+- **Bonds:** Dread: devoted (+3) · Haven: hostile (−2) — she heals what it hurts · Mute: friendly (+1)
+- **Health:** Doesn't age. Ichor carries its weight and slowly closes its wounds.
+- **Knows:** Every pain in the waters it passes through, and the fear it leaves behind.
+- **Picture:** images/shiver.jpg
+
+### Span `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Reach, whose companion it has been since the Creation [[08 > Reach]]
+- **Where:** The edges of the known lands, out on the far seas
+- **Notable trait:** Limbs too long to end, with joints in the wrong places, wading the far seas so tall its head is in the clouds. It walks the edges of the known lands and keeps their seas stretched with Reach [[03 > The Western Deep]]. Sailors back from the Western Deep tell of legs like towers on the horizon that never came closer.
+- **Drives:** To keep everything apart; to walk the edges; to follow Reach's will.
+- **Temper:** Bold 5 · Kind 4 · Loyal 10 · Rash 1
+- **Bonds:** Reach: devoted (+3) · Gulf: hostile (−2) · Peer: friendly (+1)
+- **Health:** Doesn't age. Ichor carries a weight no legs could.
+- **Knows:** Every distance on Marrow, and the ships that have tried to cross them.
+- **Picture:** images/span.jpg
+
 ### Tallow `[CANON]`
 - **Kind:** Sink Crawler [[09 > Sink Crawlers]]
 - **Bound to / kept by:** King Aldric Varrow III, by yoke, since his crowning in 1271 AV [[08 > Aldric Varrow III]]
@@ -777,6 +969,18 @@ _A creature with a name of its own — a king's yoked dragon, a beast everyone k
 - **Health:** About 45 years old, old for a crawler, and slowing. When its king dies it will stop eating and lie by his body, as yoked beasts do; Varrow's custom is to kill a dead king's crawler and lay its shell in his tomb [[11 > The Yokebloom]].
 - **Knows:** Every footstep in the undercroft, the king's above all. Lately his step is slower.
 - **Picture:** images/tallow.jpg
+
+### Yore `[CANON]`
+- **Kind:** Leviathan [[09 > Leviathans]]
+- **Bound to / kept by:** Ebb, whose companion it has been since the Creation [[08 > Ebb]]
+- **Where:** The slow cold currents of the uncharted oceans
+- **Notable trait:** A sea turtle the size of an island, its shell grown in rings for every year since time began and crusted with the barnacled ruins of things that sank long ago. It sometimes seems to swim backward. Near it, clocks drift.
+- **Drives:** To remember; to carry the years; to follow Ebb's will.
+- **Temper:** Bold 3 · Kind 6 · Loyal 10 · Rash 1
+- **Bonds:** Ebb: devoted (+3) · Lode: friendly (+1) · Haven: wary (−1) — she would have it forget
+- **Health:** Older than any of the others' first memories. Ichor carries its weight.
+- **Knows:** Everything that has ever happened in the seas it has crossed.
+- **Picture:** images/yore.jpg
 
 ## Historical Figures (dead or legendary)
 
@@ -844,6 +1048,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Worship:** Some people worship some of them [[06 > Worship of the Ancients]]
 - **Role in magic:** They made the ten powers, and they can grant free magic to mortals they notice — "one in a billion." [[10 > Magic from the Ancients]]
 - **What they leave behind:** Ichor, the leftover power of their making, and relics hidden in the lands [[10 > Magic]], [[11 > Relics of the Ancients]]
+- **Companions:** Each has a leviathan, made from its own ichor at the Creation and shaped by its nature, roaming the uncharted world (Hunter, 2026-12-15) [[09 > Leviathans]]. Mortals know them only as legends.
 - **Once time runs:** Each being can change the world through its own powers, in keeping with who it is — see How it can change the world under each one. Any being can grant free magic to a mortal it chooses, or make a new relic: one of a kind, made from its own nature, left wherever it likes [[11 > Relics of the Ancients]]. It can also quietly keep someone alive, or let them fall. To mortals it just looks like luck. They can also make new laws of the world and new things of every kind — peoples, sicknesses, creatures, plants, hazards, places, anything — in keeping with who they are. What a being makes starts where it puts it: if a being blesses a kingdom with a new kind of animal, that animal lives only there, until it's sold, given away, or escapes and breeds in the wild, becoming a new species wherever it settles (Hunter, 2026-12-15). Each makes what fits its nature: Brood new breeds and species, Blight new sicknesses, Merci new life and healing, Kiln new metals and fires, Undertow new things of the deep, Strata new stone, Luxna new mysteries.
 
 ### Dread `[CANON]`
@@ -860,7 +1065,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Commands fear and pain at their root. Made Pall and Tithe. Works outside physics, pays no price, and can grant free magic to the rare mortal it chooses.
 - **Goals and motivations:** To be felt. It wants every living thing to know suffering, because it believes suffering gives life its weight.
 - **Fears and weaknesses:** Being forgotten — fear with no one left to feel it is nothing. Merci's forgiveness dulls its work.
-- **Family and relationships:** No family. Bound to Merci as her opposite.
+- **Family and relationships:** No family. Bound to Merci as her opposite. Its companion is the leviathan Shiver [[08 > Shiver]].
 - **Allies:** Hush, whose silence ends every pain. Maw, which shares the fear of falling. Blight.
 - **Enemies:** Merci, who undoes its pain with forgiveness. Luxna, whose curiosity drives mortals past their fear.
 - **Backstory:** One of the creators of the world. During the Creation, Dread gave living things the ability to feel pain — the warning that keeps flesh alive.
@@ -886,7 +1091,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Love, hope, and forgiveness at their root; can lift guilt and grief. Made Quicken and Tether. Works outside physics, pays no price, and can grant free magic to the rare mortal she chooses.
 - **Goals and motivations:** For everything to be forgiven — even Dread.
 - **Fears and weaknesses:** Forgiveness can be refused. Anyone who won't let go is beyond her reach.
-- **Family and relationships:** No family. Bound to Dread as its opposite. Worked beside Kiln during the Creation.
+- **Family and relationships:** No family. Bound to Dread as its opposite. Worked beside Kiln during the Creation. Its companion is the leviathan Haven [[08 > Haven]].
 - **Allies:** Kiln, who forged the elements she brought life from. Kin.
 - **Enemies:** Dread, though she has never stopped trying to forgive it. Friction with Ebb, who remembers every wrong she asks the world to let go. Blight.
 - **Backstory:** One of the creators of the world. During the Creation, she brought life out of the elements Kiln forged.
@@ -912,7 +1117,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Like every being, it always knows what is happening. Beyond that, it knows the inside of anything it has studied — secrets, thoughts, how things work — and it can't be seen. Made Mirage and Temper. Works outside physics, pays no price, and can grant free magic to the rare mortal it chooses — most recently Sable Wren.
 - **Goals and motivations:** To know everything, and never be known.
 - **Fears and weaknesses:** Being seen. Its pride.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Peer [[08 > Peer]].
 - **Allies:** Reach, whose endless distances give it more to explore.
 - **Enemies:** Arc, whose light it has hidden from forever. Dread, whose fear stops mortals from asking questions.
 - **Backstory:** One of the creators of the world. During the Creation, Luxna gave living things wonder — the itch to find out.
@@ -937,7 +1142,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Entropy, possibility, and omnipotence. Made Hazard and Wither. Every mortal spell quietly feeds it. Works outside physics, pays no price, and can grant free magic to the rare mortal it chooses.
 - **Goals and motivations:** For every possibility to happen, eventually.
 - **Fears and weaknesses:** Certainty — a world with only one possible outcome.
-- **Family and relationships:** No family. Bound to Ebb: Ebb carries time, but time only runs forward because Vail's entropy only runs one way.
+- **Family and relationships:** No family. Bound to Ebb: Ebb carries time, but time only runs forward because Vail's entropy only runs one way. Its companion is the leviathan Flicker [[08 > Flicker]].
 - **Allies:** Ebb, whether Ebb likes it or not. Hush, whose silence trembles with Vail's possibility. Brood. Blight.
 - **Enemies:** Kiln, which builds order for Vail to wear down.
 - **Backstory:** One of the creators of the world. Believed in-world to be the first. It wasn't — and it has never corrected anyone.
@@ -962,7 +1167,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up gravity; can pull anything toward anything.
 - **Goals and motivations:** To draw everything into itself until all of it is one single point.
 - **Fears and weaknesses:** Reach, which keeps things apart. Emptiness, with nothing left to eat.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Gulf [[08 > Gulf]].
 - **Allies:** Dread. Undertow, which pulls the drowned down to it. Strata.
 - **Enemies:** Reach. Kiln, whose stars it devours.
 - **Backstory:** During the Creation, Maw gave matter weight so the world could hold together.
@@ -987,7 +1192,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up the flow of time; can stretch or skip moments.
 - **Goals and motivations:** To turn time back to before anything was lost.
 - **Fears and weaknesses:** The end of time.
-- **Family and relationships:** Bound to Vail, and grieves that entropy only lets time run forward.
+- **Family and relationships:** Bound to Vail, and grieves that entropy only lets time run forward. Its companion is the leviathan Yore [[08 > Yore]].
 - **Allies:** Hush. Kin, which also remembers. Strata, which keeps deep time. Lull.
 - **Enemies:** Merci, who asks the world to forgive and forget. Ebb can't forget anything.
 - **Backstory:** It was the first moment of the Creation.
@@ -1012,7 +1217,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up space; can stretch distances. The extra cost of casting at a distance is called "the long toll." Holds Marrow itself apart against its own weight — without Reach, a world that big would crush itself [[02 > The Size of Marrow]].
 - **Goals and motivations:** To keep everything apart so nothing is swallowed by Maw.
 - **Fears and weaknesses:** Maw pulling everything into one point.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Span [[08 > Span]].
 - **Allies:** Luxna, which loves its endless distances.
 - **Enemies:** Maw. Tether, which pulls people close.
 - **Backstory:** During the Creation, Reach made room for things to exist.
@@ -1037,7 +1242,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds atoms together; fusion.
 - **Goals and motivations:** To keep making — new elements, new stars.
 - **Fears and weaknesses:** Vail's decay. Everything Kiln builds falls apart in the end.
-- **Family and relationships:** No family. Worked beside Merci during the Creation.
+- **Family and relationships:** No family. Worked beside Merci during the Creation. Its companion is the leviathan Brand [[08 > Brand]].
 - **Allies:** Merci.
 - **Enemies:** Maw, which devours its stars. Vail, which wears down its work. Undertow.
 - **Backstory:** Worked the forge of the Creation: forged the elements by fusion, and Merci brought life out of them.
@@ -1062,7 +1267,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up charge, light, and chemistry; the spark that makes nerves fire and hearts beat.
 - **Goals and motivations:** To light everything — Luxna above all.
 - **Fears and weaknesses:** Being grounded — a stillness that drains it away.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Fork [[08 > Fork]].
 - **Allies:** Surge — together they make storms.
 - **Enemies:** Luxna, in an endless game of hide and seek.
 - **Backstory:** During the Creation, Arc gave things light and the spark that makes hearts beat.
@@ -1087,7 +1292,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up motion and heat. Made Heave.
 - **Goals and motivations:** For nothing to ever stop.
 - **Fears and weaknesses:** Hush — total stillness.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Rush [[08 > Rush]].
 - **Allies:** Arc.
 - **Enemies:** Hush. Strata, which it shakes awake.
 - **Backstory:** During the Creation, Surge set everything moving.
@@ -1112,7 +1317,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up the void and receives the souls of the dead. Made the Vigil.
 - **Goals and motivations:** None.
 - **Fears and weaknesses:** None it shows. Surge's endless motion is the closest thing to a threat.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Mute [[08 > Mute]].
 - **Allies:** Dread. Ebb. Lull.
 - **Enemies:** Surge.
 - **Backstory:** When the others built the world, they built it inside Hush.
@@ -1137,7 +1342,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up change and mutation; can make any living line change.
 - **Goals and motivations:** For nothing to stay the same shape for long.
 - **Fears and weaknesses:** Kin, which keeps bloodlines the same.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Clutch [[08 > Clutch]].
 - **Allies:** Vail. Blight.
 - **Enemies:** Kin.
 - **Backstory:** During the Creation, Brood made it possible for things to change, so life could adapt.
@@ -1162,7 +1367,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up the Dreaming; can keep a mind asleep forever.
 - **Goals and motivations:** For everything to rest.
 - **Fears and weaknesses:** Surge, which keeps things awake.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Drowse [[08 > Drowse]].
 - **Allies:** Hush. Ebb, whose memories fill dreams.
 - **Enemies:** Surge.
 - **Backstory:** It came into being when the first living thing slept.
@@ -1187,7 +1392,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up inheritance and blood-oaths; an oath sworn in blood binds the oath-taker's line.
 - **Goals and motivations:** For every line to continue and every oath to be kept.
 - **Fears and weaknesses:** Brood's changes. The death of a whole family.
-- **Family and relationships:** Everyone's family, in a way.
+- **Family and relationships:** Everyone's family, in a way. Its companion is the leviathan Kith [[08 > Kith]].
 - **Allies:** Merci. Ebb.
 - **Enemies:** Brood.
 - **Backstory:** It came into being with the first parent and child.
@@ -1212,7 +1417,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up currents and tides; can drag anything down.
 - **Goals and motivations:** To take the land back into the sea.
 - **Fears and weaknesses:** Kiln's fire, which boils it away.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Fathom [[08 > Fathom]].
 - **Allies:** Maw.
 - **Enemies:** Kiln.
 - **Backstory:** During the Creation, Undertow set the waters moving.
@@ -1237,7 +1442,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up the small life of rot and sickness.
 - **Goals and motivations:** For everything that dies to be eaten and returned.
 - **Fears and weaknesses:** Merci's healing. Cold, which slows it.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Fester [[08 > Fester]].
 - **Allies:** Vail. Dread. Brood.
 - **Enemies:** Merci.
 - **Backstory:** It came into being with the first death, to make room for new life.
@@ -1262,7 +1467,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Skills and abilities:** Holds up rock and burial.
 - **Goals and motivations:** For everything to be laid down, pressed, and kept.
 - **Fears and weaknesses:** Surge, which shakes it awake.
-- **Family and relationships:** No family.
+- **Family and relationships:** No family. Its companion is the leviathan Lode [[08 > Lode]].
 - **Allies:** Maw. Ebb.
 - **Enemies:** Surge.
 - **Backstory:** During the Creation, Strata laid down the first ground.

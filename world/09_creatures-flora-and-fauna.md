@@ -256,6 +256,20 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Connected entries:** [[09 > Rimewhales]], [[07 > The Pale Holds]]
 - **Picture:** images/icewyrms.jpg
 
+### Leviathans `[CANON]`
+- **Type:** The beings' companions, one for each being — seventeen in all (what our stories call leviathans, but not those). Not beasts anyone can tame, ride, or yoke: each answers only to its being (Hunter, 2026-12-15).
+- **Appearance and size:** Each takes its being's nature: a flayed eel for Dread, a drifting blossom grove for Merci, a storm serpent for Arc, a colossus of drowned hands for Undertow. From a few hundred metres to several kilometres long [[08 > Named Beasts]].
+- **Habitat:** The uncharted seas, skies, and deep rock of Marrow, far beyond the known lands [[02 > The Size of Marrow]]
+- **Numbers and range:** Seventeen, roaming the whole planet. None has come into the known lands within memory; Reach's endless seas lie between [[03 > The Western Deep]], and only Span walks their edges.
+- **Diet and behavior:** They need no food — ichor sustains them — though some eat what their nature asks: Gulf swallows, Fester eats the dead. Each goes where its being wills and otherwise follows its own nature.
+- **Abilities / weaknesses:** Each being made its leviathan from its own ichor at the Creation. Their bodies are soaked through with it, and ichor, which sits outside physics, carries a weight no living body could [[10 > Magic]]. They never age. They can be hurt, and heal slowly; no mortal weapon has ever been tried on one. Each carries a little of its being's nature: Mute silences, Drowse sends sleep, Flicker ages what it touches, Brand raises land.
+- **Danger level:** Beyond measure
+- **Intelligence:** As old as the world, and clever; each knows its being's will
+- **Uses (hunting, taming, materials):** None known. A shed scale or tooth would be the strongest leaving anyone ever found [[11 > Leavings]].
+- **Legends and folklore:** In the known lands they're only legends. Sailors back from the Western Deep tell of legs like towers on the horizon that never came closer. The Tidekin say something rose from the Gullet in the Long Dark. The Ashkin say the Ashward rose where a burning whale lay down to sleep. Pale whalers hear screams through the ice. No mortal knows there is one for each being.
+- **Connected entries:** [[08 > Named Beasts]], [[08 > The Ancients (group)]], [[09 > Titans]]
+- **Picture:** images/leviathans.jpg
+
 ### Lullweed `[CANON]`
 - **Type:** Plant — a herb; wild, and grown in herb gardens
 - **Appearance and size:** A soft blue-grey herb knee-high, with heavy, drooping flowers
@@ -409,6 +423,20 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Legends and folklore:** Lastlight's brokers say the stormdrakes come to watch Arc hunt.
 - **Connected entries:** [[08 > Arc]], [[04 > Lastlight]]
 - **Picture:** images/stormdrakes.jpg
+
+### Titans `[CANON]`
+- **Type:** Titan — giant wild land beasts (our stories' titans, but beasts, not gods or giants). Wild; can't be domesticated or ridden, and no one has ever tried yoke on one (Hunter, 2026-12-15).
+- **Appearance and size:** Ordinary kinds of beast grown past all reason: grazers the size of hills, stalkers taller than Greyhallow's walls, things like elk or boar or lizard fifty to several hundred metres tall. Their hides are crusted with ichor-glass, and their joints glow faintly where the bone shows.
+- **Habitat:** The uncharted continents of Marrow, around the vast fields where Seams cross [[03 > The Seams]]
+- **Numbers and range:** Unknown to mortals. In truth a few thousand across the whole planet, of dozens of kinds, each wandering slow circuits between the ichor fields that made it.
+- **Diet and behavior:** They eat what their smaller kin eat, in staggering amounts — whole forests, whole herds. Most graze; a few hunt other titans. They live for centuries and move slowly.
+- **Abilities / weaknesses:** No being made them. They're ordinary animals that grew up where Seams cross in the uncharted lands, soaked in ichor until it changed them, the way leavings are changed [[11 > Leavings]]. The ichor carries their weight, which no bone or muscle could bear. It also gives them Seamrot, which kills them in the end, slowly, over centuries [[09 > Seamrot]].
+- **Danger level:** Extreme
+- **Intelligence:** Animal
+- **Uses (hunting, taming, materials):** None known. A titan's bones would be a fortune in leavings.
+- **Legends and folklore:** The Pale clans tell of mountains that walk beyond the Rimewater. The Hollowborn say their oldest stories come from a land where the hills grazed. Ledger School scholars call them impossible, and by the sums of physics they are. Brood delights in them [[08 > Brood]].
+- **Connected entries:** [[09 > Leviathans]], [[03 > The Seams]], [[05 > Hollowborn]]
+- **Picture:** images/titans.jpg
 
 ### Vent Lizards `[CANON]`
 - **Type:** Lizard — wild; Ashkin children keep them as pets

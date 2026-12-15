@@ -27,6 +27,7 @@
 - Everything anyone knows — Ossland, the Ashward, the Drownlands, about a thousand kilometers from end to end — covers about one sixty-thousandth of its surface, and spans less than a degree of latitude. They lie about 40 degrees north of Marrow's equator. Their different climates come from height, sea currents, and the volcanoes, not latitude: a cold current out of the far north freezes the Rimewater and the high plateau of the Pale, a warm current running up the west coast makes the Drownlands hot, wet, and stormy, and the Ashward's heat is its own fire.
 - In-world, almost no one knows. In 1289 AV a Ledger scholar measured the world from noon shadows in Greyhallow and Cinderhaven, the way Eratosthenes measured Earth, and got a number so large the Lantern College refused to print it.
 - Beyond the Western Deep, the Rimewater, and the seas south of the Ashward, the world is uncharted. No one has crossed any of them: Reach keeps every sea around the known lands stretched, so their far shores never come any nearer (Hunter, 2026-12-15) [[08 > Reach]].
+- The uncharted world isn't empty. The beings' leviathans roam its seas, skies, and deep rock, and titans, wild giant beasts, roam its continents (Hunter, 2026-12-15) [[09 > Leviathans]], [[09 > Titans]].
 
 ### The Creation (fission version) `[RETIRED]`
 - Retired 2026-12-13. Hunter changed creation from nuclear fission to fusion.
@@ -80,7 +81,7 @@ _Gravity, light, death, life, healing, aging, energy, anything that differs from
 - The Ancients are not bound by these laws; the laws depend on them. `[CANON]`
 - Magic works through real-world physics and could exist in our world. `[CANON]` [[10 > Magic]]
 - Magic can't create energy from nothing; its power always comes from somewhere. `[CANON]`
-- Ichor, the beings' gifts, and the world's own size are the only things that sit outside physics. Marrow is far too big to hold itself together; Reach holds it apart against its own weight [[02 > The Size of Marrow]]. `[CANON]`
+- Ichor, the beings' gifts, and the world's own size are the only things that sit outside physics. The leviathans and titans are only as big as they are because ichor carries their weight [[09 > Leviathans]], [[09 > Titans]]. Marrow is far too big to hold itself together; Reach holds it apart against its own weight [[02 > The Size of Marrow]]. `[CANON]`
 
 ## Weather and Elemental Forces
 - Weather works as in our world. Storms come from Arc and Surge's work, though no one knows it.

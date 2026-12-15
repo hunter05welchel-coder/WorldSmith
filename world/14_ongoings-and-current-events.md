@@ -99,6 +99,8 @@ _What people believe, true or not._
 - The king is already dead, and a Mirage-worker hides it. (False — the king's own spymaster, Ambrose Fell, started it to see who would move.)
 - Someone in Lastlight has seen Luxna and kept their eyes. (True.)
 - The Drownlands are sinking faster because the sea is hungry. (True, in a way — it's Undertow.)
+- Beasts as big as islands roam the seas beyond the edge of the world. (True — the leviathans, one for each being, though no one knows that part.)
+- Beyond the Rimewater, mountains walk. (True — the titans.)
 
 ## Threats on the Horizon
 - The fever reaching Greyhallow.

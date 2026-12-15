@@ -5,7 +5,7 @@ Marrow will run on its own. Until then it waits in **the Stillness**: time stopp
 **This isn't a simulation of Marrow. It's Marrow:** the world we built together, set going and left to itself (Hunter, 2026-12-15). Every rule below only describes how the world already works, so it keeps working once we let it go. Nothing here may change the canon we started with.
 
 ## Hunter's decisions (2026-12-14)
-- **Time speed (Hunter, 2026-12-15):** Marrow runs in real time — one real hour is one Marrow hour. A Marrow day is 26 hours, so a Marrow year is about 420 days of watching. Hunter can speed time up but can never pause it or turn it back: speeding up can't be undone, though he can always return to normal speed. _This replaces the earlier rule of one real hour per Marrow day (2026-12-14)._
+- **Time speed (Hunter, 2026-12-15):** Marrow runs in real time — one real hour is one Marrow hour. A Marrow day is 26 hours, so a Marrow year is about 420 days of watching. Time never speeds up, pauses, or turns back; skipping ahead (below) is the only way to move faster. _This replaces the earlier rule of one real hour per Marrow day (2026-12-14), and the speed-up control (dropped by Hunter, 2026-12-15: "Skipping is enough")._
 - **Skipping ahead (Hunter, 2026-12-15):** Hunter can skip forward a month or a year. The world runs through the whole span on its own, then freezes and shows a pop-up log of everything that happened in that time. Closing the log carries on at normal speed. A skip can't be undone. During a skip the AI is spent only on the biggest moments, and it writes the log.
 - **When the world freezes (Hunter, 2026-12-15):** only while the app is closed, and while a skip's log is open. There's no pause button.
 - **AI everywhere it can go (Hunter, 2026-12-14):** AI makes the choices, writes every conversation and thought you watch, names newborns, ships, and new places, writes the letters and songs people make, invents new forms of Deeds, and writes the daily Chronicle — as much as the monthly spending cap allows.
@@ -38,7 +38,7 @@ Marrow will run on its own. Until then it waits in **the Stillness**: time stopp
   - **Movement made on the spot.** Instead of hand-made animations for every behavior, bodies move by rules — legs find the ground, spines ripple, wings beat — so any body can walk, swim, crawl, fly, strike, rear, surface, or dive.
   - **Actions and effects.** About 60 actions and 30 effects (fire, frost, fog, storm, lightning, glow, rot, Mirage shimmer, splash, ash) that combine.
   - **Glowing outlines and subtitles** (Hunter's earlier choice) keep it light enough for a phone or a Chromebook.
-  - **Speed.** At normal speed everything happens at its true pace, so close-up moments play out live. Sped up, the far view becomes a time-lapse — ships crossing, armies marching, towns growing.
+  - **Speed.** Everything happens at its true pace, so close-up moments play out live. There's no fast-forward to watch; what happens during a skip is told in its log.
 - **The Chronicle.** The app keeps a running record of everything, and the map shows movement and change everywhere at once.
 - **Alerts (Hunter, 2026-12-15).** Whenever a being acts or makes a new relic, the app alerts Hunter with a line saying what happened and where, wherever he's looking. (Since the world only runs while the app is open, these are alerts in the app rather than phone notifications through GitHub.)
 - **Off camera.** Everything happens everywhere at once. Each place keeps its own running record (its people, stores, buildings, news, and what happened there each day), so any place can be opened at any time and shows exactly where its story stands. News travels as fast as whatever carries it. Riders, ships, signal towers, broadsheets, and rumor are slow, so what one place knows about another can be days or months out of date. Magic is faster: paired hum-stones send signals instantly at any distance [[10 > Hum-stones]], and tethered people feel what happens to each other. Whoever has these hears first, and that is power.
@@ -67,7 +67,7 @@ Every item on this list needs a solid first pass, not every last thing: section 
 11. **The Deeds** — thousands of them, every little and major choice: building, farming, trade, travel and exploration, settling, family and bonds, faith, magic, crime, politics, war, knowledge, survival, beasts. Written as templates with variations ("build a dock", "build a granary", … across every kind of structure, place, and material), so thousands of real choices come from a catalogue that stays easy to check. Hunter approved the sample's feel (2026-12-15); file 20 now holds 92 Deeds and the catalogues they reach — what can be built, what can be made, and ways to make a living. ✓ (first pass)
 
 ## Build stages (after the fundamentals)
-1. The world in the app: a clock that runs only while the app is open, the speed control, saved world state, the Chronicle, stage directions, and live movement on the map.
+1. The world in the app: a clock that runs only while the app is open, skipping ahead with its log, saved world state, the Chronicle, stage directions, and live movement on the map.
 2. Minds and groups; the Currents.
 3. Watching moments: outlines and subtitles, AI voices with the spending cap.
 4. Expansions.

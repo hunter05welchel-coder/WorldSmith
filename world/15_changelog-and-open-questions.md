@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 01 | Hunter: "Skipping is enough." There's no speed-up; time runs at normal speed and skipping ahead is the only way to move faster. The speed-up rule is retired. |
 | 2026-12-15 | 01 | Hunter: he can skip ahead a month or a year; when the skip is done the world freezes and shows a log of everything that happened, and closing the log carries on at normal speed. The world only freezes while he's away and while a skip's log is open. |
 | 2026-12-15 | 01 | Hunter: Marrow runs in real time (one real hour is one Marrow hour), only while he's watching — when he looks away, everything stops and no one inside notices. He can speed time up but never pause it or turn it back, and can always return to normal speed. Replaces one real hour per Marrow day. |
 | 2026-12-15 | 01, 08, 09, 10 | Hunter: beings can make new laws of the world and new things of every kind — peoples, sicknesses, creatures, plants, hazards, places. A creation starts where the being puts it and spreads only the way such a thing would (a blessed kingdom's new animal stays there until it's sold, given, or escapes and goes wild as a new species). The ten powers are ten so far. |
@@ -88,6 +89,7 @@ _Claude's proposals that aren't canon yet._
 
 ## Retired Canon
 _Anything replaced or removed, kept for history._
+- 2026-12-15 — **Speeding time up**: "He can speed time up, but never pause it or turn it back; he can always return to normal speed." Replaced (Hunter): there's no speed-up; skipping ahead a month or a year is the only way to move faster.
 - 2026-12-15 — **The Stillness and time speed**: "Hunter starts time once, and it never stops or speeds up: one real hour is one Marrow day." Replaced (Hunter): real time, only while he watches; he can speed it up but never pause or turn it back.
 - 2026-12-14 — **Relics**: "Hunter designs every relic himself … There are seven." Replaced (Hunter): the seven he designed exist as the world begins, and once time runs the beings can make new ones.
 - 2026-12-14 — **Natural law**: "Ichor and the beings' gifts are the only things that sit outside physics." Replaced: the world's size sits outside physics too [[02 > The Size of Marrow]].

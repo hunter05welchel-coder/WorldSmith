@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 09 | Hunter: creatures, dragons, domesticated animals and mounts, plants, and fungi are all one section, Creatures, Flora, and Fauna, under one template. Each Type says whether it can be domesticated or ridden. A Dragons entry gathers the family. |
 | 2026-12-15 | 01, 09, 11, 08, 03 | Hunter: nothing from our world comes over unchanged; creatures use real biology plus Marrow's magic under the same laws; named creatures are characters (new 08 section, Named Beasts); dragons of every kind, unique to Marrow; big dragons fly by eating floatstone as young ones, kept lifting by their own heat. New: floatstone (11) — a natural rock that rises while hot, drifting up from the Ashward's vents (Hunter). Eleven dragon kinds (09): ashdrakes, cliff wyverns, stormdrakes, Barrens basilisks, cherry drakes, sootwings, mirewyrms, deepwyrms, icewyrms, dark drakes, Sink hydras — Brood's oldest work. |
 | 2026-12-15 | 04 | Town layouts (setup item 12): every place got Layout (where it sits, size, walls, gates, streets, where each landmark stands, building count) and Look, built from existing canon. Places grow and change once time runs. |
 | 2026-12-15 | LIVING-WORLD | Hunter: the look of people and towns up close is Arcane mixed with The Seven Deadly Sins. |

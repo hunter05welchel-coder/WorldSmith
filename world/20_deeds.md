@@ -192,7 +192,7 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - Tidekin keep fish pens in the channels.
 - **What can go wrong:** Wolves, raids, sickness, a hard winter, a long whiteout.
 - **What it changes:** Wealth, food, and how far a family can move.
-- **Connected entries:** [[09 > Domesticated Animals and Mounts]]
+- **Connected entries:** [[09 > Creatures, Flora, and Fauna]]
 
 ### Fish `[CANON]`
 - **Kind:** Food
@@ -240,7 +240,7 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - Someone picks gravecaps off an old grave and regrets it [[09 > Gravecap]].
 - **What can go wrong:** Poison, getting lost, the Choir's threads under the leaves.
 - **What it changes:** A little food, a little medicine, a little money.
-- **Connected entries:** [[09 > Plants and Fungi]]
+- **Connected entries:** [[09 > Creatures, Flora, and Fauna]]
 
 ### Bring In the Harvest `[CANON]`
 - **Kind:** Farming
@@ -1416,7 +1416,7 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - Brood sometimes adds a change nobody asked for [[08 > Brood]].
 - **What can go wrong:** Bad stock, sickness, a line that breeds wrong.
 - **What it changes:** What animals the world has, slowly.
-- **Connected entries:** [[09 > Domesticated Animals and Mounts]]
+- **Connected entries:** [[09 > Creatures, Flora, and Fauna]]
 
 ### Drive Off Pests `[CANON]`
 - **Kind:** Beasts and survival

@@ -24,8 +24,8 @@
 - **Arc's Storms** — region/feature — — — 03 — _also heard as: —_
 - **The Ash Concord** — faction — Council of forge-states — 07 — _also heard as: —_
 - **The Ash Season** — region/feature — — — 03 — _also heard as: —_
-- **Ashdrakes** — creature/plant — Dragon — the great fire-breathing fliers of the Ashward (what our stories call a dragon, but not that dragon) — 09 — _also heard as: —_
-- **Ashhounds** — creature/plant — Wild dog — 09 — _also heard as: —_
+- **Ashdrakes** — creature/plant — Dragon — the great fire-breathing fliers of the Ashward (what our stories call a dragon, but not that… — 09 — _also heard as: —_
+- **Ashhounds** — creature/plant — Wild dog — tamed ones guard Ashkin homes; yoked ones are ridden by the Concord's war-queens — 09 — _also heard as: —_
 - **Ashkin** — people — Human lineage adapted to the volcanic south — 05 — _also heard as: —_
 - **Ashkin Culture** — culture/religion/language — The Ashkin of the Ashward — 06 — _also heard as: —_
 - **Ashsteel** — item/material — Dark steel smelted with volcanic minerals; strong and slow to rust — 11 — _also heard as: —_
@@ -44,8 +44,8 @@
 - **Bertram Aske** — person/being — Lord Chancellor of Varrow and head of the royal council, 74. If the crown has no living child, the… — 08 — _also heard as: —_
 - **The Black Tongue** — item/material — Relic — a living liquid — 11 — _also heard as: —_
 - **Blight** — person/being — Being of sickness and small life; holds up the tiny living things — germs, molds, and rot — that break the… — 08 — _also heard as: —_
-- **Blindfish** — creature/plant — Cave fish — 09 — _also heard as: —_
-- **Bloodbirch** — creature/plant — White birch that bleeds red sap when cut — 09 — _also heard as: —_
+- **Blindfish** — creature/plant — Cave fish — wild — 09 — _also heard as: —_
+- **Bloodbirch** — creature/plant — Plant — a birch tree; wild, and planted around the woodcutters' villages for its sap — 09 — _also heard as: —_
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
 - **The Blossom Sisters** — faction — Healing order of Merci — 07 — _also heard as: —_
 - **The Broker Row Price Board** — term — Public notice, painted, with prices chalked fresh each morning — 19 — _also heard as: —_
@@ -53,18 +53,18 @@
 - **Brood** — person/being — Being of birth, change, and mutation; holds up the slow change of one thing into another — the force by… — 08 — _also heard as: —_
 
 ## C
-- **Cherry Drakes** — creature/plant — Dragon — tiny, four-legged, and winged (our stories' little fairy dragons, but real animals) — 09 — _also heard as: —_
+- **Cherry Drakes** — creature/plant — Dragon — tiny, four-legged, and winged (our stories' little fairy dragons, but real animals). Wild; kept… — 09 — _also heard as: —_
 - **The Choir** — faction — Mycel networks acting together — 07 — _also heard as: —_
-- **Choir-walkers** — creature/plant — Corpses moved by the Mycel — 09 — _also heard as: —_
+- **Choir-walkers** — creature/plant — Corpses moved by the Mycel — can't be domesticated or ridden — 09 — _also heard as: —_
 - **The Chosen of Lastlight** — situation — Word is spreading that a Hollowborn guide in Lastlight was chosen by a being — 14 — _also heard as: —_
 - **Cinderhaven** — place — City; capital of the Ash Concord — 04 — _also heard as: —_
-- **Cliff Wyverns** — creature/plant — Dragon — a two-legged flier (our stories' wyvern, but lighter, and it has no fire) — 09 — _also heard as: —_
+- **Cliff Wyverns** — creature/plant — Dragon — a two-legged flier (our stories' wyvern, but lighter, and it has no fire). Wild; can be tamed… — 09 — _also heard as: —_
 - **The Coast Road** — region/feature — Road — 03 — _also heard as: —_
 - **The Cold Law** — event/era — 1135 AV — 12 — _also heard as: —_
 - **The Cold Rites** — culture/religion/language — Almost everyone in realms that signed the Cold Accord — 06 — _also heard as: —_
 - **The Coldbox** — power/magic/invention — A tempered box that pulls heat out of whatever is inside it — food, medicine, or a corpse — 10 — _also heard as: —_
 - **Coldcall** — power/magic/invention — Pulls the heat out of a body or object until it frosts over. The Wardens' standard way of making a corpse… — 10 — _also heard as: —_
-- **Coldcrows** — creature/plant — Bird — 09 — _also heard as: —_
+- **Coldcrows** — creature/plant — Bird — wild; can be tamed like any crow — 09 — _also heard as: —_
 - **The Coldhouse** — place — Fortress — 04 — _also heard as: —_
 - **Concord Law** — government — — — 13 — _also heard as: —_
 - **Corin Kessel** — person/being — Heir of House Kessel and owner of most of Varrow's engine foundries; wants the throne — 08 — _also heard as: —_
@@ -74,17 +74,18 @@
 
 ## D
 - **Dace Mallory** — person/being — Chair of the Relic Brokers' board, and the only founding member still alive  — 08 — _also heard as: —_
-- **Dark Drakes** — creature/plant — Dragon — a blind cave dragon (our stories' cave wyrms, but it hunts by sound) — 09 — _also heard as: —_
+- **Dark Drakes** — creature/plant — Dragon — a blind cave dragon (our stories' cave wyrms, but it hunts by sound). Wild; can't be domesticated… — 09 — _also heard as: —_
 - **The Debt Roll** — power/magic/invention — Makes one unlikely thing happen right now — a missed shot, a held rope — 10 — _also heard as: —_
 - **The Deep Clans** — faction — Underground clan alliance — 07 — _also heard as: —_
 - **The Deep Roads** — region/feature — Tunnel network — 03 — _also heard as: —_
 - **Deepcant** — culture/religion/language — The Deepfolk — 06 — _also heard as: —_
 - **Deepfolk** — people — Human lineage adapted to life underground — 05 — _also heard as: —_
 - **Deepfolk Culture** — culture/religion/language — The Deepfolk of the Spine and the Sink — 06 — _also heard as: —_
-- **Deepwyrms** — creature/plant — Dragon — a great sea serpent (our stories' sea serpent, but the size of a real animal) — 09 — _also heard as: —_
+- **Deepwyrms** — creature/plant — Dragon — a great sea serpent (our stories' sea serpent, but the size of a real animal). Wild; can't be… — 09 — _also heard as: —_
 - **The Dicecasters** — faction — Wandering followers of Vail — 07 — _also heard as: —_
 - **The Digger's Last Pages** — term — Journal pages — 19 — _also heard as: —_
 - **Discovery and Invention** — power/magic/invention — — — 10 — _also heard as: —_
+- **Dragons** — creature/plant — A family of creatures, every kind cousin to every other — Brood's oldest work . All are wild; a few can be… — 09 — _also heard as: —_
 - **The Draw** — concept — what people call magic in-world — 10 — _also heard as: —_
 - **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_
 - **The Dreaming** — realm/concept — Where minds go when bodies sleep; held up by Lull — 02 — _also heard as: —_
@@ -97,7 +98,7 @@
 - **Edric Pike** — person/being — The royal reeve of Vellmouth, 52 — 08 — _also heard as: —_
 - **The Eldest Still** — person/being — Head of the Quiet — whoever has gone deepest into the Vigil and come back. The current one gave up her… — 08 — _also heard as: —_
 - **The Ember Answer** — term — Pamphlet, printed with no name on it — 19 — _also heard as: —_
-- **Ember Moss** — creature/plant — Orange moss that feels warm to the touch — 09 — _also heard as: —_
+- **Ember Moss** — creature/plant — Moss — wild; gathered by the Ashkin — 09 — _also heard as: —_
 - **The Engine Age** — event/era — The Thace Engine, the Engine Race, the Lastlight relic rush, the Greywater Fever — 12 — _also heard as: —_
 - **The Engine Race** — situation — Varrow and the Ash Concord are racing to build more engines and to buy up all the stillglass — 14 — _also heard as: —_
 
@@ -115,9 +116,9 @@
 - **The Gallows Field** — place — Battlefield shrine — 04 — _also heard as: —_
 - **Garrick Hale** — person/being — Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn  — 08 — _also heard as: —_
 - **Grafting** — power/magic/invention — Regrows lost flesh — even a finger — by growing it out of the patient's own body — 10 — _also heard as: —_
-- **Gravecap** — creature/plant — Pale grey mushrooms that grow on corpses — 09 — _also heard as: —_
+- **Gravecap** — creature/plant — Fungus — a mushroom; wild, and impossible to grow on purpose — 09 — _also heard as: —_
 - **Grey Plover** — person/being — Eldest of a Hollowborn family that camps at the edge of the Warm Barrens, 41 — old for a Hollowborn — 08 — _also heard as: —_
-- **Greybacks** — creature/plant — Draft oxen — 09 — _also heard as: —_
+- **Greybacks** — creature/plant — Draft oxen — domesticated; they pull plows and carts and aren't ridden — 09 — _also heard as: —_
 - **Greyhallow** — place — Capital city — 04 — _also heard as: —_
 - **Greyroot** — region/feature — North-central Ossland, between the Heartlands and the Pale — 03 — _also heard as: —_
 - **Greywater Fever** — creature/plant — A fever spread through standing water. The skin goes grey, the lungs fill, and the sick cough up grey froth — 09 — _also heard as: —_
@@ -147,10 +148,10 @@
 - **Hush** — person/being — Being of silence, emptiness, and peace; holds up the void — the empty space between everything, which is… — 08 — _also heard as: —_
 - **Husk** — creature — a body raised by Pall — 09 — _also heard as: —_
 - **Husk-lung** — creature/plant — A cough caught from breathing the dust of things decayed by Wither; the lungs slowly rot — 09 — _also heard as: —_
-- **Husks** — creature/plant — Raised dead — 09 — _also heard as: —_
+- **Husks** — creature/plant — Raised dead — can't be domesticated or ridden; they obey only whoever raised them — 09 — _also heard as: —_
 
 ## I
-- **Icewyrms** — creature/plant — Dragon — a sea-going dragon of the ice (our stories' frost dragons, but closer to a seal with a dragon's body) — 09 — _also heard as: —_
+- **Icewyrms** — creature/plant — Dragon — a sea-going dragon of the ice (our stories' frost dragons, but closer to a seal with a dragon's… — 09 — _also heard as: —_
 - **Ichor** — realm/concept — The leftover power of the beings' making. Like the beings, it sits outside physics — the only substance in… — 02 — _also heard as: Icor, Iker_
 - **Ilse Harrow** — person/being — This winter's captain at Rimegate, 34, holding the gate with half a garrison — 08 — _also heard as: —_
 - **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
@@ -174,7 +175,7 @@
 - **Lira Shoal** — person/being — A raiser of the Warm Hand, 29 — 08 — _also heard as: —_
 - **The Long Dark** — event/era — The first peoples, the first worship, the Tidekin and Ashkin finding their homes — 12 — _also heard as: —_
 - **Lull** — person/being — Being of sleep and dreams; holds up the Dreaming, where minds go when bodies sleep, and the reason every… — 08 — _also heard as: Lol_
-- **Lullweed** — creature/plant — A soft blue-grey herb with heavy, drooping flowers — 09 — _also heard as: —_
+- **Lullweed** — creature/plant — Plant — a herb; wild, and grown in herb gardens — 09 — _also heard as: —_
 - **Luxna** — person/being — Being of curiosity, pride, and wonder — 08 — _also heard as: Lux na, Luxnah_
 - **Lys Merrow** — person/being — The king's physician, 49 — 08 — _also heard as: —_
 
@@ -187,7 +188,7 @@
 - **Maw** — person/being — Being of weight, falling, and hunger; holds up gravity — the pull of every piece of matter on every other — 08 — _also heard as: —_
 - **Merci** — person/being — Being of forgiveness, love, and hope — 08 — _also heard as: Mercy_
 - **Mirage** — power/magic/invention — Works on perception: illusions, turning unseen, false sounds and feelings — and seeing through other… — 10 — _also heard as: —_
-- **Mirewyrms** — creature/plant — Dragon — a two-legged swamp serpent (our stories' lindworm, but it lives like a crocodile) — 09 — _also heard as: —_
+- **Mirewyrms** — creature/plant — Dragon — a two-legged swamp serpent (our stories' lindworm, but it lives like a crocodile). Wild; can't be… — 09 — _also heard as: —_
 - **Mirren Cole** — person/being — The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk… — 08 — _also heard as: —_
 - **Mother Cindral** — person/being — Leader of the Warm Hand — 08 — _also heard as: —_
 - **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
@@ -209,10 +210,10 @@
 ## P
 - **The Pale** — region/feature — The far north of Ossland — 03 — _also heard as: —_
 - **Pale Culture** — culture/religion/language — The clans of the Pale — 06 — _also heard as: —_
-- **Pale Elk** — creature/plant — Mount and herd animal — 09 — _also heard as: —_
+- **Pale Elk** — creature/plant — Elk — domesticated; ridden and herded — 09 — _also heard as: —_
 - **The Pale Holds** — faction — Clan confederation — 07 — _also heard as: —_
 - **Pale Law** — government — — — 13 — _also heard as: —_
-- **Pale Lichen** — creature/plant — A grey-green crust on rock and wind-scoured ground — 09 — _also heard as: —_
+- **Pale Lichen** — creature/plant — Lichen — wild — 09 — _also heard as: —_
 - **The Pale Whiteouts** — region/feature — — — 03 — _also heard as: —_
 - **Pall** — power/magic/invention — Necromancy. Raises and drives the dead, binds remains together, and draws the last strength out of the dying — 10 — _also heard as: —_
 - **The Pass Storms** — region/feature — — — 03 — _also heard as: —_
@@ -233,7 +234,7 @@
 - **The Rime Wall** — region/feature — Ridge — 03 — _also heard as: —_
 - **Rimegate** — place — Border fort — 04 — _also heard as: —_
 - **The Rimewater** — region/feature — Frozen sea — 03 — _also heard as: —_
-- **Rimewhales** — creature/plant — Whale — 09 — _also heard as: —_
+- **Rimewhales** — creature/plant — Whale — wild; can't be tamed or ridden — 09 — _also heard as: —_
 - **Rowan Lamplighter** — person/being — A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern… — 08 — _also heard as: —_
 - **Ruk the Hollow-Eyed** — person/being — A forge-master of the Ash Concord, 51, and the loudest voice for war with Varrow — 08 — _also heard as: —_
 
@@ -242,9 +243,9 @@
 - **The Salt Run** — region/feature — Sea route — 03 — _also heard as: —_
 - **Saltmere** — place — City on stilts; seat of the Tide Courts — 04 — _also heard as: —_
 - **The Saltmere Flood** — event/era — The Widow's Night, 1009 AV — 12 — _also heard as: —_
-- **Saltreed** — creature/plant — Tall grey-green reeds with salty stems — 09 — _also heard as: —_
+- **Saltreed** — creature/plant — Reed — wild, and farmed in the Drownlands' marshes — 09 — _also heard as: —_
 - **The Scorch Line** — region/feature — Landmark — 03 — _also heard as: —_
-- **Seam Moths** — creature/plant — Insect — 09 — _also heard as: —_
+- **Seam Moths** — creature/plant — Insect — wild — 09 — _also heard as: —_
 - **Seamrot** — creature/plant — Sickness from too long near ichor or the Hot Wells: hair falls out, gums bleed, and the skin blisters and… — 09 — _also heard as: —_
 - **The Seams** — region/feature — Lines of ichor — 03 — _also heard as: —_
 - **Seamstone** — item/material — Rock soaked in ichor; faintly warm, and it hums when a relic is near — 11 — _also heard as: —_
@@ -253,20 +254,20 @@
 - **The Shrine of Five Seats** — place — Ruined shrine — 04 — _also heard as: —_
 - **The Silent Stair** — place — Monastery — 04 — _also heard as: —_
 - **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_
-- **Sink Crawlers** — creature/plant — Giant cave arthropod — 09 — _also heard as: —_
+- **Sink Crawlers** — creature/plant — Giant cave arthropod — wild; can be tamed only with yoke — 09 — _also heard as: —_
 - **The Sink Fogs** — region/feature — — — 03 — _also heard as: —_
-- **Sink Hydras** — creature/plant — Dragon — a many-headed serpent (our stories' hydra, but its heads come from the Seams) — 09 — _also heard as: —_
+- **Sink Hydras** — creature/plant — Dragon — a many-headed serpent (our stories' hydra, but its heads come from the Seams). Wild; can't be… — 09 — _also heard as: —_
 - **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
 - **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
 - **The Skill Ladder in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
-- **Sootwings** — creature/plant — Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither) — 09 — _also heard as: —_
+- **Sootwings** — creature/plant — Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither). Wild;… — 09 — _also heard as: —_
 - **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
 - **Spore-speech** — culture/religion/language — The Mycel — 06 — _also heard as: —_
 - **The Spring Floods** — region/feature — — — 03 — _also heard as: —_
 - **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_
 - **Stillglass** — item/material — A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if… — 11 — _also heard as: —_
 - **Stillglass and Engines in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
-- **Stormdrakes** — creature/plant — Dragon — a legless, four-winged sky serpent (our stories' winged serpents and long sky dragons, but neither) — 09 — _also heard as: —_
+- **Stormdrakes** — creature/plant — Dragon — a legless, four-winged sky serpent (our stories' winged serpents and long sky dragons, but… — 09 — _also heard as: —_
 - **Strata** — person/being — Being of stone, burial, and deep time; holds up the slow making of rock — layer on layer, pressure turning… — 08 — _also heard as: Strada_
 - **Sunken Varrow** — place — Swallowed city — 04 — _also heard as: —_
 - **Surge** — person/being — Being of motion, heat, and restlessness; holds up motion — and heat, which is the motion of the tiniest… — 08 — _also heard as: —_
@@ -305,12 +306,12 @@
 - **The Vell** — region/feature — River — 03 — _also heard as: —_
 - **The Vell Barges** — region/feature — River route — 03 — _also heard as: —_
 - **Vellmouth** — place — Port town — 04 — _also heard as: —_
-- **Vent Lizards** — creature/plant — Lizard — 09 — _also heard as: —_
+- **Vent Lizards** — creature/plant — Lizard — wild; Ashkin children keep them as pets — 09 — _also heard as: —_
 - **Vessa Thorne** — person/being — Guild-Mistress of the Tithers' Guild, called the Scarred Mother. She moves the king's heart pain into… — 08 — _also heard as: —_
 - **Vigil** — power/magic/invention — Quiets the self until it nearly merges with everything. Gives glimpses of possible futures and far places,… — 10 — _also heard as: —_
 
 ## W
-- **Wailers** — creature/plant — Ambush fish — 09 — _also heard as: —_
+- **Wailers** — creature/plant — Ambush fish — wild; can't be tamed or ridden — 09 — _also heard as: —_
 - **The War of Ash** — event/era — 1104 – 1131 AV — 12 — _also heard as: —_
 - **The Ward Ledger of Saltmere** — term — Hospital record — 19 — _also heard as: —_
 - **Warden's Hook** — item/material — Polearm — 11 — _also heard as: —_
@@ -325,7 +326,7 @@
 - **What a Body Can Pay** — power/magic/invention — — — 10 — _also heard as: —_
 - **What Common Casts Cost** — power/magic/invention — — — 10 — _also heard as: —_
 - **Who Casts** — power/magic/invention — — — 10 — _also heard as: —_
-- **Widow's Lace** — creature/plant — A small white marsh flower that opens only when the Widow's Tide floods the flats at night — 09 — _also heard as: —_
+- **Widow's Lace** — creature/plant — Flower — wild; it can't be grown — 09 — _also heard as: —_
 - **The Widow's Tides** — region/feature — Tidal event — 03 — _also heard as: —_
 - **Wither** — power/magic/invention — Speeds decay: rusts metal, rots flesh, crumbles stone, spoils food, ages anything it touches — 10 — _also heard as: —_
 - **Worship of the Ancients** — culture/religion/language — Some people; not everyone worships. Dread's followers are soldiers, executioners, and the chronically ill;… — 06 — _also heard as: —_

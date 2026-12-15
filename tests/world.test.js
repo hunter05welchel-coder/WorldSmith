@@ -24,7 +24,7 @@ ok(W.templateLabels(W.templatesFor(f10, f10.sections.find(s => /Ten Powers/.test
 const f06 = files.find(f => f.num === '06');
 ok(W.templatesFor(f06, f06.sections.find(s => s.title === 'Languages'))[0].name === '[Language Name]', 'languages get the language template');
 const f09 = files.find(f => f.num === '09');
-ok(W.templatesFor(f09, f09.sections.find(s => /Plants/.test(s.title)))[0].name === '[Plant Name]', 'plants get the plant template');
+ok(W.templatesFor(f09, f09.sections.find(s => s.title === 'Creatures, Flora, and Fauna'))[0].name === '[Name]', 'every living thing gets the one living-things template');
 const f04 = files.find(f => f.num === '04');
 ok(W.autofill(files, f04, { Type: '' }, Math.random, 'Cities and Towns').Type === 'City', 'type follows the section');
 
@@ -108,8 +108,8 @@ ok(pgm.section.title === 'Major Characters' && W.field(pgm, 'Where') === 'The Dr
 ok(W.entries(W.parse(f08.path, mv)).length === W.entries(f08).length, 'move loses nothing');
 const cut = W.removeEntry(t08, f08.path, 'Pell Grubb');
 const t09 = files.find(f => f.num === '09').lines.join('\n');
-const pasted = W.applyOp(t09, { type: 'paste', path: 'world/09_x.md', section: 'Creatures and Monsters', block: cut.block });
-ok(W.entries(W.parse('world/09_x.md', pasted)).find(e => e.name === 'Pell Grubb').section.title === 'Creatures and Monsters', 'paste into another file');
+const pasted = W.applyOp(t09, { type: 'paste', path: 'world/09_x.md', section: 'Creatures, Flora, and Fauna', block: cut.block });
+ok(W.entries(W.parse('world/09_x.md', pasted)).find(e => e.name === 'Pell Grubb').section.title === 'Creatures, Flora, and Fauna', 'paste into another file');
 ok(!W.entries(W.parse(f08.path, cut.text)).some(e => e.name === 'Pell Grubb') && W.entries(W.parse(f08.path, cut.text)).length === W.entries(f08).length - 1, 'cut removes only that entry');
 ok(W.relink('a [[08 > Pell Grubb]] b', '08', 'Pell Grubb', 'Pell Grubb', '09') === 'a [[09 > Pell Grubb]] b', 'links follow a moved entry');
 

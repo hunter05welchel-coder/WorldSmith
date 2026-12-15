@@ -31,6 +31,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** Oil glands are fire for war; pyrite jaw-plates are prized by Ashkin smiths; a drake's stone-crop is full of polished floatstone. A yoked ashdrake would be the greatest beast any crown could hold [[11 > The Yokebloom]].
 - **Legends and folklore:** The Ashkin say the drakes are Kiln's first fire, set to guard the forge of the world, and that killing one without cause brings a flawed year to every forge.
 - **Connected entries:** [[05 > Ashkin]], [[09 > Vent Lizards]], [[11 > Floatstone]], [[08 > Kiln]]
+- **Picture:** images/ashdrakes.jpg
 
 ### Ashhounds `[CANON]`
 - **Type:** Wild dog — tamed ones guard Ashkin homes; yoked ones are ridden by the Concord's war-queens
@@ -58,6 +59,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** The venom sells quietly in Lastlight. The Hollowborn use the hides for water bags.
 - **Legends and folklore:** Everyone in Varrow knows a basilisk's look turns you to stone. It doesn't; the spit does, slowly. Exiles sent to the Barrens fear them more than the heat.
 - **Connected entries:** [[05 > Hollowborn]], [[04 > The Hot Wells]]
+- **Picture:** images/barrens-basilisks.jpg
 
 ### Blindfish `[CANON]`
 - **Type:** Cave fish — wild
@@ -99,6 +101,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** Nobles keep them in gilded cages; woodcutters catch them on the side. Yoking one is a famous noble's folly.
 - **Legends and folklore:** The Blossom Sisters say Merci's blossoms grew wings. Cherry drakes gather at the Weeping Grove whenever it blooms out of season.
 - **Connected entries:** [[04 > The Weeping Grove]], [[08 > Merci]]
+- **Picture:** images/cherry-drakes.jpg
 
 ### Choir-walkers `[CANON]`
 - **Type:** Corpses moved by the Mycel — can't be domesticated or ridden
@@ -126,6 +129,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** Quills, oil, and eggs, which hunters risk their necks for. A yoked wyvern can carry a light rider on short flights downhill.
 - **Legends and folklore:** Varric shepherds say a wyvern's shadow sours milk. The Quiet leave scraps on the Sitting Ledge, and the wyverns come.
 - **Connected entries:** [[04 > The Silent Stair]], [[09 > Pale Elk]]
+- **Picture:** images/cliff-wyverns.jpg
 
 ### Coldcrows `[CANON]`
 - **Type:** Bird — wild; can be tamed like any crow
@@ -153,6 +157,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** None worth the risk.
 - **Legends and folklore:** The Deepfolk say their own clicks were learned from the dark drakes, and that a double click meant "dark drake" before it meant "danger" [[21 > Deepcant Grammar]]. Some say the cave under Karrow Deep is full of them.
 - **Connected entries:** [[05 > Deepfolk]], [[04 > Karrow Deep]], [[09 > Blindfish]]
+- **Picture:** images/dark-drakes.jpg
 
 ### Deepwyrms `[CANON]`
 - **Type:** Dragon — a great sea serpent (our stories' sea serpent, but the size of a real animal). Wild; can't be tamed or ridden.
@@ -166,6 +171,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** A stranded deepwyrm is a fortune in oil and crest-silk.
 - **Legends and folklore:** Sailors on the Hollow Sea Lane say a deepwyrm surfacing means the Gullet is hungry; Ashkin captains throw a hammer overboard for luck.
 - **Connected entries:** [[08 > Undertow]], [[03 > The Hollow Sea Lane]]
+- **Picture:** images/deepwyrms.jpg
 
 ### Dragons `[CANON]`
 - **Type:** A family of creatures, every kind cousin to every other — Brood's oldest work [[08 > Brood]]. All are wild; a few can be tamed with yoke and ridden.
@@ -248,6 +254,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** Fat for oil and hides for boots; Pale hunters take a few each year.
 - **Legends and folklore:** Pale clans say an icewyrm under the ice can hear your heartbeat through it.
 - **Connected entries:** [[09 > Rimewhales]], [[07 > The Pale Holds]]
+- **Picture:** images/icewyrms.jpg
 
 ### Lullweed `[CANON]`
 - **Type:** Plant — a herb; wild, and grown in herb gardens
@@ -275,6 +282,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** Hides for boots and boat covers; teeth worn as charms by divers.
 - **Legends and folklore:** Some Tidekin say mirewyrms are the Pull's hands, and throw their offerings where one is lying.
 - **Connected entries:** [[05 > Tidekin]], [[08 > Undertow]]
+- **Picture:** images/mirewyrms.jpg
 
 ### Pale Elk `[CANON]`
 - **Type:** Elk — domesticated; ridden and herded
@@ -372,6 +380,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** Brokers pay for a head as proof of a kill; the Fallen Man in Lastlight has three over the bar.
 - **Legends and folklore:** Lastlight says every relic in the Sink has a hydra sleeping on it. Some do.
 - **Connected entries:** [[09 > Seamrot]], [[04 > Lastlight]], [[03 > The Seams]]
+- **Picture:** images/sink-hydras.jpg
 
 ### Sootwings `[CANON]`
 - **Type:** Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither). Wild; can't be domesticated.
@@ -385,6 +394,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** Ashkin smiths say a sootwing in your chimney means a good forge. Greyhallow's foundry masters pay boys to poison them.
 - **Legends and folklore:** The Ashkin say sootwings are ashdrakes that stayed small to live near people.
 - **Connected entries:** [[09 > Ashdrakes]]
+- **Picture:** images/sootwings.jpg
 
 ### Stormdrakes `[CANON]`
 - **Type:** Dragon — a legless, four-winged sky serpent (our stories' winged serpents and long sky dragons, but neither). Wild; can't be tamed or ridden — they almost never land.
@@ -398,6 +408,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** Scales from a lightning-struck stormdrake still hold a charge, and the Lantern College pays well for them.
 - **Legends and folklore:** Lastlight's brokers say the stormdrakes come to watch Arc hunt.
 - **Connected entries:** [[08 > Arc]], [[04 > Lastlight]]
+- **Picture:** images/stormdrakes.jpg
 
 ### Vent Lizards `[CANON]`
 - **Type:** Lizard — wild; Ashkin children keep them as pets

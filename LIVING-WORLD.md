@@ -55,7 +55,7 @@ Every item on this list needs a solid first pass, not every last thing: section 
 8. **The beings once time runs** — what they notice, when they grant gifts, how rarely they act.
 9. **The edges** — what holds the far seas closed until an expansion opens them. ✓ (Reach stretches every sea around the known lands)
 10. **Laws and customs** — the rules that bend people's choices.
-11. **The Deeds** — thousands of them, every little and major choice: building, farming, trade, travel and exploration, settling, family and bonds, faith, magic, crime, politics, war, knowledge, survival, beasts. Written as templates with variations ("build a dock", "build a granary", … across every kind of structure, place, and material), so thousands of real choices come from a catalogue that stays easy to check.
+11. **The Deeds** — thousands of them, every little and major choice: building, farming, trade, travel and exploration, settling, family and bonds, faith, magic, crime, politics, war, knowledge, survival, beasts. Written as templates with variations ("build a dock", "build a granary", … across every kind of structure, place, and material), so thousands of real choices come from a catalogue that stays easy to check. A first sample of 27 is in world file 20 for Hunter to check (2026-12-15).
 
 ## Build stages (after the fundamentals)
 1. Clock, heartbeat, saved world state, the Chronicle, and movement on the map.

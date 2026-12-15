@@ -19,7 +19,7 @@ norm = lambda n: n[4:] if n.lower().startswith("the ") else n
 entries = []
 for f in sorted(glob.glob(os.path.join(root,"[0-9][0-9]_*.md"))):
     num = os.path.basename(f)[:2]
-    if num in ("01","15","16"): continue
+    if num in ("01","15","16","20"): continue
     lines = open(f).read().split("\n")
     for i,l in enumerate(lines):
         m = re.match(r"^#{3,4} (.+?) `\[(\w+)\]`", l)

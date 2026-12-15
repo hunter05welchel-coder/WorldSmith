@@ -19,14 +19,14 @@
 ### Relics of the Ancients (working title) `[CANON]`
 - **Type:** Ungodly tools and special relics from the gods
 - **Appearance:** Each one is different.
-- **Powers / properties:** Every relic is one of a kind and does its own unique thing. There are no general relic types. All are soaked in ichor, the beings' leftover power. Only seven exist. Everything else dug out of the Seams is a leaving [[11 > Leavings]], though diggers and brokers call those relics too.
+- **Powers / properties:** Every relic is one of a kind and does its own unique thing. There are no general relic types. All are soaked in ichor, the beings' leftover power. Seven exist as the world begins; once time runs, a being may make another. Everything else dug out of the Seams is a leaving [[11 > Leavings]], though diggers and brokers call those relics too.
 - **Creator and origin:** The beings [[08 > The Ancients]]
 - **History of owners:** Each relic has its own.
 - **Current location / holder:** Found within the lands, usually where Seams cross — the Sink and the Warm Barrens most of all
 - **Weaknesses / curses / costs:** Each relic has its own.
 - **Legends about it:** Every digger has a story about the "relic" that took their friend — almost always a leaving.
 - **Connected entries:** [[03 > The Seams]], [[07 > Relic Brokers of Lastlight]]
-- **How they're made in this project:** Hunter designs each relic himself — he gives the overview, and Claude fills in the detail.
+- **How they're made in this project:** Hunter designed the seven himself — he gave the overview, and Claude filled in the detail. Once time runs, the beings make any new ones, each one of a kind and true to its maker's nature (Hunter, 2026-12-14).
 - **The seven relics:** 1 [[11 > The Bare Crown]] · 2 [[11 > Vail's Tooth]] · 3 [[11 > The Starheart]] · 4 [[11 > The Yokebloom]] · 5 [[11 > The Black Tongue]] · 6 [[11 > The Heartstone Key]] · 7 [[11 > The Unfallen]]
 
 ## The Seven Relics
@@ -218,7 +218,7 @@ _Entry template:_
 - **Properties:** Anything soaked in ichor so deeply it has changed — black ichor-glass, warm crystal, fused metal, the bones of things that lived before people. No being made them on purpose; they're the spatter of the Creation, not relics. They share ichor's traits and nothing more: they stay warm without fuel, clocks drift near them, some hum, and held against the skin they bring on Seamrot within days. The rare pairs of crystal that ring together at any distance are hum-stones [[10 > Hum-stones]].
 - **Where found:** Wherever Seams cross — the Sink's walls, the Warm Barrens, around the Hot Wells
 - **Uses:** Hand-warmers and curiosities for the rich, finders for diggers, study at the Lantern College, and hum-stones for signals
-- **Rarity and value:** Common along the new Seam in the Sink. Small ones sell for a few crowns; hum-stone crystal sells for a fortune. Diggers and brokers call them all relics. Only seven true relics exist [[11 > Relics of the Ancients]].
+- **Rarity and value:** Common along the new Seam in the Sink. Small ones sell for a few crowns; hum-stone crystal sells for a fortune. Diggers and brokers call them all relics. Only seven true relics exist so far [[11 > Relics of the Ancients]].
 
 ### Bloodbirch Wood `[CANON]`
 - **Properties:** Holds a tempering better than other woods

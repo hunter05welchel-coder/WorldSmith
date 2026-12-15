@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-14 | 08, 01, 11 | Minds for every living named person: drives, temper (seven traits, 1 to 10), bonds, magic, health, means, and what they know. Each being got what moves it to act and how it can change the world. Hunter: the beings change the world through their own powers, and can make new relics once time runs. Ordinary people who do something big become full minds. New hidden truths: the Mirage crew on the fourth shelf is Dace Mallory's, and Mirren Cole pointed the wrong way on purpose. |
 | 2026-12-14 | 01, 08 | The beings (Hunter): each knows what and who it is and its place in the world, always knows what is happening, and acts only when it decides to, however it decides. Luxna's knowing made the deeper kind (C12). |
 | 2026-12-14 | 03, 02, 07, 13, 14 | World fundamentals, part two: every region's year of weather, and eleven weather patterns (the Spring Floods, the Pass Storms, the Sink Fogs, the Pale Whiteouts, the Rime Freeze, the Drownland Storm Season, the Ash Season, the Hollow Sea Gales, the Barrens Cloudbursts, Bad Years, Arc's Storms). Every faction given numbers (people, fighters, ships, money, debts) and a standing toward the others on a scale from at war (−3) to sworn (+3). What the coins are worth, wages, and prices. The weather as time stands stopped. |
 | 2026-12-14 | 03, 05, 06, 12, 02 | World fundamentals, part one: population of every region and people (about 7.6 million in the known world); what each region grows, sells, and buys; travel speeds and times checked against the map; eight routes with map paths; seasons; the moons' cycles; the Widow's Tides every 144 days (next: 16 Deepcold, 1312 AV); the known lands placed about 40° north. Three fixes (C9–C11). |
@@ -72,6 +73,7 @@ _Claude's proposals that aren't canon yet._
 
 ## Retired Canon
 _Anything replaced or removed, kept for history._
+- 2026-12-14 — **Relics**: "Hunter designs every relic himself … There are seven." Replaced (Hunter): the seven he designed exist as the world begins, and once time runs the beings can make new ones.
 - 2026-12-14 — **Natural law**: "Ichor and the beings' gifts are the only things that sit outside physics." Replaced: the world's size sits outside physics too [[02 > The Size of Marrow]].
 - 2026-12-14 — **The Rimewater**: "a frozen sea at the top of the world." Now the top of the known world.
 - 2026-12-14 — **Vail's age**: "In-world, believed to be the first being. Whether that's true is undecided `[UNSURE]`." Hunter decided: Vail was not the first.

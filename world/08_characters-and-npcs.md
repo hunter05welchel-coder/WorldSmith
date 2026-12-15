@@ -2,6 +2,8 @@
 
 **Purpose:** Every named person in the world, from world-shaking figures to a barkeep with one line.
 
+**Minds:** every living named person has seven mind fields. **Drives** — what they want, most pressing first. **Temper** — seven traits scored 1 to 10: Bold, Ambitious, Honest, Kind, Devout, Loyal, Rash. **Bonds** — hates (−3) · hostile (−2) · wary (−1) · neutral (0) · friendly (+1) · close (+2) · devoted (+3). **Magic**, **Health**, **Means**. **Knows** — what they know and believe, true or not. The beings have **What moves it to act** and **How it can change the world** instead.
+
 ## Entry Template
 ### [Full Name] `[status]`
 - **Also known as:** —
@@ -24,12 +26,26 @@
 - **Current situation:** —
 - **Alive / dead / unknown:** —
 - **Connected entries:** —
+- **Drives:** —
+- **Temper:** —
+- **Bonds:** —
+- **Magic:** —
+- **Health:** —
+- **Means:** —
+- **Knows:** —
 
 ## Quick Entry Template (minor NPCs)
 ### [Name] `[status]`
 - **Who they are:** —
 - **Where:** —
 - **Notable trait:** —
+- **Drives:** —
+- **Temper:** —
+- **Bonds:** —
+- **Magic:** —
+- **Health:** —
+- **Means:** —
+- **Knows:** —
 
 ---
 
@@ -56,6 +72,13 @@
 - **Current situation:** Weakening, racing the Ash Concord for stillglass, and hearing rumors of a chosen woman in the Sink.
 - **Alive / dead / unknown:** Alive
 - **Connected entries:** [[07 > House Varrow]], [[10 > Inventions and Devices]], [[14 > The Engine Race]]
+- **Drives:** To see Varrow run on engines before he dies; to beat the Ash Concord to the stillglass; to hand the crown to Maren and keep it from House Kessel; to learn whether the chosen woman in the Sink is real, and whether she can be used or must be feared; to hide how sick he is.
+- **Temper:** Bold 6 · Ambitious 9 · Honest 4 · Kind 3 · Devout 2 · Loyal 6 · Rash 4
+- **Bonds:** Princess Maren: close (+2) — he loves her and doubts she's ready · Orlen Thace: close (+2) · Ambrose Fell: friendly (+1) · Hesper Coldwell: friendly (+1) · Garrick Hale: friendly (+1) · Vessa Thorne: wary (−1), but he needs her · Corin Kessel: hostile (−2) · Teshka the Unbent: hostile (−2)
+- **Magic:** Heave, trained but weak. He hasn't cast since the draw that blackened his left hand.
+- **Health:** His heart is failing. With the pain moved away he barely feels it, so it could stop without warning; his physicians privately give him a year or two.
+- **Means:** The crown: about 40,000 crowns in the treasury, the Ironguard, the King's Listeners, the Lantern College, and the Ashen Keep — and about 2.2 million crowns owed to House Kessel.
+- **Knows:** The treasury is nearly empty and Kessel is buying up his debts. The Concord stole the engine drawings. The fever is moving up the Vell. A woman in the Sink is said to be chosen. He doesn't know that Kessel owns Garrick Hale's debts, or that his own spymaster started the rumor of his death.
 - **Picture:** images/aldric-varrow-iii.jpg
 
 ### Hesper Coldwell `[CANON]`
@@ -79,6 +102,13 @@
 - **Current situation:** Hunting the Warm Hand through the fever pits of the Drownlands.
 - **Alive / dead / unknown:** Alive
 - **Connected entries:** [[10 > 1. Pall]], [[14 > The Warm Hand Rising]]
+- **Drives:** To destroy the Warm Hand and end Pall in her lifetime; to catch Mother Cindral; to cool every fever body in Saltmere; to find out where the bodies missing from the cooling boats go; to keep her wardens alive.
+- **Temper:** Bold 9 · Ambitious 4 · Honest 8 · Kind 4 · Devout 3 · Loyal 9 · Rash 6
+- **Bonds:** Mother Cindral: hates (−3) · the king: friendly (+1) · Sister Ysolde: friendly (+1), and tired of her boats · Garrick Hale: friendly (+1) · Imara Salt: wary (−1), and growing suspicious · Mirren Cole: wary (−1), but useful
+- **Magic:** Heave, master. She pulls the heat out of bodies so they can't be raised.
+- **Health:** Strong but worn. No feeling left in her hands, so she burns herself without noticing. In the fever pits every day.
+- **Means:** Command of about 1,200 wardens and 300 coldboxes, the Coldhouse, the law of the Cold Accord, and Mirren Cole.
+- **Knows:** Mother Cindral was in a stilt house a week before her. Twenty-one bodies vanished from the locked cooling boats. Whoever raised the husk she crippled felt it. She doesn't yet know the Tide-Queen is behind the missing bodies.
 - **Picture:** images/hesper-coldwell.jpg
 
 ### Sable Wren `[CANON]`
@@ -102,6 +132,13 @@
 - **Current situation:** Guiding the Lastlight relic rush while rumors of a chosen woman spread.
 - **Alive / dead / unknown:** Alive
 - **Connected entries:** [[10 > Magic from the Ancients]], [[14 > The Chosen of Lastlight]], [[05 > Hollowborn]]
+- **Drives:** To find out why Luxna chose her; to keep anyone from using her for it; to keep her gift secret; to understand why the storms come when she goes down; to earn enough to leave Lastlight one day.
+- **Temper:** Bold 6 · Ambitious 3 · Honest 6 · Kind 7 · Devout 4 · Loyal 7 · Rash 3
+- **Bonds:** Tomas Reed: close (+2) · Old Brann: friendly (+1) · Luxna: in awe of it (+1), and afraid of losing its gift · Dace Mallory: wary (−1)
+- **Magic:** Luxna's gift: she sees any hidden or veiled thing, and pays no price. As a Hollowborn, she feels the Seams and the ichor in leavings like heat on her skin. No trained power.
+- **Health:** Healthy and thin. Hollowborn rarely live past forty, and the Seams she works beside cause Seamrot.
+- **Means:** A guide's wages, about 40 crowns saved, her ropes and lamps, and a better map of the Sink's walls in her head than anyone's.
+- **Knows:** A crew on the fourth shelf hides a tunnel under a Mirage, running west toward the palace of Sunken Varrow. Someone is asking for her by her hands. The storms come when she goes down. She doesn't know that Arc hunts her, that Corin Kessel wants her, or that the Warm Hand wants her body.
 - **Picture:** images/sable-wren.jpg
 
 ### Orlen Thace `[CANON]`
@@ -125,6 +162,13 @@
 - **Current situation:** Preparing a College expedition to the Warm Barrens to study the warm ground.
 - **Alive / dead / unknown:** Alive
 - **Connected entries:** [[10 > 6. Temper]], [[11 > Stillglass]], [[14 > The Engine Race]]
+- **Drives:** To prove magic is physics no one has measured yet; to find out, in secret, why his stillglass works better than his math says; to lead the Warm Barrens expedition; to keep the Ember School from taking the College; to keep the king's engines coming.
+- **Temper:** Bold 6 · Ambitious 7 · Honest 9 · Kind 4 · Devout 1 · Loyal 7 · Rash 5
+- **Bonds:** The king: close (+2) · his students: close (+2) · Ione Varga: friendly (+1) — he doesn't know she leads the Ember School · Teshka the Unbent: hostile (−2)
+- **Magic:** Temper, master; the best stillglass maker alive.
+- **Health:** Sound for 63, but his eyes are failing, and his forearms are scarred from stillglass cracks.
+- **Means:** The Lantern College — about 2,300 members and 110,000 crowns a year from his patents — the world's biggest library of magic, and the king's ear.
+- **Knows:** His stillglass works better than his math allows. The Concord's Glassworks stole his drawings. No one can explain the Barrens' warm ground. He fears the beings are real.
 - **Picture:** images/orlen-thace.jpg
 
 ### Mother Cindral `[CANON]`
@@ -148,6 +192,13 @@
 - **Current situation:** Raising fever victims in the Drownlands faster than the Wardens can cool them.
 - **Alive / dead / unknown:** Alive
 - **Connected entries:** [[10 > 1. Pall]], [[14 > The Warm Hand Rising]]
+- **Drives:** To end the Cold Law; to build a husk workforce so the living never labor again; to find the relic that can stop decay before her children rot away; to keep her children hidden; to stay a week ahead of Hesper Coldwell.
+- **Temper:** Bold 7 · Ambitious 8 · Honest 5 · Kind 6, in her own way · Devout 2 · Loyal 8 · Rash 3
+- **Bonds:** Her husk children: devoted (+3) · Imara Salt: friendly (+1), and holds her letter · Pell Grubb: friendly (+1) · the Choir: friendly (+1) · Hesper Coldwell: hostile (−2)
+- **Magic:** Pall, the most skilled alive. She can keep dozens of husks moving at once, and feels every one's pain.
+- **Health:** Fingers and lips black and dead from Pall. She carries all her husks' pain, and the cold hurts her.
+- **Means:** The Warm Hand — about 900 members, 60 raisers, and 700 husks — the Tide-Queen's salt, and a letter in the Tide-Queen's own hand.
+- **Knows:** Hesper is a week behind her. The Tide-Queen pays her to take the dead. Her children are rotting faster than she can hide. She believes a relic can stop decay, but not which one or where.
 - **Picture:** images/mother-cindral.jpg
 
 ## Supporting Characters
@@ -156,76 +207,181 @@
 - **Who they are:** The king's only heir, 19, a gifted Tether caster who bonds with her guards.
 - **Where:** Greyhallow
 - **Notable trait:** Feels every wound her guards take; has three new scars this year.
+- **Drives:** To be ready to rule; to protect the guards she's tethered to; to keep her father alive; to keep House Kessel off the throne.
+- **Temper:** Bold 6 · Ambitious 5 · Honest 7 · Kind 8 · Devout 4 · Loyal 9 · Rash 5
+- **Bonds:** Her father: devoted (+3) · her six tethered guards: devoted (+3) · Garrick Hale: friendly (+1) · Ambrose Fell: wary (−1) · Corin Kessel: hostile (−2)
+- **Magic:** Tether, gifted. She is tethered to six of her guards.
+- **Health:** Young and healthy, with three new scars this year from her guards' wounds. If one of them dies, she shares the death.
+- **Means:** The heir's household and guard and the crown's name, but little money of her own.
+- **Knows:** Her father is ill, but not how ill, and not that his pain is moved into prisoners. She knows the rumor of his death is false.
 
 ### Corin Kessel `[CANON]`
 - **Who they are:** Heir of House Kessel and owner of most of Varrow's engine foundries; wants the throne.
 - **Where:** Kessel Hall, Greyhallow
 - **Notable trait:** Has a Hazard debt so large his servants won't stand near him.
+- **Drives:** To take the throne through money; to get the Bare Crown so no one can lie to him; to get Sable Wren so he can see what others hide; to outrun his Hazard debt; to own every debt and officer that matters.
+- **Temper:** Bold 7 · Ambitious 10 · Honest 2 · Kind 2 · Devout 1 · Loyal 3 · Rash 5
+- **Bonds:** Dace Mallory: friendly (+1) — he doesn't know Dace plans to sell the crown twice · Garrick Hale: friendly (+1), since he owns his debts · Princess Maren: wary (−1) · the king: hostile (−2)
+- **Magic:** Hazard, skilled, and deep in debt to fate. It collects through accidents around him.
+- **Health:** Healthy. His Hazard debt kills whoever stands closest to him — two clerks this season — and will come for him in the end.
+- **Means:** House Kessel: 23 foundries, 6 banks, 420,000 crowns a year, about 2.2 million crowns of the crown's debt, a guard of 300, and four of the Unfallen.
+- **Knows:** The crown is nearly broke. A pale, gloved guide in Lastlight sees what others can't. The Bare Crown lies in the palace of Sunken Varrow.
 
 ### Imara Salt `[CANON]`
 - **Who they are:** Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes.
 - **Where:** Saltmere
 - **Notable trait:** Begging the mainland for fever aid while quietly paying the Warm Hand to take her dead.
+- **Drives:** To save her people from the fever; to keep the Drownlands free of Varrow; to get fever aid from the mainland; to keep her deal with the Warm Hand secret.
+- **Temper:** Bold 6 · Ambitious 5 · Honest 4 · Kind 6 · Devout 5 · Loyal 8 · Rash 4
+- **Bonds:** Sister Ysolde: friendly (+1) · Mother Cindral: wary (−1) — she needs her and fears her · Hesper Coldwell: wary (−1) · the king: wary (−1)
+- **Magic:** None. She can hold her breath for eleven minutes.
+- **Health:** Healthy so far, with the fever all around her.
+- **Means:** The Tide Courts: about 4,000 boats, 60 armed ships, and 5,000 clan fighters, half of them sick; a salt-scrip treasury almost spent on the fever.
+- **Knows:** The Warm Hand takes the bodies, and she pays for it. Ysolde has written to the Court three times about the missing dead, and Hesper is counting. She doesn't know Cindral kept her letter, or that Cindral takes the children anyway.
 
 ### Old Brann `[CANON]`
 - **Who they are:** Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key, which has kept him alive since 871 AV [[11 > The Heartstone Key]].
 - **Where:** Karrow Deep
 - **Notable trait:** Nearly blind in daylight; reads faces by touch. His eyes are black with a purple sheen, and he never bares his chest.
+- **Drives:** To keep the Deep Clans' oaths and their hold on stillglass crystal; to keep the Heartstone Key secret; to keep the cave under Karrow Deep sealed; to drive the relic hunters out of the Sink's walls.
+- **Temper:** Bold 5 · Ambitious 4 · Honest 8 · Kind 5 · Devout 6 · Loyal 10 · Rash 2
+- **Bonds:** Sable Wren: friendly (+1) · the king: friendly (+1), by trade · Teshka the Unbent: friendly (+1), by trade · Dace Mallory: hostile (−2)
+- **Magic:** No trained power. The Heartstone Key in his heart keeps him alive [[11 > The Heartstone Key]].
+- **Health:** Can't be killed while the key stays in his heart, though he can still be overpowered and chained. Nearly blind in daylight.
+- **Means:** The Deep Clans: about 480,000 Deepfolk, 6,000 tunnel guards, 450,000 crowns a year, and the Deep Roads.
+- **Knows:** What lies in the cave below Karrow Deep, as far as anyone who came back can know. He suspects what Sable Wren is.
 
 ### Sister Ysolde `[CANON]`
 - **Who they are:** Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer.
 - **Where:** Saltmere
 - **Notable trait:** Skeletally thin — she heals the dying with her own body's stores.
+- **Drives:** To heal as many of the fever sick as she can; to feed them before she heals them; to find out where the missing bodies go; to keep her sisters alive; to hide how far gone she is.
+- **Temper:** Bold 6 · Ambitious 2 · Honest 9 · Kind 10 · Devout 9 · Loyal 8 · Rash 4
+- **Bonds:** Her sisters: close (+2) · Hesper Coldwell: friendly (+1) · Imara Salt: friendly (+1), but losing patience
+- **Magic:** Quicken, master. When the food runs out, she builds the new flesh from her own body.
+- **Health:** Past the second stage of drawing on her own body: shaking, nosebleeds, and fainting, with the third stage starting. Skeletally thin.
+- **Means:** The Saltmere fever hospital: 300 beds, 412 sick, a few dozen sisters, and too little food.
+- **Knows:** Fewer bodies reach the Wardens than leave her dock. She has written to the Tide Court three times, with no answer.
 
 ### Garrick Hale `[CANON]`
 - **Who they are:** Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn [[07 > The Ironguard]].
 - **Where:** Greyhallow, and the river camps along the Vell
 - **Notable trait:** House Kessel bought his debts last spring. He hasn't decided yet what that makes him.
+- **Drives:** To hold the fever line on the Vell; to keep the Ironguard loyal to the crown; to decide what House Kessel owning his debts makes him; to bring Rimegate's garrison back to strength before the winter raids.
+- **Temper:** Bold 7 · Ambitious 5 · Honest 6 · Kind 5 · Devout 3 · Loyal 7 · Rash 3
+- **Bonds:** The king: close (+2) · Princess Maren: friendly (+1) · Hesper Coldwell: friendly (+1) · Corin Kessel: wary (−1)
+- **Magic:** Heave, skilled.
+- **Health:** Sound for 58, and tired.
+- **Means:** The Ironguard's 30,000 soldiers, 6,000 of them on the Vell; his own debts belong to House Kessel.
+- **Knows:** Kessel owns his debts. He doesn't know that some of his men take money to let fever barges unload at night below his line.
 
 ### Vessa Thorne `[CANON]`
 - **Who they are:** Guild-Mistress of the Tithers' Guild, called the Scarred Mother. She moves the king's heart pain into prisoners herself [[07 > The Tithers' Guild]].
 - **Where:** Greyhallow
 - **Notable trait:** Her skin is a map of other people's wounds, and her ledger records whose each scar was.
+- **Drives:** To keep the guild rich and needed; to keep the king's secret, and her hold over him; to record every scar in her ledger; to beat the Blossom Sisters' hold on the public's love.
+- **Temper:** Bold 5 · Ambitious 7 · Honest 3 · Kind 3 · Devout 2 · Loyal 5 · Rash 2
+- **Bonds:** The king: friendly (+1), her best client · Corin Kessel: friendly (+1) · Oren Vass: friendly (+1) · Sister Ysolde: wary (−1)
+- **Magic:** Tithe, master.
+- **Health:** Covered in other people's scars, and carrying old pains she caught.
+- **Means:** The Tithers' Guild — about 600 tithers, 9,000 carriers, and 160,000 crowns a year — and a ledger of every noble's injuries.
+- **Knows:** How sick the king really is: three prisoners have died of his heart pain. Only his physicians know as much.
 
 ### Oren Vass `[CANON]`
 - **Who they are:** First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth execution [[07 > The Held Breath]].
 - **Where:** The Gallows Field
 - **Notable trait:** Has held his breath until he fainted more than three hundred times. He speaks only in a whisper.
+- **Drives:** To offer small pains to Dread so the world is spared great ones; to take in the fever's new penitents; to go deeper into the rite.
+- **Temper:** Bold 6 · Ambitious 3 · Honest 8 · Kind 4 · Devout 10 · Loyal 7 · Rash 3
+- **Bonds:** Vessa Thorne: friendly (+1) · the Blossom Sisters: hostile (−2)
+- **Magic:** None.
+- **Health:** Three hundred faintings have left his hands trembling and his memory slipping for small things.
+- **Means:** The Held Breath: about 40,000 penitents, 300 bearers, and alms.
+- **Knows:** A hundred executions' worth of how people die. He believes Dread listens, and he's right.
 
 ### The Eldest Still `[CANON]`
 - **Who they are:** Head of the Quiet — whoever has gone deepest into the Vigil and come back. The current one gave up her name with her possessions [[07 > The Quiet]].
 - **Where:** The Silent Stair, in the northern Spine [[04 > The Silent Stair]]
 - **Notable trait:** Has seen the Sink open wider in the Vigil three times. Each time she came back missing a memory; the last was her mother's face.
+- **Drives:** To want nothing. Under it is one thing she can't put down: the vision of the Sink opening wider.
+- **Temper:** Bold 4 · Ambitious 1 · Honest 10 · Kind 6 · Devout 8 · Loyal 5 · Rash 1
+- **Bonds:** None she allows herself.
+- **Magic:** Vigil, the deepest living practitioner.
+- **Health:** About 70, frail, with memories missing from each deep Vigil. Snowed in at the Silent Stair until spring.
+- **Means:** The Quiet: about 1,100 members in 14 monasteries. She owns nothing.
+- **Knows:** She has seen the Sink open wider three times, and has sent no warning.
 
 ### Mirren Cole `[CANON]`
 - **Who they are:** The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk suffers, so a Pall caster holding a piece of a husk can feel which way its raiser is — and she's the only one the Wardens have [[04 > The Coldhouse]].
 - **Where:** The Ice Cells, the Coldhouse
 - **Notable trait:** Frostbitten to the knuckles. Hesper Coldwell brings her pieces of the Saltmere husks, and twice now she has pointed the wrong way.
+- **Drives:** To survive; to feel warm again; to walk out of the Ice Cells one day. In secret: to see the Warm Hand win, since only the fall of the Cold Law would free her.
+- **Temper:** Bold 5 · Ambitious 6 · Honest 2 · Kind 3 · Devout 1 · Loyal 2 · Rash 2
+- **Bonds:** Mother Cindral: friendly (+1), though they've never met · Hesper Coldwell: hostile (−2), and hiding it
+- **Magic:** Pall, skilled. Holding a piece of a husk, she can feel the way to its raiser. Kept too cold to raise anything.
+- **Health:** About 70, frail from forty winters in the Ice Cells, frostbitten to the knuckles.
+- **Means:** Nothing but what Hesper brings her, and what she knows.
+- **Knows:** Both times she pointed the wrong way, she did it on purpose.
 
 ### Ambrose Fell `[CANON]`
 - **Who they are:** Master of the King's Listeners, Varrow's spies, and a licensed Mirage-worker [[13 > Espionage and Intrigue]].
 - **Where:** The Ashen Keep, Greyhallow
 - **Notable trait:** He started the rumor that the king is already dead, to see who would move first. Mirage's price has him seeing faces in the walls; he keeps a list of which ones are real.
+- **Drives:** To keep the king's secrets and the kingdom whole; to see who moves on the rumor of the king's death; to watch Corin Kessel; to find the chosen woman before Kessel does; to keep track of which faces in the walls are real.
+- **Temper:** Bold 5 · Ambitious 6 · Honest 2 · Kind 3 · Devout 1 · Loyal 7 · Rash 2
+- **Bonds:** The king: close (+2) · Princess Maren: friendly (+1) · Corin Kessel: hostile (−2) · Teshka the Unbent: hostile (−2)
+- **Magic:** Mirage, skilled and licensed.
+- **Health:** Mirage's price: he sees faces in the walls, and keeps a list of which ones are real.
+- **Means:** The King's Listeners: about 300 informants and 20 licensed Mirage-workers.
+- **Knows:** He started the rumor of the king's death, and House Kessel has moved fastest on it so far.
 
 ### Teshka the Unbent `[CANON]`
 - **Who they are:** Speaker of the nine forge-masters of the Ash Concord and master of the Glassworks, where the stolen Thace Engine is being copied [[07 > The Ash Concord]].
 - **Where:** Cinderhaven
 - **Notable trait:** Against custom, she tries to lift the Starheart every Long Burn. In thirty years it has never moved for her. She knows why, and has never told anyone which flawed piece she let leave her forge [[11 > The Starheart]].
+- **Drives:** To overtake Varrow in engines; to finish copying the Thace Engine; to win back the honor lost in the War of Ash; to lift the Starheart; to keep the yoke shortage secret.
+- **Temper:** Bold 8 · Ambitious 9 · Honest 4 · Kind 3 · Devout 5 · Loyal 7 · Rash 4
+- **Bonds:** Old Brann: friendly (+1) · Orlen Thace: wary (−1), though she admires his work · the king: hostile (−2)
+- **Magic:** Temper, master.
+- **Health:** About 58 and strong.
+- **Means:** The voice of the nine forge-masters, the Glassworks, the Concord's navy of about 140 ships, and about 380,000 crowns a year.
+- **Knows:** Why the Starheart won't move for her. The yoke vaults hold only a season's worth.
 
 ### Asta Ninewinters `[CANON]`
 - **Who they are:** Eldest of the clan-chiefs at the Moot of the Pale Holds, and the voice that keeps turning down Varrow's offers for whale oil [[07 > The Pale Holds]].
 - **Where:** Frosthold
 - **Notable trait:** Has survived nine nights alone in winter. Coming of age asks for one.
+- **Drives:** To keep the Pale free and fed; to keep turning down Varrow's offers for whale oil; to bring the clans through the winter; to hold the Moot together.
+- **Temper:** Bold 8 · Ambitious 3 · Honest 8 · Kind 5 · Devout 5 · Loyal 9 · Rash 3
+- **Bonds:** The Moot's chiefs: close (+2) · the king: wary (−1)
+- **Magic:** None.
+- **Health:** About 68, and hard as winter.
+- **Means:** The Moot's voice, about 12,000 spears if the clans are called, and Frosthold's stores.
+- **Knows:** She suspects some chiefs send Pall raiders south on purpose.
 
 ### Dace Mallory `[CANON]`
 - **Who they are:** Chair of the Relic Brokers' board, and the only founding member still alive [[07 > Relic Brokers of Lastlight]].
 - **Where:** Broker Row, Lastlight
 - **Notable trait:** Never takes his gloves off. He has promised the Bare Crown to House Kessel, and plans to sell it twice.
+- **Drives:** To get rich; to sell the Bare Crown twice; to stay alive, when three of the board have died touching leavings; to beat the Deep Clans for the Sink's walls.
+- **Temper:** Bold 6 · Ambitious 8 · Honest 2 · Kind 2 · Devout 1 · Loyal 2 · Rash 5
+- **Bonds:** Corin Kessel: friendly (+1), and means to cheat him · Sable Wren: wary (−1), but useful · Old Brann: hostile (−2)
+- **Magic:** None.
+- **Health:** Sound, as far as anyone knows. No one has seen his hands.
+- **Means:** Chair of the Relic Brokers' board: about 140 brokers and 400 hired fighters, and a share of the 250,000 crowns' worth of leavings that passes through Broker Row each year.
+- **Knows:** The hidden crew on the fourth shelf is his: its tunnel runs under a Mirage toward the palace and the Bare Crown, and the rest of the board doesn't know.
 
 ### Ione Varga `[CANON]`
 - **Who they are:** A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember Answer* [[19 > The Ember Answer]].
 - **Where:** Greyhallow
 - **Notable trait:** Keeps a sealed room in her house with its door always left open, for Luxna. She's in quiet contact with a Fifth Seat cell.
+- **Drives:** To prove the beings are real and part of every spell; to serve Luxna; to grow the Ember School in secret; to learn what the Fifth Seat knows; to be noticed.
+- **Temper:** Bold 6 · Ambitious 7 · Honest 5 · Kind 5 · Devout 9 · Loyal 6 · Rash 4
+- **Bonds:** Luxna: devoted (+3) · a Fifth Seat cell: friendly (+1) · Orlen Thace: wary (−1)
+- **Magic:** Temper, skilled.
+- **Health:** Healthy, in her forties.
+- **Means:** A lecturer's pay, and the hidden loyalty of the Ember School, about one in three of the College.
+- **Knows:** She wrote most of The Ember Answer, and she is in contact with a Fifth Seat cell.
 
 ## Minor NPCs
 
@@ -233,16 +389,37 @@
 - **Who they are:** Owner of the Drowned Bell tavern.
 - **Where:** Saltmere
 - **Notable trait:** Keeps a jar of teeth from customers who didn't pay.
+- **Drives:** To keep the Drowned Bell open through the quarantine; to get paid; to stay out of the Tide-Queen's business while being paid for the trapdoor.
+- **Temper:** Bold 5 · Ambitious 5 · Honest 3 · Kind 3 · Devout 2 · Loyal 4 · Rash 3
+- **Bonds:** Pell Grubb: friendly (+1) · Imara Salt: wary (−1)
+- **Magic:** None.
+- **Health:** Sound.
+- **Means:** The Drowned Bell, her staff, a few crowns, and a jar of teeth.
+- **Knows:** Something leaves through the trapdoor under her tavern on certain tides. She doesn't ask what.
 
 ### Pell Grubb `[CANON]`
 - **Who they are:** Body-snatcher who sells warm corpses to the Warm Hand.
 - **Where:** The Drownlands
 - **Notable trait:** Carries a heated box big enough for a child.
+- **Drives:** Money; to sell warm bodies to the Warm Hand; not to hang for it.
+- **Temper:** Bold 4 · Ambitious 4 · Honest 2 · Kind 1 · Devout 1 · Loyal 2 · Rash 6
+- **Bonds:** Mother Cindral: friendly (+1), since she pays · Mags Tolle: friendly (+1) · Hesper Coldwell: hostile (−2), and afraid of her
+- **Magic:** None.
+- **Health:** A cough he says isn't the fever.
+- **Means:** A cart, a heated box big enough for a child, and whatever the last body paid.
+- **Knows:** Which fever houses have someone dying, and the tides when the trapdoor opens.
 
 ### Tomas Reed `[CANON]`
 - **Who they are:** Relic broker in Lastlight and Sable Wren's only friend there.
 - **Where:** Lastlight
 - **Notable trait:** Missing three fingers from a leaving he touched.
+- **Drives:** To keep Sable's secret; to keep her alive; to make a living as a broker without touching another leaving.
+- **Temper:** Bold 4 · Ambitious 4 · Honest 7 · Kind 8 · Devout 3 · Loyal 9 · Rash 3
+- **Bonds:** Sable Wren: devoted (+3) · Dace Mallory: wary (−1)
+- **Magic:** None.
+- **Health:** Missing three fingers from a leaving.
+- **Means:** A broker's license and small savings.
+- **Knows:** Sable is chosen. Someone is asking for her by her hands. He kept her note.
 
 ## Historical Figures (dead or legendary)
 
@@ -281,6 +458,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Worship:** Some people worship some of them [[06 > Worship of the Ancients]]
 - **Role in magic:** They made the ten powers, and they can grant free magic to mortals they notice — "one in a billion." [[10 > Magic from the Ancients]]
 - **What they leave behind:** Ichor, the leftover power of their making, and relics hidden in the lands [[10 > Magic]], [[11 > Relics of the Ancients]]
+- **Once time runs:** Each being can change the world through its own powers, in keeping with who it is — see How it can change the world under each one. Any being can grant free magic to a mortal it chooses, or make a new relic: one of a kind, made from its own nature, left wherever it likes [[11 > Relics of the Ancients]].
 
 ### Dread `[CANON]`
 - **Also known as:** Old Ache, the Held Scream; in folk stories, "the Wendigo"
@@ -302,6 +480,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** One of the creators of the world. During the Creation, Dread gave living things the ability to feel pain — the warning that keeps flesh alive.
 - **Secrets:** Every pain ever felt is still held in its strands. Nothing Dread holds is ever let go — except what Merci has forgiven.
 - **Current situation:** Strong. The Greywater Fever feeds it.
+- **What moves it to act:** Pain and fear gathering — war, plague, torture, executions; anyone who forgets fear; Merci undoing its work.
+- **How it can change the world:** Deepen fear and pain anywhere: night terrors, panics, old wounds waking, a battle line breaking in terror.
 - **Alive / dead / unknown:** Exists. Beings don't live or die.
 - **Connected entries:** [[10 > 1. Pall]], [[10 > 2. Tithe]], [[04 > The Gallows Field]]
 - **Picture:** images/dread.jpg
@@ -326,6 +506,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** One of the creators of the world. During the Creation, she brought life out of the elements Kiln forged.
 - **Secrets:** There is one thing Merci has never forgiven. No one knows what it is.
 - **Current situation:** Greyroot is being cut for engine fuel, and she has forgiven that too.
+- **What moves it to act:** Grief and guilt that could be let go; anyone who forgives what can't be forgiven; healers giving everything; Dread's work.
+- **How it can change the world:** Lift guilt and grief; close wounds cleaner than they should; grow birch and blossom over ruins and the dead; turn those who follow her too far into the woods into birches.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 3. Quicken]], [[10 > 4. Tether]], [[04 > The Weeping Grove]], [[11 > The Yokebloom]]
 - **Picture:** images/merci.jpg
@@ -350,6 +532,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** One of the creators of the world. During the Creation, Luxna gave living things wonder — the itch to find out.
 - **Secrets:** The orange stripe in the stories comes from something real: the one time Arc's light almost caught it, Luxna fled across the world and left a scorched line in the rock that still runs through the Spine.
 - **Current situation:** Watching mortals study magic with great interest — and watching Sable Wren.
+- **What moves it to act:** Anything new or unknown — a discovery, an invention, an unopened tomb, an unasked question; anyone trying to see it; Sable Wren.
+- **How it can change the world:** Put questions into minds; show someone what's hidden, or hide it; leave claw marks and white hairs where no one could reach; take the eyes of anyone who tries to look at it.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 5. Mirage]], [[10 > 6. Temper]], [[08 > Sable Wren]], [[11 > The Bare Crown]]
 - **Picture:** images/luxna.jpg
@@ -373,6 +557,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** One of the creators of the world. Believed in-world to be the first. It wasn't — and it has never corrected anyone.
 - **Secrets:** Vail knows it wasn't the first — Hush was. It has never said.
 - **Current situation:** Everywhere, always.
+- **What moves it to act:** Anything hanging in the balance — a gamble, a deathbed, a battle at even odds; anyone trying to make the world certain.
+- **How it can change the world:** Tip any chance either way: luck, ruin, sudden collapse, sudden bloom. Make things age and crumble, or open a possibility no one expected.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 7. Hazard]], [[10 > 8. Wither]], [[04 > The Crossroads of Seven Ruins]], [[11 > Vail's Tooth]]
 - **Picture:** images/vail.jpg
@@ -396,6 +582,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** During the Creation, Maw gave matter weight so the world could hold together.
 - **Secrets:** The Sink was a mouth that opened on purpose. Old Varrow wasn't swallowed by accident.
 - **Current situation:** Slowly winning. Everything is falling toward it — Marrow included, held up only by Reach [[02 > The Size of Marrow]].
+- **What moves it to act:** Falls, collapses, and cave-ins; digging into the deep; anything drawn downward; Reach holding things apart.
+- **How it can change the world:** Pull things down: open sinkholes, bring down mines and cliffs, drag ships and diggers toward the deep, widen the Sink.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[03 > The Sink]], [[12 > The Swallowing of Old Varrow]], [[11 > The Black Tongue]]
 - **Picture:** images/maw.jpg
@@ -419,6 +607,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** It was the first moment of the Creation.
 - **Secrets:** Ebb once tried to run time backward. Déjà vu is the scar it left.
 - **Current situation:** Grieving.
+- **What moves it to act:** Losses and endings; anything that tries to undo the past; places where time runs thick.
+- **How it can change the world:** Stretch or skip moments, make clocks drift, leave déjà vu, slow or hurry decay in one place. It can't turn time back; it tried.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[08 > Vail]], [[02 > Time]]
 - **Picture:** images/ebb.jpg
@@ -442,6 +632,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** During the Creation, Reach made room for things to exist.
 - **Secrets:** The stars are so far apart because Reach pushed them away to protect them from Maw.
 - **Current situation:** Still stretching. The world grows a little farther apart every year — just as the real universe is expanding.
+- **What moves it to act:** Distances being crossed; things pulled too close together, like tethers; Maw gaining ground.
+- **How it can change the world:** Stretch distances: make a road longer than it should be, push things apart, raise the long toll on casting at a distance, strain a tether.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[08 > Maw]], [[10 > 9. Heave]], [[11 > The Unfallen]]
 - **Picture:** images/reach.jpg
@@ -465,6 +657,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** Worked the forge of the Creation: forged the elements by fusion, and Merci brought life out of them.
 - **Secrets:** Kiln left something unfinished in the forge of creation. Its hammer, the Starheart, still waits for someone to finish it.
 - **Current situation:** Tending the stars.
+- **What moves it to act:** Making — forges, new metals, new elements; the Starheart; anyone trying to finish what it left unfinished.
+- **How it can change the world:** Wake the Ashward's volcanoes, make a forge burn hotter than it should, fuse metal, carry a smith's work past what should be possible.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[02 > The Creation]], [[03 > The Ashward]], [[11 > The Starheart]]
 - **Picture:** images/kiln.jpg
@@ -488,6 +682,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** During the Creation, Arc gave things light and the spark that makes hearts beat.
 - **Secrets:** The people it strikes and leaves changed aren't random. It's looking for whoever Luxna chooses.
 - **Current situation:** Circling Lastlight in storm after storm.
+- **What moves it to act:** Whoever Luxna chooses; storms; anywhere metal hums.
+- **How it can change the world:** Raise storms out of season and throw lightning wherever it wants; strike a person and leave them changed; send light that finds what hides.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[08 > Luxna]], [[08 > Surge]]
 - **Picture:** images/arc.jpg
@@ -511,6 +707,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** During the Creation, Surge set everything moving.
 - **Secrets:** Surge doesn't know why it made Heave for mortals. It just couldn't stop itself.
 - **Current situation:** Everywhere. The most used power in the world is its work, and no mortal knows.
+- **What moves it to act:** Anything stopping — stillness, calm, the Vigil, a dead engine; fire and fever.
+- **How it can change the world:** Wind, fire, earthquakes, fevers, restlessness, and riots: it sets moving whatever was still.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 9. Heave]]
 - **Picture:** images/surge.jpg
@@ -534,6 +732,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** When the others built the world, they built it inside Hush.
 - **Secrets:** Masters of the Vigil who never return went to Hush whole, without dying first.
 - **Current situation:** Waiting.
+- **What moves it to act:** Nothing yet. It receives every soul without choosing, and has never acted on its own. What would move it is unknown, even to the other beings.
+- **How it can change the world:** Silence a place; end a sound, a pain, or a last breath; take a master of the Vigil whole.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[10 > 10. Vigil]], [[02 > Life, Death, and the Afterlife]]
 - **Picture:** images/hush.jpg
@@ -557,6 +757,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** During the Creation, Brood made it possible for things to change, so life could adapt.
 - **Secrets:** The Hollowborn are its favorite work.
 - **Current situation:** Busy in the Warm Barrens.
+- **What moves it to act:** Births, breeding, and mutation; the Hollowborn; the Warm Barrens; anything new-shaped.
+- **How it can change the world:** Change any living line: strange births, new breeds, plants that grow wrong, the Hollowborn changing further.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[05 > Hollowborn]], [[03 > The Warm Barrens]]
 - **Picture:** images/brood.jpg
@@ -580,6 +782,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** It came into being when the first living thing slept.
 - **Secrets:** Lull keeps the dreams of the dead for a while before letting them go to the Quiet. That's why the dead sometimes visit sleepers.
 - **Current situation:** Heavy over the fever wards of the Drownlands.
+- **What moves it to act:** Sleepers, the dying, and fever wards; Surge keeping things awake.
+- **How it can change the world:** Send sleep — a sentry who drifts off, a ward that won't wake — and carry the dreams of the dead to the living.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[02 > Planes, Realms, and Dimensions]]
 - **Picture:** images/lull.jpg
@@ -603,6 +807,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** It came into being with the first parent and child.
 - **Secrets:** Kin keeps the faces of every family that was ever wiped out.
 - **Current situation:** The noble houses' obsession with pure blood serves it, though they don't know it.
+- **What moves it to act:** Oaths sworn and broken; a bloodline ending; Brood changing a line.
+- **How it can change the world:** Bind a bloodline to an oath sworn in blood; curse a line that breaks one; make a child the image of an ancestor.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[07 > Noble Houses and Dynasties]]
 - **Picture:** images/kin.jpg
@@ -626,6 +832,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** During the Creation, Undertow set the waters moving.
 - **Secrets:** The Drownlands are sinking because Undertow is slowly pulling the coast in.
 - **Current situation:** The Widow's Tides are higher every year.
+- **What moves it to act:** Drownings, tides, and the coast; the Widow's Tides; Kiln's fire.
+- **How it can change the world:** Raise tides and currents, pull the coast in, drown ships, drag swimmers down, make the Widow's Tides higher.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[03 > The Drownlands]]
 - **Picture:** images/undertow.jpg
@@ -649,6 +857,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** It came into being with the first death, to make room for new life.
 - **Secrets:** The Mycel are Blight's children — rot that learned to think.
 - **Current situation:** The Greywater Fever is its work.
+- **What moves it to act:** The dead left to rot; plague and fever; the Mycel; Merci's healing; the cold that slows it.
+- **How it can change the world:** Start, spread, or end a sickness; rot crops and stores; feed and grow the Mycel.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[05 > The Mycel]], [[09 > Diseases and Plagues]], [[14 > The Greywater Fever]]
 - **Picture:** images/blight.jpg
@@ -672,6 +882,8 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Backstory:** During the Creation, Strata laid down the first ground.
 - **Secrets:** Strata holds the oldest relics, buried before any mortal lived. One of them, the Heartstone Key, is now in a living man's heart.
 - **Current situation:** The Spine is rising, slowly.
+- **What moves it to act:** Burial and deep digging; earthquakes; anyone breaking into the deep rock, like the caves under Karrow Deep and the Sink's walls.
+- **How it can change the world:** Raise or sink rock, slowly; shake the ground; seal or open caves; bury or uncover what lies in the deep — relics among it.
 - **Alive / dead / unknown:** Exists.
 - **Connected entries:** [[03 > The Spine]], [[11 > The Heartstone Key]]
 - **Picture:** images/strata.jpg

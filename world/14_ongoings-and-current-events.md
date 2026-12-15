@@ -73,11 +73,22 @@ _Entry template:_
 
 ### Where the Leviathans Are `[CANON]`
 - **Started:** Since the Creation
-- **What is happening:** Three of the seventeen leviathans have been placed in the world. Haven drifts on the warm sea of the uncharted south, about 14° S and 36° E, shedding blossom that spreads behind it in a pale pink slick over a thousand kilometres long. Fork rides a great storm about 3,000 km across near 17° N and 58° W; the storm turns round the serpent wherever it goes, lit from inside by lightning. Span stands about 300 km west of the known lands at the edge of the Western Deep, about ten kilometres tall, and never comes closer [[08 > Span]]. Haven and Fork wander with their beings' wills; Span keeps to the edge of the known seas.
-- **Who is involved:** Haven (Merci), Fork (Arc), Span (Reach) [[08 > Haven]], [[08 > Fork]], [[08 > Span]]
+- **What is happening:** Ten of the seventeen leviathans have been placed in the world.
+  - **Haven** drifts on the warm sea of the uncharted south, about 14° S and 36° E, shedding blossom that spreads behind it in a pale pink slick over a thousand kilometres long.
+  - **Fork** rides a great storm about 3,000 km across near 17° N and 58° W; the storm turns round the serpent wherever it goes, lit from inside by lightning.
+  - **Span** stands about 300 km west of the known lands at the edge of the Western Deep, about ten kilometres tall, and never comes closer [[08 > Span]].
+  - **Brand** has risen from its rift to lie at the surface about 33° S and 72° E. The sea boils on its back, and a plume of steam hundreds of kilometres long trails off it, glowing orange at its root by night.
+  - **Clutch** drifts over a reef in the warm shallows about 6° N and 112° E; the water round it is turquoise over coral and sand.
+  - **Drowse** sleeps on the still water of the calm belt near the equator, about 1° S and 24° W, in a bank of dream-mist hundreds of kilometres wide.
+  - **Fester** floats about 29° N and 141° E. The water round it and along its drift goes grey, scummed with spores.
+  - **Kith**, the mother and her calves, swim the cold open sea about 42° S and 104° W.
+  - **Rush** swims the warm sea about 11° N and 163° E, faster than anything else alive; its wake runs for about a thousand kilometres.
+  - **Yore** paddles the slow cold current about 56° S and 152° E, an island of shell and ruins six kilometres long.
+  - Each wanders with its being's will; Span keeps to the edge of the known seas.
+- **Who is involved:** Haven (Merci), Fork (Arc), Span (Reach), Brand (Kiln), Clutch (Brood), Drowse (Lull), Fester (Blight), Kith (Kin), Rush (Surge), Yore (Ebb) [[08 > Named Beasts]]
 - **Where:** The uncharted world, and the far edge of the Western Deep [[03 > The Western Deep]]
 - **Stakes:** None that mortals know of — to the known lands they are legends and sailors' stories [[09 > Leviathans]].
-- **Current state:** Held still in the Stillness. The other fourteen haven't been placed yet.
+- **Current state:** Held still in the Stillness. Seven haven't been placed yet: Shiver, Gulf, Mute, and Fathom live in the deep; Lode is in the rock; Peer is never seen; Flicker is never the same shape twice.
 - **Last updated:** 9 Longdark, 1312 AV
 
 ## Active Wars and Conflicts

@@ -439,7 +439,8 @@ function build(root, T, L, opts) {
   function currentAbs() {
     if (clock.mode === 'live') return worldAbs();
     const doy = SEASON_PREVIEW[clock.season];
-    return 1312 * 388 + doy + hourFor(doy, clock.hour);
+    const off = mode === 'sea' && seaB ? seaB.lon / DEG / 360 : 0;   // at sea, the hour you pick is the local hour there
+    return 1312 * 388 + doy + hourFor(doy, clock.hour) - off;
   }
 
   ui.addEventListener('click', ev => {
@@ -556,7 +557,7 @@ function build(root, T, L, opts) {
       const e = new THREE.Vector3(Math.cos(b.lon), 0, -Math.sin(b.lon)), n = northOf2(b.lat, b.lon);
       b.fwd.copy(n).multiplyScalar(Math.cos(p.heading * DEG)).addScaledVector(e, Math.sin(p.heading * DEG));
     });
-    globe.setSigns(levs.filter(b => b.def.sign && b.def.sea).map(b => ({ dir: b.dir, kind: b.def.sign, fwd: b.fwd })));
+    globe.setSigns(levs.filter(b => b.def.sign && b.def.sea).map(b => ({ dir: b.dir, kind: b.def.sign, fwd: b.fwd, k: b.def.signK })));
   }
   const flash = document.createElement('div'); flash.className = 'wm-flash'; root.appendChild(flash);
   let toastEl = null;
@@ -708,6 +709,11 @@ function build(root, T, L, opts) {
       U.uFogCol.value.copy(new THREE.Color(0.30, 0.32, 0.37).multiplyScalar(0.25 + 0.75 * dayness)); skyU.uTop.value.copy(U.uFogCol.value).multiplyScalar(0.7);
       U.uHazeCol.value.copy(U.uFogCol.value); skyU.uWidowVis.value = 0; skyU.uEmberVis.value = 0; U.uMoonCol.value.multiplyScalar(0.15); skyU.uDusk.value = 0;
     }
+    if (here && !here.def.storm) {   // nights at sea, painted the way a night scene is: blue and readable, never black
+      const nf = night * 0.9, fl = (c, r, g, b) => { c.r = Math.max(c.r, r * nf); c.g = Math.max(c.g, g * nf); c.b = Math.max(c.b, b * nf); };
+      fl(U.uAmbSky.value, 0.30, 0.35, 0.55); fl(U.uAmbGround.value, 0.16, 0.18, 0.28); fl(U.uMoonCol.value, 0.20, 0.23, 0.34);
+      if (U.uMoonDir.value.y < 0.2) U.uMoonDir.value.set(-0.35, 0.8, 0.45).normalize();
+    }
     seaBase.copy(U.uAmbSky.value);
     // the season on the land
     const se = seasonAt(sk.doy), sc = seasonColours(se), lu = land.uniforms;
@@ -763,6 +769,7 @@ function build(root, T, L, opts) {
       U.uFogDensity.value = seaB.def.storm ? 0.014 : 0.35 / (sd + 400);
       seaW.update(dt, U.uTime.value, seaCam);
       if (seaB.def.storm) U.uAmbSky.value.copy(seaBase).multiplyScalar(1 + seaW.flash * 1.4);
+      if (seaB.def.drift && opts.worldTime && clock.mode === 'live') timeEl.textContent = dateText(abs + 0.025 * Math.sin(U.uTime.value * 0.37) + 0.008 * Math.sin(U.uTime.value * 1.9)) + ' · the clocks drift here';
       renderer.render(seaW.scene, seaCam);
       return;
     }

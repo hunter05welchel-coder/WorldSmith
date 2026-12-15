@@ -31,7 +31,7 @@ const planetVS = `varying vec3 vP; varying vec3 vV;
 void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`;
 const planetFS = `
 uniform sampler2D uAlb, uDep, uGlow; uniform vec3 uC, uE, uN, uSun; uniform float uW, uTime, uClouds, uAlt;
-uniform vec4 uSign[4]; uniform vec3 uSignF[4];   // where a leviathan's sign is (xyz) and what it is (w: 1 petals, 2 storm); the way it faces
+uniform vec4 uSign[12]; uniform vec4 uSignF[12];   // where a leviathan's sign is (xyz) and what it is (w); the way it faces (xyz) and its size (w)
 varying vec3 vP; varying vec3 vV;
 ${NOISE}
 void main(){
@@ -55,19 +55,21 @@ void main(){
     col = mix(col, kc, known);
     glow = texture2D(uGlow, mp).r * known;
   }
-  // the signs of the leviathans out in the uncharted world
-  float storm = 0.0, flick = 0.0, petals = 0.0;
-  for (int i = 0; i < 4; i++) {
+  // the signs of the leviathans out in the uncharted world (kinds: 1 petals, 2 storm, 3 steam, 4 mist, 5 grey water, 6 wake, 7 reef)
+  float storm = 0.0, flick = 0.0, steam = 0.0, hot = 0.0, mist = 0.0, foam = 0.0;
+  vec3 stainCol = vec3(0.0); float stain = 0.0;
+  for (int i = 0; i < 12; i++) {
     vec4 sg = uSign[i];
     if (sg.w < 0.5 || dot(d, sg.xyz) < 0.995) continue;
     vec3 b = sg.xyz, e1 = normalize(cross(vec3(0.0, 1.0, 0.0), b)), n1 = cross(b, e1);
     vec2 q = vec2(dot(d, e1), dot(d, n1));
+    vec3 f = uSignF[i].xyz; float k = uSignF[i].w; vec2 fq = normalize(vec2(dot(f, e1), dot(f, n1)) + 1e-6);
+    float al = dot(q, fq), sd = dot(q, vec2(-fq.y, fq.x)), bh = max(-al, 0.0);
     if (sg.w < 1.5) {          // Haven: its blossom drifts out behind it, a pale pink slick over a thousand kilometres long
-      vec3 f = uSignF[i]; vec2 fq = normalize(vec2(dot(f, e1), dot(f, n1)) + 1e-6);
-      float al = dot(q, fq), sd = dot(q, vec2(-fq.y, fq.x)), bh = max(-al, 0.0);
       float a = smoothstep(0.0012, -0.0004, al)*exp(-bh/0.012)*exp(-pow(sd/(0.0012 + bh*0.16), 2.0));
-      petals = max(petals, a*(0.45 + 0.8*fbm(vec3(al*500.0, sd*1400.0, 2.0))));
-    } else {                   // Fork: a great storm turning round the serpent, about 3,000 km across
+      a *= 0.45 + 0.8*fbm(vec3(al*500.0, sd*1400.0, 2.0));
+      if (a > stain) { stain = a; stainCol = vec3(0.80, 0.56, 0.64); }
+    } else if (sg.w < 2.5) {   // Fork: a great storm turning round the serpent, about 3,000 km across
       vec2 p = q/0.022; float r = length(p);
       float ang = 2.6*log(max(r, 0.04)) - uTime*0.04;          // twisted tighter toward the eye, so any cloud becomes a spiral arm
       vec2 pr = vec2(cos(ang)*p.x - sin(ang)*p.y, sin(ang)*p.x + cos(ang)*p.y);
@@ -77,10 +79,34 @@ void main(){
       storm = max(storm, clamp(dens*1.7, 0.0, 1.0));
       vec2 cell = floor(p*14.0), fp = fract(p*14.0) - 0.5;       // lightning: small flashes coming and going across it
       flick = max(flick, step(0.975, h3(vec3(cell, floor(uTime*5.0))))*smoothstep(0.45, 0.0, length(fp))*smoothstep(1.0, 0.3, r));
+    } else if (sg.w < 3.5) {   // Brand: a plume of steam off the boiling sea, glowing orange at its root by night
+      float a = smoothstep(0.0008, -0.0003, al)*exp(-bh/0.006)*exp(-pow(sd/(0.0009 + bh*0.35), 2.0));
+      steam = max(steam, clamp(a*(0.55 + 0.8*fbm(vec3(al*700.0, sd*900.0, 5.0) - vec3(uTime*0.02, 0.0, 0.0))), 0.0, 1.0));
+      hot = max(hot, exp(-dot(q, q)/(0.0006*0.0006)));
+    } else if (sg.w < 4.5) {   // Drowse: a bank of pale dream-mist lying on the still water, hundreds of kilometres wide
+      float r = length(q)/0.008;
+      mist = max(mist, smoothstep(1.0, 0.25, r)*(0.4 + 0.8*fbm(vec3(q*600.0, 9.0) + vec3(0.0, uTime*0.004, 0.0))));
+    } else if (sg.w < 5.5) {   // Fester: grey dead water round it and along its drift
+      float a = max(exp(-dot(q, q)/(0.002*0.002)), smoothstep(0.0012, -0.0004, al)*exp(-bh/0.008)*exp(-pow(sd/(0.0016 + bh*0.2), 2.0)));
+      a *= 0.6 + 0.6*fbm(vec3(q*900.0, 3.0));
+      if (a > stain) { stain = a; stainCol = vec3(0.17, 0.18, 0.15); }
+    } else if (sg.w < 6.5) {   // a wake: the white V and churned water behind something huge swimming
+      float L = 0.004*k;
+      float kel = abs(abs(sd) - bh*0.36), w0 = 0.00012 + bh*0.02;
+      float vee = smoothstep(w0, 0.0, kel)*smoothstep(-0.0002, 0.0004, -al)*exp(-bh/L);
+      float trail = smoothstep(-0.0002, 0.0006, -al)*exp(-bh/(L*0.5))*exp(-pow(sd/(0.0003 + bh*0.05), 2.0));
+      foam = max(foam, clamp((vee*0.8 + trail)*(0.55 + 0.6*fbm(vec3(q*2500.0, 6.0))), 0.0, 1.0));
+    } else {                   // Clutch: turquoise shallows of a reef that moves
+      float r = length(q)/0.006;
+      float a = smoothstep(1.0, 0.3, r)*smoothstep(0.45, 0.62, fbm(vec3(q*900.0, 1.0) + b*4.0));
+      if (a > stain) { stain = a; stainCol = vec3(0.16, 0.50, 0.50); }
     }
   }
-  col = mix(col, vec3(0.80, 0.56, 0.64), clamp(petals, 0.0, 1.0)*0.85);
-  vec3 lit = col*(0.035 + 1.15*max(ndl, 0.0)) + col*vec3(0.30, 0.10, 0.03)*smoothstep(0.22, 0.0, abs(ndl));
+  col = mix(col, stainCol, clamp(stain, 0.0, 1.0)*0.85);
+  col = mix(col, vec3(0.85, 0.90, 0.95), foam*0.8);
+  float nightSign = max(foam, stain)*(1.0 - day);
+  // the night side: lit faintly by the moons and stars, so the world is dark there but never quite black
+  vec3 lit = col*(vec3(0.08, 0.10, 0.16)*(1.0 - day) + 0.035 + 1.15*max(ndl, 0.0)) + col*vec3(0.30, 0.10, 0.03)*smoothstep(0.22, 0.0, abs(ndl));
   // weather over the whole world, thinner over the known lands and gone when you're down near the map
   float cl = fbm(d*13.0 + vec3(uTime*0.004, 0.0, uTime*0.002)) * 0.75 + fbm(d*41.0 - vec3(0.0, uTime*0.003, 0.0)) * 0.25;
   float cloud = smoothstep(0.54, 0.72, cl) * uClouds * mix(0.8, 0.15, smoothstep(3.0, 0.4, r)) * smoothstep(0.02, 0.14, uAlt);
@@ -89,6 +115,10 @@ void main(){
   vec3 sc = vec3(0.62, 0.64, 0.70)*(0.03 + 1.0*max(ndl, 0.0)) + vec3(0.40, 0.15, 0.05)*smoothstep(0.22, 0.0, abs(ndl))*0.3;
   lit = mix(lit, sc, storm*0.92);
   lit += vec3(0.62, 0.50, 1.0)*flick*storm*(1.0 - 0.7*day)*1.3;   // lightning in the storm
+  lit = mix(lit, cc, steam*0.85);
+  lit = mix(lit, vec3(0.80, 0.78, 0.88)*(0.03 + 1.0*max(ndl, 0.0)), clamp(mist, 0.0, 1.0)*0.75);
+  lit += vec3(1.0, 0.40, 0.10)*hot*(1.0 - day)*1.2;
+  lit += vec3(0.10, 0.12, 0.17)*nightSign*0.9;
   lit += vec3(1.0, 0.35, 0.08)*glow*(1.0 - day)*1.4;            // the Ashward's lava, seen from space at night
   float rim = pow(1.0 - max(dot(normalize(cameraPosition - vP), d), 0.0), 5.0);
   lit = mix(lit, vec3(0.30, 0.48, 0.85)*(0.15 + 0.85*day), rim*0.45*smoothstep(-0.3, 0.3, ndl));
@@ -113,7 +143,7 @@ export function makeGlobe(renderer, tex, pins) {
   const albT = tex.albedo;
   const pu = { uAlb: { value: albT }, uDep: { value: tex.depth }, uGlow: { value: tex.glow }, uC: { value: C }, uE: { value: E }, uN: { value: N },
     uSun: { value: sun }, uW: { value: W }, uTime: { value: 0 }, uClouds: { value: 1 }, uAlt: { value: 1 },
-    uSign: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uSignF: { value: [0, 1, 2, 3].map(() => new THREE.Vector3()) } };
+    uSign: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uSignF: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) } };
   const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), new THREE.ShaderMaterial({ vertexShader: planetVS, fragmentShader: planetFS, uniforms: pu }));
   scene.add(planet);
   const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.03, 128, 64), new THREE.ShaderMaterial({ vertexShader: atmoVS, fragmentShader: atmoFS,
@@ -183,8 +213,11 @@ export function makeGlobe(renderer, tex, pins) {
       return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h };
     },
     sunDir: sun,
-    // the leviathans' signs: [{ dir, kind: 'petals' | 'storm', fwd }]
-    setSigns(list) { pu.uSign.value.forEach((v, i) => { const g = list[i]; if (g) { v.set(g.dir.x, g.dir.y, g.dir.z, g.kind === 'storm' ? 2 : 1); pu.uSignF.value[i].copy(g.fwd); } else v.set(0, 0, 0, 0); }); },
+    // the leviathans' signs: [{ dir, kind, fwd, k }]
+    setSigns(list) {
+      const K = { petals: 1, storm: 2, steam: 3, mist: 4, grey: 5, wake: 6, reef: 7 };
+      pu.uSign.value.forEach((v, i) => { const g = list[i]; if (g) { v.set(g.dir.x, g.dir.y, g.dir.z, K[g.kind] || 0); pu.uSignF.value[i].set(g.fwd.x, g.fwd.y, g.fwd.z, g.k || 1); } else v.set(0, 0, 0, 0); });
+    },
     dispose() {
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
     },

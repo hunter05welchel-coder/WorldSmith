@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 14 | Seven more leviathans placed in the world, at true size (Claude's call on where and how they show): Brand risen over a rift with the sea boiling on its back and a steam plume; Clutch over a reef; Drowse asleep in a bank of dream-mist near the equator; Fester in grey water; Kith, the mother and calves; Rush with a wake about a thousand kilometres long; Yore, six kilometres of shell and ruins. Ten of seventeen are now placed and can be seen in the app's world view. |
 | 2026-12-15 | 14, 08 | The first three leviathans placed in the world, at true size (Claude's call on where): Haven on the warm southern sea with a pink slick of blossom behind it, Fork inside a storm about 3,000 km across, Span about 300 km west of the known lands. Span is about ten kilometres tall. They can now be seen as real 3D bodies in the app's world view. |
 | 2026-12-15 | 01, 02, 08, 09, 14, LIVING-WORLD | Hunter: leviathans and titans roam the planet; the leviathans are the beings' companions — one for each being (Hunter), titans are wild giant land beasts (Hunter), both only legends in the known lands (Hunter), and ichor carries their weight (Hunter). New: Leviathans and Titans (09); seventeen leviathans in Named Beasts (08): Shiver, Haven, Peer, Flicker, Gulf, Yore, Span, Brand, Fork, Rush, Mute, Clutch, Drowse, Kith, Fathom, Fester, Lode; each being names its companion. Claude's fills: each being made its leviathan from its own ichor at the Creation; titans are ordinary beasts changed by ichor where Seams cross, and Seamrot kills them over centuries; Span walks the edges of the known lands keeping the seas stretched; Brand raised the Ashward; Gulf rose once from the Gullet in the Long Dark. |
 | 2026-12-15 | 01, 14, LIVING-WORLD | The Stillness holds at midday, the 13th hour of 26, on 9 Longdark 1312 AV (Claude's fill, so the map can show the world's real moment). |
@@ -79,7 +80,7 @@ _Newest first. One line per update._
 _Gaps Claude has flagged. Answered questions move to the bottom with the answer._
 | # | Question | Related file / entry | Status |
 |---|----------|----------------------|--------|
-| Q26 | Where are the other fourteen leviathans right now? Only Haven, Fork, and Span have been placed. | 14 > Where the Leviathans Are | Open — Claude will place each one when its 3D body is made |
+| Q26 | Where are the other seven leviathans right now? Ten are placed; Shiver, Gulf, Mute, and Fathom live in the deep, Lode in the rock, Peer is never seen, and Flicker is never the same shape twice. | 14 > Where the Leviathans Are | Open — the deep ones wait for an underwater view; Peer and Flicker need their own way of being shown |
 
 ## Contradictions Flagged
 _Places where new info conflicts with existing canon. Hunter decides._

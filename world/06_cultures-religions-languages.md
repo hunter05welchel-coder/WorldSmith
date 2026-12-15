@@ -79,7 +79,7 @@
 - **Architecture:** Turf houses, whalebone halls, snow walls
 - **Music, art, and stories:** Throat singing, bone carving, and long winter sagas
 - **Coming-of-age, marriage, and death customs:** Children come of age after surviving one night alone in winter. Marriage is sealed by sharing a winter fire. The dead are laid in the Ice Barrows, frozen forever.
-- **Holidays and festivals:** Sunreturn, when the sun rises after the long dark
+- **Holidays and festivals:** Sunreturn, when the winter whiteout over the high Pale finally breaks and the sun is seen again after weeks of storm
 - **Greetings, manners, and insults:** "Warm hearth." Calling someone "southern" means soft.
 - **Connected entries:** [[07 > The Pale Holds]]
 

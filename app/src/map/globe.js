@@ -6,7 +6,7 @@ import * as THREE from 'three';
 export const PLANET_KM = 69911;           // radius, km
 export const MAP_KM = 940;                 // width of the detailed map, km
 export const W = MAP_KM / PLANET_KM;       // the map's width as an angle on the globe (radians)
-export const LAT0 = 52 * Math.PI / 180, LON0 = 0;
+export const LAT0 = 40 * Math.PI / 180, LON0 = 0;  // canon: the known lands lie about 40° north (02 > The Size of Marrow)
 export const ALT_HAND = 0.0165;            // camera height (in planet radii) where globe and map meet
 export const ALT_MAX = 6.5;
 

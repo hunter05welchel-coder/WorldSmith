@@ -806,6 +806,15 @@ function mapPins() {
     return { name: e.name, kind, type, x: p.x / 100, y: p.y / 100, ref: { path: d.path, name: e.name }, sub: sub.slice(0, 110) };
   });
 }
+function mapRoutes() {   // entries with a "Path" field (03 > Routes) drawn as roads and sea lanes
+  const out = [];
+  S.docs.forEach(d => World.entries(d).forEach(e => {
+    const path = World.field(e, 'Path'); if (!path || path === '—') return;
+    const pts = path.split('·').map(p => p.split(',').map(Number)).filter(p => p.length === 2 && p.every(isFinite)).map(([x, y]) => [x / 100, y / 100]);
+    if (pts.length > 1) out.push({ name: e.name, type: (World.field(e, 'Type') || '').toLowerCase(), pts });
+  }));
+  return out;
+}
 function vMap(placePath, placeName, focusName) {
   $('#title').textContent = placeName ? 'Pin ' + placeName : 'Map of ' + worldName();
   document.body.classList.add('fullmap');
@@ -815,7 +824,7 @@ function vMap(placePath, placeName, focusName) {
     const el = $('#map3d'); if (!el || NAV.cur !== want) return;
     el.innerHTML = '';
     MAP = WorldMap.mount(el, {
-      pins: mapPins(), view: MAPVIEW, placing: placeName || null,
+      pins: mapPins(), routes: mapRoutes(), view: MAPVIEW, placing: placeName || null,
       onOpen: ref => { const d = doc(ref.path); if (d) go(entryHref(d, { name: ref.name })); },
       portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
       onPlace: (x, y) => {

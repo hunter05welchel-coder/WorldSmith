@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-14 | 03, 05, 06, 12, 02 | World fundamentals, part one: population of every region and people (about 7.6 million in the known world); what each region grows, sells, and buys; travel speeds and times checked against the map; eight routes with map paths; seasons; the moons' cycles; the Widow's Tides every 144 days (next: 16 Deepcold, 1312 AV); the known lands placed about 40° north. Three fixes (C9–C11). |
 | 2026-12-14 | 01, 14 | The Stillness: time is stopped at 9 Longdark, 1312 AV until the setup is done. Then Hunter starts it once: one real hour is one Marrow day, nothing scripted, Hunter watches and adds expansions. |
 | 2026-12-14 | 01, 02, 03, 08, 12 | Marrow is enormous (Hunter chose the middle way): about as wide as Jupiter, held apart against its own weight by Reach. The known lands are one small corner, the rest uncharted (C8). The 3D map becomes a globe. |
 | 2026-12-14 | 08, 07, 04, 13, 14, 19 | Every faction given a face: Garrick Hale (Lord Marshal), Vessa Thorne (the Scarred Mother), Oren Vass (First Penitent), the Eldest Still, Mirren Cole (the prisoner in the Ice Cells), Ambrose Fell (spymaster), Teshka the Unbent (Ash Concord), Asta Ninewinters (Pale Holds), Dace Mallory (Relic Brokers), Ione Varga (Ember School); Rowan Lamplighter, founder of the Lantern College. |
@@ -56,6 +57,9 @@ _Places where new info conflicts with existing canon. Hunter decides._
 | C6 — Hesper Coldwell was listed as 44, but her birthday (19 Longdark) comes after today's date (9 Longdark, 1312 AV). | 08 > Hesper Coldwell | Resolved 2026-12-14 — she's 43, turning 44 in ten days |
 | C7 — 12 said every crown signed the Cold Law; 07 and 13 say the Pale Holds never did. | 12 > The Cold Law | Resolved 2026-12-14 — the Pale Holds never signed |
 | C8 — Hunter wanted Marrow enormous (about three dozen Jupiters), but canon says physics works as ours, and a rocky world that size would crush itself. | 01, 02 > Natural / Physical Laws | Resolved 2026-12-14 — Hunter chose a middle way. Claude set it at about Jupiter's width, held apart by Reach. Its size is now the one openly physics-breaking fact besides ichor and the beings' gifts. The Rimewater became the top of the known world, not the whole world. |
+| C9 — Humans were nine in ten people while Deepfolk, Tidekin, and Ashkin were each one in twenty — more than everyone. | 05 > Peoples and Species | Resolved 2026-12-14 — real numbers: humans about 5.8 million (three in four), Ashkin 680,000, Tidekin 580,000, Deepfolk 480,000, Hollowborn 4,000 |
+| C10 — "Greyhallow to the Spine passes, 9 days by horse" didn't match the map, where the passes are three days away. | 03 > Roads, Routes, and Travel | Resolved 2026-12-14 — the 9 days is the whole King's Road, over the passes to Lastlight |
+| C11 — The Pale's Sunreturn ("when the sun rises after the long dark") needs polar night, which the known lands — all within one degree of latitude on a world this big — can't have in only one place. | 06 > Pale Culture, 02 > The Size of Marrow | Resolved 2026-12-14 — the known lands lie about 40° north; Sunreturn marks the end of the winter whiteout on the high Pale |
 
 ## Ideas Awaiting Hunter
 _Claude's proposals that aren't canon yet._

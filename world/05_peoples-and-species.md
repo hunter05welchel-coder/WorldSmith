@@ -26,7 +26,7 @@
 - **Lifespan:** About 60 years; 80 or 90 for the lucky. Regular magic use takes years off.
 - **Abilities / weaknesses:** Adaptable and numerous. Most mages are human, because most people are. No special resistance to anything.
 - **Homeland:** Everywhere, but mostly the Heartlands of Varrow [[03 > The Heartlands of Varrow]]
-- **Population and distribution:** About nine in every ten people in the world.
+- **Population and distribution:** About 5.8 million — three in every four people in the known world.
 - **Society in brief:** Kingdoms, noble houses, guilds, and farming villages; the center of the new engine age.
 - **Attitude toward other peoples:** Suspicious of anyone changed — they pity the Deepfolk, trade with the Tidekin and Ashkin, fear the Hollowborn, and burn the Mycel.
 - **Origin / creation story:** Most believe Merci shaped the first people out of birch and blossom. The truth is older: Merci brought life out of the elements Kiln forged, and humans came from that life.
@@ -40,7 +40,7 @@
 - **Lifespan:** About 40 years. Their bones turn brittle early.
 - **Abilities / weaknesses:** They can feel ichor and the Seams like heat on the skin, and their bodies handle drawing better, so magic costs them less — but they age faster. Prone to Seamrot.
 - **Homeland:** The edges of the Warm Barrens and the Seam crossings [[03 > The Warm Barrens]]
-- **Population and distribution:** Rare — a few thousand, in wandering families.
+- **Population and distribution:** Rare — about 4,000, in wandering families.
 - **Society in brief:** Small family camps that move often. Many work as relic guides.
 - **Attitude toward other peoples:** Wary. They've been driven out of most towns.
 - **Origin / creation story:** Families who lived too long beside the warm ground and the Seams began giving birth to changed children. Brood made them, and they are its favorite work, though no mortal knows that.
@@ -54,7 +54,7 @@
 - **Lifespan:** About 65 years.
 - **Abilities / weaknesses:** See well in near-darkness and hear far better than surface folk. Sunlight gives them headaches and burns their skin within an hour.
 - **Homeland:** Karrow Deep and the cave cities under the Spine; the walls of the Sink [[04 > Karrow Deep]]
-- **Population and distribution:** About one in twenty people, almost all underground.
+- **Population and distribution:** About 480,000 — one in sixteen people — almost all underground.
 - **Society in brief:** Clans bound by blood-oaths, run by clan-fathers and clan-mothers; miners and tunnel-builders.
 - **Attitude toward other peoples:** Trade with the surface, but distrust it. Respect the Ashkin as fellow craftsmen.
 - **Origin / creation story:** Cave clans who went underground in the Long Dark, thousands of years ago. Their eyes and ears changed over that long time, the way real cave-dwelling animals' do. Refugees from the War of Ash later swelled their numbers.
@@ -68,7 +68,7 @@
 - **Lifespan:** About 55 years. Drowning and fevers take many young.
 - **Abilities / weaknesses:** Larger spleens let them hold their breath for minutes at a time — the best for over ten. Excellent swimmers and sailors. Easy prey for marsh fevers.
 - **Homeland:** The Drownlands [[03 > The Drownlands]]
-- **Population and distribution:** About one in twenty people, along the west coast and islands.
+- **Population and distribution:** About 580,000 — one in thirteen people — along the west coast and islands, fewer every month to the fever.
 - **Society in brief:** Stilt villages, boat clans, and the elected Tide Courts.
 - **Attitude toward other peoples:** Open and mercantile, but resent the mainland for ignoring the fever.
 - **Origin / creation story:** Coastal humans who have dived for food in the Drownlands for thousands of years. Their bodies changed to match — the same way real sea-diving peoples' have.
@@ -82,7 +82,7 @@
 - **Lifespan:** About 50 years. The fumes catch up with them.
 - **Abilities / weaknesses:** Tolerate heat and sulfur fumes that would choke anyone else. Born smiths. Their lungs fail early.
 - **Homeland:** The Ashward [[03 > The Ashward]]
-- **Population and distribution:** About one in twenty people, almost all in the Ashward.
+- **Population and distribution:** About 680,000 — one in eleven people — almost all in the Ashward.
 - **Society in brief:** Forge-states ruled by guild-masters; the best Temper makers in the world.
 - **Attitude toward other peoples:** Proud and competitive. Still bitter toward Varrow over the War of Ash.
 - **Origin / creation story:** Their stories say they were the first people Kiln's forge touched. That's closer to true than they know.

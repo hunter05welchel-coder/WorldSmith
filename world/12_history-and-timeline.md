@@ -8,6 +8,9 @@
 - **Year naming or numbering:** Years are counted AV — After Varric's crowning
 - **Year zero / starting event:** The crowning of Varric the Founder
 - **Current year:** 1312 AV
+- **Seasons:** Winter — Longdark, Deepcold, the Dead Days, Frostwake. Spring — Thaw, Seedfall, Greening. Summer — Bloom, Highsun, Ember. Autumn — Harvest, Rot, Ashfall.
+- **The moons:** The Widow waxes and wanes every 32 days — the months were first counted by it — and the four Dead Days let the year slip four days against it every year. The Ember goes round every 9 days.
+- **The tides:** The tides run high whenever the Widow is full or dark, every 16 days. When both moons are full or dark on the same night, lined up with the sun, comes the Widow's Night and the Widow's Tides — once every 144 days. The next falls on 16 Deepcold, 1312 AV.
 
 ## Ages and Eras
 _Entry template:_

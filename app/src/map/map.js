@@ -306,6 +306,20 @@ export function mount(el, opts) {
   T.volcanoes.forEach(([x, y, pk]) => plume(x, y, 46, 0x8a847e, 60 * pk + 20, 26, 14));
   plume(T.hotWells[0], T.hotWells[1], 26, 0xe8e6e0, 22, 10, 9);
 
+  // --- roads, river routes, and sea lanes, laid over the land
+  const routes = new THREE.Group(); scene.add(routes);
+  (opts.routes || []).forEach(r => {
+    const sea = /sea/.test(r.type), river = /river/.test(r.type), pts = [];
+    for (let i = 0; i < r.pts.length - 1; i++) {
+      const [x0, y0] = r.pts[i], [x1, y1] = r.pts[i + 1], n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.004));
+      for (let k = 0; k < n; k++) { const t = k / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t; pts.push(toWorld(x, y, sea || river ? 0.004 : Math.max(D.at(x, y), 0) + 0.03)); }
+    }
+    const [xe, ye] = r.pts[r.pts.length - 1]; pts.push(toWorld(xe, ye, sea || river ? 0.004 : Math.max(D.at(xe, ye), 0) + 0.03));
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({
+      color: sea ? 0xdfe8ee : river ? 0xbfe0ee : 0xffe2a8, dashSize: sea ? 5 : 4, gapSize: sea ? 5 : 2, transparent: true, opacity: 0.95, depthWrite: false }));
+    line.computeLineDistances(); line.renderOrder = 2; routes.add(line);
+  });
+
   // --- markers and labels
   const overlay = document.createElement('div'); overlay.style.cssText = 'position:absolute;inset:0;pointer-events:none'; root.appendChild(overlay);
   const marks = [];
@@ -361,7 +375,7 @@ export function mount(el, opts) {
   if (opts.placing) { banner = document.createElement('div'); banner.className = 'wm-banner'; banner.textContent = 'Tap the map where ' + opts.placing + ' is.'; root.appendChild(banner); }
   let menu = null;
   const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
-  const layers = { seams: true, clouds: true, labels: true };
+  const layers = { seams: true, clouds: true, labels: true, routes: true };
   const TIMES = [['live', '☀', 'Live'], ['day', '☀', 'Day'], ['dusk', '◐', 'Dusk'], ['night', '☾', 'Night']];
   let timeMode = 0, clock = 0.38, dayNo = 3;
   ui.addEventListener('click', ev => {
@@ -378,7 +392,7 @@ export function mount(el, opts) {
       if (menu) return closeMenu();
       menu = document.createElement('div'); menu.className = 'wm-menu';
       const row = (k, t) => `<button data-l="${k}">${layers[k] ? '☑' : '☐'} ${t}</button>`;
-      menu.innerHTML = '<div class="h">Show</div>' + row('seams', 'Glowing Seams') + row('clouds', 'Clouds and fog') + row('labels', 'Names');
+      menu.innerHTML = '<div class="h">Show</div>' + row('seams', 'Glowing Seams') + row('clouds', 'Clouds and fog') + row('labels', 'Names') + row('routes', 'Roads and sea lanes');
       menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; closeMenu(); });
       root.appendChild(menu);
     }
@@ -611,7 +625,7 @@ export function mount(el, opts) {
     terrainMat.uniforms.uCloudAmt.value = layers.clouds ? 0.32 : 0;
 
     // clouds drift and wrap; thin out when the camera is among them
-    clouds.visible = layers.clouds;
+    clouds.visible = layers.clouds; routes.visible = layers.routes;
     clouds.children.forEach(c => {
       c.position.x += dt * 6; c.position.z += dt * 2.4;
       if (c.position.x > 760) c.position.x -= 1520; if (c.position.z > 760) c.position.z -= 1520;

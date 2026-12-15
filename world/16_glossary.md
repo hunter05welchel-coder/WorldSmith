@@ -32,6 +32,7 @@
 
 ## B
 - **The Bare Crown** — item/material — Relic — a crown, counted among weapons — 11 — _also heard as: —_
+- **The Barrens Track** — region/feature — Trail — 03 — _also heard as: —_
 - **Being** — concept — the in-world word for the gods Hunter calls the Ancients — 08 — _also heard as: —_
 - **The Black Tongue** — item/material — Relic — a living liquid — 11 — _also heard as: —_
 - **Blight** — person/being — Being of sickness and small life; holds up the tiny living things — germs, molds, and rot — that break the… — 08 — _also heard as: —_
@@ -47,6 +48,7 @@
 - **Choir-walkers** — creature/plant — Corpses moved by the Mycel — 09 — _also heard as: —_
 - **The Chosen of Lastlight** — situation — Word is spreading that a Hollowborn guide in Lastlight was chosen by a being — 14 — _also heard as: —_
 - **Cinderhaven** — place — City; capital of the Ash Concord — 04 — _also heard as: —_
+- **The Coast Road** — region/feature — Road — 03 — _also heard as: —_
 - **The Cold Law** — event/era — 1135 AV — 12 — _also heard as: —_
 - **The Cold Rites** — culture/religion/language — Almost everyone in realms that signed the Cold Accord — 06 — _also heard as: —_
 - **The Coldbox** — power/magic/invention — A tempered box that pulls heat out of whatever is inside it — food, medicine, or a corpse — 10 — _also heard as: —_
@@ -109,6 +111,7 @@
 - **Hesper Coldwell** — person/being — Commander of the Wardens of the Cold — 08 — _also heard as: —_
 - **Hesper Coldwell's Field Book** — term — Warden's field book — 19 — _also heard as: —_
 - **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
+- **The Hollow Sea Lane** — region/feature — Sea route — 03 — _also heard as: —_
 - **Hollowborn** — people — Human lineage changed by generations of living near ichor — 05 — _also heard as: —_
 - **Hollowborn Culture** — culture/religion/language — Hollowborn families — 06 — _also heard as: —_
 - **The Hot Wells** — place — Natural reactor ground — 04 — _also heard as: —_
@@ -131,6 +134,7 @@
 - **Karrow Deep** — place — Underground city — 04 — _also heard as: —_
 - **Kiln** — person/being — Being of binding, the forge, and the hearts of stars; holds up the force that binds the centers of atoms,… — 08 — _also heard as: Kill_
 - **Kin** — person/being — Being of blood, inheritance, and oaths; holds up inheritance — how parents pass themselves into children… — 08 — _also heard as: —_
+- **The King's Road** — region/feature — Road — 03 — _also heard as: —_
 - **Kingdom of Varrow** — faction — Kingdom — 07 — _also heard as: —_
 - **Kretmouth** — place — Mining and guard town — 04 — _also heard as: —_
 
@@ -160,6 +164,7 @@
 
 ## N
 - **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
+- **The North Road** — region/feature — Road — 03 — _also heard as: —_
 
 ## O
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
@@ -175,6 +180,7 @@
 - **Pale Lichen** — creature/plant — A grey-green crust on rock and wind-scoured ground — 09 — _also heard as: —_
 - **Pall** — power/magic/invention — Necromancy. Raises and drives the dead, binds remains together, and draws the last strength out of the dying — 10 — _also heard as: —_
 - **Pell Grubb** — person/being — Body-snatcher who sells warm corpses to the Warm Hand — 08 — _also heard as: —_
+- **The Pilgrims' Way** — region/feature — Road — 03 — _also heard as: —_
 - **Princess Maren Varrow** — person/being — The king's only heir, 19, a gifted Tether caster who bonds with her guards — 08 — _also heard as: —_
 
 ## Q
@@ -194,6 +200,7 @@
 
 ## S
 - **Sable Wren** — person/being — Relic guide in Lastlight; one of the chosen — 08 — _also heard as: —_
+- **The Salt Run** — region/feature — Sea route — 03 — _also heard as: —_
 - **Saltmere** — place — City on stilts; seat of the Tide Courts — 04 — _also heard as: —_
 - **The Saltmere Flood** — event/era — The Widow's Night, 1009 AV — 12 — _also heard as: —_
 - **Saltreed** — creature/plant — Tall grey-green reeds with salty stems — 09 — _also heard as: —_
@@ -246,6 +253,7 @@
 - **Varric Culture** — culture/religion/language — Humans of the Kingdom of Varrow — 06 — _also heard as: —_
 - **Varric the Founder** — person/being — First king of Varrow, crowned in year 0 of the calendar — 08 — _also heard as: —_
 - **The Vell** — region/feature — River — 03 — _also heard as: —_
+- **The Vell Barges** — region/feature — River route — 03 — _also heard as: —_
 - **Vellmouth** — place — Port town — 04 — _also heard as: —_
 - **Vent Lizards** — creature/plant — Lizard — 09 — _also heard as: —_
 - **Vessa Thorne** — person/being — Guild-Mistress of the Tithers' Guild, called the Scarred Mother. She moves the king's heart pain into… — 08 — _also heard as: —_

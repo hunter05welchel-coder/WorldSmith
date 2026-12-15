@@ -6,6 +6,8 @@ Marrow will run on its own. Until then it waits in **the Stillness**: time stopp
 - **Time speed:** one real hour is one Marrow day (a Marrow year is about 16 real days). It can never change once started.
 - **AI everywhere it can go (Hunter, 2026-12-14):** AI makes the choices, writes every conversation and thought you watch, names newborns, ships, and new places, writes the letters and songs people make, invents new forms of Deeds, and writes the daily Chronicle — as much as the monthly spending cap allows.
 - **How the cap is spent:** the most important and most interesting moments get AI first — a king's decision before a fisherman's, a first contact before a market day. When the month's budget runs out, rules carry everything until the next month. Nothing stops; it only gets plainer. Raising the cap buys more AI.
+- **The cap (Hunter, 2026-12-14):** $5 a month to start, raised to $20 a month on Friday, 18 December 2026. Time won't start before then, so the world will begin on $20. The credits are bought on the Claude Console before the start.
+- **The world doesn't wait for the camera (Hunter, 2026-12-14):** like a film that follows one story while the rest of the world keeps moving. Every place moves forward every hour whether anyone is watching or not, and everything is kept on record: who did what, where, and when. Cut back to a place and everything that happened while you were away has happened, and the Chronicle lets you catch up. Watching never changes what happens. AI choices go by importance alone; the camera only adds the words and voices for what you're watching.
 - **Hunter's role once time starts:** watch, and add expansions. The present is never edited.
 - **When time starts:** when the setup checklist below is done. World fundamentals come first, and time doesn't start until every possible Deed — every little and major choice anyone could make — is written.
 
@@ -25,21 +27,25 @@ Marrow will run on its own. Until then it waits in **the Stillness**: time stopp
   - **Outcomes.** Doing something isn't the same as doing it well. Builders run out of money, cut corners, overreach, or build something that falls down in the first winter storm.
 - **Currents vs. Deeds.** Deeds are what people choose to do. Currents are what the world does whether anyone chooses or not — weather, tides, sickness, hunger, trade flows, decay — and they carry every Deed's results onward.
 - **Watching.** The app gets a **Chronicle** of what's happening, the map shows movement and change (ships, armies, towns growing, borders moving), and important moments can be watched in place on the 3D map as glowing outlines with subtitles.
+- **Off camera.** Everything happens everywhere at once. Each place keeps its own running record (its people, stores, buildings, news, and what happened there each day), so any place can be opened at any time and shows exactly where its story stands. News travels at the speed of a rider, a ship, or a rumor: what one place knows about another can be days or months out of date.
 
 ## Expansions
 Content added like DLC, never by changing the present:
 - The far seas: something set in the Western Deep by a being keeps ships from crossing (it already explains why none ever have). An expansion later opens the way and adds new lands.
 - New islands and peoples beyond.
 - Far future: a moon with its own people, and the means to reach it.
+- **Section expansions (Hunter, 2026-12-14):** any part of the world can get an expansion made just to deepen it: foods and crops, animals, creatures, sicknesses, magic, peoples, cultures, faiths, places, factions, crafts, items, Deeds, and anything else. So the setup needs a solid first pass of everything, not every last thing. Their content enters the way it would in a living world, without changing what has already happened: a species no one had written down is found, a sickness breaks out, a crop is bred or a craft invented, a hidden order steps into the open, or a trader brings something from far away.
 
 ## Setup checklist — world fundamentals first
 1. **People and places in numbers** — population of every region, town, and people; who lives where. ✓ (first pass)
 2. **Land, food, and goods** — what each region grows, mines, and makes, how much, and what it needs. ✓ (first pass)
-3. **Travel** — roads, sea lanes, distances, speeds, seasons, weather, and the exact schedule of the moons and the Widow's Tides. ✓ (first pass; weather still to do)
-4. **Factions** — goals, strength, wealth, armies, and how they feel about one another, as numbers.
+3. **Travel and weather** — roads, sea lanes, distances, speeds, seasons, each region's year of weather, and the exact schedule of the moons and the Widow's Tides. ✓ (first pass)
+4. **Factions** — goals, strength, wealth, armies, and how they feel about one another, as numbers. ✓ (first pass, with wages and prices)
 5. **Named people as minds** — drives, fears, bonds, skills, magic, health, supplies, and where they are.
 6. **Magic in numbers** — how much each power can do and what it costs, so casting can be simulated fairly.
 7. **Creatures and sickness** — populations, ranges, behavior, and how fast diseases like the Greywater Fever spread.
+
+Every item on this list needs a solid first pass, not every last thing: section expansions can deepen any part of the world later.
 8. **The beings once time runs** — what they notice, when they grant gifts, how rarely they act.
 9. **The edges** — what holds the far seas closed until an expansion opens them.
 10. **Laws and customs** — the rules that bend people's choices.

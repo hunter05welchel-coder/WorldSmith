@@ -20,7 +20,9 @@
 - **Ancients, the** — out-of-world label — Hunter's name for the gods; never used in-world — 01 — _also heard as: —_
 - **Anselm the Unlucky** — person/being — The first recorded Hazard master — 08 — _also heard as: —_
 - **Arc** — person/being — Being of lightning, attraction, and light; holds up the push and pull between charges — lightning,… — 08 — _also heard as: —_
+- **Arc's Storms** — region/feature — — — 03 — _also heard as: —_
 - **The Ash Concord** — faction — Council of forge-states — 07 — _also heard as: —_
+- **The Ash Season** — region/feature — — — 03 — _also heard as: —_
 - **Ashhounds** — creature/plant — Wild dog — 09 — _also heard as: —_
 - **Ashkin** — people — Human lineage adapted to the volcanic south — 05 — _also heard as: —_
 - **Ashkin Culture** — culture/religion/language — The Ashkin of the Ashward — 06 — _also heard as: —_
@@ -31,7 +33,9 @@
 - **AV** — calendar — years After Varric's crowning — 12 — _also heard as: —_
 
 ## B
+- **Bad Years** — region/feature — — — 03 — _also heard as: —_
 - **The Bare Crown** — item/material — Relic — a crown, counted among weapons — 11 — _also heard as: —_
+- **The Barrens Cloudbursts** — region/feature — — — 03 — _also heard as: —_
 - **The Barrens Track** — region/feature — Trail — 03 — _also heard as: —_
 - **Being** — concept — the in-world word for the gods Hunter calls the Ancients — 08 — _also heard as: —_
 - **The Black Tongue** — item/material — Relic — a living liquid — 11 — _also heard as: —_
@@ -72,6 +76,7 @@
 - **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_
 - **The Dreaming** — realm/concept — Where minds go when bodies sleep; held up by Lull — 02 — _also heard as: —_
 - **The Drowned Bell** — place — Tavern — 04 — _also heard as: —_
+- **The Drownland Storm Season** — region/feature — — — 03 — _also heard as: —_
 - **The Drownlands** — region/feature — Ossland's west coast and the islands off it — 03 — _also heard as: —_
 
 ## E
@@ -111,6 +116,7 @@
 - **Hesper Coldwell** — person/being — Commander of the Wardens of the Cold — 08 — _also heard as: —_
 - **Hesper Coldwell's Field Book** — term — Warden's field book — 19 — _also heard as: —_
 - **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
+- **The Hollow Sea Gales** — region/feature — — — 03 — _also heard as: —_
 - **The Hollow Sea Lane** — region/feature — Sea route — 03 — _also heard as: —_
 - **Hollowborn** — people — Human lineage changed by generations of living near ichor — 05 — _also heard as: —_
 - **Hollowborn Culture** — culture/religion/language — Hollowborn families — 06 — _also heard as: —_
@@ -178,7 +184,9 @@
 - **Pale Elk** — creature/plant — Mount and herd animal — 09 — _also heard as: —_
 - **The Pale Holds** — faction — Clan confederation — 07 — _also heard as: —_
 - **Pale Lichen** — creature/plant — A grey-green crust on rock and wind-scoured ground — 09 — _also heard as: —_
+- **The Pale Whiteouts** — region/feature — — — 03 — _also heard as: —_
 - **Pall** — power/magic/invention — Necromancy. Raises and drives the dead, binds remains together, and draws the last strength out of the dying — 10 — _also heard as: —_
+- **The Pass Storms** — region/feature — — — 03 — _also heard as: —_
 - **Pell Grubb** — person/being — Body-snatcher who sells warm corpses to the Warm Hand — 08 — _also heard as: —_
 - **The Pilgrims' Way** — region/feature — Road — 03 — _also heard as: —_
 - **Princess Maren Varrow** — person/being — The king's only heir, 19, a gifted Tether caster who bonds with her guards — 08 — _also heard as: —_
@@ -192,6 +200,7 @@
 - **Reach** — person/being — Being of distance, space, and separation; holds up space itself — 08 — _also heard as: —_
 - **Relic Brokers of Lastlight** — faction — Trading company — 07 — _also heard as: —_
 - **Relics of the Ancients** — item/material — Ungodly tools and special relics from the gods — 11 — _also heard as: —_
+- **The Rime Freeze** — region/feature — — — 03 — _also heard as: —_
 - **The Rime Wall** — region/feature — Ridge — 03 — _also heard as: —_
 - **Rimegate** — place — Border fort — 04 — _also heard as: —_
 - **The Rimewater** — region/feature — Frozen sea — 03 — _also heard as: —_
@@ -213,10 +222,12 @@
 - **The Silent Stair** — place — Monastery — 04 — _also heard as: —_
 - **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_
 - **Sink Crawlers** — creature/plant — Giant cave arthropod — 09 — _also heard as: —_
+- **The Sink Fogs** — region/feature — — — 03 — _also heard as: —_
 - **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
 - **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
 - **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
 - **Spore-speech** — culture/religion/language — The Mycel — 06 — _also heard as: —_
+- **The Spring Floods** — region/feature — — — 03 — _also heard as: —_
 - **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_
 - **Stillglass** — item/material — A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if… — 11 — _also heard as: —_
 - **Strata** — person/being — Being of stone, burial, and deep time; holds up the slow making of rock — layer on layer, pressure turning… — 08 — _also heard as: Strada_

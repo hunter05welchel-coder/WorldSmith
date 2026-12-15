@@ -75,6 +75,9 @@ _Entry template:_
 
 ## Currency and Economy
 - **Currencies and exchange rates:** Varrow: gold crowns, silver marks, copper bits (1 crown = 20 marks = 240 bits). The Ashward pays in stamped ashsteel bars. The Drownlands use salt-scrip. Deepfolk prefer stillglass shards.
+- **What the coins are worth:** a standard ashsteel bar is worth about 5 crowns. Drownland salt-scrip trades at about a mark a note, and less every month of the fever. Deepfolk weigh their stillglass shards: a finger-length shard is worth about 3 crowns now, three times what it was in 1310 AV.
+- **Wages (Greyhallow, 1312 AV):** a farmhand earns about 8 bits a day, a laborer a mark, a skilled smith or engine-fitter 2 to 3 marks. An Ironguard soldier gets 6 bits a day and his bread. A carrier is paid about 5 marks to take someone's pain for a day — more since the fever. A licensed mage earns 50 to 200 crowns a year.
+- **Prices (Greyhallow, 1312 AV):** a loaf of bread, 1 bit · a pint of ale, 2 bits · a night at an inn, 4 bits · cooling a body at the Cold Markets, 3 marks · a sack of grain, 10 marks · a firelock, 2 crowns · an ashsteel sword, 4 crowns · a cow, 3 crowns · a horse, 8 crowns · a fishing boat, 12 crowns · a coldbox, 20 crowns · a stone house, 150 crowns · a mill-sized Thace engine, 2,000 crowns · a sailing ship, 1,500 crowns · an engine ship, 30,000 crowns. In Lastlight, food costs three times as much [[03 > The Sink]].
 - **Main industries:** Farming, mining, Temper engines, stillglass, ashsteel, salt, fishing, whaling, relic brokering
 - **Trade routes and partners:** The Hollow Sea lanes (Varrow–Ashward), the Vell barges, the Deep Roads (Deep Clans to everyone), the Drownland salt trade
 - **Banking and debt:** House Kessel holds most of Varrow's debts, including the crown's

@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-14 | 03, 02, 07, 13, 14 | World fundamentals, part two: every region's year of weather, and eleven weather patterns (the Spring Floods, the Pass Storms, the Sink Fogs, the Pale Whiteouts, the Rime Freeze, the Drownland Storm Season, the Ash Season, the Hollow Sea Gales, the Barrens Cloudbursts, Bad Years, Arc's Storms). Every faction given numbers (people, fighters, ships, money, debts) and a standing toward the others on a scale from at war (−3) to sworn (+3). What the coins are worth, wages, and prices. The weather as time stands stopped. |
 | 2026-12-14 | 03, 05, 06, 12, 02 | World fundamentals, part one: population of every region and people (about 7.6 million in the known world); what each region grows, sells, and buys; travel speeds and times checked against the map; eight routes with map paths; seasons; the moons' cycles; the Widow's Tides every 144 days (next: 16 Deepcold, 1312 AV); the known lands placed about 40° north. Three fixes (C9–C11). |
 | 2026-12-14 | 01, 14 | The Stillness: time is stopped at 9 Longdark, 1312 AV until the setup is done. Then Hunter starts it once: one real hour is one Marrow day, nothing scripted, Hunter watches and adds expansions. |
 | 2026-12-14 | 01, 02, 03, 08, 12 | Marrow is enormous (Hunter chose the middle way): about as wide as Jupiter, held apart against its own weight by Reach. The known lands are one small corner, the rest uncharted (C8). The 3D map becomes a globe. |

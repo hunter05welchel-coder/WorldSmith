@@ -83,6 +83,7 @@ _Gravity, light, death, life, healing, aging, energy, anything that differs from
 
 ## Weather and Elemental Forces
 - Weather works as in our world. Storms come from Arc and Surge's work, though no one knows it.
+- Each region keeps its own year of weather — the Drownland storm season, the Ash Season, the Pale whiteouts, the spring floods of the Vell. From day to day, weather is chance within that pattern, and about one year in five runs harder than usual somewhere [[03 > Bad Years]].
 - Dead calms before big storms; Tidekin say the sea is holding its breath.
 - Careless Heave draws leave frost scars in summer and dead zones where nothing grows.
 - The Ashward has an ash season, when volcanic ash falls like snow.

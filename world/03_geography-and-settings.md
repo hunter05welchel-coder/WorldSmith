@@ -13,6 +13,7 @@ _Entry template:_
 - **Location on the map:** —
 - **Terrain:** —
 - **Climate:** —
+- **Weather through the year:** —
 - **Notable landmarks:** —
 - **Who lives here:** —
 - **Population:** —
@@ -27,6 +28,7 @@ _Entry template:_
 - **Location on the map:** South-central Ossland, west of the Spine
 - **Terrain:** Rolling farmland and river valleys along the Vell
 - **Climate:** Temperate, with wet springs and cold winters
+- **Weather through the year:** Winter 22–38°F, snow on and off that lies a few weeks at a time; the Vell rarely freezes. Spring 40–62°F and the wettest season, when the Spine's snowmelt floods the Vell [[03 > The Spring Floods]]. Summer 65–85°F with thunderstorms. Autumn 45–65°F, dry and clear for the harvest, turning wet by Ashfall.
 - **Notable landmarks:** Greyhallow, the Vell, the Coldhouse at Vellmouth
 - **Who lives here:** Mostly humans
 - **Population:** About 5.2 million, including Greyhallow
@@ -42,6 +44,7 @@ _Entry template:_
 - **Location on the map:** A mountain range running north to south down the middle of Ossland
 - **Terrain:** High peaks, deep valleys, and cave systems that go down for miles
 - **Climate:** Bitter cold on the peaks; steady and cool underground
+- **Weather through the year:** On the peaks, winter −20 to 10°F and summer 30–50°F; storms close the high passes for days at a time in deep winter [[03 > The Pass Storms]]. The valleys are milder. Underground it is a steady, damp 50°F all year.
 - **Notable landmarks:** Karrow Deep, the Scorch Line, the Deep Roads
 - **Who lives here:** Deepfolk below, a few human herders above
 - **Population:** About 520,000 — some 450,000 Deepfolk below and a few tens of thousands of human herders above
@@ -57,6 +60,7 @@ _Entry template:_
 - **Location on the map:** East-central Ossland
 - **Terrain:** A collapsed basin forty miles across, its walls cut into layered rock. New sinkholes still open every year.
 - **Climate:** Cool and damp; fog pools at the bottom
+- **Weather through the year:** Winter 25–40°F, summer 55–72°F. Fog most mornings; at the bottom it can sit for days [[03 > The Sink Fogs]]. Spring rain runs into the cracks, and most new sinkholes open then.
 - **Notable landmarks:** Lastlight on the rim, Sunken Varrow at the bottom
 - **Who lives here:** Relic hunters, Deepfolk in the walls, Hollowborn guides
 - **Population:** About 35,000 — most of them Deepfolk in the walls, plus Lastlight
@@ -72,6 +76,7 @@ _Entry template:_
 - **Location on the map:** The far north of Ossland
 - **Terrain:** Tundra, ice fields, and frozen coast along the Rimewater
 - **Climate:** Frozen most of the year; brief cold summers
+- **Weather through the year:** Winter −30 to 0°F, with whiteouts on the high plateau that last days or weeks [[03 > The Pale Whiteouts]]. Spring 0–30°F. Summer 35–55°F, short, with fog rolling in off the Rimewater. Autumn 10–35°F; the first snows come in Rot.
 - **Notable landmarks:** Frosthold, the Rime Wall
 - **Who lives here:** Hardy human clans
 - **Population:** About 250,000
@@ -87,6 +92,7 @@ _Entry template:_
 - **Location on the map:** North-central Ossland, between the Heartlands and the Pale
 - **Terrain:** An ancient forest of birch and wild cherry, thick with moss and fungus
 - **Climate:** Cool and wet
+- **Weather through the year:** Winter 10–30°F, with deep snow under the trees. Spring 35–55°F and wet. Summer 55–72°F, mild and damp. Autumn 35–55°F, the wettest season: rain most days and mist between the birches.
 - **Notable landmarks:** The Weeping Grove
 - **Who lives here:** Woodcutters, Blossom Sisters, and the Mycel beneath the floor
 - **Population:** About 300,000, mostly in villages along its southern edge
@@ -102,6 +108,7 @@ _Entry template:_
 - **Location on the map:** Ossland's west coast and the islands off it
 - **Terrain:** Marsh, mangrove, tidal flats, and drowned forests, sinking a little every year
 - **Climate:** Hot, humid, and stormy; huge tides from the two moons
+- **Weather through the year:** Winter 50–65°F, the dry season: clear and mild. Spring 68–85°F, growing heavy and humid. Summer 85–98°F and steaming. From Highsun to Rot comes the storm season [[03 > The Drownland Storm Season]].
 - **Notable landmarks:** Saltmere, the fever pits
 - **Who lives here:** Tidekin
 - **Population:** About 600,000, down from 660,000 before the fever
@@ -117,6 +124,7 @@ _Entry template:_
 - **Location on the map:** A chain of volcanic islands south of Ossland, across the Hollow Sea
 - **Terrain:** Black rock, obsidian fields, hot springs, and active volcanoes
 - **Climate:** Hot, dry, and smoky; ash falls like snow in the wet season
+- **Weather through the year:** Summer 90–110°F, dry, under a haze of smoke. Autumn 75–95°F. Winter 55–70°F and the only rainy time — the ash season, when the rain brings the volcanoes' ash down [[03 > The Ash Season]]. Spring 65–85°F. The ground near the vents is hot all year.
 - **Notable landmarks:** Cinderhaven, the Burning Coast
 - **Who lives here:** Ashkin
 - **Population:** About 700,000
@@ -132,6 +140,7 @@ _Entry template:_
 - **Location on the map:** East of the Sink, at Ossland's eastern edge
 - **Terrain:** Cracked badlands where the ground is warm to the touch and plants grow wrong or not at all
 - **Climate:** Dry; the ground stays warm even in winter
+- **Weather through the year:** Summer 95–115°F, with ground hot enough to burn bare feet. Winter 30–50°F in the air, but the ground stays warm, so snow melts as it lands. Almost no rain, except a few violent spring storms that flood the cracks [[03 > The Barrens Cloudbursts]].
 - **Notable landmarks:** The Hot Wells, the great Seam crossing
 - **Who lives here:** Hollowborn camps and exiles
 - **Population:** About 12,000 — Hollowborn camps and exiles
@@ -215,6 +224,94 @@ _Entry template:_
 - **Where:** Under the Spine, from Karrow Deep to the walls of the Sink and down toward both coasts
 - **Details:** Cart-wide Deepfolk tunnels, lit only at the junctions — some cut by hand, some far older and natural.
 - **Significance:** The only road through the Spine in winter. The Deep Clans charge a toll [[07 > The Deep Clans]].
+
+## Weather
+_Each region's year is under its entry above. These are the patterns that shape travel, food, and danger. From day to day, weather is chance within them._
+
+_Entry template:_
+### [Weather Name] `[status]`
+- **When:** —
+- **Where:** —
+- **What happens:** —
+- **How often:** —
+- **Effects:** —
+
+### The Spring Floods `[CANON]`
+- **When:** Thaw to Greening
+- **Where:** The Vell, from the Spine to Vellmouth
+- **What happens:** Snowmelt off the Spine and spring rain raise the Vell six to twelve feet. It runs fast and brown and spills over the low fields.
+- **How often:** Every spring. About one year in four it breaks its banks badly and drowns the downriver farms.
+- **Effects:** Barges going upriver slow to a crawl, and flooded fields are planted late. Floodwater leaves standing pools in fields and cellars, which is how the Greywater Fever spreads [[09 > Greywater Fever]].
+
+### The Pass Storms `[CANON]`
+- **When:** Longdark to Frostwake
+- **Where:** The high passes of the Spine, on the King's Road
+- **What happens:** Blizzards pile in from the north and close the passes for two to five days at a time.
+- **How often:** Several times each winter
+- **Effects:** Travelers wait them out in the pass huts or freeze on the road. In deep winter the Deep Roads are the only safe way through the Spine [[03 > The Deep Roads]].
+
+### The Sink Fogs `[CANON]`
+- **When:** All year; thickest on autumn and winter mornings
+- **Where:** The bottom of the Sink, and Lastlight on bad days
+- **What happens:** Cold, damp air pools in the basin and fills the bottom with fog like milk in a bowl. It can sit for days without lifting.
+- **How often:** Most mornings
+- **Effects:** Diggers lose their way, and Sink crawlers hunt in it [[09 > Sink Crawlers]].
+
+### The Pale Whiteouts `[CANON]`
+- **When:** Deepcold to Frostwake, sometimes into Thaw
+- **Where:** The high plateau of the Pale
+- **What happens:** Wind off the frozen Rimewater lifts the snow until ground and sky are one white. The sun isn't seen for days or weeks.
+- **How often:** Every winter. The longest run of them lasts three to six weeks.
+- **Effects:** The clans stay in their halls and live on their stores, so a long whiteout means hunger. When the last one breaks, usually early in Thaw, they hold Sunreturn [[06 > Pale Culture]].
+
+### The Rime Freeze `[CANON]`
+- **When:** Pack ice from Rot to Bloom. The pass at Rimegate is snowed shut from the middle of Longdark to the end of Greening.
+- **Where:** The Rimewater and the Rime Wall
+- **What happens:** The Rimewater freezes out from the shore until the pack ice runs past sight, and drifts close the Ice Gate at Rimegate [[04 > Rimegate]].
+- **How often:** Every year. In a hard year the gate shuts in Ashfall and opens in Bloom.
+- **Effects:** No road between Varrow and the Pale Holds for about half the year [[03 > The North Road]]. Whaling stops until the ice breaks up in Bloom; rimewhales feed along its edge in summer [[09 > Rimewhales]].
+
+### The Drownland Storm Season `[CANON]`
+- **When:** Highsun to Rot
+- **Where:** The Drownlands coast and islands, and the Coast Road
+- **What happens:** The warm current heats the sea, and great storms roll in off the Western Deep: a day of dead calm (the Tidekin say the sea is holding its breath), then two to four days of wind and rain that strip roofs and drive the sea inland.
+- **How often:** Four to eight great storms a season, with squalls between them
+- **Effects:** Boats are lost, the fishing stops, and the Coast Road turns to mud. A great storm that lands on a high tide is the worst thing the Drownlands know, and one that lands on a Widow's Tide can drown whole islands [[03 > The Widow's Tides]].
+
+### The Ash Season `[CANON]`
+- **When:** Longdark to Thaw
+- **Where:** The Ashward
+- **What happens:** The winter winds bring the year's only rain. It drags the volcanoes' smoke down, so grey ash falls like snow and the streets run with grey slurry.
+- **How often:** Every winter
+- **Effects:** Wet ash is heavy enough to break roofs, so they're swept every day. Ships stay in harbor on the worst days. Turned into the fields, the ash makes the volcanic soil rich.
+
+### The Hollow Sea Gales `[CANON]`
+- **When:** Bloom to Ember
+- **Where:** The Hollow Sea, worst near the Gullet
+- **What happens:** Summer heat breeds squalls that blow up in an hour, and now and then a full gale that lasts two days.
+- **How often:** Squalls most weeks; a gale once or twice a month
+- **Effects:** Sailing ships wait in port for the weather. Engine ships go anyway, and some don't come back. The Gullet's whirlpools spread wider in a gale [[03 > The Gullet]].
+
+### The Barrens Cloudbursts `[CANON]`
+- **When:** Seedfall and Greening
+- **Where:** The Warm Barrens
+- **What happens:** A black cloud builds out of a clear sky and drops a month's rain in an hour. The warm ground steams, and the cracks run like rivers.
+- **How often:** Three to five a year; some years none
+- **Effects:** Flash floods drown camps in the cracks. For a few days afterward, plants grow fast and wrong.
+
+### Bad Years `[CANON]`
+- **When:** Any year
+- **Where:** Any region
+- **What happens:** A year runs harder than its pattern: a long winter, a drought, a wet harvest, a storm season that won't end.
+- **How often:** About one year in five somewhere in the known world; about one in twenty everywhere at once
+- **Effects:** Hunger, high prices, sickness, and raids. Pale raiders cross the Rime Wall in hard winters.
+
+### Arc's Storms `[CANON]`
+- **When:** Whenever Arc hunts
+- **Where:** Wherever someone Luxna has chosen goes
+- **What happens:** Storms that keep no season. They build out of clear weather, circle one place, and follow one person [[08 > Arc]].
+- **How often:** Rare. Right now storm after storm circles Lastlight [[04 > Lastlight]].
+- **Effects:** Lightning and fires. No one in Lastlight knows why the storms keep coming back.
 
 ## Roads, Routes, and Travel
 - **Main routes:** see Routes below. The tide-paths of the Drownlands are usable only at low tide.

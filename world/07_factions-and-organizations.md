@@ -13,8 +13,10 @@
 - **Membership and who can join:** —
 - **Symbol / colors / motto:** —
 - **Resources and strength:** —
+- **In numbers:** —
 - **Allies:** —
 - **Enemies:** —
+- **Standing with others:** —
 - **History:** —
 - **Secrets:** —
 - **Current state:** —
@@ -34,8 +36,10 @@
 - **Membership and who can join:** Anyone born in its lands
 - **Symbol / colors / motto:** A grey tower on black · grey and iron · "Built to Stand"
 - **Resources and strength:** The largest population, the most engines, and the Ironguard
+- **In numbers:** About 5.5 million people in the Heartlands and Greyroot. Takes in about 900,000 crowns a year and spends about a million — the army, the engines, and the interest on its debts. Owes about 2.6 million crowns, most of it to House Kessel, with about 40,000 left in the treasury. About 140 Thace engines at work in its foundries, mills, pumps, and ships. The Ironguard's 30,000 soldiers, and a navy of about 90 ships, 9 of them engine ships.
 - **Allies:** The Deep Clans (by trade), the Wardens of the Cold
 - **Enemies:** The Ash Concord (rival), the Warm Hand
+- **Standing with others:** The Ash Concord: hostile (−2) · the Tide Courts: wary (−1) — it wants their coast · the Pale Holds: wary (−1) · the Deep Clans: friendly (+1), by trade · House Varrow: sworn (+3) · House Kessel: neutral (0) — needed and feared · the Wardens of the Cold: allied (+2) · the Ironguard: sworn (+3) · the Lantern College: allied (+2) · the Warm Hand: at war (−3)
 - **History:** Founded by Varric in year 0. Lost its first capital to the Sink in 412 AV. Won the War of Ash in 1131 AV.
 - **Secrets:** The treasury is nearly empty — the king has spent it on engines.
 - **Current state:** Rich-looking, nearly broke, and facing a succession fight.
@@ -51,8 +55,10 @@
 - **Membership and who can join:** Ashkin by birth; outsiders by guild apprenticeship
 - **Symbol / colors / motto:** An anvil in flames · red and black · "Out of Fire"
 - **Resources and strength:** The best smiths and stillglass in the world; a strong navy
+- **In numbers:** About 700,000 people in nine forge-states. Takes in about 380,000 crowns' worth of ashsteel bars a year — stillglass sales have nearly doubled that since 1310 AV. About 9,000 soldiers and marines, and the strongest navy in the world: about 140 ships, 14 of them engine ships, with 6 more on the slips. The yoke vaults hold maybe a season's supply [[04 > Kretmouth]].
 - **Allies:** The Deep Clans (by trade)
 - **Enemies:** Varrow
+- **Standing with others:** Varrow: hostile (−2) · the Deep Clans: friendly (+1), by trade · the Lantern College: hostile (−2) · the Wardens of the Cold: friendly (+1) · the Warm Hand: hostile (−2) · the Tide Courts: neutral (0)
 - **History:** Started the War of Ash in 1104 AV under Queen Oriel and lost it in 1131 AV. Became a council after Oriel's death.
 - **Secrets:** They're copying the Thace Engine from stolen drawings.
 - **Current state:** Building engine ships faster than Varrow can.
@@ -68,8 +74,10 @@
 - **Membership and who can join:** Tidekin clans
 - **Symbol / colors / motto:** A bell under waves · sea-green and white · "The Tide Returns"
 - **Resources and strength:** Salt, fishing fleets, the best sailors in the world
+- **In numbers:** About 600,000 people in some 30 boat clans, down from 660,000 before the fever. About 4,000 fishing boats and 60 armed ships. About 5,000 clan fighters, half of them sick or burying their dead. Takes in about 150,000 crowns a year in salt-scrip, almost all of it now spent on the fever.
 - **Allies:** The Blossom Sisters
 - **Enemies:** Varrow, which wants their coast; the Warm Hand, officially
+- **Standing with others:** Varrow: hostile (−2) · the Blossom Sisters: allied (+2) · the Wardens of the Cold: friendly (+1) · the Warm Hand: hostile (−2) in public, friendly (+1) in secret through the Tide-Queen's deal · the Ash Concord: neutral (0)
 - **History:** Fought Varrow in the Tide Wars of the 900s AV and kept their freedom.
 - **Secrets:** The Tide-Queen pays the Warm Hand to take fever corpses.
 - **Current state:** Dying of the Greywater Fever and begging for aid.
@@ -85,8 +93,10 @@
 - **Membership and who can join:** Born to a clan, or adopted after a winter of service
 - **Symbol / colors / motto:** A white elk antler · white and blue · "The Cold Keeps"
 - **Resources and strength:** Furs, whale oil, hardy fighters
+- **In numbers:** About 250,000 people in some 40 clans. Barely uses coin: sells about 30,000 crowns' worth of furs and whale oil a year, less now that it won't sell oil to Varrow. Every grown hunter fights; the Moot can call about 12,000 spears in a few weeks. About 70 whaling boats.
 - **Allies:** None, by choice
 - **Enemies:** Varrow, in hard winters
+- **Standing with others:** Varrow: wary (−1), hostile (−2) in hard winters · the Wardens of the Cold: wary (−1) · everyone else: neutral (0), by choice
 - **History:** Never conquered.
 - **Secrets:** Some chiefs take Pall raiders south on purpose, knowing the cold protects their own dead.
 - **Current state:** Refusing to sell whale oil for Varrow's engines.
@@ -102,8 +112,10 @@
 - **Membership and who can join:** Deepfolk, by blood-oath
 - **Symbol / colors / motto:** A lamp in a circle · amber and black · "Below, We Keep Our Word"
 - **Resources and strength:** Stillglass crystal, iron, tunnel networks
+- **In numbers:** About 480,000 Deepfolk, sworn into some 25 clans. Takes in about 450,000 crowns a year from stillglass crystal, iron, silver, and the Deep Roads tolls — more every month as stillglass prices climb. About 6,000 tunnel guards, and every miner can fight in the dark.
 - **Allies:** Trade with everyone
 - **Enemies:** Relic hunters who dig into their walls
+- **Standing with others:** The Relic Brokers of Lastlight: hostile (−2) · Varrow: friendly (+1) · the Ash Concord: friendly (+1) · everyone else they trade with: friendly (+1)
 - **History:** The old cave clans united into one alliance when refugees from the War of Ash flooded the Deep Roads.
 - **Secrets:** They know about the cave under Karrow Deep and have sealed it twice. Their clan-father, Old Brann, can't die: he bears the Heartstone Key.
 - **Current state:** Getting rich, and fighting relic hunters in the Sink.
@@ -121,8 +133,10 @@
 - **Membership and who can join:** By blood
 - **Symbol / colors / motto:** The grey tower · grey and iron · "Built to Stand"
 - **Resources and strength:** The crown, the Ironguard
+- **In numbers:** The king, Princess Maren, and about a dozen cousins with distant claims; about 600 servants and retainers. The crown lands bring in about 140,000 crowns a year (part of Varrow's 900,000), all of it already pledged against the crown's debts.
 - **Allies:** The Lantern College
 - **Enemies:** House Kessel
+- **Standing with others:** House Kessel: hostile (−2) · the Lantern College: allied (+2) · the Ironguard: allied (+2) · the Tithers' Guild: friendly (+1)
 - **History:** Descended from Varric the Founder.
 - **Secrets:** Princess Maren is its last heir.
 - **Current state:** Old king, young heir, empty treasury.
@@ -138,8 +152,10 @@
 - **Membership and who can join:** By blood or marriage
 - **Symbol / colors / motto:** A gold coin on a gear · gold and brown · "Everything Has a Price"
 - **Resources and strength:** Money, the crown's debts, and four of the Unfallen [[11 > The Unfallen]]
+- **In numbers:** Corin Kessel, nine others of the blood, and about thirty more by marriage. Owns 23 foundries and 6 banks, with about 14,000 workers. Holds about 2.2 million crowns of the crown's debt and about 1.4 million of the nobles'. Takes in about 420,000 crowns a year. A household guard of 300, and four of the Unfallen [[11 > The Unfallen]].
 - **Allies:** Merchants, the Relic Brokers of Lastlight
 - **Enemies:** House Varrow
+- **Standing with others:** House Varrow: hostile (−2) · the Relic Brokers of Lastlight: allied (+2) · the Ironguard: friendly (+1) — half its officers owe them money · the Tithers' Guild: friendly (+1)
 - **History:** Rose from moneylenders to the kingdom's biggest creditor during the engine boom.
 - **Secrets:** Corin's Hazard debt is so large that his household dies in accidents every year.
 - **Current state:** Buying up the king's debts.
@@ -157,8 +173,10 @@
 - **Membership and who can join:** Anyone who can use Heave and swears the Cold Oath
 - **Symbol / colors / motto:** A snowflake over a closed eye · grey · "Cool Your Dead"
 - **Resources and strength:** About 1,200 wardens, coldboxes, and the law on their side
+- **In numbers:** About 1,200 wardens of all ranks, about 140 of them dead or sick since the fever began, and about 300 coldboxes. Paid about 70,000 crowns a year in Cold Accord dues, most of it from Varrow. About 400 of them at the Coldhouse [[04 > The Coldhouse]].
 - **Allies:** Every crown; the Blossom Sisters
 - **Enemies:** The Warm Hand, body-snatchers
+- **Standing with others:** The Warm Hand: at war (−3) · the Blossom Sisters: allied (+2) · Varrow: allied (+2) · the Tide Courts: friendly (+1) — they don't know about the Tide-Queen's deal · the Choir: hostile (−2) · the Pale Holds: wary (−1)
 - **History:** Founded by the Cold Law of 1135 AV.
 - **Secrets:** They keep a living necromancer in the Ice Cells to learn from — Mirren Cole, who can feel her way along a husk to its raiser [[08 > Mirren Cole]].
 - **Current state:** Stretched thin by the fever.
@@ -174,8 +192,10 @@
 - **Membership and who can join:** Volunteers and conscripts
 - **Symbol / colors / motto:** An iron gauntlet · grey and black · "Hold"
 - **Resources and strength:** About 30,000 soldiers with firelocks
+- **In numbers:** About 30,000 soldiers in some 250 companies, each with two to four Heave or Tether casters — about 800 casters in all. About 6,000 hold the fever line on the Vell, and Rimegate's garrison is down to half. Costs the crown about 450,000 crowns a year.
 - **Allies:** House Varrow
 - **Enemies:** Pale raiders, the Warm Hand
+- **Standing with others:** House Varrow: sworn (+3) · House Kessel: friendly (+1), through its officers' debts · the Warm Hand: hostile (−2) · the Pale Holds: wary (−1)
 - **History:** Won the War of Ash.
 - **Secrets:** Half its officers owe money to House Kessel.
 - **Current state:** Guarding the Vell against the fever.
@@ -193,8 +213,10 @@
 - **Membership and who can join:** Anyone who passes the entry test and can pay
 - **Symbol / colors / motto:** A lantern with an open eye · blue and silver · "Measure Everything"
 - **Resources and strength:** The world's biggest library of magic, the Thace Engine patents
+- **In numbers:** About 2,300 members — the master, about 80 lecturers, 400 fellows, and 1,800 students — and about 3,000 licensed mages across Varrow. About two in three hold with the Ledger School, one in three with the Ember School. Takes in about 110,000 crowns a year, most of it from the Thace Engine patents.
 - **Allies:** The crown
 - **Enemies:** The Ash Concord's Forgewrights; each other
+- **Standing with others:** House Varrow and the crown: allied (+2) · the Ash Concord: hostile (−2) · the Fifth Seat: friendly (+1) for some Ember scholars, wary (−1) for the rest · the Ledger and Ember Schools, toward each other: hostile (−2)
 - **History:** Founded 600 AV. The Ledger–Ember split happened in 1201 AV.
 - **Secrets:** The Ember School quietly worships Luxna. Its hidden head is the lecturer Ione Varga [[08 > Ione Varga]].
 - **Current state:** Planning the Warm Barrens expedition.
@@ -210,8 +232,10 @@
 - **Membership and who can join:** Licensed tithers and paid carriers
 - **Symbol / colors / motto:** A needle through a heart · red and grey · "We Carry It"
 - **Resources and strength:** Rich clients, secrets about every noble's injuries
+- **In numbers:** About 600 licensed tithers and 9,000 paid carriers. Takes in about 160,000 crowns a year, more since the fever.
 - **Allies:** The nobility
 - **Enemies:** The Blossom Sisters, who call them pain merchants
+- **Standing with others:** House Varrow: friendly (+1) · House Kessel: friendly (+1) · the Held Breath: friendly (+1), uneasily · the Blossom Sisters: wary (−1)
 - **History:** Licensed after the War of Ash, when soldiers needed their wounds moved.
 - **Secrets:** They move the king's heart pain into prisoners.
 - **Current state:** Busy — the fever has made pain expensive.
@@ -227,8 +251,10 @@
 - **Membership and who can join:** Anyone who buys a broker's license
 - **Symbol / colors / motto:** A hand holding a cracked stone · brown and gold · "Found Is Owned"
 - **Resources and strength:** Money and hired muscle
+- **In numbers:** A board of five, about 140 licensed brokers, about 2,000 diggers, appraisers, and guides, and about 400 hired fighters. About 250,000 crowns' worth of leavings passes through Broker Row a year.
 - **Allies:** House Kessel
 - **Enemies:** The Deep Clans
+- **Standing with others:** House Kessel: allied (+2) · the Deep Clans: hostile (−2) · Varrow: neutral (0)
 - **History:** Formed during the 1311 AV relic rush.
 - **Secrets:** Three of the five board members have died touching leavings; their seats were filled quietly. The Board has promised the Bare Crown to House Kessel [[19 > A Letter to the Board of Lastlight]].
 - **Current state:** Rich, and fighting over Sunken Varrow.
@@ -246,8 +272,10 @@
 - **Membership and who can join:** Anyone who makes the first offering of pain
 - **Symbol / colors / motto:** A closed mouth · black · "We Hold It So You Don't"
 - **Resources and strength:** Many poor followers; soldiers and the sick
+- **In numbers:** About 40,000 penitents, twice as many as before the fever, and about 300 bearers. Lives on alms — about 20,000 crowns a year.
 - **Allies:** The Tithers' Guild, uneasily
 - **Enemies:** The Blossom Sisters
+- **Standing with others:** The Blossom Sisters: hostile (−2) · the Tithers' Guild: friendly (+1), uneasily · the Fifth Seat: hostile (−2)
 - **History:** As old as the war-shrines.
 - **Secrets:** Their highest rank holds its breath until unconscious as a rite; several die each year.
 - **Current state:** Growing fast during the fever.
@@ -263,8 +291,10 @@
 - **Membership and who can join:** Anyone willing to heal with their own body's strength
 - **Symbol / colors / motto:** A white blossom · white and pink · "Let It Go"
 - **Resources and strength:** Hospitals, public love, Quicken healers
+- **In numbers:** About 6,000 sisters and brothers, about 900 of them Quicken healers, in about 120 hospitals. Lives on gifts — about 90,000 crowns a year. About 70 sisters have walked into Greyroot since the fever began.
 - **Allies:** The Wardens of the Cold, the Tide Courts
 - **Enemies:** The Held Breath, the Tithers' Guild
+- **Standing with others:** The Wardens of the Cold: allied (+2) · the Tide Courts: allied (+2) · the Held Breath: wary (−1) · the Tithers' Guild: wary (−1) · the Fifth Seat: hostile (−2)
 - **History:** The oldest order in the world.
 - **Secrets:** Sisters who heal too much quietly walk into Greyroot to die among the birches.
 - **Current state:** Starving themselves to heal the fever sick.
@@ -280,8 +310,10 @@
 - **Membership and who can join:** Anyone who lets the dice choose one big decision
 - **Symbol / colors / motto:** A die with no numbers · grey · "Either Way"
 - **Resources and strength:** Few, but everywhere
+- **In numbers:** Perhaps 15,000 who have let the dice choose, scattered everywhere; no one counts them. A few dozen have learned Hazard. They live on whatever the gambling halls pay.
 - **Allies:** Gamblers
 - **Enemies:** Anyone who hates uncertainty
+- **Standing with others:** Everyone: neutral (0) — either way
 - **History:** Ancient.
 - **Secrets:** Some have learned Hazard, and gamble other people's luck.
 - **Current state:** Taking bets on the Engine Race.
@@ -299,8 +331,10 @@
 - **Membership and who can join:** Anyone who brings a warm body
 - **Symbol / colors / motto:** An open hand with a coal in its palm · red · "Nothing Wasted"
 - **Resources and strength:** Hundreds of husks, body-snatchers, secret buyers
+- **In numbers:** About 900 members in some 40 cells, about 60 of them raisers, and about 700 husks — more every week the fever lasts. Paid in secret by the Tide-Queen and by buyers of husk labor.
 - **Allies:** The Mycel; the Tide-Queen, secretly
 - **Enemies:** The Wardens of the Cold
+- **Standing with others:** The Wardens of the Cold: at war (−3) · the Choir: allied (+2) · the Tide Courts: friendly (+1), through the deal · Varrow: hostile (−2) · the Ironguard: hostile (−2)
 - **History:** Grew out of Mother Cindral's exiled followers about twenty years ago.
 - **Secrets:** Mother Cindral is hunting a relic to stop decay.
 - **Current state:** Stronger than ever thanks to the fever.
@@ -316,8 +350,10 @@
 - **Membership and who can join:** By invitation
 - **Symbol / colors / motto:** An empty chair · none worn openly · "Someone Is Missing"
 - **Resources and strength:** Small but clever, and they hold the Black Tongue [[11 > The Black Tongue]]
+- **In numbers:** About 90 members in some 30 cells of three, led by perhaps four of the faceless.
 - **Allies:** Some Ember School scholars
 - **Enemies:** Every temple
+- **Standing with others:** Every temple and holy order: wary (−1) · Ember School scholars: friendly (+1)
 - **History:** Named for the empty fifth seat carved beside four at the Shrine of Five Seats [[04 > The Shrine of Five Seats]].
 - **Secrets:** They have a hum-stone that once hummed with no partner. They feed the Black Tongue the condemned to keep it large, and through it they've heard beings no temple has a name for.
 - **Current state:** Excited about what's coming out of the Sink.
@@ -335,8 +371,10 @@
 - **Membership and who can join:** Anyone who gives up their possessions
 - **Symbol / colors / motto:** An empty circle · undyed cloth · none — they don't speak it
 - **Resources and strength:** Visions of possible futures
+- **In numbers:** About 1,100 still ones, sitters, and novices in 14 monasteries, about 200 of them at the Silent Stair [[04 > The Silent Stair]].
 - **Allies:** None
 - **Enemies:** None
+- **Standing with others:** Everyone: neutral (0)
 - **History:** Older than Varrow.
 - **Secrets:** They sense a presence in the quiet and call it the Quiet One. It's Hush.
 - **Current state:** Several still ones have seen the same vision of the Sink opening wider.
@@ -352,8 +390,10 @@
 - **Membership and who can join:** Only the Mycel — and the bodies it grows through
 - **Symbol / colors / motto:** None
 - **Resources and strength:** Choir-walkers; every secret its dead knew
+- **In numbers:** Beyond counting. The Greyroot Choir runs under most of Greyroot; about 30 smaller choirs live in other forests, graveyards, and the fever pits, with perhaps 250 choir-walkers among them.
 - **Allies:** The Warm Hand
 - **Enemies:** Woodcutters, the Wardens of the Cold
+- **Standing with others:** The Warm Hand: allied (+2) · the Wardens of the Cold: hostile (−2) · Varrow's woodcutters: hostile (−2)
 - **History:** No one knows how long it has existed.
 - **Secrets:** It's Blight's child.
 - **Current state:** Feeding well on the fever dead.
@@ -361,6 +401,7 @@
 
 ## Relationship Web
 _Alliances, rivalries, wars, treaties between factions._
+- **How standing is measured:** at war (−3) · hostile (−2) · wary (−1) · neutral (0) · friendly (+1) · allied (+2) · sworn (+3). Standing doesn't have to match both ways, and it shifts with what happens.
 - **Varrow vs. the Ash Concord** — old war enemies, now engine rivals; bound by the Treaty of Cinders.
 - **House Varrow vs. House Kessel** — the crown against its biggest creditor.
 - **Wardens of the Cold vs. the Warm Hand** — open war in the Drownlands.

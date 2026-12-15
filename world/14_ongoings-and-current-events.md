@@ -4,6 +4,7 @@
 
 ## Current Date in the World
 - 9 Longdark, 1312 AV — early winter. Time is stopped here, in the Stillness, until the world is started [[01 > Canon Rules]].
+- **Weather now:** the first snows have reached Rimegate, and the Ice Gate is days from closing [[03 > The Rime Freeze]]. The Ash Season has begun in the Ashward [[03 > The Ash Season]]. The Drownlands are in their mild dry season. The Spine's pass storms can come any day [[03 > The Pass Storms]].
 
 ## Active Situations
 _Entry template:_

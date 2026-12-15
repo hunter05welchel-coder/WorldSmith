@@ -27,7 +27,7 @@
 - **Notable buildings / districts:** The Ashen Keep (royal palace), the Lantern College, the Foundry Ward, Kessel Hall, the Cold Market, where the dead are brought to be cooled before burial
 - **Population / who lives here:** About 180,000, mostly human
 - **Ruler / owner / faction in control:** King Aldric Varrow III [[07 > Kingdom of Varrow]]
-- **Important people here:** Aldric Varrow III, Princess Maren Varrow, Orlen Thace, Corin Kessel
+- **Important people here:** Aldric Varrow III, Princess Maren Varrow, Orlen Thace, Corin Kessel, Sefa Kessel, Bertram Aske, Lys Merrow, Ambrose Fell, Vessa Thorne, Ione Varga
 - **History:** Became the capital after Old Varrow was swallowed by the Sink in 412 AV. Besieged but never taken in the War of Ash.
 - **Secrets / hidden things:** The Warm Hand has a cell in the Foundry Ward that buys bodies from engine accidents.
 - **Current state:** Booming with engine work, and terrified the Greywater Fever will reach it up the Vell.
@@ -41,7 +41,7 @@
 - **Notable buildings / districts:** The Concord Hall, the Thousand Forges, the Glassworks, the Ash Docks
 - **Population / who lives here:** About 90,000, mostly Ashkin
 - **Ruler / owner / faction in control:** The Ash Concord [[07 > The Ash Concord]]
-- **Important people here:** The forge-masters of the Concord
+- **Important people here:** The forge-masters of the Concord: Teshka the Unbent [[08 > Teshka the Unbent]], Ruk the Hollow-Eyed [[08 > Ruk the Hollow-Eyed]], and seven more
 - **History:** Capital of the Ashward since before the calendar. Queen Oriel launched the War of Ash from here.
 - **Secrets / hidden things:** The Glassworks are building a copy of the Thace Engine from stolen drawings.
 - **Current state:** Racing Varrow to build engines and buy up stillglass.
@@ -55,7 +55,7 @@
 - **Notable buildings / districts:** The Tide Court hall, the Blossom Sisters' fever hospital, the Drowned Bell, the salt pans
 - **Population / who lives here:** About 40,000, mostly Tidekin — fewer every month to the fever
 - **Ruler / owner / faction in control:** The Tide Courts [[07 > The Tide Courts]]
-- **Important people here:** Imara Salt, Sister Ysolde, Mags Tolle
+- **Important people here:** Imara Salt, Corra Brine, Sister Ysolde, Mags Tolle
 - **History:** Built on the ruins of a stone town the sea swallowed three hundred years ago.
 - **Secrets / hidden things:** The Tide-Queen pays the Warm Hand to take away fever corpses at night.
 - **Current state:** Under quarantine, choked with the sick.
@@ -83,7 +83,7 @@
 - **Notable buildings / districts:** The Lift Yards, the Broker Row, the Fallen Man tavern
 - **Population / who lives here:** About 4,000 relic hunters, brokers, guides, and thieves
 - **Ruler / owner / faction in control:** The Relic Brokers of Lastlight [[07 > Relic Brokers of Lastlight]]
-- **Important people here:** Sable Wren, Tomas Reed
+- **Important people here:** Sable Wren, Tomas Reed, Dace Mallory, Hessa Lark; Shale's clan in the walls below [[08 > Shale]]
 - **History:** A small mining camp until a collapse in 1311 AV opened a new Seam full of leavings — and the Unfallen, the first true relic found in three hundred years.
 - **Secrets / hidden things:** Arc's storms keep circling it, and the brokers don't know why.
 - **Current state:** In the middle of a relic rush.
@@ -96,8 +96,8 @@
 - **Description:** A grey harbor town of mud, tar, and barge smoke, with the Coldhouse squatting on the hill above it and its cold smoke drifting over the roofs.
 - **Notable buildings / districts:** The River Gate, the barge docks, the old siege walls, the Burning Yard outside town
 - **Population / who lives here:** About 12,000 — humans, Tidekin sailors, and now thousands of fever refugees
-- **Ruler / owner / faction in control:** A royal reeve for the Kingdom of Varrow [[07 > Kingdom of Varrow]]
-- **Important people here:** Hesper Coldwell, when she's at the Coldhouse; Lord Marshal Garrick Hale's river camps upstream
+- **Ruler / owner / faction in control:** The royal reeve, Edric Pike [[08 > Edric Pike]], for the Kingdom of Varrow [[07 > Kingdom of Varrow]]
+- **Important people here:** Edric Pike; Hesper Coldwell, when she's at the Coldhouse; Lord Marshal Garrick Hale's river camps upstream
 - **History:** Where the War of Ash ended — Queen Oriel rotted from the hands inward at the Siege of Vellmouth in 1131 AV.
 - **Secrets / hidden things:** Fever barges from the Drownlands unload at night downstream of the Ironguard's line, for a price.
 - **Current state:** Packed with refugees from the Drownlands. The Ironguard turns back every barge heading upriver.
@@ -111,7 +111,7 @@
 - **Notable buildings / districts:** The Cave Gate, the Yoke Vaults, the sulfur works, the ashhound pens
 - **Population / who lives here:** About 6,000 Ashkin miners and guards
 - **Ruler / owner / faction in control:** The Ash Concord [[07 > The Ash Concord]], through the Gate-keepers, a guild sworn to guard the caves
-- **Important people here:** The Gate-keepers
+- **Important people here:** The Gate-keepers, led by Ama the Quiet Hand [[08 > Ama the Quiet Hand]]
 - **History:** Grew up around the cave mouth centuries ago. The yoke trade made it rich.
 - **Secrets / hidden things:** The vaults hold far less yoke than the Concord tells the crowns — maybe a season's worth — and the next bloom isn't until 1351 AV.
 - **Current state:** Guarded more tightly than Cinderhaven. Varrow's spies have been caught here twice this year.
@@ -127,7 +127,7 @@
 - **Notable buildings / districts:** The Cooling Halls, the Ice Cells, the Burning Yard
 - **Population / who lives here:** About 400 Wardens and their prisoners
 - **Ruler / owner / faction in control:** Wardens of the Cold [[07 > Wardens of the Cold]]
-- **Important people here:** Hesper Coldwell
+- **Important people here:** Hesper Coldwell; Warden-Captain Noll Ferrow [[08 > Noll Ferrow]]; Mirren Cole, in the Ice Cells
 - **History:** Built after the Cold Law of 1135 AV, on the ruins of the fort where Queen Oriel died.
 - **Secrets / hidden things:** The Ice Cells hold a necromancer the Wardens have kept alive for forty years, because she can feel her way along a husk to whoever raised it [[08 > Mirren Cole]].
 - **Current state:** Overwhelmed with fever dead from the Drownlands.
@@ -141,7 +141,7 @@
 - **Notable buildings / districts:** The Moot Ring, the Ice Barrows, where the dead are kept frozen forever
 - **Population / who lives here:** About 3,000
 - **Ruler / owner / faction in control:** The Pale Holds [[07 > The Pale Holds]]
-- **Important people here:** The clan-chiefs of the Pale
+- **Important people here:** The clan-chiefs of the Pale, among them Asta Ninewinters, Orm Blackwater [[08 > Orm Blackwater]], and Hild Seventusk [[08 > Hild Seventusk]]
 - **History:** Never taken in war; too cold to siege.
 - **Secrets / hidden things:** The Ice Barrows hold every chief who ever ruled the Pale, perfectly preserved.
 - **Current state:** Quiet; refusing Varrow's offers to buy its whale oil for engines.
@@ -155,7 +155,7 @@
 - **Notable buildings / districts:** The Ice Gate, the signal tower, the raider gibbets
 - **Population / who lives here:** About 600 Ironguard soldiers in a good year; half that now
 - **Ruler / owner / faction in control:** The Ironguard [[07 > The Ironguard]]
-- **Important people here:** A new captain every winter — none has lasted two
+- **Important people here:** A new captain every winter — none has lasted two. This winter, Captain Ilse Harrow [[08 > Ilse Harrow]]
 - **History:** Built in 1188 AV after a Pale raid burned villages as far south as Greyroot.
 - **Secrets / hidden things:** Its soldiers trade firelock powder to Pale raiders for furs, and the raiders simply use other passes.
 - **Current state:** First snows. Half the garrison was sent to the fever line on the Vell.
@@ -185,7 +185,7 @@
 - **Notable buildings / districts:** The Antler Stones, carved with Dread's folk image
 - **Population / who lives here:** No one lives here; the Held Breath come to make offerings
 - **Ruler / owner / faction in control:** The Held Breath [[07 > The Held Breath]]
-- **Important people here:** —
+- **Important people here:** Oren Vass, the First Penitent [[08 > Oren Vass]]
 - **History:** Over twenty thousand died here in 1129 AV.
 - **Secrets / hidden things:** The ground is still full of bones no one cooled — but cold for two hundred years, so useless to the Warm Hand.
 - **Current state:** Busy with pilgrims since the fever began.
@@ -199,7 +199,7 @@
 - **Notable buildings / districts:** The Dice Stone, where Dicecasters throw before big choices
 - **Population / who lives here:** Wandering Dicecasters
 - **Ruler / owner / faction in control:** The Dicecasters [[07 > The Dicecasters]]
-- **Important people here:** —
+- **Important people here:** Corwin Lott, a master of Hazard [[08 > Corwin Lott]]
 - **History:** Each ruin fell in a different century.
 - **Secrets / hidden things:** The seventh town fell because its people tried to bargain with Vail.
 - **Current state:** Crowded with gamblers betting on the Engine Race.
@@ -259,7 +259,7 @@
 - **Notable buildings / districts:** The Boiling Pools, the Dead Ring
 - **Population / who lives here:** No one for long
 - **Ruler / owner / faction in control:** No one
-- **Important people here:** —
+- **Important people here:** None. Hollowborn families keep their distance [[08 > Grey Plover]].
 - **History:** Avoided for as long as anyone remembers. The Hollowborn say their ancestors camped too close.
 - **Secrets / hidden things:** A skilled Heave caster can draw enormous heat here — and dies of Seamrot within a year.
 - **Current state:** The Lantern College is planning an expedition.

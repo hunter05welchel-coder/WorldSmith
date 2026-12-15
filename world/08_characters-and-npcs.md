@@ -383,6 +383,198 @@
 - **Means:** A lecturer's pay, and the hidden loyalty of the Ember School, about one in three of the College.
 - **Knows:** She wrote most of The Ember Answer, and she is in contact with a Fifth Seat cell.
 
+### Edric Pike `[CANON]`
+- **Who they are:** The royal reeve of Vellmouth, 52.
+- **Where:** Vellmouth [[04 > Vellmouth]]
+- **Notable trait:** Weighs coins on a brass scale instead of counting them.
+- **Drives:** To get rich before the fever reaches him; to keep the night barges secret; to keep Vellmouth's trade moving through the quarantine; to be on the right side of whoever wins the crown.
+- **Temper:** Bold 4 · Ambitious 6 · Honest 2 · Kind 3 · Devout 2 · Loyal 3 · Rash 3
+- **Bonds:** Corin Kessel: friendly (+1), his banker · the soldiers he pays: friendly (+1) · Garrick Hale: wary (−1), since it's his line being sold · Hesper Coldwell: wary (−1)
+- **Magic:** None.
+- **Health:** Sound, and terrified of the fever.
+- **Means:** The reeve's office: Vellmouth's harbor dues, about 30 town watch, and about 1,800 crowns hidden away from the night barges.
+- **Knows:** He arranges the night unloadings below the Ironguard's line and pays the soldiers to look away. He doesn't know the barges are how the fever is getting past the line.
+
+### Ilse Harrow `[CANON]`
+- **Who they are:** This winter's captain at Rimegate, 34, holding the gate with half a garrison.
+- **Where:** Rimegate [[04 > Rimegate]]
+- **Notable trait:** Took the post no one else wanted, because her brother died the last time the Pale came south.
+- **Drives:** To hold the gate until the snow shuts it; to get her soldiers back from the fever line; to live through the winter; to make the Pale pay for her brother.
+- **Temper:** Bold 8 · Ambitious 4 · Honest 7 · Kind 4 · Devout 3 · Loyal 8 · Rash 6
+- **Bonds:** Her soldiers: close (+2) · Garrick Hale: friendly (+1), and angry he took half her men · Orm Blackwater: hates (−3), though she doesn't know his name
+- **Magic:** Heave, trained; she can draw from what she holds.
+- **Health:** Healthy.
+- **Means:** About 300 soldiers where there should be 600, the signal tower, and a winter's stores.
+- **Knows:** The Ice Gate will close within days. The Pale comes south in hard winters. She's heard nothing from the Pale since Ashfall.
+
+### Bertram Aske `[CANON]`
+- **Who they are:** Lord Chancellor of Varrow and head of the royal council, 74. If the crown has no living child, the council's seven seats choose the next ruler from the royal blood.
+- **Where:** Greyhallow [[04 > Greyhallow]]
+- **Notable trait:** Has served two kings and outlived every rival at court.
+- **Drives:** To get the realm through the king's death without civil war; to keep Princess Maren alive, because if she dies the council chooses; to keep the council's power.
+- **Temper:** Bold 3 · Ambitious 5 · Honest 6 · Kind 4 · Devout 5 · Loyal 7 · Rash 1
+- **Bonds:** The king: close (+2) · Princess Maren: friendly (+1) · Corin Kessel: wary (−1) · Ambrose Fell: wary (−1)
+- **Magic:** None.
+- **Health:** Gout in both feet; his mind is as sharp as ever.
+- **Means:** The royal council, and the king's seal on the days the king is too ill to use it.
+- **Knows:** Three of the council's seven seats owe House Kessel money. If Maren died, Kessel could buy the crown outright.
+
+### Lys Merrow `[CANON]`
+- **Who they are:** The king's physician, 49.
+- **Where:** The Ashen Keep, Greyhallow [[04 > Greyhallow]]
+- **Notable trait:** The only person who has listened to the king's heart in the last five years.
+- **Drives:** To keep the king alive as long as she can; to keep what she knows from the court; to find out who carries his pain.
+- **Temper:** Bold 4 · Ambitious 3 · Honest 6 · Kind 7 · Devout 4 · Loyal 8 · Rash 2
+- **Bonds:** The king: close (+2) · Princess Maren: friendly (+1) · Vessa Thorne: wary (−1)
+- **Magic:** Quicken, skilled.
+- **Health:** Sound.
+- **Means:** The royal infirmary and its apothecary.
+- **Knows:** The king has a year or two. Someone is moving his pain away, which is why he doesn't feel how bad it is, and she suspects the Tithers' Guild.
+
+### Sefa Kessel `[CANON]`
+- **Who they are:** Corin Kessel's younger sister, 38, next in line for House Kessel.
+- **Where:** Kessel Hall, Greyhallow [[04 > Greyhallow]]
+- **Notable trait:** Never stands within ten paces of her brother.
+- **Drives:** To stay alive near Corin's debt; to be ready to take the house when the debt takes him; to keep the banks out of his gamble for the throne.
+- **Temper:** Bold 4 · Ambitious 8 · Honest 4 · Kind 3 · Devout 2 · Loyal 3 · Rash 2
+- **Bonds:** Corin Kessel: wary (−1) · Princess Maren: friendly (+1), as a quiet hedge
+- **Magic:** None.
+- **Health:** Healthy, and careful to stay that way.
+- **Means:** Runs three of House Kessel's six banks.
+- **Knows:** How big Corin's Hazard debt really is. She keeps a list of everyone it has killed.
+
+### Ruk the Hollow-Eyed `[CANON]`
+- **Who they are:** A forge-master of the Ash Concord, 51, and the loudest voice for war with Varrow.
+- **Where:** Cinderhaven [[04 > Cinderhaven]]
+- **Notable trait:** Lost his left eye to a stillglass crack and wears the shard in an ashsteel ring.
+- **Drives:** To go to war with Varrow while the Concord has more engine ships; to take the mouth of the Vell; to replace Teshka as speaker; to prove Ashkin forges beat Varric engines.
+- **Temper:** Bold 9 · Ambitious 8 · Honest 5 · Kind 2 · Devout 4 · Loyal 6 · Rash 7
+- **Bonds:** Teshka the Unbent: wary (−1) · the king: hostile (−2)
+- **Magic:** Heave, skilled.
+- **Health:** One-eyed and strong.
+- **Means:** His forge-state builds most of the Concord's engine ships.
+- **Knows:** The Concord has 14 engine ships to Varrow's 9, and Concord spies say Varrow's treasury is nearly empty.
+
+### Ama the Quiet Hand `[CANON]`
+- **Who they are:** Head of the Gate-keepers, the guild sworn to guard the yoke caves, 63.
+- **Where:** Kretmouth [[04 > Kretmouth]]
+- **Notable trait:** Has never told anyone exactly how much yoke is left — not even the council.
+- **Drives:** To guard the caves; to keep the yoke shortage hidden; to be ready for the bloom in 1351 AV.
+- **Temper:** Bold 5 · Ambitious 3 · Honest 7 · Kind 4 · Devout 7 · Loyal 10 · Rash 1
+- **Bonds:** Teshka the Unbent: close (+2) · Ruk the Hollow-Eyed: wary (−1)
+- **Magic:** Heave, skilled; she pulls the heat out of the caves' air to breathe.
+- **Health:** Her lungs are scarred from forty years in the hot caves.
+- **Means:** The Gate-keepers — about 400 sworn — the yoke caves, and Kretmouth's harbor.
+- **Knows:** Exactly how much yoke is left: about a season's worth at the rate the crowns are buying.
+
+### Orm Blackwater `[CANON]`
+- **Who they are:** A clan-chief of the Pale, 45, who takes Pall raiders south on purpose.
+- **Where:** Frosthold, and the Blackwater lands on the Rime Wall [[04 > Frosthold]]
+- **Notable trait:** Fell through the ice into black water as a boy and walked home frozen, which is how he got his name.
+- **Drives:** To raid Varrow's north every hard winter; to make his clan the strongest in the Pale; to replace Asta Ninewinters as the Moot's voice.
+- **Temper:** Bold 9 · Ambitious 8 · Honest 3 · Kind 2 · Devout 3 · Loyal 4 · Rash 7
+- **Bonds:** The Pall raiders who ride with him: friendly (+1) · Asta Ninewinters: wary (−1) · Hild Seventusk: hostile (−2)
+- **Magic:** None.
+- **Health:** Strong.
+- **Means:** The Blackwater clan, about 600 spears, and a band of about a dozen Pall casters who raid with him. The cold protects his own dead from them.
+- **Knows:** Rimegate's garrison is down to half. There's an old goat path over the Rime Wall that stays open after the Ice Gate shuts.
+
+### Hild Seventusk `[CANON]`
+- **Who they are:** A clan-chief of the Pale, 50, who wants to sell whale oil to Varrow for grain.
+- **Where:** Frosthold, and the Seventusk lands on the Rimewater shore [[04 > Frosthold]]
+- **Notable trait:** Killed seven walrus with a spear in one winter.
+- **Drives:** To feed her clan after a bad fishing year; to open trade with Varrow; to turn the Moot against Asta's refusal.
+- **Temper:** Bold 6 · Ambitious 6 · Honest 7 · Kind 6 · Devout 4 · Loyal 6 · Rash 4
+- **Bonds:** Asta Ninewinters: friendly (+1), but against her on this · Orm Blackwater: hostile (−2)
+- **Magic:** None.
+- **Health:** Healthy.
+- **Means:** The Seventusk clan, about 400 spears, 12 whaling boats, and a hold full of oil no one will buy.
+- **Knows:** Her clan's stores won't last until Thaw.
+
+### Corra Brine `[CANON]`
+- **Who they are:** A clan-speaker of the Tide Courts, 41, who wants to be the next Tide-Queen.
+- **Where:** Saltmere [[04 > Saltmere]]
+- **Notable trait:** Lost her husband and both sons to the fever, and has buried none of them — their bodies never came back from the cooling boats.
+- **Drives:** To become Tide-Queen; to find out where the dead go; to get Varrow's aid on better terms than begging.
+- **Temper:** Bold 7 · Ambitious 8 · Honest 6 · Kind 5 · Devout 6 · Loyal 6 · Rash 5
+- **Bonds:** Sister Ysolde: friendly (+1) · Hesper Coldwell: friendly (+1) · Imara Salt: wary (−1)
+- **Magic:** None.
+- **Health:** Healthy so far.
+- **Means:** The Brine clan's 200 boats and a seat on the Court.
+- **Knows:** The cooling boats leave full and arrive light. She suspects someone on the Court.
+
+### Hessa Lark `[CANON]`
+- **Who they are:** The newest member of the Relic Brokers' board, 33, seated this season after the last one died.
+- **Where:** Broker Row, Lastlight [[04 > Lastlight]]
+- **Notable trait:** Bought her seat with her dead partner's finds.
+- **Drives:** To make her name and fortune; to find out what Dace Mallory is hiding; to outlive the board's death rate.
+- **Temper:** Bold 7 · Ambitious 9 · Honest 4 · Kind 3 · Devout 2 · Loyal 3 · Rash 5
+- **Bonds:** Sable Wren: friendly (+1) — she wants her as a guide · Dace Mallory: wary (−1)
+- **Magic:** None.
+- **Health:** Healthy.
+- **Means:** A seat on the board, 30 diggers, and her partner's savings.
+- **Knows:** One crew's reports don't match its spoil heaps.
+
+### Shale `[CANON]`
+- **Who they are:** Clan-mother of the Deepfolk who live in the Sink's western walls, 60.
+- **Where:** The Sink's western walls, below Lastlight [[03 > The Sink]]
+- **Notable trait:** Has twice led her guards against broker crews who cut into her tunnels.
+- **Drives:** To drive the brokers out of the Sink's walls by force; to take back her clan's old tunnels; to push Old Brann to war.
+- **Temper:** Bold 8 · Ambitious 6 · Honest 7 · Kind 3 · Devout 5 · Loyal 8 · Rash 7
+- **Bonds:** Old Brann: friendly (+1), and impatient with him · Dace Mallory: hates (−3)
+- **Magic:** Heave, skilled.
+- **Health:** Strong.
+- **Means:** Her clan of about 9,000 in the Sink's walls, and about 600 tunnel guards.
+- **Knows:** Broker crews broke into her clan's tunnels twice this month.
+
+### Noll Ferrow `[CANON]`
+- **Who they are:** Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits.
+- **Where:** The Coldhouse [[04 > The Coldhouse]]
+- **Notable trait:** Keeper of the Ice Cells; the only warden Mirren Cole talks to without being asked.
+- **Drives:** To keep the Coldhouse running; to keep Mirren Cole alive and useful; to bring Hesper home before the fever takes her.
+- **Temper:** Bold 5 · Ambitious 4 · Honest 8 · Kind 6 · Devout 4 · Loyal 9 · Rash 2
+- **Bonds:** Hesper Coldwell: close (+2) · Mirren Cole: wary (−1)
+- **Magic:** Heave, skilled.
+- **Health:** Sound.
+- **Means:** About 400 wardens at the Coldhouse, the Ice Cells, and the archive.
+- **Knows:** He suspects Mirren pointed the wrong way on purpose, and can't prove it.
+
+### Lira Shoal `[CANON]`
+- **Who they are:** A raiser of the Warm Hand, 29.
+- **Where:** The Drownlands, near Saltmere
+- **Notable trait:** Walks with a stick since Hesper cut the tendons of her husk's knees — she felt every cut.
+- **Drives:** To earn Mother Cindral's trust; to make Hesper Coldwell pay; to keep her cell's husks hidden.
+- **Temper:** Bold 6 · Ambitious 6 · Honest 4 · Kind 4 · Devout 2 · Loyal 8 · Rash 6
+- **Bonds:** Mother Cindral: devoted (+3) · Hesper Coldwell: hates (−3)
+- **Magic:** Pall, skilled.
+- **Health:** Her knees give out under her.
+- **Means:** A cell of five and fourteen husks.
+- **Knows:** The landing under the Drowned Bell, and where Mother Cindral sleeps.
+
+### Corwin Lott `[CANON]`
+- **Who they are:** A Dicecaster and master of Hazard, 39, who sells luck at the Crossroads of Seven Ruins.
+- **Where:** The Crossroads of Seven Ruins [[04 > The Crossroads of Seven Ruins]]
+- **Notable trait:** Has won every bet for nine years.
+- **Drives:** To keep winning; to sell luck; to find a way to pay the debt without dying.
+- **Temper:** Bold 9 · Ambitious 5 · Honest 5 · Kind 4 · Devout 8 · Loyal 2 · Rash 8
+- **Bonds:** Vail: devoted (+3) · Corin Kessel: wary (−1), because he knows what Corin owes
+- **Magic:** Hazard, master.
+- **Health:** Untouched so far.
+- **Means:** About 600 crowns of winnings and a crowd of followers.
+- **Knows:** The bill always comes. He's read Anselm the Unlucky's story.
+
+### Grey Plover `[CANON]`
+- **Who they are:** Eldest of a Hollowborn family that camps at the edge of the Warm Barrens, 41 — old for a Hollowborn.
+- **Where:** The edge of the Warm Barrens [[03 > The Warm Barrens]]
+- **Notable trait:** Raised Sable Wren after Seamrot killed her parents.
+- **Drives:** To keep her family moving and fed; to keep them off the Seam crossings; to earn coin guiding the Lantern College's expedition while keeping them away from the Hot Wells.
+- **Temper:** Bold 4 · Ambitious 2 · Honest 7 · Kind 8 · Devout 3 · Loyal 9 · Rash 2
+- **Bonds:** Her family: devoted (+3) · Sable Wren: close (+2)
+- **Magic:** None, though like every Hollowborn she feels the Seams.
+- **Health:** Coughing. She's lived longer than most of her people.
+- **Means:** Three carts, a family of 19, and the oldest Seam maps her people carry.
+- **Knows:** The Seams of the Barrens by memory. The Hot Wells kill whoever stays.
+
 ## Minor NPCs
 
 ### Mags Tolle `[CANON]`

@@ -15,6 +15,7 @@
 - **A Note Under Tomas Reed's Door** — term — Note in pencil on the back of a broker's receipt — 19 — _also heard as: —_
 - **The Age of Crowns** — event/era — The founding of Varrow, the Swallowing of Old Varrow, the Tide Wars, the War of Ash, the Cold Law — 12 — _also heard as: —_
 - **Aldric Varrow III** — person/being — King of Varrow — 08 — _also heard as: —_
+- **Ama the Quiet Hand** — person/being — Head of the Gate-keepers, the guild sworn to guard the yoke caves, 63 — 08 — _also heard as: —_
 - **Ambrose Fell** — person/being — Master of the King's Listeners, Varrow's spies, and a licensed Mirage-worker  — 08 — _also heard as: —_
 - **The Ancients** — person/being — Deities of unfathomable purpose who created the world — 08 — _also heard as: —_
 - **Ancients, the** — out-of-world label — Hunter's name for the gods; never used in-world — 01 — _also heard as: —_
@@ -38,6 +39,7 @@
 - **The Barrens Cloudbursts** — region/feature — — — 03 — _also heard as: —_
 - **The Barrens Track** — region/feature — Trail — 03 — _also heard as: —_
 - **Being** — concept — the in-world word for the gods Hunter calls the Ancients — 08 — _also heard as: —_
+- **Bertram Aske** — person/being — Lord Chancellor of Varrow and head of the royal council, 74. If the crown has no living child, the… — 08 — _also heard as: —_
 - **The Black Tongue** — item/material — Relic — a living liquid — 11 — _also heard as: —_
 - **Blight** — person/being — Being of sickness and small life; holds up the tiny living things — germs, molds, and rot — that break the… — 08 — _also heard as: —_
 - **Blindfish** — creature/plant — Cave fish — 09 — _also heard as: —_
@@ -60,6 +62,8 @@
 - **Coldcrows** — creature/plant — Bird — 09 — _also heard as: —_
 - **The Coldhouse** — place — Fortress — 04 — _also heard as: —_
 - **Corin Kessel** — person/being — Heir of House Kessel and owner of most of Varrow's engine foundries; wants the throne — 08 — _also heard as: —_
+- **Corra Brine** — person/being — A clan-speaker of the Tide Courts, 41, who wants to be the next Tide-Queen — 08 — _also heard as: —_
+- **Corwin Lott** — person/being — A Dicecaster and master of Hazard, 39, who sells luck at the Crossroads of Seven Ruins — 08 — _also heard as: —_
 - **The Crossroads of Seven Ruins** — place — Ruined crossroads shrine — 04 — _also heard as: —_
 
 ## D
@@ -81,6 +85,7 @@
 
 ## E
 - **Ebb** — person/being — Being of time, memory, and endings; holds up the flow of time — 08 — _also heard as: —_
+- **Edric Pike** — person/being — The royal reeve of Vellmouth, 52 — 08 — _also heard as: —_
 - **The Eldest Still** — person/being — Head of the Quiet — whoever has gone deepest into the Vigil and come back. The current one gave up her… — 08 — _also heard as: —_
 - **The Ember Answer** — term — Pamphlet, printed with no name on it — 19 — _also heard as: —_
 - **Ember Moss** — creature/plant — Orange moss that feels warm to the touch — 09 — _also heard as: —_
@@ -101,6 +106,7 @@
 - **Garrick Hale** — person/being — Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn  — 08 — _also heard as: —_
 - **Grafting** — power/magic/invention — Regrows lost flesh — even a finger — by growing it out of the patient's own body — 10 — _also heard as: —_
 - **Gravecap** — creature/plant — Pale grey mushrooms that grow on corpses — 09 — _also heard as: —_
+- **Grey Plover** — person/being — Eldest of a Hollowborn family that camps at the edge of the Warm Barrens, 41 — old for a Hollowborn — 08 — _also heard as: —_
 - **Greybacks** — creature/plant — Draft oxen — 09 — _also heard as: —_
 - **Greyhallow** — place — Capital city — 04 — _also heard as: —_
 - **Greyroot** — region/feature — North-central Ossland, between the Heartlands and the Pale — 03 — _also heard as: —_
@@ -115,6 +121,8 @@
 - **The Held Breath** — faction — Penitent order of Dread — 07 — _also heard as: —_
 - **Hesper Coldwell** — person/being — Commander of the Wardens of the Cold — 08 — _also heard as: —_
 - **Hesper Coldwell's Field Book** — term — Warden's field book — 19 — _also heard as: —_
+- **Hessa Lark** — person/being — The newest member of the Relic Brokers' board, 33, seated this season after the last one died — 08 — _also heard as: —_
+- **Hild Seventusk** — person/being — A clan-chief of the Pale, 50, who wants to sell whale oil to Varrow for grain — 08 — _also heard as: —_
 - **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
 - **The Hollow Sea Gales** — region/feature — — — 03 — _also heard as: —_
 - **The Hollow Sea Lane** — region/feature — Sea route — 03 — _also heard as: —_
@@ -132,6 +140,7 @@
 
 ## I
 - **Ichor** — realm/concept — The leftover power of the beings' making. Like the beings, it sits outside physics — the only substance in… — 02 — _also heard as: Icor, Iker_
+- **Ilse Harrow** — person/being — This winter's captain at Rimegate, 34, holding the gate with half a garrison — 08 — _also heard as: —_
 - **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
 - **Ione Varga** — person/being — A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember… — 08 — _also heard as: —_
 - **The Ironguard** — faction — Royal army — 07 — _also heard as: —_
@@ -150,10 +159,12 @@
 - **The Lastlight Relic Rush** — situation — A collapse exposed a new Seam in the Sink's walls full of leavings, and thousands have come to dig.… — 14 — _also heard as: —_
 - **Leavings** — item/material — Anything soaked in ichor so deeply it has changed — black ichor-glass, warm crystal, fused metal, the… — 11 — _also heard as: —_
 - **The Ledger–Ember Split** — event/era — 1201 AV — 12 — _also heard as: —_
+- **Lira Shoal** — person/being — A raiser of the Warm Hand, 29 — 08 — _also heard as: —_
 - **The Long Dark** — event/era — The first peoples, the first worship, the Tidekin and Ashkin finding their homes — 12 — _also heard as: —_
 - **Lull** — person/being — Being of sleep and dreams; holds up the Dreaming, where minds go when bodies sleep, and the reason every… — 08 — _also heard as: Lol_
 - **Lullweed** — creature/plant — A soft blue-grey herb with heavy, drooping flowers — 09 — _also heard as: —_
 - **Luxna** — person/being — Being of curiosity, pride, and wonder — 08 — _also heard as: Lux na, Luxnah_
+- **Lys Merrow** — person/being — The king's physician, 49 — 08 — _also heard as: —_
 
 ## M
 - **Magic** — power/magic/invention — Real magic that works through real-world physics (energy, matter, probability) and could exist in our… — 10 — _also heard as: —_
@@ -170,6 +181,7 @@
 
 ## N
 - **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
+- **Noll Ferrow** — person/being — Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits — 08 — _also heard as: —_
 - **The North Road** — region/feature — Road — 03 — _also heard as: —_
 
 ## O
@@ -177,6 +189,7 @@
 - **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
 - **Oren Vass** — person/being — First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth… — 08 — _also heard as: —_
 - **Orlen Thace** — person/being — Head of the Lantern College and inventor of the Thace Engine — 08 — _also heard as: —_
+- **Orm Blackwater** — person/being — A clan-chief of the Pale, 45, who takes Pall raiders south on purpose — 08 — _also heard as: —_
 
 ## P
 - **The Pale** — region/feature — The far north of Ossland — 03 — _also heard as: —_
@@ -206,6 +219,7 @@
 - **The Rimewater** — region/feature — Frozen sea — 03 — _also heard as: —_
 - **Rimewhales** — creature/plant — Whale — 09 — _also heard as: —_
 - **Rowan Lamplighter** — person/being — A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern… — 08 — _also heard as: —_
+- **Ruk the Hollow-Eyed** — person/being — A forge-master of the Ash Concord, 51, and the loudest voice for war with Varrow — 08 — _also heard as: —_
 
 ## S
 - **Sable Wren** — person/being — Relic guide in Lastlight; one of the chosen — 08 — _also heard as: —_
@@ -218,6 +232,8 @@
 - **Seamrot** — creature/plant — Sickness from too long near ichor or the Hot Wells: hair falls out, gums bleed, and the skin blisters and… — 09 — _also heard as: —_
 - **The Seams** — region/feature — Lines of ichor — 03 — _also heard as: —_
 - **Seamstone** — item/material — Rock soaked in ichor; faintly warm, and it hums when a relic is near — 11 — _also heard as: —_
+- **Sefa Kessel** — person/being — Corin Kessel's younger sister, 38, next in line for House Kessel — 08 — _also heard as: —_
+- **Shale** — person/being — Clan-mother of the Deepfolk who live in the Sink's western walls, 60 — 08 — _also heard as: —_
 - **The Shrine of Five Seats** — place — Ruined shrine — 04 — _also heard as: —_
 - **The Silent Stair** — place — Monastery — 04 — _also heard as: —_
 - **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_

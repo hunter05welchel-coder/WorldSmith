@@ -4,7 +4,8 @@
 
 _The beings have no Deeds. They act however they decide [[01 > Canon Rules]]._
 
-_This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until he approves the feel._
+_Each Deed reaches many things through the catalogues at the end — what can be built, what can be made, how people earn a living — and every people does each one in its own way, so the Deeds hold thousands of real choices._
+
 
 ## Entry Template
 ### [Deed] `[status]`
@@ -23,7 +24,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 
 ## Building
 
-### Build a Dock `[DRAFT]`
+### Build a Dock `[CANON]`
 - **Kind:** Building
 - **Who can do it:** Anyone with a shore or riverbank and hands to work it: a village, a town, a lord, a guild, a clan, a smuggler.
 - **Needs:** A shoreline, timber or stone, tools, and workers for weeks or months.
@@ -42,7 +43,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Boats can land. Fishing and trade grow, and so does the place — and so do the smugglers and raiders who come with them.
 - **Connected entries:** [[03 > The Widow's Tides]], [[03 > The Drownland Storm Season]]
 
-### Dig a Well `[DRAFT]`
+### Dig a Well `[CANON]`
 - **Kind:** Building
 - **Who can do it:** A household, a village, a town, a lord.
 - **Needs:** Ground with water under it, tools, and someone who knows where to dig.
@@ -60,7 +61,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Clean water. A village can grow around a good well. Deep wells and rain cisterns keep the Greywater Fever out, though no one knows that's why [[09 > Greywater Fever]].
 - **Connected entries:** [[09 > Greywater Fever]]
 
-### Raise a Wall `[DRAFT]`
+### Raise a Wall `[CANON]`
 - **Kind:** Building
 - **Who can do it:** A village, a town, a lord, a clan, a fort's garrison.
 - **Needs:** Stone, earth, or timber, many workers, and a reason to be afraid.
@@ -77,9 +78,56 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Safety, or the feeling of it. Walled places draw people in hard times and become targets in wars.
 - **Connected entries:** [[04 > Frosthold]], [[04 > Rimegate]]
 
+### Build Something `[CANON]`
+- **Kind:** Building
+- **Who can do it:** Anyone with land, materials, and hands — from one family to a crown.
+- **Needs:** Whatever the building needs from the catalogue [[20 > Things That Can Be Built]], a place to put it, and workers.
+- **Why someone would want it:** A need the place doesn't meet yet, a growing family, pride, profit, or a rival's new roof.
+- **What it costs:** From a few crowns for a shed to tens of thousands for a fortress; see the catalogue.
+- **How long it takes:** A week to a generation.
+- **Forms:**
+  - The same building comes out differently in every people's hands: Varric grey stone, Ashkin black basalt, Tidekin tarred stilts, Deepfolk carved rock, Pale turf and whalebone.
+  - The rich build bigger than they need; the poor build with what's lying around.
+  - A builder with Heave on the crew raises stone in days that would take others months.
+- **What can go wrong:** The money runs out, the ground shifts, the builders cut corners, the first storm finds the weak spot.
+- **What it changes:** What a place can do — and how it looks to everyone who passes.
+- **Connected entries:** [[20 > Things That Can Be Built]]
+
+### Repair or Rebuild `[CANON]`
+- **Kind:** Building
+- **Who can do it:** Whoever owns the broken thing, or whoever cares enough.
+- **Needs:** Materials, skill, and time.
+- **Why someone would want it:** A storm, a fire, a flood, a raid, or plain age.
+- **What it costs:** Usually less than building new — unless it's rebuilt bigger out of pride.
+- **How long it takes:** Days to years.
+- **Forms:**
+  - A Drownland village re-stilts every house after a Widow's Tide.
+  - Ashkin rebuild in stone on the black crust of the last flow.
+  - A lord rebuilds a burned hall grander than before, so the burning looks like it didn't matter.
+  - A family patches the same roof every spring for forty years.
+- **What can go wrong:** Rebuilding in the same place the same way, and losing it the same way again.
+- **What it changes:** Whether a place recovers, or slowly empties.
+- **Connected entries:** [[03 > Bad Years]]
+
+### Tear Something Down `[CANON]`
+- **Kind:** Building
+- **Who can do it:** Owners, lords, mobs, conquerors, witherers.
+- **Needs:** Tools, workers, or Wither.
+- **Why someone would want it:** To make room, salvage the stone, erase a rival's work, burn a fever house, or punish.
+- **What it costs:** Far less than building. Wither makes it cheaper still, but Wither on a building is a crime in most places.
+- **How long it takes:** A day to a season.
+- **Forms:**
+  - Fever-town folk burn the houses of the dead.
+  - A quarry gang withers a cliff face into gravel [[09 > Husk-lung]].
+  - A new lord pulls down the old lord's statue.
+  - The Deepfolk collapse a tunnel on purpose.
+- **What can go wrong:** Bringing down more than was meant, or something that should have stayed.
+- **What it changes:** An empty space where something was — and a grudge, if it was someone else's.
+- **Connected entries:** [[10 > 8. Wither]]
+
 ## Land and Food
 
-### Clear Land for Fields `[DRAFT]`
+### Clear Land for Fields `[CANON]`
 - **Kind:** Farming
 - **Who can do it:** Farmers, a village, a lord with tenants.
 - **Needs:** Wild land, axes and fire, oxen, and seed.
@@ -96,7 +144,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** More food, more people, less forest. Merci forgives it. The Choir notices.
 - **Connected entries:** [[03 > Greyroot]], [[07 > The Choir]]
 
-### Lay In Stores for Winter `[DRAFT]`
+### Lay In Stores for Winter `[CANON]`
 - **Kind:** Survival
 - **Who can do it:** Anyone with food to spare, and anyone afraid of not having it.
 - **Needs:** Food, salt or cold to keep it, and somewhere dry or frozen to store it.
@@ -113,9 +161,202 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Who lives through the winter, and who has something to sell in spring when prices are high.
 - **Connected entries:** [[03 > Bad Years]]
 
+### Plant a Crop `[CANON]`
+- **Kind:** Farming
+- **Who can do it:** Anyone with ground and seed.
+- **Needs:** Cleared ground, seed, water, the right season, and months of work.
+- **Why someone would want it:** Food, rent, trade, or a crop worth more than the last one.
+- **What it costs:** Seed, a season's labor, and whatever the rent takes.
+- **How long it takes:** Planted in Seedfall in the Heartlands, brought in at Harvest; other regions keep their own seasons [[03 > Weather]].
+- **Forms:**
+  - Varric farmers sow grain behind greybacks [[09 > Greybacks]].
+  - The Tidekin plant saltreed in diked marsh [[09 > Saltreed]].
+  - The Ashkin grow vines and grain on terraced ash soil.
+  - The Deepfolk seed mushroom beds in the dark.
+  - A Quicken farmer speeds a crop and leaves the soil dead for years.
+- **What can go wrong:** Drought, flood, blight, frost, locusts, war, a lord who takes it all.
+- **What it changes:** Who eats next winter.
+- **Connected entries:** [[03 > The Heartlands of Varrow]]
+
+### Raise Animals `[CANON]`
+- **Kind:** Farming
+- **Who can do it:** Farmers, herders, clans.
+- **Needs:** Animals, pasture or feed, shelter, and someone to watch them.
+- **Why someone would want it:** Meat, milk, wool, hides, plowing, wealth on the hoof.
+- **What it costs:** A cow is about 3 crowns, a horse 8 [[13 > Currency and Economy]].
+- **How long it takes:** Years to build a herd.
+- **Forms:**
+  - The Pale clans follow their elk across the plateau [[09 > Pale Elk]].
+  - Heartland farms keep greybacks, sheep, and pigs.
+  - Ashkin breed ashhounds for the hunt and for war [[09 > Ashhounds]].
+  - Tidekin keep fish pens in the channels.
+- **What can go wrong:** Wolves, raids, sickness, a hard winter, a long whiteout.
+- **What it changes:** Wealth, food, and how far a family can move.
+- **Connected entries:** [[09 > Domesticated Animals and Mounts]]
+
+### Fish `[CANON]`
+- **Kind:** Food
+- **Who can do it:** Anyone near water with a line, a net, or a boat.
+- **Needs:** Water with fish in it, gear, and calm enough weather.
+- **Why someone would want it:** Food today, fish to salt and sell.
+- **What it costs:** A net, a boat (about 12 crowns), and the risk of the water.
+- **How long it takes:** A tide, a day, a season at sea.
+- **Forms:**
+  - Tidekin crews work the channels and the open coast.
+  - Deepfolk net blindfish in underground rivers [[09 > Blindfish]].
+  - Pale hunters cut holes in the ice.
+  - Varric barge crews drop lines from the Vell.
+- **What can go wrong:** Storms, Wailers, the Gullet, empty water, and in the fever months, the water itself.
+- **What it changes:** Who eats, and what the market smells like.
+- **Connected entries:** [[03 > The Drownlands]]
+
+### Hunt Game `[CANON]`
+- **Kind:** Food
+- **Who can do it:** Hunters, poachers, lords, clans.
+- **Needs:** Weapons, tracking, and wild land with animals in it.
+- **Why someone would want it:** Meat, furs, sport, or a winter with nothing else.
+- **What it costs:** Time, arrows or powder, and risk. Hunting a lord's forest without leave can cost a hand.
+- **How long it takes:** A day to a season.
+- **Forms:**
+  - Pale hunters stalk wild elk in the snow.
+  - Greyroot trappers run lines for furs.
+  - Concord nobles hunt with ashhounds for sport.
+  - A starving family sets snares where they shouldn't.
+- **What can go wrong:** Injury, bears, the Choir in the deep woods, the lord's gamekeeper.
+- **What it changes:** Food, furs for trade, and sometimes a feud.
+- **Connected entries:** [[03 > Greyroot]]
+
+### Forage `[CANON]`
+- **Kind:** Food
+- **Who can do it:** Anyone, especially the poor.
+- **Needs:** Wild land and knowing what's safe.
+- **Why someone would want it:** Free food, medicine, herbs to sell.
+- **What it costs:** Time, and the risk of picking the wrong thing.
+- **How long it takes:** Hours.
+- **Forms:**
+  - Herbwives gather lullweed for sleep [[09 > Lullweed]].
+  - Children pick berries along the hedges.
+  - Hollowborn gather ember moss for warmth [[09 > Ember Moss]].
+  - Someone picks gravecaps off an old grave and regrets it [[09 > Gravecap]].
+- **What can go wrong:** Poison, getting lost, the Choir's threads under the leaves.
+- **What it changes:** A little food, a little medicine, a little money.
+- **Connected entries:** [[09 > Plants and Fungi]]
+
+### Bring In the Harvest `[CANON]`
+- **Kind:** Farming
+- **Who can do it:** Every farm, every village, every lord with fields.
+- **Needs:** Hands, and dry weather.
+- **Why someone would want it:** A year's work is in the field, and it won't wait.
+- **What it costs:** Every pair of hands for weeks — children, the old, hired laborers.
+- **How long it takes:** About a month, in Harvest in the Heartlands.
+- **Forms:**
+  - Whole villages work from dawn to dark, then feast.
+  - Lords hire laborers by the day.
+  - Pale clans bring in hay and dry fish before the first snow.
+  - A Quicken caster ripens a late field — and ages the soil.
+- **What can go wrong:** Rain at the wrong time, a war that takes the young men, rot in the stores.
+- **What it changes:** Prices, rents, and how the winter goes [[20 > Lay In Stores for Winter]].
+- **Connected entries:** [[06 > Varric Culture]]
+
+### Ration Food `[CANON]`
+- **Kind:** Survival
+- **Who can do it:** A household, a town council, a fort's captain, a clan chief.
+- **Needs:** Stores that won't last at the rate they're being eaten.
+- **Why someone would want it:** A siege, a hard winter, a closed road, a failed harvest.
+- **What it costs:** Hunger, anger, and sometimes order.
+- **How long it takes:** Until the danger passes.
+- **Forms:**
+  - Rimegate's captain halves the bread ration when the Ice Gate shuts [[08 > Ilse Harrow]].
+  - A Pale chief feeds the children and hunters first.
+  - A city sets fixed bread prices and hangs hoarders.
+  - A family quietly skips meals and tells no one.
+- **What can go wrong:** Riots, theft, the weak starving while the strong cheat.
+- **What it changes:** Who makes it to spring.
+- **Connected entries:** [[03 > Bad Years]]
+
+## Work and Craft
+
+### Make Something `[CANON]`
+- **Kind:** Craft
+- **Who can do it:** Anyone with the skill, the tools, and the materials.
+- **Needs:** What the thing needs from the catalogue [[20 > Things That Can Be Made]].
+- **Why someone would want it:** To use it, sell it, give it, or prove they can.
+- **What it costs:** Materials and time; skill cuts both.
+- **How long it takes:** An hour to a year.
+- **Forms:**
+  - The same blade is ashsteel from a Concord forge, iron from a village smithy, or stillglass-edged from a Deepfolk master.
+  - A tempered version of anything costs more and fades with time [[10 > 6. Temper]].
+  - Rich buyers pay for beauty; poor ones pay for what lasts.
+- **What can go wrong:** Bad materials, a flawed piece, a tempering that bleeds back into the maker's hands.
+- **What it changes:** What exists in the world, one thing at a time.
+- **Connected entries:** [[20 > Things That Can Be Made]]
+
+### Take Work `[CANON]`
+- **Kind:** Work
+- **Who can do it:** Anyone who needs money.
+- **Needs:** Someone hiring, and the strength or skill they want.
+- **Why someone would want it:** Wages, food, a trade, a way out of the village.
+- **What it costs:** Time, and whatever the work does to the body.
+- **How long it takes:** A day's hire to a lifetime.
+- **Forms:**
+  - A farmhand earns about 8 bits a day; a laborer a mark; a smith 2 to 3 marks [[13 > Currency and Economy]].
+  - Diggers sign on with a Lastlight broker.
+  - A strong back joins the Ironguard for 6 bits and bread.
+  - The poor sell their pain as carriers for the Tithers' Guild [[07 > The Tithers' Guild]].
+- **What can go wrong:** Unpaid wages, injury, a foundry accident, a master who owns more than the work.
+- **What it changes:** Who has money, and who has power over whom.
+- **Connected entries:** [[20 > Ways to Make a Living]]
+
+### Open a Workshop `[CANON]`
+- **Kind:** Work
+- **Who can do it:** A trained crafter with some savings, a guild, a lord, a bank.
+- **Needs:** A building, tools, materials, and buyers.
+- **Why someone would want it:** To work for themselves, take apprentices, grow rich.
+- **What it costs:** From about 20 crowns for a cobbler's bench to 2,000 for a foundry with an engine.
+- **How long it takes:** A season to set up; years to build a name.
+- **Forms:**
+  - A village smithy.
+  - A Greyhallow foundry with a Thace engine and fifty workers.
+  - A Tidekin net-loft on the stilts.
+  - A Deepfolk stillglass-cutter's bench deep in Karrow.
+- **What can go wrong:** Debts, fire, rivals, a guild that won't let you in.
+- **What it changes:** A trade gets done here now, and people come for it.
+- **Connected entries:** [[13 > Currency and Economy]]
+
+### Mine `[CANON]`
+- **Kind:** Work
+- **Who can do it:** Miners, clans, lords, banks, desperate diggers.
+- **Needs:** A seam of something worth taking, tools, timber, and air.
+- **Why someone would want it:** Iron, silver, coal, salt, stillglass crystal, sulfur, leavings.
+- **What it costs:** Years of digging, and lives.
+- **How long it takes:** A season to open a shaft, generations to work it out.
+- **Forms:**
+  - The Deep Clans cut stillglass veins under the Spine [[07 > The Deep Clans]].
+  - The Ashkin mine sulfur at Kretmouth.
+  - Lastlight diggers chip leavings out of the Sink's walls.
+  - A village digs a small coal pit in a hillside.
+- **What can go wrong:** Cave-ins, bad air, flooding, Sink Crawlers, and Maw's pull in the deepest places [[08 > Maw]].
+- **What it changes:** Wealth flows from wherever the rock was richest.
+- **Connected entries:** [[11 > Materials]]
+
+### Cut Timber `[CANON]`
+- **Kind:** Work
+- **Who can do it:** Woodcutters, villages, lords, engine-fuel contractors.
+- **Needs:** Forest, axes, and a way to move the logs.
+- **Why someone would want it:** Building, fuel, ships, bloodbirch for tempering.
+- **What it costs:** Labor, and the forest.
+- **How long it takes:** Seasons.
+- **Forms:**
+  - Engine contractors clear Greyroot for fuel [[03 > Greyroot]].
+  - A village cuts its winter firewood.
+  - Shipwrights pick single tall trees for masts.
+- **What can go wrong:** Falling trees, the Choir, the Blossom Sisters at the edge of a grove, Merci's birches with faces in them.
+- **What it changes:** The forest shrinks; the towns grow.
+- **Connected entries:** [[04 > The Weeping Grove]]
+
 ## Trade
 
-### Open a Trade Route `[DRAFT]`
+### Open a Trade Route `[CANON]`
 - **Kind:** Trade
 - **Who can do it:** A merchant, a guild, a town, a clan, a smuggler.
 - **Needs:** Something to sell, someone far off who wants it, and a way to get there.
@@ -132,7 +373,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Goods, money, news, and sickness all start moving along it.
 - **Connected entries:** [[03 > Routes]]
 
-### Corner a Market `[DRAFT]`
+### Corner a Market `[CANON]`
 - **Kind:** Trade
 - **Who can do it:** Anyone rich enough to buy most of something.
 - **Needs:** Money, storage, and nerve.
@@ -148,9 +389,86 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Prices, and who has to beg whom.
 - **Connected entries:** [[14 > The Engine Race]]
 
+### Sell `[CANON]`
+- **Kind:** Trade
+- **Who can do it:** Anyone with something someone wants.
+- **Needs:** Goods and a buyer.
+- **Why someone would want it:** Money, a better price than last week, getting rid of something.
+- **What it costs:** Market fees, tolls, and sometimes honesty.
+- **How long it takes:** Minutes to a season.
+- **Forms:**
+  - A farmer at a village market.
+  - A broker on Broker Row [[13 > Currency and Economy]].
+  - A Tidekin family selling salt by the scrip.
+  - A smuggler selling at night with no questions.
+- **What can go wrong:** Cheated, robbed, prices crash, the buyer can't pay.
+- **What it changes:** Who has what.
+- **Connected entries:** [[11 > Trade Goods and Commodities]]
+
+### Lend Money `[CANON]`
+- **Kind:** Trade
+- **Who can do it:** Banks, rich families, temples, guilds, a neighbor with savings.
+- **Needs:** Money to spare and a borrower.
+- **Why someone would want it:** Interest, influence, a hold over someone.
+- **What it costs:** The risk that it never comes back.
+- **How long it takes:** As long as the debt runs.
+- **Forms:**
+  - House Kessel lends to the crown and the nobles, and buys up other people's debts [[07 > House Kessel]].
+  - A Deepfolk clan lends against a blood-oath.
+  - A village moneylender charges a mark a month on a crown.
+- **What can go wrong:** The borrower dies, defaults, or becomes powerful enough not to pay.
+- **What it changes:** Who owes whom — which is often who rules whom.
+- **Connected entries:** [[20 > Corner a Market]]
+
+### Borrow `[CANON]`
+- **Kind:** Trade
+- **Who can do it:** Anyone someone will lend to.
+- **Needs:** A lender and a promise.
+- **Why someone would want it:** A failed harvest, a new boat, a dowry, a war, an engine.
+- **What it costs:** Interest, and freedom.
+- **How long it takes:** A day to borrow, years to repay.
+- **Forms:**
+  - The crown borrows from House Kessel to build engines.
+  - A fisherman borrows for a new boat after a storm.
+  - Garrick Hale borrowed once too often [[08 > Garrick Hale]].
+- **What can go wrong:** Not being able to pay.
+- **What it changes:** Who has a hold over the borrower.
+- **Connected entries:** [[07 > House Kessel]]
+
+### Set a Toll or Tax `[CANON]`
+- **Kind:** Trade and politics
+- **Who can do it:** Anyone who controls a road, a bridge, a river, a pass, or a people.
+- **Needs:** Control, and the force to collect.
+- **Why someone would want it:** Money for an army, a palace, a debt, or engines.
+- **What it costs:** Goodwill. Too high, and traders find another way.
+- **How long it takes:** A proclamation, then forever.
+- **Forms:**
+  - The Deep Clans charge tolls on the Deep Roads.
+  - The crown taxes grain, salt, and engines.
+  - A bandit chief "taxes" a mountain pass.
+- **What can go wrong:** Smuggling, revolt, trade going elsewhere.
+- **What it changes:** Who pays for what the powerful want.
+- **Connected entries:** [[13 > Currency and Economy]]
+
+### Hire Help `[CANON]`
+- **Kind:** Trade
+- **Who can do it:** Anyone with money.
+- **Needs:** Coin and someone willing.
+- **Why someone would want it:** Work too big to do alone — a harvest, a building, a guard, a killing.
+- **What it costs:** Wages [[13 > Currency and Economy]].
+- **How long it takes:** A day to a contract of years.
+- **Forms:**
+  - A farmer hires day laborers at harvest.
+  - A broker hires fighters for Lastlight [[07 > Relic Brokers of Lastlight]].
+  - A merchant hires a licensed mage to guard a cargo.
+  - Someone hires a knife in an alley.
+- **What can go wrong:** Hired hands steal, quit, betray, or are bought by someone richer.
+- **What it changes:** What one person with money can get done.
+- **Connected entries:** [[20 > Take Work]]
+
 ## Travel and Settling
 
-### Send an Expedition `[DRAFT]`
+### Send an Expedition `[CANON]`
 - **Kind:** Exploration
 - **Who can do it:** A college, a crown, a guild, a broker, a clan, or a madman with a boat.
 - **Needs:** Money, supplies, guides, and people willing to go.
@@ -166,7 +484,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** What people know, what they own, and sometimes what notices them.
 - **Connected entries:** [[03 > The Seams]]
 
-### Flee a Danger `[DRAFT]`
+### Flee a Danger `[CANON]`
 - **Kind:** Survival
 - **Who can do it:** Anyone.
 - **Needs:** Somewhere to go, and the will to leave everything else behind.
@@ -182,7 +500,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Who lives where. Refugees fill towns, strain stores, and carry their stories, their skills, and their sicknesses.
 - **Connected entries:** [[04 > Vellmouth]]
 
-### Found a Settlement `[DRAFT]`
+### Found a Settlement `[CANON]`
 - **Kind:** Settling
 - **Who can do it:** A band of families, a lord, a clan, exiles, a faith.
 - **Needs:** Land, water, food to last until the first harvest, and enough people.
@@ -199,9 +517,86 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** A new name on the map, if it lasts.
 - **Connected entries:** [[03 > The Warm Barrens]]
 
+### Journey `[CANON]`
+- **Kind:** Travel
+- **Who can do it:** Anyone who can walk, ride, or pay a fare.
+- **Needs:** A reason, supplies, and a road or a boat.
+- **Why someone would want it:** Trade, family, pilgrimage, work, escape, news.
+- **What it costs:** Inns at 4 bits a night, fares, food, and time [[03 > Roads, Routes, and Travel]].
+- **How long it takes:** As long as the road; see the routes [[03 > Routes]].
+- **Forms:**
+  - A peddler walks the King's Road with a pack.
+  - A family rides a Vell barge.
+  - A noble travels by coach with guards.
+  - A Deepfolk caravan takes the Deep Roads in winter.
+- **What can go wrong:** Weather, bandits, a closed pass, a ship lost in a gale, the fever at the next town.
+- **What it changes:** Who is where, and what news arrives with them.
+- **Connected entries:** [[03 > Routes]]
+
+### Carry Word `[CANON]`
+- **Kind:** Travel
+- **Who can do it:** Anyone — a courier, a sailor, a gossip, a spy, a signal-keeper.
+- **Needs:** A message and a way to send it.
+- **Why someone would want it:** Warning, trade, love, orders, a plea for help.
+- **What it costs:** A courier's fee, a bribe, or a fortune for a hum-stone pair [[10 > Hum-stones]].
+- **How long it takes:** As fast as whatever carries it: days by rider, weeks by ship, an instant by hum-stone.
+- **Forms:**
+  - Royal riders change horses at every post house.
+  - Signal towers flash fire from hill to hill.
+  - A sailor carries a letter in his boot.
+  - Tethered people feel that something has happened, from far away [[10 > 4. Tether]].
+- **What can go wrong:** The message is lost, read, changed, or arrives too late.
+- **What it changes:** What people know — and when.
+- **Connected entries:** [[10 > Hum-stones]]
+
+### Guide Others `[CANON]`
+- **Kind:** Travel
+- **Who can do it:** Anyone who knows the way.
+- **Needs:** Knowledge of a dangerous place, and someone who'll pay.
+- **Why someone would want it:** Money, and the pride of knowing what others don't.
+- **What it costs:** The guide's own risk.
+- **How long it takes:** As long as the journey.
+- **Forms:**
+  - Sable Wren takes diggers down the Sink's walls [[08 > Sable Wren]].
+  - Hollowborn guides lead the College into the Barrens [[08 > Grey Plover]].
+  - A Pale hunter leads raiders over the goat path above the Ice Gate.
+- **What can go wrong:** Getting the clients killed, or being blamed.
+- **What it changes:** Who reaches places they couldn't alone.
+- **Connected entries:** [[20 > Send an Expedition]]
+
+### Move Away `[CANON]`
+- **Kind:** Settling
+- **Who can do it:** Anyone.
+- **Needs:** A better place in mind, and the means to get there.
+- **Why someone would want it:** Work, land, love, a fresh start, a grudge to escape.
+- **What it costs:** What's left behind.
+- **How long it takes:** A journey.
+- **Forms:**
+  - Farm children leave for Greyhallow's foundries.
+  - Diggers pour into Lastlight for the relic rush [[14 > The Lastlight Relic Rush]].
+  - A disgraced noble moves to a country estate.
+- **What can go wrong:** The new place is worse.
+- **What it changes:** Villages empty; cities swell.
+- **Connected entries:** [[20 > Flee a Danger]]
+
+### Claim Land `[CANON]`
+- **Kind:** Settling
+- **Who can do it:** Anyone who can hold it.
+- **Needs:** Land nobody's holding — or the strength to take it from someone who is.
+- **Why someone would want it:** Farming, a mine, a Seam, a place of one's own.
+- **What it costs:** Whatever it takes to keep it.
+- **How long it takes:** A day to plant a stake; years to make it stick.
+- **Forms:**
+  - Varrow claims the Sink by royal charter; the Deep Clans claim it by blood and tunnels [[13 > Kingdom of Varrow]].
+  - A digger stakes a claim on a new seam in the Sink's walls.
+  - Tidekin claim a new mudbank the sea has given up.
+- **What can go wrong:** Someone else claims it too.
+- **What it changes:** Borders, and the fights over them.
+- **Connected entries:** [[14 > Political Tensions]]
+
 ## Family and Bonds
 
-### Marry `[DRAFT]`
+### Marry `[CANON]`
 - **Kind:** Family
 - **Who can do it:** Any two people, or two families deciding for them.
 - **Needs:** Each other, and usually someone's blessing.
@@ -218,7 +613,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Families, claims, inheritances, and who will fight for whom.
 - **Connected entries:** [[07 > Noble Houses and Dynasties]]
 
-### Swear a Blood-Oath `[DRAFT]`
+### Swear a Blood-Oath `[CANON]`
 - **Kind:** Bonds
 - **Who can do it:** Anyone willing to bleed for a promise.
 - **Needs:** Blood, a promise, and a witness.
@@ -234,7 +629,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Who is bound to whom, for longer than anyone alive.
 - **Connected entries:** [[08 > Kin]]
 
-### Take In an Orphan `[DRAFT]`
+### Take In an Orphan `[CANON]`
 - **Kind:** Family
 - **Who can do it:** Anyone with a roof and some food.
 - **Needs:** A child with no one, and room at the table.
@@ -251,9 +646,88 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** A life — and sometimes a line of inheritance.
 - **Connected entries:** [[07 > The Blossom Sisters]]
 
+### Have a Child `[CANON]`
+- **Kind:** Family
+- **Who can do it:** Any couple, by choice or by chance.
+- **Needs:** Each other, and nine months.
+- **Why someone would want it:** Love, an heir, hands for the farm, a line to continue — or it simply happens.
+- **What it costs:** The mother's risk, and a child's keep for years.
+- **How long it takes:** Nine months, then a lifetime.
+- **Forms:**
+  - Varric nobles count heirs the way merchants count coin.
+  - Kin's blood runs in every birth, and Brood's changes sometimes do too [[08 > Brood]].
+  - A Hollowborn child is born with the extra joints and the black eyes [[05 > Hollowborn]].
+  - A midwife with Quicken saves a birth that would have killed the mother.
+- **What can go wrong:** A hard birth, a sickly child, a stillbirth — and in fever country, the Warm Hand at the door.
+- **What it changes:** A new name, a new mind someday, and every inheritance downstream.
+- **Connected entries:** [[08 > Kin]]
+
+### Hold the Rites for the Dead `[CANON]`
+- **Kind:** Family and faith
+- **Who can do it:** Family, a temple, the Wardens, a clan.
+- **Needs:** A body, and by the Cold Law it must be cooled first [[12 > The Cold Law]].
+- **Why someone would want it:** Grief, custom, the law, and fear of the Warm Hand.
+- **What it costs:** Cooling at the Cold Markets is 3 marks; a grave, a pyre, or a barrow costs more [[13 > Currency and Economy]].
+- **How long it takes:** A day to a week.
+- **Forms:**
+  - Varric families bring their dead to the Cold Market before burial.
+  - The Pale freeze their dead in the Ice Barrows forever [[04 > Frosthold]].
+  - The Tidekin send theirs out on the cooling boats — and some never arrive.
+  - The Ashkin cool theirs, then burn them in the forge-fires [[06 > The Cold Rites]].
+- **What can go wrong:** The body isn't cooled in time and the Warm Hand takes it.
+- **What it changes:** Who mourns, who inherits, and whether one more husk walks.
+- **Connected entries:** [[06 > The Cold Rites]]
+
+### Leave an Inheritance `[CANON]`
+- **Kind:** Family
+- **Who can do it:** Anyone with something to leave.
+- **Needs:** Property, heirs, and usually a will or a custom.
+- **Why someone would want it:** Love, duty, spite, or to keep a fortune in the family.
+- **What it costs:** Nothing to the dead. Everything to the heirs who don't get it.
+- **How long it takes:** A will takes a day; the fight over it can take years.
+- **Forms:**
+  - Varric law passes the eldest child the land.
+  - A Pale chief's elk are divided among the clan.
+  - A Deepfolk blood-oath passes to the children with the property.
+  - A dying miser leaves it all to the Held Breath out of fear.
+- **What can go wrong:** Disputed wills, forged wills, poisoned fathers.
+- **What it changes:** Who's rich next, and who hates whom.
+- **Connected entries:** [[13 > Kingdom of Varrow]]
+
+### Betray Someone `[CANON]`
+- **Kind:** Bonds
+- **Who can do it:** Anyone someone trusts.
+- **Needs:** Trust to break, and a reason worth breaking it for.
+- **Why someone would want it:** Money, fear, love for someone else, ambition, revenge.
+- **What it costs:** The bond, and whatever comes after.
+- **How long it takes:** A moment to do; a lifetime to live with.
+- **Forms:**
+  - An officer sells his commander's plans to the man who owns his debts.
+  - A spouse breaks a tether — which can't be broken, so they rot together [[10 > 4. Tether]].
+  - Mirren Cole points the Wardens the wrong way [[08 > Mirren Cole]].
+  - A broker sells the same crown to two buyers [[08 > Dace Mallory]].
+- **What can go wrong:** Being found out — and blood-oaths carry Kin's curse.
+- **What it changes:** Who trusts whom, for a long time after.
+- **Connected entries:** [[20 > Swear a Blood-Oath]]
+
+### Start a Feud `[CANON]`
+- **Kind:** Bonds
+- **Who can do it:** Families, clans, houses, villages.
+- **Needs:** A wrong — or the memory of one.
+- **Why someone would want it:** Honor, revenge, a stolen field, a dead son.
+- **What it costs:** Lives on both sides, for generations.
+- **How long it takes:** Until someone forgives, or no one is left.
+- **Forms:**
+  - Two Pale clans raid each other's herds for three generations.
+  - Two noble houses ruin each other through banks and courts.
+  - Two Deepfolk clans swear blood against each other in the Oath Hall.
+- **What can go wrong:** Everything; that's what a feud is.
+- **What it changes:** Who will help whom, and who won't.
+- **Connected entries:** [[20 > Make Peace]]
+
 ## Faith
 
-### Make an Offering `[DRAFT]`
+### Make an Offering `[CANON]`
 - **Kind:** Faith
 - **Who can do it:** Anyone.
 - **Needs:** Something to give, and something to ask or thank for.
@@ -270,7 +744,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** The giver. Rarely, very rarely, something notices.
 - **Connected entries:** [[06 > Worship of the Ancients]]
 
-### Start a Faith `[DRAFT]`
+### Start a Faith `[CANON]`
 - **Kind:** Faith
 - **Who can do it:** Anyone with a vision, a following, or a need to be believed.
 - **Needs:** A belief, a few followers, and a place to gather.
@@ -286,9 +760,56 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** What people believe, and what they'll do for it.
 - **Connected entries:** [[06 > Worship of the Ancients]]
 
+### Go on Pilgrimage `[CANON]`
+- **Kind:** Faith
+- **Who can do it:** The faithful, the desperate, the sick, the guilty.
+- **Needs:** A holy place, and the means to reach it.
+- **Why someone would want it:** Healing, forgiveness, a vow, a vision, a dead child.
+- **What it costs:** The road, and the time away from work.
+- **How long it takes:** Weeks along the Pilgrims' Way [[03 > The Pilgrims' Way]].
+- **Forms:**
+  - Grieving families walk to the Weeping Grove [[04 > The Weeping Grove]].
+  - The Held Breath kneel at the Gallows Field [[04 > The Gallows Field]].
+  - Gamblers make for the Crossroads of Seven Ruins.
+  - The secretly faithful creep to the Shrine of Five Seats at night [[04 > The Shrine of Five Seats]].
+- **What can go wrong:** Bandits, sickness on the road, arriving to find nothing.
+- **What it changes:** The pilgrim, mostly. Holy places grow rich.
+- **Connected entries:** [[06 > Worship of the Ancients]]
+
+### Confess and Let Go `[CANON]`
+- **Kind:** Faith
+- **Who can do it:** Anyone carrying guilt or grief.
+- **Needs:** Willingness to let it go.
+- **Why someone would want it:** Guilt, grief, a weight that won't lift.
+- **What it costs:** Pride.
+- **How long it takes:** A moment, or years of trying.
+- **Forms:**
+  - Merci's faithful write a regret and bury it in the Burying Ring.
+  - A Blossom Sister hears a dying soldier out.
+  - Someone forgives a betrayer, and a tether finally lets go [[10 > 4. Tether]].
+- **What can go wrong:** It doesn't take — forgiveness can be refused, and some people can't let go [[08 > Merci]].
+- **What it changes:** The one who lets go. Merci feels it.
+- **Connected entries:** [[08 > Merci]]
+
+### Hold a Festival `[CANON]`
+- **Kind:** Faith and culture
+- **Who can do it:** A town, a clan, a temple, a crown.
+- **Needs:** A reason to celebrate, food and drink, and a day off work.
+- **Why someone would want it:** Custom, a harvest, a victory, a holy day, a crown that needs the people's love.
+- **What it costs:** What's eaten and drunk, and a day's work.
+- **How long it takes:** A day to a week.
+- **Forms:**
+  - The Pale hold Sunreturn when the last whiteout breaks [[06 > Pale Culture]].
+  - The Ashkin feed every forge for seven days at the Long Burn [[06 > Ashkin Culture]].
+  - A Heartland village feasts after the harvest.
+  - A king throws a festival to quiet rumors that he's dead.
+- **What can go wrong:** Riots, fires, a fever spread through a crowd at a well.
+- **What it changes:** Spirits, for a while. Sometimes marriages, feuds, and fights.
+- **Connected entries:** [[06 > Pale Culture]]
+
 ## Magic
 
-### Take an Apprentice `[DRAFT]`
+### Take an Apprentice `[CANON]`
 - **Kind:** Magic
 - **Who can do it:** Any trained caster.
 - **Needs:** A student willing to learn, and years of patience.
@@ -305,7 +826,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** One more caster in the world.
 - **Connected entries:** [[07 > Lantern College]]
 
-### Cast in Desperation `[DRAFT]`
+### Cast in Desperation `[CANON]`
 - **Kind:** Magic
 - **Who can do it:** Anyone, even someone who has never cast before.
 - **Needs:** Desperate need and strong feeling. That's how a few people in every hundred wake it on their own.
@@ -320,7 +841,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Sometimes a life saved, sometimes a life spent. Sometimes it's the start of a mage.
 - **Connected entries:** [[10 > Magic]]
 
-### Court a Being `[DRAFT]`
+### Court a Being `[CANON]`
 - **Kind:** Faith and magic
 - **Who can do it:** Anyone who believes a being might notice them.
 - **Needs:** Belief, obsession, and something the being might care about.
@@ -337,9 +858,115 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Almost always nothing. The beings choose whom they notice, and asking isn't what moves them.
 - **Connected entries:** [[08 > The Ancients]]
 
+### Learn a Power `[CANON]`
+- **Kind:** Magic
+- **Who can do it:** Anyone — every person has the potential [[10 > Magic]].
+- **Needs:** A teacher or a book, and years.
+- **Why someone would want it:** Work, safety, curiosity, a cure, a weapon.
+- **What it costs:** Years of study, College fees, or an apprenticeship — and the risk of every draw while learning.
+- **How long it takes:** One or two years to be trained; a second power takes about five more [[10 > The Measure of Magic]].
+- **Forms:**
+  - Most learn Heave, the power with the most work in it.
+  - A grieving widow learns Quicken from the Blossom Sisters.
+  - A noble's child studies at the Lantern College.
+  - A desperate fever survivor learns Pall from the Warm Hand.
+- **What can go wrong:** A bad draw while learning; learning a power the law burns people for.
+- **What it changes:** What one more person can do — and what can be done to them.
+- **Connected entries:** [[20 > Take an Apprentice]]
+
+### Temper an Object `[CANON]`
+- **Kind:** Magic
+- **Who can do it:** Temper casters.
+- **Needs:** An ordered material — stillglass best, metal or wood worse — and energy to store [[10 > 6. Temper]].
+- **Why someone would want it:** Engines, coldboxes, warden's hooks, tools that cut better, armor that turns blades.
+- **What it costs:** The energy stored, through the caster's own body; see the measures [[10 > Stillglass and Engines in Numbers]].
+- **How long it takes:** Hours to days.
+- **Forms:**
+  - Charging houses fill stillglass for the engines.
+  - A smith tempers a blade's edge.
+  - The Wardens temper their hooks and coldboxes every season.
+- **What can go wrong:** A flaw bleeds the power back into the caster's hands. An overcharged crystal cracks and kills the room.
+- **What it changes:** What machines can do, for as long as the tempering lasts.
+- **Connected entries:** [[10 > The Thace Engine]]
+
+### Heal Someone `[CANON]`
+- **Kind:** Magic and care
+- **Who can do it:** Quicken casters, surgeons, herbwives, tithers.
+- **Needs:** A patient, and something to heal them with.
+- **Why someone would want it:** Love, duty, faith, money.
+- **What it costs:** With Quicken, the patient's own stores and some of their years [[10 > The Measure of Magic]]. With Tithe, someone else's pain. With a surgeon, a knife and luck.
+- **How long it takes:** Minutes to weeks.
+- **Forms:**
+  - A Blossom Sister feeds a fever patient, then quickens them [[07 > The Blossom Sisters]].
+  - A rich patient pays a tither to move a broken leg into a servant.
+  - A village surgeon sets a bone and hopes.
+- **What can go wrong:** Growth that won't stop, a healer drawn to the third stage, a patient who ages a year and dies anyway.
+- **What it changes:** Who lives.
+- **Connected entries:** [[10 > 3. Quicken]]
+
+### Move Someone's Pain `[CANON]`
+- **Kind:** Magic
+- **Who can do it:** Tithers.
+- **Needs:** A sufferer, and a body to take the pain — a person, an animal, or the tither [[10 > 2. Tithe]].
+- **Why someone would want it:** Money, mercy, punishment, a king's failing heart.
+- **What it costs:** The receiver gets all of it.
+- **How long it takes:** Minutes.
+- **Forms:**
+  - The Tithers' Guild sells comfort to those who can pay [[07 > The Tithers' Guild]].
+  - A mother takes her child's fever pain herself.
+  - Vessa Thorne moves the king's heart pain into condemned prisoners [[08 > Vessa Thorne]].
+  - "Trial by tithe" moves a victim's wound into the accused [[13 > Law and Justice]].
+- **What can go wrong:** A clumsy tither catches what they move.
+- **What it changes:** Who suffers.
+- **Connected entries:** [[10 > 2. Tithe]]
+
+### Raise a Husk `[CANON]`
+- **Kind:** Magic and crime
+- **Who can do it:** Pall casters.
+- **Needs:** A body still warm from death [[10 > 1. Pall]].
+- **Why someone would want it:** Labor, guards, grief, an army, a mother who wants to hold her child moving.
+- **What it costs:** Burning alive, if caught [[13 > Law and Justice]]. The raiser feels everything the husk suffers.
+- **How long it takes:** Minutes to raise; days to weeks before it rots apart.
+- **Forms:**
+  - The Warm Hand raises fever dead in the pits [[07 > The Warm Hand]].
+  - A grieving parent raises a child for one last goodbye.
+  - Pale raiders bring Pall casters south to raise the dead of the villages they burn.
+- **What can go wrong:** The Wardens. The husk's pain. Rot spreading through the raiser's own fingers.
+- **What it changes:** One more body that won't lie down.
+- **Connected entries:** [[09 > Husks]]
+
+### Seek a Vision `[CANON]`
+- **Kind:** Magic
+- **Who can do it:** Vigil casters.
+- **Needs:** Stillness, and wanting nothing [[10 > 10. Vigil]].
+- **Why someone would want it:** To glimpse what's coming, or what's far away.
+- **What it costs:** A piece of the self — often a memory [[10 > The Measure of Magic]].
+- **How long it takes:** Hours to days in trance.
+- **Forms:**
+  - The Quiet sit on the Silent Stair's ledge in the snow [[04 > The Silent Stair]].
+  - A dying old woman slips into the Vigil and sees her grandchildren grown.
+- **What can go wrong:** Going too deep and not coming back.
+- **What it changes:** What one person knows of what might be — though the Vigil breaks if they try to use it for themselves.
+- **Connected entries:** [[07 > The Quiet]]
+
+### Tilt Chance `[CANON]`
+- **Kind:** Magic
+- **Who can do it:** Hazard casters.
+- **Needs:** Something that could really happen [[10 > 7. Hazard]].
+- **Why someone would want it:** A rope to hold, an arrow to miss, a bet to win.
+- **What it costs:** Luck borrowed, and paid back worse, often by someone nearby [[10 > The Measure of Magic]].
+- **How long it takes:** A moment.
+- **Forms:**
+  - A general's Hazard caster makes the enemy's powder damp.
+  - A merchant tilts a storm away from his ship.
+  - Corwin Lott keeps winning [[08 > Corwin Lott]].
+- **What can go wrong:** The debt comes due.
+- **What it changes:** One outcome now, and another later.
+- **Connected entries:** [[10 > The Debt Roll]]
+
 ## Crime
 
-### Smuggle `[DRAFT]`
+### Smuggle `[CANON]`
 - **Kind:** Crime
 - **Who can do it:** Anyone with a boat, a cart, a tunnel, or a bribe.
 - **Needs:** Goods someone wants and a law in the way.
@@ -355,7 +982,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Who gets what, past whatever the law wanted. Sometimes that includes the fever.
 - **Connected entries:** [[04 > Vellmouth]]
 
-### Snatch a Body `[DRAFT]`
+### Snatch a Body `[CANON]`
 - **Kind:** Crime
 - **Who can do it:** Anyone desperate or greedy enough.
 - **Needs:** A fresh death, a way to keep the body warm, and a buyer.
@@ -370,9 +997,102 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** One more husk walks.
 - **Connected entries:** [[07 > The Warm Hand]]
 
+### Steal `[CANON]`
+- **Kind:** Crime
+- **Who can do it:** Anyone.
+- **Needs:** Something worth taking, and a moment no one's looking.
+- **Why someone would want it:** Hunger, greed, spite, a dare, a debt.
+- **What it costs:** A hand, a branding, or the noose, depending on what and where.
+- **How long it takes:** Seconds to a planned season.
+- **Forms:**
+  - A starving child takes bread from a stall.
+  - A digger pockets a leaving before the broker sees [[07 > Relic Brokers of Lastlight]].
+  - A Mirage-worker walks unseen into a vault.
+  - Concord agents steal two of the Unfallen [[11 > The Unfallen]].
+- **What can go wrong:** Caught, or stealing something that steals back — a leaving against bare skin.
+- **What it changes:** Who has what, and who's hunting whom.
+- **Connected entries:** [[13 > Law and Justice]]
+
+### Kill `[CANON]`
+- **Kind:** Crime and war
+- **Who can do it:** Anyone.
+- **Needs:** A reason, and a way.
+- **Why someone would want it:** Rage, revenge, self-defense, money, power, mercy.
+- **What it costs:** The noose, the feud that follows, and whatever it does to the killer.
+- **How long it takes:** A moment.
+- **Forms:**
+  - A tavern fight with a broken bottle.
+  - Poison in a noble's wine.
+  - A wither-touch in a crowd.
+  - A Hazard debt that kills a clerk who stood too close [[08 > Corin Kessel]].
+- **What can go wrong:** Witnesses, a body left warm for the Warm Hand, the victim's family, Kin's anger if blood-oaths are broken.
+- **What it changes:** Everything about the people involved.
+- **Connected entries:** [[13 > Law and Justice]]
+
+### Take a Captive `[CANON]`
+- **Kind:** Crime and war
+- **Who can do it:** Raiders, kidnappers, armies, lords.
+- **Needs:** Someone valuable, and the strength to hold them.
+- **Why someone would want it:** Ransom, leverage, a hostage, a chosen one to use.
+- **What it costs:** Guards, food, and the risk of the captive's friends.
+- **How long it takes:** A night to take; years to hold.
+- **Forms:**
+  - Pale raiders carry off villagers for ransom.
+  - The Wardens keep Mirren Cole in the Ice Cells [[08 > Mirren Cole]].
+  - Someone tries to take Sable Wren [[14 > The Chosen of Lastlight]].
+- **What can go wrong:** Escape, rescue, a captive who turns the captors.
+- **What it changes:** Who has leverage over whom.
+- **Connected entries:** [[20 > Raid]]
+
+### Bribe `[CANON]`
+- **Kind:** Crime
+- **Who can do it:** Anyone with money or favors.
+- **Needs:** Someone with a duty who can be bought.
+- **Why someone would want it:** To get past a line, a law, a judge, or a guard.
+- **What it costs:** Coin, and the danger of being reported.
+- **How long it takes:** A conversation.
+- **Forms:**
+  - Edric Pike pays soldiers to look away from the night barges [[08 > Edric Pike]].
+  - A merchant slips a toll-keeper a crown.
+  - House Kessel buys up the debts of council members [[08 > Bertram Aske]].
+- **What can go wrong:** The bribe is reported, or bought back by someone richer.
+- **What it changes:** Which rules actually hold.
+- **Connected entries:** [[20 > Smuggle]]
+
+### Forge or Counterfeit `[CANON]`
+- **Kind:** Crime
+- **Who can do it:** Skilled hands with ink, metal, or Mirage.
+- **Needs:** Something to copy, and something to gain.
+- **Why someone would want it:** Money, a false claim, a false seal, a false will.
+- **What it costs:** Hanging, if caught forging a royal seal.
+- **How long it takes:** Days.
+- **Forms:**
+  - Clipped and false crowns in Greyhallow's markets.
+  - Forged broker stamps on smuggled leavings.
+  - A forged will that names the wrong heir.
+  - Stillglass "relics" sold to fools.
+- **What can go wrong:** A sharp-eyed buyer, the Bare Crown, a Mirage-seer.
+- **What it changes:** What can be trusted.
+- **Connected entries:** [[13 > Law and Justice]]
+
+### Hide from the Law `[CANON]`
+- **Kind:** Crime and survival
+- **Who can do it:** Anyone hunted.
+- **Needs:** Somewhere to go, and people who won't talk.
+- **Why someone would want it:** A crime, a false charge, a forbidden power, a debt.
+- **What it costs:** A normal life.
+- **How long it takes:** As long as they're hunted.
+- **Forms:**
+  - Mother Cindral moves between fever pits [[08 > Mother Cindral]].
+  - An outlaw joins the exiles in the Warm Barrens.
+  - A Fifth Seat member hides in plain sight as a clerk.
+- **What can go wrong:** A betrayal, a reward poster, a Warden with a husk's piece.
+- **What it changes:** Who lives in the shadows.
+- **Connected entries:** [[03 > The Warm Barrens]]
+
 ## Politics
 
-### Spread a Rumor `[DRAFT]`
+### Spread a Rumor `[CANON]`
 - **Kind:** Politics
 - **Who can do it:** Anyone with a mouth, a pen, or a printing press.
 - **Needs:** A story people want to believe, and somewhere they'll hear it.
@@ -388,7 +1108,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** What people believe, and what they do about it.
 - **Connected entries:** [[14 > Rumors and Whispers]]
 
-### Reach for a Crown `[DRAFT]`
+### Reach for a Crown `[CANON]`
 - **Kind:** Politics
 - **Who can do it:** Anyone with a claim, an army, enough money, or enough nerve.
 - **Needs:** A seat to take, and enough people who won't stop you.
@@ -405,9 +1125,73 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Who rules, and everything that follows from it.
 - **Connected entries:** [[13 > Kingdom of Varrow]]
 
+### Make an Alliance `[CANON]`
+- **Kind:** Politics
+- **Who can do it:** Any two powers, from villages to crowns.
+- **Needs:** A shared enemy, a shared want, or a marriage to seal it.
+- **Why someone would want it:** Strength in numbers.
+- **What it costs:** Promises that must be kept.
+- **How long it takes:** A meeting, or years of envoys.
+- **Forms:**
+  - The Wardens and the Blossom Sisters work the fever together.
+  - House Kessel and the Relic Brokers trade money for relics.
+  - Two Pale clans swear a blood-oath.
+  - The Warm Hand and the Choir share the dead.
+- **What can go wrong:** One side betrays, or drags the other into its wars.
+- **What it changes:** The standings between them [[07 > Relationship Web]].
+- **Connected entries:** [[07 > Relationship Web]]
+
+### Pass a Law `[CANON]`
+- **Kind:** Politics
+- **Who can do it:** A king, a council, a Moot, a forge-masters' table, a Tide Court.
+- **Needs:** The power to make it stick.
+- **Why someone would want it:** A danger, a profit, a moral panic, a rival to stop.
+- **What it costs:** The enforcement — and the people it angers.
+- **How long it takes:** A day to decree, years to obey.
+- **Forms:**
+  - The Cold Law after Queen Oriel's war [[12 > The Cold Law]].
+  - A city bans fever barges.
+  - The Concord bans selling stillglass to Varrow.
+  - A clan forbids marrying out.
+- **What can go wrong:** No one obeys it. Or everyone does, and it turns out to be wrong.
+- **What it changes:** What people are allowed to choose.
+- **Connected entries:** [[13 > Law and Justice]]
+
+### Spy `[CANON]`
+- **Kind:** Politics
+- **Who can do it:** Anyone who can listen without being noticed.
+- **Needs:** Access, a cover, and someone to report to.
+- **Why someone would want it:** Advantage, survival, money.
+- **What it costs:** A spy caught is a spy hanged.
+- **How long it takes:** Days to decades.
+- **Forms:**
+  - The King's Listeners watch the court [[13 > Espionage and Intrigue]].
+  - Concord agents in the Glassworks steal engine drawings.
+  - A servant listens at Kessel Hall's doors.
+  - A Mirage-worker sits invisible in a council room.
+- **What can go wrong:** Doubled, caught, fed lies.
+- **What it changes:** Who knows what, and when.
+- **Connected entries:** [[08 > Ambrose Fell]]
+
+### Rebel `[CANON]`
+- **Kind:** Politics and war
+- **Who can do it:** The angry, the starving, the oppressed, the ambitious.
+- **Needs:** Enough people who've had enough.
+- **Why someone would want it:** Taxes, hunger, cruelty, a crown that failed them.
+- **What it costs:** Lives, usually the rebels'.
+- **How long it takes:** A night of riots to years of war.
+- **Forms:**
+  - A bread riot in a starving town.
+  - Fever refugees storm a quarantine line.
+  - A province refuses the king's tax.
+  - Husks rise in a city because the Warm Hand decided it was time.
+- **What can go wrong:** The army arrives.
+- **What it changes:** Sometimes nothing. Sometimes who rules.
+- **Connected entries:** [[20 > Reach for a Crown]]
+
 ## War and Peace
 
-### Raid `[DRAFT]`
+### Raid `[CANON]`
 - **Kind:** War
 - **Who can do it:** A clan, a band, a lord's riders, a ship's crew.
 - **Needs:** Fighters, a target that has what they need, and a way in and out.
@@ -423,7 +1207,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Grudges that outlive everyone who was there.
 - **Connected entries:** [[03 > Bad Years]]
 
-### Make Peace `[DRAFT]`
+### Make Peace `[CANON]`
 - **Kind:** War
 - **Who can do it:** Any two sides that are tired of dying.
 - **Needs:** Someone both sides will listen to, and terms both can swallow.
@@ -439,9 +1223,71 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** For a while, who's allowed to kill whom.
 - **Connected entries:** [[12 > Wars and Conflicts]]
 
+### Raise an Army `[CANON]`
+- **Kind:** War
+- **Who can do it:** Crowns, lords, clans, rebels.
+- **Needs:** Soldiers, weapons, food, and money to keep them.
+- **Why someone would want it:** A war coming, a war wanted, a border to hold.
+- **What it costs:** An Ironguard soldier is 6 bits a day and his bread; the whole Ironguard costs the crown about 450,000 crowns a year [[07 > The Ironguard]].
+- **How long it takes:** Weeks to muster; years to train.
+- **Forms:**
+  - Varrow musters the Ironguard with Heave and Tether casters in every company.
+  - The Pale Moot calls every hunter's spear [[07 > The Pale Holds]].
+  - The Concord arms marines for its engine ships.
+  - The Warm Hand raises husks.
+- **What can go wrong:** Desertion, disease in camp, no money to pay them.
+- **What it changes:** What a power can threaten.
+- **Connected entries:** [[07 > The Ironguard]]
+
+### Lay Siege `[CANON]`
+- **Kind:** War
+- **Who can do it:** An army with time and food.
+- **Needs:** A walled place, and enough soldiers to surround it.
+- **Why someone would want it:** To take what can't be stormed.
+- **What it costs:** Months of food, and the sickness that comes with any camp.
+- **How long it takes:** Weeks to years.
+- **Forms:**
+  - The Siege of Vellmouth ended the War of Ash [[12 > The War of Ash]].
+  - Heave casters hurl stone at walls — and take the recoil.
+  - Witherers rot gates (banned by the Treaty of Cinders).
+  - Deepfolk tunnel under walls.
+- **What can go wrong:** Disease, winter, relief armies, mutiny.
+- **What it changes:** Who holds the place, and how many are left in it.
+- **Connected entries:** [[04 > Vellmouth]]
+
+### Defend a Place `[CANON]`
+- **Kind:** War
+- **Who can do it:** Anyone with something to protect.
+- **Needs:** Walls or ground, fighters, and stores.
+- **Why someone would want it:** Home.
+- **What it costs:** Everything, if it falls.
+- **How long it takes:** As long as the danger lasts.
+- **Forms:**
+  - Rimegate holds the pass with half a garrison [[04 > Rimegate]].
+  - Tidekin cut the rope bridges and fight from the stilts.
+  - The Deepfolk seal the tunnels.
+- **What can go wrong:** Treachery, hunger, a breach.
+- **What it changes:** Whether the place survives.
+- **Connected entries:** [[20 > Raise a Wall]]
+
+### Hire Swords `[CANON]`
+- **Kind:** War
+- **Who can do it:** Anyone with money and enemies.
+- **Needs:** Coin, and fighters for sale.
+- **Why someone would want it:** An army fast, without raising one.
+- **What it costs:** More than soldiers, paid on time or else.
+- **How long it takes:** Days to hire.
+- **Forms:**
+  - The Relic Brokers keep about 400 hired fighters in Lastlight [[07 > Relic Brokers of Lastlight]].
+  - A merchant hires caravan guards.
+  - A lord hires Pale raiders against his neighbor.
+- **What can go wrong:** They switch sides for better pay.
+- **What it changes:** Who can fight without a people behind them.
+- **Connected entries:** [[20 > Hire Help]]
+
 ## Knowledge
 
-### Test an Idea `[DRAFT]`
+### Test an Idea `[CANON]`
 - **Kind:** Knowledge
 - **Who can do it:** Scholars, mages, healers, smiths, sailors — anyone curious and stubborn.
 - **Needs:** A question, time, and something to test it on.
@@ -457,9 +1303,56 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** Sometimes nothing. Sometimes a new way of doing things that spreads [[10 > Discovery and Invention]].
 - **Connected entries:** [[10 > Discovery and Invention]]
 
+### Write Something Down `[CANON]`
+- **Kind:** Knowledge and culture
+- **Who can do it:** Anyone who can write, or pay someone who can.
+- **Needs:** Ink, something to write on, and something worth keeping.
+- **Why someone would want it:** To remember, to persuade, to warn, to be heard after death.
+- **What it costs:** Paper and ink, or a printer's fee for broadsheets.
+- **How long it takes:** A letter takes an hour; a book takes years.
+- **Forms:**
+  - Letters, ledgers, wills, and confessions [[19 > In-World Documents]].
+  - A broadsheet printed and sold on street corners.
+  - A scholar's treatise the College refuses to print.
+  - A soldier's last letter, found on his body.
+- **What can go wrong:** It's read by the wrong eyes, burned, forged, or believed.
+- **What it changes:** What can be known later.
+- **Connected entries:** [[19 > In-World Documents]]
+
+### Teach `[CANON]`
+- **Kind:** Knowledge
+- **Who can do it:** Anyone who knows something.
+- **Needs:** A student.
+- **Why someone would want it:** Pay, duty, pride, love, passing it on before dying.
+- **What it costs:** Time.
+- **How long it takes:** A lesson to a lifetime.
+- **Forms:**
+  - Lantern College lecturers teach halls of students [[07 > Lantern College]].
+  - A grandmother teaches the old songs.
+  - A broker teaches a new digger how not to die.
+- **What can go wrong:** Teaching the wrong person the wrong thing.
+- **What it changes:** What the next generation can do.
+- **Connected entries:** [[20 > Take an Apprentice]]
+
+### Map the Land `[CANON]`
+- **Kind:** Knowledge
+- **Who can do it:** Surveyors, sailors, scholars, spies, guides.
+- **Needs:** Instruments, travel, and patience.
+- **Why someone would want it:** Trade, war, taxes, claims, curiosity.
+- **What it costs:** Journeys, and sometimes the mapmaker.
+- **How long it takes:** Seasons to years.
+- **Forms:**
+  - A crown surveyor maps tax districts.
+  - A Deepfolk clan keeps secret maps of the tunnels.
+  - Hollowborn carry Seam maps in their heads [[08 > Grey Plover]].
+  - A sea captain charts the coast — and how far the sea goes before he gives up.
+- **What can go wrong:** A wrong map kills whoever trusts it.
+- **What it changes:** Where people dare to go.
+- **Connected entries:** [[20 > Send an Expedition]]
+
 ## Beasts
 
-### Tame a Beast `[DRAFT]`
+### Tame a Beast `[CANON]`
 - **Kind:** Beasts
 - **Who can do it:** Herders, hunters, crowns, anyone patient or rich enough.
 - **Needs:** A beast, and time, food, and nerve — or yoke.
@@ -475,7 +1368,7 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What it changes:** What people can carry, ride, and fight with.
 - **Connected entries:** [[09 > Pale Elk]]
 
-### Hunt a Monster `[DRAFT]`
+### Hunt a Monster `[CANON]`
 - **Kind:** Beasts
 - **Who can do it:** Hunters, soldiers, wardens, whalers, the desperate.
 - **Needs:** Weapons, numbers, and someone who knows how the thing hunts.
@@ -490,3 +1383,163 @@ _This is a first sample for Hunter to check. Every Deed here is `[DRAFT]` until 
 - **What can go wrong:** The hunter becomes the hunted.
 - **What it changes:** One fewer beast — and sometimes a hunter's name told for years.
 - **Connected entries:** [[09 > Sink Crawlers]]
+
+### Breed Beasts `[CANON]`
+- **Kind:** Beasts
+- **Who can do it:** Herders, breeders, lords.
+- **Needs:** Animals worth breeding, and generations of patience.
+- **Why someone would want it:** Stronger oxen, faster hounds, more milk, more wool.
+- **What it costs:** Years, and the animals that don't turn out.
+- **How long it takes:** Generations.
+- **Forms:**
+  - Ashkin breeders breed ashhounds for war.
+  - Pale clans breed elk for winter strength.
+  - Brood sometimes adds a change nobody asked for [[08 > Brood]].
+- **What can go wrong:** Bad stock, sickness, a line that breeds wrong.
+- **What it changes:** What animals the world has, slowly.
+- **Connected entries:** [[09 > Domesticated Animals and Mounts]]
+
+### Drive Off Pests `[CANON]`
+- **Kind:** Beasts and survival
+- **Who can do it:** Farmers, villages, granary-keepers.
+- **Needs:** Traps, dogs, fire, or poison.
+- **Why someone would want it:** Rats in the grain, crows in the fields, crawlers at the edge of town.
+- **What it costs:** Time and traps.
+- **How long it takes:** Never finished.
+- **Forms:**
+  - Coldcrows chased from the fever graves [[09 > Coldcrows]].
+  - Rats killed in the granaries.
+  - Fires lit at the Sink's rim to keep crawlers away.
+- **What can go wrong:** The pests win.
+- **What it changes:** How much of the harvest survives the winter.
+- **Connected entries:** [[20 > Lay In Stores for Winter]]
+
+## Health and Care
+
+### Nurse the Sick `[CANON]`
+- **Kind:** Care
+- **Who can do it:** Family, healers, sisters, neighbors.
+- **Needs:** Time, water, food, and the courage to sit by a sickbed.
+- **Why someone would want it:** Love, duty, faith, pay.
+- **What it costs:** The nurse's own health, sometimes.
+- **How long it takes:** Days to months.
+- **Forms:**
+  - The Blossom Sisters run fever hospitals [[07 > The Blossom Sisters]].
+  - A daughter nurses her mother at home.
+  - A village herbwife tends the fevered with lullweed.
+- **What can go wrong:** Catching it — or, with the fever, drinking from the same bad well.
+- **What it changes:** Who survives, and who dies cared for.
+- **Connected entries:** [[09 > Diseases and Plagues]]
+
+### Quarantine `[CANON]`
+- **Kind:** Care and politics
+- **Who can do it:** A town, a lord, a crown, a captain.
+- **Needs:** The power to close roads and boats, and guards willing to enforce it.
+- **Why someone would want it:** To keep a sickness out — or in.
+- **What it costs:** Trade, food, and the anger of everyone shut in.
+- **How long it takes:** As long as the sickness lasts.
+- **Forms:**
+  - Saltmere is under quarantine [[04 > Saltmere]].
+  - The Ironguard turns back barges on the Vell.
+  - A village blocks its road with carts.
+- **What can go wrong:** It's aimed at the wrong thing. People keep drinking the water while the quarantine stops the people [[09 > Greywater Fever]].
+- **What it changes:** Who's trapped, and where the sickness goes.
+- **Connected entries:** [[14 > The Greywater Fever]]
+
+### Beg `[CANON]`
+- **Kind:** Survival
+- **Who can do it:** Anyone with nothing left.
+- **Needs:** A street, a temple step, or a rich door.
+- **Why someone would want it:** Hunger.
+- **What it costs:** Pride.
+- **How long it takes:** Every day.
+- **Forms:**
+  - Fever refugees beg in Vellmouth's streets.
+  - Penitents of the Held Breath live on alms [[07 > The Held Breath]].
+  - A ruined noble begs his cousins for one more loan.
+- **What can go wrong:** Being driven off, robbed, or worse.
+- **What it changes:** One more day.
+- **Connected entries:** [[04 > Vellmouth]]
+
+## Culture and Leisure
+
+### Make a Song or Story `[CANON]`
+- **Kind:** Culture
+- **Who can do it:** Anyone.
+- **Needs:** Something worth telling.
+- **Why someone would want it:** Joy, grief, fame, to mock the powerful, to remember the dead.
+- **What it costs:** Nothing — unless it mocks the wrong person.
+- **How long it takes:** A night to a lifetime.
+- **Forms:**
+  - Sailors' songs about the sea with no far shore.
+  - A ballad of Queen Oriel's rotting hands.
+  - A children's rhyme about the white wolf with the orange stripe [[08 > Luxna]].
+  - A lament for a fever-dead village.
+- **What can go wrong:** It's banned, or it spreads a lie that outlives everyone.
+- **What it changes:** What people remember, and how.
+- **Connected entries:** [[06 > Common Sayings, Proverbs, and Curses]]
+
+### Gamble `[CANON]`
+- **Kind:** Leisure
+- **Who can do it:** Anyone with something to lose.
+- **Needs:** Stakes, and someone to play against.
+- **Why someone would want it:** Fun, hope, desperation, faith in Vail.
+- **What it costs:** Whatever's staked — Hazard is banned from the gambling halls [[10 > 7. Hazard]].
+- **How long it takes:** A throw.
+- **Forms:**
+  - Dice in a tavern.
+  - Bets on the Engine Race at the Crossroads of Seven Ruins.
+  - A Dicecaster lets a blank die decide his life [[07 > The Dicecasters]].
+- **What can go wrong:** Losing everything — or winning with Hazard, and paying later.
+- **What it changes:** Who's broke, and who owes whom.
+- **Connected entries:** [[08 > Vail]]
+
+### Celebrate `[CANON]`
+- **Kind:** Culture
+- **Who can do it:** Anyone with something to celebrate.
+- **Needs:** A reason, and someone to share it.
+- **Why someone would want it:** A birth, a wedding, a homecoming, a good catch, a war ended.
+- **What it costs:** Food, drink, and the next morning.
+- **How long it takes:** A night.
+- **Forms:**
+  - A wedding feast in a Heartland barn.
+  - A Tidekin crew drinking at the Drowned Bell after a big catch [[04 > The Drowned Bell]].
+  - A Deepfolk clan's oath-day in the Oath Hall.
+- **What can go wrong:** Fights, fires, and old feuds that come back with the drink.
+- **What it changes:** How people feel about each other.
+- **Connected entries:** [[20 > Hold a Festival]]
+
+## Catalogues
+_What the Deeds can be done with. "Build Something," "Make Something," and "Take Work" each reach every line below, in every people's own form, so the catalogue holds thousands of real choices. Prices are Greyhallow prices in 1312 AV [[13 > Currency and Economy]]._
+
+### Things That Can Be Built `[CANON]`
+- **Homes:** a lean-to or hut, a few crowns and a week · a cottage, about 15 crowns and a season · a timber house, about 60 crowns · a stone house, about 150 crowns · a townhouse, about 400 · a manor, several thousand · a palace, tens of thousands · a Tidekin stilt house, about 40 crowns of timber and tar · a Pale turf longhouse, a summer's work for a clan · a Deepfolk hold cut into rock, a year of a family's digging
+- **Food and water:** a well, 5 to 60 crowns · a rain cistern, about 10 · a granary, about 80 · a barn, about 50 · a watermill, about 300 · a windmill, about 250 · an engine mill, 2,000 and up · a bakehouse, a smokehouse, an ice-pit · salt pans · fish pens · a dike, a ditch, or an irrigation channel · a mushroom cavern
+- **Work:** a smithy, about 40 crowns · a tannery, a ropewalk, a sawmill, a kiln · a workshop, 20 crowns and up · a foundry, 2,000 and up · a shipyard · a glassworks · a quarry or a mine shaft · a charging house for stillglass, about 1,000 plus the crystal
+- **Trade and travel:** a market hall · a warehouse · an inn, about 200 · a post house · a toll gate · a timber bridge, about 300; a stone bridge, about 5,000 · a road · a dock, pier, or quay [[20 > Build a Dock]] · a barge landing · a lighthouse · a rope lift · a spur off the Deep Roads
+- **Defense:** a palisade, about 40 · a watchtower, about 100 · a signal tower · a gatehouse · a stone town wall, tens of thousands · a fort, about 20,000 · a keep · barracks and an armory · a sea wall
+- **Faith, learning, and care:** a shrine · a temple, 1,000 to 10,000 · a burying ring · a hospital, about 500 · a school, about 200 · a library · a printing shop with a press, about 300 · a cooling house · a graveyard · an ice barrow
+- **Hidden things:** a smugglers' cellar · a secret room · an escape tunnel · a dock under a Mirage · husk pens · a hidden shrine to a being no temple names
+
+### Things That Can Be Made `[CANON]`
+- **Tools and goods:** axes, plows, nets, rope, barrels, carts, candles, soap, cloth, sailcloth, paper, ink, glass, pottery, furniture, boots, furs, leather
+- **Boats and ships:** a rowboat · a fishing boat, about 12 crowns · a barge, about 200 · a sailing ship, about 1,500 · an engine ship, about 30,000
+- **Weapons and armor:** knives, spears, pikes, crossbows · an ashsteel sword, about 4 crowns · a firelock, about 2 crowns · mail and plate · shields · warden's hooks [[11 > Warden's Hook]]
+- **Food and drink:** bread, saltbread, cheese, salted meat and fish, smoked fish, mushroom beer, burnwine, black tea, whale oil [[11 > Food, Drink, and Potions]]
+- **Medicine:** lullweed tea, poultices, bandages, splints, bone-setting, herb remedies that work and herb remedies that don't
+- **Tempered and engine work:** tempered blades and tools · coldboxes, about 20 crowns · charged stillglass · engine parts · a mill-sized Thace engine, about 2,000 [[10 > The Thace Engine]]
+- **Writing and art:** letters, ledgers, books, broadsheets, maps, songs, carvings, jewelry, paintings, statues, the Ashkin's rank-scar patterns
+- **Forbidden things:** husks, counterfeit coin, forged seals, unlicensed yoke, Hazard luck sold for money [[11 > Trade Goods and Commodities]]
+- **What can't be made:** relics. Only the beings make those [[11 > Relics of the Ancients]].
+
+### Ways to Make a Living `[CANON]`
+- **On the land and water:** farmhand, about 8 bits a day · herder · woodcutter · charcoal burner · hunter · trapper · fisher · whaler · salt-boiler · gamekeeper
+- **Under the ground:** miner · digger in the Sink · quarryman · tunneler · stillglass cutter
+- **With the hands:** laborer, about a mark a day · smith or engine-fitter, 2 to 3 marks · mason · carpenter · thatcher · shipwright · ropemaker · tanner · weaver · cobbler · baker · brewer · butcher · glassblower
+- **On the move:** sailor · bargeman · carter · courier · guide · peddler
+- **Trade and money:** merchant · shopkeeper · innkeeper · tavern keeper · broker · banker · moneylender · clerk · scribe
+- **Care and faith:** healer · surgeon · herbwife · midwife · Blossom Sister · cooler at the Cold Markets · warden · priest · penitent
+- **Magic:** trade caster · licensed mage, 50 to 200 crowns a year · tither · carrier, about 5 marks for a day of someone's pain · Temper charger
+- **Service and force:** servant · cook · soldier, 6 bits a day and his bread · guard · hired sword · spy
+- **Outside the law:** smuggler · thief · body-snatcher · fence · forger · unlicensed Mirage-worker · beggar
+- **Art and play:** musician · storyteller · actor in a licensed Mirage show · gambler

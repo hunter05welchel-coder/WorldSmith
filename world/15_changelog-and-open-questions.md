@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 20 | Hunter approved the Deeds' feel; the 27 are now [CANON]. Added 65 more across building, land and food, work and craft, trade, travel, family, faith, magic, crime, politics, war, knowledge, beasts, health and care, and culture — 92 in all — plus three catalogues: things that can be built, things that can be made, and ways to make a living. |
 | 2026-12-15 | 20 (new) | New file: Deeds — the kinds of things people can choose to do, each with who can do it, what it needs, why someone would want it, cost, time, many forms depending on who does it, what can go wrong, and what it changes. A first sample of 27, all [DRAFT] for Hunter to check. Deeds stay out of the glossary. |
 | 2026-12-15 | 09, 14 | World fundamentals: creatures and sickness. Every creature got its numbers and range. Each sickness got how it spreads, how fast, what slows it, its cure, and what people believe. Claude's call: the Greywater Fever has no cure yet but can have one — it travels only in standing water, cold and boiled water slow it, and almost no one knows; a few fishermen have noticed that people who drink rain or tea fall sick less. |
 | 2026-12-15 | 02, 03, 08 | Hunter: Reach closes the known world on every side — every sea around the known lands is stretched so it never ends: the Western Deep, the Rimewater past the ice, the seas south of the Ashward, and the sea east of the Warm Barrens. |

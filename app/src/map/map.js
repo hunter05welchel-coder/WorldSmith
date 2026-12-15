@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeGlobe, mapToDir, dirToMap, dirOf, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX } from './globe.js';
 import { readLand, MASKS } from './data.js';
-import { makeLand, seasonColours, S, UNIT } from './land.js';
+import { makeLand, seasonColours, S, UNIT, REALM_COLOURS, REALM_NAMES } from './land.js';
 import { skyAt, seasonAt, dateText, dateOf, stillnessAbs, SEASON_PREVIEW, DAY_HOURS } from './calendar.js';
 
 const CSS = `
@@ -51,6 +51,10 @@ const CSS = `
 .wm-menu .chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 8px}
 .wm-menu .chips button{display:inline-block;width:auto;padding:7px 10px;border:1px solid #3a302a;border-radius:9px;font:13px system-ui}
 .wm-menu .chips button.on,.wm-menu button.on{border-color:#a3342b;color:#ffd98a}
+.wm-legend{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(20,17,15,.85);border:1px solid #3a302a;border-radius:10px;padding:7px 9px;font:11.5px/1.5 system-ui;color:#e6dccd;max-width:62%;pointer-events:none}
+.wm-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.wm-goods{position:absolute;left:0;top:0;pointer-events:none;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;width:200px;margin-left:-100px;transition:opacity .3s}
+.wm-goods span{font:600 10.5px/1 system-ui;color:#f3e6c8;background:rgba(40,30,18,.82);border:1px solid rgba(214,170,92,.55);border-radius:8px;padding:3px 6px;white-space:nowrap}
 .wm-menu .note{font:11.5px/1.35 system-ui;color:#9b8f82;padding:2px 10px 8px;max-width:230px}
 `;
 
@@ -127,6 +131,25 @@ void main(){
   gl_FragColor = vec4(c, 1.0);
 }`;
 
+const routeVS = `attribute vec3 aNext; attribute float aSide; attribute float aDist;
+uniform vec2 uRes; uniform float uWidth, uWorldW, uWorldW2, uLen; varying float vSide; varying float vDist;
+void main(){
+  vec4 va = viewMatrix*vec4(position, 1.0), vb = viewMatrix*vec4(aNext, 1.0);
+  va.xyz *= 0.996; vb.xyz *= 0.996;                       // sit just above the ground
+  vec4 a = projectionMatrix*va, b = projectionMatrix*vb;
+  vec2 dir = normalize((b.xy/b.w - a.xy/a.w)*uRes + vec2(1e-5, 0.0));
+  float worldPx = mix(uWorldW, uWorldW2, clamp(aDist/uLen, 0.0, 1.0))*projectionMatrix[1][1]*uRes.y*0.5/a.w;   // real width, if it has one
+  a.xy += vec2(-dir.y, dir.x)*aSide*max(uWidth, worldPx)*2.0/uRes*a.w;
+  gl_Position = a; vSide = aSide; vDist = aDist;
+}`;
+const routeFS = `uniform vec3 uCol, uEdge; uniform float uDash, uDashed, uNight; varying float vSide; varying float vDist;
+void main(){
+  float s = abs(vSide);
+  vec3 c = mix(uEdge, uCol, smoothstep(0.8, 0.45, s))*(1.0 - 0.45*uNight);
+  float a = smoothstep(1.0, 0.75, s)*0.92;
+  if (uDashed > 0.5) a *= smoothstep(0.38, 0.45, fract(vDist/uDash));
+  gl_FragColor = vec4(c, a);
+}`;
 const smokeVS = `attribute float aAge; attribute float aSize; uniform float uScale; varying float vA;
 void main(){ vA = aAge; vec4 mv = modelViewMatrix*vec4(position,1.0); gl_PointSize = aSize*uScale/(-mv.z); gl_Position = projectionMatrix*mv; }`;
 const smokeFS = `uniform vec3 uCol; uniform float uOpacity; varying float vA;
@@ -272,21 +295,46 @@ function build(root, T, L, opts) {
   T.volcanoes.forEach(([x, y, peak]) => plume(x, y, 46, 0x8a847e, 2.5 + peak / 1200, 5 + peak / 900, 14));
   plume(T.hotWells[0], T.hotWells[1], 26, 0xe8e6e0, 1.6, 3, 9);
 
-  // --- roads, river routes, and sea lanes, laid over the land
+  // --- roads, river routes, and sea lanes, painted on the land as ribbons that keep their width on screen
   const routes = new THREE.Group(); scene.add(routes);
+  const routeU = { uRes: { value: new THREE.Vector2(1, 1) }, uDash: { value: 6 } };
+  const STYLE = { road: { col: [0.93, 0.80, 0.55], edge: [0.25, 0.17, 0.10], w: 2.2, dash: 0 },
+    sea: { col: [0.90, 0.95, 1.0], edge: [0.10, 0.22, 0.30], w: 1.6, dash: 1 }, river: { col: [0.86, 0.95, 1.0], edge: [0.08, 0.2, 0.28], w: 1.3, dash: 1 },
+    water: { col: [0.20, 0.42, 0.48], edge: [0.12, 0.26, 0.30], w: 1.3, dash: 0, ww: 0.09, ww2: 0.32 } };   // the Vell: about 300 yards wide at Greyhallow (canon), wider to the sea
   function buildRoutes() {
     routes.children.slice().forEach(c => { routes.remove(c); c.geometry.dispose(); c.material.dispose(); });
-    (opts.routes || []).forEach(r => {
-      const sea = /sea/.test(r.type), river = /river/.test(r.type), pts = [];
-      const at = (x, y) => toWorld(x, y, 0).setY(sea || river ? 0.05 : groundAt(x, y) + 0.12);
+    const rivers = (T.rivers || []).map(([name, pts]) => ({ name, type: 'water', pts, water: true }));
+    rivers.concat(opts.routes || []).forEach(r => {
+      const kind = r.water ? 'water' : /sea/.test(r.type) ? 'sea' : /river/.test(r.type) ? 'river' : 'road', st = STYLE[kind];
+      const pts = [];
+      const at = (x, y) => toWorld(x, y, 0).setY(kind === 'road' ? groundAt(x, y) + 0.06 : kind === 'water' ? groundAt(x, y) + 0.04 : 0.03);
+      // roads wander a little between the places they join, the way real roads do; sea lanes keep to their line
+      const ph = [...r.name].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 997, 7);
       for (let i = 0; i < r.pts.length - 1; i++) {
-        const [x0, y0] = r.pts[i], [x1, y1] = r.pts[i + 1], n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.002));
-        for (let k = 0; k < n; k++) { const t = k / n; pts.push(at(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)); }
+        const [x0, y0] = r.pts[i], [x1, y1] = r.pts[i + 1], len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(2, Math.ceil(len / 0.0006));
+        const nx = -(y1 - y0) / len, ny = (x1 - x0) / len;
+        for (let k = 0; k < n; k++) {
+          const t = k / n, dk = (i + t) * len * 1000;
+          const wob = kind === 'road' ? 0.0016 * Math.sin(Math.PI * t) * (0.6 * Math.sin(dk * 0.07 + ph) + 0.3 * Math.sin(dk * 0.19 + ph * 1.7) + 0.1 * Math.sin(dk * 0.47 + ph * 2.3)) : 0;
+          pts.push(at(x0 + (x1 - x0) * t + nx * wob, y0 + (y1 - y0) * t + ny * wob));
+        }
       }
       const [xe, ye] = r.pts[r.pts.length - 1]; pts.push(at(xe, ye));
-      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({
-        color: sea ? 0xdfe8ee : river ? 0xbfe0ee : 0xffe2a8, dashSize: sea ? 5 : 4, gapSize: sea ? 5 : 2, transparent: true, opacity: 0.95, depthWrite: false }));
-      line.computeLineDistances(); line.renderOrder = 2; routes.add(line);
+      const N = pts.length, pos = new Float32Array(N * 6), nxt = new Float32Array(N * 6), side = new Float32Array(N * 2), dist = new Float32Array(N * 2), idx = [];
+      let d = 0;
+      for (let i = 0; i < N; i++) {
+        if (i) d += pts[i].distanceTo(pts[i - 1]);
+        const p = pts[i], q = i < N - 1 ? pts[i + 1] : p.clone().multiplyScalar(2).sub(pts[i - 1]);
+        for (let k = 0; k < 2; k++) { const j = i * 2 + k; pos.set([p.x, p.y, p.z], j * 3); nxt.set([q.x, q.y, q.z], j * 3); side[j] = k ? 1 : -1; dist[j] = d; }
+        if (i < N - 1) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aNext', new THREE.BufferAttribute(nxt, 3));
+      g.setAttribute('aSide', new THREE.BufferAttribute(side, 1)); g.setAttribute('aDist', new THREE.BufferAttribute(dist, 1)); g.setIndex(idx);
+      const m = new THREE.ShaderMaterial({ vertexShader: routeVS, fragmentShader: routeFS, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+        uniforms: Object.assign({ uCol: { value: new THREE.Color(...st.col) }, uEdge: { value: new THREE.Color(...st.edge) }, uWidth: { value: st.w }, uDashed: { value: st.dash },
+          uWorldW: { value: st.ww || 0 }, uWorldW2: { value: st.ww2 || 0 }, uLen: { value: d || 1 } }, routeU, { uNight: U.uNight }) });
+      const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = r.water ? 1 : 2; mesh.userData.w = st.w; routes.add(mesh);
     });
   }
   buildRoutes();
@@ -311,6 +359,28 @@ function build(root, T, L, opts) {
     overlay.appendChild(elm);
     const m = { pin, w: pinPos(pin), el: elm, label: elm.querySelector && elm.querySelector('.lb') };
     marks.push(m);
+  });
+
+  // realm legend, shown with the borders
+  const legend = document.createElement('div'); legend.className = 'wm-legend'; legend.style.display = 'none';
+  legend.innerHTML = REALM_NAMES.map((n, i) => `<div><i style="background:rgb(${REALM_COLOURS[i].map(v => Math.round(Math.min(1, v) * 255)).join(',')})${i > 5 ? ';background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(0,0,0,.45) 3px 5px)' : ''}"></i>${n}</div>`).join('');
+  root.appendChild(legend);
+  // goods: each region's resources, from its Resources field in world/03
+  marks.forEach(m => {
+    if (m.pin.kind !== 'region' || !m.pin.res) return;
+    const items = m.pin.res.replace(/\(.*?\)/g, '').replace(/[—–]\s*rarely\s*[—–]/gi, '').split(/,|;| and /)
+      .map(t => t.split(/\s+(?:which|that|used|exposed|for|from|in)\s+/i)[0].replace(/[—–]/g, ' ').replace(/^\s*(the|a|an)\s+/i, '').trim())
+      .filter(t => t && !/^(which|that|rarely)\b/i.test(t) && t.split(/\s+/).length <= 5).slice(0, 6);
+    if (!items.length) return;
+    const g = document.createElement('div'); g.className = 'wm-goods';
+    g.innerHTML = items.map(t => `<span>${t.charAt(0).toUpperCase() + t.slice(1)}</span>`).join('');
+    overlay.appendChild(g); m.goods = g;
+  });
+  // how soon each name appears as you come closer, and which wins when two collide
+  marks.forEach(m => {
+    const k = m.pin.kind, t = (m.pin.type || '').toLowerCase();
+    m.prio = k === 'region' ? 9 : k === 'sea' ? 8 : k === 'place' ? (/capital/.test(t) ? 7 : /city/.test(t) ? 6 : /town|fort|port|stronghold/.test(t) ? 5 : 4) : k === 'relic' ? 3 : 2;
+    m.near = k === 'place' ? (/capital/.test(t) ? 2000 : /city/.test(t) ? 700 : /town|fort|port/.test(t) ? 450 : 300) : k === 'relic' ? 220 : 260;
   });
 
   // --- camera
@@ -344,7 +414,7 @@ function build(root, T, L, opts) {
   if (opts.placing) { const banner = document.createElement('div'); banner.className = 'wm-banner'; banner.textContent = 'Tap the map where ' + opts.placing + ' is.'; root.appendChild(banner); }
   let menu = null;
   const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
-  const layers = { clouds: true, labels: true, routes: true };
+  const layers = { clouds: true, labels: true, routes: true, borders: false, goods: false };
 
   // time: the world's own moment (the Stillness until time starts), or a preview of another hour and season
   const clock = { mode: 'live', hour: 'day', season: 'summer' };
@@ -398,8 +468,8 @@ function build(root, T, L, opts) {
       if (menu) return closeMenu();
       menu = document.createElement('div'); menu.className = 'wm-menu';
       const row = (k, t) => `<button data-l="${k}">${layers[k] ? '☑' : '☐'} ${t}</button>`;
-      menu.innerHTML = '<div class="h">Show</div>' + row('clouds', 'Clouds and fog') + row('labels', 'Names') + row('routes', 'Roads and sea lanes');
-      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; closeMenu(); });
+      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('borders', 'Realm borders') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and fog');
+      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; legend.style.display = layers.borders ? '' : 'none'; closeMenu(); });
       root.appendChild(menu);
     }
     if (a === 'list') {
@@ -648,7 +718,7 @@ function build(root, T, L, opts) {
     sky.position.copy(camera.position);
 
     // clouds drift and wrap; thin out when the camera is among them
-    clouds.visible = layers.clouds; routes.visible = layers.routes;
+    clouds.visible = layers.clouds; routes.visible = true; routes.children.forEach(r => { r.visible = r.renderOrder === 1 || layers.routes; });
     clouds.children.forEach(c => {
       c.position.x += dt * 1.2; c.position.z += dt * 0.5;
       if (c.position.x > 650) c.position.x -= 1300; if (c.position.z > 650) c.position.z -= 1300;
@@ -668,25 +738,48 @@ function build(root, T, L, opts) {
       pl.pts.visible = layers.clouds;
     });
 
+    routeU.uRes.value.set(renderer.domElement.width, renderer.domElement.height); routeU.uDash.value = Math.max(0.6, dist * 0.022);
+    routes.children.forEach(r => { r.material.uniforms.uWidth.value = r.userData.w * renderer.getPixelRatio() * (0.8 + 0.4 * sstep(600, 60, dist)); });
+    land.uniforms.uBorders.value += ((layers.borders ? 1 : 0) - land.uniforms.uBorders.value) * Math.min(1, dt * 5);
     land.update(camera);
     renderer.render(scene, camera);
 
-    // markers follow their spots on the ground
-    const w = root.clientWidth, h = root.clientHeight;
+    // markers follow their spots on the ground; names come in as you get closer, and the more important name wins a collision
+    const w = root.clientWidth, h = root.clientHeight, boxes = [];
+    const shown = [];
     marks.forEach(m => {
       tmp.copy(m.w).project(camera);
       const behind = tmp.z > 1 || tmp.x < -1.3 || tmp.x > 1.3 || tmp.y < -1.3 || tmp.y > 1.3;
+      if (m.goods) m.goods.style.display = 'none';
       if (behind) { m.el.style.display = 'none'; return; }
       m.el.style.display = '';
-      const sx = (tmp.x * 0.5 + 0.5) * w, sy = (-tmp.y * 0.5 + 0.5) * h;
-      const k = m.pin.kind, md = camera.position.distanceTo(m.w);
-      if (k === 'region' || k === 'sea' || (k === 'feature' && !m.pin.ref)) {
-        const vis = !layers.labels ? 0 : k === 'region' ? sstep(200, 400, dist) : k === 'sea' ? sstep(180, 360, dist) : sstep(700, 420, dist) * sstep(40, 110, dist);
-        m.el.style.opacity = vis; m.el.style.transform = `translate(${sx}px,${sy}px) translate(-50%,-50%)`;
+      m.sx = (tmp.x * 0.5 + 0.5) * w; m.sy = (-tmp.y * 0.5 + 0.5) * h;
+      const k = m.pin.kind;
+      m.isText = k === 'region' || k === 'sea' || (k === 'feature' && !m.pin.ref);
+      if (m.isText) {
+        m.want = !layers.labels ? 0 : k === 'region' ? sstep(150, 330, dist) : k === 'sea' ? sstep(140, 300, dist) : sstep(700, 420, dist) * sstep(30, 90, dist);
+        m.el.style.transform = `translate(${m.sx}px,${m.sy}px) translate(-50%,-50%)`;
       } else {
-        m.el.style.transform = `translate(${sx}px,${sy}px)`;
-        if (m.label) m.label.style.opacity = !layers.labels ? 0 : (m === selected || md < 300 || (k === 'place' && /capital/i.test(m.pin.type || '') && dist < 900)) ? 1 : 0;
+        m.el.style.transform = `translate(${m.sx}px,${m.sy}px)`;
+        const md = camera.position.distanceTo(m.w);
+        m.want = !layers.labels ? 0 : (m === selected || md < m.near) ? 1 : 0;
         m.el.style.opacity = k === 'feature' ? sstep(800, 500, dist) : 1;
+      }
+      shown.push(m);
+    });
+    shown.sort((a, b) => (b === selected) - (a === selected) || b.prio - a.prio);
+    shown.forEach(m => {
+      let vis = m.want;
+      if (vis > 0.05) {
+        const tw = m.pin.name.length * (m.isText ? (m.pin.kind === 'region' ? 13 : 8) : 7) + (m.isText ? 0 : 18), th = m.isText ? 22 : 16;
+        const bx = m.isText ? [m.sx - tw / 2, m.sy - th / 2, m.sx + tw / 2, m.sy + th / 2] : [m.sx - 12, m.sy - 12, m.sx + tw, m.sy + 6];
+        if (boxes.some(b => bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1])) vis = m === selected ? vis : 0;
+        else boxes.push(bx);
+      }
+      if (m.isText) m.el.style.opacity = vis; else if (m.label) m.label.style.opacity = vis;
+      if (m.goods && layers.goods && m.pin.kind === 'region') {
+        const gv = sstep(90, 200, dist);
+        if (gv > 0.02) { m.goods.style.display = ''; m.goods.style.opacity = gv; m.goods.style.transform = `translate(${m.sx}px,${m.sy + 16}px)`; }
       }
     });
   }
@@ -719,7 +812,9 @@ function build(root, T, L, opts) {
     setPreview(hour, season) { clock.mode = hour ? 'preview' : 'live'; if (hour) clock.hour = hour; if (season) clock.season = season; applyTime(); },
     look(x, y, dist, polar, az) { controls.target.copy(toWorld(x, y, land.heightAt(x, y))); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar == null ? 0.7 : polar, az || 0)); controls.update(); },
     debug(v) { land.uniforms.uDebug.value = v; },
-    stats() { return { tiles: land.mesh.geometry.instanceCount, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
+    _inner() { return { scene, routes, renderer, camera }; },
+    setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
+    stats() { return { routes: routes.children.length, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     pause() { alive = false; cancelAnimationFrame(raf); },
     unmount() {
       alive = false; cancelAnimationFrame(raf); ro.disconnect();

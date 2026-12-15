@@ -357,6 +357,25 @@ def paint(x, y, h, m, f):
     t3 = np.stack([f['water'], glow, ice, urban], -1)
     return [np.clip(a, 0, 1) for a in (t1, t2, t3)]
 
+def realms(x, y, h, m):
+    """Who holds the ground, from each region's "Who controls it" in world/03:
+    1 Varrow (the Heartlands) · 2 the Pale Holds · 3 the Deep Clans (the Spine) · 4 the Tide Courts (the Drownlands)
+    5 the Ash Concord (the Ashward) · 6 the Sink, claimed by Varrow and the Deep Clans, held by no one
+    7 Greyroot, claimed by Varrow but held by the Mycel · 0 the Warm Barrens, no one's · 255 sea"""
+    land = h > 0
+    r = np.ones(h.shape, np.uint8)
+    spx = spine_axis(x, y)
+    r[(x > spx) & (m['ridge'] < 0.3) & (y < 0.60) & ((x > 0.60) | (y < 0.45))] = 6   # the Crossroads sits on its edge
+    r[m['grey'] > 0.5] = 7
+    r[m['ridge'] > 0.3] = 3
+    r[m['wB'] > 0.5] = 0
+    r[m['wD'] > 0.5] = 4
+    r[(x < 0.20) & (y > 0.27) & (y < 0.70)] = 4
+    r[m['pale'] > 0.5] = 2
+    r[(m['volcanic'] > 0.5) | (y > 0.78)] = 5
+    r[~land] = 255
+    return r
+
 # ---------------------------------------------------------------- packing
 # Raw bytes, not images: browsers may colour-correct or premultiply PNGs, which would bend the numbers.
 # Each plane is predicted from its left, upper and upper-left neighbours (like PNG's filters), the leftovers
@@ -389,11 +408,33 @@ def to8(a): return (np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 MASKS = ['forest', 'farm', 'rock', 'marsh', 'sand', 'volcanic', 'barrens', 'tundra', 'water', 'glow', 'ice', 'urban']
 
-def write_outputs(h, ts, meta):
+def pack_realm(r):
+    return blob(predict(r, 256).astype(np.uint8).tobytes())
+
+def river_lines(ts):
+    """The Vell's real channel as a line, for the map to paint as water: walk its canon course and,
+    at each step, move sideways onto the strongest water the rain carved nearby."""
+    water = ts[2][..., 0]; n = water.shape[0]
+    pts = []
+    for (ax, ay), (bx, by) in zip(VELL[:-1], VELL[1:]):
+        L = np.hypot(bx - ax, by - ay); nx, ny = -(by - ay) / L, (bx - ax) / L
+        for k in range(int(L / 0.002)):
+            t = k * 0.002 / L; px, py = ax + (bx - ax) * t, ay + (by - ay) * t
+            offs = np.linspace(-0.009, 0.009, 37)
+            vals = [water[min(n - 1, int((py + ny * o) * n)), min(n - 1, int((px + nx * o) * n))] for o in offs]
+            o = offs[int(np.argmax(vals))] if max(vals) > 0.3 else 0.0
+            pts.append([px + nx * o, py + ny * o])
+    pts.append(list(VELL[-1]))
+    a = np.array(pts)
+    for _ in range(3): a[1:-1] = (a[:-2] + 2 * a[1:-1] + a[2:]) / 4
+    return [['The Vell', [[round(float(x), 5), round(float(y), 5)] for x, y in a]]]
+
+def write_outputs(h, ts, meta, realm):
     os.makedirs(OUT, exist_ok=True)
     n = h.shape[0]
+    meta = dict(meta, rivers=river_lines(ts))
     base = dict(meta, v=2, masks=MASKS, n=512, heights=pack_heights(shrink(h, n // 512)),
-                sn=512, splat=pack_masks([shrink(t, n // 512) for t in ts]))
+                sn=512, splat=pack_masks([shrink(t, n // 512) for t in ts]), rn=realm.shape[0] // 2, realm=pack_realm(realm[::2, ::2]))
     open(os.path.join(OUT, 'terrain.js'), 'w').write('window.MARROW_TERRAIN=' + json.dumps(base, separators=(',', ':')) + ';\n')
     hd = dict(v=2, n=n, heights=pack_heights(h), sn=n // 2, splat=pack_masks([shrink(t, 2) for t in ts]))
     open(os.path.join(OUT, 'terrain-hd.js'), 'w').write('window.MARROW_TERRAIN_HD=' + json.dumps(hd, separators=(',', ':')) + ';\n')
@@ -404,7 +445,7 @@ def write_outputs(h, ts, meta):
 if __name__ == '__main__':
     if os.environ.get('PACK_ONLY'):   # re-pack the last build without eroding again
         h = np.load('/tmp/marrow_h.npy'); ts = [np.load(f'/tmp/marrow_t{k + 1}.npy') for k in range(3)]
-        write_outputs(h, ts, json.load(open('/tmp/marrow_meta.json'))); raise SystemExit
+        write_outputs(h, ts, json.load(open('/tmp/marrow_meta.json')), np.load('/tmp/marrow_realm.npy')); raise SystemExit
     x, y, h0, hard, m = build(N)
     print('built', N, 'px; eroding with', DROPS, 'raindrops...', flush=True)
     h1, flow = erode(h0, hard, N)
@@ -417,5 +458,7 @@ if __name__ == '__main__':
                 greyroot=[0.16, 0.255, 0.49, 0.42])
     np.save('/tmp/marrow_h.npy', h)
     for k, t in enumerate(ts): np.save(f'/tmp/marrow_t{k + 1}.npy', t)
+    realm = realms(x, y, h, m)
+    np.save('/tmp/marrow_realm.npy', realm)
     json.dump(meta, open('/tmp/marrow_meta.json', 'w'))
-    write_outputs(h, ts, meta)
+    write_outputs(h, ts, meta, realm)

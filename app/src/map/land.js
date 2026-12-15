@@ -90,10 +90,12 @@ uniform vec2 uTexel; uniform float uUnit, uS;
 uniform vec3 uGrass, uLeaf, uField0, uField1, uField2;
 uniform float uSnowLine, uLowSnow, uPaleSnow, uFlood, uPackIce, uLava, uLights, uFields, uAsh;
 uniform vec4 uGrey; uniform float uDebug;
+uniform sampler2D uRealm; uniform vec2 uRealmTexel; uniform float uBorders; uniform vec3 uRealmCol[8];
 varying vec2 vUv; varying vec3 vW;
 ${'$'}{SKY}
 ${'$'}{WATER}
 float H(vec2 p){ return texture2D(uH, p).r; }
+float realmAt(vec2 p){ return floor(texture2D(uRealm, p).r*255.0 + 0.5); }
 float sunShadow(vec2 uv, float y0){
   vec2 d2 = uSunDir.xz; float l = length(d2);
   if (uSunDir.y <= 0.0) return 0.0;
@@ -121,6 +123,9 @@ void main(){
   vec4 m1 = texture2D(uM1, uv), m2 = texture2D(uM2, uv), m3 = texture2D(uM3, uv);
   float forest = m1.r, farm = m1.g, rock = m1.b, marsh = m1.a, sand = m2.r, volc = m2.g, barren = m2.b, tundra = m2.a;
   float river = m3.r, glow = m3.g, ice = m3.b, urban = m3.a;
+  // rivers are thinner than a texel in places: take the strongest of a few nearby samples so they don't break into dashes
+  vec2 rt = max(fw, uTexel*0.6);
+  river = max(river, max(max(texture2D(uM3, uv + vec2(rt.x, 0.0)).r, texture2D(uM3, uv - vec2(rt.x, 0.0)).r), max(texture2D(uM3, uv + vec2(0.0, rt.y)).r, texture2D(uM3, uv - vec2(0.0, rt.y)).r))*0.9);
 
   // painted texture: big washes of colour, then brushwork, both pinned to the ground
   float wash = texture2D(uNoise, uv*5.0).r, wash2 = texture2D(uNoise, uv*23.0).r;
@@ -221,6 +226,25 @@ void main(){
   // lava and hot ground glow, brighter at night; town lights after dark
   float flick = 0.8 + 0.2*sin(uTime*5.0 + vW.x*1.7)*sin(uTime*2.3 + vW.z*1.3);
   c += vec3(1.0, 0.33, 0.06)*glow*uLava*flick*(0.7 + 1.2*(0.6 + 0.4*brush));
+  // realm borders: each realm inks its own side of the line in its colours; claimed-but-unheld ground is hatched
+  if (uBorders > 0.0) {
+    vec2 wob = (vec2(texture2D(uNoise, uv*37.0).r, texture2D(uNoise, uv*37.0 + 0.5).g) - 0.5)*uRealmTexel*3.0;
+    vec2 q = uv + wob;
+    float r0 = realmAt(q);
+    if (r0 < 254.5) {
+      float px = max(max(fw.x, fw.y)*1.6, uRealmTexel.x*0.5);
+      float edge = 0.0;
+      for (int k = 0; k < 4; k++) {
+        vec2 d = k == 0 ? vec2(1.0, 0.0) : k == 1 ? vec2(-1.0, 0.0) : k == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0);
+        float r1 = realmAt(q + d*px);
+        if (r1 < 254.5 && abs(r1 - r0) > 0.5) edge = 1.0;
+      }
+      vec3 rc = uRealmCol[int(r0)];
+      c = mix(c, c*0.7 + rc*0.3*(0.5 + 0.5*dot(c, vec3(0.33))), 0.25*uBorders);
+      if (r0 > 5.5) c = mix(c, c*0.78, step(0.55, fract((gl_FragCoord.x + gl_FragCoord.y)/10.0))*0.4*uBorders);
+      c = mix(c, rc*(0.85 + 0.3*brush), edge*0.9*uBorders);
+    }
+  }
   float lamp = urban*smoothstep(0.62, 0.8, can.r*0.7 + fine*0.5)*uLights;
   c += vec3(1.0, 0.70, 0.35)*lamp*1.4;
   gl_FragColor = vec4(shoulder(haze(c, vW)), 1.0);
@@ -358,7 +382,9 @@ export function makeLand(renderer, land, meta, U) {
     uGrass: { value: new THREE.Color() }, uLeaf: { value: new THREE.Color() },
     uField0: { value: new THREE.Color() }, uField1: { value: new THREE.Color() }, uField2: { value: new THREE.Color() },
     uSnowLine: { value: 3000 }, uAsh: { value: 0 }, uLowSnow: { value: 0 }, uPaleSnow: { value: 0 }, uFlood: { value: 0 }, uPackIce: { value: 0 }, uFields: { value: 2 },
-    uLava: { value: 1 }, uLights: { value: 0 }, uDebug: { value: 0 }, uGrey: { value: new THREE.Vector4(...(meta.greyroot || [0, 0, 0, 0])) },
+    uLava: { value: 1 }, uLights: { value: 0 }, uDebug: { value: 0 },
+    uRealm: { value: null }, uRealmTexel: { value: new THREE.Vector2(1 / 1024, 1 / 1024) }, uBorders: { value: 0 },
+    uRealmCol: { value: REALM_COLOURS.map(c => new THREE.Color(...c)) }, uGrey: { value: new THREE.Vector4(...(meta.greyroot || [0, 0, 0, 0])) },
   }, U);
   const mat = new THREE.ShaderMaterial({ vertexShader: landVS, fragmentShader: fill(landFS), uniforms: uni });
   const geo = tileGeometry();
@@ -403,6 +429,11 @@ export function makeLand(renderer, land, meta, U) {
     }
   }
   setData(land);
+  if (land.realm) {   // only the first (base) data carries realms; they don't change with the finer heights
+    const rt = new THREE.DataTexture(land.realm, land.rn, land.rn, THREE.RedFormat, THREE.UnsignedByteType);
+    rt.magFilter = rt.minFilter = THREE.NearestFilter; rt.generateMipmaps = false; rt.needsUpdate = true;
+    uni.uRealm.value = rt; uni.uRealmTexel.value.set(1 / land.rn, 1 / land.rn);
+  }
 
   const box = new THREE.Box3(), frustum = new THREE.Frustum(), pm = new THREE.Matrix4();
   let count = 0;
@@ -446,8 +477,15 @@ export function makeLand(renderer, land, meta, U) {
   }
 
   return { mesh, ocean, uniforms: uni, update, setData, heightAt, groundY, hit, get data() { return L; },
-    dispose() { [uni.uH.value, uni.uM1.value, uni.uM2.value, uni.uM3.value, noise, cells].forEach(t => t && t.dispose()); geo.dispose(); og.dispose(); mat.dispose(); ocean.material.dispose(); } };
+    dispose() { [uni.uH.value, uni.uM1.value, uni.uM2.value, uni.uM3.value, uni.uRealm.value, noise, cells].forEach(t => t && t.dispose()); geo.dispose(); og.dispose(); mat.dispose(); ocean.material.dispose(); } };
 }
+
+/* Realm colours, from each faction's own colours in world/07 (the index is the realm number from make_terrain.py):
+   0 the Warm Barrens (no one's), 1 Varrow (grey and iron), 2 the Pale Holds (white and blue), 3 the Deep Clans (amber
+   and black), 4 the Tide Courts (sea-green and white), 5 the Ash Concord (red and black), 6 the Sink (claimed by Varrow
+   and the Deep Clans), 7 Greyroot (claimed by Varrow, held by the Mycel). */
+export const REALM_COLOURS = [[0.55, 0.48, 0.40], [0.62, 0.66, 0.72], [0.80, 0.88, 1.0], [0.95, 0.68, 0.18], [0.30, 0.82, 0.66], [0.88, 0.16, 0.10], [0.80, 0.70, 0.45], [0.66, 0.70, 0.62]];
+export const REALM_NAMES = ['The Warm Barrens — no one\'s', 'Kingdom of Varrow', 'The Pale Holds', 'The Deep Clans', 'The Tide Courts', 'The Ash Concord', 'The Sink — claimed by Varrow and the Deep Clans', 'Greyroot — claimed by Varrow, held by the Mycel'];
 
 /* ---------------------------------------------------------------- the season's colours */
 const mixc = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);

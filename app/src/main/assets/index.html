@@ -808,7 +808,8 @@ function mapPins() {
     const type = clean(World.field(e, 'Type'));
     const where = clean(World.field(e, 'Region') || World.field(e, 'Where'));
     const sub = [type, where].filter(v => v && v !== '—').join(' · ') || clean(summary(e));
-    return { name: e.name, kind, type, x: p.x / 100, y: p.y / 100, ref: { path: d.path, name: e.name }, sub: sub.slice(0, 110) };
+    const res = kind === 'region' ? clean(World.field(e, 'Resources')) : '';
+    return { name: e.name, kind, type, x: p.x / 100, y: p.y / 100, ref: { path: d.path, name: e.name }, sub: sub.slice(0, 110), res };
   });
 }
 function mapRoutes() {   // entries with a "Path" field (03 > Routes) drawn as roads and sea lanes

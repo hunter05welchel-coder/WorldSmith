@@ -29,7 +29,9 @@ export async function readLand(T) {
   for (let i = 0; i < n * n; i++) h[i] = q[i] * 0.2 - 6000;
   const mb = await inflate(T.splat), planes = [];
   for (let k = 0; k < 12; k++) planes.push(unpredict(mb.subarray(k * sn * sn, (k + 1) * sn * sn), sn, 256, new Uint8Array(sn * sn)));
-  return { n, h, sn, planes, at: sampler(h, n) };
+  let realm = null;
+  if (T.realm) realm = unpredict(await inflate(T.realm), T.rn, 256, new Uint8Array(T.rn * T.rn));
+  return { n, h, sn, planes, at: sampler(h, n), realm, rn: T.rn };
 }
 
 export function sampler(h, n) {   // bilinear height in metres at map x, y (0..1)

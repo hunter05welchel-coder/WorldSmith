@@ -1336,6 +1336,23 @@ _Each Deed reaches many things through the catalogues at the end — what can be
 - **What it changes:** What the next generation can do.
 - **Connected entries:** [[20 > Take an Apprentice]]
 
+### Learn a Language `[CANON]`
+- **Kind:** Knowledge
+- **Who can do it:** Anyone with someone to learn from.
+- **Needs:** A speaker to learn from — a trading partner, a neighbor, a teacher, a captive, a spouse — and time among them.
+- **Why someone would want it:** Trade, love, spying, healing people who can't explain where it hurts, diplomacy, living among another people.
+- **What it costs:** Time, and the patience of whoever teaches. A tutor at the Lantern College costs about a crown a month.
+- **How long it takes:** A season to haggle; two or three years to speak well; the clicks of Deepcant take longer.
+- **Forms:**
+  - A Varric sailor picks up Tidespeak in the ports of the Drownlands [[21 > Tidespeak Grammar]].
+  - A Deepfolk trader learns Varric on the Deep Roads.
+  - A spy studies Ashtongue to read the Concord's burned letters [[21 > Ashtongue Grammar]].
+  - A child of a mixed marriage grows up with both tongues.
+  - A broker learns trader's Deepcant, without the clicks [[21 > Deepcant Grammar]].
+- **What can go wrong:** Speaking it badly enough to give offense — leaving off an Ashkin's respect, or a Deepfolk's "how I know"; being taken for a spy.
+- **What it changes:** Who someone can talk to, trade with, overhear, and be trusted by.
+- **Connected entries:** [[21 > Reading This File]], [[20 > Teach]]
+
 ### Map the Land `[CANON]`
 - **Kind:** Knowledge
 - **Who can do it:** Surveyors, sailors, scholars, spies, guides.

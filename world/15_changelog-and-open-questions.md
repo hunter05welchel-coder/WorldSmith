@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 21, 06, 08, 20 | Hunter: real languages for the peoples who deserve them, with translated subtitles. New file 21: full grammar and dictionaries for Tidespeak (Lomara), Ashtongue (Ushdak), Deepcant (Nǀumbra), and Spore-speech, built on the canon words (imara, sal, kret, orr, Brann, the double click). Varric is shown as English. Every living named person got Speaks; new Deed: Learn a Language. |
 | 2026-12-15 | 01, 02, 08 | Hunter: the Observer created the beings; Hush was the first it created. C13 resolved. |
 | 2026-12-15 | 01, 08 | Hunter: the beings know there was once an Observer, but it's been trillions of years since they last knew of it — almost an urban legend to them. Q24 answered. C13 flagged: Hush is recorded as the first being of all. |
 | 2026-12-15 | 01, 02, 08, 14 | Hunter: the Observer — a rumored being older than all the others, more dangerous and beautiful than all of them and their powers combined, unfathomable even to the beings, believed to have decided the universe exists, to know and see all, and to do or be anything. Nothing is really known about it. Out of world, it's Hunter. |

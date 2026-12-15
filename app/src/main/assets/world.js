@@ -244,7 +244,7 @@
     const all = [];
     files.filter(d => /^world\/\d\d_/.test(d.path)).sort((a, b) => a.path < b.path ? -1 : 1).forEach(d => {
       const num = d.path.slice(6, 8);
-      if (num === '01' || num === '15' || num === '16' || num === '20') return;
+      if (num === '01' || num === '15' || num === '16' || num === '20' || num === '21') return;
       const lines = d.lines;
       lines.forEach((l, i) => {
         const m = /^#{3,4} (.+?) `\[(\w+)\]`/.exec(l);

@@ -1,13 +1,14 @@
 /* Worldsmith's 3D map of Marrow. Built into app/src/main/assets/map.bundle.js with `npm run map`.
-   The land itself (heights, painted texture, glow) comes from map/terrain.js, made by tools/make_terrain.py.
+   The land (real heights in metres and what covers the ground) comes from map/terrain.js and, once loaded,
+   the finer map/terrain-hd.js, both made by tools/make_terrain.py. The land is painted in land.js; the
+   calendar, sun and moons come from canon in calendar.js.
    Map coordinates are 0..1 west→east (x) and north→south (y); entries store them ×100 as "Map pin: x, y". */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeGlobe, mapToDir, dirToMap, dirOf, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX } from './globe.js';
-
-const S = 1000;          // the map is S world units across
-const HS = 95;           // a height of 1.0 is HS units tall (mountains are exaggerated, like a painted map)
-const DAY_SECONDS = 240; // one Marrow day in live mode
+import { readLand, MASKS } from './data.js';
+import { makeLand, seasonColours, S, UNIT } from './land.js';
+import { skyAt, seasonAt, dateText, dateOf, stillnessAbs, SEASON_PREVIEW, DAY_HOURS } from './calendar.js';
 
 const CSS = `
 .wm{position:absolute;inset:0;overflow:hidden;background:#0a0908;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -26,7 +27,7 @@ const CSS = `
 .wm-ui button.on{border-color:#a3342b;color:#ffd98a}
 .wm-compass{position:absolute;left:10px;top:10px;width:46px;height:46px;border-radius:23px;background:rgba(20,17,15,.86);border:1px solid #3a302a;z-index:3;display:grid;place-items:center}
 .wm-compass svg{width:34px;height:34px;transition:none}
-.wm-time{position:absolute;left:62px;top:16px;font:12px system-ui;color:#cfc3b3;background:rgba(20,17,15,.75);padding:5px 9px;border-radius:10px;border:1px solid #3a302a;z-index:3}
+.wm-time{position:absolute;left:62px;top:16px;max-width:calc(100% - 130px);font:12px system-ui;color:#cfc3b3;background:rgba(20,17,15,.75);padding:5px 9px;border-radius:10px;border:1px solid #3a302a;z-index:3}
 .wm-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;background:rgba(24,20,18,.96);border:1px solid #3a302a;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;max-width:560px;margin:0 auto}
 .wm-card img{width:64px;height:84px;object-fit:cover;border-radius:8px;flex:none;background:#000}
 .wm-card .t{font:400 18px Georgia,serif;color:#efe7da}.wm-card .s{font:12.5px system-ui;color:#9b8f82;margin-top:2px}
@@ -47,6 +48,10 @@ const CSS = `
 .wm-flash{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .45s ease-out}
 .wm-toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:6;background:rgba(24,20,18,.95);border:1px solid #3a302a;color:#efe7da;font:13px system-ui;padding:8px 12px;border-radius:10px;pointer-events:none;transition:opacity .4s}
 .wm-msg{position:absolute;inset:0;display:grid;place-items:center;color:#9b8f82;font:14px system-ui;text-align:center;padding:30px}
+.wm-menu .chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 8px}
+.wm-menu .chips button{display:inline-block;width:auto;padding:7px 10px;border:1px solid #3a302a;border-radius:9px;font:13px system-ui}
+.wm-menu .chips button.on,.wm-menu button.on{border-color:#a3342b;color:#ffd98a}
+.wm-menu .note{font:11.5px/1.35 system-ui;color:#9b8f82;padding:2px 10px 8px;max-width:230px}
 `;
 
 const ICONS = {
@@ -73,28 +78,11 @@ function iconFor(pin) {
   return 'city';
 }
 
-/* ---------------------------------------------------------------- terrain data */
-function decode(T) {
-  const n = T.n, bin = atob(T.heights), h = new Float32Array(n * n), k = (T.hi - T.lo) / 65535;
-  for (let i = 0; i < n * n; i++) h[i] = T.lo + (bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8)) * k;
-  const at = (x, y) => {   // x, y in 0..1
-    const fx = Math.min(Math.max(x, 0), 1) * (n - 1), fy = Math.min(Math.max(y, 0), 1) * (n - 1);
-    const x0 = Math.floor(fx), y0 = Math.floor(fy), x1 = Math.min(x0 + 1, n - 1), y1 = Math.min(y0 + 1, n - 1), tx = fx - x0, ty = fy - y0;
-    const a = h[y0 * n + x0], b = h[y0 * n + x1], c = h[y1 * n + x0], d = h[y1 * n + x1];
-    return (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty;
-  };
-  return { n, h, at };
-}
-const toWorld = (x, y, hgt) => new THREE.Vector3((x - 0.5) * S, hgt * HS, (y - 0.5) * S);
 
-function loadTex(src, repeat) {
-  const img = new Image(); const t = new THREE.Texture(img);
-  img.onload = () => { t.needsUpdate = true; };
-  img.src = src;
-  t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4;
-  if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
-  return t;
-}
+/* ---------------------------------------------------------------- helpers */
+const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]).normalize();
+const cmix = (a, b, t) => new THREE.Color(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
+const sstep = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
 function canvasTex(w, h, draw, repeat) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace;
@@ -103,86 +91,39 @@ function canvasTex(w, h, draw, repeat) {
 }
 function rnd(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 
-/* ---------------------------------------------------------------- shaders */
-const FOG = `
-uniform vec3 uFogCol; uniform float uFogDensity;
-vec3 applyFog(vec3 c, vec3 wp){ float d = length(wp - cameraPosition); float f = 1.0 - exp(-uFogDensity*uFogDensity*d*d); return mix(c, uFogCol, clamp(f,0.0,1.0)); }`;
-const LIGHT = `
-uniform vec3 uSunDir, uSunCol, uAmbSky, uAmbGround, uMoonDir, uMoonCol;
-vec3 lightAt(vec3 n){ vec3 hemi = mix(uAmbGround, uAmbSky, n.y*0.5+0.5); return hemi*0.62 + uSunCol*max(dot(n,uSunDir),0.0)*0.78 + uMoonCol*max(dot(n,uMoonDir),0.0); }`;
-
-const terrainVS = `
-varying vec2 vUv; varying vec3 vN; varying vec3 vW;
-void main(){ vUv = uv; vN = normalize(mat3(modelMatrix)*normal); vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`;
-const terrainFS = `
-uniform sampler2D uMap, uGlow, uCloud; uniform vec2 uCloudOff; uniform float uCloudAmt, uLava, uSeam, uTime;
-varying vec2 vUv; varying vec3 vN; varying vec3 vW;
-${FOG}${LIGHT}
-void main(){
-  vec3 alb = texture2D(uMap, vUv).rgb;
-  vec3 n = normalize(vN);
-  vec3 c = alb * lightAt(n);
-  float cs = texture2D(uCloud, vW.xz/900.0 + uCloudOff).r;
-  c *= 1.0 - uCloudAmt*smoothstep(0.5, 0.8, cs)*max(uSunDir.y,0.0);
-  vec3 g = texture2D(uGlow, vUv).rgb;
-  float flick = 0.85 + 0.15*sin(uTime*7.0 + vW.x*0.3)*sin(uTime*3.1 + vW.z*0.2);
-  c += vec3(1.0,0.36,0.07)*g.r*uLava*flick*1.5;
-  c += vec3(1.0,0.86,0.52)*g.g*uSeam;
-  c += vec3(0.95,0.42,0.08)*g.b*0.10;
-  gl_FragColor = vec4(applyFog(c, vW), 1.0);
-}`;
-
-const waterVS = `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`;
-const waterFS = `
-uniform sampler2D uDepth; uniform float uTime; uniform vec3 uSky, uShallow, uDeep; uniform vec2 uGullet;
-varying vec3 vW;
-${FOG}${LIGHT}
-float wave(vec2 p){ return sin(p.x*0.11 + uTime*0.9)*0.5 + sin(p.y*0.13 - uTime*0.7)*0.5 + sin((p.x+p.y)*0.07 + uTime*0.5)*0.6 + sin(p.x*0.31 - p.y*0.27 + uTime*1.7)*0.25; }
-void main(){
-  vec2 uv = vW.xz/${S.toFixed(1)} + 0.5;
-  float inside = step(0.0,uv.x)*step(uv.x,1.0)*step(0.0,uv.y)*step(uv.y,1.0);
-  float depth = mix(1.0, texture2D(uDepth, uv).r, inside);
-  float e = 0.6;
-  vec3 n = normalize(vec3(wave(vW.xz+vec2(e,0.0))-wave(vW.xz-vec2(e,0.0)), 2.2, wave(vW.xz+vec2(0.0,e))-wave(vW.xz-vec2(0.0,e))));
-  vec3 v = normalize(cameraPosition - vW);
-  vec3 base = mix(uShallow, uDeep, smoothstep(0.0, 0.7, depth));
-  vec3 c = base * lightAt(vec3(0.0,1.0,0.0));
-  float fr = pow(1.0 - max(dot(n, v), 0.0), 4.0);
-  c = mix(c, uSky, fr*0.55);
-  vec3 r = reflect(-uSunDir, n);
-  c += uSunCol * pow(max(dot(r, v), 0.0), 90.0) * 0.8;
-  c += uMoonCol * pow(max(dot(reflect(-uMoonDir, n), v), 0.0), 60.0) * 1.5;
-  float foam = smoothstep(0.06, 0.0, depth) * (0.55 + 0.45*sin(uTime*1.6 + vW.x*0.25 + vW.z*0.2)) * inside;
-  c = mix(c, vec3(0.86,0.88,0.86)*lightAt(vec3(0.0,1.0,0.0)), foam*0.45);
-  vec2 gd = vW.xz - uGullet; float gr = length(gd);
-  float swirl = sin(atan(gd.y, gd.x)*5.0 + gr*0.18 - uTime*1.4);
-  c *= 1.0 - 0.28*smoothstep(55.0, 5.0, gr)*(0.5+0.5*swirl);
-  c *= 1.0 - 0.5*smoothstep(14.0, 0.0, gr);
-  gl_FragColor = vec4(applyFog(c, vW), 1.0);
-}`;
-
+/* ---------------------------------------------------------------- the sky: sun, the Widow, the Ember, stars */
 const skyVS = `varying vec3 vD; void main(){ vD = normalize(position); vec4 p = projectionMatrix*modelViewMatrix*vec4(position,1.0); gl_Position = p.xyww; }`;
 const skyFS = `
-uniform vec3 uTop, uHorizon, uSunDir, uSunCol, uWidow, uEmber; uniform float uNight, uWidowVis, uEmberVis;
+uniform vec3 uTop, uHorizon, uSunDir, uSunCol, uWidow, uEmber; uniform float uNight, uWidowVis, uEmberVis, uDusk;
 varying vec3 vD;
 float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719)))*43758.5453); }
+vec3 moon(vec3 d, vec3 c, vec3 m, float rad, vec3 col, float vis){
+  float dm = dot(d, m);
+  if (dm < cos(rad*1.02) || vis <= 0.0) return c;
+  vec3 q = (d - m*dm)/sin(rad);
+  float r = length(q);
+  vec3 n = normalize(q - m*sqrt(max(1.0 - r*r, 0.0)));       // the face turned toward us
+  float lit = smoothstep(-0.04, 0.12, dot(n, uSunDir));      // the sun lights one side: phases come out of this
+  float maria = 0.82 + 0.18*smoothstep(0.4, 0.7, hash(floor(q*7.0 + 3.0)));
+  vec3 mc = col*maria*(0.05 + 0.95*lit);
+  float edge = smoothstep(1.0, 0.94, r);
+  return mix(c, max(c*(1.0 - 0.85*uNight), mc), edge*vis);
+}
 void main(){
   vec3 d = normalize(vD);
   float h = clamp(d.y, -0.2, 1.0);
-  vec3 c = mix(uHorizon, uTop, pow(max(h,0.0), 0.55));
-  c = mix(c, uHorizon*0.6, smoothstep(0.0,-0.2,d.y));
+  vec3 c = mix(uHorizon, uTop, pow(max(h, 0.0), 0.5));
+  c = mix(c, uHorizon*0.7, smoothstep(0.0, -0.2, d.y));
   float sd = max(dot(d, uSunDir), 0.0);
-  c += uSunCol * (pow(sd, 900.0)*2.0 + pow(sd, 12.0)*0.25);
-  vec3 cell = floor(d*240.0);
-  float st = step(0.9965, hash(cell)) * uNight * smoothstep(0.0, 0.25, d.y);
-  c += vec3(st)*(0.6+0.4*hash(cell+1.0));
-  float w = dot(d, uWidow); float wd = smoothstep(0.9975, 0.9982, w);
-  float crater = 0.85 + 0.15*hash(floor(d*900.0));
-  c = mix(c, vec3(0.86,0.88,0.92)*crater, wd*uWidowVis);
-  c += vec3(0.5,0.55,0.7)*pow(max(w,0.0), 300.0)*0.25*uWidowVis*uNight;
-  float em = dot(d, uEmber); float ed = smoothstep(0.99935, 0.9996, em);
-  c = mix(c, vec3(0.85,0.32,0.22), ed*uEmberVis);
-  c += vec3(0.7,0.2,0.1)*pow(max(em,0.0), 900.0)*0.4*uEmberVis*uNight;
+  c += uSunCol*(pow(sd, 1400.0)*3.0 + pow(sd, 14.0)*0.22 + pow(sd, 3.0)*0.08*uDusk);
+  vec3 cell = floor(d*260.0);
+  float st = step(0.9968, hash(cell))*uNight*smoothstep(0.0, 0.2, d.y);
+  c += vec3(st)*(0.5 + 0.5*hash(cell + 1.0))*vec3(0.9 + 0.1*hash(cell + 2.0), 0.95, 1.0);
+  float band = exp(-pow(dot(d, normalize(vec3(0.3, 0.55, -0.78)))*4.0, 2.0));     // the band of the sky's own galaxy
+  c += vec3(0.05, 0.055, 0.075)*band*uNight*smoothstep(0.0, 0.3, d.y);
+  c = moon(d, c, uWidow, 0.034, vec3(0.88, 0.89, 0.92), uWidowVis);
+  c = moon(d, c, uEmber, 0.012, vec3(0.86, 0.36, 0.24), uEmberVis);
+  c += vec3(0.45, 0.5, 0.62)*pow(max(dot(d, uWidow), 0.0), 260.0)*0.3*uWidowVis*uNight;
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -191,71 +132,96 @@ void main(){ vA = aAge; vec4 mv = modelViewMatrix*vec4(position,1.0); gl_PointSi
 const smokeFS = `uniform vec3 uCol; uniform float uOpacity; varying float vA;
 void main(){ vec2 p = gl_PointCoord*2.0-1.0; float r = dot(p,p); if(r>1.0) discard; float a = (1.0-r)*(1.0-r)*sin(vA*3.14159)*uOpacity; gl_FragColor = vec4(uCol, a); }`;
 
+/* ---------------------------------------------------------------- the painted map for the globe */
+function globeTextures(L) {
+  const n = L.sn, P = L.planes, cv = document.createElement('canvas'); cv.width = cv.height = n;
+  const g = cv.getContext('2d'), id = g.createImageData(n, n), px = id.data;
+  const at = (k, i) => P[k][i] / 255;
+  const C = { grass: [0.40, 0.48, 0.24], forest: [0.15, 0.25, 0.14], farm: [0.56, 0.52, 0.30], rock: [0.45, 0.42, 0.38], marsh: [0.30, 0.34, 0.20],
+    sand: [0.78, 0.70, 0.52], volcanic: [0.13, 0.11, 0.10], barrens: [0.72, 0.45, 0.22], tundra: [0.60, 0.61, 0.55], ice: [0.90, 0.93, 0.97], urban: [0.50, 0.36, 0.30] };
+  const depth = new Uint8Array(n * n), glow = new Uint8Array(n * n);
+  const hn = L.n, hs = hn / n, H = (x, y) => L.h[Math.min(hn - 1, Math.max(0, Math.round(y * hs))) * hn + Math.min(hn - 1, Math.max(0, Math.round(x * hs)))];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const i = y * n + x, h = H(x, y);
+    let c;
+    if (h < 0) {
+      const k = Math.min(1, -h / 1800);
+      c = [0.17 + (0.03 - 0.17) * k, 0.50 + (0.10 - 0.50) * k, 0.50 + (0.17 - 0.50) * k];
+    } else {
+      c = C.grass.slice();
+      for (const name of ['farm', 'forest', 'marsh', 'sand', 'barrens', 'tundra', 'volcanic', 'rock', 'urban', 'ice']) {
+        const w = at(MASKS.indexOf(name), i); if (w > 0) c = c.map((v, j) => v + (C[name][j] - v) * w);
+      }
+      if (h > 3000) c = c.map((v, j) => v + (0.92 - v) * Math.min(1, (h - 3000) / 800));
+      const sh = Math.max(0.6, Math.min(1.3, 1 + (H(x - 1, y) - H(x + 1, y) + H(x, y - 1) - H(x, y + 1)) / (hs * 1000 / hn * 1000) * 1.2));
+      c = c.map(v => v * sh);
+    }
+    px[i * 4] = Math.min(255, c[0] * 255); px[i * 4 + 1] = Math.min(255, c[1] * 255); px[i * 4 + 2] = Math.min(255, c[2] * 255); px[i * 4 + 3] = 255;
+    depth[i] = Math.max(0, Math.min(255, Math.round(-h / 2000 * 255)));
+    glow[i] = P[MASKS.indexOf('glow')][i];
+  }
+  g.putImageData(id, 0, 0);
+  const albedo = new THREE.CanvasTexture(cv); albedo.colorSpace = THREE.NoColorSpace; albedo.flipY = false; albedo.anisotropy = 4;
+  const dt = (d) => { const t = new THREE.DataTexture(d, n, n, THREE.RedFormat, THREE.UnsignedByteType); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
+  return { albedo, depth: dt(depth), glow: dt(glow) };
+}
+
 /* ---------------------------------------------------------------- the map */
 export function mount(el, opts) {
   opts = opts || {};
   const T = window.MARROW_TERRAIN;
-  if (!T) { el.innerHTML = '<div class="wm-msg">The map data didn\'t load.</div>'; return { unmount() {} }; }
+  if (!T || T.v !== 2) { el.innerHTML = '<div class="wm-msg">The map data didn\'t load.</div>'; return { unmount() {} }; }
   if (!document.getElementById('wm-css')) { const st = document.createElement('style'); st.id = 'wm-css'; st.textContent = CSS; document.head.appendChild(st); }
   const root = document.createElement('div'); root.className = 'wm'; el.appendChild(root);
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  } catch (e) {
-    root.innerHTML = '<div class="wm-msg">This device can\'t show the 3D map (no WebGL 2).</div>';
-    return { unmount() { root.remove(); } };
-  }
+  const msg = document.createElement('div'); msg.className = 'wm-msg'; msg.textContent = 'Loading the map…'; root.appendChild(msg);
+  let api = null, dead = false;
+  const queued = [];
+  const stub = {
+    flyTo(name) { if (api) api.flyTo(name); else queued.push(() => api.flyTo(name)); },
+    globe(...a) { if (api) api.globe(...a); else queued.push(() => api.globe(...a)); },
+    mode() { return api ? api.mode() : 'map'; },
+    view() { return api ? api.view() : opts.view; },
+    renderOnce(t) { if (api) api.renderOnce(t); },
+    pause() { if (api) api.pause(); },
+    ready() { return !!api; },
+    unmount() { dead = true; if (api) api.unmount(); else root.remove(); },
+  };
+  if (typeof DecompressionStream === 'undefined') { msg.textContent = 'This device is too old to open the map.'; return stub; }
+  readLand(T).then(L => {
+    if (dead) return;
+    msg.remove();
+    try { api = build(root, T, L, opts); } catch (e) { console.error(e); root.innerHTML = '<div class="wm-msg">This device can\'t show the 3D map.</div>'; return; }
+    for (const k in api) if (!(k in stub)) stub[k] = api[k];
+    queued.forEach(f => f());
+  }).catch(e => { console.error(e); msg.textContent = 'The map data couldn\'t be read.'; });
+  return stub;
+}
+
+function build(root, T, L, opts) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   root.appendChild(renderer.domElement);
 
-  const D = decode(T);
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 2, 9000);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 90000);
   const U = {
     uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color() }, uAmbSky: { value: new THREE.Color() },
     uAmbGround: { value: new THREE.Color() }, uMoonDir: { value: new THREE.Vector3(0, 1, 0) }, uMoonCol: { value: new THREE.Color(0, 0, 0) },
-    uFogCol: { value: new THREE.Color() }, uFogDensity: { value: 0.0008 }, uTime: { value: 0 },
+    uFogCol: { value: new THREE.Color() }, uHazeCol: { value: new THREE.Color() }, uFogDensity: { value: 0.0008 }, uTime: { value: 0 }, uNight: { value: 0 },
   };
+  const land = makeLand(renderer, L, T, U);
+  scene.add(land.ocean); scene.add(land.mesh);
+  const toWorld = (x, y, metres) => new THREE.Vector3((x - 0.5) * S, Math.max(0, metres) * UNIT, (y - 0.5) * S);
+  const groundAt = (x, y) => land.groundY(x, y);
 
-  // --- terrain
-  const geo = new THREE.PlaneGeometry(S, S, D.n - 1, D.n - 1); geo.rotateX(-Math.PI / 2);
-  const pos = geo.attributes.position;
-  for (let i = 0; i < pos.count; i++) pos.setY(i, D.h[i] * HS);
-  geo.computeVertexNormals();
-  const cloudShadow = canvasTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#000'; g.fillRect(0, 0, w, h); const r = rnd(7);
-    for (let i = 0; i < 140; i++) { const x = r() * w, y = r() * h, rad = 8 + r() * 34;
-      for (const [dx, dy] of [[0, 0], [w, 0], [-w, 0], [0, h], [0, -h]]) { const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rad); gr.addColorStop(0, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x + dx - rad, y + dy - rad, rad * 2, rad * 2); } }
-  }, true);
-  const terrainMat = new THREE.ShaderMaterial({
-    vertexShader: terrainVS, fragmentShader: terrainFS,
-    uniforms: Object.assign({ uMap: { value: loadTex(T.texture) }, uGlow: { value: loadTex(T.glow) }, uCloud: { value: cloudShadow },
-      uCloudOff: { value: new THREE.Vector2() }, uCloudAmt: { value: 0.32 }, uLava: { value: 1 }, uSeam: { value: 0.8 } }, U),
-  });
-  const terrain = new THREE.Mesh(geo, terrainMat); scene.add(terrain);
+  // --- sky
+  const skyU = { uTop: { value: new THREE.Color() }, uHorizon: U.uFogCol, uSunDir: U.uSunDir, uSunCol: U.uSunCol,
+    uWidow: { value: new THREE.Vector3() }, uEmber: { value: new THREE.Vector3() }, uNight: U.uNight, uWidowVis: { value: 1 }, uEmberVis: { value: 1 }, uDusk: { value: 0 } };
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1000, 48, 24), new THREE.ShaderMaterial({ vertexShader: skyVS, fragmentShader: skyFS, uniforms: skyU, side: THREE.BackSide, depthWrite: false }));
+  sky.renderOrder = -1; sky.frustumCulled = false; scene.add(sky);
 
-  // --- water (depth from the height map)
-  const dn = D.n, dd = new Uint8Array(dn * dn);
-  for (let i = 0; i < dn * dn; i++) dd[i] = Math.max(0, Math.min(255, Math.round(-D.h[i] / 0.35 * 255)));
-  const depthTex = new THREE.DataTexture(dd, dn, dn, THREE.RedFormat, THREE.UnsignedByteType);
-  depthTex.magFilter = depthTex.minFilter = THREE.LinearFilter; depthTex.needsUpdate = true;
-  const waterMat = new THREE.ShaderMaterial({
-    vertexShader: waterVS, fragmentShader: waterFS,
-    uniforms: Object.assign({ uDepth: { value: depthTex }, uSky: { value: new THREE.Color() },
-      uShallow: { value: new THREE.Color(0.30, 0.40, 0.40) }, uDeep: { value: new THREE.Color(0.08, 0.13, 0.17) },
-      uGullet: { value: new THREE.Vector2((T.gullet[0] - 0.5) * S, (T.gullet[1] - 0.5) * S) } }, U),
-  });
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000, 1, 1).rotateX(-Math.PI / 2), waterMat);
-  scene.add(water);
-
-  // --- sky with the sun and both moons
-  const skyU = { uTop: { value: new THREE.Color() }, uHorizon: { value: new THREE.Color() }, uSunDir: U.uSunDir, uSunCol: U.uSunCol,
-    uWidow: { value: new THREE.Vector3() }, uEmber: { value: new THREE.Vector3() }, uNight: { value: 0 }, uWidowVis: { value: 1 }, uEmberVis: { value: 1 } };
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(4000, 32, 16), new THREE.ShaderMaterial({ vertexShader: skyVS, fragmentShader: skyFS, uniforms: skyU, side: THREE.BackSide, depthWrite: false }));
-  sky.renderOrder = -1; scene.add(sky);
-
-  // --- clouds
+  // --- clouds (to be replaced by the weather layer)
   const cloudTex = [0, 1, 2].map(k => canvasTex(256, 128, (g, w, h) => {
     const r = rnd(31 + k);
     for (let i = 0; i < 26; i++) { const x = w * (0.18 + r() * 0.64), y = h * (0.35 + r() * 0.35), rad = 18 + r() * 40;
@@ -265,10 +231,10 @@ export function mount(el, opts) {
   const clouds = new THREE.Group(); scene.add(clouds);
   { const r = rnd(99);
     for (let i = 0; i < 34; i++) {
-      const m = new THREE.SpriteMaterial({ map: cloudTex[i % 3], transparent: true, depthWrite: false, opacity: 0.5 });
-      const sp = new THREE.Sprite(m); const sc = 90 + r() * 170;
-      sp.scale.set(sc, sc * 0.45, 1); sp.position.set((r() - 0.5) * 1500, 120 + r() * 50, (r() - 0.5) * 1500);
-      sp.userData.base = 0.28 + r() * 0.3; clouds.add(sp);
+      const m = new THREE.SpriteMaterial({ map: cloudTex[i % 3], transparent: true, depthWrite: false, opacity: 0.5, fog: false });
+      const sp = new THREE.Sprite(m); const sc = 50 + r() * 110;
+      sp.scale.set(sc, sc * 0.42, 1); sp.position.set((r() - 0.5) * 1300, 22 + r() * 12, (r() - 0.5) * 1300);
+      sp.userData.base = 0.26 + r() * 0.28; clouds.add(sp);
     } }
 
   // --- fog in the Sink and mist over the Drownlands
@@ -279,21 +245,21 @@ export function mount(el, opts) {
   });
   const mists = new THREE.Group(); scene.add(mists);
   const sinkC = toWorld(T.sink[0], T.sink[1], 0), sinkR = T.sink[2] * S;
-  [[2.2, 1.2, 0.05], [4.2, 1.0, -0.035], [6.5, 0.85, 0.025]].forEach(([y, k, spin], i) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(sinkR * 2.2 * k, sinkR * 2.2 * k).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ map: fogTex, transparent: true, depthWrite: false, opacity: 0.3, color: 0xc9ccd0 }));
-    m.position.set(sinkC.x, y + D.at(T.sink[0], T.sink[1]) * HS, sinkC.z); m.userData.spin = spin; m.userData.base = 0.3; mists.add(m);
+  [[0.25, 1.15, 0.05], [0.55, 0.95, -0.035], [0.85, 0.8, 0.025]].forEach(([y, k, spin]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(sinkR * 2.1 * k, sinkR * 2.1 * k).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ map: fogTex, transparent: true, depthWrite: false, opacity: 0.32, color: 0xc9ccd0 }));
+    m.position.set(sinkC.x, y + groundAt(T.sink[0], T.sink[1]), sinkC.z); m.userData.spin = spin; mists.add(m);
   });
   T.drownlands.forEach(([x, y], i) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(110, 70).rotateX(-Math.PI / 2),
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(90, 60).rotateX(-Math.PI / 2),
       new THREE.MeshBasicMaterial({ map: fogTex, transparent: true, depthWrite: false, opacity: 0.3, color: 0xdfe3dc }));
-    const p = toWorld(x, y, 0); m.position.set(p.x, 3, p.z); m.userData.spin = 0.01 * (i % 2 ? 1 : -1); m.userData.base = 0.45; m.userData.drift = i; mists.add(m);
+    const p = toWorld(x, y, 0); m.position.set(p.x, 0.12, p.z); m.userData.spin = 0.01 * (i % 2 ? 1 : -1); m.userData.drift = i; mists.add(m);
   });
 
   // --- volcano smoke and Hot Wells steam
   const plumes = [];
   function plume(x, y, count, col, size, rise, life) {
-    const top = toWorld(x, y, D.at(x, y) + 0.01);
+    const top = toWorld(x, y, land.heightAt(x, y) + 60);
     const g = new THREE.BufferGeometry(), p = new Float32Array(count * 3), age = new Float32Array(count), sz = new Float32Array(count);
     const st = [];
     for (let i = 0; i < count; i++) { age[i] = i / count; st.push({ v: 0.6 + Math.random() * 0.8, dx: (Math.random() - 0.5) * 2, dz: (Math.random() - 0.5) * 2 }); sz[i] = size * (0.6 + Math.random() * 0.8); }
@@ -301,24 +267,29 @@ export function mount(el, opts) {
     const m = new THREE.ShaderMaterial({ vertexShader: smokeVS, fragmentShader: smokeFS, transparent: true, depthWrite: false,
       uniforms: { uCol: { value: new THREE.Color(col) }, uOpacity: { value: 0.32 }, uScale: { value: 300 } } });
     const pts = new THREE.Points(g, m); pts.frustumCulled = false; scene.add(pts);
-    plumes.push({ pts, top, st, life, rise });
+    plumes.push({ pts, top, st, life, rise, x, y });
   }
-  T.volcanoes.forEach(([x, y, pk]) => plume(x, y, 46, 0x8a847e, 60 * pk + 20, 26, 14));
-  plume(T.hotWells[0], T.hotWells[1], 26, 0xe8e6e0, 22, 10, 9);
+  T.volcanoes.forEach(([x, y, peak]) => plume(x, y, 46, 0x8a847e, 2.5 + peak / 1200, 5 + peak / 900, 14));
+  plume(T.hotWells[0], T.hotWells[1], 26, 0xe8e6e0, 1.6, 3, 9);
 
   // --- roads, river routes, and sea lanes, laid over the land
   const routes = new THREE.Group(); scene.add(routes);
-  (opts.routes || []).forEach(r => {
-    const sea = /sea/.test(r.type), river = /river/.test(r.type), pts = [];
-    for (let i = 0; i < r.pts.length - 1; i++) {
-      const [x0, y0] = r.pts[i], [x1, y1] = r.pts[i + 1], n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.004));
-      for (let k = 0; k < n; k++) { const t = k / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t; pts.push(toWorld(x, y, sea || river ? 0.004 : Math.max(D.at(x, y), 0) + 0.03)); }
-    }
-    const [xe, ye] = r.pts[r.pts.length - 1]; pts.push(toWorld(xe, ye, sea || river ? 0.004 : Math.max(D.at(xe, ye), 0) + 0.03));
-    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({
-      color: sea ? 0xdfe8ee : river ? 0xbfe0ee : 0xffe2a8, dashSize: sea ? 5 : 4, gapSize: sea ? 5 : 2, transparent: true, opacity: 0.95, depthWrite: false }));
-    line.computeLineDistances(); line.renderOrder = 2; routes.add(line);
-  });
+  function buildRoutes() {
+    routes.children.slice().forEach(c => { routes.remove(c); c.geometry.dispose(); c.material.dispose(); });
+    (opts.routes || []).forEach(r => {
+      const sea = /sea/.test(r.type), river = /river/.test(r.type), pts = [];
+      const at = (x, y) => toWorld(x, y, 0).setY(sea || river ? 0.05 : groundAt(x, y) + 0.12);
+      for (let i = 0; i < r.pts.length - 1; i++) {
+        const [x0, y0] = r.pts[i], [x1, y1] = r.pts[i + 1], n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.002));
+        for (let k = 0; k < n; k++) { const t = k / n; pts.push(at(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)); }
+      }
+      const [xe, ye] = r.pts[r.pts.length - 1]; pts.push(at(xe, ye));
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({
+        color: sea ? 0xdfe8ee : river ? 0xbfe0ee : 0xffe2a8, dashSize: sea ? 5 : 4, gapSize: sea ? 5 : 2, transparent: true, opacity: 0.95, depthWrite: false }));
+      line.computeLineDistances(); line.renderOrder = 2; routes.add(line);
+    });
+  }
+  buildRoutes();
 
   // --- markers and labels
   const overlay = document.createElement('div'); overlay.style.cssText = 'position:absolute;inset:0;pointer-events:none'; root.appendChild(overlay);
@@ -326,9 +297,8 @@ export function mount(el, opts) {
   const pins = (opts.pins || []).slice();
   (T.seas || []).forEach(([name, x, y]) => pins.push({ name, kind: 'sea', x, y }));
   (T.labels || []).forEach(([name, x, y]) => pins.push({ name, kind: 'feature', x, y }));
+  const pinPos = (pin) => toWorld(pin.x, pin.y, land.heightAt(pin.x, pin.y)).add(new THREE.Vector3(0, pin.kind === 'region' ? 2.5 : 0.15, 0));
   pins.forEach(pin => {
-    const ground = D.at(pin.x, pin.y);
-    const w = toWorld(pin.x, pin.y, Math.max(ground, 0) + (pin.kind === 'region' ? 0.18 : 0.02));
     let elm;
     if (pin.kind === 'region' || pin.kind === 'sea' || (pin.kind === 'feature' && !pin.ref)) {
       elm = document.createElement('div'); elm.className = 'wm-rg' + (pin.kind === 'sea' ? ' sea' : pin.kind === 'feature' ? ' ft' : ''); elm.textContent = pin.name;
@@ -336,30 +306,30 @@ export function mount(el, opts) {
       elm = document.createElement('div'); elm.className = 'wm-mk';
       elm.innerHTML = `<div class="ic">${ICONS[pin.kind === 'feature' ? 'feature' : iconFor(pin)]}</div><div class="lb"></div>`;
       elm.querySelector('.lb').textContent = pin.name;
-      elm.querySelector('.ic').addEventListener('click', ev => { ev.stopPropagation(); select(m); flyTo(m.w, 170); });
+      elm.querySelector('.ic').addEventListener('click', ev => { ev.stopPropagation(); select(m); flyTo(m.w, 90); });
     }
     overlay.appendChild(elm);
-    const m = { pin, w, el: elm, label: elm.querySelector && elm.querySelector('.lb') };
+    const m = { pin, w: pinPos(pin), el: elm, label: elm.querySelector && elm.querySelector('.lb') };
     marks.push(m);
   });
 
   // --- camera
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.screenSpacePanning = false;
-  controls.minDistance = 28; controls.maxDistance = 1150; controls.maxPolarAngle = 1.32; controls.minPolarAngle = 0.08;
+  controls.minDistance = 5; controls.maxDistance = 1150; controls.maxPolarAngle = 1.32; controls.minPolarAngle = 0.08;
   controls.rotateSpeed = 0.55; controls.zoomSpeed = 1.1; controls.panSpeed = 0.9;
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
-  const start = opts.view && opts.view.x != null ? opts.view : { x: 0.5, y: 0.47, dist: 820, az: 0, polar: 0.72 };
+  const start = opts.view && opts.view.x != null ? opts.view : { x: 0.5, y: 0.5, dist: 900, az: 0, polar: 0.62 };
   controls.target.copy(toWorld(start.x, start.y, 0));
-  camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(start.dist, start.polar, start.az));
+  camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(Math.min(start.dist, 1150), start.polar, start.az));
   controls.update();
 
   let fly = null;
   function flyTo(w, dist) {
     const from = controls.target.clone(), off = camera.position.clone().sub(controls.target);
-    const d0 = off.length(), d1 = dist || Math.min(d0, 220);
-    fly = { from, to: new THREE.Vector3(w.x, Math.max(0, w.y - 2), w.z), dir: off.normalize(), d0, d1, t: 0 };
+    const d0 = off.length(), d1 = dist || Math.min(d0, 140);
+    fly = { from, to: new THREE.Vector3(w.x, Math.max(0, w.y - 0.2), w.z), dir: off.normalize(), d0, d1, t: 0 };
   }
 
   // --- UI: compass, time, buttons, card, menu
@@ -368,16 +338,36 @@ export function mount(el, opts) {
   root.appendChild(compass);
   const timeEl = document.createElement('div'); timeEl.className = 'wm-time'; root.appendChild(timeEl);
   const ui = document.createElement('div'); ui.className = 'wm-ui';
-  ui.innerHTML = '<button data-a="in" aria-label="Zoom in">+</button><button data-a="out" aria-label="Zoom out">−</button><button data-a="time" aria-label="Time of day">☀</button><button data-a="globe" aria-label="Globe">🌐</button><button data-a="list" aria-label="Places">☰</button><button data-a="layers" aria-label="Layers">◎</button>';
+  ui.innerHTML = '<button data-a="in" aria-label="Zoom in">+</button><button data-a="out" aria-label="Zoom out">−</button><button data-a="time" aria-label="Time and season">☀</button><button data-a="globe" aria-label="Globe">🌐</button><button data-a="list" aria-label="Places">☰</button><button data-a="layers" aria-label="Layers">◎</button>';
   root.appendChild(ui);
   const card = document.createElement('div'); card.className = 'wm-card'; card.style.display = 'none'; root.appendChild(card);
-  let banner = null;
-  if (opts.placing) { banner = document.createElement('div'); banner.className = 'wm-banner'; banner.textContent = 'Tap the map where ' + opts.placing + ' is.'; root.appendChild(banner); }
+  if (opts.placing) { const banner = document.createElement('div'); banner.className = 'wm-banner'; banner.textContent = 'Tap the map where ' + opts.placing + ' is.'; root.appendChild(banner); }
   let menu = null;
   const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
-  const layers = { seams: true, clouds: true, labels: true, routes: true };
-  const TIMES = [['live', '☀', 'Live'], ['day', '☀', 'Day'], ['dusk', '◐', 'Dusk'], ['night', '☾', 'Night']];
-  let timeMode = 0, clock = 0.38, dayNo = 3;
+  const layers = { clouds: true, labels: true, routes: true };
+
+  // time: the world's own moment (the Stillness until time starts), or a preview of another hour and season
+  const clock = { mode: 'live', hour: 'day', season: 'summer' };
+  const HOURS = [['dawn', 'Dawn'], ['day', 'Day'], ['dusk', 'Dusk'], ['night', 'Night']];
+  const SEASONS = [['spring', 'Spring'], ['summer', 'Summer'], ['autumn', 'Autumn'], ['winter', 'Winter']];
+  function worldAbs() { return opts.worldTime ? opts.worldTime() : stillnessAbs(); }
+  function hourFor(doy, which) {   // the time of day, as a fraction, for a named part of the day in that season
+    if (which === 'day') return 0.5;
+    if (which === 'night') return 0.0;
+    const base = 1312 * 388 + doy;
+    let best = which === 'dawn' ? 0.25 : 0.75;
+    for (let k = 0; k <= 200; k++) {
+      const t = which === 'dawn' ? 0.1 + k * 0.002 : 0.9 - k * 0.002;
+      if (skyAt(base + t).sun[1] > 0.07) { best = t; break; }
+    }
+    return best;
+  }
+  function currentAbs() {
+    if (clock.mode === 'live') return worldAbs();
+    const doy = SEASON_PREVIEW[clock.season];
+    return 1312 * 388 + doy + hourFor(doy, clock.hour);
+  }
+
   ui.addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return; ev.stopPropagation();
     const a = b.dataset.a;
@@ -387,12 +377,28 @@ export function mount(el, opts) {
       else zoomBy(a === 'in' ? 0.7 : 1.4);
     }
     if (a === 'globe') { if (mode === 'globe') flyDown(); else toGlobe(2.6); }
-    if (a === 'time') { timeMode = (timeMode + 1) % TIMES.length; b.textContent = TIMES[timeMode][1]; b.classList.toggle('on', timeMode > 0); if (TIMES[timeMode][0] === 'day') clock = 0.42; if (TIMES[timeMode][0] === 'dusk') clock = 0.765; if (TIMES[timeMode][0] === 'night') clock = 0.02; }
+    if (a === 'time') {
+      if (menu) return closeMenu();
+      menu = document.createElement('div'); menu.className = 'wm-menu';
+      const chips = (list, key) => `<div class="chips">${list.map(([k, t]) => `<button data-${key}="${k}" class="${clock.mode === 'preview' && clock[key] === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+      menu.innerHTML = `<div class="h">The world</div><button data-live class="${clock.mode === 'live' ? 'on' : ''}">● ${opts.worldTime ? 'Now' : 'The Stillness'}</button>
+        <div class="note">${dateText(worldAbs())}${opts.worldTime ? '' : '. Time hasn\'t started yet, so the world holds still here.'}</div>
+        <div class="h">Preview</div><div class="note">Only a look — the world itself doesn't change.</div>${chips(HOURS, 'hour')}${chips(SEASONS, 'season')}`;
+      menu.addEventListener('click', e2 => {
+        const t = e2.target.closest('button'); if (!t) return; e2.stopPropagation();
+        if (t.dataset.live !== undefined) clock.mode = 'live';
+        if (t.dataset.hour) { clock.mode = 'preview'; clock.hour = t.dataset.hour; }
+        if (t.dataset.season) { clock.mode = 'preview'; clock.season = t.dataset.season; }
+        b.classList.toggle('on', clock.mode === 'preview');
+        applyTime(); closeMenu();
+      });
+      root.appendChild(menu);
+    }
     if (a === 'layers') {
       if (menu) return closeMenu();
       menu = document.createElement('div'); menu.className = 'wm-menu';
       const row = (k, t) => `<button data-l="${k}">${layers[k] ? '☑' : '☐'} ${t}</button>`;
-      menu.innerHTML = '<div class="h">Show</div>' + row('seams', 'Glowing Seams') + row('clouds', 'Clouds and fog') + row('labels', 'Names') + row('routes', 'Roads and sea lanes');
+      menu.innerHTML = '<div class="h">Show</div>' + row('clouds', 'Clouds and fog') + row('labels', 'Names') + row('routes', 'Roads and sea lanes');
       menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; closeMenu(); });
       root.appendChild(menu);
     }
@@ -402,7 +408,7 @@ export function mount(el, opts) {
       const groups = [['place', 'Places'], ['relic', 'Relics'], ['region', 'Regions'], ['feature', 'Rivers and landmarks'], ['other', 'Others']];
       menu.innerHTML = groups.map(([k, t]) => { const ms = marks.filter(m => (m.pin.kind === k || (k === 'other' && !['place', 'relic', 'region', 'feature', 'sea'].includes(m.pin.kind))) && m.pin.ref);
         return ms.length ? `<div class="h">${t}</div>` + ms.sort((a, b) => a.pin.name.localeCompare(b.pin.name)).map(m => `<button data-i="${marks.indexOf(m)}">${m.pin.name.replace(/</g, '&lt;')}</button>`).join('') : ''; }).join('');
-      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-i]'); if (!l) return; const m = marks[+l.dataset.i]; closeMenu(); if (mode === 'globe') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, m.pin.kind === 'region' ? 420 : 170); });
+      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-i]'); if (!l) return; const m = marks[+l.dataset.i]; closeMenu(); if (mode === 'globe') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, m.pin.kind === 'region' ? 320 : 90); });
       root.appendChild(menu);
     }
   });
@@ -435,8 +441,8 @@ export function mount(el, opts) {
     const r = renderer.domElement.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const hit = ray.intersectObject(terrain, false)[0];
-    if (opts.placing && hit && opts.onPlace) { opts.onPlace(+(hit.point.x / S + 0.5).toFixed(4), +(hit.point.z / S + 0.5).toFixed(4)); return; }
+    const hit = land.hit(ray.ray);
+    if (opts.placing && hit && opts.onPlace) { opts.onPlace(+(hit.x / S + 0.5).toFixed(4), +(hit.z / S + 0.5).toFixed(4)); return; }
     select(null);
   });
   const keys = {};
@@ -446,11 +452,12 @@ export function mount(el, opts) {
   function zoomBy(f) { const off = camera.position.clone().sub(controls.target); const d = Math.min(controls.maxDistance, Math.max(controls.minDistance, off.length() * f)); camera.position.copy(controls.target).add(off.setLength(d)); }
 
   // --- sizing
-  function resize() { const w = root.clientWidth || 1, h = root.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (typeof globe !== 'undefined') globe.resize(w, h); }
+  let globe = null;
+  function resize() { const w = root.clientWidth || 1, h = root.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (globe) globe.resize(w, h); }
   const ro = new ResizeObserver(resize); ro.observe(root);
 
   // --- the globe: zoom out past the map and Marrow turns into a planet the known lands are a speck on
-  const globe = makeGlobe(renderer, { albedoSrc: T.texture, heightAt: D.at, depth: depthTex, glow: terrainMat.uniforms.uGlow.value }, pins);
+  globe = makeGlobe(renderer, globeTextures(L), pins);
   const G = globe.G;
   let mode = 'map', outAcc = 0, outT = 0;
   const glEl = document.createElement('div'); glEl.className = 'wm-gl'; glEl.innerHTML = '<i></i><span>The Known Lands</span>'; glEl.style.display = 'none'; root.appendChild(glEl);
@@ -459,7 +466,7 @@ export function mount(el, opts) {
   const flash = document.createElement('div'); flash.className = 'wm-flash'; root.appendChild(flash);
   let toastEl = null;
   function toast(t) { if (toastEl) toastEl.remove(); toastEl = document.createElement('div'); toastEl.className = 'wm-toast'; toastEl.textContent = t; root.appendChild(toastEl); const me = toastEl; setTimeout(() => { me.style.opacity = 0; setTimeout(() => me.remove(), 450); }, 1800); }
-  function doFlash() { flash.style.transition = 'none'; flash.style.background = skyU.uNight.value > 0.5 ? '#0b0e16' : '#8ea3b8'; flash.style.opacity = 1; flash.getBoundingClientRect(); flash.style.transition = ''; flash.style.opacity = 0; }
+  function doFlash() { flash.style.transition = 'none'; flash.style.background = U.uNight.value > 0.5 ? '#0b0e16' : '#8ea3b8'; flash.style.opacity = 1; flash.getBoundingClientRect(); flash.style.transition = ''; flash.style.opacity = 0; }
   function showGlobeUI(on) {
     overlay.style.display = on ? 'none' : ''; compass.style.display = on ? 'none' : ''; cap.style.display = on ? '' : 'none';
     glEl.style.display = on ? '' : 'none'; if (on) { select(null); closeMenu(); }
@@ -497,14 +504,12 @@ export function mount(el, opts) {
     G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: LAT0, lon: LON0, alt: ALT_HAND }, t: 0, dur: Math.min(3, 1.2 + Math.log(G.alt / ALT_HAND) * 0.3), done: () => toMap(0.5, 0.5) };
   }
   glEl.addEventListener('click', ev => { ev.stopPropagation(); if (dragged < 6) flyDown(); });
-  // wheel: in the map, keep scrolling out past the farthest view to reach the globe; on the globe, zoom
   root.addEventListener('wheel', e => {
     if (e.target.closest && e.target.closest('.wm-menu,.wm-card')) return;
     if (mode === 'globe') { e.preventDefault(); e.stopImmediatePropagation(); globeZoom(Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.0016))); return; }
     const dist = camera.position.distanceTo(controls.target);
     if (e.deltaY > 0 && dist >= controls.maxDistance * 0.985) { if (++outAcc >= 3) toGlobe(); } else outAcc = 0;
   }, { capture: true, passive: false });
-  // touch and mouse on the globe: drag to turn it, pinch to zoom; pinching out past the map's farthest view reaches the globe
   const ptrs = new Map(); let pinch0 = 0, dragged = 0;
   const onUI = e => e.target.closest && e.target.closest('button,.wm-menu,.wm-card,.wm-banner');
   const pdist = () => { const a = [...ptrs.values()]; return a.length < 2 ? 0 : Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); };
@@ -529,38 +534,48 @@ export function mount(el, opts) {
   root.addEventListener('pointerup', pend); root.addEventListener('pointercancel', pend);
   resize();
 
-  // --- time of day
-  const v3 = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
-  const cmix = (a, b, t) => new THREE.Color(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
-  const sstep = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
-  function setTime(t, day) {
-    const th = Math.PI * 2 * (t - 0.25);
-    const sun = v3(Math.cos(th) * 0.92, Math.sin(th), 0.38);
-    const wTh = Math.PI * 2 * (t - 0.25 + 0.5 + day / 29.5), eTh = Math.PI * 2 * (t - 0.25 + 0.42 + day / 9);
-    const widow = v3(Math.cos(wTh) * 0.9, Math.sin(wTh), 0.25), ember = v3(Math.cos(eTh) * 0.85, Math.sin(eTh), 0.5);
-    const dayness = sstep(-0.12, 0.22, sun.y), dusk = sstep(0.35, 0.02, Math.abs(sun.y)) * sstep(-0.2, 0.05, sun.y);
+  // --- light, sky and season for a moment in Marrow
+  let abs = currentAbs(), dayNo = 0;
+  function applyTime() {
+    abs = currentAbs();
+    const sk = skyAt(abs), sun = v3(sk.sun), widow = v3(sk.widow), ember = v3(sk.ember);
+    dayNo = abs;
+    const dayness = sstep(-0.12, 0.2, sun.y), dusk = sstep(0.32, 0.02, Math.abs(sun.y)) * sstep(-0.2, 0.05, sun.y), night = 1 - dayness;
     U.uSunDir.value.copy(sun);
-    U.uSunCol.value.copy(cmix([1.0, 0.52, 0.28], [1.0, 0.95, 0.86], sstep(0.0, 0.4, sun.y)).multiplyScalar(dayness));
-    U.uAmbSky.value.copy(cmix([0.10, 0.12, 0.2], [0.62, 0.66, 0.72], dayness));
-    U.uAmbGround.value.copy(cmix([0.05, 0.05, 0.07], [0.42, 0.39, 0.33], dayness));
-    const wv = sstep(-0.05, 0.1, widow.y), ev = sstep(-0.05, 0.1, ember.y), night = 1 - dayness;
-    U.uMoonDir.value.copy(wv >= ev ? widow : ember);
-    U.uMoonCol.value.setRGB(0.22 * wv * night + 0.20 * ev * night, 0.26 * wv * night + 0.06 * ev * night, 0.36 * wv * night + 0.04 * ev * night);
-    const hor = cmix(cmix([0.05, 0.06, 0.1], [0.70, 0.73, 0.76], dayness).toArray(), [0.78, 0.52, 0.38], dusk * 0.8);
+    U.uSunCol.value.copy(cmix([1.0, 0.50, 0.26], [1.0, 0.93, 0.80], sstep(0.0, 0.45, sun.y)).multiplyScalar(dayness * 1.05));
+    U.uAmbSky.value.copy(cmix([0.07, 0.09, 0.17], [0.50, 0.58, 0.72], dayness));
+    U.uAmbGround.value.copy(cmix([0.04, 0.04, 0.07], [0.34, 0.30, 0.30], dayness));
+    const wv = sstep(-0.04, 0.08, widow.y), ev = sstep(-0.04, 0.08, ember.y);
+    const wLit = (1 - Math.cos(2 * Math.PI * sk.widowPhase)) / 2, eLit = (1 - Math.cos(2 * Math.PI * sk.emberPhase)) / 2;
+    const wl = wv * wLit * night, el = ev * eLit * night;
+    U.uMoonDir.value.copy(wl >= el * 0.4 ? widow : ember);
+    U.uMoonCol.value.setRGB(0.20 * wl + 0.08 * el, 0.23 * wl + 0.03 * el, 0.32 * wl + 0.02 * el);
+    const hor = cmix(cmix([0.04, 0.05, 0.09], [0.68, 0.72, 0.78], dayness).toArray(), [0.86, 0.52, 0.36], dusk * 0.85);
     U.uFogCol.value.copy(hor);
-    skyU.uHorizon.value.copy(hor); skyU.uTop.value.copy(cmix([0.01, 0.015, 0.04], [0.33, 0.47, 0.64], dayness));
-    skyU.uWidow.value.copy(widow); skyU.uEmber.value.copy(ember); skyU.uNight.value = night; skyU.uWidowVis.value = wv; skyU.uEmberVis.value = ev;
-    waterMat.uniforms.uSky.value.copy(cmix(hor.toArray(), skyU.uTop.value.toArray(), 0.5));
-    const cc = cmix([0.32, 0.33, 0.4], [1, 0.98, 0.95], dayness); const dc = cmix(cc.toArray(), [1.0, 0.7, 0.55], dusk * 0.7);
+    const top = cmix([0.008, 0.012, 0.035], [0.26, 0.42, 0.66], dayness);
+    skyU.uTop.value.copy(top); skyU.uDusk.value = dusk;
+    U.uHazeCol.value.copy(cmix(hor.toArray(), top.toArray(), 0.35));
+    skyU.uWidow.value.copy(widow); skyU.uEmber.value.copy(ember); U.uNight.value = night; skyU.uWidowVis.value = wv; skyU.uEmberVis.value = ev;
+    // the season on the land
+    const se = seasonAt(sk.doy), sc = seasonColours(se), lu = land.uniforms;
+    lu.uGrass.value.setRGB(...sc.grass); lu.uLeaf.value.setRGB(...sc.leaf);
+    lu.uField0.value.setRGB(...sc.f0); lu.uField1.value.setRGB(...sc.f1); lu.uField2.value.setRGB(...sc.f2);
+    lu.uSnowLine.value = se.snowLine; lu.uLowSnow.value = se.lowSnow; lu.uPaleSnow.value = se.paleSnow; lu.uFlood.value = se.flood; lu.uPackIce.value = se.packIce; lu.uAsh.value = se.ash;
+    lu.uLava.value = 0.55 + 0.75 * night; lu.uLights.value = sstep(0.35, 0.8, night);
+    const cc = cmix([0.30, 0.31, 0.38], [1, 0.98, 0.95], dayness); const dc = cmix(cc.toArray(), [1.0, 0.68, 0.52], dusk * 0.7);
     clouds.children.forEach(c => c.material.color.copy(dc));
-    terrainMat.uniforms.uLava.value = 0.7 + 0.5 * night;
-    const hours = Math.floor(t * 26), mins = Math.floor((t * 26 - hours) * 60);
-    timeEl.textContent = (TIMES[timeMode][0] === 'live' ? '' : TIMES[timeMode][2] + ' · ') + String(hours).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + (wv > 0.5 && night > 0.5 ? ' · the Widow is up' : '') + (ev > 0.5 && night > 0.5 ? (wv > 0.5 ? ', the Ember too' : ' · the Ember is up') : '');
+    const parts = [];
+    if (clock.mode === 'preview') parts.push('Preview', SEASONS.find(s => s[0] === clock.season)[1], HOURS.find(h => h[0] === clock.hour)[1]);
+    else parts.push(dateText(abs) + (opts.worldTime ? '' : ' · the Stillness'));
+    if (night > 0.5 && wv > 0.5) parts.push(wLit > 0.9 ? 'the Widow is full' : wLit < 0.1 ? 'the Widow is dark' : 'the Widow is up');
+    if (night > 0.5 && ev > 0.5 && eLit > 0.15) parts.push('the Ember too');
+    timeEl.textContent = parts.join(' · ');
   }
 
   // --- the frame loop
   const tmp = new THREE.Vector3();
   let last = performance.now(), raf = 0, alive = true, timeTick = 0;
+  const perf = { t: 0, n: 0, max: Math.min(window.devicePixelRatio || 1, 1.5) };
   function frame(now) {
     if (!alive) return;
     raf = requestAnimationFrame(frame);
@@ -569,15 +584,23 @@ export function mount(el, opts) {
   function step(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     U.uTime.value += dt;
-    if (TIMES[timeMode][0] === 'live') { clock += dt / DAY_SECONDS; if (clock >= 1) { clock -= 1; dayNo++; } }
-    timeTick += dt; if (timeTick > 0.25) { setTime(clock, dayNo); timeTick = 0; }
+    // keep it smooth on slower phones: render fewer pixels when frames run long, more when there's room
+    perf.t += dt; perf.n++;
+    if (perf.t > 2) {
+      const avg = perf.t / perf.n, pr = renderer.getPixelRatio();
+      if (avg > 1 / 26 && pr > 0.75) { renderer.setPixelRatio(Math.max(0.75, pr - 0.25)); resize(); }
+      else if (avg < 1 / 52 && pr < perf.max) { renderer.setPixelRatio(Math.min(perf.max, pr + 0.25)); resize(); }
+      perf.t = 0; perf.n = 0;
+    }
+    timeTick += dt; if (timeTick > 1) { timeTick = 0; if (clock.mode === 'live' && opts.worldTime) applyTime(); }
 
     if (mode === 'globe') {
       const tk = dt * 1.1 * Math.min(G.alt, 1.4);
       if (keys.w || keys.arrowup) G.lat = Math.min(1.45, G.lat + tk); if (keys.s || keys.arrowdown) G.lat = Math.max(-1.45, G.lat - tk);
       if (keys.d || keys.arrowright) G.lon += tk / Math.cos(G.lat); if (keys.a || keys.arrowleft) G.lon -= tk / Math.cos(G.lat);
       if (keys['+'] || keys['='] || keys.r) globeZoom(1 - dt * 1.4); if (keys['-'] || keys.f) globeZoom(1 + dt * 1.4);
-      globe.update(dt, clock, dayNo + clock, layers.clouds);
+      const frac = abs - Math.floor(abs);
+      globe.update(dt, frac, abs, layers.clouds);
       const w = root.clientWidth, h = root.clientHeight, sp = G.alt > 0.045 ? globe.project(globe.C, w, h) : null;
       if (sp) { glEl.style.display = ''; glEl.style.transform = `translate(${sp.x}px,${sp.y}px)`; glEl.style.opacity = sstep(0.045, 0.12, G.alt); } else glEl.style.display = 'none';
       cap.style.opacity = sstep(0.12, 0.5, G.alt);
@@ -594,7 +617,7 @@ export function mount(el, opts) {
     if (keys.q || keys.e) { const ang = (keys.q ? 1 : -1) * dt * 1.2; const off = camera.position.clone().sub(controls.target); off.applyAxisAngle(new THREE.Vector3(0, 1, 0), ang); camera.position.copy(controls.target).add(off); }
     if (keys['+'] || keys['='] || keys.r) zoomBy(1 - dt * 1.5);
     if (keys['-'] || keys.f) { if (camera.position.distanceTo(controls.target) >= controls.maxDistance * 0.985) { outT += dt; if (outT > 0.4) { outT = 0; toGlobe(); } } else zoomBy(1 + dt * 1.5); }
-    if (!opts.placing) controls.maxPolarAngle = 1.32 - 0.92 * sstep(700, 1120, camera.position.distanceTo(controls.target));
+    if (!opts.placing) controls.maxPolarAngle = 1.45 - 1.05 * sstep(650, 1120, camera.position.distanceTo(controls.target));
 
     if (fly) {
       fly.t = Math.min(1, fly.t + dt / 1.2); const k = fly.t < 0.5 ? 4 * fly.t ** 3 : 1 - (-2 * fly.t + 2) ** 3 / 2;
@@ -604,7 +627,7 @@ export function mount(el, opts) {
     }
     if (turnTo !== null) {
       const cur = controls.getAzimuthalAngle(); let diff = turnTo - cur; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-      const step = diff * Math.min(1, dt * 6); const off = camera.position.clone().sub(controls.target); off.applyAxisAngle(new THREE.Vector3(0, 1, 0), step); camera.position.copy(controls.target).add(off);
+      const st = diff * Math.min(1, dt * 6); const off = camera.position.clone().sub(controls.target); off.applyAxisAngle(new THREE.Vector3(0, 1, 0), st); camera.position.copy(controls.target).add(off);
       if (Math.abs(diff) < 0.002) turnTo = null;
     }
     controls.update();
@@ -612,39 +635,40 @@ export function mount(el, opts) {
     const lim = S * 0.56;
     const cx = Math.max(-lim, Math.min(lim, controls.target.x)), cz = Math.max(-lim, Math.min(lim, controls.target.z));
     if (cx !== controls.target.x || cz !== controls.target.z) { tmp.set(cx - controls.target.x, 0, cz - controls.target.z); controls.target.add(tmp); camera.position.add(tmp); }
-    const gt = Math.max(0, D.at(controls.target.x / S + 0.5, controls.target.z / S + 0.5)) * HS;
+    const gt = groundAt(controls.target.x / S + 0.5, controls.target.z / S + 0.5);
     controls.target.y += (gt - controls.target.y) * Math.min(1, dt * 3);
-    const gc = Math.max(0, D.at(camera.position.x / S + 0.5, camera.position.z / S + 0.5)) * HS + 6;
+    const gc = groundAt(camera.position.x / S + 0.5, camera.position.z / S + 0.5) + 0.4;
     if (camera.position.y < gc) camera.position.y = gc;
     compass.querySelector('svg').style.transform = `rotate(${controls.getAzimuthalAngle()}rad)`;
 
     const dist = camera.position.distanceTo(controls.target);
-    U.uFogDensity.value = 0.62 / (dist + 650);
-    terrainMat.uniforms.uSeam.value = layers.seams ? (0.32 + 0.16 * Math.sin(U.uTime.value * 0.9)) * (0.6 + 0.6 * skyU.uNight.value) : 0;
-    terrainMat.uniforms.uCloudOff.value.set(U.uTime.value * 0.004, U.uTime.value * 0.0016);
-    terrainMat.uniforms.uCloudAmt.value = layers.clouds ? 0.32 : 0;
+    const above = Math.max(0.2, camera.position.y - gc + 0.4);
+    camera.near = Math.min(20, Math.max(0.05, above * 0.25)); camera.far = 90000; camera.updateProjectionMatrix();
+    U.uFogDensity.value = 0.55 / (dist + 600);
+    sky.position.copy(camera.position);
 
     // clouds drift and wrap; thin out when the camera is among them
     clouds.visible = layers.clouds; routes.visible = layers.routes;
     clouds.children.forEach(c => {
-      c.position.x += dt * 6; c.position.z += dt * 2.4;
-      if (c.position.x > 760) c.position.x -= 1520; if (c.position.z > 760) c.position.z -= 1520;
+      c.position.x += dt * 1.2; c.position.z += dt * 0.5;
+      if (c.position.x > 650) c.position.x -= 1300; if (c.position.z > 650) c.position.z -= 1300;
       const dc = camera.position.distanceTo(c.position);
-      c.material.opacity = c.userData.base * sstep(70, 260, dc) * (0.45 + 0.55 * sstep(150, 600, dist));
+      c.material.opacity = c.userData.base * sstep(30, 140, dc) * (0.35 + 0.65 * sstep(120, 600, dist));
     });
     mists.visible = layers.clouds;
-    mists.children.forEach(m => { m.rotation.y += m.userData.spin * dt; m.material.color.setScalar(0.35 + 0.6 * (1 - skyU.uNight.value)); if (m.userData.drift !== undefined) m.position.x += Math.sin(U.uTime.value * 0.05 + m.userData.drift) * dt * 2; });
+    mists.children.forEach(m => { m.rotation.y += m.userData.spin * dt; m.material.color.setScalar(0.35 + 0.6 * (1 - U.uNight.value)); if (m.userData.drift !== undefined) m.position.x += Math.sin(U.uTime.value * 0.05 + m.userData.drift) * dt * 0.5; });
     plumes.forEach(pl => {
       const p = pl.pts.geometry.attributes.position, a = pl.pts.geometry.attributes.aAge;
       for (let i = 0; i < a.count; i++) {
         let g = a.array[i] + dt / pl.life; if (g >= 1) g -= 1; a.array[i] = g; const s = pl.st[i];
-        p.array[i * 3] = pl.top.x + s.dx * (2 + g * 18) + g * 36; p.array[i * 3 + 1] = pl.top.y + g * pl.rise * s.v * 2.2; p.array[i * 3 + 2] = pl.top.z + s.dz * (2 + g * 18) + g * 14;
+        p.array[i * 3] = pl.top.x + s.dx * (0.4 + g * 4) + g * 9; p.array[i * 3 + 1] = pl.top.y + g * pl.rise * s.v; p.array[i * 3 + 2] = pl.top.z + s.dz * (0.4 + g * 4) + g * 3.5;
       }
       p.needsUpdate = true; a.needsUpdate = true;
       pl.pts.material.uniforms.uScale.value = renderer.domElement.height * 0.9;
       pl.pts.visible = layers.clouds;
     });
 
+    land.update(camera);
     renderer.render(scene, camera);
 
     // markers follow their spots on the ground
@@ -657,30 +681,50 @@ export function mount(el, opts) {
       const sx = (tmp.x * 0.5 + 0.5) * w, sy = (-tmp.y * 0.5 + 0.5) * h;
       const k = m.pin.kind, md = camera.position.distanceTo(m.w);
       if (k === 'region' || k === 'sea' || (k === 'feature' && !m.pin.ref)) {
-        const vis = !layers.labels ? 0 : k === 'region' ? sstep(220, 420, dist) : k === 'sea' ? sstep(200, 380, dist) : sstep(700, 420, dist) * sstep(60, 140, dist);
+        const vis = !layers.labels ? 0 : k === 'region' ? sstep(200, 400, dist) : k === 'sea' ? sstep(180, 360, dist) : sstep(700, 420, dist) * sstep(40, 110, dist);
         m.el.style.opacity = vis; m.el.style.transform = `translate(${sx}px,${sy}px) translate(-50%,-50%)`;
       } else {
         m.el.style.transform = `translate(${sx}px,${sy}px)`;
-        if (m.label) m.label.style.opacity = !layers.labels ? 0 : (m === selected || md < 380 || (k === 'place' && /capital/i.test(m.pin.type || '') && dist < 900)) ? 1 : 0;
+        if (m.label) m.label.style.opacity = !layers.labels ? 0 : (m === selected || md < 300 || (k === 'place' && /capital/i.test(m.pin.type || '') && dist < 900)) ? 1 : 0;
         m.el.style.opacity = k === 'feature' ? sstep(800, 500, dist) : 1;
       }
     });
   }
-  setTime(clock, dayNo);
+  applyTime();
   if (opts.view && opts.view.globe && !opts.placing) { toGlobe(); Object.assign(G, opts.view.globe); flash.style.opacity = 0; }
   raf = requestAnimationFrame(frame);
+  // --- the finer land, loaded after the first view
+  function loadHD() {
+    if (window.MARROW_TERRAIN_HD) return useHD();
+    const s = document.createElement('script'); s.src = 'map/terrain-hd.js'; s.onload = useHD; s.onerror = () => {}; document.head.appendChild(s);
+    function useHD() {
+      if (!alive || !window.MARROW_TERRAIN_HD) return;
+      readLand(window.MARROW_TERRAIN_HD).then(H => {
+        if (!alive) return;
+        land.setData(H);
+        marks.forEach(m => { m.w = pinPos(m.pin); });
+        buildRoutes();
+      }).catch(() => {});
+    }
+  }
+
+  loadHD();
 
   return {
-    flyTo(name) { const m = marks.find(x => x.pin.name === name); if (m) { if (mode === 'globe') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, 170); } },
+    flyTo(name) { const m = marks.find(x => x.pin.name === name); if (m) { if (mode === 'globe') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, 90); } },
     globe(alt, lat, lon) { if (mode !== 'globe') toGlobe(); G.anim = null; if (alt) G.alt = alt; if (lat != null) G.lat = lat; if (lon != null) G.lon = lon; },
     mode() { return mode; },
     view() { if (mode === 'globe') return { globe: { lat: G.lat, lon: G.lon, alt: G.alt } }; const t = controls.target; return { x: t.x / S + 0.5, y: t.z / S + 0.5, dist: camera.position.distanceTo(t), az: controls.getAzimuthalAngle(), polar: controls.getPolarAngle() }; },
-    renderOnce(t) { if (t != null) { timeMode = 1; clock = t; } setTime(clock, dayNo); last = performance.now() - 16; step(performance.now()); },
+    renderOnce(t) { last = performance.now() - 16; step(performance.now()); },
+    setPreview(hour, season) { clock.mode = hour ? 'preview' : 'live'; if (hour) clock.hour = hour; if (season) clock.season = season; applyTime(); },
+    look(x, y, dist, polar, az) { controls.target.copy(toWorld(x, y, land.heightAt(x, y))); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar == null ? 0.7 : polar, az || 0)); controls.update(); },
+    debug(v) { land.uniforms.uDebug.value = v; },
+    stats() { return { tiles: land.mesh.geometry.instanceCount, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     pause() { alive = false; cancelAnimationFrame(raf); },
     unmount() {
       alive = false; cancelAnimationFrame(raf); ro.disconnect();
       window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
-      controls.dispose(); globe.dispose();
+      controls.dispose(); globe.dispose(); land.dispose();
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { Object.values(o.material.uniforms || {}).forEach(u => u && u.value && u.value.isTexture && u.value.dispose()); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
       renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) { }
       root.remove();

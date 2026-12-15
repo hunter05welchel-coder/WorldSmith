@@ -48,11 +48,10 @@ void main(){
     vec2 mp = vec2(0.5 + uv.x, 0.5 - uv.y);
     float dep = texture2D(uDep, mp).r;
     vec3 water = mix(mix(vec3(0.20, 0.31, 0.32), sea, smoothstep(0.0, 0.5, dep)), sea, smoothstep(0.3, 0.5, r));
-    vec2 mi = vec2(mp.x, 1.0 - mp.y);   // images are stored bottom-up, the depth grid top-down
-    vec3 kc = mix(texture2D(uAlb, mi).rgb, water, smoothstep(0.0, 0.006, dep));
+    vec3 kc = mix(texture2D(uAlb, mp).rgb, water, smoothstep(0.0, 0.006, dep));
     known = smoothstep(0.5, 0.47, r);
     col = mix(col, kc, known);
-    glow = texture2D(uGlow, mi).r * known;
+    glow = texture2D(uGlow, mp).r * known;
   }
   vec3 lit = col*(0.035 + 1.15*max(ndl, 0.0)) + col*vec3(0.30, 0.10, 0.03)*smoothstep(0.22, 0.0, abs(ndl));
   // weather over the whole world, thinner over the known lands and gone when you're down near the map
@@ -80,20 +79,8 @@ export function makeGlobe(renderer, tex, pins) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.0015, 400);
   const sun = new THREE.Vector3(0, 0, 1);
-  // the painted map, with every patch of sea painted over as water (so islands stay dark when shrunk to a few pixels)
-  const albC = document.createElement('canvas'); albC.width = albC.height = 1024;
-  const albT = new THREE.CanvasTexture(albC); albT.colorSpace = THREE.NoColorSpace; albT.anisotropy = 4;
-  const img = new Image();
-  img.onload = () => {
-    const g = albC.getContext('2d'); g.drawImage(img, 0, 0, 1024, 1024);
-    const id = g.getImageData(0, 0, 1024, 1024), px = id.data;
-    for (let y = 0; y < 1024; y++) for (let x = 0; x < 1024; x++) {
-      const h = tex.heightAt((x + 0.5) / 1024, (y + 0.5) / 1024);
-      if (h < 0) { const k = Math.min(1, -h / 0.18), i = (y * 1024 + x) * 4; px[i] = 51 - 38 * k; px[i + 1] = 79 - 51 * k; px[i + 2] = 82 - 44 * k; }
-    }
-    g.putImageData(id, 0, 0); albT.needsUpdate = true;
-  };
-  img.src = tex.albedoSrc;
+  // the painted map (made by map.js from the land data, sea already painted in), stored north-up like the depth grid
+  const albT = tex.albedo;
   const pu = { uAlb: { value: albT }, uDep: { value: tex.depth }, uGlow: { value: tex.glow }, uC: { value: C }, uE: { value: E }, uN: { value: N },
     uSun: { value: sun }, uW: { value: W }, uTime: { value: 0 }, uClouds: { value: 1 }, uAlt: { value: 1 } };
   const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), new THREE.ShaderMaterial({ vertexShader: planetVS, fragmentShader: planetFS, uniforms: pu }));

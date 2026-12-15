@@ -1,6 +1,6 @@
 # Living Marrow — the plan
 
-Marrow will run on its own. Until then it waits in **the Stillness**: time stopped at 9 Longdark, 1312 AV while everything is set up.
+Marrow will run on its own. Until then it waits in **the Stillness**: time stopped at midday on 9 Longdark, 1312 AV while everything is set up.
 
 **This isn't a simulation of Marrow. It's Marrow:** the world we built together, set going and left to itself (Hunter, 2026-12-15). Every rule below only describes how the world already works, so it keeps working once we let it go. Nothing here may change the canon we started with.
 

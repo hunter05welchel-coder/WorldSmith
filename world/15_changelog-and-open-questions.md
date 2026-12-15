@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 01, 14, LIVING-WORLD | The Stillness holds at midday, the 13th hour of 26, on 9 Longdark 1312 AV (Claude's fill, so the map can show the world's real moment). |
 | 2026-12-15 | 09 | Hunter: Barrens basilisks have eight legs, four to a side (was six). |
 | 2026-12-15 | 08, 09, 11, 07, 04 | Hunter: the yoked beasts get names and full entries (Q25). New in 08 > Named Beasts: Tallow (King Aldric's Sink Crawler), Grask (Teshka the Unbent's Barrens Basilisk — Hunter wanted a ruler to hold one; Claude chose Teshka), Hogt'eg and Kida (the war-queens' ashhounds). New war-queens Drusa Tidebreaker (fleet) and Orra Cinderhand (slopes); the Concord still names war-queens in war. Filled in: every king of Varrow yokes a crawler at his crowning; a yoked beast starves by its master's body when the master dies; Varrow's yoke vault holds two doses; three Varric spies stiffened in the Glassworks yard. Barrens Basilisks' Type now says yoke can bind one. |
 | 2026-12-15 | 09 | Hunter: creatures, dragons, domesticated animals and mounts, plants, and fungi are all one section, Creatures, Flora, and Fauna, under one template. Each Type says whether it can be domesticated or ridden. A Dragons entry gathers the family. |

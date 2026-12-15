@@ -1,24 +1,33 @@
 """Builds Marrow's 3D map terrain from the geography written in world/03.
 
 Everything is laid out in map coordinates: x runs west (0) to east (1), y runs north (0) to south (1).
-The same coordinates, times 100, are what the app stores in an entry's "Map pin" field.
+The same coordinates, times 100, are what the app stores in an entry's "Map pin" field. The map is
+1,000 km across, and heights are real metres: sea floor below 0, the Spine's highest peaks about 5,000 (canon: −1 to 10 °C on the peaks in summer).
 
-Writes app/src/main/assets/map/terrain.js (heights, painted texture, glow map) and prints the
-pin positions used for places. Run: python3 tools/make_terrain.py   (numpy + Pillow)
+Steps: the canon layout (coasts, the Spine, the Pale, the Sink, the Ashward's volcanoes) gives real
+landforms; tools/erode.c rains on them so water carves valleys and ridges; then the land is painted
+into masks the map's shader colours (forest, farmland, rock, marsh, sand, volcanic rock, barrens,
+tundra, rivers, lava, ice, towns).
+
+Writes app/src/main/assets/map/terrain.js (512 px, loads first) and map/terrain-hd.js (2048 px heights,
+1024 px masks, loaded after). Run: python3 tools/make_terrain.py   (numpy, scipy, Pillow, gcc)
 To change the land itself (a coastline, a mountain), change the layout below and run it again.
 """
-import base64, io, json, os, sys
+import base64, zlib, io, json, os, subprocess, sys
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
+from scipy import ndimage
 
-OUT = os.path.join(os.path.dirname(__file__), '..', 'app', 'src', 'main', 'assets', 'map', 'terrain.js')
-TEX = int(os.environ.get('TEX', 2048))  # painted texture size
-MESH = 321          # height samples per side for the 3D mesh (320 x 320 squares)
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+OUT = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'map')
+N = int(os.environ.get('N', 2048))          # height samples per side (2048 = about half a kilometre each)
+KM = 1000.0 / N                              # kilometres per sample
+DROPS = int(os.environ.get('DROPS', N * N // 3))
 rng = np.random.default_rng(1312)
 
 # ---------------------------------------------------------------- noise
 LAT = 256
-lattices = [rng.random((LAT, LAT)).astype(np.float32) for _ in range(16)]
+lattices = [rng.random((LAT, LAT)).astype(np.float32) for _ in range(24)]
 
 def vnoise(x, y, seed=0):
     g = lattices[seed % len(lattices)]
@@ -37,36 +46,34 @@ def fbm(x, y, oct=5, seed=0, lac=2.0, gain=0.5):
         norm += a; a *= gain; f *= lac
     return s / norm
 
-def nz(x, y, oct=5, seed=0):
-    """fbm stretched to roughly -1..1 (plain fbm mostly sits between 0.33 and 0.66)."""
-    return np.clip((fbm(x, y, oct, seed) - 0.5) * 3.0, -1.2, 1.2)
+def nz(x, y, oct=5, seed=0): return fbm(x, y, oct, seed) * 2 - 1
 
-def ridged(x, y, oct=5, seed=0):
+def ridged(x, y, oct=5, seed=0, gain=0.5):
     s, a, f, norm = 0, 1.0, 1.0, 0
     for o in range(oct):
-        n = 1 - np.abs(vnoise(x * f + o * 5.7, y * f + o * 3.3, seed + o) * 2 - 1)
-        s = s + a * n * n
-        norm += a; a *= 0.5; f *= 2.1
+        n = 1 - np.abs(vnoise(x * f + o * 31.7, y * f + o * 7.7, seed + 40 + o) * 2 - 1)
+        s = s + a * n * n; norm += a; a *= gain; f *= 2.0
     return s / norm
 
-sstep = lambda a, b, x: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
+def sstep(a, b, v):
+    t = np.clip((v - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
 def band(v, a, b, soft=0.03): return sstep(a - soft, a + soft, v) * sstep(b + soft, b - soft, v)
 
 def seg_dist(x, y, pts):
-    d = np.full(x.shape, 9.0, np.float32); along = np.zeros(x.shape, np.float32); total = 0
-    lens = [np.hypot(pts[i+1][0]-pts[i][0], pts[i+1][1]-pts[i][1]) for i in range(len(pts)-1)]
-    L = sum(lens)
-    for i in range(len(pts) - 1):
-        (ax, ay), (bx, by) = pts[i], pts[i + 1]
-        dx, dy = bx - ax, by - ay
-        t = np.clip(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy), 0, 1)
-        di = np.hypot(x - (ax + t * dx), y - (ay + t * dy))
-        closer = di < d
-        d = np.where(closer, di, d); along = np.where(closer, (total + t * lens[i]) / L, along)
-        total += lens[i]
-    return d, along
+    """Distance to a polyline, and how far along it (0..1) the nearest point is."""
+    best = np.full(x.shape, 1e9, np.float32); along = np.zeros(x.shape, np.float32)
+    total = sum(np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts[:-1], pts[1:])); acc = 0
+    for (ax, ay), (bx, by) in zip(pts[:-1], pts[1:]):
+        dx, dy = bx - ax, by - ay; L2 = dx * dx + dy * dy + 1e-12
+        t = np.clip(((x - ax) * dx + (y - ay) * dy) / L2, 0, 1)
+        d = np.hypot(x - (ax + t * dx), y - (ay + t * dy))
+        m = d < best; best = np.where(m, d, best)
+        along = np.where(m, (acc + t * np.sqrt(L2)) / total, along); acc += np.sqrt(L2)
+    return best, along
 
-# ---------------------------------------------------------------- layout (matches world/03)
+# ---------------------------------------------------------------- layout (matches world/03 and every map pin)
 OSSLAND = [  # the coastline of Ossland, clockwise from the north-west; noise roughens it
     (0.17, 0.20), (0.22, 0.12), (0.30, 0.085), (0.36, 0.105), (0.40, 0.07), (0.47, 0.078), (0.52, 0.05),
     (0.58, 0.07), (0.64, 0.058), (0.70, 0.09), (0.76, 0.075), (0.80, 0.13), (0.775, 0.19), (0.84, 0.24),
@@ -74,21 +81,11 @@ OSSLAND = [  # the coastline of Ossland, clockwise from the north-west; noise ro
     (0.70, 0.705), (0.63, 0.69), (0.585, 0.735), (0.53, 0.70), (0.47, 0.715), (0.42, 0.69), (0.36, 0.715),
     (0.30, 0.68), (0.25, 0.695), (0.21, 0.645), (0.19, 0.595), (0.165, 0.567), (0.18, 0.535), (0.15, 0.50),
     (0.13, 0.44), (0.15, 0.38), (0.125, 0.32), (0.16, 0.27)]
-
-def poly_sd(x, y, pts):
-    """Signed distance to a closed polygon: positive inside."""
-    ring = pts + [pts[0]]
-    d, _ = seg_dist(x, y, ring)
-    inside = np.zeros(x.shape, bool)
-    for (ax, ay), (bx, by) in zip(ring[:-1], ring[1:]):
-        cond = ((ay > y) != (by > y)) & (x < (bx - ax) * (y - ay) / (by - ay + 1e-12) + ax)
-        inside ^= cond
-    return np.where(inside, d, -d)
-ASHWARD = [  # volcanic islands: cx, cy, radius, peak height
+ASHWARD = [  # volcanoes of the Ashward: x, y, shore radius (map units), old peak index -> metres below
     (0.36, 0.865, 0.030, 0.42), (0.44, 0.835, 0.026, 0.38), (0.515, 0.878, 0.048, 0.62),
     (0.60, 0.848, 0.032, 0.50), (0.675, 0.886, 0.028, 0.40), (0.745, 0.852, 0.022, 0.32),
     (0.47, 0.926, 0.018, 0.25), (0.57, 0.922, 0.016, 0.22)]
-SINK = (0.665, 0.445, 0.034)
+SINK = (0.665, 0.445, 0.034)          # a collapsed basin forty miles across
 GULLET = (0.555, 0.765)
 HOT_WELLS = (0.795, 0.49)
 STREAMS = [
@@ -99,243 +96,326 @@ STREAMS = [
 ]
 VELL = [(0.515, 0.485), (0.47, 0.505), (0.42, 0.522), (0.385, 0.532), (0.345, 0.537),
         (0.30, 0.548), (0.255, 0.553), (0.215, 0.558), (0.17, 0.562)]
-SCORCH = [(0.43, 0.205), (0.655, 0.31)]
+SCORCH = [(0.43, 0.205), (0.655, 0.31)]          # Luxna's scorched line across the Spine
 RIME_WALL = [(0.20, 0.248), (0.33, 0.241), (0.47, 0.250)]
-SEAMS = [
-    [(0.20, 0.30), (0.42, 0.38), (0.665, 0.445), (0.77, 0.42), (0.88, 0.37)],
-    [(0.55, 0.12), (0.62, 0.30), (0.665, 0.445), (0.70, 0.60), (0.64, 0.70)],
-    [(0.77, 0.20), (0.77, 0.42), (0.80, 0.62)],
-    [(0.30, 0.62), (0.50, 0.50), (0.665, 0.445)],
-    [(0.58, 0.40), (0.77, 0.42), (0.86, 0.50)],
-    [(0.40, 0.16), (0.46, 0.30), (0.52, 0.42)],
-]
+RIMEGATE = (0.37, 0.236)                         # the one easy pass
+TOWNS = [  # name, x, y, radius in km (from each place's Layout in world/04)
+    ('Greyhallow', 0.385, 0.528, 2.6), ('Cinderhaven', 0.528, 0.892, 1.7), ('Saltmere', 0.169, 0.470, 1.6),
+    ('Vellmouth', 0.198, 0.552, 0.9), ('Kretmouth', 0.615, 0.860, 0.5), ('Frosthold', 0.370, 0.150, 0.45),
+    ('Lastlight', 0.641, 0.418, 0.5), ('Rimegate', 0.370, 0.236, 0.25), ('The Coldhouse', 0.182, 0.566, 0.12)]
 
-def terrain(x, y):
-    """Height (sea level 0, highest peaks about 1) and the masks used for painting."""
-    wx = x + 0.045 * nz(x * 2.5, y * 2.5, 5, 1)
-    wy = y + 0.045 * nz(x * 2.5 + 7, y * 2.5, 5, 2)
-    land = poly_sd(wx, wy, OSSLAND) / 0.08
-    land = land + 0.30 * nz(x * 6, y * 6, 6, 3) + 0.22 * nz(x * 14, y * 14, 5, 27) + 0.12 * nz(x * 34, y * 34, 3, 39)
-    wD = sstep(0.30, 0.18, x) * band(y, 0.27, 0.70)                     # the Drownlands' broken coast
-    chan = np.abs(fbm(x * 14, y * 14, 4, 4) * 2 - 1)                    # winding tidal channels
-    land = land + wD * (0.35 * (fbm(x * 9, y * 9, 4, 28) - 0.45) - 0.5 * sstep(0.09, 0.0, chan))
-    isl = np.full(x.shape, -1.0, np.float32)
-    for cx, cy, r, pk in ASHWARD:
-        rr_ = r * (1 + 0.45 * (fbm(x * 14 + cx * 9, y * 14, 4, 5) - 0.5))
-        isl = np.maximum(isl, 1 - np.hypot(x - cx, y - cy) / rr_)
-    landv = np.maximum(land, isl)
-
-    # ---- sea floor
-    h = np.where(landv < 0, -0.03 - 0.35 * sstep(0, 0.5, -landv), 0).astype(np.float32)
-    q = ((x - GULLET[0]) / 0.075) ** 2 + ((y - GULLET[1]) / 0.022) ** 2
-    h = h - 0.6 * np.exp(-q) * (landv < 0)
-
-    # ---- land
-    base = 0.025 + 0.08 * fbm(x * 5, y * 5, 5, 6) + 0.05 * ridged(x * 13, y * 13, 5, 7)
-    hl = base * sstep(0, 0.12, landv)
-    hl = hl + 0.10 * sstep(0.30, 0.15, y) * (0.6 + 0.4 * fbm(x * 8, y * 8, 4, 8))     # the Pale plateau
-    spx = 0.535 + 0.012 * np.sin(y * 13) + 0.03 * nz(y * 3, x * 0.3, 3, 9)
-    dxs = np.abs(x - spx) / (0.042 * (0.7 + 0.6 * fbm(x * 4, y * 4, 3, 10)))
-    taper = sstep(0.07, 0.17, y) * sstep(0.73, 0.62, y)
-    ridge = np.exp(-dxs ** 2) * taper
-    peaks = ridged(x * 11, y * 11, 6, 11)
-    spurs = ridged(x * 26, y * 26, 5, 29)
-    hl = hl + ridge * (0.12 + 0.88 * peaks ** 1.6) * 1.0 + np.exp(-(dxs / 2.4) ** 2) * taper * (0.05 + 0.12 * spurs ** 2)
-    hl = hl + 0.05 * band(y, 0.24, 0.40) * band(x, 0.18, 0.48) * ridged(x * 18, y * 18, 4, 12)  # Greyroot hills
-    hl = hl + 0.035 * ridged(x * 30, y * 30, 4, 32) * (landv > 0.05)                                # small hills everywhere
-    dw, _ = seg_dist(x, y, RIME_WALL)
-    hl = hl + 0.018 * np.exp(-(dw / 0.0022) ** 2)
-    ds, _ = seg_dist(x, y, SCORCH)
-    scorch = np.exp(-(ds / 0.004) ** 2) * sstep(0.08, 0.2, hl)
-    hl = hl - 0.07 * scorch
-    # the Sink: a stepped, collapsed basin with a raised rim
-    r = np.hypot(x - SINK[0], y - SINK[1]); R = SINK[2] * (1 + 0.12 * (fbm(x * 40, y * 40, 3, 13) - 0.5))
-    t = np.clip((R - r) / (R * 0.5), 0, 1)
-    steps = (np.floor(t * 6) + sstep(0.7, 1.0, t * 6 - np.floor(t * 6))) / 6
-    rimh = hl + 0.03
-    hl = np.where(r < R, rimh + (0.012 - rimh) * steps, hl) + 0.035 * np.exp(-((r - R) / 0.008) ** 2)
-    sinkm = sstep(R * 1.05, R * 0.9, r)
-    # the Warm Barrens: mesas and cracked ground
-    wB = sstep(0.715, 0.77, x) * band(y, 0.26, 0.64) * (landv > 0)
-    mesa = fbm(x * 16, y * 16, 4, 14)
-    crack = np.abs(fbm(x * 60, y * 60, 3, 15) * 2 - 1)
-    hl = hl + wB * (0.02 + 0.05 * sstep(0.56, 0.6, mesa)) - wB * 0.012 * (crack < 0.06)
-    rw = np.hypot(x - HOT_WELLS[0], y - HOT_WELLS[1])
-    hl = hl - 0.03 * np.exp(-(rw / 0.018) ** 2)
-    # the Drownlands: marsh almost at sea level, with channels
-    marsh = 0.008 + 0.012 * fbm(x * 30, y * 30, 3, 16)
-    hl = hl * (1 - wD) + np.minimum(hl, marsh) * wD
-    # the Vell
-    dv, along = seg_dist(x + 0.012 * (fbm(x * 20, y * 20, 3, 17) - 0.5), y + 0.008 * (fbm(x * 20 + 5, y * 20, 3, 40) - 0.5), VELL)
-    wv = 0.0022 + 0.004 * along
-    hl = hl - 0.03 * np.exp(-(dv / 0.035) ** 2) * (hl > 0.03)
-    riv = np.exp(-(dv / wv) ** 2)
-    hl = hl * (1 - riv) + (-0.008) * riv
-    for st in STREAMS:
-        dst, al = seg_dist(x + 0.01 * (fbm(x * 25, y * 25, 3, 34) - 0.5), y + 0.007 * (fbm(x * 25 + 2, y * 25, 3, 41) - 0.5), st)
-        w_ = 0.0012 + 0.0022 * al
-        hl = hl - 0.015 * np.exp(-(dst / 0.02) ** 2) * (hl > 0.04)
-        rs = np.exp(-(dst / w_) ** 2)
-        hl = hl * (1 - rs) + (-0.006) * rs
-        riv = np.maximum(riv, rs)
-    # the Ashward volcanoes rise straight from the sea: no flat shelf around them
-    hl = np.where(y > 0.775, hl * 0.2, hl)
-    lava = np.zeros(x.shape, np.float32)
-    for cx, cy, rr, pk in ASHWARD:
-        d = np.hypot(x - cx, y - cy)
-        ang_ = np.arctan2(y - cy, x - cx)
-        gully = 1 - 0.18 * np.abs(np.sin(ang_ * 9 + 4 * fbm(x * 40, y * 40, 2, 33)))
-        cone = pk * np.clip(1 - d / (rr * 1.35), 0, 1) ** 1.5 * gully
-        crater = d < rr * 0.16
-        cone = np.where(crater, cone - pk * 0.22 * (1 - d / (rr * 0.16)), cone)
-        hl = np.maximum(hl, cone + 0.01 * (isl > 0))
-        lava = np.maximum(lava, np.exp(-(d / (rr * 0.12)) ** 2) * (pk > 0.3))
-        # a lava flow down one side
-        ang = (cx * 37 + cy * 11) % 6.28
-        fx, fy = cx + np.cos(ang) * rr * 0.6, cy + np.sin(ang) * rr * 0.6
-        df, _ = seg_dist(x, y, [(cx, cy), (fx, fy)])
-        lava = np.maximum(lava, np.exp(-(df / 0.0018) ** 2) * (pk > 0.45) * 0.8)
-    hl = hl + 0.008 * (fbm(x * 45, y * 45, 3, 18) - 0.5) * (landv > 0)
-    h = np.where(landv > 0, np.maximum(hl, 0.0006), h)
-    h = np.where((landv > 0) & (riv > 0.55) & (hl < 0.2), -0.006, h)       # rivers run below sea level so the water shows
-    return h, dict(landv=landv, wD=wD, wB=wB, ridge=ridge, scorch=scorch, sink=sinkm, dv=dv, wv=wv, lava=lava,
-                   crack=crack, mesa=mesa, rw=rw, isl=isl)
-
-# ---------------------------------------------------------------- build
 def grid(n):
     c = (np.arange(n, dtype=np.float32) + 0.5) / n
     return np.meshgrid(c, c)
 
-def blur(a, r):
-    """Soft blur (three box passes each way)."""
-    for axis in (0, 1):
-        for _ in range(3):
-            p = np.pad(a, [(r + 1, r)] if False else [((r + 1, r) if ax == axis else (0, 0)) for ax in range(2)], mode='edge')
-            c = np.cumsum(p, axis=axis, dtype=np.float64)
-            a = ((np.take(c, range(2 * r + 1, c.shape[axis]), axis=axis) - np.take(c, range(0, c.shape[axis] - 2 * r - 1), axis=axis)) / (2 * r + 1)).astype(np.float32)
-    return a
+def poly_inside(x, y, pts):
+    ring = pts + [pts[0]]
+    inside = np.zeros(x.shape, bool)
+    for (ax, ay), (bx, by) in zip(ring[:-1], ring[1:]):
+        inside ^= ((ay > y) != (by > y)) & (x < (bx - ax) * (y - ay) / (by - ay + 1e-12) + ax)
+    return inside
 
-def paint(h, m, x, y):
-    n = h.shape[0]
-    def col(hexs): return np.array([int(hexs[i:i + 2], 16) for i in (1, 3, 5)], np.float32) / 255
-    def mix(a, b, t): return a * (1 - t[..., None]) + b * t[..., None]
-    land = (h >= 0) & (m['landv'] > -0.02)
-    f1, f2, f3 = fbm(x * 30, y * 30, 4, 20), fbm(x * 110, y * 110, 3, 21), fbm(x * 7, y * 7, 4, 22)
-    canopy = sstep(0.42, 0.62, fbm(x * 170, y * 170, 3, 24))
-    grey = band(y, 0.235, 0.42, 0.03) * band(x, 0.15, 0.50, 0.05)
-    woods = np.clip(grey * 0.95 + sstep(0.6, 0.7, f3) * 0.55, 0, 1) * (1 - m['wD'] * 0.7)
-    # lowlands
-    img = mix(col('#707a4f'), col('#857f55'), sstep(0.4, 0.7, f3))
-    img = mix(img, col('#5d6a43'), sstep(0.5, 0.75, f1) * 0.6)
-    farm = band(x, 0.17, 0.50, 0.05) * band(y, 0.43, 0.70, 0.05) * (1 - woods)
-    cx_ = x * 260 + 6 * (fbm(x * 9, y * 9, 3, 35) - 0.5); cy_ = y * 260 + 6 * (fbm(x * 9 + 4, y * 9, 3, 36) - 0.5)
-    cell = vnoise(np.floor(cx_), np.floor(cy_), 23)
-    fc = np.where(cell[..., None] < 0.3, col('#8f8a56'), np.where(cell[..., None] < 0.65, col('#6f7c48'), col('#a19463')))
-    edge = np.maximum(np.abs(cx_ - np.round(cx_)), np.abs(cy_ - np.round(cy_))) < 0.06      # hedgerows
-    fc = np.where(edge[..., None], col('#4d5634'), fc)
-    img = mix(img, fc, farm * 0.42)
-    # woods: clumped canopy, darker in Greyroot, with pale birch flecks
-    wc = mix(col('#3f4b33'), col('#263021'), canopy)
-    img = mix(img, wc, woods * (0.55 + 0.45 * canopy))
-    img = mix(img, col('#a3a593'), grey * canopy * sstep(0.86, 0.93, fbm(x * 500, y * 500, 1, 25)) * 0.7)
-    # the Drownlands: marsh, reeds and mud
-    marsh = mix(mix(col('#5d6a4f'), col('#7a7255'), sstep(0.35, 0.65, f1)), col('#8a8268'), sstep(0.01, 0.0, h) * 0.6)
-    img = mix(img, marsh, m['wD'] * 0.92)
-    # mountains
-    gy, gx = np.gradient(h, 1.0 / n)
-    slope = np.hypot(gx, gy)
-    strata = np.sin(h * 140 + 8 * f1) * 0.5 + 0.5
-    rockc = mix(mix(col('#8b857b'), col('#6e675e'), strata), col('#4e4842'), sstep(3.0, 9.0, slope))
-    rock = np.clip(sstep(0.10, 0.28, h) + m['ridge'] * sstep(0.06, 0.12, h), 0, 1) * (1 - sstep(0.0, 0.3, -m['landv']))
-    img = mix(img, rockc, rock)
-    snowline = 0.52 + 0.08 * (f3 - 0.5) - 0.16 * sstep(0.30, 0.12, y)
-    snow = sstep(snowline, snowline + 0.07, h) * (1 - 0.75 * sstep(5.0, 12.0, slope))
-    img = mix(img, mix(col('#f1f3f4'), col('#c9d1d8'), sstep(0.4, 0.7, f2)), snow)
-    # the Pale: tundra, snowfields, an icy coast
-    pale = sstep(0.28, 0.17, y) * (m['landv'] > 0)
-    tund = mix(col('#9ea294'), col('#b9b8a6'), sstep(0.4, 0.7, f1))
-    snowp = sstep(0.05, 0.5, nz(x * 12, y * 12, 5, 26) + 0.45 * sstep(0.16, 0.06, y) + 1.0 * sstep(0.16, 0.26, h) - 0.05)
-    img = mix(img, mix(tund, col('#e9eef0'), snowp), pale)
-    img = mix(img, col('#dfe8ec'), pale * sstep(0.03, 0.0, h) * 0.8)
+def spine_axis(x, y):
+    return 0.535 + 0.012 * np.sin(y * 13) + 0.03 * nz(y * 3, x * 0.3, 3, 9)
+
+# ---------------------------------------------------------------- the land
+def build(n):
+    x, y = grid(n)
+    km = 1000.0 / n
+    # --- coastline of Ossland and the Drownlands' broken coast
+    wx = x + 0.045 * nz(x * 2.5, y * 2.5, 5, 1)
+    wy = y + 0.045 * nz(x * 2.5 + 7, y * 2.5, 5, 2)
+    inside = poly_inside(wx, wy, OSSLAND)
+    edge = ndimage.distance_transform_edt(inside) - ndimage.distance_transform_edt(~inside)
+    landv = edge * km / 80.0
+    landv = landv + 0.30 * nz(x * 6, y * 6, 6, 3) + 0.22 * nz(x * 14, y * 14, 5, 27) + 0.12 * nz(x * 34, y * 34, 3, 39) + 0.07 * nz(x * 75, y * 75, 3, 42)
+    wD = sstep(0.30, 0.18, x) * band(y, 0.27, 0.70)
+    chan = np.abs(fbm(x * 14, y * 14, 4, 4) * 2 - 1)
+    landv = landv + wD * (0.35 * (fbm(x * 9, y * 9, 4, 28) - 0.45) - 0.5 * sstep(0.09, 0.0, chan))
+    land = landv > 0
+    din = ndimage.distance_transform_edt(land) * km        # km inland
+    dout = ndimage.distance_transform_edt(~land) * km      # km out to sea
+
+    # --- regions (soft masks with natural, wandering edges)
+    rx = x + 0.035 * nz(x * 5, y * 5, 4, 43) + 0.012 * nz(x * 18, y * 18, 3, 44)
+    ry = y + 0.035 * nz(x * 5 + 3, y * 5, 4, 45) + 0.012 * nz(x * 18 + 3, y * 18, 3, 46)
+    dwall, _ = seg_dist(x, y, RIME_WALL)
+    pale = np.clip(sstep(0.262, 0.215, ry) * sstep(0.08, 0.2, rx) * sstep(0.88, 0.80, rx), 0, 1)
+    grey = band(ry, 0.262, 0.42, 0.035) * band(rx, 0.16, 0.49, 0.045)
+    wB = sstep(0.71, 0.775, rx) * band(ry, 0.26, 0.64, 0.04)
+    spx = spine_axis(x, y)
+    dxs = np.abs(x - spx) / (0.042 * (0.7 + 0.6 * fbm(x * 4, y * 4, 3, 10)))
+    taper = sstep(0.07, 0.17, y) * sstep(0.74, 0.62, y)
+    ridge = np.exp(-dxs ** 2) * taper
+    dv, along_v = seg_dist(x + 0.012 * (fbm(x * 20, y * 20, 3, 17) - 0.5), y + 0.008 * (fbm(x * 20 + 5, y * 20, 3, 40) - 0.5), VELL)
+
+    # --- land heights, metres
+    rise = 230 * (1 - np.exp(-din / 35)) + 170 * (1 - np.exp(-din / 140))
+    roll = 140 * fbm(x * 11, y * 11, 5, 6) + 60 * ridged(x * 26, y * 26, 4, 7)
+    E = rise + roll * sstep(0, 6, din)
+    E += grey * (260 + 420 * ridged(x * 17, y * 17, 5, 12))                    # Greyroot's hills
+    peaks = ridged(x * 11, y * 11, 6, 11); spurs = ridged(x * 26, y * 26, 5, 29)
+    E += ridge * (700 + 3200 * peaks ** 1.5)                                    # the Spine
+    E += np.exp(-(dxs / 2.3) ** 2) * taper * (250 + 900 * spurs ** 2)           # its foothills
+    # the mountains' own ridges and valleys, a few km to a few dozen across, so the slopes are as steep as real ones
+    mx = x + 0.012 * nz(x * 20, y * 20, 3, 33); my = y + 0.012 * nz(x * 20 + 5, y * 20, 3, 34)
+    unit = lambda a: (a - a.mean()) / (a.std() + 1e-6)      # noise rescaled so its spread is exactly 1
+    crags = unit(ridged(mx * 55, my * 55, 5, 35, gain=0.62))
+    crags2 = unit(ridged(mx * 125, my * 125, 4, 36, gain=0.6))
+    E += np.exp(-(dxs / 1.6) ** 2) * taper * (500 * crags + 210 * crags2)
+    E += np.exp(-(dxs / 2.8) ** 2) * taper * 140 * crags2
+    E += grey * 75 * unit(ridged(mx * 70, my * 70, 4, 37, gain=0.6))              # Greyroot's knolls
+    E += 22 * unit(fbm(x * 95, y * 95, 3, 38)) * sstep(0, 6, din)                  # the lowlands' small swells
+    plateau = 1150 + 260 * fbm(x * 9, y * 9, 4, 8) + 120 * ridged(x * 30, y * 30, 3, 13)
+    plateau = plateau + 55 * unit(ridged(x * 85, y * 85, 4, 39, gain=0.6))
+    E = E * (1 - pale) + np.maximum(E, plateau * sstep(0, 25, din) + 40) * pale  # the Pale plateau
     dw, _ = seg_dist(x, y, RIME_WALL)
-    img = mix(img, col('#5e5a54'), np.exp(-(dw / 0.0013) ** 2) * 0.95)
-    # the Sink
-    bands = np.sin(h * 700 + 3 * f1) * 0.5 + 0.5
-    sinkc = mix(mix(col('#8c7d66'), col('#62584d'), bands), col('#34322e'), sstep(0.03, 0.013, h))
-    img = mix(img, sinkc, m['sink'])
-    # the Warm Barrens
-    barc = mix(col('#b08b58'), col('#94653b'), sstep(0.38, 0.62, f1))
-    barc = mix(barc, col('#c9b086'), sstep(0.56, 0.6, m['mesa']) * 0.55)
-    barc = mix(barc, col('#5a4330'), (m['crack'] < 0.05) * 0.45)
-    img = mix(img, barc, m['wB'])
-    img = mix(img, col('#d8cea0'), np.exp(-(m['rw'] / 0.012) ** 2) * 0.9)
-    # the Ashward
-    ash = (m['isl'] > -0.1) & (y > 0.78)
-    ashc = mix(mix(col('#2a2827'), col('#3d3530'), sstep(0.4, 0.6, f1)), col('#6a6560'), sstep(0.15, 0.45, h))
-    img = mix(img, ashc, ash * 0.97)
-    # the Scorch Line
-    img = mix(img, col('#0f0f10'), np.clip(m['scorch'] * 1.4, 0, 1))
-    # coasts and sea floor
-    beach = sstep(0.008, 0.0, h) * (h >= 0) * (1 - m['wD']) * (1 - ash) * (1 - pale)
-    img = mix(img, col('#ada284'), beach * 0.75)
-    img = np.where((h < 0)[..., None], mix(col('#6c6853'), col('#283035'), sstep(0, 0.15, -h)), img)
-    # painterly grain
-    img = img * (0.93 + 0.14 * f2[..., None]) * (0.97 + 0.06 * fbm(x * 600, y * 600, 1, 37)[..., None])
-    # relief shading from detailed heights (light from the north-west) and soft hollows
-    hs = h + 0.004 * fbm(x * 140, y * 140, 3, 38) * land + 0.0025 * canopy * woods
-    gy, gx = np.gradient(hs * 0.06, 1.0 / n)
-    nx, ny, nzz = -gx, -gy, np.ones_like(gx)
-    L = np.array([-0.55, -0.6, 0.58]); L = L / np.linalg.norm(L)
-    nl = np.sqrt(nx * nx + ny * ny + nzz * nzz)
-    lam = (nx * L[0] + ny * L[1] + nzz * L[2]) / nl
-    shade = np.clip(0.30 + 1.05 * lam, 0.35, 1.25)
-    hollow = np.clip((hs - blur(hs, max(2, n // 200))) * 18, -0.22, 0.22)
-    img = img * (shade + hollow)[..., None]
-    img = np.where((h < 0)[..., None], img * 0.9 + 0.1 * col('#283035'), img)
-    return np.clip(img, 0, 1)
+    notch = 1 - 0.62 * np.exp(-((x - RIMEGATE[0]) / 0.010) ** 2)
+    E += 1500 * np.exp(-(dw / 0.0075) ** 2) * (0.75 + 0.5 * ridged(x * 40, y * 40, 3, 14)) * notch * (1 - 0.6 * pale)
+    mesa = fbm(x * 16, y * 16, 4, 14)
+    canyon = sstep(0.05, 0.0, np.abs(nz(mx * 30, my * 30, 4, 41)))
+    E = E * (1 - wB) + (380 + 90 * fbm(x * 8, y * 8, 3, 15) + 170 * sstep(0.56, 0.60, mesa) + 90 * sstep(0.55, 0.58, fbm(x * 45, y * 45, 3, 42)) - 160 * canyon) * wB * sstep(0, 20, din) + E * wB * 0.15
+    E *= 1 - 0.55 * np.exp(-(dv / 0.035) ** 2) * (1 - ridge)                   # the Vell's broad valley
+    cliffs = sstep(0.62, 0.72, fbm(x * 18, y * 18, 3, 19)) * (1 - wD) * (1 - grey)
+    E += cliffs * 55 * sstep(0.0, 1.2, din)                                    # rocky stretches of coast
+    wDs = sstep(0.32, 0.17, rx) * band(ry, 0.28, 0.69, 0.04)                          # the marsh, with a wandering edge
+    E = E * (1 - sstep(0.25, 0.75, wDs)) + np.minimum(E, 2 + 5 * fbm(x * 30, y * 30, 3, 16)) * sstep(0.25, 0.75, wDs)
 
-def glowmap(m, x, y):
-    n = x.shape[0]
-    g = np.zeros((n, n, 3), np.float32)
-    g[..., 0] = np.clip(m['lava'], 0, 1)
-    g[..., 0] = np.maximum(g[..., 0], 0.55 * np.exp(-(m['rw'] / 0.007) ** 2))            # the Hot Wells
-    seam = np.zeros(x.shape, np.float32)
-    for pts in SEAMS:
-        wob = [(px + 0.0, py) for px, py in pts]
-        d, _ = seg_dist(x + 0.006 * (fbm(x * 18, y * 18, 2, 30) - 0.5), y + 0.006 * (fbm(x * 18 + 3, y * 18, 2, 31) - 0.5), wob)
-        seam = np.maximum(seam, 0.9 * np.exp(-(d / 0.0009) ** 2) + 0.18 * np.exp(-(d / 0.004) ** 2))
-    for cx, cy in [(SINK[0], SINK[1]), (0.77, 0.42)]:
-        seam = np.maximum(seam, 0.55 * np.exp(-(np.hypot(x - cx, y - cy) / 0.009) ** 2))
-    g[..., 1] = np.clip(seam, 0, 1)
-    g[..., 2] = np.clip(m['scorch'] * 1.2, 0, 1)
-    return g
+    # --- sea floor
+    shelf = 25 + 45 * sstep(0.20, 0.12, x) + 25 * sstep(0.68, 0.78, y) * 0 + 30 * band(y, 0.40, 0.65) * sstep(0.25, 0.15, x)
+    depth = -(12 + 140 * sstep(0, shelf, dout)) - 2300 * sstep(shelf, shelf + 70, dout) - 1500 * sstep(shelf + 70, shelf + 260, dout)
+    depth += 120 * nz(x * 9, y * 9, 4, 20) * sstep(10, 60, dout)
+    hollow = band(y, 0.74, 0.97, 0.03) * band(x, 0.28, 0.80, 0.05)          # the Hollow Sea is shallower
+    depth = depth * (1 - 0.35 * hollow)
+    q = ((x - GULLET[0]) / 0.075) ** 2 + ((y - GULLET[1]) / 0.022) ** 2
+    depth -= 3200 * np.exp(-q) * sstep(3, 20, dout)                            # the Gullet
 
-def b64(data): return base64.b64encode(data).decode()
+    h = np.where(land, E, depth).astype(np.float32)
+
+    # --- the Ashward's volcanoes, rising straight from the sea floor. Each island is several vents along a
+    #     crack in the sea floor: a young, steep main cone with fresh lava, and older, lower, worn-down vents.
+    volc = np.full(x.shape, -1e4, np.float32); hard = np.ones(x.shape, np.float32)
+    lava = np.zeros(x.shape, np.float32); volcanic = np.zeros(x.shape, np.float32); young = np.zeros(x.shape, np.float32)
+    volcanoes = []
+    D = 1700.0
+    def cone_of(cx, cy, r, peak, p, warp, seed):
+        ux = x + warp * r * nz(x * 40 + seed, y * 40, 3, 70 + seed % 9)
+        uy = y + warp * r * nz(x * 40, y * 40 + seed, 3, 71 + seed % 9)
+        ang = np.arctan2(uy - cy, ux - cx)
+        rr = r * (1 + 0.16 * nz(np.cos(ang) * 1.4 + seed, np.sin(ang) * 1.4, 3, 50 + seed % 9))
+        t_ = np.hypot(ux - cx, uy - cy) / rr
+        T = 1.0 / (1.0 - (D / (peak + D)) ** (1.0 / p))
+        hgt = np.where(t_ < T, (peak + D) * np.clip(1 - t_ / T, 0, 1) ** p - D, -1e4)
+        # rain cuts gullies straight down the slopes, deepest halfway down, with sharp ridges between them
+        ga = ang * (13 + seed % 7) + 2.4 * nz(ux * 28 + seed, uy * 28, 3, 90 + seed % 9)
+        valley = 1 - sstep(0.0, 0.9, np.abs(np.sin(ga * 0.5)))
+        band = sstep(0.05, 0.22, t_) * sstep(1.0, 0.5, t_)
+        hgt = hgt - valley * band * 0.13 * (peak + D) * np.clip(1.15 - t_, 0, 1)
+        return hgt, t_
+    for k, (cx, cy, r, pk) in enumerate(ASHWARD):
+        peak = 600 + pk * 4200
+        g = np.random.default_rng(200 + k)
+        axis = g.uniform(-0.6, 0.6)                        # the rift runs roughly east-west
+        main, t = cone_of(cx, cy, r * 0.78, peak, 1.85, 0.10, k * 7)
+        crater = sstep(0.085, 0.035, t)
+        main = main - crater * (0.06 * peak) + 50 * np.exp(-((t - 0.085) / 0.022) ** 2)
+        isl = main
+        # older vents along the rift: lower, broader, more worn
+        nv = 1 + int(pk * 5) if pk > 0.3 else 1
+        for j in range(nv):
+            side = 1 if j % 2 == 0 else -1
+            off = g.uniform(0.45, 0.85) * r * side
+            a = axis + g.uniform(-0.45, 0.45)
+            vx, vy = cx + np.cos(a) * off, cy + np.sin(a) * off
+            old, t2 = cone_of(vx, vy, r * g.uniform(0.40, 0.62), peak * g.uniform(0.28, 0.55), g.uniform(1.25, 1.55), 0.22, k * 7 + j + 1)
+            isl = np.logaddexp(isl / 180.0, old / 180.0) * 180.0      # join them with smooth saddles
+        # a ragged shore: bays and headlands where the sea has worked at the old flows
+        shore = sstep(-900, 0, isl) * sstep(900, 0, isl)
+        isl = isl + shore * (150 * nz(x * 90, y * 90, 4, 72 + k) + 80 * nz(x * 220, y * 220, 2, 73 + k))
+        # young lava flows run down from the summit, some reaching the sea as new land
+        if pk >= 0.38:
+            for j in range(1 + (pk > 0.45) + (pk > 0.55)):
+                a = (cx * 37 + cy * 11 + j * 2.1) % 6.283
+                pts = [(cx, cy)]
+                for s_ in range(1, 8):
+                    a += 0.3 * np.sin(s_ * 1.9 + k + j)
+                    pts.append((cx + np.cos(a) * r * s_ * 0.16, cy + np.sin(a) * r * s_ * 0.16))
+                df, al = seg_dist(x, y, pts)
+                wl = r * (0.014 + 0.035 * al)
+                flow = np.exp(-(df / wl) ** 2) * (al < 0.98)
+                isl = isl + 70 * flow * sstep(0.08, 0.25, t) + 160 * flow * sstep(0.7, 0.95, al) * (isl < 40)
+                lava = np.maximum(lava, flow * np.clip(1 - al, 0, 1) ** 2.2 * (pk > 0.45))
+        lava = np.maximum(lava, np.exp(-(t / 0.05) ** 2) * (pk >= 0.38))
+        upd = isl > volc
+        volc = np.where(upd, isl, volc)
+        volcanic = np.maximum(volcanic, (isl > -600).astype(np.float32))
+        young = np.maximum(young, sstep(1.0, 0.4, t))
+        volcanoes.append([cx, cy, float(peak)])
+    hard = np.where(volc > -600, 1.0 - 0.6 * young, hard)
+    h = np.maximum(h, volc)
+
+    # --- how easily each place erodes
+    hard = hard * (1 - sstep(0.25, 0.75, wDs))          # marsh stays flat
+    hard = hard * (1 - 0.45 * pale) * (1 - 0.25 * ridge)
+    hard = np.where(h < -300, 0.3, hard)
+    return x, y, h, hard, dict(young=young, landv=landv, land=land, din=din, dout=dout, pale=pale, grey=grey, wB=wB, wD=wDs, ridge=ridge,
+                               dv=dv, along_v=along_v, mesa=mesa, lava=lava, volcanic=volcanic, volcanoes=volcanoes)
+
+def erode(h, hard, n):
+    exe = '/tmp/marrow_erode'
+    src = os.path.join(ROOT, 'tools', 'erode.c')
+    if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src):
+        subprocess.check_call(['gcc', '-O3', '-march=native', '-o', exe, src, '-lm'])
+    u = (h / 1000.0).astype(np.float32)          # erosion works in kilometres; a cell is 1000/n km
+    talus = np.tan(np.radians(32)) * 1000.0 / n / 1.0   # loose rock rests at about 32°: that much height (km) per cell
+    u.tofile('/tmp/me_h.f32'); hard.astype(np.float32).tofile('/tmp/me_k.f32')
+    subprocess.check_call([exe, '/tmp/me_h.f32', '/tmp/me_k.f32', str(n), str(DROPS), '1312', '/tmp/me_o.f32', '/tmp/me_f.f32', '%.4f' % talus])
+    out = np.fromfile('/tmp/me_o.f32', np.float32).reshape(n, n) * 1000.0
+    flow = np.fromfile('/tmp/me_f.f32', np.float32).reshape(n, n)
+    return out, flow
+
+def trace_rivers(h):
+    exe = '/tmp/marrow_rivers'; src = os.path.join(ROOT, 'tools', 'rivers.c')
+    if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src):
+        subprocess.check_call(['gcc', '-O3', '-march=native', '-o', exe, src, '-lm'])
+    h.astype(np.float32).tofile('/tmp/mr_h.f32')
+    subprocess.check_call([exe, '/tmp/mr_h.f32', str(h.shape[0]), '/tmp/mr_a.f32', '/tmp/mr_d.f32'])
+    return np.fromfile('/tmp/mr_a.f32', np.float32).reshape(h.shape), np.fromfile('/tmp/mr_d.f32', np.float32).reshape(h.shape)
+
+def f_sink(x, y):
+    return sstep(SINK[2] * 1.05, SINK[2] * 0.85, np.hypot(x - SINK[0], y - SINK[1]))
+
+def finish(x, y, h, m, flow):
+    """Shapes that come after the rain: the Sink, the Scorch Line, the Hot Wells, rivers."""
+    n = h.shape[0]; km = 1000.0 / n
+    # the Sink: a stepped, collapsed basin with a raised rim, its walls cut into layered rock
+    r = np.hypot(x - SINK[0], y - SINK[1]); R = SINK[2] * (1 + 0.10 * nz(x * 40, y * 40, 3, 13))
+    t = np.clip((R - r) / (R * 0.55), 0, 1)
+    steps = (np.floor(t * 6) + sstep(0.72, 1.0, t * 6 - np.floor(t * 6))) / 6
+    rim = h + 70 * np.exp(-((r - R) / 0.006) ** 2)
+    floor = 70 + 50 * fbm(x * 50, y * 50, 3, 22)            # dry: fog and Sunken Varrow lie at the bottom, not water
+    h = np.where(r < R, rim + (floor - rim) * steps, rim)
+    sink = sstep(R * 1.04, R * 0.9, r)
+    # the Scorch Line: a straight black groove where Arc's light almost caught Luxna
+    ds, _ = seg_dist(x, y, SCORCH)
+    scorch = np.exp(-(ds / 0.0016) ** 2) * sstep(400, 900, h)
+    h = h - 140 * scorch
+    # the Hot Wells: a hot, steaming hollow
+    rw = np.hypot(x - HOT_WELLS[0], y - HOT_WELLS[1])
+    h = h - 90 * np.exp(-(rw / 0.012) ** 2)
+    hot = np.exp(-(rw / 0.009) ** 2)
+    # the Vell: a channel along its canon course, so the traced water follows it to Vellmouth
+    vch = np.exp(-(m['dv'] / 0.0016) ** 2) * (h > 0)
+    h = h - vch * np.clip(h, 0, 60) * 0.6 * (1 - m['along_v'] * 0.3)
+    # the Drownlands stay at the water's edge
+    h = np.where((m['wD'] > 0.5) & (h > 0), np.minimum(h, 6), h)
+    # rivers: the Vell and the named streams, plus whatever the rain found
+    # a few metres of natural unevenness so water meanders across flats instead of running in straight lines
+    rough = 6 * nz(x * 120, y * 120, 4, 80) + 14 * nz(x * 35, y * 35, 4, 81) + 25 * nz(x * 9, y * 9, 3, 82)
+    acc, filled = trace_rivers(h + np.where(h > 0, rough, 0))   # cells of land draining through each cell, and how deep pits were filled
+    area = acc * (1000.0 / n) ** 2                         # km² of land upstream
+    water = sstep(900, 2600, area) * (0.55 + 0.45 * sstep(2600, 20000, area)) * sstep(4.0, 1.5, filled)   # none across closed basins
+    wv = (0.0007 + 0.0011 * m['along_v'])                 # the Vell widens toward the sea
+    water = np.maximum(water, np.exp(-(m['dv'] / wv) ** 2))
+    water = water * (h > 0) * (1 - f_sink(x, y)) * (1 - sstep(0.3, 0.7, m['wD']))
+    water = np.maximum(water, np.exp(-(m['dv'] / (0.0007 + 0.0011 * m['along_v'])) ** 2) * (h > 0))
+    h = np.where(water > 0.6, h - 6 * water, h)
+    return h, dict(sink=sink, scorch=scorch, hot=hot, water=water, rw=rw)
+
+def paint(x, y, h, m, f):
+    """Masks for the shader: what covers the ground."""
+    n = h.shape[0]; km = 1000.0 / n
+    gy, gx = np.gradient(h, km * 1000)
+    slope = np.degrees(np.arctan(np.hypot(gx, gy)))
+    land = h > 0
+    f1, f2 = fbm(x * 40, y * 40, 4, 60), fbm(x * 140, y * 140, 3, 61)
+    clearing = sstep(0.30, 0.42, fbm(x * 22, y * 22, 4, 62))
+    rock = np.clip(sstep(24, 36, slope) + sstep(2900, 3600, h) * 0.9 + f['sink'] * sstep(6, 14, slope) * 0.8, 0, 1)
+    forest = np.zeros_like(h)
+    forest += m['grey'] * (0.95 - 0.5 * (1 - clearing))                                    # Greyroot
+    forest += m['ridge'] * band(h, 350, 1900, 150) * sstep(0.35, 0.55, f1) * 0.85            # pine on the Spine's slopes
+    forest += sstep(0.62, 0.72, fbm(x * 18, y * 18, 4, 63)) * 0.55 * (1 - m['pale']) * (1 - m['wB'])  # woods anywhere
+    forest = np.clip(forest, 0, 1) * (1 - rock) * (h < 2100) * (1 - m['volcanic'] * 0.85) * (1 - m['wD'] * 0.4)
+    heart = band(x, 0.15, 0.53, 0.04) * band(y, 0.41, 0.73, 0.04) * (1 - m['grey'])
+    east = band(x, 0.55, 0.80, 0.04) * band(y, 0.47, 0.70, 0.04) * (1 - m['wB'])
+    farm = (heart * 0.9 + east * 0.45) * (h < 520) * sstep(9, 4, slope) * (1 - forest) * (1 - m['wD'])
+    marsh = m['wD'] * land
+    sand = sstep(10, 2, h) * sstep(7, 2, slope) * land * (m['din'] < 2.5) * (1 - m['wD']) * (1 - m['pale']) * (1 - m['volcanic'])
+    # the Ashward feeds itself from its old, worn lower slopes: dry terraced fields between the black flows
+    ash_farm = m['volcanic'] * land * (1 - m['young']) * sstep(650, 150, h) * sstep(11, 4, slope) * sstep(0.42, 0.58, fbm(x * 30, y * 30, 4, 66))
+    farm = np.maximum(farm, ash_farm * 0.85)
+    volcanic = m['volcanic'] * land * (1 - ash_farm * 0.85) + f['scorch']
+    barrens = m['wB'] * land * (1 - f['sink'])
+    tundra = m['pale'] * land
+    ice = np.clip(m['pale'] * land * sstep(0.42, 0.62, fbm(x * 10, y * 10, 5, 64) + 0.25 * sstep(0.17, 0.08, y)), 0, 1)
+    urban = np.zeros_like(h)
+    for name, tx, ty, rkm in TOWNS:
+        urban = np.maximum(urban, sstep(rkm * 1.25, rkm * 0.6, np.hypot(x - tx, y - ty) * 1000) * (0.75 + 0.25 * f2))
+    glow = np.clip(m['lava'] + 0.5 * f['hot'], 0, 1)
+    t1 = np.stack([forest, farm, rock, marsh], -1)
+    t2 = np.stack([sand, volcanic, barrens, tundra], -1)
+    t3 = np.stack([f['water'], glow, ice, urban], -1)
+    return [np.clip(a, 0, 1) for a in (t1, t2, t3)]
+
+# ---------------------------------------------------------------- packing
+# Raw bytes, not images: browsers may colour-correct or premultiply PNGs, which would bend the numbers.
+# Each plane is predicted from its left, upper and upper-left neighbours (like PNG's filters), the leftovers
+# are zlib-compressed, and the app undoes both with the browser's own DecompressionStream.
+def predict(q, mod):
+    q = q.astype(np.int64)
+    p = np.zeros_like(q)
+    p[1:, 1:] = q[1:, :-1] + q[:-1, 1:] - q[:-1, :-1]
+    p[0, 1:] = q[0, :-1]; p[1:, 0] = q[:-1, 0]
+    return (q - p) % mod
+
+def blob(raw):
+    return base64.b64encode(zlib.compress(raw, 9)).decode()
+
+def pack_heights(h):
+    q = np.clip(np.round((h + 6000.0) / 0.2), 0, 65535).astype(np.int64)   # 0.2 m steps from -6,000 m
+    r = predict(q, 65536).astype('<u2')
+    return blob(r.tobytes())
+
+def pack_masks(ts):
+    planes = [t[..., c] for t in ts for c in range(t.shape[-1])]
+    return blob(b''.join(predict(to8(p), 256).astype(np.uint8).tobytes() for p in planes))
+
+def shrink(a, k):
+    if k == 1: return a
+    s = a.shape
+    return a.reshape(s[0] // k, k, s[1] // k, k, *s[2:]).mean(axis=(1, 3))
+
+def to8(a): return (np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)
+
+MASKS = ['forest', 'farm', 'rock', 'marsh', 'sand', 'volcanic', 'barrens', 'tundra', 'water', 'glow', 'ice', 'urban']
+
+def write_outputs(h, ts, meta):
+    os.makedirs(OUT, exist_ok=True)
+    n = h.shape[0]
+    base = dict(meta, v=2, masks=MASKS, n=512, heights=pack_heights(shrink(h, n // 512)),
+                sn=512, splat=pack_masks([shrink(t, n // 512) for t in ts]))
+    open(os.path.join(OUT, 'terrain.js'), 'w').write('window.MARROW_TERRAIN=' + json.dumps(base, separators=(',', ':')) + ';\n')
+    hd = dict(v=2, n=n, heights=pack_heights(h), sn=n // 2, splat=pack_masks([shrink(t, 2) for t in ts]))
+    open(os.path.join(OUT, 'terrain-hd.js'), 'w').write('window.MARROW_TERRAIN_HD=' + json.dumps(hd, separators=(',', ':')) + ';\n')
+    for nm in ('terrain.js', 'terrain-hd.js'):
+        print(nm, round(os.path.getsize(os.path.join(OUT, nm)) / 1024), 'KB')
+    print('heights', round(float(h.min())), 'to', round(float(h.max())), 'm')
 
 if __name__ == '__main__':
-    x, y = grid(TEX)
-    h, m = terrain(x, y)
-    img = paint(h, m, x, y)
-    Image.fromarray((img * 255).astype(np.uint8)).save('/tmp/marrow_tex.png')
-    jb = io.BytesIO(); Image.fromarray((img * 255).astype(np.uint8)).save(jb, 'JPEG', quality=84, optimize=True)
-    xg, yg = grid(1024)
-    hg, mg = terrain(xg, yg)
-    gl = glowmap(mg, xg, yg)
-    gb = io.BytesIO(); Image.fromarray((gl * 255).astype(np.uint8)).save(gb, 'PNG', optimize=True)
-    # mesh heights: sample on the vertex grid (edges included)
-    c = np.linspace(0, 1, MESH, dtype=np.float32)
-    xm, ym = np.meshgrid(c, c)
-    hm, _ = terrain(xm, ym)
-    lo, hi = float(hm.min()), float(hm.max())
-    q = np.round((hm - lo) / (hi - lo) * 65535).astype('<u2')
-    data = dict(n=MESH, lo=lo, hi=hi, heights=b64(q.tobytes()),
-                texture='data:image/jpeg;base64,' + b64(jb.getvalue()), glow='data:image/png;base64,' + b64(gb.getvalue()),
-                volcanoes=[[cx, cy, pk] for cx, cy, r, pk in ASHWARD if pk >= 0.38], sink=list(SINK), gullet=list(GULLET),
-                hotWells=list(HOT_WELLS), drownlands=[[0.14, 0.40], [0.12, 0.52], [0.18, 0.62]],
+    if os.environ.get('PACK_ONLY'):   # re-pack the last build without eroding again
+        h = np.load('/tmp/marrow_h.npy'); ts = [np.load(f'/tmp/marrow_t{k + 1}.npy') for k in range(3)]
+        write_outputs(h, ts, json.load(open('/tmp/marrow_meta.json'))); raise SystemExit
+    x, y, h0, hard, m = build(N)
+    print('built', N, 'px; eroding with', DROPS, 'raindrops...', flush=True)
+    h1, flow = erode(h0, hard, N)
+    h, f = finish(x, y, h1, m, flow)
+    ts = paint(x, y, h, m, f)
+    meta = dict(size_km=1000, volcanoes=m['volcanoes'], sink=list(SINK), gullet=list(GULLET), hotWells=list(HOT_WELLS),
+                drownlands=[[0.14, 0.40], [0.12, 0.52], [0.18, 0.62]],
                 seas=[['The Hollow Sea', 0.40, 0.76], ['The Western Deep', 0.05, 0.45], ['The Rimewater', 0.45, 0.035]],
-                labels=[['The Rime Wall', 0.33, 0.238]])
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, 'w').write('window.MARROW_TERRAIN=' + json.dumps(data, separators=(',', ':')) + ';\n')
-    Image.fromarray((gl * 255).astype(np.uint8)).save('/tmp/marrow_glow.png')
+                labels=[['The Rime Wall', 0.33, 0.238]], towns=[[nm, tx, ty, r] for nm, tx, ty, r in TOWNS],
+                greyroot=[0.16, 0.255, 0.49, 0.42])
     np.save('/tmp/marrow_h.npy', h)
-    print('terrain.js', round(os.path.getsize(OUT) / 1024), 'KB; heights', round(lo, 3), 'to', round(hi, 3))
+    for k, t in enumerate(ts): np.save(f'/tmp/marrow_t{k + 1}.npy', t)
+    json.dump(meta, open('/tmp/marrow_meta.json', 'w'))
+    write_outputs(h, ts, meta)

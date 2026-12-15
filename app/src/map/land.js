@@ -1,0 +1,467 @@
+/* The land and sea of the map: a height field drawn as tiles that get finer where you're looking (so a phone
+   can show the whole known world and a single valley with the same budget), painted in the shader like a
+   hand-painted film frame — warm light, cool shadows, brushwork — and changing with the seasons.
+   1 world unit = 1 km; heights are real metres, raised a little (EX) so the mountains read from far away. */
+import * as THREE from 'three';
+
+export const S = 1000;             // the map is 1,000 km across
+export const EX = 2.6;             // heights are shown 2.6× real
+export const UNIT = EX / 1000;     // world units per metre of height
+const G = 32;                      // quads along a tile's edge
+const LMAX = 6;                    // finest tiles are 1/64 of the map (about 16 km)
+const SPLIT = 2.6;                 // split a tile while the camera is nearer than this many tile-widths
+
+/* ---------------------------------------------------------------- shared shader code */
+export const SKY_GLSL = `
+uniform vec3 uSunDir, uSunCol, uAmbSky, uAmbGround, uMoonDir, uMoonCol, uFogCol, uHazeCol;
+uniform float uFogDensity, uTime, uNight;
+vec3 haze(vec3 c, vec3 wp){
+  vec3 d = wp - cameraPosition; float dist = length(d);
+  float f = 1.0 - exp(-uFogDensity*uFogDensity*dist*dist);
+  float low = exp(-max(wp.y, 0.0)*0.18);                         // thicker near the sea
+  f = clamp(f*(0.75 + 0.35*low), 0.0, 1.0);
+  vec3 hc = mix(uHazeCol, uFogCol, smoothstep(0.0, 0.7, f));
+  return mix(c, hc, f);
+}
+vec3 sat(vec3 c, float k){ float l = dot(c, vec3(0.299, 0.587, 0.114)); return mix(vec3(l), c, k); }
+// a soft shoulder instead of a hard clip, so snow in full sun keeps its shading
+vec3 shoulder(vec3 c){ vec3 o = max(c - 0.78, 0.0); return min(c, 0.78) + 0.22*(1.0 - exp(-o/0.3)); }
+// painted light: a soft terminator, warm sun, cool blue-violet shade (never black)
+vec3 paint(vec3 alb, vec3 n, float shadow, float ao){
+  float ndl = dot(n, uSunDir);
+  // flat ground gets the sun's full light; slopes facing it get more, slopes turned away fall into cool shade
+  float lit = smoothstep(-0.12, 0.25, ndl)*(0.55 + 0.45*clamp(ndl/max(uSunDir.y, 0.25), 0.0, 1.5))*shadow;
+  vec3 amb = mix(uAmbGround, uAmbSky, n.y*0.5 + 0.5) * ao;
+  vec3 c = alb*amb*vec3(0.86, 0.92, 1.12)*0.62 + sat(alb, 1.25)*uSunCol*lit*0.95;
+  c += alb*uMoonCol*max(dot(n, uMoonDir), 0.0)*shadow;
+  // a painted-map relief light from the north-west, so the land keeps its shape even when the sun is behind you
+  float rel = dot(n, normalize(vec3(-0.62, 0.72, -0.55)))/0.72;
+  c *= mix(1.0, clamp(rel, 0.5, 1.35), 0.42);
+  return c;
+}`;
+
+export const WATER_GLSL = `
+uniform sampler2D uNoise;
+vec3 waterNormal(vec2 p, float calm){
+  float t = uTime;
+  vec2 a = p*0.9 + vec2(t*0.020, t*0.013), b = p*2.3 - vec2(t*0.031, -t*0.017);
+  float e = 0.004;
+  float h0 = texture2D(uNoise, a).g + 0.5*texture2D(uNoise, b).r;
+  float hx = texture2D(uNoise, a + vec2(e, 0.0)).g + 0.5*texture2D(uNoise, b + vec2(e, 0.0)).r;
+  float hz = texture2D(uNoise, a + vec2(0.0, e)).g + 0.5*texture2D(uNoise, b + vec2(0.0, e)).r;
+  return normalize(vec3((h0 - hx)*calm*6.0, 1.0, (h0 - hz)*calm*6.0));
+}
+vec3 seaColour(float d, vec3 wp, float calm, float foamAmt){
+  vec3 shallow = vec3(0.17, 0.53, 0.52), mid = vec3(0.05, 0.27, 0.35), deep = vec3(0.022, 0.085, 0.16);
+  vec3 c = mix(shallow, mid, smoothstep(1.5, 110.0, d));
+  c = mix(c, deep, smoothstep(110.0, 2200.0, d));
+  float cont = fract(log2(d + 1.0)*1.5);                          // faint painted depth contours
+  c *= 1.0 - 0.06*smoothstep(0.85, 1.0, cont)*smoothstep(4.0, 30.0, d);
+  vec3 n = waterNormal(wp.xz*0.06, calm);
+  vec3 v = normalize(cameraPosition - wp);
+  vec3 amb = mix(uAmbGround, uAmbSky, 0.85);
+  vec3 col = c*(amb*0.9 + uSunCol*max(uSunDir.y, 0.0)*0.75);
+  float fr = pow(1.0 - max(dot(n, v), 0.0), 4.0);
+  col = mix(col, uFogCol*0.95, fr*0.6);
+  col += uSunCol*pow(max(dot(reflect(-uSunDir, n), v), 0.0), 120.0)*0.9;
+  col += uMoonCol*pow(max(dot(reflect(-uMoonDir, n), v), 0.0), 70.0)*2.2;
+  // breaking surf along the shore, drawn in painted strokes
+  float foam = smoothstep(4.0, 0.3, d) * smoothstep(0.35, 0.75, texture2D(uNoise, wp.xz*0.5 + vec2(uTime*0.03, 0.0)).b + 0.25*sin(uTime*1.3 + d*2.0));
+  col = mix(col, (amb + uSunCol*max(uSunDir.y, 0.0))*0.82, clamp(foam*foamAmt, 0.0, 0.8));
+  return col;
+}`;
+
+const landVS = `
+attribute vec3 aTile;
+uniform sampler2D uH; uniform float uUnit, uS;
+varying vec2 vUv; varying vec3 vW;
+void main(){
+  vec2 uv = aTile.xy + position.xz*aTile.z;
+  float h = texture2D(uH, uv).r;
+  float y = max(h, 0.0)*uUnit - position.y*aTile.z*uS*0.03;      // the skirt hangs below each tile's edge
+  vUv = uv;
+  vW = vec3((uv.x - 0.5)*uS, y, (uv.y - 0.5)*uS);
+  gl_Position = projectionMatrix*viewMatrix*vec4(vW, 1.0);
+}`;
+
+const landFS = `
+uniform sampler2D uH, uM1, uM2, uM3, uCells;
+uniform vec2 uTexel; uniform float uUnit, uS;
+uniform vec3 uGrass, uLeaf, uField0, uField1, uField2;
+uniform float uSnowLine, uLowSnow, uPaleSnow, uFlood, uPackIce, uLava, uLights, uFields, uAsh;
+uniform vec4 uGrey; uniform float uDebug;
+varying vec2 vUv; varying vec3 vW;
+${'$'}{SKY}
+${'$'}{WATER}
+float H(vec2 p){ return texture2D(uH, p).r; }
+float sunShadow(vec2 uv, float y0){
+  vec2 d2 = uSunDir.xz; float l = length(d2);
+  if (uSunDir.y <= 0.0) return 0.0;
+  if (l < 1e-3) return 1.0;
+  d2 /= l; float rise = uSunDir.y/l;
+  float s = 1.0, dist = 0.6;
+  for (int i = 0; i < 7; i++){
+    float hh = max(H(uv + d2*dist/uS), 0.0)*uUnit;
+    float ray = y0 + rise*dist + 0.015*dist;
+    s = min(s, clamp(1.0 - (hh - ray)/(0.04 + 0.05*dist), 0.0, 1.0));
+    dist *= 2.0;
+  }
+  return s;
+}
+void main(){
+  vec2 uv = vUv;
+  vec2 fw = fwidth(uv);
+  float e = max(uTexel.x, max(fw.x, fw.y)*0.9);
+  float hc = H(uv);
+  float hl = H(uv - vec2(e, 0.0)), hr = H(uv + vec2(e, 0.0)), hu = H(uv - vec2(0.0, e)), hd = H(uv + vec2(0.0, e));
+  float span = 2.0*e*uS;
+  vec3 n = normalize(vec3((max(hl, 0.0) - max(hr, 0.0))*uUnit, span, (max(hu, 0.0) - max(hd, 0.0))*uUnit));
+  float lap = (hl + hr + hu + hd - 4.0*hc)/(e*uS*1000.0);          // + in hollows, − on ridges
+  float slope = 1.0 - n.y;
+  vec4 m1 = texture2D(uM1, uv), m2 = texture2D(uM2, uv), m3 = texture2D(uM3, uv);
+  float forest = m1.r, farm = m1.g, rock = m1.b, marsh = m1.a, sand = m2.r, volc = m2.g, barren = m2.b, tundra = m2.a;
+  float river = m3.r, glow = m3.g, ice = m3.b, urban = m3.a;
+
+  // painted texture: big washes of colour, then brushwork, both pinned to the ground
+  float wash = texture2D(uNoise, uv*5.0).r, wash2 = texture2D(uNoise, uv*23.0).r;
+  // brushwork at whatever scale you're looking from: strokes stay a few dozen pixels long as you zoom
+  float kmpp = max(max(fw.x, fw.y)*uS, 0.002);
+  float lv = log2(kmpp*90.0), lf = floor(lv), lt = lv - lf;
+  vec2 bp = vW.xz/exp2(lf), bp2 = bp*0.5;            // this scale and the next, blended so nothing jumps
+  vec2 wo = vec2(wash*0.7, 0.0);
+  float brush = mix(texture2D(uNoise, bp*vec2(0.06, 0.12) + wo).b, texture2D(uNoise, bp2*vec2(0.06, 0.12) + wo).b, lt);
+  float fine = mix(texture2D(uNoise, bp*0.6).g, texture2D(uNoise, bp2*0.6).g, lt);
+  float detail = smoothstep(0.0004, 0.00012, max(fw.x, fw.y));     // close enough to see fields and treetops
+
+  // ground cover
+  vec3 grass = uGrass*(0.86 + 0.28*wash) * (0.94 + 0.12*brush);
+  grass = mix(grass, grass*vec3(1.06, 1.0, 0.84), wash2*0.7);
+  vec3 col = grass;
+  // farmland: a patchwork of fields with dark hedgerows
+  float fa = floor(texture2D(uCells, vW.xz*0.012).r*4.0)*0.785 + 0.3;   // each district's fields run their own way
+  vec2 fp = mat2(cos(fa), sin(fa), -sin(fa), cos(fa))*vW.xz;
+  vec4 cell = texture2D(uCells, fp*vec2(0.07, 0.16) + vec2(fine, brush)*0.04);   // strips of field, turned this way and that
+  float pick = cell.r;
+  vec3 fieldC = pick < 0.33 ? uField0 : pick < 0.66 ? uField1 : uField2;
+  fieldC *= 0.9 + 0.2*fine;
+  float hedge = smoothstep(0.05, 0.012, cell.g)*detail;
+  fieldC = mix(fieldC, mix(uLeaf, grass, 0.4)*0.8, hedge*0.3);
+  col = mix(col, mix(grass, fieldC, 0.35 + 0.65*detail), farm);
+  // forests: dark clumped canopy; pines stay green, the broadleaf trees turn with the season
+  vec4 can = texture2D(uCells, vW.xz*0.5 + 0.37);
+  float pine = smoothstep(0.45, 0.62, wash2 + 0.25*slope*4.0 + 0.0005*hc);
+  vec3 tree = mix(uLeaf, vec3(0.10, 0.20, 0.12), pine);
+  float inGrey = step(uGrey.x, uv.x)*step(uv.x, uGrey.z)*step(uGrey.y, uv.y)*step(uv.y, uGrey.w);
+  tree = mix(tree, mix(vec3(0.19, 0.26, 0.20), vec3(0.42, 0.16, 0.12), smoothstep(0.78, 0.95, fine)), inGrey*0.45);
+  tree *= 0.72 + 0.5*mix(0.6, smoothstep(0.0, 0.5, can.b), detail);
+  col = mix(col, tree, forest);
+  // marsh: olive reeds and black pools
+  vec3 reed = vec3(0.34, 0.37, 0.20)*(0.85 + 0.3*brush);
+  reed = mix(reed, vec3(0.10, 0.17, 0.16), smoothstep(0.62, 0.72, fine*0.7 + wash2*0.3)*0.6);
+  col = mix(col, reed, marsh);
+  col = mix(col, vec3(0.80, 0.72, 0.53)*(0.9 + 0.2*fine), sand);
+  vec3 barC = mix(vec3(0.70, 0.42, 0.20), vec3(0.85, 0.60, 0.33), smoothstep(0.3, 0.7, fract(hc*0.012 + wash*0.6)));
+  col = mix(col, barC*(0.9 + 0.15*brush), barren);
+  col = mix(col, vec3(0.55, 0.55, 0.45)*(0.88 + 0.24*wash2), tundra);
+  // black basalt and obsidian, weathered flows going brown-grey, red scoria round the vents
+  vec3 basalt = mix(vec3(0.075, 0.07, 0.072), vec3(0.20, 0.18, 0.165), smoothstep(0.3, 0.85, wash2*0.6 + fine*0.4));
+  basalt = mix(basalt, vec3(0.34, 0.13, 0.07), smoothstep(0.25, 0.9, glow*2.0)*0.6);
+  col = mix(col, basalt*(0.85 + 0.3*brush), volc);
+  // bare rock on steep ground and high peaks, banded like painted strata
+  vec3 rockC = mix(vec3(0.40, 0.37, 0.35), vec3(0.52, 0.47, 0.41), 0.5 + 0.5*sin(hc*0.025 + wash*9.0));
+  rockC = mix(rockC, basalt*1.3, volc);
+  float rk = clamp(rock + smoothstep(0.42, 0.62, slope*1.6 + 0.2*brush), 0.0, 1.0);
+  col = mix(col, rockC*(0.85 + 0.3*brush), rk);
+  // towns: a warm jumble of roofs
+  vec3 roofs = mix(vec3(0.47, 0.30, 0.24), vec3(0.58, 0.56, 0.52), step(0.55, fine));
+  col = mix(col, roofs*(0.8 + 0.4*can.r), urban*0.9);
+  // snow and ice: the snow line moves with the season; the Pale has its own winter
+  float snowN = wash*420.0 + brush*160.0;
+  float warm = clamp(volc + barren + smoothstep(0.74, 0.80, uv.y), 0.0, 1.0);   // the Ashward and the Barrens rarely see snow
+  float snowLine = uSnowLine + 2200.0*warm;
+  float snow = smoothstep(snowLine - 140.0, snowLine + 160.0, hc + snowN - 200.0) * (1.0 - smoothstep(0.55, 0.85, slope*1.7));
+  snow = max(snow, tundra*uPaleSnow*smoothstep(0.2, 0.5, wash*0.6 + uPaleSnow*0.6));
+  snow = max(snow, 0.75*uLowSnow*smoothstep(0.62 - uLowSnow*0.45, 0.9 - uLowSnow*0.45, wash2*0.55 + wash*0.3 + fine*0.15)*(1.0 - marsh)*(1.0 - warm)*step(4.0, hc));
+  snow = max(snow, ice);
+  col = mix(col, mix(vec3(0.80, 0.84, 0.90), vec3(0.88, 0.90, 0.93), fine), clamp(snow, 0.0, 1.0)*(1.0 - glow));
+  // the ash season: the rain brings the volcanoes' ash down over the Ashward like a grey snow
+  float ashfall = uAsh*smoothstep(0.76, 0.81, uv.y)*(1.0 - glow)*smoothstep(0.3, 0.55, fine*0.4 + wash2*0.3 + 0.3*uAsh)*smoothstep(0.16, 0.04, slope);   // it settles on the gentle ground; steep gully walls stay black
+  col = mix(col, vec3(0.42, 0.41, 0.40)*(0.85 + 0.3*fine), ashfall*0.8);
+
+  col *= 0.9 + 0.2*brush;   // brushwork over everything
+  // light: cast shadows from the hills, darker hollows and brighter ridges
+  float sh = sunShadow(uv, max(hc, 0.0)*uUnit);
+  float ao = clamp(1.0 - lap*0.9, 0.55, 1.15);
+  vec3 c = paint(col, n, sh, ao);
+  c *= 1.0 + clamp(-lap, 0.0, 0.6)*0.25*smoothstep(-0.05, 0.3, uSunDir.y);
+
+  // rivers (wider in the spring floods)
+  float rv = smoothstep(0.45 - uFlood*0.3, 0.7 - uFlood*0.3, river)*(1.0 - 0.9*clamp(snow, 0.0, 1.0));
+  float frozen = smoothstep(800.0, 300.0, uSnowLine)*0.6;
+  vec3 rcol = mix(seaColour(2.5, vW, 0.4, 0.0), vec3(0.85, 0.9, 0.95)*mix(uAmbSky, uSunCol, 0.5), frozen);
+  c = mix(c, rcol, rv);
+
+  // the sea, with a beach of shallow water over the sand
+  float cw = fwidth(hc)*0.8 + 0.4;
+  float wet = 1.0 - smoothstep(-cw, cw*0.5, hc);
+  if (wet > 0.0) {
+    float d = max(-hc, 0.0);
+    vec3 sc = seaColour(d, vW, 1.0, 1.0);
+    vec3 bed = paint(mix(vec3(0.62, 0.55, 0.42), col, 0.3), vec3(0.0, 1.0, 0.0), sh, 1.0);
+    sc = mix(sc, bed, smoothstep(9.0, 0.0, d)*0.45);
+    // the Rime Freeze: pack ice spreads out from the north shore
+    float iceEdge = uPackIce*0.11 - uv.y + (wash - 0.5)*0.035;
+    float pack = smoothstep(0.0, 0.012, iceEdge);
+    vec4 floe = texture2D(uCells, vW.xz*0.25);
+    vec3 iceC = paint(vec3(0.80, 0.87, 0.93)*(0.9 + 0.1*fine), vec3(0.0, 1.0, 0.0), sh, 1.0);
+    iceC = mix(iceC, sc, smoothstep(0.05, 0.0, floe.g)*smoothstep(0.03, 0.0, iceEdge - 0.01));
+    sc = mix(sc, iceC, pack);
+    c = mix(c, sc, wet);
+  }
+  // lava and hot ground glow, brighter at night; town lights after dark
+  float flick = 0.8 + 0.2*sin(uTime*5.0 + vW.x*1.7)*sin(uTime*2.3 + vW.z*1.3);
+  c += vec3(1.0, 0.33, 0.06)*glow*uLava*flick*(0.7 + 1.2*(0.6 + 0.4*brush));
+  float lamp = urban*smoothstep(0.62, 0.8, can.r*0.7 + fine*0.5)*uLights;
+  c += vec3(1.0, 0.70, 0.35)*lamp*1.4;
+  gl_FragColor = vec4(shoulder(haze(c, vW)), 1.0);
+  if (uDebug > 0.5) gl_FragColor = vec4(uDebug > 1.5 ? vec3(hc/3000.0) : n*0.5 + 0.5, 1.0);
+}`;
+
+const oceanVS = `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`;
+const oceanFS = `uniform float uPackIce; varying vec3 vW;
+${'$'}{SKY}
+${'$'}{WATER}
+void main(){
+  vec2 uv = vW.xz/${S.toFixed(1)} + 0.5;
+  vec3 c = seaColour(2400.0, vW, 1.0, 0.0);
+  float wash = texture2D(uNoise, uv*5.0).r;
+  float pack = smoothstep(0.0, 0.012, uPackIce*0.11 - uv.y + (wash - 0.5)*0.035);
+  c = mix(c, paint(vec3(0.78, 0.85, 0.92), vec3(0.0, 1.0, 0.0), 1.0, 1.0), pack);
+  gl_FragColor = vec4(shoulder(haze(c, vW)), 1.0);
+}`;
+
+const fill = (src) => src.split('${SKY}').join(SKY_GLSL).split('${WATER}').join(WATER_GLSL);
+
+/* ---------------------------------------------------------------- textures */
+function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+// tileable noise: R = soft washes, G = finer noise, B = brush streaks, A = ridged
+export function makeNoise(size = 256) {
+  const r = rng(17);
+  const grid = (p) => { const g = new Float32Array(p * p); for (let i = 0; i < g.length; i++) g[i] = r(); return g; };
+  const val = (g, p, x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
+    const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    const i0 = ((xi % p) + p) % p, j0 = ((yi % p) + p) % p, i1 = (i0 + 1) % p, j1 = (j0 + 1) % p;
+    const a = g[j0 * p + i0], b = g[j0 * p + i1], c = g[j1 * p + i0], d = g[j1 * p + i1];
+    return (a + (b - a) * sx) * (1 - sy) + (c + (d - c) * sx) * sy;
+  };
+  const oct = [4, 8, 16, 32, 64].map(p => ({ p, g: grid(p) }));
+  const oct2 = [16, 32, 64, 128].map(p => ({ p, g: grid(p) }));
+  const sx = [{ px: 8, py: 64 }, { px: 16, py: 128 }, { px: 32, py: 256 }].map(o => ({ ...o, g: grid(o.px * o.py) }));
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = x / size, v = y / size;
+    let a = 0, w = 0.5, t = 0; for (const o of oct) { a += w * val(o.g, o.p, u * o.p, v * o.p); t += w; w *= 0.5; } a /= t;
+    let b = 0; w = 0.5; t = 0; for (const o of oct2) { b += w * val(o.g, o.p, u * o.p, v * o.p); t += w; w *= 0.55; } b /= t;
+    let c = 0; w = 0.6; t = 0;
+    for (const o of sx) {   // long strokes: stretched noise on a px × py lattice
+      const gx = u * o.px, gy = v * o.py, xi = Math.floor(gx), yi = Math.floor(gy), fx = gx - xi, fy = gy - yi;
+      const at = (i, j) => o.g[(((j % o.py) + o.py) % o.py) * o.px + ((i % o.px) + o.px) % o.px];
+      const ssx = fx * fx * (3 - 2 * fx), ssy = fy * fy * (3 - 2 * fy);
+      const vv = (at(xi, yi) * (1 - ssx) + at(xi + 1, yi) * ssx) * (1 - ssy) + (at(xi, yi + 1) * (1 - ssx) + at(xi + 1, yi + 1) * ssx) * ssy;
+      c += w * vv; t += w; w *= 0.5;
+    }
+    c /= t;
+    let d = 0; w = 0.5; t = 0; for (const o of oct2) { d += w * (1 - Math.abs(val(o.g, o.p, u * o.p + 7.3, v * o.p) * 2 - 1)); t += w; w *= 0.5; } d /= t;
+    const i = (y * size + x) * 4;
+    const st = (q) => Math.max(0, Math.min(255, Math.round(q * 255)));
+    data[i] = st((a - 0.5) * 1.8 + 0.5); data[i + 1] = st((b - 0.5) * 1.8 + 0.5); data[i + 2] = st((c - 0.5) * 2.0 + 0.5); data[i + 3] = st(d);
+  }
+  return tex(data, size, 4, true);
+}
+// tileable cells: R = each cell's own random value, G = distance to the cell's edge, B = distance to its centre
+export function makeCells(size = 256, P = 16) {
+  const r = rng(91), pts = [];
+  for (let j = 0; j < P; j++) for (let i = 0; i < P; i++) pts.push([(i + 0.15 + 0.7 * r()) / P, (j + 0.15 + 0.7 * r()) / P, r()]);
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = (x + 0.5) / size, v = (y + 0.5) / size, ci = Math.floor(u * P), cj = Math.floor(v * P);
+    let f1 = 9, f2 = 9, id = 0;
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      const ii = (ci + di + P) % P, jj = (cj + dj + P) % P, p = pts[jj * P + ii];
+      const px = p[0] + (ci + di < 0 ? -1 : ci + di >= P ? 1 : 0), py = p[1] + (cj + dj < 0 ? -1 : cj + dj >= P ? 1 : 0);
+      const dd = Math.hypot(px - u, py - v) * P;
+      if (dd < f1) { f2 = f1; f1 = dd; id = p[2]; } else if (dd < f2) f2 = dd;
+    }
+    const i = (y * size + x) * 4;
+    data[i] = Math.round(id * 255); data[i + 1] = Math.min(255, Math.round((f2 - f1) * 0.5 * 255)); data[i + 2] = Math.min(255, Math.round(f1 * 255)); data[i + 3] = 255;
+  }
+  const t = tex(data, size, 4, true); t.minFilter = THREE.LinearMipmapLinearFilter; return t;
+}
+function tex(data, n, ch, repeat, type) {
+  const t = new THREE.DataTexture(data, n, n, ch === 4 ? THREE.RGBAFormat : THREE.RedFormat, type || THREE.UnsignedByteType);
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
+  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; else t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  t.anisotropy = 4; t.needsUpdate = true;
+  return t;
+}
+// heights as a half-float texture, with its own mip chain (half floats can't make their own mips everywhere)
+function heightTex(h, n) {
+  const toH = THREE.DataUtils.toHalfFloat, levels = [];
+  let cur = h, size = n;
+  for (;;) {
+    const d = new Uint16Array(size * size); for (let i = 0; i < d.length; i++) d[i] = toH(cur[i]);
+    levels.push({ data: d, width: size, height: size });
+    if (size === 1) break;
+    const s2 = size >> 1, nx = new Float32Array(s2 * s2);
+    for (let y = 0; y < s2; y++) for (let x = 0; x < s2; x++) { const i = 2 * y * size + 2 * x; nx[y * s2 + x] = (cur[i] + cur[i + 1] + cur[i + size] + cur[i + size + 1]) * 0.25; }
+    cur = nx; size = s2;
+  }
+  const t = new THREE.DataTexture(levels[0].data, n, n, THREE.RedFormat, THREE.HalfFloatType);
+  t.mipmaps = levels; t.generateMipmaps = false;
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapNearestFilter;
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true;
+  return t;
+}
+function maskTex(planes, sn, k) {
+  const d = new Uint8Array(sn * sn * 4);
+  for (let c = 0; c < 4; c++) { const p = planes[k * 4 + c]; for (let i = 0; i < sn * sn; i++) d[i * 4 + c] = p[i]; }
+  return tex(d, sn, 4, false);
+}
+
+/* ---------------------------------------------------------------- the tiles */
+function tileGeometry() {
+  const pos = [], idx = [], v = (x, y, skirt) => { pos.push(x / G, skirt, y / G); return pos.length / 3 - 1; };
+  const id = [];
+  for (let y = 0; y <= G; y++) for (let x = 0; x <= G; x++) id.push(v(x, y, 0));
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+    const a = id[y * (G + 1) + x], b = a + 1, c = a + G + 1, d = c + 1;
+    idx.push(a, c, b, b, c, d);
+  }
+  // skirts: a strip hanging down from each edge, hiding the cracks between tiles of different sizes
+  const edge = (pts) => { for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], [ax, ay] = a, [bx, by] = b;
+    const ta = id[ay * (G + 1) + ax], tb = id[by * (G + 1) + bx], sa = v(ax, ay, 1), sb = v(bx, by, 1); idx.push(ta, sa, tb, tb, sa, sb, ta, tb, sa, tb, sb, sa); } };
+  const line = (f) => { const p = []; for (let i = 0; i <= G; i++) p.push(f(i)); return p; };
+  edge(line(i => [i, 0])); edge(line(i => [i, G])); edge(line(i => [0, i])); edge(line(i => [G, i]));
+  const g = new THREE.InstancedBufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  return g;
+}
+
+export function makeLand(renderer, land, meta, U) {
+  const noise = makeNoise(), cells = makeCells();
+  const uni = Object.assign({
+    uH: { value: null }, uM1: { value: null }, uM2: { value: null }, uM3: { value: null }, uNoise: { value: noise }, uCells: { value: cells },
+    uTexel: { value: new THREE.Vector2() }, uUnit: { value: UNIT }, uS: { value: S },
+    uGrass: { value: new THREE.Color() }, uLeaf: { value: new THREE.Color() },
+    uField0: { value: new THREE.Color() }, uField1: { value: new THREE.Color() }, uField2: { value: new THREE.Color() },
+    uSnowLine: { value: 3000 }, uAsh: { value: 0 }, uLowSnow: { value: 0 }, uPaleSnow: { value: 0 }, uFlood: { value: 0 }, uPackIce: { value: 0 }, uFields: { value: 2 },
+    uLava: { value: 1 }, uLights: { value: 0 }, uDebug: { value: 0 }, uGrey: { value: new THREE.Vector4(...(meta.greyroot || [0, 0, 0, 0])) },
+  }, U);
+  const mat = new THREE.ShaderMaterial({ vertexShader: landVS, fragmentShader: fill(landFS), uniforms: uni });
+  const geo = tileGeometry();
+  const MAXT = 900, tiles = new Float32Array(MAXT * 3);
+  const tileAttr = new THREE.InstancedBufferAttribute(tiles, 3); tileAttr.setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('aTile', tileAttr); geo.instanceCount = 0;
+  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false;
+
+  // the endless sea all round, out to the haze (a square ring, so it never overlaps the map)
+  const R = 60000, a = -S / 2, b = S / 2;
+  const og = new THREE.BufferGeometry();
+  const P = [[-R, -R], [R, -R], [R, R], [-R, R], [a, a], [b, a], [b, b], [a, b]];
+  og.setAttribute('position', new THREE.Float32BufferAttribute(P.flatMap(([x, z]) => [x, 0, z]), 3));
+  og.setIndex([0, 4, 1, 1, 4, 5, 1, 5, 2, 2, 5, 6, 2, 6, 3, 3, 6, 7, 3, 7, 0, 0, 7, 4]);
+  const ocean = new THREE.Mesh(og, new THREE.ShaderMaterial({ vertexShader: oceanVS, fragmentShader: fill(oceanFS), uniforms: uni }));
+  ocean.frustumCulled = false;
+
+  let L = null, mm = null;   // current data and its min/max pyramid
+  function setData(d) {
+    const old = [uni.uH.value, uni.uM1.value, uni.uM2.value, uni.uM3.value];
+    L = d;
+    uni.uH.value = heightTex(d.h, d.n); uni.uTexel.value.set(1 / d.n, 1 / d.n);
+    uni.uM1.value = maskTex(d.planes, d.sn, 0); uni.uM2.value = maskTex(d.planes, d.sn, 1); uni.uM3.value = maskTex(d.planes, d.sn, 2);
+    old.forEach(t => t && t.dispose());
+    // min/max height (as world y) of every tile at every level
+    mm = [];
+    const cells = 1 << LMAX, px = d.n / cells, lo = new Float32Array(cells * cells), hi = new Float32Array(cells * cells);
+    for (let j = 0; j < cells; j++) for (let i = 0; i < cells; i++) {
+      let mn = 1e9, mx = -1e9;
+      const x0 = Math.max(0, Math.floor(i * px) - 1), x1 = Math.min(d.n - 1, Math.ceil((i + 1) * px) + 1), y0 = Math.max(0, Math.floor(j * px) - 1), y1 = Math.min(d.n - 1, Math.ceil((j + 1) * px) + 1);
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const v = Math.max(0, d.h[y * d.n + x]) * UNIT; if (v < mn) mn = v; if (v > mx) mx = v; }
+      lo[j * cells + i] = mn; hi[j * cells + i] = mx;
+    }
+    mm[LMAX] = { lo, hi };
+    for (let l = LMAX - 1; l >= 0; l--) {
+      const c = 1 << l, f = mm[l + 1], lo2 = new Float32Array(c * c), hi2 = new Float32Array(c * c), c2 = c * 2;
+      for (let j = 0; j < c; j++) for (let i = 0; i < c; i++) {
+        const k = [(2 * j) * c2 + 2 * i, (2 * j) * c2 + 2 * i + 1, (2 * j + 1) * c2 + 2 * i, (2 * j + 1) * c2 + 2 * i + 1];
+        lo2[j * c + i] = Math.min(...k.map(q => f.lo[q])); hi2[j * c + i] = Math.max(...k.map(q => f.hi[q]));
+      }
+      mm[l] = { lo: lo2, hi: hi2 };
+    }
+  }
+  setData(land);
+
+  const box = new THREE.Box3(), frustum = new THREE.Frustum(), pm = new THREE.Matrix4();
+  let count = 0;
+  function visit(l, i, j, cam) {
+    const c = 1 << l, size = 1 / c, k = j * c + i;
+    const x0 = (i * size - 0.5) * S, z0 = (j * size - 0.5) * S, w = size * S;
+    box.min.set(x0, mm[l].lo[k] - w * 0.03, z0); box.max.set(x0 + w, mm[l].hi[k] + 0.01, z0 + w);
+    if (!frustum.intersectsBox(box)) return;
+    if (l < LMAX && box.distanceToPoint(cam) < SPLIT * w) {
+      visit(l + 1, 2 * i, 2 * j, cam); visit(l + 1, 2 * i + 1, 2 * j, cam); visit(l + 1, 2 * i, 2 * j + 1, cam); visit(l + 1, 2 * i + 1, 2 * j + 1, cam);
+      return;
+    }
+    if (count >= MAXT) return;
+    tiles[count * 3] = i * size; tiles[count * 3 + 1] = j * size; tiles[count * 3 + 2] = size; count++;
+  }
+  function update(camera) {
+    pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pm);
+    count = 0; visit(0, 0, 0, camera.position);
+    geo.instanceCount = count; tileAttr.addUpdateRange(0, count * 3); tileAttr.needsUpdate = true;
+    return count;
+  }
+
+  // height in metres, and the ground's world y, anywhere on the map
+  const heightAt = (x, y) => L.at(x, y);
+  const groundY = (x, y) => Math.max(0, L.at(x, y)) * UNIT;
+  // where a ray first meets the ground or sea (for tapping the map)
+  function hit(ray) {
+    const o = ray.origin, dvec = ray.direction;
+    let t = 0, prev = null;
+    const above = (t) => { const p = o.clone().addScaledVector(dvec, t); return p.y - groundY(p.x / S + 0.5, p.z / S + 0.5); };
+    const far = 20000, step0 = Math.max(0.2, o.y * 0.01);
+    let st = step0, a0 = above(0);
+    if (a0 < 0) return null;
+    while (t < far) {
+      const t2 = t + st, a2 = above(t2);
+      if (a2 <= 0) { let lo = t, hi = t2; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (above(m) > 0) lo = m; else hi = m; } return o.clone().addScaledVector(dvec, hi); }
+      t = t2; st = Math.max(step0, Math.min(a2 * 0.5, 40));
+      if (o.y + dvec.y * t < -1) break;
+    }
+    return null;
+  }
+
+  return { mesh, ocean, uniforms: uni, update, setData, heightAt, groundY, hit, get data() { return L; },
+    dispose() { [uni.uH.value, uni.uM1.value, uni.uM2.value, uni.uM3.value, noise, cells].forEach(t => t && t.dispose()); geo.dispose(); og.dispose(); mat.dispose(); ocean.material.dispose(); } };
+}
+
+/* ---------------------------------------------------------------- the season's colours */
+const mixc = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+export function seasonColours(s) {
+  const greenGrass = [0.40, 0.52, 0.22], dryGrass = [0.56, 0.52, 0.28], winterGrass = [0.45, 0.42, 0.32];
+  let grass = mixc(winterGrass, greenGrass, Math.min(1, s.leaf * 1.2));
+  grass = mixc(grass, dryGrass, s.autumn * 0.7);
+  const fresh = [0.20, 0.38, 0.14], gold = [0.72, 0.45, 0.12], red = [0.62, 0.22, 0.10], bare = [0.33, 0.27, 0.23];
+  let leaf = mixc(bare, fresh, s.leaf);
+  leaf = mixc(leaf, mixc(gold, red, 0.4), s.autumn * Math.min(1, s.leaf * 2 + 0.2));
+  // fields: bare earth → sprouts → green → gold → stubble → bare
+  const soil = [0.40, 0.31, 0.22], sprout = [0.45, 0.55, 0.25], green = [0.36, 0.53, 0.20], ripe = [0.80, 0.66, 0.30], stub = [0.62, 0.52, 0.34];
+  const st = [soil, sprout, green, ripe, stub, soil], f = s.fields, k = Math.floor(f), t = f - k;
+  const at = (q) => { const kk = Math.floor(q) % 5; return mixc(st[kk], st[kk + 1], q - Math.floor(q)); };
+  const f0 = at(f), f1 = at((f + 0.45) % 5), f2 = mixc(at((f + 4.6) % 5), soil, 0.25);
+  return { grass, leaf, f0, f1, f2, _k: k + t };
+}

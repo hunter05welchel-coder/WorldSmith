@@ -48,8 +48,8 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Picture:** images/ashhounds.jpg
 
 ### Barrens Basilisks `[CANON]`
-- **Type:** Dragon — a wingless, six-legged venom dragon (our stories' basilisk, whose look turns you to stone — but here it's the venom, and it's slow). Wild; can't be domesticated or ridden, though yoke can bind one — Teshka the Unbent has [[08 > Grask]].
-- **Appearance and size:** Low, broad lizards three metres long, ochre and rust like the badlands, with a crown of horn and eyes ringed in bright yellow. They have six legs, a change of Brood's no other dragon carries.
+- **Type:** Dragon — a wingless, eight-legged venom dragon (our stories' basilisk, whose look turns you to stone — but here it's the venom, and it's slow). Wild; can't be domesticated or ridden, though yoke can bind one — Teshka the Unbent has [[08 > Grask]].
+- **Appearance and size:** Low, broad lizards three metres long, ochre and rust like the badlands, with a crown of horn and eyes ringed in bright yellow. They have eight legs, four to a side — a change of Brood's no other dragon carries.
 - **Habitat:** The Warm Barrens [[03 > The Warm Barrens]]
 - **Numbers and range:** About two thousand, spread thin through the badlands, thickest around the edges of the Hot Wells.
 - **Diet and behavior:** Lizards, carrion, and the Hollowborn's goats. Ambush hunters: they wait in the warm cracks for days.

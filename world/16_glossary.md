@@ -37,7 +37,7 @@
 ## B
 - **Bad Years** — region/feature — — — 03 — _also heard as: —_
 - **The Bare Crown** — item/material — Relic — a crown, counted among weapons — 11 — _also heard as: —_
-- **Barrens Basilisks** — creature/plant — Dragon — a wingless, six-legged venom dragon (our stories' basilisk, whose look turns you to stone — but… — 09 — _also heard as: —_
+- **Barrens Basilisks** — creature/plant — Dragon — a wingless, eight-legged venom dragon (our stories' basilisk, whose look turns you to stone — but… — 09 — _also heard as: —_
 - **The Barrens Cloudbursts** — region/feature — — — 03 — _also heard as: —_
 - **The Barrens Track** — region/feature — Trail — 03 — _also heard as: —_
 - **Being** — concept — the in-world word for the gods Hunter calls the Ancients — 08 — _also heard as: —_

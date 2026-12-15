@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 09 | Hunter: Barrens basilisks have eight legs, four to a side (was six). |
 | 2026-12-15 | 08, 09, 11, 07, 04 | Hunter: the yoked beasts get names and full entries (Q25). New in 08 > Named Beasts: Tallow (King Aldric's Sink Crawler), Grask (Teshka the Unbent's Barrens Basilisk — Hunter wanted a ruler to hold one; Claude chose Teshka), Hogt'eg and Kida (the war-queens' ashhounds). New war-queens Drusa Tidebreaker (fleet) and Orra Cinderhand (slopes); the Concord still names war-queens in war. Filled in: every king of Varrow yokes a crawler at his crowning; a yoked beast starves by its master's body when the master dies; Varrow's yoke vault holds two doses; three Varric spies stiffened in the Glassworks yard. Barrens Basilisks' Type now says yoke can bind one. |
 | 2026-12-15 | 09 | Hunter: creatures, dragons, domesticated animals and mounts, plants, and fungi are all one section, Creatures, Flora, and Fauna, under one template. Each Type says whether it can be domesticated or ridden. A Dragons entry gathers the family. |
 | 2026-12-15 | 01, 09, 11, 08, 03 | Hunter: nothing from our world comes over unchanged; creatures use real biology plus Marrow's magic under the same laws; named creatures are characters (new 08 section, Named Beasts); dragons of every kind, unique to Marrow; big dragons fly by eating floatstone as young ones, kept lifting by their own heat. New: floatstone (11) — a natural rock that rises while hot, drifting up from the Ashward's vents (Hunter). Eleven dragon kinds (09): ashdrakes, cliff wyverns, stormdrakes, Barrens basilisks, cherry drakes, sootwings, mirewyrms, deepwyrms, icewyrms, dark drakes, Sink hydras — Brood's oldest work. |
@@ -102,6 +103,7 @@ _Claude's proposals that aren't canon yet._
 
 ## Retired Canon
 _Anything replaced or removed, kept for history._
+- 2026-12-15 — **Barrens basilisks' legs**: "They have six legs." Replaced (Hunter): eight legs, four to a side.
 - 2026-12-15 — **Speeding time up**: "He can speed time up, but never pause it or turn it back; he can always return to normal speed." Replaced (Hunter): there's no speed-up; skipping ahead a month or a year is the only way to move faster.
 - 2026-12-15 — **The Stillness and time speed**: "Hunter starts time once, and it never stops or speeds up: one real hour is one Marrow day." Replaced (Hunter): real time, only while he watches; he can speed it up but never pause or turn it back.
 - 2026-12-14 — **Relics**: "Hunter designs every relic himself … There are seven." Replaced (Hunter): the seven he designed exist as the world begins, and once time runs the beings can make new ones.

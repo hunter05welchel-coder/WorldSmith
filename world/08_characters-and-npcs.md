@@ -860,7 +860,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Allies:** Luxna, which loves its endless distances.
 - **Enemies:** Maw. Tether, which pulls people close.
 - **Backstory:** During the Creation, Reach made room for things to exist.
-- **Secrets:** The stars are so far apart because Reach pushed them away to protect them from Maw.
+- **Secrets:** The stars are so far apart because Reach pushed them away to protect them from Maw. It also keeps the Western Deep stretched so no ship can cross it, holding the known lands apart from whatever lies beyond — and whatever lies beyond apart from them [[03 > The Western Deep]].
 - **Current situation:** Still stretching. The world grows a little farther apart every year — just as the real universe is expanding.
 - **What moves it to act:** Distances being crossed; things pulled too close together, like tethers; Maw gaining ground.
 - **How it can change the world:** Stretch distances: make a road longer than it should be, push things apart, raise the long toll on casting at a distance, strain a tether.

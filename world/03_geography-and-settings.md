@@ -204,8 +204,8 @@ _Entry template:_
 ### The Western Deep `[CANON]`
 - **Type:** Ocean
 - **Where:** West of the Drownlands
-- **Details:** Open ocean no ship has crossed. Ships that sailed west came back starving after months of empty water, or didn't come back.
-- **Significance:** The edge of the known world.
+- **Details:** Open ocean no ship has crossed. Ships that sailed west came back starving after months of empty water, or didn't come back. It never ends: Reach keeps it stretched, so however far a ship sails, the far shore stays exactly as far away as when it set out (Hunter, 2026-12-15) [[08 > Reach]]. The swells, the sky, and the empty horizon never change. Sailors say the west has no far shore; no one knows why.
+- **Significance:** The edge of the known world, for as long as Reach holds it.
 
 ### The Rimewater `[CANON]`
 - **Type:** Frozen sea

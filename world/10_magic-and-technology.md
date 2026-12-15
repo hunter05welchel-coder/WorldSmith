@@ -223,8 +223,8 @@ _In-world, people call it a being's gift or touch, never "of the Ancients."_
 - **Known practitioners:** Sable Wren, chosen by Luxna [[08 > Sable Wren]]
 - **Connected entries:** [[06 > Worship of the Ancients]]
 
-## Magic in Numbers
-_The figures the living world runs on. Energy is counted in **meals**: one meal is the energy of one good meal, about 800 food calories. A spell needs a set amount of energy; the caster pays that amount divided by their skill, because the unskilled waste most of what they draw._
+## The Measure of Magic
+_How much magic can do and what it costs, as it truly is. Casters count the cost in **meals** — the energy in one good meal, about 800 food calories. The Ledger School has measured some of this and argues over the rest [[07 > Lantern College]]. Every spell needs a set amount of energy, and the caster pays that amount divided by their skill, because the unskilled waste most of what they draw._
 
 ### Who Casts `[CANON]`
 - **Never cast:** about 19 people in 20.
@@ -250,21 +250,21 @@ _The figures the living world runs on. Energy is counted in **meals**: one meal 
 
 ### What Common Casts Cost `[CANON]`
 _Energy the spell needs. A raw caster pays about 20 times this, a trained one 5 times, a skilled one twice, a master a little over it._
-- **Heave:** lighting a candle or a pipe, a crumb (a fiftieth of a meal). Lifting a grown man for a moment, a crumb. Throwing a stone hard enough to kill, a twentieth of a meal — and the caster takes the same kick. Boiling a pot of water, half a meal. Coldcall on a body, about a third of a meal to move two meals' worth of heat into the air [[10 > Coldcall]]. Recoil, not energy, is what limits Heave: throwing a stone as fast as a firelock ball kicks the caster like a firelock, and throwing a cannonball would break them.
+- **Heave:** lighting a candle or a pipe, a crumb (a fiftieth of a meal). Lifting a grown man for a moment, a crumb. Throwing a stone hard enough to kill, a twentieth of a meal — and the caster takes the same kick. Boiling a pot of water, half a meal. Coldcall on a body, about a third of a meal to move two meals' worth of heat into the air [[10 > Coldcall]]. Distance adds the long toll: a cast at ten paces costs about twice one at arm's length. Recoil, not energy, is what limits Heave: throwing a stone as fast as a firelock ball kicks the caster like a firelock, and throwing a cannonball would break them.
 - **Quicken:** closing a deep cut, half a meal, and the patient loses about 2 meals of their own stores and ages about a week. Mending a broken bone, 2 meals; the patient loses a week of weight and ages about three months. Healing the Greywater Fever, 4 meals; the patient loses a season of weight and ages about a year [[19 > The Ward Ledger of Saltmere]].
-- **Tithe:** moving a day's pain, a tenth of a meal; moving a wound, a quarter. The tither feels it for an instant either way.
-- **Tether:** making one, half a meal per person; holding it costs nothing. A trained caster can hold two or three others; a gifted one about eight [[08 > Princess Maren Varrow]].
+- **Tithe:** moving a day's pain, a tenth of a meal; moving a wound, a quarter — less when the tither is hurting. The tither feels it for an instant either way.
+- **Tether:** it costs no energy at all — it runs on the bond itself, and it only takes if the trust or love is real. Holding it costs nothing. A trained caster can hold two or three others; a gifted one about eight [[08 > Princess Maren Varrow]].
 - **Mirage:** hiding from one careless watcher for a minute, a twentieth of a meal. Fooling a crowd for an hour, about 5 meals and a week of faces in the walls. A strong will costs about twice as much to fool as a weak one.
 - **Temper:** see Stillglass and Engines in Numbers.
 - **Hazard:** bending a 1-in-10 chance is cheap — a tenth of a meal — and comes back as a bad day. A 1-in-100 bend comes back as an injury; a 1-in-1,000 bend comes back as a death, often of someone standing near. The debt comes due within about a season.
 - **Wither:** cheap, because breaking things down gives energy back — rotting a door through costs a crumb. Each great withering ages the caster about a week.
-- **Pall:** raising a husk takes about 1 meal, drawn from the warm body itself. Keeping it moving costs the raiser about a quarter of a meal a day. Husks last days to weeks [[09 > Husks]].
+- **Pall:** raising a husk takes about 1 meal, drawn from the warm body itself. A husk runs on what's left in its own body; when that's spent, it draws on its raiser, about a quarter of a meal a day. Husks last days to weeks as they rot [[09 > Husks]].
 - **Vigil:** the trance cuts the body's needs to about a tenth. Each deep glimpse costs a memory [[08 > The Eldest Still]].
 
 ### Stillglass and Engines in Numbers `[CANON]`
 - **A fist of charged stillglass** holds about 6 meals. Cracked, it releases all of it at once — enough to kill everyone in a room [[11 > Stillglass]].
 - **How tempering fades:** stillglass loses about a tenth of its charge a month, metal about a tenth a week, wood about a tenth a day.
-- **Charging:** a skilled Temper caster drawing from a furnace fills about 4 fists a day; a master about 20. Charging houses are the engine age's real bottleneck.
+- **Charging:** a skilled Temper caster, pouring a furnace's heat through their own body into the crystal, fills about 4 fists a day; a master about 20. Charging houses are the engine age's real bottleneck.
 - **A mill-sized Thace engine** works as hard as about fifty men and empties about a fist an hour. An engine ship empties about 25 fists an hour, which is why there are so few of them [[10 > The Thace Engine]].
 
 ### How Often Magic Kills `[CANON]`

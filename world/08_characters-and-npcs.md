@@ -688,7 +688,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being bel
 - **Worship:** Some people worship some of them [[06 > Worship of the Ancients]]
 - **Role in magic:** They made the ten powers, and they can grant free magic to mortals they notice — "one in a billion." [[10 > Magic from the Ancients]]
 - **What they leave behind:** Ichor, the leftover power of their making, and relics hidden in the lands [[10 > Magic]], [[11 > Relics of the Ancients]]
-- **Once time runs:** Each being can change the world through its own powers, in keeping with who it is — see How it can change the world under each one. Any being can grant free magic to a mortal it chooses, or make a new relic: one of a kind, made from its own nature, left wherever it likes [[11 > Relics of the Ancients]].
+- **Once time runs:** Each being can change the world through its own powers, in keeping with who it is — see How it can change the world under each one. Any being can grant free magic to a mortal it chooses, or make a new relic: one of a kind, made from its own nature, left wherever it likes [[11 > Relics of the Ancients]]. It can also quietly keep someone alive, or let them fall. To mortals it just looks like luck.
 
 ### Dread `[CANON]`
 - **Also known as:** Old Ache, the Held Scream; in folk stories, "the Wendigo"

@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '20'
       - name: Logic tests (run against the real world files)
-        run: node tests/world.test.js
+        run: node tests/world.test.js && node tests/lang.test.js && node tests/translate.test.js
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

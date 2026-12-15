@@ -62,7 +62,8 @@ input.t:focus,textarea.t:focus,select.t:focus{border-color:var(--blood)}
 .fab{position:fixed;right:18px;bottom:22px;width:56px;height:56px;border-radius:28px;background:var(--blood);color:#fff;border:0;font-size:30px;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:6}
 .dot{width:8px;height:8px;border-radius:4px;background:var(--ok);flex:none}.dot.busy{background:var(--gold)}.dot.off{background:#6c6158}.dot.err{background:var(--blood2)}
 .premise{font-family:Georgia,serif;color:#cfc5b8;font-size:15.5px;margin:6px 0 2px}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.tr .say{font-family:Georgia,serif;font-size:20px;line-height:1.35;margin:4px 0 6px;word-break:break-word}.tr .wbw{font-size:13px;color:var(--mute);line-height:1.6}.tr .wbw b{color:var(--bone);font-weight:500}.tr .nw{font-size:12.5px;color:var(--gold);margin-top:6px}
 .tools button{background:var(--card);border:1px solid var(--line);color:var(--bone);border-radius:12px;padding:10px 4px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .tools button b{font-size:19px;font-weight:normal}.tools button:active{background:var(--card2)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
@@ -109,6 +110,7 @@ body.fullmap main{padding:0;max-width:none}
 <main id="view"></main>
 <script src="world.js"></script>
 <script src="lang.js"></script>
+<script src="translate.js"></script>
 <script src="portrait.js"></script>
 <script>
 'use strict';
@@ -392,7 +394,8 @@ function vHome() {
   if (!S.docs.length) h += `<p class="muted">${S.token ? 'Loading the world…' : 'Nothing here yet.'}</p>`;
   else h += `<div class="tools">
     <button onclick="go('/s/')"><b>⚲</b>Filter</button><button onclick="go('/timeline')"><b>⌛</b>Timeline</button><button onclick="go('/web')"><b>✣</b>Who's tied</button>
-    <button onclick="go('/map')"><b>⌖</b>Map</button><button onclick="go('/book')"><b>❏</b>Book / PDF</button><button onclick="go('/newfile')"><b>＋</b>New category</button></div>`;
+    <button onclick="go('/map')"><b>⌖</b>Map</button><button onclick="go('/book')"><b>❏</b>Book / PDF</button><button onclick="go('/newfile')"><b>＋</b>New category</button>
+    <button onclick="go('/tr')"><b>⁂</b>Translate</button></div>`;
   h += '<div class="grid">' + files.map(d => `<a class="tile" href="#/f/${enc(d.path)}"><span class="n">${esc(d.num)}</span><span class="nm">${esc(d.title)}</span><span class="c">${World.entries(d).length || ''} ${World.entries(d).length ? 'entries' : ''}</span></a>`).join('') + '</div>';
   if (refs.length) h += '<h2>Reference</h2>' + refs.map(d => `<a class="row" href="#/f/${enc(d.path)}"><div class="b"><div class="nm">${esc(d.title)}</div></div></a>`).join('');
   h += `<p class="small muted" style="margin-top:20px">${S.lastSync ? 'Last synced ' + new Date(S.lastSync).toLocaleString() : ''}</p>`;
@@ -405,6 +408,7 @@ function vFile(path) {
   $('#title').textContent = d.title;
   const ref = d.path.includes('reference/'), fixedFile = ref || ['15', '16'].includes(d.num);
   let h = `<div class="crumb">${esc(d.num || 'Reference')}</div><h1>${esc(d.title)}</h1>` + (d.purpose ? `<p class="muted small">${inline(d.purpose)}</p>` : '');
+  if (d.num === '21') h += `<div class="banner gold"><div class="b"><b>Translator</b><br><span class="small muted">Type English and see it in every language, or read a line back.</span></div><button class="btn s" onclick="go('/tr')">Open</button></div>`;
   d.sections.forEach(sec => {
     if (/template/i.test(sec.title) && !sec.entries.length) return;   // template sections are what the Add form is built from
     const canAdd = !fixedFile && World.templatesFor(d, sec).length;
@@ -889,6 +893,78 @@ function ask(title, label, value, allowEmpty) {
 function sheet(html) { closeSheet(); const s = document.createElement('div'); s.className = 'sheet'; s.id = 'sheet'; s.innerHTML = `<div class="in">${html}</div>`; s.onclick = ev => { if (ev.target === s) closeSheet(); }; document.body.appendChild(s); }
 function closeSheet() { const s = $('#sheet'); if (s) s.remove(); }
 
+/* ---------- Translator: English into Marrow's languages, and back (file 21, lang.js, translate.js) ---------- */
+const TR = { text: 'I saw the ship at high water.', mode: 'en', honor: false, evid: 'auto', weIncl: true };
+let TRL = null, TRSRC = '';
+function trLangs() {
+  const d = S.docs.find(x => x.num === '21');
+  if (!d || !window.MarrowLang || !window.MarrowTranslate) return null;
+  const src = d.lines.join('\n');
+  if (src !== TRSRC) { TRL = MarrowLang.load(src); TRSRC = src; }
+  return TRL;
+}
+function vTranslate() {
+  $('#title').textContent = 'Translator';
+  const Ls = trLangs();
+  if (!Ls || !Object.keys(Ls).length) { $('#view').innerHTML = '<p class="muted">The languages haven\'t loaded yet. Sync, then try again.</p>'; return; }
+  const en = TR.mode === 'en', X = window.MarrowTranslate;
+  $('#view').innerHTML = `<div class="chips"><button class="tg ${en ? 'on' : ''}" data-m="en">English → Marrow</button><button class="tg ${en ? '' : 'on'}" data-m="back">Marrow → English</button></div>
+    <textarea class="t grow" id="trin" rows="2" placeholder="${en ? 'Type something in English…' : 'Paste a line in Tidespeak, Ashtongue, Deepcant or Spore-speech…'}">${esc(TR.text)}</textarea>
+    ${en ? `<div class="chips"><button class="tg ${TR.honor ? 'on' : ''}" id="tro-h">Ashtongue: speaking up to rank</button><button class="tg ${TR.weIncl ? 'on' : ''}" id="tro-w">Tidespeak: "we" includes the listener</button>
+      <select class="t" id="tro-e" style="width:auto;padding:5px 8px;font-size:12.5px">${[['auto', 'Deepcant: how you know it'], ['SEEN', 'I saw it'], ['HEARD', 'I heard it'], ['FELT', 'I felt it'], ['TOLD', 'I was told']].map(([v, l]) => `<option value="${v}" ${TR.evid === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>` : ''}
+    <div id="trout"></div>
+    <p class="small muted" style="margin-top:14px">${en ? 'Each line is built from the grammar and dictionary in the Languages file, so it translates back word for word. Words a language doesn\'t have yet are coined from its own sounds.' : 'The translator works out which language it is and reads it word by word.'}</p>`;
+  const show = () => {
+    const txt = TR.text.trim();
+    if (!txt) { $('#trout').innerHTML = ''; return; }
+    if (!en) {
+      const best = X.detect(txt, Ls);
+      const words = best.gloss.split(' ').filter(w => !/^[,.!?]$/.test(w));
+      $('#trout').innerHTML = `<div class="card tr"><div class="small muted">Reads as ${esc(best.L.name)}${best.unknown ? ` · ${best.unknown} word${best.unknown > 1 ? 's' : ''} it doesn't know` : ''}</div>
+        <div class="say">${esc(words.map(w => w.startsWith('?') ? w.slice(1) + ' (?)' : X.plain(w)).join(' · '))}</div></div>`;
+      return;
+    }
+    const opts = { honor: TR.honor, weIncl: TR.weIncl, evidential: TR.evid };
+    const fresh = {};
+    $('#trout').innerHTML = Object.values(Ls).map(L => {
+      let g, said, rows;
+      try { g = X.fromEnglish(txt, L, opts); said = L.render(g); rows = L.interlinear(g); }
+      catch (err) { return `<div class="card tr"><div class="small muted">${esc(L.name)}</div><div class="small">Couldn't read that sentence: ${esc(err.message)}</div></div>`; }
+      L.warnings.length = 0;
+      const nw = [...new Set(L.tokens(g).filter(t => t.key && (L.byKey[t.key] || []).some(e => e.coined)).map(t => t.key))].map(k => L.byKey[k].find(e => e.coined));
+      if (nw.length) fresh[L.id] = nw;
+      return `<div class="card tr"><div class="small muted">${esc(L.name)}${L.g.native ? ' · ' + esc(L.g.native) : ''}</div><div class="say">${esc(said)}</div>
+        <div class="wbw">${rows.map(r => `<b>${esc(r.form)}</b> ${esc(X.plain(r.gloss))}`).join(' · ')}</div>
+        ${nw.length ? `<div class="nw">New word${nw.length > 1 ? 's' : ''}: ${nw.map(e => esc(e.key.replace(/_/g, ' ')) + ' = ' + esc(e.form)).join(', ')}</div>` : ''}</div>`;
+    }).join('') + (Object.keys(fresh).length ? `<div class="bar"><button class="btn s" id="trkeep">Keep the new words</button></div>` : '');
+    if ($('#trkeep')) $('#trkeep').onclick = () => keepWords(fresh);
+  };
+  show();
+  $('#trin').oninput = e => { TR.text = e.target.value; show(); };
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { TR.mode = b.dataset.m; TR.text = ''; vTranslate(); });
+  if (en) {
+    $('#tro-h').onclick = () => { TR.honor = !TR.honor; $('#tro-h').classList.toggle('on', TR.honor); show(); };
+    $('#tro-w').onclick = () => { TR.weIncl = !TR.weIncl; $('#tro-w').classList.toggle('on', TR.weIncl); show(); };
+    $('#tro-e').onchange = e => { TR.evid = e.target.value; show(); };
+  }
+}
+// New words join each language's dictionary, under "New words".
+function keepWords(fresh) {
+  const d = S.docs.find(x => x.num === '21'); if (!d) return;
+  const g = newGroup(), POSW = { n: 'nouns', v: 'verbs', adj: 'describing words', adv: 'adverbs' };
+  let count = 0;
+  Object.keys(fresh).forEach(id => {
+    const L = TRL[id], ent = World.entries(d).find(e => e.name === L.name + ' Dictionary'); if (!ent) return;
+    const byPos = {};
+    fresh[id].forEach(e => { (byPos[e.pos] = byPos[e.pos] || []).push(e.key.replace(/_/g, ' ') + ' = ' + e.form); e.coined = false; count++; });
+    Object.keys(byPos).forEach(pos => {
+      const label = 'New words (' + (POSW[pos] || 'nouns') + ')', f = ent.fields.find(x => x.label === label);
+      change({ type: 'field', path: d.path, entry: ent.name, label, value: (f && f.value.trim() && f.value.trim() !== '—' ? f.value.trim() + ' · ' : '') + byPos[pos].join(' · ') }, `added new words to ${L.name}`, true, g);
+    });
+  });
+  render(); toast(count + ' new word' + (count > 1 ? 's' : '') + ' kept', 'Undo', undo);
+}
+
 function render() {
   unmountMap();
   const h = NAV.cur.replace(/^\//, '').split('/').map(dec);
@@ -908,6 +984,7 @@ function render() {
     case 'place': return vMap(h[1], h[2]);
     case 'book': return vBook();
     case 'newfile': return vNewFile();
+    case 'tr': return vTranslate();
     default: return vHome();
   }
 }

@@ -190,6 +190,7 @@
 
 ## O
 - **Oath-Law** — government — — — 13 — _also heard as: —_
+- **The Observer** — person/being — A being rumored to be older than all the others, and greater than all of them and their powers combined — 08 — _also heard as: —_
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
 - **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
 - **Oren Vass** — person/being — First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth… — 08 — _also heard as: —_

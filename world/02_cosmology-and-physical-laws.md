@@ -7,6 +7,7 @@
 - The world was created by the Ancients [[08 > The Ancients]], deities of unfathomable purpose.
 - They brought life into being using fusion and the elements. Kiln forged the elements; Merci brought life out of them.
 - The world was built inside Hush — the void the others filled.
+- Rumor holds that something older than every being, the Observer, decided the universe would exist at all. Nothing is known about it [[08 > The Observer]].
 - Event record: [[12 > The Creation]]
 
 ### The Ancients and Physics `[CANON]`

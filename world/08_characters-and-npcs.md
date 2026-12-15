@@ -676,7 +676,32 @@
 ## Gods, Spirits, and Beings of Power
 
 _**Naming:** "the Ancients" is Hunter's out-of-world label. In the world itself, no one calls them that — they are simply known as beings, each by its own name. `[CANON]`_
-_**Known to mortals:** only Dread, Merci, Luxna, and Vail. Every other being below exists, but mortals don't know its name. `[CANON]`_
+_**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, as a rumor. Every other being below exists, but mortals don't know its name. `[CANON]`_
+
+### The Observer `[CANON]`
+- **Also known as:** None known
+- **Role / title:** A being rumored to be older than all the others, and greater than all of them and their powers combined
+- **People / species:** A being, by the rumor. Out of world, it's Hunter.
+- **Age and birth date:** Believed to be older than every other being
+- **Appearance:** Unknown. The rumor says it is more dangerous and more beautiful than all the other beings together.
+- **Mortal depiction:** None. No one carves or paints what no one knows.
+- **Personality:** Unknown
+- **Voice / speech habits:** Unknown
+- **Home / where found:** Unknown
+- **Faction(s):** None known
+- **Skills and abilities:** Believed to know and see everything, and to be able to do anything and be anything. Its power is beyond what even the beings can fathom.
+- **Goals and motivations:** Unknown
+- **Fears and weaknesses:** Unknown
+- **Family and relationships:** Unknown
+- **Allies:** Unknown
+- **Enemies:** Unknown
+- **Backstory:** Believed to be what decided the universe would exist at all, before the beings made the world inside it [[02 > The Creation]].
+- **Secrets:** It's real, and it's Hunter. Marrow runs only while he watches; when he looks away, everything stops, and no one inside notices [[01 > Canon Rules]].
+- **Current situation:** Only a rumor. Nothing is really known about it.
+- **What moves it to act:** Unknown in the world. Out of world, Hunter's own choices.
+- **How it can change the world:** The rumor says anything. Out of world, Hunter starts time, watches, skips ahead, and adds expansions — new lands, seas, and beings — but never changes the present [[01 > Canon Rules]].
+- **Alive / dead / unknown:** Unknown
+- **Connected entries:** [[08 > The Ancients (group)]], [[02 > The Creation]], [[01 > Canon Rules]], [[14 > Rumors and Whispers]]
 
 ### The Ancients (group) `[CANON]`
 - **In-world name:** None. They are simply beings, or gods, known by their own names.

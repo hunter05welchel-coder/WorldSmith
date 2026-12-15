@@ -91,6 +91,7 @@ _Entry template:_
 ## Rumors and Whispers
 _What people believe, true or not._
 - There are more beings than four. (True.)
+- Something older than every being — the Observer — decided the universe would exist, sees everything, and can do anything. (True. Out of world, it's Hunter.)
 - A relic in the Sink can stop time. (False — strong leavings make clocks drift, which started it.)
 - Someone in Varrow has been carrying Vail's Tooth for twenty years. (Unknown.)
 - The faceless of the Fifth Seat have spoken with gods no temple knows. (True.)

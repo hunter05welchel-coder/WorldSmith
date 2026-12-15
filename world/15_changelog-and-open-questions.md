@@ -6,6 +6,8 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 01, 02, 08, 14 | Hunter: the Observer — a rumored being older than all the others, more dangerous and beautiful than all of them and their powers combined, unfathomable even to the beings, believed to have decided the universe exists, to know and see all, and to do or be anything. Nothing is really known about it. Out of world, it's Hunter. |
+| 2026-12-15 | 01 | Hunter: skips can also be a day or a week, as well as a month or a year. |
 | 2026-12-15 | 01 | Hunter: "Skipping is enough." There's no speed-up; time runs at normal speed and skipping ahead is the only way to move faster. The speed-up rule is retired. |
 | 2026-12-15 | 01 | Hunter: he can skip ahead a month or a year; when the skip is done the world freezes and shows a log of everything that happened, and closing the log carries on at normal speed. The world only freezes while he's away and while a skip's log is open. |
 | 2026-12-15 | 01 | Hunter: Marrow runs in real time (one real hour is one Marrow hour), only while he's watching — when he looks away, everything stops and no one inside notices. He can speed time up but never pause it or turn it back, and can always return to normal speed. Replaces one real hour per Marrow day. |
@@ -62,7 +64,7 @@ _Newest first. One line per update._
 _Gaps Claude has flagged. Answered questions move to the bottom with the answer._
 | # | Question | Related file / entry | Status |
 |---|----------|----------------------|--------|
-| — | No open questions right now. | — | — |
+| Q24 | Do the beings know the Observer is real, or is it only a rumor to them too? | 08 > The Observer | Open |
 
 ## Contradictions Flagged
 _Places where new info conflicts with existing canon. Hunter decides._

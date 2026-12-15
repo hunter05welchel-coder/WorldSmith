@@ -4,7 +4,7 @@
 
 ## Creation and Origin
 ### The Creation `[CANON]`
-- The world was created by the Ancients [[08 > The Ancients]], deities of unfathomable purpose.
+- The world was created by the Ancients [[08 > The Ancients]], deities of unfathomable purpose. The Observer made the beings themselves, Hush first (Hunter, 2026-12-15) [[08 > The Observer]].
 - They brought life into being using fusion and the elements. Kiln forged the elements; Merci brought life out of them.
 - The world was built inside Hush — the void the others filled.
 - Rumor holds that something older than every being, the Observer, decided the universe would exist at all. Nothing is known about it [[08 > The Observer]].

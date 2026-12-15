@@ -695,7 +695,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Family and relationships:** Unknown
 - **Allies:** Unknown
 - **Enemies:** Unknown
-- **Backstory:** Believed to be what decided the universe would exist at all, before the beings made the world inside it [[02 > The Creation]].
+- **Backstory:** Believed to be what decided the universe would exist at all, before the beings made the world inside it [[02 > The Creation]]. In truth it made the beings themselves, and Hush was the first it made (Hunter, 2026-12-15) [[08 > Hush]].
 - **Secrets:** It's real, and it's Hunter. Marrow runs only while he watches; when he looks away, everything stops, and no one inside notices [[01 > Canon Rules]].
 - **Current situation:** Only a rumor. Nothing is really known about it. The beings know there was once an Observer, but it's been trillions of years since they last knew of it; to them it's almost an urban legend (Hunter, 2026-12-15).
 - **What moves it to act:** Unknown in the world. Out of world, Hunter's own choices.
@@ -705,7 +705,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 
 ### The Ancients (group) `[CANON]`
 - **In-world name:** None. They are simply beings, or gods, known by their own names.
-- **Who they are:** Deities of unfathomable purpose who created the world [[02 > The Creation]]
+- **Who they are:** Deities of unfathomable purpose who created the world [[02 > The Creation]]. The Observer made them, Hush first (Hunter, 2026-12-15) [[08 > The Observer]].
 - **Nature:** They work outside physics altogether. Physics relies on them, and the universe relies on physics.
 - **Costs:** They don't pay any price for their power.
 - **What they know:** Each knows what and who it is and its place in the world, and always knows what is happening in it — every deed, every death, where everyone is. Each acts only when it decides to, in whatever way it decides [[01 > Canon Rules]]. What happens inside minds and behind what's hidden is Luxna's to know [[08 > Luxna]]. Of the Observer they know only that there once was one; they last knew of it trillions of years ago, and to them it's almost an urban legend [[08 > The Observer]].
@@ -972,7 +972,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Also known as:** No name among mortals. Masters of the Vigil call the presence they sense "the Quiet One," and the afterlife "the Quiet."
 - **Role / title:** Being of silence, emptiness, and peace; holds up the void — the empty space between everything, which is never truly empty
 - **People / species:** Being
-- **Age and birth date:** Has no birth. Hush is the emptiness the others built the world inside — the first being of all.
+- **Age and birth date:** Has no birth. Hush is the emptiness the others built the world inside — the first being the Observer made, before all the others (Hunter, 2026-12-15) [[08 > The Observer]].
 - **Appearance:** A shape cut out of the world, where sound dies. People who come near forget how to breathe.
 - **Personality:** Peaceful and distant — the only being that wants nothing.
 - **Voice / speech habits:** Has never spoken. Near it, people hear their own thoughts far too loudly.

@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 01, 02, 08 | Hunter: the Observer created the beings; Hush was the first it created. C13 resolved. |
 | 2026-12-15 | 01, 08 | Hunter: the beings know there was once an Observer, but it's been trillions of years since they last knew of it — almost an urban legend to them. Q24 answered. C13 flagged: Hush is recorded as the first being of all. |
 | 2026-12-15 | 01, 02, 08, 14 | Hunter: the Observer — a rumored being older than all the others, more dangerous and beautiful than all of them and their powers combined, unfathomable even to the beings, believed to have decided the universe exists, to know and see all, and to do or be anything. Nothing is really known about it. Out of world, it's Hunter. |
 | 2026-12-15 | 01 | Hunter: skips can also be a day or a week, as well as a month or a year. |
@@ -83,7 +84,7 @@ _Places where new info conflicts with existing canon. Hunter decides._
 | C10 — "Greyhallow to the Spine passes, 9 days by horse" didn't match the map, where the passes are three days away. | 03 > Roads, Routes, and Travel | Resolved 2026-12-14 — the 9 days is the whole King's Road, over the passes to Lastlight |
 | C11 — The Pale's Sunreturn ("when the sun rises after the long dark") needs polar night, which the known lands — all within one degree of latitude on a world this big — can't have in only one place. | 06 > Pale Culture, 02 > The Size of Marrow | Resolved 2026-12-14 — the known lands lie about 40° north; Sunreturn marks the end of the winter whiteout on the high Pale |
 | C12 — The beings always know what is happening (Hunter), but Luxna's gift is "knows anything it has studied" and its goal is to know everything, which would mean nothing if every being already knew it all. | 01 > Canon Rules, 08 > The Ancients (group), 08 > Luxna | Resolved 2026-12-14 — every being sees what happens; Luxna alone knows the inside of what it has studied: secrets, thoughts, and how things work |
-| C13 — The Observer is older than every other being (Hunter), but Hush is recorded as "the first being of all" (08 Hush; Vail's secret; 19 The Testimony of the Faceless). | 08 > The Observer, 08 > Hush, 08 > Vail, 19 > The Testimony of the Faceless | Open — Hunter decides |
+| C13 — The Observer is older than every other being (Hunter), but Hush is recorded as "the first being of all" (08 Hush; Vail's secret; 19 The Testimony of the Faceless). | 08 > The Observer, 08 > Hush, 08 > Vail, 19 > The Testimony of the Faceless | Resolved 2026-12-15 — the Observer made the beings; Hush was the first it made, so Hush is still the first being (Hunter) |
 
 ## Ideas Awaiting Hunter
 _Claude's proposals that aren't canon yet._

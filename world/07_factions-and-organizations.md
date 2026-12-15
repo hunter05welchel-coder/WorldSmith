@@ -44,6 +44,7 @@
 - **Secrets:** The treasury is nearly empty — the king has spent it on engines.
 - **Current state:** Rich-looking, nearly broke, and facing a succession fight.
 - **Connected entries:** [[13 > Kingdom of Varrow]], [[14 > The Engine Race]]
+- **Picture:** images/kingdom-of-varrow.jpg
 
 ### The Ash Concord `[CANON]`
 - **Type:** Council of forge-states
@@ -63,6 +64,7 @@
 - **Secrets:** They're copying the Thace Engine from stolen drawings.
 - **Current state:** Building engine ships faster than Varrow can.
 - **Connected entries:** [[05 > Ashkin]], [[12 > The War of Ash]]
+- **Picture:** images/the-ash-concord.jpg
 
 ### The Tide Courts `[CANON]`
 - **Type:** Elected council of sea clans
@@ -82,6 +84,7 @@
 - **Secrets:** The Tide-Queen pays the Warm Hand to take fever corpses.
 - **Current state:** Dying of the Greywater Fever and begging for aid.
 - **Connected entries:** [[05 > Tidekin]], [[14 > The Greywater Fever]]
+- **Picture:** images/the-tide-courts.jpg
 
 ### The Pale Holds `[CANON]`
 - **Type:** Clan confederation
@@ -101,6 +104,7 @@
 - **Secrets:** Some chiefs take Pall raiders south on purpose, knowing the cold protects their own dead.
 - **Current state:** Refusing to sell whale oil for Varrow's engines.
 - **Connected entries:** [[03 > The Pale]]
+- **Picture:** images/the-pale-holds.jpg
 
 ### The Deep Clans `[CANON]`
 - **Type:** Underground clan alliance
@@ -120,6 +124,7 @@
 - **Secrets:** They know about the cave under Karrow Deep and have sealed it twice. Their clan-father, Old Brann, can't die: he bears the Heartstone Key.
 - **Current state:** Getting rich, and fighting relic hunters in the Sink.
 - **Connected entries:** [[05 > Deepfolk]]
+- **Picture:** images/the-deep-clans.jpg
 
 ## Noble Houses and Dynasties
 
@@ -141,6 +146,7 @@
 - **Secrets:** Princess Maren is its last heir.
 - **Current state:** Old king, young heir, empty treasury.
 - **Connected entries:** [[08 > Princess Maren Varrow]]
+- **Picture:** images/house-varrow.jpg
 
 ### House Kessel `[CANON]`
 - **Type:** Noble house
@@ -160,6 +166,7 @@
 - **Secrets:** Corin's Hazard debt is so large that his household dies in accidents every year.
 - **Current state:** Buying up the king's debts.
 - **Connected entries:** [[13 > Currency and Economy]]
+- **Picture:** images/house-kessel.jpg
 
 ## Military Forces and Orders
 
@@ -181,6 +188,7 @@
 - **Secrets:** They keep a living necromancer in the Ice Cells to learn from — Mirren Cole, who can feel her way along a husk to its raiser [[08 > Mirren Cole]].
 - **Current state:** Stretched thin by the fever.
 - **Connected entries:** [[12 > The Cold Law]]
+- **Picture:** images/wardens-of-the-cold.jpg
 
 ### The Ironguard `[CANON]`
 - **Type:** Royal army
@@ -200,6 +208,7 @@
 - **Secrets:** Half its officers owe money to House Kessel.
 - **Current state:** Guarding the Vell against the fever.
 - **Connected entries:** [[07 > Kingdom of Varrow]]
+- **Picture:** images/the-ironguard.jpg
 
 ## Guilds, Trade Groups, and Companies
 
@@ -221,6 +230,7 @@
 - **Secrets:** The Ember School quietly worships Luxna. Its hidden head is the lecturer Ione Varga [[08 > Ione Varga]].
 - **Current state:** Planning the Warm Barrens expedition.
 - **Connected entries:** [[10 > Magic]], [[14 > The Warm Barrens Expedition]]
+- **Picture:** images/lantern-college.jpg
 
 ### The Tithers' Guild `[CANON]`
 - **Type:** Guild of tithers
@@ -240,6 +250,7 @@
 - **Secrets:** They move the king's heart pain into prisoners.
 - **Current state:** Busy — the fever has made pain expensive.
 - **Connected entries:** [[10 > 2. Tithe]]
+- **Picture:** images/the-tithers-guild.jpg
 
 ### Relic Brokers of Lastlight `[CANON]`
 - **Type:** Trading company
@@ -259,6 +270,7 @@
 - **Secrets:** Three of the five board members have died touching leavings; their seats were filled quietly. The Board has promised the Bare Crown to House Kessel [[19 > A Letter to the Board of Lastlight]].
 - **Current state:** Rich, and fighting over Sunken Varrow.
 - **Connected entries:** [[11 > Relics of the Ancients]]
+- **Picture:** images/relic-brokers-of-lastlight.jpg
 
 ## Religious Orders
 
@@ -280,6 +292,7 @@
 - **Secrets:** Their highest rank holds its breath until unconscious as a rite; several die each year.
 - **Current state:** Growing fast during the fever.
 - **Connected entries:** [[08 > Dread]]
+- **Picture:** images/the-held-breath.jpg
 
 ### The Blossom Sisters `[CANON]`
 - **Type:** Healing order of Merci
@@ -299,6 +312,7 @@
 - **Secrets:** Sisters who heal too much quietly walk into Greyroot to die among the birches.
 - **Current state:** Starving themselves to heal the fever sick.
 - **Connected entries:** [[08 > Merci]]
+- **Picture:** images/the-blossom-sisters.jpg
 
 ### The Dicecasters `[CANON]`
 - **Type:** Wandering followers of Vail
@@ -318,6 +332,7 @@
 - **Secrets:** Some have learned Hazard, and gamble other people's luck.
 - **Current state:** Taking bets on the Engine Race.
 - **Connected entries:** [[08 > Vail]]
+- **Picture:** images/the-dicecasters.jpg
 
 ## Secret Societies and Criminal Groups
 
@@ -339,6 +354,7 @@
 - **Secrets:** Mother Cindral is hunting a relic to stop decay.
 - **Current state:** Stronger than ever thanks to the fever.
 - **Connected entries:** [[10 > 1. Pall]], [[14 > The Warm Hand Rising]]
+- **Picture:** images/the-warm-hand.jpg
 
 ### The Fifth Seat `[CANON]`
 - **Type:** Heretic society
@@ -358,6 +374,7 @@
 - **Secrets:** They have a hum-stone that once hummed with no partner. They feed the Black Tongue the condemned to keep it large, and through it they've heard beings no temple has a name for.
 - **Current state:** Excited about what's coming out of the Sink.
 - **Connected entries:** [[08 > The Ancients]]
+- **Picture:** images/the-fifth-seat.jpg
 
 ## Other Groups
 
@@ -379,6 +396,7 @@
 - **Secrets:** They sense a presence in the quiet and call it the Quiet One. It's Hush.
 - **Current state:** Several still ones have seen the same vision of the Sink opening wider.
 - **Connected entries:** [[10 > 10. Vigil]], [[08 > Hush]]
+- **Picture:** images/the-quiet.jpg
 
 ### The Choir `[CANON]`
 - **Type:** Mycel networks acting together
@@ -398,6 +416,7 @@
 - **Secrets:** It's Blight's child.
 - **Current state:** Feeding well on the fever dead.
 - **Connected entries:** [[05 > The Mycel]]
+- **Picture:** images/the-choir.jpg
 
 ## Relationship Web
 _Alliances, rivalries, wars, treaties between factions._

@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 07, 09 | Painted pictures for all 19 factions, each shown at work in its own place under its own banner. The Ashhounds' picture was redone to match their canon look: hairless, with cracked skin. |
 | 2026-12-15 | 04, 09 | Painted pictures for all 18 places and all 22 creatures, plants, and sicknesses, in the same natural style. |
 | 2026-12-15 | 08 | Painted pictures for every character, 43 in all, made with Higgsfield. At Hunter's request they're natural moments (at work, mid-argument, seen from behind, close up or far off) rather than the same posed portrait. The five main characters' old portraits were replaced to match. |
 | 2026-12-15 | 08, 04 | Sixteen new leaders, each with a mind: Edric Pike (reeve of Vellmouth, who runs the night barges), Ilse Harrow (captain at Rimegate), Bertram Aske (Lord Chancellor; the royal council has seven seats), Lys Merrow (the king's physician), Sefa Kessel, Ruk the Hollow-Eyed and Ama the Quiet Hand (Ash Concord), Orm Blackwater and Hild Seventusk (Pale chiefs), Corra Brine (Tide Courts), Hessa Lark (Relic Brokers' board), Shale (Deepfolk of the Sink's walls), Noll Ferrow (the Coldhouse), Lira Shoal (Warm Hand raiser), Corwin Lott (Dicecaster), Grey Plover (Hollowborn elder who raised Sable Wren). Every place now names who is there. |

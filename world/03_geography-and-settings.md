@@ -122,14 +122,14 @@ _Entry template:_
 
 ### The Ashward `[CANON]`
 - **Location on the map:** A chain of volcanic islands south of Ossland, across the Hollow Sea
-- **Terrain:** Black rock, obsidian fields, hot springs, and active volcanoes
+- **Terrain:** Black rock, obsidian fields, hot springs, and active volcanoes; over the active vents, floatstone drifts up, cools, and falls back [[11 > Floatstone]]
 - **Climate:** Hot, dry, and smoky; ash falls like snow in the wet season
 - **Weather through the year:** Summer 90–110°F, dry, under a haze of smoke. Autumn 75–95°F. Winter 55–70°F and the only rainy time — the ash season, when the rain brings the volcanoes' ash down [[03 > The Ash Season]]. Spring 65–85°F. The ground near the vents is hot all year.
 - **Notable landmarks:** Cinderhaven, the Burning Coast
 - **Who lives here:** Ashkin
 - **Population:** About 700,000
 - **Who controls it:** The Ash Concord
-- **Resources:** Ashsteel, sulfur, obsidian, stillglass crystal
+- **Resources:** Ashsteel, sulfur, obsidian, stillglass crystal, floatstone
 - **Food and trade:** Grows about three-fifths of its food on volcanic soil and from the sea, and buys the rest — mostly Varric grain, which neither side likes. Sells ashsteel, sulfur, obsidian, stillglass, and yoke.
 - **Dangers:** Eruptions, poison fumes, ashhounds
 - **Neighbors:** Ossland across the Hollow Sea

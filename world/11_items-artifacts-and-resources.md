@@ -202,6 +202,13 @@ _Entry template:_
 - **Uses:** Powering Thace Engines; storing energy for masters to draw from
 - **Rarity and value:** Rare and getting more expensive by the month
 
+### Floatstone `[CANON]`
+- **Properties:** A pale, porous, glassy rock that pushes up against the pull while it's hot. The hotter it is, the harder it lifts: glowing hot, a stone can carry a little more than its own weight; cooled to warm, it barely lightens; cold, it's only a stone. Its lift costs heat — a stone cools faster the more it lifts — so it obeys the same rule as every power: the energy comes from somewhere. Nothing like the twelve Unfallen, which hold their charge forever [[11 > The Unfallen]].
+- **Where found:** The Ashward's volcanic vents and hot springs. Stones heated in a vent bob up out of it, drift on the wind, cool, and fall back on the slopes, so the air over an active vent is full of slowly rising and falling rock [[03 > The Ashward]].
+- **Uses:** Young dragons eat it to fly [[09 > Dragons]]. Ashkin children chase falling stones; smiths set chips in kiln lids. The Concord has tried to build furnaces that float, and lost three crews when the fires died in the air.
+- **Rarity and value:** Common on the Ashward's slopes and worth little there; a curiosity anywhere else.
+- **Creator and origin:** Unknown to mortals. Like the Unfallen, it's Reach's — a weak, leaky refusal to fall, left in the hot rock [[08 > Reach]].
+
 ### Ashsteel `[CANON]`
 - **Properties:** Dark steel smelted with volcanic minerals; strong and slow to rust
 - **Where found:** Smelted in the Ashward

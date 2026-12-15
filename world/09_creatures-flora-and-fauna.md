@@ -158,6 +158,153 @@
 - **Connected entries:** [[05 > Ashkin]]
 - **Picture:** images/vent-lizards.jpg
 
+## Dragons
+
+_Every dragon in Marrow is a cousin of every other: Brood's oldest work, one line it changed again and again into every shape [[08 > Brood]]. Each kind echoes a dragon of our stories, and none is quite that dragon [[01 > Canon Rules]]. They have real bodies and real biology; where they do more than a body can, Marrow's magic does the rest, and it always costs them something. The big ones fly because they ate floatstone when they were young [[11 > Floatstone]]._
+
+### Ashdrakes `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — the great fire-breathing fliers of the Ashward (what our stories call a dragon, but not that dragon)
+- **Appearance and size:** Four-legged and winged, eight to ten metres from snout to tail, with wings sixteen metres across. Black-scaled with ember-orange throats and bellies; a crest of blunt horn; a deep, round chest where the floatstone sits. A grown one weighs as much as two yoked oxen.
+- **Habitat:** The calderas and upper slopes of the Ashward's volcanoes [[03 > The Ashward]]
+- **Numbers and range:** About forty, one or two to each great volcano; the largest holds the summit of Cinderhaven's mountain. They fly the length of the island chain and out over the Hollow Sea to hunt, but always come back to the heat.
+- **Diet and behavior:** Goats, ashhounds, vent lizards, seals, and carrion. A grown drake eats a goat every day or two — it has to, to keep its furnace of a body hot. Solitary; they meet only to mate, every few years, in the ash season.
+- **Abilities / weaknesses:** Young drakes hunt the floatstone drifting over the vents and swallow it; it lodges in a stone-crop in the chest, and the drake's own body heat keeps it lifting, so a grown drake is nearly light enough to float — still a heavy beast to people, but one its wings can carry. Their fire is chemistry: glands under the tongue spit a stream of oil, and plates of pyrite grown in the jaws strike sparks as the jaws snap shut, throwing a burning jet about ten metres. Every flame scorches the drake's own mouth; old drakes have black, ruined jaws. Cold is their enemy: a chilled drake loses its lift and can't fly, and a drake that falls into the sea may never rise again. Their stones wear down, and old drakes end their lives grounded.
+- **Danger level:** Extreme
+- **Intelligence:** Clever animal; remembers faces for years
+- **Uses (hunting, taming, materials):** Oil glands are fire for war; pyrite jaw-plates are prized by Ashkin smiths; a drake's stone-crop is full of polished floatstone. A yoked ashdrake would be the greatest beast any crown could hold [[11 > The Yokebloom]].
+- **Legends and folklore:** The Ashkin say the drakes are Kiln's first fire, set to guard the forge of the world, and that killing one without cause brings a flawed year to every forge.
+- **Connected entries:** [[05 > Ashkin]], [[09 > Vent Lizards]], [[11 > Floatstone]], [[08 > Kiln]]
+
+### Cliff Wyverns `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — a two-legged flier (our stories' wyvern, but lighter, and it has no fire)
+- **Appearance and size:** Their wings are their forelimbs; two strong hind legs end in hooked talons. Wings nine to ten metres across, but hollow-boned and light — about the weight of two men. Slate-grey and mottled with lichen, long-necked, with a crest of quills.
+- **Habitat:** The cliffs and high valleys of the Spine and the Rime Wall [[03 > The Spine]], [[03 > The Rime Wall]]
+- **Numbers and range:** About six hundred, in rookeries on sheer cliffs. They soar the length of the Spine on the mountain winds and move south for the winter.
+- **Diet and behavior:** Mountain goats, Pale elk calves, and carrion. They knock prey off ledges and eat it where it falls, and crack bones by dropping them on rock, as bearded vultures do. They pair for life.
+- **Abilities / weaknesses:** They ate no floatstone: they're small enough to fly the old way, soaring for hours on updrafts without a wingbeat. They can barely take off from flat ground, so they live where they can drop off a ledge. When threatened they spray a foul, burning stomach oil, as real fulmars do. Grounded and slow on level land.
+- **Danger level:** High near a rookery; low elsewhere
+- **Intelligence:** Clever animal
+- **Uses (hunting, taming, materials):** Quills, oil, and eggs, which hunters risk their necks for. A yoked wyvern can carry a light rider on short flights downhill.
+- **Legends and folklore:** Varric shepherds say a wyvern's shadow sours milk. The Quiet leave scraps on the Sitting Ledge, and the wyverns come.
+- **Connected entries:** [[04 > The Silent Stair]], [[09 > Pale Elk]]
+
+### Stormdrakes `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — a legless, four-winged sky serpent (our stories' winged serpents and long sky dragons, but neither)
+- **Appearance and size:** Ribbon-thin serpent bodies five to seven metres long but light as a child, with two pairs of narrow wings like a dragonfly's and a whip of a tail. Pale blue-white, banded with grey.
+- **Habitat:** The high air over the Heartlands, the Sink, and the Warm Barrens, wherever storms build [[03 > Arc's Storms]]
+- **Numbers and range:** A few hundred. They gather by the dozen around big storms, most of all the storms that circle Lastlight.
+- **Diet and behavior:** Snatch birds, bats, and Seam moths out of the air and drink from the rain. They land only to lay eggs on bare high peaks.
+- **Abilities / weaknesses:** Like real frigatebirds, they stay aloft for weeks, sleeping on the wing and riding storm updrafts. Lightning sometimes strikes them; the ones that live glow faintly at night for months. Grounded, they're nearly helpless.
+- **Danger level:** Low
+- **Intelligence:** Animal
+- **Uses (hunting, taming, materials):** Scales from a lightning-struck stormdrake still hold a charge, and the Lantern College pays well for them.
+- **Legends and folklore:** Lastlight's brokers say the stormdrakes come to watch Arc hunt.
+- **Connected entries:** [[08 > Arc]], [[04 > Lastlight]]
+
+### Barrens Basilisks `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — a wingless, six-legged venom dragon (our stories' basilisk, whose look turns you to stone — but here it's the venom, and it's slow)
+- **Appearance and size:** Low, broad lizards three metres long, ochre and rust like the badlands, with a crown of horn and eyes ringed in bright yellow. They have six legs, a change of Brood's no other dragon carries.
+- **Habitat:** The Warm Barrens [[03 > The Warm Barrens]]
+- **Numbers and range:** About two thousand, spread thin through the badlands, thickest around the edges of the Hot Wells.
+- **Diet and behavior:** Lizards, carrion, and the Hollowborn's goats. Ambush hunters: they wait in the warm cracks for days.
+- **Abilities / weaknesses:** They spit venom into the eyes from several metres, as real spitting cobras do. The venom pulls the lime out of the blood and lays it down in the flesh: over days the victim's muscles stiffen into stony knots, spreading from the wound, until they can't move or breathe. It kills in about a week and leaves a body rigid as a statue. Bleeding the wound early and drinking milk slows it. Cold nights make them sluggish.
+- **Danger level:** Extreme
+- **Intelligence:** Animal
+- **Uses (hunting, taming, materials):** The venom sells quietly in Lastlight. The Hollowborn use the hides for water bags.
+- **Legends and folklore:** Everyone in Varrow knows a basilisk's look turns you to stone. It doesn't; the spit does, slowly. Exiles sent to the Barrens fear them more than the heat.
+- **Connected entries:** [[05 > Hollowborn]], [[04 > The Hot Wells]]
+
+### Cherry Drakes `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — tiny, four-legged, and winged (our stories' little fairy dragons, but real animals)
+- **Appearance and size:** The size of a sparrow, with four legs, thin rose-red wings, and scales that shift from birch-bark white to blossom pink.
+- **Habitat:** Greyroot, among the birch and cherry [[03 > Greyroot]]
+- **Numbers and range:** Tens of thousands; they swarm in spring when the cherries bloom.
+- **Diet and behavior:** Nectar, insects, and the sap of bloodbirch [[09 > Bloodbirch]]. They nest in hollow birches, including the ones with faces.
+- **Abilities / weaknesses:** Hover like hummingbirds, change colour with bark and blossom, and mimic voices. A bite is a pinch.
+- **Danger level:** Harmless
+- **Intelligence:** As bright as a crow
+- **Uses (hunting, taming, materials):** Nobles keep them in gilded cages; woodcutters catch them on the side. Yoking one is a famous noble's folly.
+- **Legends and folklore:** The Blossom Sisters say Merci's blossoms grew wings. Cherry drakes gather at the Weeping Grove whenever it blooms out of season.
+- **Connected entries:** [[04 > The Weeping Grove]], [[08 > Merci]]
+
+### Sootwings `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither)
+- **Appearance and size:** Soot-black and rat-sized, with leathery wings, heat-proof hides, and eyes like coals.
+- **Habitat:** Forge chimneys, foundry stacks, and volcano vents: Cinderhaven, Kretmouth, and now Greyhallow's Foundry Ward [[04 > Cinderhaven]], [[04 > Greyhallow]]
+- **Numbers and range:** Thousands in Cinderhaven; a few hundred in Greyhallow, more every year since the foundries came, spreading north on the coal barges.
+- **Diet and behavior:** Roaches, rats, and the beetles that live in warm soot. They roost in chimneys for the heat.
+- **Abilities / weaknesses:** They bear heat that would cook a rat, and spit a little spark-flash of oil the way ashdrakes do. They have started more than one foundry fire.
+- **Danger level:** Low — but a fire risk
+- **Intelligence:** Clever animal
+- **Uses (hunting, taming, materials):** Ashkin smiths say a sootwing in your chimney means a good forge. Greyhallow's foundry masters pay boys to poison them.
+- **Legends and folklore:** The Ashkin say sootwings are ashdrakes that stayed small to live near people.
+- **Connected entries:** [[09 > Ashdrakes]]
+
+### Mirewyrms `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — a two-legged swamp serpent (our stories' lindworm, but it lives like a crocodile)
+- **Appearance and size:** Eight to ten metres of thick, mud-brown body with two short, clawed forelimbs, a broad flat head, and eyes and nostrils on top so it can lie just under the water.
+- **Habitat:** The tidal channels and drowned forests of the Drownlands [[03 > The Drownlands]]
+- **Numbers and range:** About three hundred. The Tidekin hunt them down, but they're spreading inland as the coast sinks.
+- **Diet and behavior:** Fish, seals, pigs, and anything that wades, Tidekin divers included. They can wait under the water for an hour.
+- **Abilities / weaknesses:** Crushing coils, a death roll, and a sense for the slightest ripple. Slow and clumsy on land; hard winters kill the young.
+- **Danger level:** Extreme in the water
+- **Intelligence:** Animal, and cunning
+- **Uses (hunting, taming, materials):** Hides for boots and boat covers; teeth worn as charms by divers.
+- **Legends and folklore:** Some Tidekin say mirewyrms are the Pull's hands, and throw their offerings where one is lying.
+- **Connected entries:** [[05 > Tidekin]], [[08 > Undertow]]
+
+### Deepwyrms `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — a great sea serpent (our stories' sea serpent, but the size of a real animal)
+- **Appearance and size:** Silver-grey, ribbon-flat serpents up to twenty-five metres long, with a red crest down the whole back and huge pale eyes for the dark, like a real oarfish grown into a monster.
+- **Habitat:** The Gullet and the deep water of the Hollow Sea [[03 > The Gullet]], [[03 > The Hollow Sea]]
+- **Numbers and range:** A few dozen at most. They live in the deep and come up only in storms, or to die.
+- **Diet and behavior:** Squid and deep fish, and sometimes the drowned. They swim by rippling the crest.
+- **Abilities / weaknesses:** At home under crushing depths; at the surface they're dazed by the light and the change in pressure.
+- **Danger level:** Low — but a ship that panics at one can end up in the Gullet's current
+- **Intelligence:** Animal
+- **Uses (hunting, taming, materials):** A stranded deepwyrm is a fortune in oil and crest-silk.
+- **Legends and folklore:** Sailors on the Hollow Sea Lane say a deepwyrm surfacing means the Gullet is hungry; Ashkin captains throw a hammer overboard for luck.
+- **Connected entries:** [[08 > Undertow]], [[03 > The Hollow Sea Lane]]
+
+### Icewyrms `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — a sea-going dragon of the ice (our stories' frost dragons, but closer to a seal with a dragon's body)
+- **Appearance and size:** Five to six metres long, sleek and heavy, white and grey, with webbed paddle-feet, a thick layer of fat, and a long jaw of hooked teeth.
+- **Habitat:** The Rimewater and the frozen coast of the Pale [[03 > The Rimewater]], [[03 > The Pale]]
+- **Numbers and range:** About eight hundred. They follow the edge of the ice north and south with the seasons.
+- **Diet and behavior:** Seals, fish, rimewhale calves (hunted in packs), and sometimes a Pale hunter on the ice.
+- **Abilities / weaknesses:** They hunt under the ice and keep breathing-holes open by scraping them; they haul out on floes to bask. Clumsy on land.
+- **Danger level:** High on the ice
+- **Intelligence:** Clever animal
+- **Uses (hunting, taming, materials):** Fat for oil and hides for boots; Pale hunters take a few each year.
+- **Legends and folklore:** Pale clans say an icewyrm under the ice can hear your heartbeat through it.
+- **Connected entries:** [[09 > Rimewhales]], [[07 > The Pale Holds]]
+
+### Dark Drakes `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — a blind cave dragon (our stories' cave wyrms, but it hunts by sound)
+- **Appearance and size:** Pale and eyeless, four-legged, from the size of a big dog to the size of a pony, with wide, cupped frills for ears and splayed climbing claws. Their wings have shrunk to stiff ridges along the ribs.
+- **Habitat:** The deepest caves under the Spine and the unlit branches of the Deep Roads [[03 > The Deep Roads]]
+- **Numbers and range:** A few hundred, in the deep dark.
+- **Diet and behavior:** Blindfish, cave shrimp, Sink crawlers, and Deepfolk who stray.
+- **Abilities / weaknesses:** They hunt by clicking and listening to the echoes, as bats do. They can't stand light.
+- **Danger level:** High in the dark; they flee lamplight
+- **Intelligence:** Clever animal
+- **Uses (hunting, taming, materials):** None worth the risk.
+- **Legends and folklore:** The Deepfolk say their own clicks were learned from the dark drakes, and that a double click meant "dark drake" before it meant "danger" [[21 > Deepcant Grammar]]. Some say the cave under Karrow Deep is full of them.
+- **Connected entries:** [[05 > Deepfolk]], [[04 > Karrow Deep]], [[09 > Blindfish]]
+
+### Sink Hydras `[CANON]`
+- **Type (animal, monster, spirit, beast, etc.):** Dragon — a many-headed serpent (our stories' hydra, but its heads come from the Seams)
+- **Appearance and size:** Thick grey serpents four to six metres long with two to seven heads on branching necks, each head a little different from the others.
+- **Habitat:** The lower shelves and fog of the Sink, near the Seams [[03 > The Sink]]
+- **Numbers and range:** Perhaps thirty.
+- **Diet and behavior:** Sink crawlers, birds, and relic hunters. Every head has its own appetite, and they quarrel over food.
+- **Abilities / weaknesses:** A hydra hatches with one head. The ichor in the Seams makes new heads bud from old wounds, so a hydra cut near a Seam grows back more, as the stories say, but only there. They get Seamrot like anything else, and it kills them in the end.
+- **Danger level:** Extreme
+- **Intelligence:** Animal — each head on its own
+- **Uses (hunting, taming, materials):** Brokers pay for a head as proof of a kill; the Fallen Man in Lastlight has three over the bar.
+- **Legends and folklore:** Lastlight says every relic in the Sink has a hydra sleeping on it. Some do.
+- **Connected entries:** [[09 > Seamrot]], [[04 > Lastlight]], [[03 > The Seams]]
+
 ## Domesticated Animals and Mounts
 
 ### Pale Elk `[CANON]`
@@ -248,11 +395,11 @@
 
 ## Ecosystems and Food Chains
 - **Greyroot:** Birches and cherries above; the Mycel under everything, eating whatever dies.
-- **The Sink:** Fog, lichen, blind insects, Sink crawlers, Seam moths, and whatever falls in.
-- **The Pale and the Rimewater:** Pale lichen, Pale elk, seals, and Rimewhales at the ice edge.
-- **Under the Spine:** Blindfish and cave shrimp in the dark rivers, eaten by the Deepfolk.
-- **The Drownlands:** Saltreed, shellfish, fish, wailers, and sea birds — and the fever in the standing water.
-- **The Ashward:** Ember moss, lizards, and ashhounds scavenging the vents.
+- **The Sink:** Fog, lichen, blind insects, Sink crawlers, Seam moths, Sink hydras near the Seams, and whatever falls in.
+- **The Pale and the Rimewater:** Pale lichen, Pale elk, seals, Rimewhales and icewyrms at the ice edge.
+- **Under the Spine:** Blindfish and cave shrimp in the dark rivers, eaten by the Deepfolk and the dark drakes; cliff wyverns on the heights above.
+- **The Drownlands:** Saltreed, shellfish, fish, wailers, mirewyrms, and sea birds — and the fever in the standing water.
+- **The Ashward:** Ember moss, lizards, and ashhounds scavenging the vents; ashdrakes over the calderas, and floatstone drifting up from the vents [[11 > Floatstone]].
 - **New kinds of life:** Once time runs, a being may make a new creature, plant, or sickness. It starts only where the being puts it, and spreads the way any living thing does — traded, carried, escaped, gone wild — until it's a native somewhere new [[01 > Canon Rules]].
 
 ## Diseases and Plagues

@@ -24,6 +24,7 @@
 - **Arc's Storms** — region/feature — — — 03 — _also heard as: —_
 - **The Ash Concord** — faction — Council of forge-states — 07 — _also heard as: —_
 - **The Ash Season** — region/feature — — — 03 — _also heard as: —_
+- **Ashdrakes** — creature/plant — Dragon — the great fire-breathing fliers of the Ashward (what our stories call a dragon, but not that dragon) — 09 — _also heard as: —_
 - **Ashhounds** — creature/plant — Wild dog — 09 — _also heard as: —_
 - **Ashkin** — people — Human lineage adapted to the volcanic south — 05 — _also heard as: —_
 - **Ashkin Culture** — culture/religion/language — The Ashkin of the Ashward — 06 — _also heard as: —_
@@ -36,6 +37,7 @@
 ## B
 - **Bad Years** — region/feature — — — 03 — _also heard as: —_
 - **The Bare Crown** — item/material — Relic — a crown, counted among weapons — 11 — _also heard as: —_
+- **Barrens Basilisks** — creature/plant — Dragon — a wingless, six-legged venom dragon (our stories' basilisk, whose look turns you to stone — but… — 09 — _also heard as: —_
 - **The Barrens Cloudbursts** — region/feature — — — 03 — _also heard as: —_
 - **The Barrens Track** — region/feature — Trail — 03 — _also heard as: —_
 - **Being** — concept — the in-world word for the gods Hunter calls the Ancients — 08 — _also heard as: —_
@@ -51,10 +53,12 @@
 - **Brood** — person/being — Being of birth, change, and mutation; holds up the slow change of one thing into another — the force by… — 08 — _also heard as: —_
 
 ## C
+- **Cherry Drakes** — creature/plant — Dragon — tiny, four-legged, and winged (our stories' little fairy dragons, but real animals) — 09 — _also heard as: —_
 - **The Choir** — faction — Mycel networks acting together — 07 — _also heard as: —_
 - **Choir-walkers** — creature/plant — Corpses moved by the Mycel — 09 — _also heard as: —_
 - **The Chosen of Lastlight** — situation — Word is spreading that a Hollowborn guide in Lastlight was chosen by a being — 14 — _also heard as: —_
 - **Cinderhaven** — place — City; capital of the Ash Concord — 04 — _also heard as: —_
+- **Cliff Wyverns** — creature/plant — Dragon — a two-legged flier (our stories' wyvern, but lighter, and it has no fire) — 09 — _also heard as: —_
 - **The Coast Road** — region/feature — Road — 03 — _also heard as: —_
 - **The Cold Law** — event/era — 1135 AV — 12 — _also heard as: —_
 - **The Cold Rites** — culture/religion/language — Almost everyone in realms that signed the Cold Accord — 06 — _also heard as: —_
@@ -70,12 +74,14 @@
 
 ## D
 - **Dace Mallory** — person/being — Chair of the Relic Brokers' board, and the only founding member still alive  — 08 — _also heard as: —_
+- **Dark Drakes** — creature/plant — Dragon — a blind cave dragon (our stories' cave wyrms, but it hunts by sound) — 09 — _also heard as: —_
 - **The Debt Roll** — power/magic/invention — Makes one unlikely thing happen right now — a missed shot, a held rope — 10 — _also heard as: —_
 - **The Deep Clans** — faction — Underground clan alliance — 07 — _also heard as: —_
 - **The Deep Roads** — region/feature — Tunnel network — 03 — _also heard as: —_
 - **Deepcant** — culture/religion/language — The Deepfolk — 06 — _also heard as: —_
 - **Deepfolk** — people — Human lineage adapted to life underground — 05 — _also heard as: —_
 - **Deepfolk Culture** — culture/religion/language — The Deepfolk of the Spine and the Sink — 06 — _also heard as: —_
+- **Deepwyrms** — creature/plant — Dragon — a great sea serpent (our stories' sea serpent, but the size of a real animal) — 09 — _also heard as: —_
 - **The Dicecasters** — faction — Wandering followers of Vail — 07 — _also heard as: —_
 - **The Digger's Last Pages** — term — Journal pages — 19 — _also heard as: —_
 - **Discovery and Invention** — power/magic/invention — — — 10 — _also heard as: —_
@@ -99,6 +105,7 @@
 - **The Fifth Seat** — faction — Heretic society — 07 — _also heard as: —_
 - **The Firelock** — power/magic/invention — A black-powder gun fired by a spark — 10 — _also heard as: —_
 - **The First Engine** — event/era — 12 Ember, 1290 AV — 12 — _also heard as: —_
+- **Floatstone** — item/material — A pale, porous, glassy rock that pushes up against the pull while it's hot. The hotter it is, the harder… — 11 — _also heard as: —_
 - **The Founding of the Lantern College** — event/era — 600 AV — 12 — _also heard as: —_
 - **The Founding of Varrow** — event/era — 1 Frostwake, year 0 — 12 — _also heard as: —_
 - **From the Book of Four Debts** — term — Scripture — sayings about what each being takes — 19 — _also heard as: —_
@@ -143,6 +150,7 @@
 - **Husks** — creature/plant — Raised dead — 09 — _also heard as: —_
 
 ## I
+- **Icewyrms** — creature/plant — Dragon — a sea-going dragon of the ice (our stories' frost dragons, but closer to a seal with a dragon's body) — 09 — _also heard as: —_
 - **Ichor** — realm/concept — The leftover power of the beings' making. Like the beings, it sits outside physics — the only substance in… — 02 — _also heard as: Icor, Iker_
 - **Ilse Harrow** — person/being — This winter's captain at Rimegate, 34, holding the gate with half a garrison — 08 — _also heard as: —_
 - **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
@@ -179,6 +187,7 @@
 - **Maw** — person/being — Being of weight, falling, and hunger; holds up gravity — the pull of every piece of matter on every other — 08 — _also heard as: —_
 - **Merci** — person/being — Being of forgiveness, love, and hope — 08 — _also heard as: Mercy_
 - **Mirage** — power/magic/invention — Works on perception: illusions, turning unseen, false sounds and feelings — and seeing through other… — 10 — _also heard as: —_
+- **Mirewyrms** — creature/plant — Dragon — a two-legged swamp serpent (our stories' lindworm, but it lives like a crocodile) — 09 — _also heard as: —_
 - **Mirren Cole** — person/being — The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk… — 08 — _also heard as: —_
 - **Mother Cindral** — person/being — Leader of the Warm Hand — 08 — _also heard as: —_
 - **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
@@ -246,15 +255,18 @@
 - **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_
 - **Sink Crawlers** — creature/plant — Giant cave arthropod — 09 — _also heard as: —_
 - **The Sink Fogs** — region/feature — — — 03 — _also heard as: —_
+- **Sink Hydras** — creature/plant — Dragon — a many-headed serpent (our stories' hydra, but its heads come from the Seams) — 09 — _also heard as: —_
 - **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
 - **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
 - **The Skill Ladder in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
+- **Sootwings** — creature/plant — Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither) — 09 — _also heard as: —_
 - **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
 - **Spore-speech** — culture/religion/language — The Mycel — 06 — _also heard as: —_
 - **The Spring Floods** — region/feature — — — 03 — _also heard as: —_
 - **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_
 - **Stillglass** — item/material — A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if… — 11 — _also heard as: —_
 - **Stillglass and Engines in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
+- **Stormdrakes** — creature/plant — Dragon — a legless, four-winged sky serpent (our stories' winged serpents and long sky dragons, but neither) — 09 — _also heard as: —_
 - **Strata** — person/being — Being of stone, burial, and deep time; holds up the slow making of rock — layer on layer, pressure turning… — 08 — _also heard as: Strada_
 - **Sunken Varrow** — place — Swallowed city — 04 — _also heard as: —_
 - **Surge** — person/being — Being of motion, heat, and restlessness; holds up motion — and heat, which is the motion of the tiniest… — 08 — _also heard as: —_

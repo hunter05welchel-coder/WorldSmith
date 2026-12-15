@@ -688,6 +688,20 @@
 - **Speaks:** Varric; trader's Deepcant.
 - **Picture:** images/tomas-reed.jpg
 
+## Named Beasts
+_A creature with a name of its own — a king's yoked dragon, a beast everyone knows — is a character like any person, with a mind (Hunter, 2026-12-15) [[01 > Canon Rules]]. None has a name yet._
+
+### [Beast's Name] `[status]`
+- **Kind:** — (link to 09)
+- **Bound to / kept by:** — (link to 08)
+- **Where:** —
+- **Notable trait:** —
+- **Drives:** —
+- **Temper:** —
+- **Bonds:** —
+- **Health:** —
+- **Knows:** —
+
 ## Historical Figures (dead or legendary)
 
 ### Rowan Lamplighter `[CANON]`
@@ -1051,7 +1065,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Allies:** Vail. Blight.
 - **Enemies:** Kin.
 - **Backstory:** During the Creation, Brood made it possible for things to change, so life could adapt.
-- **Secrets:** The Hollowborn are its favorite work.
+- **Secrets:** The Hollowborn are its favorite work. Dragons are its oldest: one line it changed again and again into every kind [[09 > Dragons]].
 - **Current situation:** Busy in the Warm Barrens.
 - **What moves it to act:** Births, breeding, and mutation; the Hollowborn; the Warm Barrens; anything new-shaped.
 - **How it can change the world:** Change any living line: strange births, new breeds, plants that grow wrong, the Hollowborn changing further.

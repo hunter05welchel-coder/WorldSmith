@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 01, 09, 11, 08, 03 | Hunter: nothing from our world comes over unchanged; creatures use real biology plus Marrow's magic under the same laws; named creatures are characters (new 08 section, Named Beasts); dragons of every kind, unique to Marrow; big dragons fly by eating floatstone as young ones, kept lifting by their own heat. New: floatstone (11) — a natural rock that rises while hot, drifting up from the Ashward's vents (Hunter). Eleven dragon kinds (09): ashdrakes, cliff wyverns, stormdrakes, Barrens basilisks, cherry drakes, sootwings, mirewyrms, deepwyrms, icewyrms, dark drakes, Sink hydras — Brood's oldest work. |
 | 2026-12-15 | 04 | Town layouts (setup item 12): every place got Layout (where it sits, size, walls, gates, streets, where each landmark stands, building count) and Look, built from existing canon. Places grow and change once time runs. |
 | 2026-12-15 | LIVING-WORLD | Hunter: the look of people and towns up close is Arcane mixed with The Seven Deadly Sins. |
 | 2026-12-15 | LIVING-WORLD | Hunter: zoomed-in towns are 3D, seen from high enough that people don't need fine detail; people look real but animated like western anime-style characters; town layouts accurate and canon, and they change and grow like real towns. Setup item 12 added: town layouts. |
@@ -72,7 +73,7 @@ _Newest first. One line per update._
 _Gaps Claude has flagged. Answered questions move to the bottom with the answer._
 | # | Question | Related file / entry | Status |
 |---|----------|----------------------|--------|
-| — | No open questions right now. | — | — |
+| Q25 | Does any ruler or noble hold a yoked dragon or another beast with a name? (Varrow's yoked Sink Crawler and the war-queens' yoked ashhounds have no names yet.) | 08 > Named Beasts | Open |
 
 ## Contradictions Flagged
 _Places where new info conflicts with existing canon. Hunter decides._

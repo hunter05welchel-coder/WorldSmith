@@ -17,7 +17,7 @@
 - **Aldric Varrow III** — person/being — King of Varrow — 08 — _also heard as: —_
 - **Ama the Quiet Hand** — person/being — Head of the Gate-keepers, the guild sworn to guard the yoke caves, 63 — 08 — _also heard as: —_
 - **Ambrose Fell** — person/being — Master of the King's Listeners, Varrow's spies, and a licensed Mirage-worker  — 08 — _also heard as: —_
-- **The Ancients** — person/being — Deities of unfathomable purpose who created the world — 08 — _also heard as: —_
+- **The Ancients** — person/being — Deities of unfathomable purpose who created the world . The Observer made them, Hush first (Hunter,… — 08 — _also heard as: —_
 - **Ancients, the** — out-of-world label — Hunter's name for the gods; never used in-world — 01 — _also heard as: —_
 - **Anselm the Unlucky** — person/being — The first recorded Hazard master — 08 — _also heard as: —_
 - **Arc** — person/being — Being of lightning, attraction, and light; holds up the push and pull between charges — lightning,… — 08 — _also heard as: —_

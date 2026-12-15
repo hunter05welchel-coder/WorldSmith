@@ -371,7 +371,7 @@
 - **Membership and who can join:** Anyone who gives up their possessions
 - **Symbol / colors / motto:** An empty circle · undyed cloth · none — they don't speak it
 - **Resources and strength:** Visions of possible futures
-- **In numbers:** About 1,100 still ones, sitters, and novices in 14 monasteries, about 200 of them at the Silent Stair [[04 > The Silent Stair]].
+- **In numbers:** About 1,100 still ones, sitters, and novices in 14 monasteries, about 80 of them at the Silent Stair [[04 > The Silent Stair]].
 - **Allies:** None
 - **Enemies:** None
 - **Standing with others:** Everyone: neutral (0)

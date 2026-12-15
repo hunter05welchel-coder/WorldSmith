@@ -14,6 +14,7 @@
 - **Coming-of-age, marriage, and death customs:** —
 - **Holidays and festivals:** —
 - **Greetings, manners, and insults:** —
+- **Customs that shape choices:** —
 - **Connected entries:** —
 
 ## Cultures
@@ -29,6 +30,7 @@
 - **Coming-of-age, marriage, and death customs:** At 16, children take a trade or a mage's test. Couples marry under an iron arch. The dead are taken to the Cold Market to be cooled before burial — every family pays the cooler.
 - **Holidays and festivals:** The Dead Days at the end of the year; Founding Day on 1 Frostwake; Engine Day, newly invented by the king
 - **Greetings, manners, and insults:** "Stand well." To call someone "warm" means you think they're a necromancer — a deadly insult.
+- **Customs that shape choices:** Debts pass to the heirs, so a family can inherit ruin. Trades run in families and guilds, and no one works a guild trade without the guild's leave. Land belongs to nobles and the crown; commoners rent it. People are expected to marry within their station — marrying up is a scandal and a chance. Ambition and invention are admired. A licensed mage is a good match and a bad risk. Charity is the temples' and the sisters' work [[13 > Varric Law]].
 - **Connected entries:** [[07 > Kingdom of Varrow]]
 
 ### Tidekin Culture `[CANON]`
@@ -42,6 +44,7 @@
 - **Coming-of-age, marriage, and death customs:** Children come of age when they can hold their breath for three minutes. Couples marry in a boat at low tide. The dead are cooled in the sea, then given back to it — except now, during the fever, when bodies disappear.
 - **Holidays and festivals:** The Widow's Night, when both moons rise together and the tide floods the town
 - **Greetings, manners, and insults:** "Tide's with you." Calling someone "landlocked" means they're useless.
+- **Customs that shape choices:** Every boat helps a boat in trouble, even a rival's. The catch is shared within the clan, and a widow's children belong to the whole clan. Old debts between clans are forgiven when a new Tide-Queen or Tide-King is chosen. No one sails without an offering to the Pull [[13 > Tide Law]].
 - **Connected entries:** [[05 > Tidekin]], [[07 > The Tide Courts]]
 
 ### Ashkin Culture `[CANON]`
@@ -55,6 +58,7 @@
 - **Coming-of-age, marriage, and death customs:** Children take their first burn-scar at 14. Couples marry by forging a single piece together. The dead are burned in the volcano, which makes them impossible to raise.
 - **Holidays and festivals:** The Long Burn, when every forge is fed for seven days straight
 - **Greetings, manners, and insults:** "Burn bright." Calling someone "cold iron" means they're worthless.
+- **Customs that shape choices:** Selling flawed work as sound is the deepest shame, and costs a smith the forge. Rank is earned and worn as burn-scars. An insult is answered with a forging contest or a blood-price, rarely a duel. A family's honor is a forge that never goes cold [[13 > Concord Law]].
 - **Connected entries:** [[05 > Ashkin]], [[07 > The Ash Concord]]
 
 ### Deepfolk Culture `[CANON]`
@@ -68,6 +72,7 @@
 - **Coming-of-age, marriage, and death customs:** Children swear their first oath at 12. Marriage is a blood-oath between two clans. The dead are sealed in cold stone niches.
 - **Holidays and festivals:** Oath Day, when every oath is spoken aloud again
 - **Greetings, manners, and insults:** A hand to the chest and a nod. Calling someone "sunburnt" means they're a fool.
+- **Customs that shape choices:** A word given is a word kept. The clan comes before the self. Outsiders are welcome to trade and never to stay. Light warns before it enters. Strangers are judged by how well they keep quiet [[13 > Oath-Law]].
 - **Connected entries:** [[05 > Deepfolk]], [[07 > The Deep Clans]]
 
 ### Pale Culture `[CANON]`
@@ -81,6 +86,7 @@
 - **Coming-of-age, marriage, and death customs:** Children come of age after surviving one night alone in winter. Marriage is sealed by sharing a winter fire. The dead are laid in the Ice Barrows, frozen forever.
 - **Holidays and festivals:** Sunreturn, when the winter whiteout over the high Pale finally breaks and the sun is seen again after weeks of storm
 - **Greetings, manners, and insults:** "Warm hearth." Calling someone "southern" means soft.
+- **Customs that shape choices:** Anyone who shares your fire in winter is safe for three nights, even an enemy. Food is never wasted. Raiding in a hard winter is no shame, and captives serve as thralls for seven winters before they may join the clan or go. Depending on outsiders is weakness — which is why the Pale won't sell its whale oil [[13 > Pale Law]].
 - **Connected entries:** [[07 > The Pale Holds]]
 
 ### Hollowborn Culture `[CANON]`
@@ -94,6 +100,7 @@
 - **Coming-of-age, marriage, and death customs:** Children come of age at 10, because life is short. Couples marry by sharing a Seam map. The dead are buried far from the Seams so they can rest.
 - **Holidays and festivals:** None fixed
 - **Greetings, manners, and insults:** A touch of two jointed fingers. Outsiders call them "hollows" as an insult.
+- **Customs that shape choices:** Move on before you're told to. Share everything within the family. The eldest decides. Never sleep on a Seam crossing. A Hollowborn family on the road always helps another.
 - **Connected entries:** [[05 > Hollowborn]]
 
 ## Religion Entry Template

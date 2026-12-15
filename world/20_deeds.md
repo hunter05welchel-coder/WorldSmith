@@ -604,7 +604,8 @@ _Each Deed reaches many things through the catalogues at the end — what can be
 - **What it costs:** From a feast a village shares to a dowry of thousands of crowns.
 - **How long it takes:** A day — or years of bargaining first.
 - **Forms:**
-  - A Varric couple signs a marriage contract before a royal clerk.
+  - A Varric couple marries under an iron arch and signs the contract before a royal clerk [[06 > Varric Culture]].
+  - Two Deepfolk clans marry by blood-oath; a Pale couple shares a winter fire; Hollowborn share a Seam map; Tidekin marry in a boat at low tide.
   - Married couples tether, so they feel each other's pain for life [[10 > 4. Tether]].
   - Noble houses marry for votes, banks, and claims to the throne.
   - Two lovers take thinned yoke together and make sure they see each other first — or take it too strong and are bound for life [[11 > The Yokebloom]].
@@ -673,7 +674,8 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - Varric families bring their dead to the Cold Market before burial.
   - The Pale freeze their dead in the Ice Barrows forever [[04 > Frosthold]].
   - The Tidekin send theirs out on the cooling boats — and some never arrive.
-  - The Ashkin cool theirs, then burn them in the forge-fires [[06 > The Cold Rites]].
+  - The Ashkin cool theirs, then burn them in the volcano [[06 > Ashkin Culture]].
+  - The Deepfolk seal theirs in cold stone niches [[06 > Deepfolk Culture]].
 - **What can go wrong:** The body isn't cooled in time and the Warm Hand takes it.
 - **What it changes:** Who mourns, who inherits, and whether one more husk walks.
 - **Connected entries:** [[06 > The Cold Rites]]

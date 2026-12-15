@@ -73,6 +73,66 @@ _Entry template:_
 - **Trial customs:** In Varrow, an accused person may demand "trial by tithe": a tither moves the victim's wound into the accused. If the accused is innocent, people say, Dread won't let the wound take. Most die anyway.
 - **Outlaws and exiles:** Exiles are sent to the Warm Barrens, where Seamrot usually finishes them.
 
+## Laws That Shape Choices
+_What each realm forbids, allows, and punishes, and how hard it really bites. People weigh these before they act — and break them when they think they won't be caught._
+
+_Entry template:_
+### [Name of the Law] `[status]`
+- **Who makes and judges it:** —
+- **What's forbidden:** —
+- **Punishments:** —
+- **What's allowed here that isn't elsewhere:** —
+- **How strictly it's kept:** —
+- **Who it falls hardest on:** —
+
+### Varric Law `[CANON]`
+- **Who makes and judges it:** The king and the Crown Council make it; royal judges try it; city watches, the Ironguard, and the Wardens enforce it [[13 > Kingdom of Varrow]].
+- **What's forbidden:** Everything in Law and Justice above, plus casting for pay without a license, working a guild trade without the guild's leave, hunting a lord's game, crossing the fever line, and Wither on buildings or in war.
+- **Punishments:** Hanging for murder, treason, body-snatching, and drawing from the unwilling. Burning for Pall. A hand for poaching or theft over a crown. Branding or fines for smaller theft. Debtors' prison for debts — and unpaid debts pass to the heirs.
+- **What's allowed here that isn't elsewhere:** Tithing pain into servants, animals, and condemned prisoners. Trial by tithe. Engines anywhere a buyer can pay for one.
+- **How strictly it's kept:** Hard in the cities, loose in the countryside, for sale on the Vell's night docks [[08 > Edric Pike]].
+- **Who it falls hardest on:** The poor, the unlicensed, and anyone who owes House Kessel money.
+
+### Concord Law `[CANON]`
+- **Who makes and judges it:** The nine forge-masters in the Concord Hall; each forge-master judges in their own forge-state [[13 > The Ash Concord]].
+- **What's forbidden:** Selling flawed work as sound. Letting a forge go cold through neglect. Yoking without the Concord's leave. Selling ashsteel or yoke to an enemy of the Concord. Pall, by the Cold Accord.
+- **Punishments:** A smith who sells flawed work as sound is barred from every forge for life. Theft is worked off at the forges. A killing is settled by a blood-price in ashsteel bars, or by exile to the ash fields.
+- **What's allowed here that isn't elsewhere:** Forge militias that answer to their forge-master, not the Hall.
+- **How strictly it's kept:** Strictly. Shame does as much as the law.
+- **Who it falls hardest on:** Laborers, who have no forge to speak for them.
+
+### Tide Law `[CANON]`
+- **Who makes and judges it:** The clan-speakers in the Tide Court; the Tide-Queen or Tide-King, elected each year at the turn of the year in the Dead Days, presides [[13 > The Tide Courts]].
+- **What's forbidden:** Leaving a boat in distress, even a rival's. Taking another clan's salvage. Hoarding the catch from your own clan. Pall, by the Cold Accord.
+- **Punishments:** Theft is repaid twice over. For the worst crimes, the guilty are bound at the low-tide mark and given to the Pull.
+- **What's allowed here that isn't elsewhere:** Salvage — anything the sea brings ashore belongs to whoever finds it.
+- **How strictly it's kept:** Barely, now. The fever has broken the courts, and the Cold Law was never well kept here [[19 > The Cold Law]].
+- **Who it falls hardest on:** Families too poor to pay a cooler, who hide their dead.
+
+### Pale Law `[CANON]`
+- **Who makes and judges it:** No written law. Each chief judges their clan, and the Moot at Frosthold judges between clans. The Moot meets at Sunreturn [[13 > The Pale Holds]].
+- **What's forbidden:** Turning a traveler away in winter. Wasting food. Harming someone who has shared your fire.
+- **Punishments:** A blood-price paid in elk. For the worst crimes, outlawry — cast out into the winter alone, which is death.
+- **What's allowed here that isn't elsewhere:** Raiding in a hard winter is no crime. Raid captives become thralls who work off their freedom over seven winters. The Pale never signed the Cold Accord; its dead freeze anyway.
+- **How strictly it's kept:** Completely, by custom. No one breaks guest-right twice.
+- **Who it falls hardest on:** Thralls, and anyone the clan decides it can't feed.
+
+### Oath-Law `[CANON]`
+- **Who makes and judges it:** The clan-fathers and clan-mothers in the Oath Hall, the eldest leading; oath-holders judge [[13 > The Deep Clans]].
+- **What's forbidden:** Breaking an oath — worse than murder. Stealing from your clan. Lighting a bright lamp without warning. Showing outsiders the secret ways.
+- **Punishments:** Oath-breakers are exiled to the surface. Theft is worked off in the mines. A killing becomes a blood-feud unless a blood-price is sworn.
+- **What's allowed here that isn't elsewhere:** Debts and marriages bound by blood-oath, which Kin enforces down the line [[08 > Kin]].
+- **How strictly it's kept:** Absolutely.
+- **Who it falls hardest on:** Anyone who swore something they couldn't keep.
+
+### Broker Rule in Lastlight `[CANON]`
+- **Who makes and judges it:** The Relic Brokers' board of five, with about 400 hired fighters to back it [[07 > Relic Brokers of Lastlight]]. Varrow claims the town, but its law doesn't reach the rim.
+- **What's forbidden:** Selling a find without a broker's stamp. Jumping another digger's staked claim. Owing the board money.
+- **Punishments:** Broken fingers for unstamped sales. Being cut off the rope lifts — which, in the Sink, can mean death.
+- **What's allowed here that isn't elsewhere:** Almost everything else.
+- **How strictly it's kept:** As strictly as the board's fighters care to.
+- **Who it falls hardest on:** Diggers, guides, and anyone without a broker.
+
 ## Currency and Economy
 - **Currencies and exchange rates:** Varrow: gold crowns, silver marks, copper bits (1 crown = 20 marks = 240 bits). The Ashward pays in stamped ashsteel bars. The Drownlands use salt-scrip. Deepfolk prefer stillglass shards.
 - **What the coins are worth:** a standard ashsteel bar is worth about 5 crowns. Drownland salt-scrip trades at about a mark a note, and less every month of the fever. Deepfolk weigh their stillglass shards: a finger-length shard is worth about 3 crowns now, three times what it was in 1310 AV.

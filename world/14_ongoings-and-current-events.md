@@ -79,6 +79,8 @@ _Entry template:_
 - The Ash Concord's engine ships threatening Varrow's sea trade.
 - The Tide Courts demanding fever aid Varrow won't send.
 - Varrow and the Deep Clans both claiming the Sink.
+- The Tide-Queen's year ends in the Dead Days, and Corra Brine wants the seat [[08 > Corra Brine]].
+- The Pale Moot meets at Sunreturn, and Orm Blackwater means to challenge Asta Ninewinters there [[08 > Orm Blackwater]].
 
 ## Quests, Missions, and Journeys in Progress
 - Hesper Coldwell is hunting Mother Cindral through the fever pits.

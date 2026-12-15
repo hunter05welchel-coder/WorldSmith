@@ -47,6 +47,7 @@
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
 - **The Blossom Sisters** — faction — Healing order of Merci — 07 — _also heard as: —_
 - **The Broker Row Price Board** — term — Public notice, painted, with prices chalked fresh each morning — 19 — _also heard as: —_
+- **Broker Rule in Lastlight** — government — — — 13 — _also heard as: —_
 - **Brood** — person/being — Being of birth, change, and mutation; holds up the slow change of one thing into another — the force by… — 08 — _also heard as: —_
 
 ## C
@@ -61,6 +62,7 @@
 - **Coldcall** — power/magic/invention — Pulls the heat out of a body or object until it frosts over. The Wardens' standard way of making a corpse… — 10 — _also heard as: —_
 - **Coldcrows** — creature/plant — Bird — 09 — _also heard as: —_
 - **The Coldhouse** — place — Fortress — 04 — _also heard as: —_
+- **Concord Law** — government — — — 13 — _also heard as: —_
 - **Corin Kessel** — person/being — Heir of House Kessel and owner of most of Varrow's engine foundries; wants the throne — 08 — _also heard as: —_
 - **Corra Brine** — person/being — A clan-speaker of the Tide Courts, 41, who wants to be the next Tide-Queen — 08 — _also heard as: —_
 - **Corwin Lott** — person/being — A Dicecaster and master of Hazard, 39, who sells luck at the Crossroads of Seven Ruins — 08 — _also heard as: —_
@@ -187,6 +189,7 @@
 - **The North Road** — region/feature — Road — 03 — _also heard as: —_
 
 ## O
+- **Oath-Law** — government — — — 13 — _also heard as: —_
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
 - **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
 - **Oren Vass** — person/being — First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth… — 08 — _also heard as: —_
@@ -198,6 +201,7 @@
 - **Pale Culture** — culture/religion/language — The clans of the Pale — 06 — _also heard as: —_
 - **Pale Elk** — creature/plant — Mount and herd animal — 09 — _also heard as: —_
 - **The Pale Holds** — faction — Clan confederation — 07 — _also heard as: —_
+- **Pale Law** — government — — — 13 — _also heard as: —_
 - **Pale Lichen** — creature/plant — A grey-green crust on rock and wind-scoured ground — 09 — _also heard as: —_
 - **The Pale Whiteouts** — region/feature — — — 03 — _also heard as: —_
 - **Pall** — power/magic/invention — Necromancy. Raises and drives the dead, binds remains together, and draws the last strength out of the dying — 10 — _also heard as: —_
@@ -263,6 +267,7 @@
 - **The Thace Engine** — power/magic/invention — Turns energy stored in tempered stillglass into steady motion — the first engine that runs on magic… — 10 — _also heard as: —_
 - **The Thirteenth Stone** — term — Children's skipping rhyme — 19 — _also heard as: —_
 - **The Tide Courts** — faction — Elected council of sea clans — 07 — _also heard as: —_
+- **Tide Law** — government — — — 13 — _also heard as: —_
 - **The Tide Wars** — event/era — 902 – 915 AV — 12 — _also heard as: —_
 - **The Tide-Queen's Letter** — term — Private letter, unsigned — 19 — _also heard as: —_
 - **Tidekin** — people — Human lineage adapted to the sea — 05 — _also heard as: —_
@@ -282,6 +287,7 @@
 - **Vail's Tooth** — item/material — Relic — a dagger — 11 — _also heard as: —_
 - **Varric** — culture/religion/language — Most of Ossland; the common trade tongue everywhere — 06 — _also heard as: —_
 - **Varric Culture** — culture/religion/language — Humans of the Kingdom of Varrow — 06 — _also heard as: —_
+- **Varric Law** — government — — — 13 — _also heard as: —_
 - **Varric the Founder** — person/being — First king of Varrow, crowned in year 0 of the calendar — 08 — _also heard as: —_
 - **The Vell** — region/feature — River — 03 — _also heard as: —_
 - **The Vell Barges** — region/feature — River route — 03 — _also heard as: —_

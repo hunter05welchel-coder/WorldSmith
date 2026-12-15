@@ -697,7 +697,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Enemies:** Unknown
 - **Backstory:** Believed to be what decided the universe would exist at all, before the beings made the world inside it [[02 > The Creation]].
 - **Secrets:** It's real, and it's Hunter. Marrow runs only while he watches; when he looks away, everything stops, and no one inside notices [[01 > Canon Rules]].
-- **Current situation:** Only a rumor. Nothing is really known about it.
+- **Current situation:** Only a rumor. Nothing is really known about it. The beings know there was once an Observer, but it's been trillions of years since they last knew of it; to them it's almost an urban legend (Hunter, 2026-12-15).
 - **What moves it to act:** Unknown in the world. Out of world, Hunter's own choices.
 - **How it can change the world:** The rumor says anything. Out of world, Hunter starts time, watches, skips ahead, and adds expansions — new lands, seas, and beings — but never changes the present [[01 > Canon Rules]].
 - **Alive / dead / unknown:** Unknown
@@ -708,7 +708,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Who they are:** Deities of unfathomable purpose who created the world [[02 > The Creation]]
 - **Nature:** They work outside physics altogether. Physics relies on them, and the universe relies on physics.
 - **Costs:** They don't pay any price for their power.
-- **What they know:** Each knows what and who it is and its place in the world, and always knows what is happening in it — every deed, every death, where everyone is. Each acts only when it decides to, in whatever way it decides [[01 > Canon Rules]]. What happens inside minds and behind what's hidden is Luxna's to know [[08 > Luxna]].
+- **What they know:** Each knows what and who it is and its place in the world, and always knows what is happening in it — every deed, every death, where everyone is. Each acts only when it decides to, in whatever way it decides [[01 > Canon Rules]]. What happens inside minds and behind what's hidden is Luxna's to know [[08 > Luxna]]. Of the Observer they know only that there once was one; they last knew of it trillions of years ago, and to them it's almost an urban legend [[08 > The Observer]].
 - **How many:** Many more than the four mortals know — seventeen are recorded here. In-world, some theorize there are more than four (a belief the Fifth Seat is persecuted for).
 - **Worship:** Some people worship some of them [[06 > Worship of the Ancients]]
 - **Role in magic:** They made the ten powers, and they can grant free magic to mortals they notice — "one in a billion." [[10 > Magic from the Ancients]]

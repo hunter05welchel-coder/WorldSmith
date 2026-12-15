@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-15 | 01, 08 | Hunter: the beings know there was once an Observer, but it's been trillions of years since they last knew of it — almost an urban legend to them. Q24 answered. C13 flagged: Hush is recorded as the first being of all. |
 | 2026-12-15 | 01, 02, 08, 14 | Hunter: the Observer — a rumored being older than all the others, more dangerous and beautiful than all of them and their powers combined, unfathomable even to the beings, believed to have decided the universe exists, to know and see all, and to do or be anything. Nothing is really known about it. Out of world, it's Hunter. |
 | 2026-12-15 | 01 | Hunter: skips can also be a day or a week, as well as a month or a year. |
 | 2026-12-15 | 01 | Hunter: "Skipping is enough." There's no speed-up; time runs at normal speed and skipping ahead is the only way to move faster. The speed-up rule is retired. |
@@ -64,7 +65,7 @@ _Newest first. One line per update._
 _Gaps Claude has flagged. Answered questions move to the bottom with the answer._
 | # | Question | Related file / entry | Status |
 |---|----------|----------------------|--------|
-| Q24 | Do the beings know the Observer is real, or is it only a rumor to them too? | 08 > The Observer | Open |
+| — | No open questions right now. | — | — |
 
 ## Contradictions Flagged
 _Places where new info conflicts with existing canon. Hunter decides._
@@ -82,6 +83,7 @@ _Places where new info conflicts with existing canon. Hunter decides._
 | C10 — "Greyhallow to the Spine passes, 9 days by horse" didn't match the map, where the passes are three days away. | 03 > Roads, Routes, and Travel | Resolved 2026-12-14 — the 9 days is the whole King's Road, over the passes to Lastlight |
 | C11 — The Pale's Sunreturn ("when the sun rises after the long dark") needs polar night, which the known lands — all within one degree of latitude on a world this big — can't have in only one place. | 06 > Pale Culture, 02 > The Size of Marrow | Resolved 2026-12-14 — the known lands lie about 40° north; Sunreturn marks the end of the winter whiteout on the high Pale |
 | C12 — The beings always know what is happening (Hunter), but Luxna's gift is "knows anything it has studied" and its goal is to know everything, which would mean nothing if every being already knew it all. | 01 > Canon Rules, 08 > The Ancients (group), 08 > Luxna | Resolved 2026-12-14 — every being sees what happens; Luxna alone knows the inside of what it has studied: secrets, thoughts, and how things work |
+| C13 — The Observer is older than every other being (Hunter), but Hush is recorded as "the first being of all" (08 Hush; Vail's secret; 19 The Testimony of the Faceless). | 08 > The Observer, 08 > Hush, 08 > Vail, 19 > The Testimony of the Faceless | Open — Hunter decides |
 
 ## Ideas Awaiting Hunter
 _Claude's proposals that aren't canon yet._
@@ -106,6 +108,7 @@ _Anything replaced or removed, kept for history._
 - 2026-12-13 — **The Creation used nuclear fission.** Replaced by fusion. [[02 > The Creation (fission version)]]
 
 ## Answered Questions
+- Q24 Do the beings know the Observer is real — they know there was once an Observer, but last knew of it trillions of years ago; to them it's almost an urban legend (Hunter, 2026-12-15).
 - Q1 World name — Marrow.
 - Q2 How the beings are related — see the Relationship Map in 08.
 - Q4 More than four beings — yes; seventeen recorded.

@@ -5,7 +5,8 @@
    Map coordinates are 0..1 west→east (x) and north→south (y); entries store them ×100 as "Map pin: x, y". */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { makeGlobe, mapToDir, dirToMap, dirOf, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX } from './globe.js';
+import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX } from './globe.js';
+import { BEASTS, placeOf, loadBeast, face, makeSea } from './beasts.js';
 import { readLand, MASKS } from './data.js';
 import { makeLand, seasonColours, S, UNIT, REALM_COLOURS, REALM_NAMES } from './land.js';
 import { skyAt, seasonAt, dateText, dateOf, stillnessAbs, SEASON_PREVIEW, DAY_HOURS } from './calendar.js';
@@ -45,6 +46,9 @@ const CSS = `
 @keyframes wmpulse{50%{transform:scale(1.35);opacity:.55}}
 .wm-cap{position:absolute;left:12px;bottom:12px;z-index:2;max-width:70%;font:12.5px/1.4 system-ui;color:#cfc3b3;background:rgba(20,17,15,.72);border:1px solid #3a302a;border-radius:10px;padding:7px 10px;pointer-events:none}
 .wm-cap b{font:400 16px Georgia,serif;color:#efe7da}
+.wm-gl.lev i{border-color:#b9d7ff;box-shadow:0 0 12px rgba(160,200,255,.6);animation-duration:3.6s}
+.wm-gl.lev span{color:#d6e6ff}
+.wm-cap.sea{pointer-events:auto;cursor:pointer}
 .wm-flash{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .45s ease-out}
 .wm-toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:6;background:rgba(24,20,18,.95);border:1px solid #3a302a;color:#efe7da;font:13px system-ui;padding:8px 12px;border-radius:10px;pointer-events:none;transition:opacity .4s}
 .wm-msg{position:absolute;inset:0;display:grid;place-items:center;color:#9b8f82;font:14px system-ui;text-align:center;padding:30px}
@@ -443,6 +447,7 @@ function build(root, T, L, opts) {
     const a = b.dataset.a;
     if (a === 'in' || a === 'out') {
       if (mode === 'globe') globeZoom(a === 'in' ? 0.6 : 1.7);
+      else if (mode === 'sea') { seaFly = null; if (a === 'out' && atMax()) toGlobe(0.3); else seaZoom(a === 'in' ? 0.7 : 1.4); }
       else if (a === 'out' && camera.position.distanceTo(controls.target) >= controls.maxDistance * 0.985) toGlobe(0.3);
       else zoomBy(a === 'in' ? 0.7 : 1.4);
     }
@@ -478,7 +483,7 @@ function build(root, T, L, opts) {
       const groups = [['place', 'Places'], ['relic', 'Relics'], ['region', 'Regions'], ['feature', 'Rivers and landmarks'], ['other', 'Others']];
       menu.innerHTML = groups.map(([k, t]) => { const ms = marks.filter(m => (m.pin.kind === k || (k === 'other' && !['place', 'relic', 'region', 'feature', 'sea'].includes(m.pin.kind))) && m.pin.ref);
         return ms.length ? `<div class="h">${t}</div>` + ms.sort((a, b) => a.pin.name.localeCompare(b.pin.name)).map(m => `<button data-i="${marks.indexOf(m)}">${m.pin.name.replace(/</g, '&lt;')}</button>`).join('') : ''; }).join('');
-      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-i]'); if (!l) return; const m = marks[+l.dataset.i]; closeMenu(); if (mode === 'globe') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, m.pin.kind === 'region' ? 320 : 90); });
+      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-i]'); if (!l) return; const m = marks[+l.dataset.i]; closeMenu(); if (mode !== 'map') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, m.pin.kind === 'region' ? 320 : 90); });
       root.appendChild(menu);
     }
   });
@@ -504,9 +509,9 @@ function build(root, T, L, opts) {
   // --- input: taps (select / place a pin), keys, wheel
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   let down = null;
-  renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now(), n: (down && down.n ? down.n : 0) + 1 }; closeMenu(); fly = null; turnTo = null; });
+  renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now(), n: (down && down.n ? down.n : 0) + 1 }; closeMenu(); fly = null; turnTo = null; seaFly = null; });
   renderer.domElement.addEventListener('pointerup', e => {
-    if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; const d = down; down = null;
+    if (!down) return; if (mode === 'sea') { down = null; return; } const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; const d = down; down = null;
     if (moved > 8 || dt > 600 || d.n > 1) return;
     const r = renderer.domElement.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -523,7 +528,7 @@ function build(root, T, L, opts) {
 
   // --- sizing
   let globe = null;
-  function resize() { const w = root.clientWidth || 1, h = root.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (globe) globe.resize(w, h); }
+  function resize() { const w = root.clientWidth || 1, h = root.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (globe) globe.resize(w, h); if (seaCam) { seaCam.aspect = w / h; seaCam.updateProjectionMatrix(); } }
   const ro = new ResizeObserver(resize); ro.observe(root);
 
   // --- the globe: zoom out past the map and Marrow turns into a planet the known lands are a speck on
@@ -533,17 +538,44 @@ function build(root, T, L, opts) {
   const glEl = document.createElement('div'); glEl.className = 'wm-gl'; glEl.innerHTML = '<i></i><span>The Known Lands</span>'; glEl.style.display = 'none'; root.appendChild(glEl);
   const cap = document.createElement('div'); cap.className = 'wm-cap'; cap.style.display = 'none';
   cap.innerHTML = '<b>Marrow</b><br>About as wide as Jupiter. Everything anyone knows is the marked corner — the rest is uncharted.'; root.appendChild(cap);
+  // --- the leviathans: where each one is, its sign on the globe, and a name to tap that flies down to it
+  const DEG = Math.PI / 180;
+  const levs = BEASTS.map(def => {
+    const el = def.sea ? document.createElement('div') : null;
+    if (el) { el.className = 'wm-gl lev'; el.innerHTML = '<i></i><span></span>'; el.querySelector('span').textContent = def.name; el.style.display = 'none'; root.appendChild(el); }
+    const b = { def, el, dir: new THREE.Vector3(), fwd: new THREE.Vector3(), lat: 0, lon: 0, heading: 0 };
+    if (el) el.addEventListener('click', ev => { ev.stopPropagation(); if (dragged < 6) flyToSea(b); });
+    return b;
+  });
+  function placeBeasts() {
+    const a = worldAbs(), st = stillnessAbs();
+    levs.forEach(b => {
+      const p = placeOf(b.def, a, st); b.heading = p.heading;
+      if (p.lat == null) return;
+      b.lat = p.lat * DEG; b.lon = p.lon * DEG; dirOf(b.lat, b.lon, b.dir);
+      const e = new THREE.Vector3(Math.cos(b.lon), 0, -Math.sin(b.lon)), n = northOf2(b.lat, b.lon);
+      b.fwd.copy(n).multiplyScalar(Math.cos(p.heading * DEG)).addScaledVector(e, Math.sin(p.heading * DEG));
+    });
+    globe.setSigns(levs.filter(b => b.def.sign && b.def.sea).map(b => ({ dir: b.dir, kind: b.def.sign, fwd: b.fwd })));
+  }
   const flash = document.createElement('div'); flash.className = 'wm-flash'; root.appendChild(flash);
   let toastEl = null;
   function toast(t) { if (toastEl) toastEl.remove(); toastEl = document.createElement('div'); toastEl.className = 'wm-toast'; toastEl.textContent = t; root.appendChild(toastEl); const me = toastEl; setTimeout(() => { me.style.opacity = 0; setTimeout(() => me.remove(), 450); }, 1800); }
   function doFlash() { flash.style.transition = 'none'; flash.style.background = U.uNight.value > 0.5 ? '#0b0e16' : '#8ea3b8'; flash.style.opacity = 1; flash.getBoundingClientRect(); flash.style.transition = ''; flash.style.opacity = 0; }
   function showGlobeUI(on) {
     overlay.style.display = on ? 'none' : ''; compass.style.display = on ? 'none' : ''; cap.style.display = on ? '' : 'none';
-    glEl.style.display = on ? '' : 'none'; if (on) { select(null); closeMenu(); }
+    glEl.style.display = on ? '' : 'none'; if (on) { select(null); closeMenu(); } else levs.forEach(b => { if (b.el) b.el.style.display = 'none'; });
     controls.enabled = !on;
   }
   function toGlobe(alt) {
     if (opts.placing || mode === 'globe') return;
+    if (mode === 'sea') {
+      G.lat = seaB.lat; G.lon = seaB.lon; G.alt = ALT_HAND * 1.06; G.roll = 0; G.anim = null;
+      seaCtl.enabled = false; seaFly = null; seaCap.style.display = 'none';
+      mode = 'globe'; outAcc = 0; showGlobeUI(true); doFlash(); applyTime();
+      if (alt) G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: G.lat, lon: G.lon, alt }, t: 0, dur: 1.6 };
+      return;
+    }
     const t = controls.target, ll = latLonOf(mapToDir(t.x / S + 0.5, t.z / S + 0.5));
     G.lat = ll.lat; G.lon = ll.lon; G.alt = ALT_HAND * 1.06; G.roll = -controls.getAzimuthalAngle(); G.anim = null;
     mode = 'globe'; outAcc = 0; showGlobeUI(true); doFlash();
@@ -552,21 +584,25 @@ function build(root, T, L, opts) {
   function toMap(x, y) {
     if (mode === 'map') return;
     if (x == null) { const m = dirToMap(dirOf(G.lat, G.lon)); x = Math.min(0.9, Math.max(0.1, m.x)); y = Math.min(0.9, Math.max(0.1, m.y)); }
-    mode = 'map'; G.anim = null; showGlobeUI(false); doFlash();
+    if (mode === 'sea') { seaCtl.enabled = false; seaFly = null; seaCap.style.display = 'none'; }
+    mode = 'map'; G.anim = null; showGlobeUI(false); doFlash(); applyTime();
     controls.target.copy(toWorld(x, y, 0));
     camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(controls.maxDistance * 0.96, 0.36, 0));
     controls.update();
   }
   function globeZoom(f) {
     if (G.anim) return;
-    if (f < 1) {   // zooming in steers toward the known lands — nothing else is charted
+    if (f < 1) {   // zooming in steers toward the known lands, or a leviathan if its sign is nearer — nothing else is charted
+      const here = dirOf(G.lat, G.lon); let tl = LAT0, tn = LON0, best = here.angleTo(globe.C);
+      levs.forEach(b => { if (b.def.sea) { const a = here.angleTo(b.dir); if (a < best) { best = a; tl = b.lat; tn = b.lon; } } });
       const k = Math.min(1, (1 - f) * 2.4 * sstep(1.0, 0.05, G.alt));
-      G.lat += (LAT0 - G.lat) * k; G.lon += wrapAng(LON0 - G.lon) * k;
+      G.lat += (tl - G.lat) * k; G.lon += wrapAng(tn - G.lon) * k;
     }
     G.alt = Math.min(ALT_MAX, Math.max(ALT_HAND, G.alt * f));
     if (G.alt <= ALT_HAND * 1.001) {
-      const ang = dirOf(G.lat, G.lon).angleTo(globe.C);
-      if (ang < GW * 0.45) toMap(); else toast('Uncharted — nothing has been written here yet.');
+      const here = dirOf(G.lat, G.lon), lb = levs.find(b => b.def.sea && here.angleTo(b.dir) < 0.012);
+      if (lb) toSea(lb);
+      else if (here.angleTo(globe.C) < GW * 0.45) toMap(); else toast('Uncharted — nothing has been written here yet.');
     }
   }
   function flyDown() {
@@ -574,9 +610,48 @@ function build(root, T, L, opts) {
     G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: LAT0, lon: LON0, alt: ALT_HAND }, t: 0, dur: Math.min(3, 1.2 + Math.log(G.alt / ALT_HAND) * 0.3), done: () => toMap(0.5, 0.5) };
   }
   glEl.addEventListener('click', ev => { ev.stopPropagation(); if (dragged < 6) flyDown(); });
+
+  // --- the open sea round a leviathan: fly down on its sign and you're there, at true size
+  let seaW = null, seaB = null, seaCam = null, seaCtl = null, seaFly = null;
+  const seaBase = new THREE.Color();
+  const seaCap = document.createElement('div'); seaCap.className = 'wm-cap sea'; seaCap.style.display = 'none'; root.appendChild(seaCap);
+  seaCap.addEventListener('click', ev => { ev.stopPropagation(); const r = seaB && opts.beastRef && opts.beastRef(seaB.def.name); if (r && opts.onOpen) opts.onOpen(r); });
+  function ensureSea() {
+    if (seaW) return;
+    seaW = makeSea(U, land.uniforms.uNoise.value, sky);
+    seaCam = new THREE.PerspectiveCamera(45, camera.aspect, 0.01, 90000);
+    seaCtl = new OrbitControls(seaCam, renderer.domElement);
+    seaCtl.enableDamping = true; seaCtl.dampingFactor = 0.09; seaCtl.enablePan = false; seaCtl.rotateSpeed = 0.5; seaCtl.zoomSpeed = 1.1;
+    seaCtl.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
+    seaCtl.enabled = false;
+  }
+  function flyToSea(b) {
+    if (mode !== 'globe') return;
+    G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: b.lat, lon: b.lon, alt: ALT_HAND }, t: 0, dur: Math.min(3, 1.2 + Math.log(G.alt / ALT_HAND) * 0.3), done: () => toSea(b) };
+  }
+  function toSea(b) {
+    ensureSea();
+    const def = b.def;
+    mode = 'sea'; seaB = b; G.anim = null; outAcc = 0;
+    showGlobeUI(false); overlay.style.display = 'none'; compass.style.display = 'none'; controls.enabled = false; seaCtl.enabled = true;
+    seaCap.innerHTML = '<b></b><br><span></span>' + (opts.beastRef && opts.onOpen ? ' <u>Read more</u>' : '');
+    seaCap.querySelector('b').textContent = def.name; seaCap.querySelector('span').textContent = def.blurb; seaCap.style.display = '';
+    doFlash();
+    seaCtl.minDistance = def.size * 0.4; seaCtl.maxDistance = def.size * 40;
+    seaCtl.minPolarAngle = 0.05; seaCtl.maxPolarAngle = def.storm ? 2.4 : 1.52;
+    seaCtl.target.set(0, Math.max(def.y, def.size * 0.12), 0);
+    const az = (220 - b.heading) * DEG;   // come in toward its head, a little to one side
+    seaFly = { t: 0, d0: seaCtl.maxDistance * 0.95, d1: def.size * 2.4, p0: 0.3, p1: def.storm ? 1.42 : 1.2, az };
+    seaCam.position.copy(seaCtl.target).add(new THREE.Vector3().setFromSphericalCoords(seaFly.d0, seaFly.p0, az));
+    applyTime();
+    loadBeast(def, U).then(g => { if (seaB !== b || gone) return; face(g, b.heading); seaW.set(g); }).catch(e => { console.error(e); toast('This leviathan couldn\'t be loaded.'); });
+  }
+  const atMax = () => mode === 'sea' ? seaCam.position.distanceTo(seaCtl.target) >= seaCtl.maxDistance * 0.985 : camera.position.distanceTo(controls.target) >= controls.maxDistance * 0.985;
+  function seaZoom(f) { const off = seaCam.position.clone().sub(seaCtl.target); seaCam.position.copy(seaCtl.target).add(off.setLength(Math.min(seaCtl.maxDistance, Math.max(seaCtl.minDistance, off.length() * f)))); }
   root.addEventListener('wheel', e => {
     if (e.target.closest && e.target.closest('.wm-menu,.wm-card')) return;
     if (mode === 'globe') { e.preventDefault(); e.stopImmediatePropagation(); globeZoom(Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.0016))); return; }
+    if (mode === 'sea') { seaFly = null; if (e.deltaY > 0 && atMax()) { if (++outAcc >= 3) toGlobe(); } else outAcc = 0; return; }
     const dist = camera.position.distanceTo(controls.target);
     if (e.deltaY > 0 && dist >= controls.maxDistance * 0.985) { if (++outAcc >= 3) toGlobe(); } else outAcc = 0;
   }, { capture: true, passive: false });
@@ -591,7 +666,7 @@ function build(root, T, L, opts) {
       const d = pdist();
       if (pinch0 && d) {
         if (mode === 'globe') globeZoom(pinch0 / d);
-        else if (d < pinch0 * 0.985 && camera.position.distanceTo(controls.target) >= controls.maxDistance * 0.985) { outT += pinch0 / d - 1; if (outT > 0.12) { outT = 0; toGlobe(); } }
+        else if (d < pinch0 * 0.985 && atMax()) { outT += pinch0 / d - 1; if (outT > 0.12) { outT = 0; toGlobe(); } }
       }
       pinch0 = d; return;
     }
@@ -608,7 +683,9 @@ function build(root, T, L, opts) {
   let abs = currentAbs(), dayNo = 0;
   function applyTime() {
     abs = currentAbs();
-    const sk = skyAt(abs), sun = v3(sk.sun), widow = v3(sk.widow), ember = v3(sk.ember);
+    placeBeasts();
+    const here = mode === 'sea' && seaB ? seaB : null;
+    const sk = here ? skyAt(abs, here.lat / DEG, here.lon / DEG) : skyAt(abs), sun = v3(sk.sun), widow = v3(sk.widow), ember = v3(sk.ember);
     dayNo = abs;
     const dayness = sstep(-0.12, 0.2, sun.y), dusk = sstep(0.32, 0.02, Math.abs(sun.y)) * sstep(-0.2, 0.05, sun.y), night = 1 - dayness;
     U.uSunDir.value.copy(sun);
@@ -626,6 +703,12 @@ function build(root, T, L, opts) {
     skyU.uTop.value.copy(top); skyU.uDusk.value = dusk;
     U.uHazeCol.value.copy(cmix(hor.toArray(), top.toArray(), 0.35));
     skyU.uWidow.value.copy(widow); skyU.uEmber.value.copy(ember); U.uNight.value = night; skyU.uWidowVis.value = wv; skyU.uEmberVis.value = ev;
+    if (here && here.def.storm) {   // under Fork's storm: the sun is lost in cloud, the sea and sky go slate grey
+      U.uSunCol.value.multiplyScalar(0.22); U.uAmbSky.value.lerp(new THREE.Color(0.30, 0.32, 0.38).multiplyScalar(0.3 + 0.7 * dayness), 0.7);
+      U.uFogCol.value.copy(new THREE.Color(0.30, 0.32, 0.37).multiplyScalar(0.25 + 0.75 * dayness)); skyU.uTop.value.copy(U.uFogCol.value).multiplyScalar(0.7);
+      U.uHazeCol.value.copy(U.uFogCol.value); skyU.uWidowVis.value = 0; skyU.uEmberVis.value = 0; U.uMoonCol.value.multiplyScalar(0.15); skyU.uDusk.value = 0;
+    }
+    seaBase.copy(U.uAmbSky.value);
     // the season on the land
     const se = seasonAt(sk.doy), sc = seasonColours(se), lu = land.uniforms;
     lu.uGrass.value.setRGB(...sc.grass); lu.uLeaf.value.setRGB(...sc.leaf);
@@ -644,7 +727,7 @@ function build(root, T, L, opts) {
 
   // --- the frame loop
   const tmp = new THREE.Vector3();
-  let last = performance.now(), raf = 0, alive = true, timeTick = 0;
+  let last = performance.now(), raf = 0, alive = true, gone = false, timeTick = 0;
   const perf = { t: 0, n: 0, max: Math.min(window.devicePixelRatio || 1, 1.5) };
   function frame(now) {
     if (!alive) return;
@@ -664,6 +747,25 @@ function build(root, T, L, opts) {
     }
     timeTick += dt; if (timeTick > 1) { timeTick = 0; if (clock.mode === 'live' && opts.worldTime) applyTime(); }
 
+    if (mode === 'sea') {
+      if (keys['+'] || keys['='] || keys.r) seaZoom(1 - dt * 1.5);
+      if (keys['-'] || keys.f) { if (atMax()) { outT += dt; if (outT > 0.4) { outT = 0; toGlobe(); return; } } else seaZoom(1 + dt * 1.5); }
+      if (seaFly) {
+        seaFly.t = Math.min(1, seaFly.t + dt / 2.8); const k = seaFly.t < 0.5 ? 4 * seaFly.t ** 3 : 1 - (-2 * seaFly.t + 2) ** 3 / 2;
+        const d = Math.exp(Math.log(seaFly.d0) + (Math.log(seaFly.d1) - Math.log(seaFly.d0)) * k);
+        seaCam.position.copy(seaCtl.target).add(new THREE.Vector3().setFromSphericalCoords(d, seaFly.p0 + (seaFly.p1 - seaFly.p0) * k, seaFly.az));
+        if (seaFly.t >= 1) seaFly = null;
+      }
+      seaCtl.update();
+      if (seaCam.position.y < 0.02) seaCam.position.y = 0.02;
+      const sd = seaCam.position.distanceTo(seaCtl.target);
+      seaCam.near = Math.max(0.004, Math.min(sd * 0.03, seaCam.position.y * 0.6)); seaCam.far = 90000; seaCam.updateProjectionMatrix();
+      U.uFogDensity.value = seaB.def.storm ? 0.014 : 0.35 / (sd + 400);
+      seaW.update(dt, U.uTime.value, seaCam);
+      if (seaB.def.storm) U.uAmbSky.value.copy(seaBase).multiplyScalar(1 + seaW.flash * 1.4);
+      renderer.render(seaW.scene, seaCam);
+      return;
+    }
     if (mode === 'globe') {
       const tk = dt * 1.1 * Math.min(G.alt, 1.4);
       if (keys.w || keys.arrowup) G.lat = Math.min(1.45, G.lat + tk); if (keys.s || keys.arrowdown) G.lat = Math.max(-1.45, G.lat - tk);
@@ -673,6 +775,11 @@ function build(root, T, L, opts) {
       globe.update(dt, frac, abs, layers.clouds);
       const w = root.clientWidth, h = root.clientHeight, sp = G.alt > 0.045 ? globe.project(globe.C, w, h) : null;
       if (sp) { glEl.style.display = ''; glEl.style.transform = `translate(${sp.x}px,${sp.y}px)`; glEl.style.opacity = sstep(0.045, 0.12, G.alt); } else glEl.style.display = 'none';
+      levs.forEach(b => {
+        if (!b.el) return;
+        const lp = layers.labels && G.alt < 0.7 && G.alt > 0.02 ? globe.project(b.dir, w, h) : null;
+        if (lp) { b.el.style.display = ''; b.el.style.transform = `translate(${lp.x}px,${lp.y}px)`; b.el.style.opacity = sstep(0.7, 0.35, G.alt) * sstep(0.02, 0.05, G.alt); } else b.el.style.display = 'none';
+      });
       cap.style.opacity = sstep(0.12, 0.5, G.alt);
       return;
     }
@@ -802,9 +909,14 @@ function build(root, T, L, opts) {
   }
 
   loadHD();
+  // Span, wading the edge of the Western Deep — on the far western horizon from the known lands, at its true size
+  const spanDef = BEASTS.find(d => d.mapX != null);
+  if (spanDef) setTimeout(() => loadBeast(spanDef, U).then(g => {
+    if (gone) return; face(g, spanDef.heading); const p = toWorld(spanDef.mapX, spanDef.mapY, 0); g.position.set(p.x, spanDef.y, p.z); scene.add(g);
+  }).catch(() => {}), 900);
 
   return {
-    flyTo(name) { const m = marks.find(x => x.pin.name === name); if (m) { if (mode === 'globe') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, 90); } },
+    flyTo(name) { const m = marks.find(x => x.pin.name === name); if (m) { if (mode !== 'map') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, 90); } },
     globe(alt, lat, lon) { if (mode !== 'globe') toGlobe(); G.anim = null; if (alt) G.alt = alt; if (lat != null) G.lat = lat; if (lon != null) G.lon = lon; },
     mode() { return mode; },
     view() { if (mode === 'globe') return { globe: { lat: G.lat, lon: G.lon, alt: G.alt } }; const t = controls.target; return { x: t.x / S + 0.5, y: t.z / S + 0.5, dist: camera.position.distanceTo(t), az: controls.getAzimuthalAngle(), polar: controls.getPolarAngle() }; },
@@ -812,14 +924,17 @@ function build(root, T, L, opts) {
     setPreview(hour, season) { clock.mode = hour ? 'preview' : 'live'; if (hour) clock.hour = hour; if (season) clock.season = season; applyTime(); },
     look(x, y, dist, polar, az) { controls.target.copy(toWorld(x, y, land.heightAt(x, y))); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar == null ? 0.7 : polar, az || 0)); controls.update(); },
     debug(v) { land.uniforms.uDebug.value = v; },
-    _inner() { return { scene, routes, renderer, camera }; },
+    sea(name) { const b = levs.find(x => x.def.name === name && x.def.sea); if (b) toSea(b); return !!b; },
+    seaView(dist, polar, az) { seaFly = null; seaCam.position.copy(seaCtl.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, az)); seaCtl.update(); },
+    seaReady() { return !!(seaW && seaW.beast); },
+    _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     stats() { return { routes: routes.children.length, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     pause() { alive = false; cancelAnimationFrame(raf); },
     unmount() {
-      alive = false; cancelAnimationFrame(raf); ro.disconnect();
+      alive = false; gone = true; cancelAnimationFrame(raf); ro.disconnect();
       window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
-      controls.dispose(); globe.dispose(); land.dispose();
+      controls.dispose(); globe.dispose(); land.dispose(); if (seaW) { seaCtl.dispose(); seaW.dispose(); }
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { Object.values(o.material.uniforms || {}).forEach(u => u && u.value && u.value.isTexture && u.value.dispose()); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
       renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) { }
       root.remove();

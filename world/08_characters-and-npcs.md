@@ -950,7 +950,7 @@ _A creature with a name of its own — a king's yoked dragon, a beast everyone k
 - **Kind:** Leviathan [[09 > Leviathans]]
 - **Bound to / kept by:** Reach, whose companion it has been since the Creation [[08 > Reach]]
 - **Where:** The edges of the known lands, out on the far seas
-- **Notable trait:** Limbs too long to end, with joints in the wrong places, wading the far seas so tall its head is in the clouds. It walks the edges of the known lands and keeps their seas stretched with Reach [[03 > The Western Deep]]. Sailors back from the Western Deep tell of legs like towers on the horizon that never came closer.
+- **Notable trait:** Limbs too long to end, with joints in the wrong places, wading the far seas so tall its head is in the clouds — about ten kilometres from the sea to its crown. It walks the edges of the known lands and keeps their seas stretched with Reach [[03 > The Western Deep]]. Sailors back from the Western Deep tell of legs like towers on the horizon that never came closer.
 - **Drives:** To keep everything apart; to walk the edges; to follow Reach's will.
 - **Temper:** Bold 5 · Kind 4 · Loyal 10 · Rash 1
 - **Bonds:** Reach: devoted (+3) · Gulf: hostile (−2) · Peer: friendly (+1)

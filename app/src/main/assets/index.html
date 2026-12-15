@@ -833,6 +833,7 @@ function vMap(placePath, placeName, focusName) {
       pins: mapPins(), routes: mapRoutes(), view: MAPVIEW, placing: placeName || null,
       onOpen: ref => { const d = doc(ref.path); if (d) go(entryHref(d, { name: ref.name })); },
       portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
+      beastRef: name => { const d = S.docs.find(x => x.num === '08'); return d && World.entries(d).some(e => e.name === name) ? { path: d.path, name } : null; },
       onPlace: (x, y) => {
         change({ type: 'field', path: placePath, entry: placeName, label: 'Map pin', value: (x * 100).toFixed(1) + ', ' + (y * 100).toFixed(1) }, `pinned ${placeName} on the map`, true);
         back(); toast('Pinned', 'Undo', undo);

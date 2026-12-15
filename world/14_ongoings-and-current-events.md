@@ -71,6 +71,15 @@ _Entry template:_
 - **Current state:** Hiring Hollowborn guides.
 - **Last updated:** 9 Longdark, 1312 AV
 
+### Where the Leviathans Are `[CANON]`
+- **Started:** Since the Creation
+- **What is happening:** Three of the seventeen leviathans have been placed in the world. Haven drifts on the warm sea of the uncharted south, about 14° S and 36° E, shedding blossom that spreads behind it in a pale pink slick over a thousand kilometres long. Fork rides a great storm about 3,000 km across near 17° N and 58° W; the storm turns round the serpent wherever it goes, lit from inside by lightning. Span stands about 300 km west of the known lands at the edge of the Western Deep, about ten kilometres tall, and never comes closer [[08 > Span]]. Haven and Fork wander with their beings' wills; Span keeps to the edge of the known seas.
+- **Who is involved:** Haven (Merci), Fork (Arc), Span (Reach) [[08 > Haven]], [[08 > Fork]], [[08 > Span]]
+- **Where:** The uncharted world, and the far edge of the Western Deep [[03 > The Western Deep]]
+- **Stakes:** None that mortals know of — to the known lands they are legends and sailors' stories [[09 > Leviathans]].
+- **Current state:** Held still in the Stillness. The other fourteen haven't been placed yet.
+- **Last updated:** 9 Longdark, 1312 AV
+
 ## Active Wars and Conflicts
 - No open wars. The Wardens of the Cold are fighting the Warm Hand in the Drownlands; the Deep Clans are skirmishing with relic hunters in the Sink; Pale raiders cross the Rime Wall in hard winters.
 

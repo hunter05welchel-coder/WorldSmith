@@ -29,19 +29,22 @@ export const widowPhase = abs => frac(0.5 + (abs - TIDE_NIGHT) / 32);
 export const emberPhase = abs => frac(0.5 + (abs - TIDE_NIGHT) / 9);
 
 // a direction in the sky, in map space: x east, y up, z south
-function skyDir(hourAngle, dec, out) {
+function skyDir(hourAngle, dec, out, lat = LAT) {
   const e = -Math.cos(dec) * Math.sin(hourAngle);
-  const n = Math.cos(LAT) * Math.sin(dec) - Math.sin(LAT) * Math.cos(dec) * Math.cos(hourAngle);
-  const u = Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(hourAngle);
+  const n = Math.cos(lat) * Math.sin(dec) - Math.sin(lat) * Math.cos(dec) * Math.cos(hourAngle);
+  const u = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(hourAngle);
   out = out || [0, 0, 0]; out[0] = e; out[1] = u; out[2] = -n; return out;
 }
-export function skyAt(abs) {
+// the sky over the known lands, or (given a latitude and longitude in degrees) over anywhere else on Marrow:
+// east of the known lands the sun comes up earlier, and south of the equator the seasons turn round
+export function skyAt(abs, latDeg, lonDeg) {
   const t = frac(abs), doy = Math.floor(abs) - Math.floor(Math.floor(abs) / YEAR_DAYS) * YEAR_DAYS + t;
   const dec = TILT * Math.sin(2 * Math.PI * (doy - 79) / YEAR_DAYS);       // longest day mid-Highsun
-  const H = 2 * Math.PI * (t - 0.5);
+  const lat = latDeg == null ? LAT : latDeg * Math.PI / 180;
+  const H = 2 * Math.PI * (t + (lonDeg || 0) / 360 - 0.5);
   const wp = widowPhase(abs), ep = emberPhase(abs);
   return {
-    sun: skyDir(H, dec), widow: skyDir(H - 2 * Math.PI * wp, dec * 0.9 + 0.05), ember: skyDir(H - 2 * Math.PI * ep, dec * 0.6 - 0.08),
+    sun: skyDir(H, dec, null, lat), widow: skyDir(H - 2 * Math.PI * wp, dec * 0.9 + 0.05, null, lat), ember: skyDir(H - 2 * Math.PI * ep, dec * 0.6 - 0.08, null, lat),
     widowPhase: wp, emberPhase: ep, doy,
   };
 }

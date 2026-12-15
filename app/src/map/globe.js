@@ -11,6 +11,7 @@ export const ALT_HAND = 0.0165;            // camera height (in planet radii) wh
 export const ALT_MAX = 6.5;
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+export const northOf2 = (lat, lon) => new THREE.Vector3(-Math.sin(lat) * Math.sin(lon), Math.cos(lat), -Math.sin(lat) * Math.cos(lon));
 export const dirOf = (lat, lon, v = new THREE.Vector3()) => v.set(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon));
 const northOf = (lat, lon) => new THREE.Vector3(-Math.sin(lat) * Math.sin(lon), Math.cos(lat), -Math.sin(lat) * Math.cos(lon));
 const C = dirOf(LAT0, LON0), E = new THREE.Vector3(Math.cos(LON0), 0, -Math.sin(LON0)), N = northOf(LAT0, LON0);
@@ -30,6 +31,7 @@ const planetVS = `varying vec3 vP; varying vec3 vV;
 void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`;
 const planetFS = `
 uniform sampler2D uAlb, uDep, uGlow; uniform vec3 uC, uE, uN, uSun; uniform float uW, uTime, uClouds, uAlt;
+uniform vec4 uSign[4]; uniform vec3 uSignF[4];   // where a leviathan's sign is (xyz) and what it is (w: 1 petals, 2 storm); the way it faces
 varying vec3 vP; varying vec3 vV;
 ${NOISE}
 void main(){
@@ -53,12 +55,40 @@ void main(){
     col = mix(col, kc, known);
     glow = texture2D(uGlow, mp).r * known;
   }
+  // the signs of the leviathans out in the uncharted world
+  float storm = 0.0, flick = 0.0, petals = 0.0;
+  for (int i = 0; i < 4; i++) {
+    vec4 sg = uSign[i];
+    if (sg.w < 0.5 || dot(d, sg.xyz) < 0.995) continue;
+    vec3 b = sg.xyz, e1 = normalize(cross(vec3(0.0, 1.0, 0.0), b)), n1 = cross(b, e1);
+    vec2 q = vec2(dot(d, e1), dot(d, n1));
+    if (sg.w < 1.5) {          // Haven: its blossom drifts out behind it, a pale pink slick over a thousand kilometres long
+      vec3 f = uSignF[i]; vec2 fq = normalize(vec2(dot(f, e1), dot(f, n1)) + 1e-6);
+      float al = dot(q, fq), sd = dot(q, vec2(-fq.y, fq.x)), bh = max(-al, 0.0);
+      float a = smoothstep(0.0012, -0.0004, al)*exp(-bh/0.012)*exp(-pow(sd/(0.0012 + bh*0.16), 2.0));
+      petals = max(petals, a*(0.45 + 0.8*fbm(vec3(al*500.0, sd*1400.0, 2.0))));
+    } else {                   // Fork: a great storm turning round the serpent, about 3,000 km across
+      vec2 p = q/0.022; float r = length(p);
+      float ang = 2.6*log(max(r, 0.04)) - uTime*0.04;          // twisted tighter toward the eye, so any cloud becomes a spiral arm
+      vec2 pr = vec2(cos(ang)*p.x - sin(ang)*p.y, sin(ang)*p.x + cos(ang)*p.y);
+      float nz = fbm(vec3(pr*3.0, 4.0) + b*9.0), nz2 = fbm(vec3(pr*9.0, 7.0) + b*5.0);
+      float arms = 0.5 + 0.5*sin(atan(pr.y, pr.x)*2.0 + r*1.5);
+      float dens = smoothstep(1.25, 0.45, r)*smoothstep(0.05, 0.14, r)*clamp(nz*1.25 + arms*0.4 + nz2*0.25 - 0.38, 0.0, 1.0);
+      storm = max(storm, clamp(dens*1.7, 0.0, 1.0));
+      vec2 cell = floor(p*14.0), fp = fract(p*14.0) - 0.5;       // lightning: small flashes coming and going across it
+      flick = max(flick, step(0.975, h3(vec3(cell, floor(uTime*5.0))))*smoothstep(0.45, 0.0, length(fp))*smoothstep(1.0, 0.3, r));
+    }
+  }
+  col = mix(col, vec3(0.80, 0.56, 0.64), clamp(petals, 0.0, 1.0)*0.85);
   vec3 lit = col*(0.035 + 1.15*max(ndl, 0.0)) + col*vec3(0.30, 0.10, 0.03)*smoothstep(0.22, 0.0, abs(ndl));
   // weather over the whole world, thinner over the known lands and gone when you're down near the map
   float cl = fbm(d*13.0 + vec3(uTime*0.004, 0.0, uTime*0.002)) * 0.75 + fbm(d*41.0 - vec3(0.0, uTime*0.003, 0.0)) * 0.25;
   float cloud = smoothstep(0.54, 0.72, cl) * uClouds * mix(0.8, 0.15, smoothstep(3.0, 0.4, r)) * smoothstep(0.02, 0.14, uAlt);
   vec3 cc = vec3(0.92, 0.93, 0.95)*(0.03 + 1.05*max(ndl, 0.0)) + vec3(0.40, 0.15, 0.05)*smoothstep(0.22, 0.0, abs(ndl))*0.4;
   lit = mix(lit, cc, cloud*0.85);
+  vec3 sc = vec3(0.62, 0.64, 0.70)*(0.03 + 1.0*max(ndl, 0.0)) + vec3(0.40, 0.15, 0.05)*smoothstep(0.22, 0.0, abs(ndl))*0.3;
+  lit = mix(lit, sc, storm*0.92);
+  lit += vec3(0.62, 0.50, 1.0)*flick*storm*(1.0 - 0.7*day)*1.3;   // lightning in the storm
   lit += vec3(1.0, 0.35, 0.08)*glow*(1.0 - day)*1.4;            // the Ashward's lava, seen from space at night
   float rim = pow(1.0 - max(dot(normalize(cameraPosition - vP), d), 0.0), 5.0);
   lit = mix(lit, vec3(0.30, 0.48, 0.85)*(0.15 + 0.85*day), rim*0.45*smoothstep(-0.3, 0.3, ndl));
@@ -82,7 +112,8 @@ export function makeGlobe(renderer, tex, pins) {
   // the painted map (made by map.js from the land data, sea already painted in), stored north-up like the depth grid
   const albT = tex.albedo;
   const pu = { uAlb: { value: albT }, uDep: { value: tex.depth }, uGlow: { value: tex.glow }, uC: { value: C }, uE: { value: E }, uN: { value: N },
-    uSun: { value: sun }, uW: { value: W }, uTime: { value: 0 }, uClouds: { value: 1 }, uAlt: { value: 1 } };
+    uSun: { value: sun }, uW: { value: W }, uTime: { value: 0 }, uClouds: { value: 1 }, uAlt: { value: 1 },
+    uSign: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uSignF: { value: [0, 1, 2, 3].map(() => new THREE.Vector3()) } };
   const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), new THREE.ShaderMaterial({ vertexShader: planetVS, fragmentShader: planetFS, uniforms: pu }));
   scene.add(planet);
   const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.03, 128, 64), new THREE.ShaderMaterial({ vertexShader: atmoVS, fragmentShader: atmoFS,
@@ -152,6 +183,8 @@ export function makeGlobe(renderer, tex, pins) {
       return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h };
     },
     sunDir: sun,
+    // the leviathans' signs: [{ dir, kind: 'petals' | 'storm', fwd }]
+    setSigns(list) { pu.uSign.value.forEach((v, i) => { const g = list[i]; if (g) { v.set(g.dir.x, g.dir.y, g.dir.z, g.kind === 'storm' ? 2 : 1); pu.uSignF.value[i].copy(g.fwd); } else v.set(0, 0, 0, 0); }); },
     dispose() {
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
     },

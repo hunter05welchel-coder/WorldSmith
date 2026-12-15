@@ -349,6 +349,7 @@
 - **The Western Deep** — region/feature — Ocean — 03 — _also heard as: —_
 - **What a Body Can Pay** — power/magic/invention — — — 10 — _also heard as: —_
 - **What Common Casts Cost** — power/magic/invention — — — 10 — _also heard as: —_
+- **Where the Leviathans Are** — situation — Three of the seventeen leviathans have been placed in the world. Haven drifts on the warm sea of the… — 14 — _also heard as: —_
 - **Who Casts** — power/magic/invention — — — 10 — _also heard as: —_
 - **Widow's Lace** — creature/plant — Flower — wild; it can't be grown — 09 — _also heard as: —_
 - **The Widow's Tides** — region/feature — Tidal event — 03 — _also heard as: —_

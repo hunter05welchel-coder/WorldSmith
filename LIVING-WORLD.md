@@ -52,10 +52,10 @@ Content added like DLC, never by changing the present:
 7. **Creatures and sickness** — populations, ranges, behavior, and how fast diseases like the Greywater Fever spread. ✓ (first pass)
 
 Every item on this list needs a solid first pass, not every last thing: section expansions can deepen any part of the world later.
-8. **The beings once time runs** — what they notice, when they grant gifts, how rarely they act.
+8. **The beings once time runs** — what they notice, when they grant gifts, how rarely they act. ✓ (first pass)
 9. **The edges** — what holds the far seas closed until an expansion opens them. ✓ (Reach stretches every sea around the known lands)
 10. **Laws and customs** — the rules that bend people's choices. ✓ (first pass)
-11. **The Deeds** — thousands of them, every little and major choice: building, farming, trade, travel and exploration, settling, family and bonds, faith, magic, crime, politics, war, knowledge, survival, beasts. Written as templates with variations ("build a dock", "build a granary", … across every kind of structure, place, and material), so thousands of real choices come from a catalogue that stays easy to check. Hunter approved the sample's feel (2026-12-15); file 20 now holds 92 Deeds and the catalogues they reach — what can be built, what can be made, and ways to make a living.
+11. **The Deeds** — thousands of them, every little and major choice: building, farming, trade, travel and exploration, settling, family and bonds, faith, magic, crime, politics, war, knowledge, survival, beasts. Written as templates with variations ("build a dock", "build a granary", … across every kind of structure, place, and material), so thousands of real choices come from a catalogue that stays easy to check. Hunter approved the sample's feel (2026-12-15); file 20 now holds 92 Deeds and the catalogues they reach — what can be built, what can be made, and ways to make a living. ✓ (first pass)
 
 ## Build stages (after the fundamentals)
 1. Clock, heartbeat, saved world state, the Chronicle, and movement on the map.

@@ -3,7 +3,7 @@
 **Purpose:** The living present. What is happening in the world right now and what is in motion.
 
 ## Current Date in the World
-- 9 Longdark, 1312 AV — early winter
+- 9 Longdark, 1312 AV — early winter. Time is stopped here, in the Stillness, until the world is started [[01 > Canon Rules]].
 
 ## Active Situations
 _Entry template:_

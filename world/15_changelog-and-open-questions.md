@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-14 | 01, 14 | The Stillness: time is stopped at 9 Longdark, 1312 AV until the setup is done. Then Hunter starts it once: one real hour is one Marrow day, nothing scripted, Hunter watches and adds expansions. |
 | 2026-12-14 | 01, 02, 03, 08, 12 | Marrow is enormous (Hunter chose the middle way): about as wide as Jupiter, held apart against its own weight by Reach. The known lands are one small corner, the rest uncharted (C8). The 3D map becomes a globe. |
 | 2026-12-14 | 08, 07, 04, 13, 14, 19 | Every faction given a face: Garrick Hale (Lord Marshal), Vessa Thorne (the Scarred Mother), Oren Vass (First Penitent), the Eldest Still, Mirren Cole (the prisoner in the Ice Cells), Ambrose Fell (spymaster), Teshka the Unbent (Ash Concord), Asta Ninewinters (Pale Holds), Dace Mallory (Relic Brokers), Ione Varga (Ember School); Rowan Lamplighter, founder of the Lantern College. |
 | 2026-12-14 | 04, 03, 09, 12 | New places with map pins: Vellmouth, Kretmouth, Rimegate, the Silent Stair, the Shrine of Five Seats. New features: the Hollow Sea, the Western Deep, the Rimewater, the Rime Wall, the Deep Roads. New creatures and plants: Rimewhales, blindfish, coldcrows, vent lizards, Pale lichen, widow's lace. Full history entries for the Lantern College's founding, the Tide Wars, the Saltmere Flood, and the Ledger–Ember Split. |

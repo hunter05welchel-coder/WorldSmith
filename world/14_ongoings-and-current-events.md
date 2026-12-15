@@ -23,7 +23,7 @@ _Entry template:_
 - **Who is involved:** The Tide Courts, the Blossom Sisters, the Wardens of the Cold, the Warm Hand; Blight, though no one knows
 - **Where:** The Drownlands, Saltmere, the lower Vell [[03 > The Drownlands]]
 - **Stakes:** Tens of thousands of lives; if it reaches Greyhallow, the engine age stalls.
-- **Current state:** Saltmere is under quarantine. The Wardens can't cool the dead fast enough, and the Warm Hand is raising them.
+- **Current state:** Saltmere is under quarantine. The Wardens can't cool the dead fast enough, and the Warm Hand is raising them. No one knows the fever travels in standing water [[09 > Greywater Fever]].
 - **Last updated:** 9 Longdark, 1312 AV
 
 ### The Engine Race `[CANON]`

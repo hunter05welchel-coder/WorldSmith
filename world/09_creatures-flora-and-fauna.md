@@ -7,6 +7,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** —
 - **Appearance and size:** —
 - **Habitat:** — (link to 03)
+- **Numbers and range:** —
 - **Diet and behavior:** —
 - **Abilities / weaknesses:** —
 - **Danger level:** —
@@ -21,6 +22,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Raised dead
 - **Appearance and size:** Whatever body they were, greying and swelling as they rot, with clouded eyes and slack mouths
 - **Habitat:** Wherever the Warm Hand works — fever pits, back alleys
+- **Numbers and range:** About 700 walking now, nearly all the Warm Hand's, in the Drownlands' fever pits and a few cellars in Greyhallow. Each rots apart within days to weeks, so the number only holds while the fever keeps making bodies [[07 > The Warm Hand]].
 - **Diet and behavior:** Don't eat. Follow simple commands from whoever raised them and stand still otherwise.
 - **Abilities / weaknesses:** Feel nothing and never tire. Fall apart within weeks. Every blow they take is felt by their raiser. Cold stops nothing once they're up — only destroying the body does.
 - **Danger level:** Moderate alone, deadly in numbers
@@ -34,6 +36,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Corpses moved by the Mycel
 - **Appearance and size:** Bodies of any size laced with grey threads, with fungus caps sprouting from the mouth, eyes, and joints
 - **Habitat:** Greyroot, mass graves, fever pits [[03 > Greyroot]]
+- **Numbers and range:** About 250, mostly in Greyroot, with a few in the fever pits and old mass graves. They stand still for days, then walk when the Choir needs them [[07 > The Choir]].
 - **Diet and behavior:** Wander slowly, spreading spores. Gather more bodies for the network.
 - **Abilities / weaknesses:** Can speak with the Mycel's voice. Fire and cold kill the fungus; then they drop.
 - **Danger level:** Low alone; their spores infect fresh corpses
@@ -47,6 +50,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Giant cave arthropod
 - **Appearance and size:** Pale, blind, many-legged, and armored like a woodlouse the size of a pony
 - **Habitat:** The Sink and the deep caves of the Spine [[03 > The Sink]]
+- **Numbers and range:** A few thousand in the Sink and the deep caves of the Spine. They hunt alone in the fog and the dark, and come up toward the rim in hard winters. Varrow keeps one yoked beneath the Ashen Keep [[11 > The Yokebloom]].
 - **Diet and behavior:** Scavengers that will happily eat the living. Hunt by vibration.
 - **Abilities / weaknesses:** Tough shell; feel footsteps from far away. Blind, and hate bright light.
 - **Danger level:** High
@@ -60,6 +64,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Ambush fish
 - **Appearance and size:** A grey fish the size of a man, with a fleshy lure on its head shaped and moving like a drowning person's arm
 - **Habitat:** The tidal channels of the Drownlands [[03 > The Drownlands]]
+- **Numbers and range:** A few hundred in the Drownlands' tidal channels. They take a few swimmers a month, more when floods or Widow's Tides push people into the water.
 - **Diet and behavior:** Waves its lure near the surface and makes a gurgling cry; swallows whoever swims out to help.
 - **Abilities / weaknesses:** Patient, strong jaws. Slow on land, helpless when stranded.
 - **Danger level:** High for the kind-hearted
@@ -73,6 +78,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Wild dog
 - **Appearance and size:** Lean, black, hairless dogs with cracked grey skin, wolf-sized
 - **Habitat:** The volcanic slopes of the Ashward [[03 > The Ashward]]
+- **Numbers and range:** A few thousand on the Ashward's slopes, in packs of six to twelve. They follow the herds and the dead, and the Concord's war-queens ride yoked ones.
 - **Diet and behavior:** Scavenge carrion cooked by lava and hot springs; hunt the weak in packs.
 - **Abilities / weaknesses:** Can walk on hot rock and breathe sulfur fumes. Dislike cold water.
 - **Danger level:** Moderate
@@ -86,6 +92,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Insect
 - **Appearance and size:** Palm-sized moths with faintly glowing wings
 - **Habitat:** Anywhere along the Seams [[03 > The Seams]]
+- **Numbers and range:** Countless along every Seam. They swarm toward freshly opened leavings, and diggers follow them [[03 > The Seams]].
 - **Diet and behavior:** Drink from ichor-soaked ground; swarm where Seams cross.
 - **Abilities / weaknesses:** Follow ichor perfectly. Die within days away from the Seams.
 - **Danger level:** None, though their dust causes Seamrot over time
@@ -99,6 +106,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Whale
 - **Appearance and size:** Grey-white whales as long as three ships, thick with blubber, with no back fin to catch on ice
 - **Habitat:** The Rimewater [[03 > The Rimewater]]
+- **Numbers and range:** About 3,000 in the Rimewater. The Pale clans take about 60 a year. They come to the edge of the ice in summer and vanish under it in winter.
 - **Diet and behavior:** Strain tiny sea life through baleen. Sing through the ice all winter.
 - **Abilities / weaknesses:** Break ice a hand thick by surfacing under it. Live more than two hundred years, as real bowhead whales do.
 - **Danger level:** Low — unless you harpoon one near its calf
@@ -112,6 +120,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Cave fish
 - **Appearance and size:** Pale, eyeless fish as long as a forearm, with see-through skin
 - **Habitat:** The underground rivers of the Spine and the Deep Roads [[03 > The Deep Roads]]
+- **Numbers and range:** Common in every underground river under the Spine. A staple of Deepfolk tables.
 - **Diet and behavior:** Cave shrimp and whatever washes down from above
 - **Abilities / weaknesses:** Feel the faintest movement in the water. No eyes at all, like real cave fish.
 - **Danger level:** None
@@ -125,6 +134,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Bird
 - **Appearance and size:** Big grey-backed crows
 - **Habitat:** Anywhere people die — cities, battlefields, the Drownlands
+- **Numbers and range:** Flocks of hundreds wherever people die in numbers. They're thickest now over the Drownlands and the lower Vell.
 - **Diet and behavior:** Carrion. They flock to the newly dead and lose interest once a body is cooled and the smell stops rising.
 - **Abilities / weaknesses:** Smell a warm corpse from miles away
 - **Danger level:** Low
@@ -138,6 +148,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Lizard
 - **Appearance and size:** Black, hand-long lizards with grey, crusted scales
 - **Habitat:** The hot vents of the Ashward [[03 > The Ashward]]
+- **Numbers and range:** Common on every hot vent in the Ashward, and on the warmest ground of the Warm Barrens.
 - **Diet and behavior:** Insects drawn to the warmth
 - **Abilities / weaknesses:** Bask on rock too hot to touch. Die within hours in the cold.
 - **Danger level:** None
@@ -153,6 +164,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Mount and herd animal
 - **Appearance and size:** Huge white elk with broad hooves for snow
 - **Habitat:** The Pale [[03 > The Pale]]
+- **Numbers and range:** About 200,000 across the Pale, in herds that each belong to a clan. A clan's wealth is counted in elk. Long whiteouts starve the weak ones.
 - **Diet and behavior:** Graze lichen; stampede when panicked.
 - **Abilities / weaknesses:** Strong in cold, useless in heat.
 - **Danger level:** Low, unless stampeding
@@ -166,6 +178,7 @@
 - **Type (animal, monster, spirit, beast, etc.):** Draft oxen
 - **Appearance and size:** Heavy grey oxen with thick necks
 - **Habitat:** The Heartlands
+- **Numbers and range:** About 600,000 across the Heartlands, roughly one for every nine people — the plow and the cart of every farm.
 - **Diet and behavior:** Grass and grain; slow and steady.
 - **Abilities / weaknesses:** Pull anything. Being replaced by engines.
 - **Danger level:** None
@@ -247,6 +260,11 @@
 - **What it is:** A fever spread through standing water. The skin goes grey, the lungs fill, and the sick cough up grey froth.
 - **Where:** The Drownlands, spreading up the Vell
 - **How deadly:** About one in three who catch it die
+- **How it spreads:** Only through standing water — drinking it, washing in it, or wading in it. Flooded fields and cellars, salt pans, stagnant channels, and the bilges of the cooling boats. Not by breath or touch, and the dead don't spread it.
+- **How fast:** The sickness shows three to six days after the water, and lasts one to two weeks. Where people drink bad water, about one in five fall sick each month. It moves up a river as fast as barges and floods carry it — along the Vell, about a town a week in the wet season, much slower in a freeze.
+- **What slows it:** Cold — it nearly stops in a hard freeze, because cold slows Blight's work. Boiled water. Draining standing water. Hard winters slow it on the Vell; the Spring Floods spread it [[03 > The Spring Floods]].
+- **Cure:** None yet. Quicken can heal one person at a time, at the cost of a season of weight and a year of life [[10 > The Measure of Magic]]. Boiling water and draining the pools would stop it, but no one knows that yet. A real medicine may exist; no one has found it. Blight can end it whenever it chooses [[08 > Blight]].
+- **What people believe:** Most blame the dead and the bad air, so they cool the corpses, burn the houses, and turn back the barges. The Held Breath say Dread is owed. Some blame the Warm Hand. A few fishermen have noticed that people who drink only rain or tea fall sick less often. No one has listened yet.
 - **Connected entries:** [[14 > The Greywater Fever]], [[08 > Blight]]
 - **Picture:** images/greywater-fever.jpg
 
@@ -254,6 +272,10 @@
 - **What it is:** Sickness from too long near ichor or the Hot Wells: hair falls out, gums bleed, and the skin blisters and won't heal — much like real radiation sickness.
 - **Where:** The Warm Barrens, the Seam crossings, the Hot Wells
 - **How deadly:** Slow but usually fatal
+- **How it spreads:** It doesn't pass between people. It comes from ichor: holding leavings against the skin for days, sleeping on a Seam crossing, or working near the Hot Wells.
+- **How fast:** Days against the skin; a year of drawing heat at the Hot Wells.
+- **Cure:** None. Getting away from the source stops it from getting worse, but the damage stays.
+- **What people believe:** The Hollowborn know exactly what causes it. Brokers sell gloves and say leavings are safe in a box.
 - **Connected entries:** [[04 > The Hot Wells]]
 - **Picture:** images/seamrot.jpg
 
@@ -261,5 +283,9 @@
 - **What it is:** A cough caught from breathing the dust of things decayed by Wither; the lungs slowly rot.
 - **Where:** Old Wither battlefields, quarries where Wither is used
 - **How deadly:** Rarely kills, never fully heals
+- **How it spreads:** Breathing the dust of things decayed by Wither — old Wither battlefields and quarries where Wither is used to break stone.
+- **How fast:** Slow: a cough after a season of the dust, rotten lungs after years.
+- **Cure:** None. Quarrymen who leave early keep the lungs they have left.
+- **What people believe:** Most think it's ordinary stone-cough. Old soldiers of the War of Ash know better.
 - **Connected entries:** [[10 > 8. Wither]]
 - **Picture:** images/husk-lung.jpg

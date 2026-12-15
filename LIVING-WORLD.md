@@ -49,7 +49,7 @@ Content added like DLC, never by changing the present:
 4. **Factions** — goals, strength, wealth, armies, and how they feel about one another, as numbers. ✓ (first pass, with wages and prices)
 5. **Named people as minds** — drives, temper, bonds, magic, health, means, and what they know; for the beings, what moves them and what they can do. ✓ (first pass: 39 people and 17 beings; every town and faction has someone at its head)
 6. **Magic in numbers** — how much each power can do and what it costs, so magic works the same way every time, plus how new uses and inventions get discovered. ✓ (first pass)
-7. **Creatures and sickness** — populations, ranges, behavior, and how fast diseases like the Greywater Fever spread.
+7. **Creatures and sickness** — populations, ranges, behavior, and how fast diseases like the Greywater Fever spread. ✓ (first pass)
 
 Every item on this list needs a solid first pass, not every last thing: section expansions can deepen any part of the world later.
 8. **The beings once time runs** — what they notice, when they grant gifts, how rarely they act.

@@ -117,7 +117,7 @@
 - **The Gallows Field** — place — Battlefield shrine — 04 — _also heard as: —_
 - **Garrick Hale** — person/being — Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn  — 08 — _also heard as: —_
 - **Grafting** — power/magic/invention — Regrows lost flesh — even a finger — by growing it out of the patient's own body — 10 — _also heard as: —_
-- **Grask** — person/being — — — 08 — _also heard as: —_
+- **Grask** — person/being — Barrens Basilisk — 08 — _also heard as: Grasp_
 - **Gravecap** — creature/plant — Fungus — a mushroom; wild, and impossible to grow on purpose — 09 — _also heard as: —_
 - **Grey Plover** — person/being — Eldest of a Hollowborn family that camps at the edge of the Warm Barrens, 41 — old for a Hollowborn — 08 — _also heard as: —_
 - **Greybacks** — creature/plant — Draft oxen — domesticated; they pull plows and carts and aren't ridden — 09 — _also heard as: —_
@@ -136,7 +136,7 @@
 - **Hesper Coldwell's Field Book** — term — Warden's field book — 19 — _also heard as: —_
 - **Hessa Lark** — person/being — The newest member of the Relic Brokers' board, 33, seated this season after the last one died — 08 — _also heard as: —_
 - **Hild Seventusk** — person/being — A clan-chief of the Pale, 50, who wants to sell whale oil to Varrow for grain — 08 — _also heard as: —_
-- **Hogt'eg** — person/being — — — 08 — _also heard as: —_
+- **Hogt'eg** — person/being — Ashhound — 08 — _also heard as: Hog teg, Hogtag, Smoke_
 - **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
 - **The Hollow Sea Gales** — region/feature — — — 03 — _also heard as: —_
 - **The Hollow Sea Lane** — region/feature — Sea route — 03 — _also heard as: —_
@@ -163,7 +163,7 @@
 
 ## K
 - **Karrow Deep** — place — Underground city — 04 — _also heard as: —_
-- **Kida** — person/being — — — 08 — _also heard as: —_
+- **Kida** — person/being — Ashhound — 08 — _also heard as: —_
 - **Kiln** — person/being — Being of binding, the forge, and the hearts of stars; holds up the force that binds the centers of atoms,… — 08 — _also heard as: Kill_
 - **Kin** — person/being — Being of blood, inheritance, and oaths; holds up inheritance — how parents pass themselves into children… — 08 — _also heard as: —_
 - **The King's Road** — region/feature — Road — 03 — _also heard as: —_
@@ -279,7 +279,7 @@
 - **The Swallowing of Old Varrow** — event/era — The night of 9 Deepcold, 412 AV — 12 — _also heard as: —_
 
 ## T
-- **Tallow** — person/being — — — 08 — _also heard as: —_
+- **Tallow** — person/being — Sink Crawler — 08 — _also heard as: —_
 - **Temper** — power/magic/invention — Puts will and energy into objects — enchanted tools and armor, and stores of energy others can draw on… — 10 — _also heard as: —_
 - **Teshka the Unbent** — person/being — Speaker of the nine forge-masters of the Ash Concord and master of the Glassworks, where the stolen Thace… — 08 — _also heard as: —_
 - **Testimony of the Faceless** — term — Spoken testimony, written down by a Fifth Seat cell — 19 — _also heard as: —_

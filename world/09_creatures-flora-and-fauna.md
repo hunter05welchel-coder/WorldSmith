@@ -28,6 +28,7 @@
 - **Uses (hunting, taming, materials):** Labor and fighting for the Warm Hand
 - **Legends and folklore:** People say a husk will whisper its old name if you speak it first. It won't.
 - **Connected entries:** [[10 > 1. Pall]]
+- **Picture:** images/husks.jpg
 
 ### Choir-walkers `[CANON]`
 - **Type (animal, monster, spirit, beast, etc.):** Corpses moved by the Mycel
@@ -40,6 +41,7 @@
 - **Uses (hunting, taming, materials):** None, unless you're the Warm Hand
 - **Legends and folklore:** Woodcutters say they whistle your mother's songs to lure you deeper.
 - **Connected entries:** [[05 > The Mycel]]
+- **Picture:** images/choir-walkers.jpg
 
 ### Sink Crawlers `[CANON]`
 - **Type (animal, monster, spirit, beast, etc.):** Giant cave arthropod
@@ -52,6 +54,7 @@
 - **Uses (hunting, taming, materials):** Their shells make light armor; Deepfolk eat their legs. Varrow's kings keep one yoked beneath the Ashen Keep [[11 > The Yokebloom]]
 - **Legends and folklore:** Lastlight guides say they gather wherever a relic is about to be found.
 - **Connected entries:** [[04 > Lastlight]]
+- **Picture:** images/sink-crawlers.jpg
 
 ### Wailers `[CANON]`
 - **Type (animal, monster, spirit, beast, etc.):** Ambush fish
@@ -64,6 +67,7 @@
 - **Uses (hunting, taming, materials):** Its oil burns bright
 - **Legends and folklore:** Tidekin say wailers are the drowned, still calling for help.
 - **Connected entries:** [[08 > Undertow]]
+- **Picture:** images/wailers.jpg
 
 ### Ashhounds `[CANON]`
 - **Type (animal, monster, spirit, beast, etc.):** Wild dog
@@ -76,6 +80,7 @@
 - **Uses (hunting, taming, materials):** Ashkin raise tamed ones as guard dogs. The Concord's war-queens ride yoked ones [[11 > The Yokebloom]]
 - **Legends and folklore:** An ashhound howling at a forge means the forge will crack.
 - **Connected entries:** [[05 > Ashkin]]
+- **Picture:** images/ashhounds.jpg
 
 ### Seam Moths `[CANON]`
 - **Type (animal, monster, spirit, beast, etc.):** Insect
@@ -88,6 +93,7 @@
 - **Uses (hunting, taming, materials):** Diggers follow them to find leavings [[11 > Leavings]]
 - **Legends and folklore:** A Seam moth landing on you means a being is watching.
 - **Connected entries:** [[09 > Seamrot]]
+- **Picture:** images/seam-moths.jpg
 
 ### Rimewhales `[CANON]`
 - **Type (animal, monster, spirit, beast, etc.):** Whale
@@ -100,6 +106,7 @@
 - **Uses (hunting, taming, materials):** Oil, bone, and meat — the Pale's wealth, and the oil Varrow wants for its engines
 - **Legends and folklore:** The oldest Rimewhales were swimming before the Cold Law. Pale hunters say they remember every harpoon.
 - **Connected entries:** [[07 > The Pale Holds]]
+- **Picture:** images/rimewhales.jpg
 
 ### Blindfish `[CANON]`
 - **Type (animal, monster, spirit, beast, etc.):** Cave fish
@@ -112,6 +119,7 @@
 - **Uses (hunting, taming, materials):** A Deepfolk staple, smoked or raw
 - **Legends and folklore:** A blindfish swimming upstream means the mountain is about to move.
 - **Connected entries:** [[05 > Deepfolk]]
+- **Picture:** images/blindfish.jpg
 
 ### Coldcrows `[CANON]`
 - **Type (animal, monster, spirit, beast, etc.):** Bird
@@ -124,6 +132,7 @@
 - **Uses (hunting, taming, materials):** Wardens follow coldcrow flocks to uncooled bodies — a flock circling a house means someone is hiding their dead.
 - **Legends and folklore:** "A coldcrow on the roof means someone inside is still warm."
 - **Connected entries:** [[07 > Wardens of the Cold]], [[06 > The Cold Rites]]
+- **Picture:** images/coldcrows.jpg
 
 ### Vent Lizards `[CANON]`
 - **Type (animal, monster, spirit, beast, etc.):** Lizard
@@ -136,6 +145,7 @@
 - **Uses (hunting, taming, materials):** Ashkin children keep them as pets; dried skins are luck charms.
 - **Legends and folklore:** A vent lizard leaving its vent means the volcano is waking.
 - **Connected entries:** [[05 > Ashkin]]
+- **Picture:** images/vent-lizards.jpg
 
 ## Domesticated Animals and Mounts
 
@@ -150,6 +160,7 @@
 - **Uses (hunting, taming, materials):** Riding, milk, meat, antler tools
 - **Legends and folklore:** A white elk at the door means a death in the house before spring.
 - **Connected entries:** [[07 > The Pale Holds]]
+- **Picture:** images/pale-elk.jpg
 
 ### Greybacks `[CANON]`
 - **Type (animal, monster, spirit, beast, etc.):** Draft oxen
@@ -162,6 +173,7 @@
 - **Uses (hunting, taming, materials):** Plowing and hauling
 - **Legends and folklore:** None
 - **Connected entries:** [[03 > The Heartlands of Varrow]]
+- **Picture:** images/greybacks.jpg
 
 ## Plant Entry Template
 ### [Plant Name] `[status]`
@@ -177,42 +189,49 @@
 - **Where it grows:** Greyroot
 - **Uses (food, medicine, poison, magic):** The sap helps wounds clot; the wood holds a tempering better than other woods
 - **Rarity:** Common in Greyroot, rare elsewhere
+- **Picture:** images/bloodbirch.jpg
 
 ### Gravecap `[CANON]`
 - **Appearance:** Pale grey mushrooms that grow on corpses
 - **Where it grows:** Graves, battlefields, fever pits
 - **Uses (food, medicine, poison, magic):** Poisonous to eat; a sign the Mycel is near
 - **Rarity:** Common wherever the dead are left
+- **Picture:** images/gravecap.jpg
 
 ### Lullweed `[CANON]`
 - **Appearance:** A soft blue-grey herb with heavy, drooping flowers
 - **Where it grows:** Riverbanks in the Heartlands
 - **Uses (food, medicine, poison, magic):** Brewed as a tea for deep sleep; too much and you don't wake
 - **Rarity:** Common
+- **Picture:** images/lullweed.jpg
 
 ### Ember Moss `[CANON]`
 - **Appearance:** Orange moss that feels warm to the touch
 - **Where it grows:** Volcanic rock in the Ashward
 - **Uses (food, medicine, poison, magic):** Kindling that burns for hours; Ashkin dry it for winter fires
 - **Rarity:** Common in the Ashward
+- **Picture:** images/ember-moss.jpg
 
 ### Saltreed `[CANON]`
 - **Appearance:** Tall grey-green reeds with salty stems
 - **Where it grows:** The Drownlands' marshes
 - **Uses (food, medicine, poison, magic):** Ground into flour for Tidekin bread; woven into roofs
 - **Rarity:** Common
+- **Picture:** images/saltreed.jpg
 
 ### Pale Lichen `[CANON]`
 - **Appearance:** A grey-green crust on rock and wind-scoured ground
 - **Where it grows:** The Pale [[03 > The Pale]]
 - **Uses (food, medicine, poison, magic):** The Pale elk's main food; boiled into a bitter famine soup in bad winters
 - **Rarity:** Common
+- **Picture:** images/pale-lichen.jpg
 
 ### Widow's Lace `[CANON]`
 - **Appearance:** A small white marsh flower that opens only when the Widow's Tide floods the flats at night
 - **Where it grows:** The tidal flats of the Drownlands [[03 > The Drownlands]]
 - **Uses (food, medicine, poison, magic):** Worn on the Widow's Night; Mirage-workers chew its bitter root to sharpen their focus
 - **Rarity:** Rare
+- **Picture:** images/widows-lace.jpg
 
 ## Ecosystems and Food Chains
 - **Greyroot:** Birches and cherries above; the Mycel under everything, eating whatever dies.
@@ -229,15 +248,18 @@
 - **Where:** The Drownlands, spreading up the Vell
 - **How deadly:** About one in three who catch it die
 - **Connected entries:** [[14 > The Greywater Fever]], [[08 > Blight]]
+- **Picture:** images/greywater-fever.jpg
 
 ### Seamrot `[CANON]`
 - **What it is:** Sickness from too long near ichor or the Hot Wells: hair falls out, gums bleed, and the skin blisters and won't heal — much like real radiation sickness.
 - **Where:** The Warm Barrens, the Seam crossings, the Hot Wells
 - **How deadly:** Slow but usually fatal
 - **Connected entries:** [[04 > The Hot Wells]]
+- **Picture:** images/seamrot.jpg
 
 ### Husk-lung `[CANON]`
 - **What it is:** A cough caught from breathing the dust of things decayed by Wither; the lungs slowly rot.
 - **Where:** Old Wither battlefields, quarries where Wither is used
 - **How deadly:** Rarely kills, never fully heals
 - **Connected entries:** [[10 > 8. Wither]]
+- **Picture:** images/husk-lung.jpg

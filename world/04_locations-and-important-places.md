@@ -33,6 +33,7 @@
 - **Current state:** Booming with engine work, and terrified the Greywater Fever will reach it up the Vell.
 - **Connected entries:** [[14 > The Engine Race]]
 - **Map pin:** 38.5, 52.8
+- **Picture:** images/greyhallow.jpg
 
 ### Cinderhaven `[CANON]`
 - **Type:** City; capital of the Ash Concord
@@ -47,6 +48,7 @@
 - **Current state:** Racing Varrow to build engines and buy up stillglass.
 - **Connected entries:** [[14 > The Engine Race]]
 - **Map pin:** 52.8, 89.2
+- **Picture:** images/cinderhaven.jpg
 
 ### Saltmere `[CANON]`
 - **Type:** City on stilts; seat of the Tide Courts
@@ -61,6 +63,7 @@
 - **Current state:** Under quarantine, choked with the sick.
 - **Connected entries:** [[14 > The Greywater Fever]]
 - **Map pin:** 16.9, 47.0
+- **Picture:** images/saltmere.jpg
 
 ### Karrow Deep `[CANON]`
 - **Type:** Underground city
@@ -75,6 +78,7 @@
 - **Current state:** Rich from selling stillglass crystal to both Varrow and the Ash Concord.
 - **Connected entries:** [[05 > Deepfolk]]
 - **Map pin:** 53.5, 40.0
+- **Picture:** images/karrow-deep.jpg
 
 ### Lastlight `[CANON]`
 - **Type:** Boomtown
@@ -89,6 +93,7 @@
 - **Current state:** In the middle of a relic rush.
 - **Connected entries:** [[14 > The Lastlight Relic Rush]]
 - **Map pin:** 64.1, 41.8
+- **Picture:** images/lastlight.jpg
 
 ### Vellmouth `[CANON]`
 - **Type:** Port town
@@ -103,6 +108,7 @@
 - **Current state:** Packed with refugees from the Drownlands. The Ironguard turns back every barge heading upriver.
 - **Connected entries:** [[04 > The Coldhouse]], [[12 > The War of Ash]], [[14 > The Greywater Fever]]
 - **Map pin:** 19.8, 55.2
+- **Picture:** images/vellmouth.jpg
 
 ### Kretmouth `[CANON]`
 - **Type:** Mining and guard town
@@ -117,6 +123,7 @@
 - **Current state:** Guarded more tightly than Cinderhaven. Varrow's spies have been caught here twice this year.
 - **Connected entries:** [[11 > The Yokebloom]], [[09 > Ashhounds]]
 - **Map pin:** 61.5, 86.0
+- **Picture:** images/kretmouth.jpg
 
 ## Fortresses, Castles, and Strongholds
 
@@ -133,6 +140,7 @@
 - **Current state:** Overwhelmed with fever dead from the Drownlands.
 - **Connected entries:** [[12 > The Cold Law]]
 - **Map pin:** 18.2, 56.6
+- **Picture:** images/the-coldhouse.jpg
 
 ### Frosthold `[CANON]`
 - **Type:** Fortress-town
@@ -147,6 +155,7 @@
 - **Current state:** Quiet; refusing Varrow's offers to buy its whale oil for engines.
 - **Connected entries:** [[05 > Humans]]
 - **Map pin:** 37.0, 15.0
+- **Picture:** images/frosthold.jpg
 
 ### Rimegate `[CANON]`
 - **Type:** Border fort
@@ -161,6 +170,7 @@
 - **Current state:** First snows. Half the garrison was sent to the fever line on the Vell.
 - **Connected entries:** [[07 > The Pale Holds]], [[03 > The Pale]]
 - **Map pin:** 37.0, 23.6
+- **Picture:** images/rimegate.jpg
 
 ## Sacred Sites and Temples
 
@@ -177,6 +187,7 @@
 - **Current state:** Woodcutters for the engines are getting closer every month.
 - **Connected entries:** [[08 > Merci]]
 - **Map pin:** 33.0, 32.0
+- **Picture:** images/the-weeping-grove.jpg
 
 ### The Gallows Field `[CANON]`
 - **Type:** Battlefield shrine
@@ -191,6 +202,7 @@
 - **Current state:** Busy with pilgrims since the fever began.
 - **Connected entries:** [[08 > Dread]], [[12 > The War of Ash]]
 - **Map pin:** 43.0, 60.0
+- **Picture:** images/the-gallows-field.jpg
 
 ### The Crossroads of Seven Ruins `[CANON]`
 - **Type:** Ruined crossroads shrine
@@ -205,6 +217,7 @@
 - **Current state:** Crowded with gamblers betting on the Engine Race.
 - **Connected entries:** [[08 > Vail]]
 - **Map pin:** 58.5, 50.5
+- **Picture:** images/the-crossroads-of-seven-ruins.jpg
 
 ### The Silent Stair `[CANON]`
 - **Type:** Monastery
@@ -219,6 +232,7 @@
 - **Current state:** Snowed in until spring.
 - **Connected entries:** [[10 > 10. Vigil]], [[08 > Hush]]
 - **Map pin:** 52.0, 15.5
+- **Picture:** images/the-silent-stair.jpg
 
 ## Ruins and Lost Places
 
@@ -235,6 +249,7 @@
 - **Current state:** Relic hunters are reaching its upper streets for the first time.
 - **Connected entries:** [[12 > The Swallowing of Old Varrow]], [[08 > Maw]]
 - **Map pin:** 66.5, 44.5
+- **Picture:** images/sunken-varrow.jpg
 
 ### The Shrine of Five Seats `[CANON]`
 - **Type:** Ruined shrine
@@ -249,6 +264,7 @@
 - **Current state:** Woodcutters cutting fuel for the engines have reached the foot of the hill.
 - **Connected entries:** [[08 > Hush]], [[19 > Testimony of the Faceless]], [[12 > Prophecies and Legends]]
 - **Map pin:** 27.0, 26.5
+- **Picture:** images/the-shrine-of-five-seats.jpg
 
 ## Dungeons, Caves, and Dangerous Places
 
@@ -265,6 +281,7 @@
 - **Current state:** The Lantern College is planning an expedition.
 - **Connected entries:** [[09 > Seamrot]], [[14 > The Warm Barrens Expedition]]
 - **Map pin:** 79.5, 49.0
+- **Picture:** images/the-hot-wells.jpg
 
 ## Taverns, Markets, and Gathering Spots
 
@@ -281,6 +298,7 @@
 - **Current state:** Still open through the quarantine.
 - **Connected entries:** [[08 > Mags Tolle]]
 - **Map pin:** 17.1, 47.9
+- **Picture:** images/the-drowned-bell.jpg
 
 ## Other Important Places
 - The Cold Market in Greyhallow, where families bring their dead to be cooled before burial (part of [[04 > Greyhallow]]).

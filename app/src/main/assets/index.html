@@ -619,13 +619,13 @@ function vSettings() {
   $('#title').textContent = 'Settings';
   $('#view').innerHTML = `<h1>Settings</h1>
   <label class="f">GitHub token</label><input class="t" id="tk" type="password" value="${esc(S.token)}" autocomplete="off">
-  <div class="hint">A fine-grained token with <b>Contents: Read and write</b> on the WorldSmith repository only. It stays on this phone.</div>
+  <div class="hint">A fine-grained token with <b>Contents: Read and write</b> on the WorldSmith repository only. It stays on this device. Each device can have its own token.</div>
   <div class="bar"><button class="btn s g" onclick="N.openUrl('https://github.com/settings/personal-access-tokens/new')">Make a token on GitHub</button></div>
   <label class="f">Repository</label><input class="t" id="rp" value="${esc(S.repo)}" autocomplete="off">
   <label class="f">Branch</label><input class="t" id="br" value="${esc(S.branch)}" autocomplete="off">
   <div class="bar"><button class="btn" id="sv">Save and sync</button><button class="btn g" onclick="go('/changes')">Changes</button></div>
   <p class="small muted">Worldsmith ${esc(N.appVersion())} · ${S.lastSync ? 'last synced ' + new Date(S.lastSync).toLocaleString() : 'not synced yet'}${S.error ? '<br>Last problem: ' + esc(S.error) : ''}</p>
-  <div class="bar"><button class="btn s g" onclick="checkUpdate().then(()=>{render();toast(S.update?'Update available':'You have the newest version')})">Check for update</button><button class="btn s g" onclick="N.openUrl('https://github.com/'+S.repo+'/releases/latest')">Releases page</button></div>`;
+  ${IN_BROWSER ? '<p class="small muted">The web app updates itself.</p>' : ''}<div class="bar"${IN_BROWSER ? ' style="display:none"' : ''}><button class="btn s g" onclick="checkUpdate().then(()=>{render();toast(S.update?'Update available':'You have the newest version')})">Check for update</button><button class="btn s g" onclick="N.openUrl('https://github.com/'+S.repo+'/releases/latest')">Releases page</button></div>`;
   $('#sv').onclick = () => {
     S.token = $('#tk').value.trim(); S.repo = $('#rp').value.trim().replace(/^https:\/\/github.com\//, ''); S.branch = $('#br').value.trim() || 'main';
     N.setPref('token', S.token); N.setPref('repo', S.repo); N.setPref('branch', S.branch);

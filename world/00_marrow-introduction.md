@@ -2,6 +2,18 @@
 
 **Purpose:** A spoiler-light introduction for someone encountering Marrow for the first time. This is an editorial guide, not an additional canon authority.
 
+## The Marrow pitch
+
+*The short version to tell someone who has never heard of the world:*
+
+Marrow is a world almost too vast to map: a planet roughly as wide as Jupiter, beneath two moons. Its kingdoms are built from stone, iron, trade, and hard-won survival. Now an engine age is beginning, and the old order is starting to move.
+
+Magic is real, and every mortal spell has a cost. Its power is drawn from somewhere: the caster's own body, living things, the heat and motion of the world, stored energy, or the strange ichor that runs through the Seams. The beings who stand beyond physics are the exception; their gifts cost the recipient nothing. These are not distant gods neatly divided into good and evil, but unknowable powers on whom the laws of nature themselves depend.
+
+Six distinct peoples inhabit a world of frozen frontiers, volcanic lands, tidal settlements, ancient forests, dangerous seas, and cities rising around new machines. Their lives are shaped by politics and belief, but also by weather, hunger, disease, trade, ecology, and the consequences of ordinary decisions.
+
+Marrow is grim, gruesome dark fantasy grounded in real science, with cosmic horror at its edges. It is a world where power always has a price, knowledge can be dangerous, and death is final for mortals. The story is not waiting to begin. The world is already there, and its future is uncertain.
+
 ## Enter Marrow
 
 There is a world called Marrow.

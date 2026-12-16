@@ -6,6 +6,7 @@ This file is a navigation guide for the Marrow source files. It is not canon and
 
 | File | Main responsibility |
 |---|---|
+| [[00 > Marrow: A World Introduction]] | Spoiler-light introduction and short spoken overview for newcomers |
 | [[01 > World Overview]] | Canon rules, world premise, time and player relationship |
 | [[02 > Cosmology and Physical Laws]] | Creation, beings, physics, supernatural laws and limits |
 | [[03 > Geography and Settings]] | Regions, terrain, climate, natural features |

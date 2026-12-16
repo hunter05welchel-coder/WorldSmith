@@ -2,6 +2,8 @@
 
 **Purpose:** Every animal, monster, dragon, plant, fungus, and living thing that isn't a person, all in one list.
 
+**Biological atlas:** Comparative anatomy, measurements, life histories, and ecological reference estimates are in [[23 > Dragon Family Reference]] and the creature-specific charts below.
+
 ## Entry Template
 ### [Name] `[status]`
 - **Type:** — (what it is, and whether it can be domesticated or ridden)

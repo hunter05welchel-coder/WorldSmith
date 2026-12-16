@@ -7,7 +7,7 @@ _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
 | 2026-12-16 | 03, 15 | Reconciled the Spine's regional Deepfolk estimate with the established 480,000 lineage/faction figure; the region's approximately 520,000 total still includes human herders. |
-| 2026-12-16 | 25 | Expanded the living-systems reference with demography, markets and credit, military logistics, institutional capacity, and a practical realism/completeness review. These are operational standards and open gaps, not new canon. |
+| 2026-12-16 | 25 | Expanded the living-systems reference with demography, markets and credit, military logistics, institutional capacity, a practical realism/completeness review, and connected regional economic/dependency snapshots. These are operational models, not new canon. |
 | 2026-12-16 | 02, 12, 15 | Reconciled the open-question register with the current source, recorded the one-way Quiet and the established stillglass surplus, linked unresolved technical mechanics, and corrected the master timeline order and ongoing Engine Age status. |
 | 2026-12-16 | 22–24, 05, 09, 16, app, tools | Added searchable atlas indexes, cross-links, glossary categories, and clinical/biological reference documents for existing canon. |
 | 2026-12-16 | 09, 24 | Added a clinical atlas for Greywater Fever, Seamrot, and Husk-lung. It preserves their established transmission routes, severity, and treatment while distinguishing observed symptoms from clinical models and unresolved causes. |

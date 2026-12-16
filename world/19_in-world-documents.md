@@ -300,6 +300,48 @@
 - **What it gets wrong or hides:** This is a teaching fragment, not a complete navigational route. It does not reveal a precise location and cannot replace a guide's live assessment. Its emphasis on the child's warning reflects Hollowborn practice of treating route knowledge as shared family work, not a single elder's unquestionable authority.
 - **Connected entries:** [[06 > Hollowborn families, roads, and the cost of being unwanted]], [[05 > Hollowborn]], [[09 > Seamrot]], [[03 > The Seams]]
 
+### Greyhallow: South Bank Drainage Work Order [CANON]
+- **Type:** Municipal maintenance order
+- **Written by:** A south-bank drainage clerk
+- **Written for:** The street crew, the foundry ward office, and the adjoining property holders
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** The ward office work ledger
+- **Text:** Clear the lower grate before the next heavy rain. Remove ash and broken packing from the channel mouth. Do not push the blockage farther down the culvert. The foundry yard is to keep its waste barrels above the drain line until the inspection is complete.
+  
+  The adjoining properties are to provide access to the rear channel. Any household that refuses access is to be recorded for the ward officer. The crew is not to enter a private cellar without a witness. If the lower passage is flooded, stop work and report the depth before sending a worker below street level.
+  
+  The order is for clearance, not reconstruction. The ward has no timber allocation for a new cover this month.
+- **What it gets wrong or hides:** The order is one municipal work record, not proof that every street has a funded drainage crew. It shows how maintenance depends on access, materials, and cooperation between property holders. The clerk records a blocked drain as a local defect, not as part of a wider pattern of infrastructure strain.
+- **Connected entries:** [[04 > Greyhallow]], [[06 > The Work That Keeps a Community Alive]], [[25 > Settlements and Infrastructure]]
+
+### Vellmouth: Bilge Water Inspection Notice [CANON]
+- **Type:** Harbor health notice
+- **Written by:** A harbor inspection clerk
+- **Written for:** Barge crews, quay workers, and the quarantine watch
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** Posted at the lower quay and copied into the harbor register
+- **Text:** No vessel is to discharge bilge water against the inner quay wall. Crews are to empty and rinse bilges beyond the marked landing, under the eye of the harbor watch. Any vessel carrying fevered passengers is to remain outside the inner moorings until cleared.
+  
+  The watch is to inspect bedding, cargo coverings, and the condition of the dead carried aboard. No body is to be left on the quay. The crew must declare whether any passenger has died during the passage and where the body was kept.
+  
+  Vessels with foul or stagnant bilges may be held until the harbor master is satisfied.
+- **What it gets wrong or hides:** The notice recognizes stagnant bilge water as a nuisance and orders its removal, but it does not identify contaminated standing water as the route of Greywater Fever. Its emphasis on fevered passengers and dead bodies reflects the prevailing mistaken explanation. The instruction may reduce exposure in some circumstances while leaving other reservoirs unrecognized.
+- **Connected entries:** [[09 > Greywater Fever]], [[14 > The Greywater Fever]], [[04 > Vellmouth]], [[25 > Drownland water as habitat and infrastructure]]
+
+### Frosthold: Winter Store Count [CANON]
+- **Type:** Household and clan store inventory
+- **Written by:** A store keeper for a Pale household
+- **Written for:** The household head and the clan's winter steward
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** The household's store chest, with the total copied to the clan record
+- **Text:** Elk meat remaining: counted and hung. Milk stores: reduced. Hides: enough for the household's repairs, not for sale. Lichen ground beyond the western shelter is grazed close. The herd is to be moved before the next long whiteout if the pass remains open.
+  
+  Whale oil held for household lamps is not to be sold. The clan's trade portion remains sealed until the steward confirms the stores of the neighboring hearths. No animal is to be slaughtered from the breeding group without the household head and one witness.
+  
+  The guest portion remains counted separately. It is not surplus simply because it has not yet been served.
+- **What it gets wrong or hides:** This is one household's store account, not a universal Pale ration or a statement about every clan's condition. It demonstrates the difference between visible wealth and usable reserves: an animal, a barrel of oil, or a guest portion may already be committed to a future obligation.
+- **Connected entries:** [[04 > Frosthold]], [[06 > Pale households, winter stores, and the Moot]], [[09 > The Pale and Rimewater: a short growing season]], [[11 > Food, Drink, and Potions]]
+
 ### Broker Row: Notice to New Diggers [CANON]
 - **Type:** Commercial safety notice
 - **Written by:** The board of the Relic Brokers of Lastlight, issued under Dace Mallory's authority [[08 > Dace Mallory]]

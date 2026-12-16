@@ -384,6 +384,8 @@ function vHome() {
   $('#title').textContent = 'Worldsmith';
   const files = S.docs.filter(d => !d.path.includes('reference/')), refs = S.docs.filter(d => d.path.includes('reference/'));
   let h = `<h1>${esc(worldName())}</h1><div class="premise">${esc(premise())}</div>`;
+  const introduction = files.find(d => d.num === '00');
+  if (introduction) h += `<a class="banner gold" style="display:block;margin-top:14px;text-decoration:none" href="#/f/${enc(introduction.path)}"><div class="b"><b>Discover Marrow</b><br><span class="small muted">A first introduction to the world, its mysteries, peoples, and the forces beneath it.</span></div><span style="float:right">Read →</span></a>`;
   h += `<form id="qf" style="margin-top:12px"><input class="search" id="q" type="search" enterkeyhint="search" placeholder="Search everything…" autocomplete="off"></form>`;
   if (!S.token) h += `<div class="banner gold"><div class="b"><b>Connect to GitHub</b><br><span class="small muted">Add your token once so Worldsmith can read and save the world.</span></div><button class="btn s" onclick="go('/settings')">Set up</button></div>`;
   if (S.update) h += `<div class="banner gold"><div class="b"><b>Worldsmith ${esc(S.update.v)} is out</b><br><span class="small muted">Download it from GitHub to update.</span></div><button class="btn s" onclick="N.openUrl('${esc(S.update.url)}')">Get it</button></div>`;

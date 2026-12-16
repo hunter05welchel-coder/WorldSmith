@@ -530,3 +530,132 @@ A major institution, border, custom, technology, rivalry, or social division sho
 Before adding a detail, check its dependencies in the source files. A new population figure must agree with regional and lineage totals. A new trade route must fit geography and travel conditions. A new technology must have materials, workers, energy, maintenance, and a reason to spread. A new law must fit the government and its enforcement capacity. A new cultural practice must fit the people, environment, history, and existing beliefs.
 
 If the evidence does not settle a question, preserve the uncertainty. A believable unknown is better than a confident contradiction.
+
+
+## 20. Regional Systems: How the Known Lands Depend on One Another
+
+These snapshots connect established regional facts into working systems. They are not new canon and do not add unrecorded settlements, crops, institutions, or statistics. **Established** points repeat source material; **Operational implications** describe dependencies that a writer or future simulation should preserve.
+
+### The Heartlands of Varrow
+
+**Established**
+- The Vell's river valleys support extensive farmland; the region grows about ten percent more food than it consumes in a good year.
+- Grain, wool, timber, iron, and engine production support its economy. It exports grain, wool, and engines and imports stillglass, salt, ashsteel, whale oil, and Greyroot timber.
+- Spring floods, Greywater Fever, Warm Hand activity, and engine explosions are recorded dangers.
+- The Kingdom of Varrow controls the region. The Vell barges and King's Road connect it to other parts of the known lands.
+
+**Operational implications**
+- The Heartlands are a major food supplier, so harvest conditions affect more than local households. A surplus is only useful to distant buyers if it can be stored, transported, protected, and sold.
+- The region's dependence on imported stillglass and ashsteel constrains its engine industry. A shortage can delay expansion and repairs even when local workshops and workers are available.
+- River access is both an economic advantage and a vulnerability. Floods, contamination, tolls, conflict, or disruption along the Vell can affect movement as well as nearby farms.
+- Engine growth links the crown's industrial ambitions to imported materials, skilled labor, credit, and the timber demands of Greyroot.
+
+### The Spine
+
+**Established**
+- The Spine contains high mountains, deep valleys, extensive caves, and the Deep Roads. Deepfolk live mainly below ground; some human herders live above.
+- The region produces about two-fifths of its food from cave mushrooms, blindfish, and goats. It imports grain and exports iron, silver, coal, and stillglass crystal.
+- Pass storms, cave-ins, earthquakes, and Sink crawlers are established hazards. The underground environment is described as cool and damp, around 50°F.
+
+**Operational implications**
+- The Deep Clans' food security depends partly on reliable surface trade. The region cannot be treated as fully self-sufficient simply because its mines are productive.
+- The Deep Roads are simultaneously transport infrastructure, a security boundary, a source of toll revenue, and a means of political leverage.
+- Mining, settlement, and transport share the same underground environment. A collapse can threaten workers, homes, routes, stored goods, and the ability to move food.
+- The value of stillglass crystal creates a tension between commercial extraction and the safety of tunnels, clan territory, and sealed places.
+
+### The Sink
+
+**Established**
+- The Sink is a forty-mile collapsed basin with unstable walls and recurring sinkholes. Lastlight stands on its rim; Sunken Varrow lies below.
+- It produces almost no food. Lastlight imports nearly all its provisions at about three times Greyhallow prices and exports leavings and Seamstone.
+- No single authority controls the region. Varrow and the Deep Clans both claim it; relic brokers enforce their own rules in Lastlight.
+- Collapses, falls, Sink crawlers, and rival relic hunters are established dangers.
+
+**Operational implications**
+- Lastlight's economy depends on a continuous flow of food, water, rope-lift access, replacement equipment, and people willing to accept unusual risks. High prices reflect isolation and danger, not simply merchant greed.
+- The brokers' control over claims and rope lifts gives them power over both commerce and physical survival.
+- The region's valuable finds create incentives for dangerous excavation. A discovery can enrich a crew while destabilizing the very ground and routes that sustain the town.
+- Competing territorial claims do not automatically produce effective government. Authority should be tracked by the specific activity, location, and group able to enforce it.
+
+### The Pale
+
+**Established**
+- The Pale is a cold northern region of tundra, ice fields, and frozen coast. Its people rely on elk, fish, whales, and Pale lichen; a hard winter can bring hunger.
+- It exports furs and whale oil and imports grain and iron. The Pale Holds are a confederation of about forty clans; the Moot can call roughly twelve thousand spears, and about seventy whaling boats are recorded.
+- Whiteouts, severe cold, elk stampedes, and seasonal limits on travel shape life. The Pale never signed the Cold Accord.
+
+**Operational implications**
+- Food stores and winter preparation are central to household security. A poor hunting season, unsafe ice, or loss of boats can matter more than a distant political dispute.
+- Clan-level obligations and guest-right provide social resilience, but they do not remove scarcity. The decision to feed a guest, adopt an outsider, or retain a thrall has material consequences.
+- Whale oil is both a trade good and a strategic resource. Refusing to sell it to Varrow is an economic and political decision with costs for both sides.
+- Military strength is tied to the seasonal availability of people, food, transport, and hunting equipment, not simply the number of adults.
+
+### Greyroot
+
+**Established**
+- Greyroot is a cool, wet ancient forest of birch and wild cherry, moss, and fungus. Villages cluster mainly along its southern edge.
+- The region grows about seven-tenths of its food and obtains the rest from the Heartlands. It exports timber, bloodbirch sap, and gravecaps, and buys grain.
+- Varrow claims Greyroot, while the Mycel actually holds it. The Weeping Grove, Choir-walkers, and the danger of getting lost are established features.
+
+**Operational implications**
+- Timber extraction is not an unlimited resource stream. Harvesting affects habitat, future timber supply, travel, and the organisms that depend on the forest.
+- The difference between Varrow's claim and Mycel control should shape access, negotiation, and enforcement. A map border does not guarantee that a government can collect taxes or protect workers there.
+- Dependence on imported grain connects forest households to Heartland harvests and transport routes.
+- The region's ecology and political authority are unusually entangled: decisions about roads, cutting, settlement, or extraction may affect both human livelihoods and the Mycel's interests.
+
+### The Drownlands
+
+**Established**
+- The Drownlands comprise marsh, mangrove, tidal flats, islands, and drowned forests along Ossland's west coast. Settlements use stilt houses and waterways.
+- The Tidekin rely on fish, shellfish, saltreed, and salt. The region normally feeds itself from coastal resources, but Greywater Fever has reduced food production to about three-quarters of normal.
+- The population has fallen from about 660,000 to 600,000. The Tide Courts comprise about thirty boat clans, with roughly four thousand fishing boats and sixty armed ships recorded.
+- Storm season, the Widow's Tides, fever, and wailers are established dangers.
+
+**Operational implications**
+- Water is transport, food source, boundary, and public-health risk at once. A route that is navigable can still be unsafe because of tides, storms, disease, or local control.
+- The fever's waterborne route means access to safe drinking water, drainage, boiling, and knowledge of contamination can matter more than the visible presence of sick people.
+- A fall in fishing and shellfish production affects household meals, trade exports, salt-scrip confidence, clan obligations, and the Tide Courts' ability to fund a response.
+- Boat ownership, seaworthiness, crews, nets, landing rights, preservation capacity, and weather all constrain the nominal size of the fishing fleet.
+
+### The Ashward
+
+**Established**
+- The Ashward is a volcanic island chain with black rock, obsidian fields, hot springs, active volcanoes, and floatstone around active vents.
+- The Ashkin grow about three-fifths of their food on volcanic soil and from the sea, importing the rest, mostly grain from Varrow.
+- The Ash Concord's nine forge-states produce ashsteel, sulfur, obsidian, stillglass, and yoke. Its recorded fleet is about 140 ships, including fourteen engine ships, with six more under construction.
+- Eruptions, poisonous fumes, ashhounds, and the ash season are established hazards.
+
+**Operational implications**
+- The same volcanic conditions that support valuable materials also threaten workers, settlements, crops, ships, and transport.
+- Forge production depends on a chain of extraction, fuel or heat, skilled labor, tools, maintenance, and safe movement of finished goods. A forge-state's output cannot be inferred from its number of furnaces alone.
+- Imported grain creates a strategic dependency on sea lanes and relations with Varrow. A naval rivalry can threaten food security as well as military security.
+- The Ash Concord's industrial and naval ambitions compete for labor, materials, money, and shipbuilding capacity.
+
+### The Warm Barrens
+
+**Established**
+- The Warm Barrens are dry, cracked badlands at Ossland's eastern edge. The ground remains warm, rain is rare, and violent spring cloudbursts can flood the cracks.
+- About twelve thousand Hollowborn camps and exiles live there. No government controls it; Varrow sends exiles there.
+- The region grows almost nothing. Its inhabitants rely on smuggled food and trade Seamstone and leavings to Lastlight.
+- The Hot Wells, Seamrot, and dangerous inhabitants are established threats.
+
+**Operational implications**
+- Food access is the region's central dependency. Control of a smuggling route, water source, or reliable buyer can be more powerful than formal political title.
+- Seamstone and leavings create a dangerous export economy: the people most exposed to the material's hazards may have the least ability to refuse the work.
+- Exile is not merely a legal sentence. It changes a person's access to food, shelter, protection, family, and ordinary trade.
+- The region's lack of formal government does not mean an absence of power. Camps, traders, armed groups, guides, and whoever controls scarce supplies can exert local authority.
+
+### Cross-region dependencies
+
+The known lands are not eight independent backdrops. Their established exchanges create a network:
+
+- The Heartlands supply grain and depend on imported industrial materials and Greyroot timber.
+- The Spine supplies minerals and stillglass crystal but imports a substantial share of its food.
+- The Sink depends on imported provisions and exports dangerous finds.
+- The Pale exports furs and whale oil while importing grain and iron.
+- Greyroot supplies timber and forest products while depending on Heartland grain.
+- The Drownlands supply salt and coastal food while facing a disease-driven production crisis.
+- The Ashward supplies manufactured materials but imports much of its grain from Varrow.
+- The Warm Barrens depend on smuggling and trade with Lastlight.
+
+A disruption in one region can therefore travel through several others. The effects should be traced through actual routes, goods, institutions, and decisions rather than represented by a generic world-wide shortage.

@@ -48,7 +48,7 @@
 - **Bloodbirch** — creature/plant — Plant — a birch tree; wild, and planted around the woodcutters' villages for its sap — 09 — _also heard as: —_
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
 - **The Blossom Sisters** — faction — Healing order of Merci — 07 — _also heard as: —_
-- **Brand** — person/being — — — 08 — _also heard as: —_
+- **Brand** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Broker Row Price Board** — term — Public notice, painted, with prices chalked fresh each morning — 19 — _also heard as: —_
 - **Broker Rule in Lastlight** — government — — — 13 — _also heard as: —_
 - **Brood** — person/being — Being of birth, change, and mutation; holds up the slow change of one thing into another — the force by… — 08 — _also heard as: —_
@@ -60,7 +60,7 @@
 - **The Chosen of Lastlight** — situation — Word is spreading that a Hollowborn guide in Lastlight was chosen by a being — 14 — _also heard as: —_
 - **Cinderhaven** — place — City; capital of the Ash Concord — 04 — _also heard as: —_
 - **Cliff Wyverns** — creature/plant — Dragon — a two-legged flier (our stories' wyvern, but lighter, and it has no fire). Wild; can be tamed… — 09 — _also heard as: —_
-- **Clutch** — person/being — — — 08 — _also heard as: —_
+- **Clutch** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Coast Road** — region/feature — Road — 03 — _also heard as: —_
 - **The Cold Law** — event/era — 1135 AV — 12 — _also heard as: —_
 - **The Cold Rites** — culture/religion/language — Almost everyone in realms that signed the Cold Accord — 06 — _also heard as: —_
@@ -94,7 +94,7 @@
 - **The Drowned Bell** — place — Tavern — 04 — _also heard as: —_
 - **The Drownland Storm Season** — region/feature — — — 03 — _also heard as: —_
 - **The Drownlands** — region/feature — Ossland's west coast and the islands off it — 03 — _also heard as: —_
-- **Drowse** — person/being — — — 08 — _also heard as: —_
+- **Drowse** — person/being — Leviathan — 08 — _also heard as: —_
 - **Drusa Tidebreaker** — person/being — War-queen of the fleet, 44 — she leads the Ash Concord's marines, about 3,000 of them, aboard its ships  — 08 — _also heard as: —_
 
 ## E
@@ -107,14 +107,14 @@
 - **The Engine Race** — situation — Varrow and the Ash Concord are racing to build more engines and to buy up all the stillglass — 14 — _also heard as: —_
 
 ## F
-- **Fathom** — person/being — — — 08 — _also heard as: —_
-- **Fester** — person/being — — — 08 — _also heard as: —_
+- **Fathom** — person/being — Leviathan — 08 — _also heard as: —_
+- **Fester** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Fifth Seat** — faction — Heretic society — 07 — _also heard as: —_
 - **The Firelock** — power/magic/invention — A black-powder gun fired by a spark — 10 — _also heard as: —_
 - **The First Engine** — event/era — 12 Ember, 1290 AV — 12 — _also heard as: —_
-- **Flicker** — person/being — — — 08 — _also heard as: —_
+- **Flicker** — person/being — Leviathan — 08 — _also heard as: —_
 - **Floatstone** — item/material — A pale, porous, glassy rock that pushes up against the pull while it's hot. The hotter it is, the harder… — 11 — _also heard as: —_
-- **Fork** — person/being — — — 08 — _also heard as: —_
+- **Fork** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Founding of the Lantern College** — event/era — 600 AV — 12 — _also heard as: —_
 - **The Founding of Varrow** — event/era — 1 Frostwake, year 0 — 12 — _also heard as: —_
 - **From the Book of Four Debts** — term — Scripture — sayings about what each being takes — 19 — _also heard as: —_
@@ -124,18 +124,18 @@
 - **The Gallows Field** — place — Battlefield shrine — 04 — _also heard as: —_
 - **Garrick Hale** — person/being — Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn  — 08 — _also heard as: —_
 - **Grafting** — power/magic/invention — Regrows lost flesh — even a finger — by growing it out of the patient's own body — 10 — _also heard as: —_
-- **Grask** — person/being — — — 08 — _also heard as: —_
+- **Grask** — person/being — Barrens Basilisk — 08 — _also heard as: Grasp_
 - **Gravecap** — creature/plant — Fungus — a mushroom; wild, and impossible to grow on purpose — 09 — _also heard as: —_
 - **Grey Plover** — person/being — Eldest of a Hollowborn family that camps at the edge of the Warm Barrens, 41 — old for a Hollowborn — 08 — _also heard as: —_
 - **Greybacks** — creature/plant — Draft oxen — domesticated; they pull plows and carts and aren't ridden — 09 — _also heard as: —_
 - **Greyhallow** — place — Capital city — 04 — _also heard as: —_
 - **Greyroot** — region/feature — North-central Ossland, between the Heartlands and the Pale — 03 — _also heard as: —_
 - **Greywater Fever** — creature/plant — A fever spread through standing water. The skin goes grey, the lungs fill, and the sick cough up grey froth — 09 — _also heard as: —_
-- **Gulf** — person/being — — — 08 — _also heard as: —_
+- **Gulf** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Gullet** — region/feature — Ocean trench — 03 — _also heard as: —_
 
 ## H
-- **Haven** — person/being — — — 08 — _also heard as: —_
+- **Haven** — person/being — Leviathan — 08 — _also heard as: —_
 - **Hazard** — power/magic/invention — Tilts chance: makes an arrow miss, a rope hold, a fever break — 10 — _also heard as: —_
 - **The Heartlands of Varrow** — region/feature — South-central Ossland, west of the Spine — 03 — _also heard as: —_
 - **The Heartstone Key** — item/material — Relic — a key — 11 — _also heard as: —_
@@ -145,7 +145,7 @@
 - **Hesper Coldwell's Field Book** — term — Warden's field book — 19 — _also heard as: —_
 - **Hessa Lark** — person/being — The newest member of the Relic Brokers' board, 33, seated this season after the last one died — 08 — _also heard as: —_
 - **Hild Seventusk** — person/being — A clan-chief of the Pale, 50, who wants to sell whale oil to Varrow for grain — 08 — _also heard as: —_
-- **Hogt'eg** — person/being — — — 08 — _also heard as: —_
+- **Hogt'eg** — person/being — Ashhound — 08 — _also heard as: Hog teg, Hogtag, Smoke_
 - **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
 - **The Hollow Sea Gales** — region/feature — — — 03 — _also heard as: —_
 - **The Hollow Sea Lane** — region/feature — Sea route — 03 — _also heard as: —_
@@ -172,12 +172,12 @@
 
 ## K
 - **Karrow Deep** — place — Underground city — 04 — _also heard as: —_
-- **Kida** — person/being — — — 08 — _also heard as: —_
+- **Kida** — person/being — Ashhound — 08 — _also heard as: —_
 - **Kiln** — person/being — Being of binding, the forge, and the hearts of stars; holds up the force that binds the centers of atoms,… — 08 — _also heard as: Kill_
 - **Kin** — person/being — Being of blood, inheritance, and oaths; holds up inheritance — how parents pass themselves into children… — 08 — _also heard as: —_
 - **The King's Road** — region/feature — Road — 03 — _also heard as: —_
 - **Kingdom of Varrow** — faction — Kingdom — 07 — _also heard as: —_
-- **Kith** — person/being — — — 08 — _also heard as: —_
+- **Kith** — person/being — Leviathan — 08 — _also heard as: —_
 - **Kretmouth** — place — Mining and guard town — 04 — _also heard as: —_
 
 ## L
@@ -188,7 +188,7 @@
 - **The Ledger–Ember Split** — event/era — 1201 AV — 12 — _also heard as: —_
 - **Leviathans** — creature/plant — The beings' companions, one for each being — seventeen in all (what our stories call leviathans, but not… — 09 — _also heard as: —_
 - **Lira Shoal** — person/being — A raiser of the Warm Hand, 29 — 08 — _also heard as: —_
-- **Lode** — person/being — — — 08 — _also heard as: —_
+- **Lode** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Long Dark** — event/era — The first peoples, the first worship, the Tidekin and Ashkin finding their homes — 12 — _also heard as: —_
 - **Lull** — person/being — Being of sleep and dreams; holds up the Dreaming, where minds go when bodies sleep, and the reason every… — 08 — _also heard as: Lol_
 - **Lullweed** — creature/plant — Plant — a herb; wild, and grown in herb gardens — 09 — _also heard as: —_
@@ -207,7 +207,7 @@
 - **Mirewyrms** — creature/plant — Dragon — a two-legged swamp serpent (our stories' lindworm, but it lives like a crocodile). Wild; can't be… — 09 — _also heard as: —_
 - **Mirren Cole** — person/being — The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk… — 08 — _also heard as: —_
 - **Mother Cindral** — person/being — Leader of the Warm Hand — 08 — _also heard as: —_
-- **Mute** — person/being — — — 08 — _also heard as: —_
+- **Mute** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
 
 ## N
@@ -235,7 +235,7 @@
 - **The Pale Whiteouts** — region/feature — — — 03 — _also heard as: —_
 - **Pall** — power/magic/invention — Necromancy. Raises and drives the dead, binds remains together, and draws the last strength out of the dying — 10 — _also heard as: —_
 - **The Pass Storms** — region/feature — — — 03 — _also heard as: —_
-- **Peer** — person/being — — — 08 — _also heard as: —_
+- **Peer** — person/being — Leviathan — 08 — _also heard as: —_
 - **Pell Grubb** — person/being — Body-snatcher who sells warm corpses to the Warm Hand — 08 — _also heard as: —_
 - **The Pilgrims' Way** — region/feature — Road — 03 — _also heard as: —_
 - **Princess Maren Varrow** — person/being — The king's only heir, 19, a gifted Tether caster who bonds with her guards — 08 — _also heard as: —_
@@ -256,7 +256,7 @@
 - **Rimewhales** — creature/plant — Whale — wild; can't be tamed or ridden — 09 — _also heard as: —_
 - **Rowan Lamplighter** — person/being — A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern… — 08 — _also heard as: —_
 - **Ruk the Hollow-Eyed** — person/being — A forge-master of the Ash Concord, 51, and the loudest voice for war with Varrow — 08 — _also heard as: —_
-- **Rush** — person/being — — — 08 — _also heard as: —_
+- **Rush** — person/being — Leviathan — 08 — _also heard as: —_
 
 ## S
 - **Sable Wren** — person/being — Relic guide in Lastlight; one of the chosen — 08 — _also heard as: —_
@@ -271,7 +271,7 @@
 - **Seamstone** — item/material — Rock soaked in ichor; faintly warm, and it hums when a relic is near — 11 — _also heard as: —_
 - **Sefa Kessel** — person/being — Corin Kessel's younger sister, 38, next in line for House Kessel — 08 — _also heard as: —_
 - **Shale** — person/being — Clan-mother of the Deepfolk who live in the Sink's western walls, 60 — 08 — _also heard as: —_
-- **Shiver** — person/being — — — 08 — _also heard as: —_
+- **Shiver** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Shrine of Five Seats** — place — Ruined shrine — 04 — _also heard as: —_
 - **The Silent Stair** — place — Monastery — 04 — _also heard as: —_
 - **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_
@@ -282,7 +282,7 @@
 - **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
 - **The Skill Ladder in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
 - **Sootwings** — creature/plant — Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither). Wild;… — 09 — _also heard as: —_
-- **Span** — person/being — — — 08 — _also heard as: —_
+- **Span** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
 - **Spore-speech** — culture/religion/language — The Mycel — 06 — _also heard as: —_
 - **The Spring Floods** — region/feature — — — 03 — _also heard as: —_
@@ -296,7 +296,7 @@
 - **The Swallowing of Old Varrow** — event/era — The night of 9 Deepcold, 412 AV — 12 — _also heard as: —_
 
 ## T
-- **Tallow** — person/being — — — 08 — _also heard as: —_
+- **Tallow** — person/being — Sink Crawler — 08 — _also heard as: —_
 - **Temper** — power/magic/invention — Puts will and energy into objects — enchanted tools and armor, and stores of energy others can draw on… — 10 — _also heard as: —_
 - **Teshka the Unbent** — person/being — Speaker of the nine forge-masters of the Ash Concord and master of the Glassworks, where the stolen Thace… — 08 — _also heard as: —_
 - **Testimony of the Faceless** — term — Spoken testimony, written down by a Fifth Seat cell — 19 — _also heard as: —_
@@ -358,4 +358,4 @@
 
 ## Y
 - **The Yokebloom** — item/material — Relic — a living plant, and the paste made from it, called yoke — 11 — _also heard as: —_
-- **Yore** — person/being — — — 08 — _also heard as: —_
+- **Yore** — person/being — Leviathan — 08 — _also heard as: —_

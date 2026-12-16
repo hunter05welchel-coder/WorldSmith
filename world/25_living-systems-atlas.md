@@ -210,6 +210,47 @@ A city may be wealthy and still fragile if it depends on one bridge, one river, 
 - Biological specifics belong in [[22 > Biological Atlas]] and [[23 > Creature and Flora Biological Atlas]].
 - Ecological change should have a cause and a timescale. A forest does not vanish overnight because a nearby town grows; it changes through harvesting, fire, disease, grazing, soil exhaustion, and regeneration.
 
+
+### Ecological processes already established in Marrow
+
+The simulation must represent the ecological processes that are actually present in the setting rather than assigning every species the same generic hunger and reproduction loop.
+
+- **Greyroot decomposition:** Bloodbirch roots, fallen wood, damp soil, and the Mycel network form a connected forest-floor system. Tree removal changes shade, roots, deadwood, and the material available to the Mycel. A harvested tree is not replaced instantly; regeneration depends on the living structure left behind and time.
+- **Mycel colonization:** The Mycel uses dead bodies and can move through connected threads. Choir-walkers are corpses used by the network, not returned mortals. Network memory exchange depends on contact between networks. Fire, cold, and dry ground can limit the organism. A simulation must track local network presence and connection rather than giving every Choir global awareness.
+- **Sink food pulses:** Rockfalls and falls can deliver sudden organic material into the Sink. Scavengers and predators respond to local food and disturbance. A creature's movement toward a collapse is not proof that it senses a relic; food, shelter, and ichor are separate possible causes.
+- **Pale grazing and herd condition:** Pale elk depend on lichen and accessible grazing. Whiteouts can starve weaker animals. Herd decisions trade present food against breeding stock and future herd strength. Rimewhale harvest is a separate maritime resource and cannot be treated as an interchangeable livestock reserve.
+- **Drownland water:** Tidal flow, sheltered pools, bilges, salt pans, and low cellars create different water conditions. Greywater Fever spreads through contaminated standing water. The model must distinguish moving water from stagnant reservoirs and preserve the fact that inhabitants have not yet correctly identified the disease's route.
+- **Ashward thermal habitat:** Vent lizards, ember moss, ashdrakes, and ashhounds depend on different relationships to heat. Ashdrakes require sustained body heat to maintain floatstone lift; cold water can ground them. A single temperature tolerance value cannot represent every species.
+- **Barrens exposure:** Seams, ichor-rich ground, water, and shade define local exposure and route safety. Seam moths follow ichor and their dust can cause Seamrot. Hollowborn sensitivity to Seams is useful information, not immunity to ichor or a guarantee that an old route remains safe.
+
+### Local observation and ecological uncertainty
+
+An inhabitant's ecological knowledge is attached to their experience, location, occupation, and access to records. A herder may know the condition of nearby lichen grounds but not the health of distant herds. A boat keeper may recognize stagnant water in a familiar channel without understanding Greywater Fever's cause. A guide may feel a Seam shift without knowing what lies beneath it.
+
+The simulation should therefore separate at least three things:
+
+1. **World condition:** What is physically happening, whether anyone has observed it or not.
+2. **Observed evidence:** What a particular person or institution has actually encountered, measured, or been told.
+3. **Belief and explanation:** What that person concludes from the evidence, including errors, inherited teachings, rumor, and deliberate deception.
+
+An event can change the world before it changes anyone's beliefs. A stagnant pool may become contaminated while a household continues to drink from it. A tree stand may be depleted while a distant merchant still believes the village has ample timber. A Mycel network may connect two sites before either settlement knows the other is occupied.
+
+### Resource use, regeneration, and ecological debt
+
+Harvest should remove a specific resource from a specific place. A merchant's purchase does not itself create new timber, fish, lichen, oil, or ore. The resource must be gathered, grown, bred, caught, or extracted, and the local environment must bear the consequences.
+
+The relevant timescale differs by resource. A damaged plank can be replaced with stored timber; a fish catch may recover according to the condition of the water and breeding population; a Pale herd may take years to rebuild after the loss of breeding animals; mature forest structure takes longer to recover than a household's immediate demand for fuel. The world should not use one universal regeneration timer.
+
+Where the canon has not specified a reproduction rate, carrying capacity, exact harvest limit, or recovery period, the simulation must not invent a precise figure and present it as established fact. It can represent the relationship qualitatively or mark the parameter as an explicit simulation assumption until canon establishes it.
+
+### Habitat boundaries and cascading effects
+
+A habitat boundary can be more important than the center of a region. Settlements meet forests, roads cross grazing grounds, mines intersect underground rivers, and boats move between tidal channels and standing bilge water. These contact zones create the most frequent conflicts between human activity and other life.
+
+Cascades should be traceable. Cutting trees can reduce shade and root stability; reduced root stability can change runoff and soil retention; changed ground conditions can affect paths, crops, and settlement maintenance. A stagnant pool can sustain disease exposure; illness can reduce available labor; reduced labor can delay drainage and repair; delayed repair can leave more water standing. The system should record the chain rather than jumping directly from one cause to a distant outcome.
+
+Not every possible cascade is established for every location. The simulation may use general physical relationships where they are defensible, but setting-specific outcomes must remain tied to the relevant geography, species, institutions, and known constraints.
+
 ## 10. Law, Institutions, and Informal Power
 
 - Formal law is only one part of control. Guild exclusion, clan oaths, debt, reputation, religious obligation, patronage, family pressure, and access to infrastructure also constrain behavior.

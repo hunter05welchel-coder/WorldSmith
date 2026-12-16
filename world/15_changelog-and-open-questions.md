@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | 02, 10, 15 | Expanded the physical-law reference into a clear distinction between ordinary physics, mortal magic, Ichor, direct gifts, Marrow's size, and Ichor-supported giants. Added causal discipline separating an event, its actual cause, and inhabitants' accounts. Preserved the unresolved Leviathan-gifting interface rather than silently reconciling it. |
+
 | 2026-12-16 | 02, 12, 15 | Expanded the established celestial system: the sun, Widow and Ember cycles, 32-day month relationship, 16-day ordinary high tides, 144-day Widow's Night, eclipse folklore, early stellar measurement, and limits of current astronomical knowledge. Expanded the cosmological distinction between mortal bodies, souls, memories, the Dreaming, the Quiet, Pall, Mycel memory, Ancient reformation, and the exceptional Vigil outcome. No new celestial bodies or fundamental laws were added. |
 
 | 2026-12-16 | 20, simulation | Expanded the Deed catalogue from 93 to 101 actions with six explicit daily-life and care actions (food preparation, sanitation, tool maintenance, water supply, childcare, route maintenance) and two Mycel-specific actions (network extension and corpse colonization). Added 44 culturally and ecologically grounded Forms examples. Unknown costs, rates, and colonization limits remain unspecified. Updated the readiness audit; the catalogue is still not an executable simulation contract. |

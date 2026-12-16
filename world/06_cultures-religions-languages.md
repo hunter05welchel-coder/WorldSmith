@@ -187,6 +187,54 @@ Hollowborn mutual aid extends beyond blood relatives. A family on the road helps
 
 The Warm Barrens are not empty to them. They are a landscape of known dangers, temporary camps, and crossings that must be approached with care. The Hot Wells are avoided, and the families keep distance from places where the ground or water behaves unnaturally. Their relationship with the Seams is intimate but not omniscient: they can sense and interpret them better than other peoples, but they do not control them or know every consequence.
 
+## Childhood, Learning, and the Passage into Adult Work
+
+Children in Marrow learn the skills their households need before they learn the knowledge that distant institutions consider important. There is no established universal school system. Formal teaching is uneven, and the ability to read, keep accounts, interpret a contract, or study magic depends on family resources, local custom, and access to a teacher. Much knowledge is taught by demonstration, repetition, memory, and supervised work.
+
+### Varric children: household work before a chosen trade
+
+Varric children learn household duties early: carrying water, tending animals, helping with food, watching younger children, and taking simple work to market. Rural children learn the fields and seasons by following adults; town children learn the routes between home, workshop, market, and quay. A family that owns a trade teaches its children the tools and vocabulary long before a formal apprenticeship begins.
+
+At sixteen, a child takes a trade or sits the mage's test. This is a social threshold, not proof that every young person has the same options. A family with money and guild connections can seek a better apprenticeship; a poor household may need the child's wages immediately. Passing the mage's test identifies aptitude but does not guarantee a place at the Lantern College or a safe career. The College's written ledgers are a valuable path into technical knowledge, but they do not make literacy universal.
+
+### Tidekin children: water as a shared teacher
+
+Tidekin children grow up around boats, channels, ropes, tides, and the work of keeping a household afloat. They learn to recognize weather, read the movement of water, and understand which channels can be crossed at different tides. Swimming is taught as a survival skill, but the culture's three-minute breath-hold threshold marks a recognized coming-of-age achievement. It is not a command to attempt dangerous dives or proof that every adult is an exceptional diver.
+
+Children help with nets, shellfish gathering, saltreed, boat cleaning, and food preservation as they become capable. They learn the shared catch by watching how a crew divides food and supports dependants. A child who can swim well but refuses to help another boat in distress has not learned the full obligation of Tidekin life.
+
+### Ashkin children: learning to respect heat
+
+Ashkin children learn the geography of heat before they are trusted near a working forge. They are taught which stone remains hot after a vent quiets, how ash behaves in the wind, and where a person can find clean air. They may help sort fuel, carry tools, clean safe workspaces, and watch experienced smiths. These tasks are not trivial: they teach attention and respect for hazards before a child is given responsibility for metal.
+
+The first burn-scar at fourteen marks entry into adult responsibility, not mastery. The scar records a deliberate cultural passage; it does not certify forge skill. Apprenticeship and guild recognition follow through years of supervised work. A young Ashkin may know the rhythm of a forge household intimately and still need to prove that they can judge a finished piece.
+
+### Deepfolk children: the first oath and the memory of place
+
+Deepfolk children learn to move safely through their settlement before they are trusted to travel alone. They recognize the sounds of lifts, the warnings used at gates, the feel of a maintained path, and the changes in air that can signal trouble. They learn the raised-dot carvings along the walls as a way of reading place through touch, and they hear the histories and obligations attached to each chamber.
+
+At twelve, a child swears a first oath before witnesses. The promise has a defined subject and a community that remembers it. It is an introduction to responsibility, not an unlimited pledge of obedience. Children also learn the practical skills their household and clan need: water care, food storage, ventilation maintenance, craft work, and the routes through the Deep Roads.
+
+### Pale children: winter competence before independence
+
+Pale children learn to keep warm, preserve food, read weather, and care for animals because a mistake in winter can kill more than the person who makes it. They learn which stores belong to the household, which are held for the clan, and what must be shared with a guest. Older children help prepare hides, tend fires, and watch herds before they are trusted with longer journeys.
+
+Coming of age requires surviving one night alone in winter. The trial tests preparation, judgment, and endurance; it is not meant to reward reckless exposure. A child who survives by choosing shelter, keeping a fire, and knowing when not to travel has demonstrated the qualities the culture values. A child who survives by luck alone has not necessarily learned enough to be safe.
+
+### Hollowborn children: route knowledge as inheritance
+
+Hollowborn children learn routes and camp practice from the family because their survival depends on knowing where to travel and where not to stop. They learn to feel the Seams, recognize dangerous ground, find safe water, and remember landmarks that can be carried in speech when a written map is lost. They also learn how to approach settlements, negotiate work, conceal identifying features when necessary, and leave before hostility becomes dangerous.
+
+They come of age at ten because Hollowborn lives are short and family work cannot wait. This does not mean they are immediately treated as fully capable adults in every task. Younger children begin with camp duties, map recitation, and helping care for animals. More dangerous guiding work requires judgment that comes only through experience. A family that sends a child into a Seam crossing without preparation risks losing both the child and the knowledge that would have protected the rest.
+
+### Literacy, memory, and who controls knowledge
+
+Reading and writing are valuable but unevenly distributed. The Lantern College keeps written magical records; royal offices and guilds use accounts, licenses, and contracts; merchants keep manifests and ledgers; the Wardens record the dead. These institutions create archives, but they do not make every laborer a reader. A person may be skilled in navigation, healing, craft, or oral law without being able to read a royal notice.
+
+Each culture preserves knowledge in forms suited to its work. Tidekin use tide knowledge, songs, and remembered channels. Ashkin preserve craft through apprenticeship, marks, and inspection. Deepfolk rely on spoken oaths, witnesses, and carved records. Pale families carry winter knowledge through sagas and practice. Hollowborn preserve route memory across generations. Varric institutions increasingly depend on written records, especially as engines and royal administration grow.
+
+These forms are not lesser or greater versions of the same thing. A written map can be copied and carried far, but it may not tell a Hollowborn guide whether a Seam has shifted. An oath can be remembered by witnesses, but it may be difficult to enforce when the witnesses die or the clan is scattered. A craft mark can identify a maker, but it cannot guarantee that every piece is sound. Knowledge is only as reliable as the people, practices, and records that preserve it.
+
 ## Where Cultures Meet
 
 Marrow's peoples are not sealed populations living behind cultural borders. The same roads, markets, ships, tunnels, and military campaigns that move goods also move people. A person can be raised in one household, work in another culture's city, marry into a third community, and still be judged differently in each place. Cultural identity is inherited and learned, but it is also practiced in front of other people.

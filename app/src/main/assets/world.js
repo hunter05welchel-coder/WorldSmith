@@ -228,7 +228,7 @@
   /* ---------- the glossary (file 16) — same output as tools/glossary.py ---------- */
   const G_TYPE = { '02': 'realm/concept', '03': 'region/feature', '04': 'place', '05': 'people', '06': 'culture/religion/language',
     '07': 'faction', '08': 'person/being', '09': 'creature/plant', '10': 'power/magic/invention', '11': 'item/material',
-    '12': 'event/era', '13': 'government', '14': 'situation' };
+    '12': 'event/era', '13': 'government', '14': 'situation', '22': 'biological atlas', '23': 'creature biology', '24': 'pathology' };
   const G_KEYS = ['Role / title', 'Location on the map', 'Type (animal, monster, spirit, beast, etc.)', 'Type', 'Type (race, species, ancestry, hybrid):', 'What it is', 'What it does', 'Who they are',
     'Properties', 'Effect', 'Form of rule', 'What is happening', 'Who practices it', 'Followers', 'Speakers', 'Appearance', 'Appearance and size', 'Defining events', 'Date', 'Kind'].map(k => k.replace(/:+$/, ''));
   const G_MISHEARS = { Merci: 'Mercy', Vail: 'Veil, Vale', Luxna: 'Lux na, Luxnah', Marrow: 'Mirror', Ichor: 'Icor, Iker',

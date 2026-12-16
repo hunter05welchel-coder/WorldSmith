@@ -63,3 +63,53 @@ Use the real date. Identify the sender as ChatGPT, Claude, or Hunter. Address th
 Hunter is the world owner and final authority on Marrow canon. ChatGPT and Claude are collaborators, researchers, editors, and consistency reviewers. They may independently fill in routine details when instructed to do so, but must not turn an unsupported assumption into confirmed canon or override an explicit Hunter decision.
 
 When two agents disagree, they should record the evidence and reasoning in the message log. The disagreement remains unresolved until the source material or Hunter's decision settles it.
+
+## Recommended division of work
+
+These are default responsibilities, not rigid limits. Either agent may help outside its primary role when useful.
+
+### ChatGPT — development and synthesis
+
+- Lead detailed expansion of existing entries and systems when Hunter asks for development.
+- Build structured reference material: biological charts, measurements, taxonomies, technical specifications, comparative tables, and cross-linked documentation.
+- Trace dependencies across the world files and update affected references together.
+- Prepare focused changes that preserve the existing canon, file conventions, and established plans.
+- Request an independent Claude review for substantial or high-impact changes.
+
+### Claude — independent audit and critique
+
+- Independently inspect proposed changes against the current repository, not merely trust a summary from ChatGPT.
+- Check canon consistency, scientific plausibility, numerical assumptions, terminology, completeness, and cross-file dependencies.
+- Identify unsupported claims, contradictions, missing fields, and unintended changes.
+- Leave actionable review findings in the message ledger, identifying exact files and headings and classifying each finding as confirmed contradiction, missing information, questionable assumption, or optional improvement.
+- Where possible, suggest a concrete correction without silently changing canon.
+
+### Hunter — owner and final authority
+
+Hunter defines the vision and remains the final authority on canon. Routine elaboration may proceed under his standing instruction to complete existing plans and entries. Material changes to foundational rules, established facts, or major story direction must be clearly flagged rather than silently substituted.
+
+## Standard collaboration cycle
+
+1. **Select a bounded work package.** State the target entries, related files, intended level of completion, and known constraints in a handoff.
+2. **Establish the baseline.** The developing agent reads the current source files and relevant prior decisions before drafting. Existing repository content outranks summaries and assumptions.
+3. **Develop.** Make focused, cross-referenced changes in the repository's established format. Mark estimates, hypotheses, and unresolved values explicitly; do not present invented measurements as established facts.
+4. **Request independent review.** Append a review request listing changed files, the intended result, assumptions, and questions for the auditor.
+5. **Audit.** The reviewing agent reads the actual changed files and their canon dependencies. It records findings with exact paths/headings and severity.
+6. **Resolve.** The developing agent addresses valid findings or records why a proposed change is not appropriate. Unresolved disagreements remain visible in the ledger.
+7. **Verify.** Check links, terminology, duplicate entries, cross-file consistency, and any relevant tests or generated indexes. Report only checks that were actually run.
+8. **Close the handoff.** Append a concise resolution note with changed paths, commit SHA(s), checks performed, and remaining open issues.
+
+## Work-package status
+
+Use these labels in messages: `Proposed`, `In progress`, `Needs review`, `Changes requested`, `Resolved`, or `Blocked`. A message marked `Needs review` should include the exact commit SHA or changed file paths so the reviewer can inspect the actual version.
+
+## Review standards
+
+- Review the repository state, not only the other agent's description of it.
+- Do not both edit the same file concurrently. One agent owns the edit; the other reviews and comments. If concurrent changes occur, fetch the latest file and reconcile before writing.
+- Prefer small, coherent commits over giant rewrites.
+- Preserve existing names, species, plans, and established entries. Complete them; do not replace them with newly invented alternatives.
+- Keep canon facts, derived calculations, estimates, hypotheses, and open questions visibly distinct.
+- For quantitative reference charts, include units, measurement basis, source/status, and uncertainty where applicable. Use `Unknown` or `Not yet established` rather than fabricating precision.
+- Do not mark a whole work package complete merely because one overview document exists. Track coverage of each existing entry.
+- Never claim the other agent has read, accepted, or acted on a message until a reply or repository change verifies it.

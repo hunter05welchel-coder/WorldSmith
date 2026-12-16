@@ -68,13 +68,14 @@ When two agents disagree, they should record the evidence and reasoning in the m
 
 These are default responsibilities, not rigid limits. Either agent may help outside its primary role when useful.
 
-### ChatGPT — development and synthesis
+### ChatGPT — development, synthesis, and continuity
 
 - Lead detailed expansion of existing entries and systems when Hunter asks for development.
 - Build structured reference material: biological charts, measurements, taxonomies, technical specifications, comparative tables, and cross-linked documentation.
 - Trace dependencies across the world files and update affected references together.
-- Prepare focused changes that preserve the existing canon, file conventions, and established plans.
-- Request an independent Claude review for substantial or high-impact changes.
+- Make focused repository changes, run available checks, and push verified commits when repository access permits.
+- When Claude is unavailable, continue development and perform an explicitly identified verification review. Do not describe a self-review as independent review.
+- Request an independent Claude review for substantial or high-impact changes when Claude is available.
 
 ### Claude — independent audit and critique
 
@@ -83,10 +84,16 @@ These are default responsibilities, not rigid limits. Either agent may help outs
 - Identify unsupported claims, contradictions, missing fields, and unintended changes.
 - Leave actionable review findings in the message ledger, identifying exact files and headings and classifying each finding as confirmed contradiction, missing information, questionable assumption, or optional improvement.
 - Where possible, suggest a concrete correction without silently changing canon.
+- When assigned the implementation or review task and repository permissions allow, Claude may also make corrections, commit, push, and advance the review marker.
 
 ### Hunter — owner and final authority
 
 Hunter defines the vision and remains the final authority on canon. Routine elaboration may proceed under his standing instruction to complete existing plans and entries. Material changes to foundational rules, established facts, or major story direction must be clearly flagged rather than silently substituted.
+
+
+## Review marker and publishing
+
+`REVIEWED` records the latest `world/` commit that has actually been reviewed. It is a progress indicator only. It does **not** block Worldsmith's GitHub sync, Android APK builds, or web-app deployment. Either ChatGPT or Claude may inspect the changes, make corrections, run relevant checks, commit and push, then advance `REVIEWED` to the latest commit actually inspected. Keep the commit SHA on the first line; an optional second line may identify `Reviewer: ChatGPT` or `Reviewer: Claude`. Never advance the marker over commits that were not reviewed. GitHub permissions and the configured Actions workflows, not the reviewer identity, determine whether a push or release can proceed.
 
 ## Standard collaboration cycle
 

@@ -340,6 +340,88 @@
 - **Map pin:** 17.1, 47.9
 - **Picture:** images/the-drowned-bell.jpg
 
+## The Workaday Life of the Major Settlements
+
+These details describe ordinary life at the Stillness on 9 Longdark, 1312 AV. They are not separate districts or new institutions; they describe how the places already on the map function when no ruler, war, or relic is demanding everyone's attention.
+
+### Greyhallow: a city that runs on the river
+
+The Vell is Greyhallow's road, drain, market, and greatest vulnerability. Grain barges tie up below the north-bank bridges before dawn. Their cargo is counted at the quays, inspected for river damage, and sold onward to millers and bakers before the streets are fully awake. Coal, iron, timber, and engine parts move in the opposite direction. A barge delayed by a broken towline can leave a foundry waiting on a component that costs more than the crew earns in a year.
+
+The old north bank is expensive to live in because its lanes climb toward the Keep and its buildings have survived generations of rebuilding. Rooms are divided among families, servants, apprentices, and lodgers. The south-bank Foundry Ward is louder and cheaper, but its workers live with soot, heat, and the risk of a cracked stillglass assembly. Foundry wages arrive more regularly than rural harvest money, which draws people into the city even as rents rise around the workshops.
+
+The Cold Market is not simply a place to buy goods. Families bring their dead there because cooling is a legal and practical necessity. A household that cannot pay for prompt cooling risks a fine, suspicion, and the terrible possibility that someone will offer to make the body disappear. The market's porters, coolers, carters, and record-keepers therefore handle one of the city's most sensitive trades. They know which families are missing a wage-earner, which lodging houses have too many empty beds, and which accidents the foundries would rather not discuss.
+
+The bridges divide the city less cleanly than its maps suggest. Workers cross them every shift; children cross them for lessons and errands; watch patrols cross them when trouble moves from one bank to the other. The river makes Greyhallow wealthy, but it also carries news, refuse, sickness, and evidence. The fever has not reached the capital, yet every arriving barge is now treated as a possible threat.
+
+### Cinderhaven: heat is a resource and a hazard
+
+Cinderhaven's terraces organize life by elevation and heat. The docks handle food, imported grain, and the raw materials that cannot be produced on the volcano. From there, loads climb by switchback to the middle terraces, where most households live among the forges. The highest works are not the most comfortable places to live: the Glassworks needs the strongest heat, the strictest access, and the most careful handling of stillglass.
+
+A forge household is also a workplace. Children learn which stones stay hot after the vents quiet, which passages carry clean air, and which warning sounds mean a furnace must be left alone. Apprentices begin with carrying, sorting, cleaning, and watching. A mistake can ruin a batch of metal or injure several people, so trust is earned through repetition rather than claimed by age or family name. Skilled workers are valuable, but a guild can still make a household poor by refusing to recognize a craft qualification.
+
+The city's air changes by terrace. Near the vents it is hot and mineral-heavy; lower down, smoke from the forges and ships settles between the buildings. Families keep water covered against ash, and food is stored away from the fine black dust that enters through shutters. Roofs are kept clear where possible, because a heavy ash fall can turn a neglected roof into a dangerous weight.
+
+The Concord's political life is visible in the work itself. A forge-master's influence depends on the guilds that supply skilled hands, the stores that keep furnaces running, and the ships that carry finished goods. The nine doors of Concord Hall may make the council look equal, but a forge that cannot deliver on its contracts arrives at those doors weaker than one whose furnaces are working. The engine race is therefore fought in workshops and warehouses as much as in council chambers.
+
+### Saltmere: quarantine has divided the boat clans
+
+Saltmere's clusters are both neighborhoods and extended households. A boat clan shares catches, repairs, moorings, and obligations to relatives who cannot work. Walkways connect the clusters, but the channels beneath them remain essential routes. A household can reach its neighbors by plank bridge at ordinary tide and by boat when the water rises over the lower walks.
+
+Before the fever, the day began with boats leaving on different tides. Fish and shellfish came back to be divided among crews and households; salt workers tended the pans when the weather allowed; repairers patched hulls and retarred boards before the next storm. The city depended on constant movement. Quarantine has turned that strength into a weakness. Every crossing can carry infection, and every closed walkway can cut a family off from food, medicine, or a sick relative.
+
+The Blossom Sisters' hospital stands landward because it is the closest major refuge to dry ground. Its position makes it easier to supply than the outer clusters, but also means the sick and their families must cross the city's most watched approaches to reach it. The Tide Court hall remains the symbolic center, yet its authority is fraying: clan-speakers cannot easily settle disputes when witnesses are isolated, boats are forbidden to move, and the dead are being removed at night.
+
+The poorest households face the cruelest choices. A family that cannot pay for a cooler may hide a body until it can arrange help, risking the Cold Law and the spread of disease. A family that sends a corpse away with an unknown boat may never learn where it went. The Tide-Queen's secret bargain with the Warm Hand exploits precisely this gap between what the law demands and what frightened people can afford.
+
+### Karrow Deep: a city measured in rings and promises
+
+Karrow Deep is navigated vertically. A resident gives directions by ring, lift, and stair rather than by street corner. The upper rings are noisy with trade and unfamiliar voices; the middle rings hold the Oath Hall and much of the city's communal life; the lower rings grow warmer, louder, and more difficult for outsiders to enter. A person who knows only the upper market does not know the city.
+
+Food is a constant logistical concern. Cave mushrooms and blindfish provide a dependable base, while goats and surface-grown grain make meals less monotonous. Grain arriving through the Deep Roads is stored carefully because a blocked tunnel can turn a routine shortage into a crisis. The market's prices reflect not only scarcity but the danger and labor involved in bringing goods down from the surface.
+
+The mine share is collected as a duty to the clans, not as an ordinary city tax. A household's standing depends on its obligations being met and its oaths remaining sound. Disputes that outsiders might take to a public court are carried before oath-holders, who judge not only the immediate injury but the promises surrounding it. A broken oath can cost a person their home, kinship ties, and right to remain below. Exile to the surface is not a symbolic punishment; it removes the offender from the protection and knowledge of the tunnels.
+
+The Deep Market is the point where the city meets the outside world, but outsiders are not free to wander deeper simply because they have paid for a room. Trade is welcomed; uncontrolled access is not. This distinction is increasingly difficult to maintain while both Varrow and the Ash Concord depend on stillglass, and while relic hunters keep cutting into the walls of the Sink. The clans can profit from the surface without trusting it.
+
+### Lastlight: the price of being allowed to descend
+
+Lastlight has no single authority capable of protecting everyone. The Brokers' board controls the stamps that make a sale legitimate, the fighters who enforce its claims, and the rope lifts that most hunters need to reach the Sink. Its rule is strongest at the Lift Yards and Broker Row, where a stamped claim can be checked and a dispute can be settled by men with weapons. Beyond those places, enforcement becomes a matter of who is present and how much they stand to lose.
+
+A hunter's expenses begin before the descent: lift fees, rope, lamps, food, tools, a guide's share, and the broker's cut if anything is found. A crew that returns empty can owe more than it carried down. This debt keeps people digging after a sensible person would stop. A successful find can make a crew rich, but an unstamped sale can cost fingers, access to the lifts, or both. The rule against owing the board money does not prevent debt from existing; it gives the board another reason to decide who may keep working.
+
+The settlement's tents and shacks are arranged by proximity to the work rather than by any plan. Those with money rent space near the yards and the guarded halls. Guides, rope hands, cooks, patchers, and carriers crowd the lanes behind them. New arrivals sleep farther out, where mud and wind make every night harder. When a crew goes missing, its rented space is often occupied again before anyone has decided whether to search.
+
+The Fallen Man is valuable because it sits where news and risk meet. A guide can hear which shelf has opened, which crew has not returned, which broker is buying a particular kind of leaving, and which route has become too dangerous. Such information is never neutral. A rumor can send a rival crew into a collapse, raise the price of a map, or make a guide worth kidnapping. Sable Wren's knowledge of the Sink's walls is therefore a livelihood and a danger, not merely a useful talent.
+
+### Vellmouth: the river's gate and the fever's front door
+
+Vellmouth lives from traffic passing between the river and the sea. Barge crews unload upriver cargo; sea captains bring salt, fish, and goods from the coast; carters move supplies toward Greyhallow. The old siege walls still shape the town's movement, but they were not built for the present number of refugees. Camps on the mudflats have grown beyond the comfort of the people who control the gates.
+
+The Burning Yard and the Coldhouse give the town an unusual relationship with death. Bodies that can be cooled are carried uphill to the Wardens; those that cannot be kept safely are burned under the law. The work is grim, public, and necessary. It also creates a bottleneck: when fever barges arrive faster than the Wardens can process the dead, the backlog becomes a danger to the living.
+
+The Ironguard's river line is meant to stop infected traffic reaching Greyhallow, but a line of soldiers cannot feed every person it turns back. Refugees need dry shelter, clean water, and a way to earn food. Some unload at night downstream and pay intermediaries to look away. Others remain in the camps, where hunger and fear make them easy targets for anyone selling false cures or passage.
+
+Edric Pike's authority is consequently practical rather than grand. He must keep the gates functioning, negotiate with the soldiers, manage the town's stores, and prevent the refugee camps from becoming a second town beyond his control. Every decision has a visible cost: a closed dock means lost wages; an open dock may mean infection upriver.
+
+### Frosthold: a hearth is a legal promise
+
+Frosthold is not a capital in the southern sense. It is where the clans gather when they need to speak as one, and where a person can find the chiefs who might otherwise be separated by weeks of travel. Its Moot Ring is a place of public memory: a promise made before the gathered clans is harder to deny later, even when no written record exists.
+
+Most households spend more effort keeping stores dry and fires fed than acquiring coin. Meat and fish are smoked, frozen, or dried; fat is kept for lamps and cooking; hides are repaired until they cannot be repaired again. A household's stores are not entirely private. Guest-right requires a clan to shelter a traveler in winter, and wasting food is a serious offense because it endangers more than the person who wasted it.
+
+The Ice Barrows make the cost of leadership visible. The chiefs are kept frozen rather than buried, and their preserved bodies remain a record of who held authority. The living Moot can disagree with a dead chief's choices, but it cannot pretend that the choices were never made. Asta Ninewinters leads among people who remember previous winters through stories, scars, and the preserved bodies beyond the wall.
+
+The refusal to sell whale oil to Varrow is felt in ordinary homes as well as in diplomacy. It protects the Pale from helping power southern engines, but it also removes a source of trade income. Chiefs must decide which imported goods can be done without and which households will bear the shortage. In a hard winter, the difference between a political principle and an empty storehouse becomes very small.
+
+### The Coldhouse: the work that keeps death from becoming a second disaster
+
+The Coldhouse is a working fortress, not a monument. Bodies arrive from Vellmouth and the surrounding roads; each must be received, identified where possible, cooled, recorded, and eventually released for burial or taken to the Burning Yard under the law. The Cooling Halls are organized to keep the dead apart and to let Wardens work without moving a corpse through every part of the building. The coldboxes allow teams to work beyond the walls, but every journey costs time and demands trained hands.
+
+The Wardens' work is also a form of public reassurance. Families need to know where their dead are, what has been done to them, and when they may bury them. A missing body is not an administrative inconvenience. It raises the fear of grave robbing, Pall, or the Warm Hand. The Coldhouse therefore keeps records as carefully as it keeps the halls cold.
+
+The fever has broken the ordinary rhythm. The halls are crowded, the Wardens are exhausted, and the Burning Yard is used more often than anyone wants. Hesper Coldwell's insistence on counting the dead is both discipline and protest: each number is a person the city might otherwise allow itself to forget.
+
 ## Other Important Places
 - The Cold Market in Greyhallow, where families bring their dead to be cooled before burial (part of [[04 > Greyhallow]]).
 - The Lift Yards of Lastlight, where hunters are lowered into the Sink (part of [[04 > Lastlight]]).

@@ -354,6 +354,150 @@ _Each Deed reaches many things through the catalogues at the end — what can be
 - **What it changes:** The forest shrinks; the towns grow.
 - **Connected entries:** [[04 > The Weeping Grove]]
 
+## Daily Maintenance and Care
+
+### Cook and Preserve Food `[CANON]`
+- **Kind:** Household and food preparation
+- **Who can do it:** Anyone with access to food, a usable preparation space, and the necessary knowledge; households, kitchens, crews, and institutions may organize it collectively.
+- **Needs:** Ingredients, clean water where available, fuel or another heat source when required, tools, storage, and time.
+- **Why someone would want it:** To make raw food safe and useful, stretch supplies, feed a household or workforce, preserve a surplus, or prepare for travel and winter.
+- **What it costs:** Ingredients and fuel are consumed; preservation also uses containers, salt, smoke, drying space, or other locally available materials. The cost depends on the food and method.
+- **How long it takes:** A meal may take part of a day; preserving a harvest can occupy a household or work crew for days.
+- **Forms:**
+  - A Varric household bakes bread for the day and salts meat for the weeks when the road is closed.
+  - Tidekin crews smoke fish above a stilt-house hearth and divide the catch before the next tide.
+  - Ashkin families cook beside controlled forge heat, using sealed vessels to keep ash out of food.
+  - Deepfolk cultivate and prepare mushrooms in shared caverns, preserving part of the crop for lean seasons.
+  - Pale households dry, smoke, and freeze stores while the weather permits.
+  - A ship's cook rations fuel and fresh water so the crew can eat after the fresh provisions are gone.
+- **What can go wrong:** Contamination, poor storage, spoiled ingredients, fire, wasted fuel, unequal portions, or preserving food that was already unsafe.
+- **What it changes:** Available food, household stores, fuel stocks, health risks, labor demands, and the ability of a group to endure scarcity or travel.
+- **Connected entries:** [[11 > Food, Drink, and Potions]], [[25 > Food, Water, and Agriculture]]
+
+### Clean and Manage Waste `[CANON]`
+- **Kind:** Sanitation and public health
+- **Who can do it:** Households, workers, municipal crews, ship crews, institutions, and authorities responsible for shared spaces.
+- **Needs:** Labor, water where available, tools, safe disposal or treatment space, and knowledge of local hazards.
+- **Why someone would want it:** To keep living spaces usable, protect drinking water, limit pests and disease, preserve trade and work, and prevent waste from accumulating where people live.
+- **What it costs:** Labor, water, tools, transport, and access to a suitable disposal or treatment site. Costs rise when flooding, crowding, illness, or terrain makes removal difficult.
+- **How long it takes:** Routine work recurs daily; clearing a blocked drain, contaminated well, or large accumulation may take days or longer.
+- **Forms:**
+  - Varric streets use drains and laborers who clear them before spring floods.
+  - Drownland households move waste away from drinking-water stores and the channels used for boats.
+  - Deepfolk communities maintain controlled refuse chambers and keep them separate from clean water and food-growing caverns.
+  - Ashkin settlements use heat where appropriate, but must keep smoke and residue from workrooms and living quarters.
+  - A Pale camp removes waste from the places where snowmelt will become drinking water.
+  - A ship crew keeps bilges and food stores separate, even when a storm makes every task harder.
+- **What can go wrong:** Waste reaches water or food, pests spread, a disposal site overflows, workers are exposed to infection, or a cleanup moves contamination rather than containing it.
+- **What it changes:** Local sanitation, disease exposure, water quality, pest pressure, labor requirements, and the habitability of a settlement.
+- **Connected entries:** [[09 > Diseases and Plagues]], [[25 > Health, Care, and Public Safety]], [[25 > Settlements and Infrastructure]]
+
+### Maintain Tools and Equipment `[CANON]`
+- **Kind:** Craft, maintenance, and household survival
+- **Who can do it:** Owners, users, craftspeople, household members, specialist repairers, and workers responsible for shared equipment.
+- **Needs:** Inspection, time, suitable tools, replacement parts or materials, and skill appropriate to the object.
+- **Why someone would want it:** To keep tools safe and useful, prevent a small defect from causing a larger failure, protect an investment, and avoid losing work during a critical season.
+- **What it costs:** Labor and replacement materials; specialized or damaged equipment may require a craftsperson, workshop, or scarce component.
+- **How long it takes:** Routine care may take minutes or hours; major repair can take days or require the equipment to be taken out of service.
+- **Forms:**
+  - A Varric farmer cleans and sharpens plow tools before the spring fields are ready.
+  - An Ashkin smith checks a tempered blade for damage rather than assuming it will hold forever.
+  - A Tidekin boat crew dries, oils, and replaces rope before salt and weather weaken it.
+  - Deepfolk lift crews inspect ropes, counterweights, and tunnel carts before a loaded journey.
+  - A Pale household patches clothing and repairs sled runners before winter travel.
+  - An engine fitter inspects a Thace Engine's moving parts and records wear before a failure stops the mill.
+- **What can go wrong:** A defect is missed, an unsuitable repair makes the object unsafe, replacement materials are unavailable, or maintenance is delayed until the object fails under load.
+- **What it changes:** Equipment condition, future reliability, available labor, material stocks, and the risk of injury or interrupted work.
+- **Connected entries:** [[10 > Technology Level Overview]], [[11 > Materials]], [[25 > Energy, Materials, and Production]]
+
+### Draw and Store Water `[CANON]`
+- **Kind:** Water supply and household survival
+- **Who can do it:** Households, water carriers, well keepers, settlement crews, ships, and institutions with access to a water source.
+- **Needs:** A source, containers or storage, access rights where they exist, and a way to carry or move the water.
+- **Why someone would want it:** Drinking, cooking, cleaning, animals, crops, crafts, cooling, and surviving a dry spell or interrupted supply.
+- **What it costs:** Labor, containers, maintenance, transport, and sometimes tolls or payment. The true cost depends on distance, elevation, source reliability, and water quality.
+- **How long it takes:** A household may draw water several times a day; filling communal stores or moving water across a settlement may be a continuing duty.
+- **Forms:**
+  - Varric households draw from wells, cisterns, or the river, depending on the settlement and the season.
+  - Tidekin families collect rainwater and protect fresh stores from brackish tides.
+  - Deepfolk draw from underground streams and guard the channels that feed their holds.
+  - Ashkin settlements move water through channels and covered stores to keep it from heat and ash.
+  - Pale camps melt and store snow or ice when the source is safe.
+  - A ship's crew rations fresh water and keeps drinking stores apart from bilge water.
+- **What can go wrong:** A source dries, floods, freezes, becomes contaminated, is claimed by another group, or cannot supply demand during a crisis.
+- **What it changes:** Water reserves, labor, health, agriculture, production, settlement capacity, and the ability to travel or endure a siege.
+- **Connected entries:** [[03 > Rivers, Mountains, Forests, Deserts, and Other Features]], [[25 > Food, Water, and Agriculture]]
+
+### Care for a Child `[CANON]`
+- **Kind:** Family, care, and social continuity
+- **Who can do it:** Parents, relatives, guardians, foster households, trusted community members, and institutions where a culture provides them.
+- **Needs:** Time, food, shelter, protection, attention, and knowledge appropriate to the child's age and circumstances.
+- **Why someone would want it:** A child depends on others for survival, learning, belonging, and the gradual acquisition of skills. Care may be given from love, duty, kinship, custom, obligation, or a promise.
+- **What it costs:** Sustained time and resources. The burden may be shared, but it does not disappear when shared.
+- **How long it takes:** Continuous across childhood, with needs and responsibilities changing as the child grows.
+- **Forms:**
+  - A Varric household teaches a child basic work before an apprenticeship or chosen trade.
+  - Tidekin relatives and boat-clan members share supervision around dangerous water and changing tides.
+  - Ashkin children learn near workshops only under rules that keep them away from unsafe heat and tools.
+  - Deepfolk families teach routes, air signs, and the obligations of the first oath as a child becomes capable.
+  - Pale children learn winter competence through supervised work before being trusted beyond the camp.
+  - Hollowborn families teach route knowledge and caution because a child may be unwelcome in settled communities.
+- **What can go wrong:** Neglect, illness, injury, hunger, separation, unsafe work, conflicting guardianship, or a household losing the resources needed to provide care.
+- **What it changes:** A child's health, knowledge, trust, skills, bonds, and future opportunities; it also changes the time and resources available to caregivers.
+- **Connected entries:** [[05 > Peoples and Species]], [[06 > Childhood, Learning, and the Passage into Adult Work]], [[25 > Household Life and Daily Needs]]
+
+### Maintain a Route `[CANON]`
+- **Kind:** Infrastructure and travel
+- **Who can do it:** Settlements, landholders, governments, guilds, military forces, route users, and communities whose survival depends on access.
+- **Needs:** Labor, tools, materials, local knowledge, and permission or control of the land or passage where required.
+- **Why someone would want it:** To keep trade, messages, food, migration, rescue, and military movement possible; to prevent a route from becoming more dangerous or costly than its users can bear.
+- **What it costs:** Repeated labor and materials. Bridges, roads, tunnels, lifts, channels, and sea approaches each demand different maintenance.
+- **How long it takes:** Routine clearing is recurring; rebuilding a damaged road, bridge, tunnel, or harbor may take a season or years.
+- **Forms:**
+  - Varric crews clear mud and repair bridges along the King's Road after spring floods.
+  - Tidekin communities replace tide-damaged markers and maintain channels between stilt villages.
+  - Deepfolk clans inspect tunnel supports, air passages, and lift routes before reopening a passage.
+  - Ashkin crews clear ash and repair heat-damaged road surfaces between forge settlements.
+  - Pale guides mark safe winter passages and reopen shelters after a whiteout.
+  - A barge guild clears obstructions from a working stretch of the Vell because every delayed cargo has a cost.
+- **What can go wrong:** A repair fails, weather destroys the work, maintenance is withheld as political pressure, or a route is reopened before it is safe.
+- **What it changes:** Travel time and risk, trade capacity, access to food and care, military reach, migration, and which communities remain connected.
+- **Connected entries:** [[03 > Roads, Routes, and Travel]], [[25 > Transport, Travel, and Communication]]
+
+## Mycel Network Actions
+
+### Extend a Choir `[CANON]`
+- **Kind:** Distributed organism growth
+- **Who can do it:** A Mycel network acting as one choir; not an individual fruiting cap or Choir-walker.
+- **Needs:** Suitable soil or deadwood, moisture, tolerable temperatures, connected living threads, and time. Dry ground, fire, and cold are established threats.
+- **Why someone would want it:** To reach new food or bodies, occupy useful ground, connect separated growth, preserve a network, or bring a new area within its perception and memory exchange.
+- **What it costs:** Time and living material, with exposure to local hazards. Exact growth rates and energetic costs remain unspecified.
+- **How long it takes:** Gradual and dependent on ground, moisture, temperature, available material, and threats.
+- **Forms:**
+  - The Greyroot Choir extends beneath damp leaf litter and deadwood where its threads can remain connected.
+  - A smaller choir grows through a graveyard where old roots and disturbed soil provide suitable paths.
+  - A network follows a wet drainage line toward a fever pit, avoiding exposed dry ground.
+  - A damaged choir grows around a burned or frozen section only where surviving threads can reach suitable material again.
+- **What can go wrong:** Fire, cold, drought, excavation, or separation destroys or isolates threads; growth may reach ground that cannot sustain it.
+- **What it changes:** The choir's spatial reach, access to resources and bodies, local ecological relationships, and the possible paths through which memories can be exchanged.
+- **Connected entries:** [[05 > The Mycel]], [[09 > Choir-walkers]], [[25 > Ecology and Environmental Pressure]]
+
+### Colonize a Body `[CANON]`
+- **Kind:** Distributed organism growth and body use
+- **Who can do it:** A Mycel choir with living threads able to reach a suitable dead body; no mortal soul returns.
+- **Needs:** A corpse the network can physically reach and colonize, sufficient viable growth, and conditions compatible with the established limits of the Mycel. Burned, frozen, or badly damaged bodies may be unusable.
+- **Why someone would want it:** A body can provide a Choir-walker, a means of movement or speech, and memories gathered from the life it once lived.
+- **What it costs:** The choir commits growth and material to the body. The exact time, success rate, and resource cost are not established and must not be assumed.
+- **How long it takes:** Not fixed; it depends on the corpse's condition, time since death, location, and the network's ability to grow through it.
+- **Forms:**
+  - A choir grows through a recently dead body in ground already threaded by its network.
+  - A network uses a corpse supplied by the Warm Hand, provided the body remains suitable.
+  - A choir-walker is made to carry a remembered route or message through a place the network cannot reach as threads.
+  - A network abandons a body whose damage or condition makes colonization impossible.
+- **What can go wrong:** The body is too damaged, burned, frozen, too far gone, or inaccessible; hostile people may destroy it or the threads growing through it.
+- **What it changes:** The choir's available bodies, mobility, ability to speak or act through a corpse, and access to memories held in the body. It does not restore the dead person's soul or identity.
+- **Connected entries:** [[05 > The Mycel]], [[07 > The Choir]], [[09 > Choir-walkers]], [[02 > The Quiet]]
+
 ## Trade
 
 ### Open a Trade Route `[CANON]`

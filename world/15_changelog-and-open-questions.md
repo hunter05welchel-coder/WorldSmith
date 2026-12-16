@@ -108,6 +108,12 @@ _Newest first. One line per update._
 | 2026-09-24 | 01–16 | Project files created |
 
 ## Open Questions
+### Leviathan gifts and the existing gift system
+- **Approved decisions:** Cosmology Q39 — a Leviathan can grant magic to multiple mortals. Cosmology Q40 — exceeding its gifting capacity may exhaust or incapacitate the Leviathan, destabilize existing gifts, and cause an additional gift to fail.
+- **Existing canon to reconcile:** `world/10_magic-and-technology.md` says only a being grants a gift and that a being can withdraw it. `world/08_characters-and-npcs.md` describes Leviathans as companions of the beings, one for each being. The distinction between a Leviathan and its associated being is therefore important.
+- **Still unresolved:** Whether a Leviathan's gift is a distinct category or an extension of its associated being; who can withdraw it; whether the recipient pays any cost; whether Leviathan gifts follow the same rules as a being's gift; how capacity is measured and replenished; and whether one Leviathan can grant different powers.
+- **Handling:** Keep Q39 and Q40 approved. Do not amend the existing magic entry until these interfaces are decided.
+
 _Gaps Claude has flagged. Answered questions move to the bottom with the answer._
 | # | Question | Related file / entry | Status |
 |---|----------|----------------------|--------|
@@ -138,6 +144,7 @@ _Places where new info conflicts with existing canon. Hunter decides._
 | C13 — The Observer is older than every other being (Hunter), but Hush is recorded as "the first being of all" (08 Hush; Vail's secret; 19 The Testimony of the Faceless). | 08 > The Observer, 08 > Hush, 08 > Vail, 19 > The Testimony of the Faceless | Resolved 2026-12-15 — the Observer made the beings; Hush was the first it made, so Hush is still the first being (Hunter) |
 
 | C14 — The Deep Clans claim a monopoly on stillglass crystal, but the Stillglass entry records deposits in both the Spine and Ashward, and the Ash Concord is a major stillglass producer and exporter. | 03 > The Spine and The Ashward; 07 > The Deep Clans and The Ash Concord; 11 > Stillglass | Open — clarify whether the deposits differ in quality, whether control applies to extraction or trade rather than geology, or whether the monopoly claim is overstated. Do not reconcile by assumption. |
+| C15 — Approved cosmology decisions allow a Leviathan to grant magic to multiple mortals and define capacity overflow as potentially exhausting/incapacitating the Leviathan, destabilizing existing gifts, and preventing an additional gift. Existing magic canon says only beings grant gifts, and the Leviathans are described as companions of the beings. | 08 > Leviathans; 10 > Magic from the Ancients; approved Cosmology Q39–Q40 | Open integration question — preserve the approved Q39–Q40 decisions. Do not silently treat Leviathans as the same category as the seventeen beings, or overwrite the existing gift rules. Clarify the relationship between a Leviathan's gift and a being's gift, including withdrawal authority, recipient cost, what powers can be granted, capacity/recovery, and whether the gift's supernatural status is identical. |
 
 ## Ideas Awaiting Hunter
 _Claude's proposals that aren't canon yet._

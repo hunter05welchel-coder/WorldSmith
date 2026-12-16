@@ -197,8 +197,7 @@ async function pull() {
     if (S.base[t.path] && S.base[t.path].sha === t.sha) return;
     const b = await gh('GET', `/repos/${S.repo}/git/blobs/${t.sha}`);
     if (b.status !== 200) throw new Error('Couldn\'t download ' + t.path);
-    S.base[t.path] = { text: b64dec(J(b).content), sha: t.sha };
-  }));
+    S.base[t.path] = { text: b64dec(J(b).content), sha: t.sha };  }));
   Object.keys(S.base).forEach(p => { if (!seen[p]) delete S.base[p]; });
   const rv = all.find(t => t.path === 'REVIEWED');
   S.reviewedBlob = rv ? rv.sha : '';
@@ -390,15 +389,14 @@ function vHome() {
   if (S.update) h += `<div class="banner gold"><div class="b"><b>Worldsmith ${esc(S.update.v)} is out</b><br><span class="small muted">Download it from GitHub to update.</span></div><button class="btn s" onclick="N.openUrl('${esc(S.update.url)}')">Get it</button></div>`;
   if (S.error && !S.queue.length && S.token) h += `<div class="banner red"><div class="b"><b>Couldn't sync</b><br><span class="small">${esc(S.error)}</span></div><button class="btn s g" onclick="sync()">Retry</button></div>`;
   if (S.queue.length) h += `<div class="banner red"><div class="b">${S.queue.length} change${S.queue.length > 1 ? 's' : ''} waiting to upload${S.error ? ' — ' + esc(S.error) : ''}</div><button class="btn s g" onclick="sync()">Retry</button></div>`;
-  if (S.unreviewed.length) h += `<div class="banner"><div class="b">${S.unreviewed.length} change${S.unreviewed.length > 1 ? 's' : ''} Claude hasn't reviewed yet</div><button class="btn s g" onclick="go('/changes')">See</button></div>`;
+  if (S.unreviewed.length) h += `<div class="banner"><div class="b">${S.unreviewed.length} change${S.unreviewed.length > 1 ? 's' : ''} awaiting review</div><button class="btn s g" onclick="go('/changes')">See</button></div>`;
   if (!S.docs.length) h += `<p class="muted">${S.token ? 'Loading the world…' : 'Nothing here yet.'}</p>`;
   else h += `<div class="tools">
     <button onclick="go('/s/')"><b>⚲</b>Filter</button><button onclick="go('/timeline')"><b>⌛</b>Timeline</button><button onclick="go('/web')"><b>✣</b>Who's tied</button>
     <button onclick="go('/map')"><b>⌖</b>Map</button><button onclick="go('/book')"><b>❏</b>Book / PDF</button><button onclick="go('/newfile')"><b>＋</b>New category</button>
     <button onclick="go('/tr')"><b>⁂</b>Translate</button></div>`;
   h += '<div class="grid">' + files.map(d => `<a class="tile" href="#/f/${enc(d.path)}"><span class="n">${esc(d.num)}</span><span class="nm">${esc(d.title)}</span><span class="c">${World.entries(d).length || ''} ${World.entries(d).length ? 'entries' : ''}</span></a>`).join('') + '</div>';
-  if (refs.length) h += '<h2>Reference</h2>' + refs.map(d => `<a class="row" href="#/f/${enc(d.path)}"><div class="b"><div class="nm">${esc(d.title)}</div></div></a>`).join('');
-  h += `<p class="small muted" style="margin-top:20px">${S.lastSync ? 'Last synced ' + new Date(S.lastSync).toLocaleString() : ''}</p>`;
+  if (refs.length) h += '<h2>Reference</h2>' + refs.map(d => `<a class="row" href="#/f/${enc(d.path)}"><div class="b"><div class="nm">${esc(d.title)}</div></div></a>`).join('');  h += `<p class="small muted" style="margin-top:20px">${S.lastSync ? 'Last synced ' + new Date(S.lastSync).toLocaleString() : ''}</p>`;
   $('#view').innerHTML = h;
   $('#qf').onsubmit = e => { e.preventDefault(); const v = $('#q').value.trim(); $('#q').blur(); if (v) go('/s/' + enc(v)); };
 }
@@ -597,8 +595,7 @@ function vSearch(q) {
     const res = any ? World.filter(S.docs.filter(x => !x.path.includes('reference/')), { q: qq, statuses: F.statuses, file: F.file, field: F.field }) : [];
     $('#res').innerHTML = !any ? '<p class="small muted">Type words, or pick a status or a file. Examples: tap UNSURE to see everything still undecided; type Hollowborn and pick the "People / species" field to see every Hollowborn.</p>'
       : `<p class="small muted">${res.length} found</p>` + res.slice(0, 200).map(r => `<a class="row" href="${entryHref(r.doc, r.entry)}">${thumb(r.doc, r.entry)}<div class="b"><div class="nm">${esc(r.entry.name)}</div><div class="sum">${esc(r.doc.title)}${r.field ? ' · ' + esc(r.field.label) + ': ' + esc(r.field.value.split('\n')[0]) : ''}</div></div><span class="chip ${r.entry.status}">${r.entry.status}</span></a>`).join('');
-    fillThumbs();
-  };
+    fillThumbs();  };
   show();
   $('#q').oninput = show;
   $('#qf').onsubmit = e => { e.preventDefault(); $('#q').blur(); NAV.cur = '/s/' + enc($('#q').value.trim()); };
@@ -613,8 +610,8 @@ function vChanges() {
   const lg = lastGroup();
   if (lg) h += `<div class="card"><div class="small muted">Last change</div><div>${esc(lg.summary)}</div><div class="bar" style="margin:8px 0 0"><button class="btn s" onclick="undo()">Undo it</button></div></div>`;
   h += '<h2>Waiting to upload</h2>' + (S.queue.length ? S.queue.map((q, i) => `<div class="row"><div class="b"><div>${esc(q.summary)}</div><div class="sum">${new Date(q.at).toLocaleString()}${q.failed ? ' · ' + esc(q.failed) : ''}</div></div>${q.failed ? `<button class="btn s g" onclick="dropQueued(${i})">Discard</button>` : ''}</div>`).join('') + '<button class="btn s g" onclick="sync()">Upload now</button>' : '<p class="muted">Nothing — everything is on GitHub.</p>');
-  h += '<h2>Not reviewed by Claude yet</h2>' + (S.unreviewed.length ? S.unreviewed.map(c => `<div class="row"><div class="b"><div>${esc(c.msg)}</div><div class="sum">${new Date(c.at).toLocaleString()}</div></div></div>`).join('') +
-    `<p class="small muted">Ask Claude to review your Worldsmith changes. Claude reads them from GitHub, fills in blanks, carries each change through the rest of the world, and marks them reviewed.</p><button class="btn s" onclick="N.copy('Review my Worldsmith changes and make everything line up.');toast('Copied — paste it to Claude')">Copy a note for Claude</button>` : '<p class="muted">Claude is up to date.</p>');
+  h += '<h2>Awaiting review</h2>' + (S.unreviewed.length ? S.unreviewed.map(c => `<div class="row"><div class="b"><div>${esc(c.msg)}</div><div class="sum">${new Date(c.at).toLocaleString()}</div></div></div>`).join('') +
+    `<p class="small muted">ChatGPT or Claude can review these changes directly in GitHub. This is a tracking reminder, not a sync lock: Worldsmith can still pull and upload while changes are awaiting review. After checking the changes and their dependencies, the reviewer updates the REVIEWED marker to the latest commit actually inspected.</p><button class="btn s" onclick="N.copy('Review my Worldsmith changes from the REVIEWED marker through the latest world commit. Check canon, cross-file consistency, and relevant tests. Make necessary corrections, verify them, then update REVIEWED only through the last commit you actually reviewed. Identify the reviewer as ChatGPT or Claude.');toast('Review request copied')">Copy review request</button>` : '<p class="muted">Claude is up to date.</p>');
   $('#view').innerHTML = h;
 }
 
@@ -797,8 +794,7 @@ function loadScript(src) {
     if (had) return had.dataset.done ? res() : had.addEventListener('load', res);
     const s = document.createElement('script'); s.src = src; s.dataset.src = src;
     s.onload = () => { s.dataset.done = 1; res(); }; s.onerror = rej; document.head.appendChild(s);
-  });
-}
+  });}
 function unmountMap() { if (MAP) { try { MAPVIEW = MAP.view(); } catch (e) { } MAP.unmount(); MAP = null; } document.body.classList.remove('fullmap'); }
 function mapPins() {
   return World.pins(S.docs).filter(p => !p.doc.path.includes('reference/')).map(p => {
@@ -997,8 +993,7 @@ $('#gear').onclick = () => go('/settings');
 $('#dot').onclick = () => { if (!S.token) return go('/settings'); toast(S.error ? S.error : 'Syncing…'); sync(); };
 document.addEventListener('click', ev => {
   const a = ev.target.closest('a'); if (!a) return;
-  const href = a.getAttribute('href') || '';
-  if (href.startsWith('#/')) { ev.preventDefault(); go(href); return; }
+  const href = a.getAttribute('href') || '';  if (href.startsWith('#/')) { ev.preventDefault(); go(href); return; }
   if (a.dataset.link) { ev.preventDefault(); const r = World.resolveLink(S.docs, a.dataset.link); if (!r) return toast('Nothing called that yet'); go(r.entry ? entryHref(r.doc, r.entry) : '#/f/' + enc(r.doc.path)); }
   else if (a.dataset.ext) { ev.preventDefault(); N.openUrl(a.href); }
 });

@@ -72,3 +72,14 @@ The next boundary is durable persistence for mind records and validated event/ac
 - Exclusions: the save store is not yet loaded by the app, connected to a complete world save envelope, or tested through real Android process-kill/restart cycles. The browser's localStorage remains a preview fallback, not the intended large-world database.
 
 The next implementation step is to connect the isolated save store to a validated simulation snapshot and test restore across the actual Android and browser lifecycle boundaries.
+
+## Integrated save snapshots
+
+**Status: implemented and awaiting validation; not active in the app.**
+
+- Snapshot contract: `app/src/main/assets/simulation/snapshot.js`
+- Tests: `tests/snapshot.test.js`, invoked by `tests/simulation.test.js`
+- Combines the frozen world clock, stable entities, relationships, scheduled processes, event journal, deterministic random state, and persistent Mind Bibles into one validated save envelope.
+- Rejects duplicate Mind Bibles and minds whose stable entity IDs do not exist in the saved world.
+- Saves only validated snapshots through the two-slot persistence store and revalidates them after loading.
+- This connects the data contracts in isolation. The app still does not create, load, or run a live world snapshot.

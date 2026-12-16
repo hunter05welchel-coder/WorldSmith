@@ -34,7 +34,7 @@ This file is a navigation guide for the Marrow source files. It is not canon and
 | [[22 > Biological Atlas]] | Comparative anatomy and physiology of established peoples |
 | [[23 > Creature Biology Atlas]] | Biology and ecology of established creatures, plants and fungi |
 | [[24 > Disease and Pathology Atlas]] | Clinical reference for established diseases and supernatural pathologies |
-| [[25 > Living Systems Atlas]] | Food, water, energy, work, transport, institutions, ecology and simulation relationships |
+| [[25 > Living Systems Atlas]] | Daily life, demography, food, trade, money, warfare, institutions, ecology, and simulation relationships |
 
 ## Where a new detail belongs
 

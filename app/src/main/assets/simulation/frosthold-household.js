@@ -1,0 +1,149 @@
+/* Frosthold household simulation slice.
+   Pure deterministic runtime model. Scenario quantities are test inputs, not Marrow canon.
+   No clock, DOM, storage, AI, or network dependency. */
+(function (root) {
+  'use strict';
+
+  const VERSION = '0.1.0';
+  const SCENARIO_CLASS = 'runtime-generated-test-scenario';
+
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+  function integer(value, name, min) {
+    if (!Number.isSafeInteger(value) || value < (min == null ? 0 : min)) {
+      throw new Error(name + ' must be a safe integer of at least ' + (min == null ? 0 : min));
+    }
+    return value;
+  }
+  function nonEmpty(value, name) {
+    if (typeof value !== 'string' || !value.trim()) throw new Error(name + ' must be a non-empty string');
+    return value;
+  }
+  function validateState(state) {
+    if (!state || state.schema !== 1 || state.scenarioClass !== SCENARIO_CLASS) throw new Error('unsupported household state');
+    nonEmpty(state.worldId, 'world id');
+    nonEmpty(state.householdId, 'household id');
+    integer(state.day, 'day');
+    integer(state.eventSequence, 'event sequence');
+    integer(state.members, 'members', 1);
+    ['food', 'fuel'].forEach(k => integer(state.stores && state.stores[k], k + ' store'));
+    ['foodPerMemberPerDay', 'fuelPerMemberPerDay'].forEach(k => integer(state.assumptions && state.assumptions[k], k, 1));
+    integer(state.needs && state.needs.foodShortfallDays, 'food shortfall days');
+    integer(state.needs && state.needs.coldExposureDays, 'cold exposure days');
+    if (!Array.isArray(state.events)) throw new Error('events must be an array');
+    return state;
+  }
+
+  function createHousehold(options) {
+    const o = options || {};
+    const assumptions = o.assumptions || {};
+    const state = {
+      schema: 1,
+      engineVersion: VERSION,
+      scenarioClass: SCENARIO_CLASS,
+      provenance: {
+        location: 'Frosthold',
+        household: 'unnamed runtime-generated household',
+        canonReferences: ['world/04_locations-and-important-places.md#Frosthold'],
+        note: 'All household identity, member count, stores, consumption rates, and starting conditions are scenario inputs. They are not established canon.'
+      },
+      worldId: nonEmpty(o.worldId || 'marrow-frosthold-slice', 'world id'),
+      householdId: nonEmpty(o.householdId || 'runtime-household-001', 'household id'),
+      day: integer(o.startDay == null ? 0 : o.startDay, 'start day'),
+      members: integer(o.members == null ? 4 : o.members, 'members', 1),
+      stores: {
+        food: integer(o.food == null ? 24 : o.food, 'food'),
+        fuel: integer(o.fuel == null ? 18 : o.fuel, 'fuel')
+      },
+      assumptions: {
+        foodPerMemberPerDay: integer(assumptions.foodPerMemberPerDay == null ? 2 : assumptions.foodPerMemberPerDay, 'food per member per day', 1),
+        fuelPerMemberPerDay: integer(assumptions.fuelPerMemberPerDay == null ? 1 : assumptions.fuelPerMemberPerDay, 'fuel per member per day', 1),
+        severeColdFuelMultiplier: integer(assumptions.severeColdFuelMultiplier == null ? 2 : assumptions.severeColdFuelMultiplier, 'severe cold multiplier', 1)
+      },
+      needs: { foodShortfallDays: 0, coldExposureDays: 0 },
+      events: [],
+      eventSequence: 1
+    };
+    return clone(state);
+  }
+
+  function append(state, type, details) {
+    state.events.push({
+      id: state.worldId + ':' + state.eventSequence,
+      sequence: state.eventSequence++,
+      day: state.day,
+      type,
+      householdId: state.householdId,
+      details: clone(details || {})
+    });
+  }
+
+  function advanceDay(inputState, conditions) {
+    const state = clone(validateState(inputState));
+    const c = conditions || {};
+    const severeCold = c.severeCold === true;
+    const foodDemand = state.members * state.assumptions.foodPerMemberPerDay;
+    const fuelBaseDemand = state.members * state.assumptions.fuelPerMemberPerDay;
+    const fuelDemand = fuelBaseDemand * (severeCold ? state.assumptions.severeColdFuelMultiplier : 1);
+    state.day += 1;
+
+    const foodUsed = Math.min(state.stores.food, foodDemand);
+    const fuelUsed = Math.min(state.stores.fuel, fuelDemand);
+    state.stores.food -= foodUsed;
+    state.stores.fuel -= fuelUsed;
+    const foodShortfall = foodDemand - foodUsed;
+    const fuelShortfall = fuelDemand - fuelUsed;
+
+    if (foodShortfall > 0) {
+      state.needs.foodShortfallDays += 1;
+      append(state, 'food-shortfall', { demand: foodDemand, supplied: foodUsed, missing: foodShortfall });
+    } else {
+      state.needs.foodShortfallDays = 0;
+      append(state, 'food-consumed', { amount: foodUsed });
+    }
+    if (fuelShortfall > 0) {
+      state.needs.coldExposureDays += 1;
+      append(state, 'fuel-shortfall', { demand: fuelDemand, supplied: fuelUsed, missing: fuelShortfall, severeCold });
+    } else {
+      state.needs.coldExposureDays = 0;
+      append(state, 'fuel-consumed', { amount: fuelUsed, severeCold });
+    }
+    append(state, 'household-day-advanced', {
+      severeCold,
+      foodDemand,
+      foodUsed,
+      fuelDemand,
+      fuelUsed,
+      foodRemaining: state.stores.food,
+      fuelRemaining: state.stores.fuel
+    });
+    return clone(state);
+  }
+
+  function runDays(inputState, count, conditionsByDay) {
+    integer(count, 'day count');
+    if (count > 10000) throw new Error('day count exceeds bounded slice limit');
+    let state = clone(validateState(inputState));
+    for (let i = 0; i < count; i++) {
+      const conditions = Array.isArray(conditionsByDay) ? conditionsByDay[i] : conditionsByDay;
+      state = advanceDay(state, conditions);
+    }
+    return state;
+  }
+
+  function snapshot(state) {
+    return clone(validateState(state));
+  }
+
+  function restore(save) {
+    const state = clone(validateState(save));
+    if (state.engineVersion !== VERSION) throw new Error('unsupported household engine version');
+    return state;
+  }
+
+  returnRoot();
+  function returnRoot() {
+    const api = { VERSION, SCENARIO_CLASS, createHousehold, advanceDay, runDays, snapshot, restore, validateState };
+    if (typeof module !== 'undefined' && module.exports) module.exports = api;
+    else root.FrostholdHouseholdSimulation = api;
+  }
+})(typeof window !== 'undefined' ? window : this);

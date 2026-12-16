@@ -29,7 +29,6 @@
 - **Ashkin** — people — Human lineage adapted to the volcanic south — 05 — _also heard as: —_
 - **Ashkin Culture** — culture/religion/language — The Ashkin of the Ashward — 06 — _also heard as: —_
 - **Ashsteel** — item/material — Dark steel smelted with volcanic minerals; strong and slow to rust — 11 — _also heard as: —_
-- **Ashtongue** — culture/religion/language — The Ashkin — 06 — _also heard as: —_
 - **The Ashward** — region/feature — A chain of volcanic islands south of Ossland, across the Hollow Sea — 03 — _also heard as: —_
 - **Asta Ninewinters** — person/being — Eldest of the clan-chiefs at the Moot of the Pale Holds, and the voice that keeps turning down Varrow's… — 08 — _also heard as: —_
 - **AV** — calendar — years After Varric's crowning — 12 — _also heard as: —_
@@ -81,7 +80,6 @@
 - **The Debt Roll** — power/magic/invention — Makes one unlikely thing happen right now — a missed shot, a held rope — 10 — _also heard as: —_
 - **The Deep Clans** — faction — Underground clan alliance — 07 — _also heard as: —_
 - **The Deep Roads** — region/feature — Tunnel network — 03 — _also heard as: —_
-- **Deepcant** — culture/religion/language — The Deepfolk — 06 — _also heard as: —_
 - **Deepfolk** — people — Human lineage adapted to life underground — 05 — _also heard as: —_
 - **Deepfolk Culture** — culture/religion/language — The Deepfolk of the Spine and the Sink — 06 — _also heard as: —_
 - **Deepwyrms** — creature/plant — Dragon — a great sea serpent (our stories' sea serpent, but the size of a real animal). Wild; can't be… — 09 — _also heard as: —_
@@ -287,7 +285,6 @@
 - **Sootwings** — creature/plant — Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither). Wild;… — 09 — _also heard as: —_
 - **Span** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
-- **Spore-speech** — culture/religion/language — The Mycel — 06 — _also heard as: —_
 - **The Spring Floods** — region/feature — — — 03 — _also heard as: —_
 - **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_
 - **Stillglass** — item/material — A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if… — 11 — _also heard as: —_
@@ -312,7 +309,6 @@
 - **The Tide-Queen's Letter** — term — Private letter, unsigned — 19 — _also heard as: —_
 - **Tidekin** — people — Human lineage adapted to the sea — 05 — _also heard as: —_
 - **Tidekin Culture** — culture/religion/language — The Tidekin of the Drownlands — 06 — _also heard as: —_
-- **Tidespeak** — culture/religion/language — The Tidekin — 06 — _also heard as: —_
 - **Titans** — creature/plant — Titan — giant wild land beasts (our stories' titans, but beasts, not gods or giants). Wild; can't be… — 09 — _also heard as: —_
 - **Tithe** — power/magic/invention — Moves pain, wounds, and sickness from one body to another. Its casters are called tithers — 10 — _also heard as: Tide_
 - **Tither** — person — a caster of Tithe — 10 — _also heard as: —_
@@ -326,7 +322,6 @@
 ## V
 - **Vail** — person/being — Being of entropy, possibility, and omnipotence — 08 — _also heard as: Veil, Vale_
 - **Vail's Tooth** — item/material — Relic — a dagger — 11 — _also heard as: —_
-- **Varric** — culture/religion/language — Most of Ossland; the common trade tongue everywhere — 06 — _also heard as: —_
 - **Varric Culture** — culture/religion/language — Humans of the Kingdom of Varrow — 06 — _also heard as: —_
 - **Varric Law** — government — — — 13 — _also heard as: —_
 - **Varric the Founder** — person/being — First king of Varrow, crowned in year 0 of the calendar — 08 — _also heard as: —_

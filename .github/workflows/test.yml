@@ -8,7 +8,10 @@ on:
       - 'tests/**'
       - 'app/src/main/assets/world.js'
       - 'app/src/main/assets/simulation/**'
+      - 'app/src/main/java/**'
       - 'app/src/map/calendar.js'
+      - 'simulation/**'
+      - '.github/workflows/**'
       - 'package.json'
       - '.github/workflows/test.yml'
   pull_request:

@@ -106,3 +106,5 @@ const invalidRelationship = Object.assign({}, validSave, { relationships: [{ id:
 ok(!Core.validateSaveEnvelope(invalidRelationship).ok, 'relationship records require participants');
 
 console.log('simulation core: ' + checks + ' checks passed');
+
+require('./frosthold-household.test.js');

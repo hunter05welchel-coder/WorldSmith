@@ -133,7 +133,7 @@ const nf = W.parse('world/20_ships.md', nfText);
 ok(nf.title === 'Ships' && W.templatesFor(nf, nf.sections.find(x => x.title === 'Ships'))[0].fields.length === 3, 'new category has its template');
 const nf2 = W.parse('world/20_ships.md', W.addEntry(nfText, 'world/20_ships.md', 'Ships', 'The Gull', 'CANON', [{ label: 'Type', value: 'Sloop' }]));
 ok(W.entries(nf2).length === 1 && !/## Ships\n- —/.test(nf2.lines.join('\n')), 'first entry in a new category');
-ok(W.nextFileNum(files) === '25', 'new categories start after the highest numbered world file (24, the pathology atlas)');
+ok(W.nextFileNum(files) === '26', 'new categories start after the highest numbered world file (25, the living systems atlas)');
 
 // Changelog lines land at the top of the table.
 const t15 = files.find(f => f.num === '15').lines.join('\n');

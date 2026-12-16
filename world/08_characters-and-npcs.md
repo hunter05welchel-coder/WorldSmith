@@ -894,6 +894,96 @@ Vessa envies the Blossom Sisters' reputation for mercy. She tells herself their 
 
 ---
 
+## The People Who Keep the Crises Moving
+
+_These supporting characters are not background decorations. Each occupies a point where a large institution touches ordinary life. Their established facts remain unchanged; this section develops the practical choices and pressures already implied by those facts._
+
+### Edric Pike: the harbor official who has priced his own safety
+
+Pike's brass scale is always on his desk. He weighs coins because counting can be hurried and weighing exposes a clipped edge or a false issue. He applies the same habit to other people's promises: he wants something he can test, hold, or hide. His office gives him access to harbor dues, watch schedules, manifests, and the small decisions that determine whether a vessel waits or passes.
+
+He tells himself the night landings are a tax on a trade route the crown cannot properly maintain. He pays the watch because a harbor official who cannot keep the docks working will be replaced by someone who can. The 1,800 crowns he has kept aside are not a fortune compared with the money passing through Vellmouth, but they represent an exit he can imagine. His fear of the fever makes his corruption more unstable: the thing he is helping move upriver is also the thing he most wants to keep away from himself.
+
+### Ilse Harrow: a captain holding a gate with half a force
+
+Harrow knows the names of the soldiers who are missing from her muster and the posts each absence leaves exposed. She does not speak of the garrison as a number when she is with them. She knows who can stand a night watch without sleep, who has a bad knee, and who becomes careless when the wind rises. Her Heave training lets her draw from what she holds, which makes her useful at the gate but does not replace the people she lacks.
+
+Her brother's death has shaped the way she sees the Pale. She took Rimegate because no one else wanted the post, but she has turned that decision into a private promise to make the next raid costly. She does not know Orm Blackwater's name or the old goat path he knows. She is therefore preparing for the threat she expects, not necessarily the one that will come.
+
+### Bertram Aske: the chancellor who counts votes before funerals
+
+Aske has served long enough to know that succession is decided before the formal announcement. He watches who attends council, who sends a substitute, whose seal arrives without its owner, and which questions are avoided when the king is absent. His gout makes the stairs difficult, so people come to him. That gives him a steady stream of petitioners and a useful view of who believes the old king is already gone.
+
+He wants Maren alive because her survival keeps the succession rule simple and the council's role limited. He also wants the council's power preserved, which means he is not an uncomplicated ally to the heir. His knowledge that three seats owe Kessel money makes every vote suspect before it is cast. He has not openly accused the indebted councillors because accusation without proof would let them coordinate against him.
+
+### Lys Merrow: the physician between care and concealment
+
+Lys records the king's pulse and listens for changes that the court would rather not discuss. She has learned to conduct examinations without turning them into performances. Aldric dislikes being treated as a dying man, and Lys dislikes being forced to pretend he is well. Her Quicken training makes her capable of helping him, but it cannot make his heart young or undo the years of damage.
+
+She suspects the Tithers' Guild is carrying the king's pain, but suspicion is not proof. She is caught between patient confidentiality and the fact that prisoners are dying in his place. Maren trusts her enough to ask questions, but Lys has not told the princess the whole truth. Each day she delays, she protects the king's confidence and makes the heir less prepared.
+
+### Sefa Kessel: the banker who plans for her brother's death
+
+Sefa's distance from Corin is practical, not theatrical. She does not stand near him because his Hazard debt has killed people who happened to be closest. She runs three of House Kessel's six banks and knows how much of the family's apparent strength is built on assets that may become liabilities when Corin's luck runs out.
+
+Her list of deaths is not a moral indictment she intends to publish. It is a risk register. She needs to know which clerks, guards, and household members have been exposed, and how the house can continue if Corin dies. Her quiet friendship with Maren is a hedge against the throne, but it is also a possible route to a settlement that prevents the banks from being dragged into Corin's political gamble.
+
+### Ruk the Hollow-Eyed: the war argument with a face
+
+Ruk's missing eye is a permanent reminder that a forge can injure the person who believes they understand it. He wears the stillglass shard in an ashsteel ring because he refuses to let the injury become a reason to hide from the work. His forge-state builds most of the Concord's engine ships, and he regards that output as evidence that the Concord should act before Varrow catches up.
+
+He speaks poor Varric and refuses to improve it. This is partly pride and partly politics: he does not want his own people to hear him soften his language for a rival kingdom. He and Drusa agree that the Concord has the advantage at sea, but their ambitions are not identical. Drusa wants the mouth of the Vell and military glory; Ruk wants war to prove the superiority of his forge-state and to replace Teshka as speaker. A victory for the Concord would not automatically be a victory for Teshka.
+
+### Ama the Quiet Hand: the keeper of a dwindling future
+
+Ama's lungs carry the cost of forty years in the hot caves. She knows how to draw heat out of the air to breathe, but the skill has not made the work harmless. She measures the yoke stores more carefully than anyone else because she understands that a small error in issue records can become a missing beast, a broken bond, or a military promise the Concord cannot keep.
+
+She has not told the council the exact reserve. Her silence protects the caves from a rush of demands, but it also leaves forge-masters planning with incomplete information. Teshka trusts her. Ruk distrusts the secrecy. Orra suspects the truth without knowing the quantity. Ama's loyalty to the Gate-keepers and the caves may force her to disappoint all three.
+
+### Drusa Tidebreaker and Orra Cinderhand: two commands, one fleet-state
+
+Drusa and Orra are both war-queens, but they do not command the same kind of force. Drusa's marines move with the fleet and fight by boarding. Orra's soldiers hold the islands and defend the land. Their rivalry over rank is sharpened by the fact that each can point to a different measure of military success. Drusa can claim ships taken; Orra can claim ground held.
+
+Drusa's missing fingers are a visible part of her authority. She has survived the work she asks others to do and rides Hogt'eg into the first moments of a boarding. Orra's scarred hand is a different kind of proof: she once held a cracking crucible shut long enough to save a forge. She is less eager for war because she is responsible for the islands that would have to endure it.
+
+Their shared dependence on yoke is not equal. Drusa does not know how little remains. Orra has already been refused a dose for a replacement hound and suspects the vaults are low. If the shortage becomes public, their rivalry could become a dispute over which branch of the military deserves the remaining bonds.
+
+### Hessa Lark: a new board seat bought with grief
+
+Hessa bought her place on the Relic Brokers' board with the finds of her dead partner. Her seat is therefore both a fortune and a reminder of what made it possible. She wants to become powerful enough that no one can dismiss her as a replacement appointed after a death. She is ambitious, but she is not blind: one crew's reports do not match its spoil heaps, and Dace Mallory's conduct gives her reason to investigate.
+
+She wants Sable as a guide because Sable can see what others cannot. That makes Hessa a potential protector and a potential exploiter. Her friendliness does not guarantee that she understands what Sable wants. She may offer better terms than Dace while still assuming that money can settle the question of access to another person's gift.
+
+### Shale: the clan-mother who sees every tunnel as a boundary
+
+Shale's authority rests on a population of about nine thousand and six hundred tunnel guards. She has already led two attacks against broker crews that cut into her clan's walls. To her, a new tunnel is not a clever commercial shortcut. It is a breach through a home whose stability depends on knowing which stone has been moved and who has permission to move it.
+
+She respects Old Brann, but she is impatient with his restraint. The two share the goal of protecting the Deep Clans' territory; they disagree about how much conflict that protection can bear. Shale wants the old tunnels back and the brokers driven out. Brann knows that open fighting could draw Varrow into the Sink and turn a local struggle into a larger claim over the whole basin.
+
+### Noll Ferrow: the keeper of the place Hesper leaves behind
+
+Noll runs the Coldhouse while Hesper is in the Drownlands. His work is less visible than hers but no less essential: the Ice Cells must remain cold, the archive must remain usable, incoming bodies must be processed, and the Wardens must be fed and assigned. If the Coldhouse fails, Hesper loses the base that makes her pursuit possible.
+
+He keeps Mirren Cole alive because her ability is useful and because killing a prisoner who might provide information is not a decision he can reverse. He suspects she has misled Hesper, but he has no proof that would justify discarding her. He is therefore responsible for protecting the institution from a source it cannot trust and cannot easily replace.
+
+### Lira Shoal: pain that follows the hand that gives it
+
+Lira's knees carry the injury Hesper inflicted on her husk. Because a raiser feels what the husk suffers, the damage did not end with the body. She walks with a stick and remembers the moment as a personal attack, not as a Warden's attempt to stop a dangerous corpse. Her hatred of Hesper is therefore reinforced by a bodily memory that returns whenever she moves.
+
+She leads a small cell of five and fourteen husks. The cell must hide its bodies, find fresh sources, and keep its movements quiet enough to avoid the Wardens. Lira knows the landing beneath the Drowned Bell and where Cindral sleeps, but that knowledge does not mean she knows the full leadership plan. Her loyalty is to Cindral, and she wants to earn trust by making the cell useful.
+
+### Corwin Lott: a man who has mistaken a long run for an escape
+
+Corwin has won every bet for nine years and has built a following around that record. He sells luck at the Crossroads and knows that every Hazard debt is eventually collected. His success has not removed the debt; it has allowed him to keep walking while the bill grows elsewhere.
+
+He has read Anselm the Unlucky's story and understands the warning better than his followers do. His devotion to Vail gives him a language for accepting the cost, but his private goal is to find a way to pay without dying. He is wary of Corin Kessel because he recognizes the same pattern at a larger scale: wealth and apparent control do not cancel what Hazard is owed.
+
+### Grey Plover: a map carried by a family
+
+Grey Plover's family has nineteen people and three carts. Their maps are not simply drawings; they are accumulated route knowledge, remembered by people who have crossed the same ground and learned where the Seams are felt most strongly. A map can be copied, but the judgment about when a route has become unsafe still belongs to the guide.
+
+She raised Sable after Seamrot killed Sable's parents. Their bond is not a simple parent-child arrangement now that Sable is an adult. Grey Plover wants her safe, but Sable's work takes her into the Sink and toward the very dangers Grey Plover has spent a lifetime avoiding. She is considering the Lantern College's guiding work because it may provide coin for the family, while fearing that the expedition will treat Hollowborn knowledge as expendable equipment.
+
 ## Named Beasts
 _A creature with a name of its own — a king's yoked dragon, a beast everyone knows — is a character like any person, with a mind (Hunter, 2026-12-15) [[01 > Canon Rules]]. A beast's temper counts only what an animal has: Bold, Kind, Loyal, and Rash. A yoked beast is Loyal 10 to the one it serves and to no one else [[11 > The Yokebloom]]. The leviathans are the beings' companions, one for each being, and are Loyal 10 to it by nature (Hunter, 2026-12-15) [[09 > Leviathans]]._
 

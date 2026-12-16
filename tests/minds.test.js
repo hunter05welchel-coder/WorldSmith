@@ -1,0 +1,116 @@
+// Mind Bible schema, persistence, and context-isolation tests.
+const assert = require('assert');
+const Minds = require('../app/src/main/assets/simulation/minds.js');
+let checks = 0;
+function ok(value, message) { assert.ok(value, message); checks++; }
+
+const mortal = Minds.createMindBible({
+  entityId: 'person-frosthold-001',
+  cognitionMode: 'mortal',
+  sourceRevision: 'canon-main',
+  identity: { name: 'Test Miller', kind: 'person' },
+  nature: { source: 'canon-derived', note: 'Human; no invented biography.' },
+  personality: { patience: 'unknown' },
+  drives: { immediate: ['secure food'] },
+  capabilities: { eligible: ['speak', 'walk'] },
+  memories: [{
+    id: 'memory-1', eventId: 'world:1', worldTimeMs: 10,
+    source: 'direct-experience', content: 'Saw the mill wheel stop.'
+  }],
+  knowledge: [{
+    id: 'knowledge-1', acquiredAtMs: 10, basis: 'direct',
+    sourceEventId: 'world:1', content: 'The mill wheel stopped.'
+  }],
+  hiddenDeveloperNote: 'must never be copied'
+});
+ok(mortal.schemaVersion === 1 && mortal.entityId === 'person-frosthold-001', 'Mind Bible has a version and stable entity identity');
+ok(mortal.memories.length === 1 && mortal.memories[0].eventId === 'world:1', 'memories retain event provenance');
+ok(!Object.prototype.hasOwnProperty.call(mortal, 'hiddenDeveloperNote'), 'unrecognized out-of-world fields are discarded');
+
+const next = Minds.addMemory(mortal, {
+  id: 'memory-2', eventId: 'world:2', worldTimeMs: 20,
+  source: 'communication', content: 'A neighbor reported a broken axle.'
+});
+ok(next.memories.length === 2 && next.revision === mortal.revision + 1, 'new lived information persists as a versioned memory');
+ok(mortal.memories.length === 1, 'memory update does not mutate prior saved state');
+const learned = Minds.addKnowledge(next, {
+  id: 'knowledge-2', acquiredAtMs: 21, basis: 'reported',
+  sourceEventId: 'world:3', content: 'The north road may be blocked.'
+});
+ok(learned.knowledge[1].basis === 'reported', 'knowledge records distinguish hearsay from direct knowledge');
+assert.throws(() => Minds.addMemory(mortal, {
+  id: 'bad', eventId: 'world:4', worldTimeMs: 20, source: 'invented',
+  content: 'Unsupported memory'
+}), /memory source/); checks++;
+assert.throws(() => Minds.addKnowledge(mortal, {
+  id: 'bad', acquiredAtMs: 20, basis: 'omniscient', content: 'secret'
+}), /knowledge basis/); checks++;
+
+const mortalContext = Minds.buildContext(mortal, {
+  worldTimeMs: 25,
+  location: 'Frosthold mill',
+  immediateConditions: { wheelStatus: 'stopped' },
+  perceivedEntities: [{ id: 'neighbor-1', visibleAction: 'approaching' }],
+  eligibleActions: ['inspect wheel', 'ask neighbor'],
+  worldAwareness: ['secret global fact'],
+  observerInspection: { target: 'king', privateThoughts: ['secret'] },
+  globalWorldState: { hiddenWar: true },
+  provider: { apiKey: 'never-copy' }
+});
+const mortalJson = JSON.stringify(mortalContext);
+ok(!mortalJson.includes('secret global fact') && !mortalJson.includes('hiddenWar'), 'ordinary mind cannot receive global or privileged Observer knowledge');
+ok(!mortalJson.includes('apiKey') && !mortalJson.includes('provider'), 'provider and credential metadata never enter context');
+ok(mortalContext.entity.memories[0].content === 'Saw the mill wheel stop.', 'mind receives its own memories');
+ok(mortalContext.situation.eligibleActions.length === 2, 'mind receives only the eligible action list supplied by the rules engine');
+ok(mortalContext.responseContract.worldStateMutationAllowed === false, 'model context cannot authorize direct world mutation');
+
+const being = Minds.createMindBible({
+  entityId: 'being-001', cognitionMode: 'being',
+  identity: { name: 'Test Being', selfUnderstanding: 'godlike' },
+  nature: { source: 'canon-derived' }
+});
+const beingContext = Minds.buildContext(being, {
+  worldTimeMs: 30,
+  worldAwareness: [{ place: 'Frosthold', event: 'winter stores counted' }],
+  observerInspection: { interface: 'hidden' },
+  runtime: { simulation: true }
+});
+const beingJson = JSON.stringify(beingContext);
+ok(beingContext.worldAwareness.length === 1, 'being receives the explicit canon-defined world-awareness channel');
+ok(!beingJson.includes('observerInspection') && !beingJson.includes('runtime'), 'being omniscience does not expose Observer or implementation metadata');
+
+const animal = Minds.createMindBible({
+  entityId: 'fox-001', cognitionMode: 'creature',
+  identity: { name: 'Greyroot fox', kind: 'fox' },
+  nature: { cognition: 'species-appropriate', source: 'creature-canon' },
+  perception: { senses: ['smell', 'hearing'] }
+});
+const animalContext = Minds.buildContext(animal, {
+  perceivedEntities: [{ scent: 'fresh carrion', direction: 'downwind' }],
+  eligibleActions: ['approach cautiously', 'withdraw']
+});
+ok(animalContext.entity.nature.cognition === 'species-appropriate', 'non-human minds preserve their own cognition model');
+
+const network = Minds.createMindBible({
+  entityId: 'mycel-choir-001', cognitionMode: 'distributed-mind',
+  identity: { name: 'Connected choir' },
+  nature: { structure: 'one connected mind' }
+});
+const networkContext = Minds.buildContext(network, { networkPerception: [{ thread: 'connected' }] });
+ok(networkContext.networkPerception.length === 1, 'distributed mind receives its distinct network perception channel');
+
+const plantedContext = Minds.buildContext(mortal, {
+  incomingThoughts: [{ content: 'Consider the locked eastern gate.' }],
+  observerThoughtEvent: { source: 'observer', hidden: true }
+});
+ok(plantedContext.incomingThoughts[0].experience === 'unexplained-internal-thought', 'planted thought is represented as an experienced thought');
+ok(!JSON.stringify(plantedContext).includes('observer'), 'planted thought provenance is not exposed to the inhabitant');
+
+assert.throws(() => Minds.createMindBible({
+  entityId: 'bad', cognitionMode: 'mortal', identity: {}
+}), /in-world name/); checks++;
+assert.throws(() => Minds.createMindBible({
+  entityId: 'bad', cognitionMode: 'omniscient', identity: { name: 'Bad' }
+}), /unsupported cognition/); checks++;
+
+console.log('Mind Bible runtime: ' + checks + ' checks passed');

@@ -139,16 +139,14 @@ _In-world, no one says "the Ancients"; people simply worship the beings by name.
 
 ## Languages
 
-Language identity, sound systems, scripts, grammar, dictionaries, translation rules, and sample dialogue are maintained in the dedicated [[21 > Languages]] reference. This section records only the cultural relationship between language and daily life; it is not a second dictionary.
+**Language source of truth:** Detailed grammar, dictionaries, phonology, writing systems, sample sentences, and translation rules are maintained in [[21 > Languages]]. This file records cultural context only; language mechanics are not duplicated here.
 
-- **Varric:** Common trade tongue across Ossland; shown as English in the app.
-- **Tidespeak (Lomara):** Tidekin language, shaped by water travel, shared labor, and oral navigation.
-- **Ashtongue (Ushdak):** Ashkin language, with formal distinctions tied to rank, craft, and the quality of completed work.
-- **Deepcant (Nǀumbra):** Deepfolk language, adapted to low light, touch-readable writing, and communication through stone.
-- **Pale-speech:** An old dialect of Varric spoken in the Pale.
-- **Hollowborn:** Speak Varric; family and road vocabulary varies between wandering groups.
-- **Spore-speech:** Mycel communication; its grammar and dictionary are documented separately and are not ordinary mortal speech.
-- **Connected entries:** [[21 > Reading This File]], [[21 > Tidespeak Grammar]], [[21 > Ashtongue Grammar]], [[21 > Deepcant Grammar]], [[21 > Spore-speech Grammar]]
+- **Varric:** Common trade tongue; also spoken by Humans and Hollowborn. [[21 > Reading This File]]
+- **Tidespeak (Lomara):** Tidekin language. [[21 > Tidespeak]]
+- **Ashtongue (Ushdak):** Ashkin language. [[21 > Ashtongue]]
+- **Deepcant (Nǀumbra):** Deepfolk language. [[21 > Deepcant]]
+- **Spore-speech:** Mycel language, not understood by mortals. [[21 > Spore-speech]]
+- **Pale-speech:** An old dialect of Varric. Its cultural and linguistic distinctions remain documented with the Pale.
 
 ## Common Sayings, Proverbs, and Curses
 - "Every spell leaves a husk." — magic always costs something.

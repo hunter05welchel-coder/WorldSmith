@@ -7,6 +7,7 @@ It is not canon. It cannot establish new laws, powers, people, places, or histor
 ## Documents
 
 - ARCHITECTURE.md — runtime boundaries, world clock, entity state, Deeds, Currents, AI decisions, persistence, events, rendering, security, and implementation phases.
+- MIND-BIBLES.md — persistent identity, inner life, knowledge boundaries, memory, prompt isolation, and species-specific AI mind requirements.
 - DEED-READINESS.md — measured audit of the current Deed catalogue and the work still required before actions can be executed safely.
 
 ## Current status

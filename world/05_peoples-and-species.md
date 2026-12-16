@@ -2,6 +2,8 @@
 
 **Purpose:** Every race, species, and ancestry in the world.
 
+**Biological atlas:** Comparative anatomy, physiology, population, and lineage charts are in [[22 > Comparative Peoples Chart]].
+
 ## Entry Template
 ### [People / Species Name] `[status]`
 - **Type (race, species, ancestry, hybrid):** —

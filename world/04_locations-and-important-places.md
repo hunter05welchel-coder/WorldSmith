@@ -498,6 +498,116 @@ Every small settlement depends on places it may never see. A Heartland village n
 
 This dependence is not a weakness that can be removed by making every settlement self-sufficient. It is the basis of exchange, specialization, obligation, and political leverage. It also means that a broken bridge, closed pass, failed harvest, quarantined harbor, or withheld contract can change life far from the place where the trouble began.
 
+## Named Settlements Beyond the Great Cities
+
+The following places are named, persistent communities rather than generic examples. Their populations are already included in their regions' approximate totals; they must not be added a second time by a census or simulation import. Nine Carts is deliberately mobile and has no fixed map pin.
+
+
+### Millcross `[CANON]`
+- **Type:** River village and milling settlement
+- **Region:** The Heartlands of Varrow [[03 > The Heartlands of Varrow]]
+- **Description:** A working settlement where the King's Road's western farm branches meet a dependable crossing of a Vell tributary. Millcross is known for its grain measures, its crowded mill yard, and the arguments that begin whenever the river rises.
+- **Notable buildings / districts:** The Three-Wheel Mill, the ford house, a public granary, a cooper's row, and the low-bank ferry landing.
+- **Layout:** The mill stands on the strongest channel, with its wheel race cut away from the ford. The granary and market yard occupy the higher bank; the older houses and animal pens spread along the lower road. The ferry landing is kept separate from the mill race so a blocked crossing does not stop the mill from working.
+- **Look:** Pale fieldstone foundations, timber upper floors, flour dust in the lanes, and long drying racks beside the mill. After rain, the lower road turns to brown mud.
+- **Population / who lives here:** About 3,400, mostly human; the figure is included in the Heartlands estimate.
+- **Ruler / owner / faction in control:** The local Varric reeve under the Kingdom of Varrow; the mill is held by a chartered family, not the Crown.
+- **Important people here:** Mara Venn, miller and keeper of the public grain measure [[08 > Mara Venn]].
+- **History:** The ford and mill predate the current road. The settlement grew because grain could be milled and transferred to river traffic without sending every cart to Greyhallow.
+- **Secrets / hidden things:** The public granary's lower stone bins take seepage during severe floods. Their contents can look sound above while spoiling underneath.
+- **Current state:** Grain deliveries are irregular as the fever quarantine disrupts river traffic. Mara is keeping separate records for village grain, Crown requisitions, and flour that has spoiled.
+- **Connected entries:** [[03 > The Spring Floods]], [[09 > Greywater Fever]], [[13 > Varric Law]]
+
+### Mossbridge `[CANON]`
+- **Type:** Forest-edge village and timber station
+- **Region:** Greyroot [[03 > Greyroot]]
+- **Description:** A close-built village at the southern edge of Greyroot, where a timber track crosses a black-water stream on an old stone-and-root bridge. It is one of the last places where a loaded cart can be turned around before the forest paths narrow.
+- **Notable buildings / districts:** The bridge yard, a covered sap house, the timber tally shed, a small Blossom Sisters' room, and the old cherry lane.
+- **Layout:** Houses cluster on the drier rise south of the stream. The timber yard lies beyond the bridge so felled wood can be sorted without blocking the village lane. The sap house is kept apart from cooking fires. A narrow footpath leads north toward the Weeping Grove; carts are not taken beyond the marked turning ground.
+- **Look:** Birch and cherry trunks crowd the roofs. Moss covers the old bridge stones, while the newer timber rails are replaced every few years. The village smells of wet bark, smoke, and sap.
+- **Population / who lives here:** About 1,300, mostly human; included in Greyroot's regional estimate.
+- **Ruler / owner / faction in control:** Varrow's claim reaches the village through a forest reeve, but local cutting decisions are constrained by custom and the Mycel's presence.
+- **Important people here:** Iven Moss, path-keeper and timber tallyman [[08 > Iven Moss]].
+- **History:** Mossbridge grew around the crossing used by southern timber crews. Its bridge has been rebuilt more often than the village's oldest houses.
+- **Secrets / hidden things:** A section of the northern track is deliberately left uncleared because the ground beneath it is threaded by a Mycel choir. The boundary is not marked on the Crown's maps.
+- **Current state:** Engine-fuel demand has increased the pressure to cut deeper into Greyroot. Iven's tallies distinguish permitted timber from wood taken beyond the customary line.
+- **Connected entries:** [[04 > The Weeping Grove]], [[05 > The Mycel]], [[09 > Choir-walkers]]
+
+### Reedwake `[CANON]`
+- **Type:** Outer boat-cluster and fish-smoking settlement
+- **Region:** The Drownlands [[03 > The Drownlands]]
+- **Description:** A dispersed Tidekin settlement built around a sheltered channel and a raised smokehouse. Its families fish the outer flats and trade preserved catch through Saltmere when the channels are safe.
+- **Notable buildings / districts:** The high smokehouse, the net loft, the shared landing, the salt store, and the old piling line.
+- **Layout:** Homes stand on separate groups of piles rather than one continuous platform. Plank walks connect the landing to the smokehouse and salt store; smaller walkways can be removed before a severe tide. Boats are moored in the deeper channel, not beneath the houses.
+- **Look:** Tar-dark piles, grey rope, fish racks, and pale salt crust on the store walls. The oldest homes lean slightly with the sinking ground and are supported by newer piles.
+- **Population / who lives here:** About 900 Tidekin, included in the Drownlands estimate.
+- **Ruler / owner / faction in control:** A boat-clan speaker recognized by the Tide Courts; no permanent court officer lives here.
+- **Important people here:** Talla Reed, boatwright and keeper of the shared landing [[08 > Talla Reed]].
+- **History:** Reedwake began as a seasonal fishing mooring. It became permanent when families raised the smokehouse and salt store above ordinary tide reach.
+- **Secrets / hidden things:** The old piling line marks houses abandoned to the water. Some families still use the submerged foundations as concealed low-tide moorings.
+- **Current state:** Quarantine has reduced the number of boats willing to call. Talla maintains a landing ledger recording where each visiting crew last took on water, though it cannot establish whether a boat carries the fever.
+- **Connected entries:** [[04 > Saltmere]], [[09 > Greywater Fever]], [[13 > Tide Law]]
+
+### Blackstep `[CANON]`
+- **Type:** Ashkin ore-working and forge town
+- **Region:** The Ashward [[03 > The Ashward]]
+- **Description:** A compact industrial town on a black-rock slope above a small harbor. Blackstep sorts and prepares ore for larger Ashkin forges; its identity is built around inspection, safe handling, and the reliable movement of heavy loads.
+- **Notable buildings / districts:** The covered ore court, the lower harbor, the vent sheds, the inspector's hall, and the workers' terraces.
+- **Layout:** Ore carts arrive on a stone ramp above the harbor. Covered sorting sheds occupy the middle terrace, downwind of the sleeping quarter. The vent sheds sit apart from the main houses, and the road to the nearest active vent is closed by a chained gate when fumes thicken.
+- **Look:** Black stone, ash-grey roofs, red warning marks around vent doors, and narrow channels cut into the streets to carry rain and wet ash downhill.
+- **Population / who lives here:** About 2,600, mostly Ashkin; included in the Ashward estimate.
+- **Ruler / owner / faction in control:** The Ash Concord through its forge and harbor guilds.
+- **Important people here:** Hadrik Sorn, ore inspector and keeper of the town's safety tallies [[08 > Hadrik Sorn]].
+- **History:** Blackstep expanded as the Concord increased its demand for metal and stillglass-bearing material. It remains a work town rather than a rival center of government.
+- **Secrets / hidden things:** A sealed vent passage beneath the old sorting shed is still warm. The guild records list it as collapsed, though its condition has not been inspected in years.
+- **Current state:** The engine race has increased throughput demands. Hadrik is refusing to clear several loads until their origin and handling are recorded, putting him at odds with merchants paid by volume.
+- **Connected entries:** [[07 > The Ash Concord]], [[11 > Stillglass]], [[14 > The Engine Race]]
+
+### Third Bell `[CANON]`
+- **Type:** Deepfolk hold and tunnel junction
+- **Region:** The Spine [[03 > The Spine]]
+- **Description:** A lesser Deepfolk hold built around a three-way junction in the Deep Roads. It is not large, but its gate controls a practical route between the central Spine and the eastern approaches to the Sink.
+- **Notable buildings / districts:** The Three-Way Gate, the lift chamber, the water cistern, the guest ring, and the oath-stone.
+- **Layout:** The gate chamber occupies the junction's widest point. Homes are cut into a ring behind it, with the cistern and food stores placed away from the lift machinery. The guest ring is near the surface-facing tunnel and can be sealed from the family chambers.
+- **Look:** Close-cut stone, low lamps, pale mineral seams, and three bronze bells whose tones carry through the junction. Raised-dot marks identify doors and routes.
+- **Population / who lives here:** About 2,300 Deepfolk, included in the Spine estimate.
+- **Ruler / owner / faction in control:** A gate-clan under the Deep Clans' oath-law.
+- **Important people here:** Dera Stonewake, lift-keeper and witness to gate agreements [[08 > Dera Stonewake]].
+- **History:** The hold grew from a maintained gatehouse into a permanent settlement as tunnel traffic increased. Its authority comes from keeping the junction open and safe, not from owning the surrounding mountain.
+- **Secrets / hidden things:** One branch of the junction predates the present Deep Roads. Its stonework is older than the hold's records, and the clan has not agreed whether it should be opened.
+- **Current state:** Relic traffic toward Lastlight has increased pressure on the gate. Dera is recording every load and every repair request because the hold cannot afford a tunnel failure.
+- **Connected entries:** [[03 > The Deep Roads]], [[04 > Karrow Deep]], [[07 > The Deep Clans]]
+
+### Whale's Rest `[CANON]`
+- **Type:** Pale coastal station and winter shelter
+- **Region:** The Pale [[03 > The Pale]]
+- **Description:** A sheltered station on a stony reach of the Rimewater coast, used by whaling crews in the open-water season and maintained as a refuge when the ice closes.
+- **Notable buildings / districts:** The bone-roof hall, oil shed, boat cradle, smoke pit, and two winter shelters.
+- **Layout:** The hall stands above the landing on a low ridge. The oil shed is downwind and separated from the sleeping rooms by a packed-earth lane. The boat cradle is pulled above the ordinary tide line before winter; the shelters sit along the inland track so travelers can reach one without crossing the exposed shore.
+- **Look:** Turf walls, whale-bone braces, dark hide roofs, and a low line of smoke. In winter the buildings nearly disappear beneath drifted snow.
+- **Population / who lives here:** About 120 permanent keepers, with seasonal crews bringing the number much higher during the open-water months; included in the Pale estimate.
+- **Ruler / owner / faction in control:** Shared by the local Pale clans under guest-right and the Pale Moot's customs.
+- **Important people here:** Runa Kett, station keeper and keeper of the winter-shelter stores [[08 > Runa Kett]].
+- **History:** The station began as a seasonal landing. Its winter shelters were added after repeated losses on the coastal route made a maintained refuge necessary.
+- **Secrets / hidden things:** One shelter's store count is deliberately kept separate from the station's public tally. It is reserved for travelers who arrive without a clan sponsor.
+- **Current state:** The station is preparing for the ice closure. Runa is checking oil stores, dry fuel, and the condition of the inland shelters before the last boats leave.
+- **Connected entries:** [[03 > The Rime Freeze]], [[07 > The Pale Holds]], [[09 > Rimewhales]]
+
+### Nine Carts `[CANON]`
+- **Type:** Mobile Hollowborn family camp
+- **Region:** The Warm Barrens [[03 > The Warm Barrens]]
+- **Description:** A recurring travelling camp whose name refers to the number of loaded carts it once kept together. The name remains even when the families split, join other groups, or travel with fewer carts.
+- **Notable buildings / districts:** No permanent buildings. The camp arranges carts as a windbreak, with water and sleeping ground kept away from warm seams and visible cracks.
+- **Layout:** The carts form an open crescent rather than a closed ring, leaving a clear route out if the ground shifts. Cooking fires are placed on inspected stone, and no one sleeps directly beside a seam crossing.
+- **Look:** Patched canvas, pale dust, dark glass bottles, route marks cut into cart rails, and small loads tied down for quick departure.
+- **Population / who lives here:** Usually 30–50 Hollowborn and their dependants; the camp's number changes as families travel or separate.
+- **Ruler / owner / faction in control:** No ruler. Elders and route-keepers settle immediate disputes by agreement; no single family owns the camp.
+- **Important people here:** Neris Vale, route-keeper and keeper of the shared crossing record [[08 > Neris Vale]].
+- **History:** Nine Carts is not a fixed settlement. Its name follows a travelling group whose members have repeatedly regrouped around the Barrens Track and its safer resting places.
+- **Secrets / hidden things:** The shared crossing record includes routes that are never sold to outsiders. They are kept for children, injured travelers, and families forced to flee.
+- **Current state:** The camp is moving cautiously as the hot season approaches. Lastlight's demand for guides is high, but the families are refusing several contracts that would send inexperienced children into the deeper Seam fields.
+- **Connected entries:** [[03 > The Barrens Track]], [[05 > Hollowborn]], [[08 > Sable Wren]]
+
 ## Building, Repairing, and Living in Marrow's Settlements
 
 Architecture in Marrow is shaped by weather, materials, labor, and the kind of danger a household expects. A house is not only a shelter. It is a store of food, a workshop, a place to keep tools dry, a defense against local hazards, and a claim that a family expects to remain in one place. The differences between regions are visible in foundations, roofs, doors, heat, and the work required to keep a building usable.

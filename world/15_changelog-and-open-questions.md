@@ -4,6 +4,9 @@
 
 ## Changelog
 
+| 2026-12-16 | 04, 08, 15 | Added seven named communities beyond the great cities, including fixed villages, a Deepfolk gate-hold, a Pale winter station, and a mobile Hollowborn camp. Added seven local inhabitants with practical roles, bounded knowledge, relationships, health, means, and current pressures. Regional population estimates already include fixed-settlement populations; the mobile camp is not assigned a static map pin. |
+
+
 | 2026-12-16 | 02, 10, 15 | Expanded the physical-law reference into a clear distinction between ordinary physics, mortal magic, Ichor, direct gifts, Marrow's size, and Ichor-supported giants. Added causal discipline separating an event, its actual cause, and inhabitants' accounts. Preserved the unresolved Leviathan-gifting interface rather than silently reconciling it. |
 
 | 2026-12-16 | 02, 12, 15 | Expanded the established celestial system: the sun, Widow and Ember cycles, 32-day month relationship, 16-day ordinary high tides, 144-day Widow's Night, eclipse folklore, early stellar measurement, and limits of current astronomical knowledge. Expanded the cosmological distinction between mortal bodies, souls, memories, the Dreaming, the Quiet, Pall, Mycel memory, Ancient reformation, and the exceptional Vigil outcome. No new celestial bodies or fundamental laws were added. |

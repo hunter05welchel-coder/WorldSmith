@@ -24,3 +24,16 @@ A feature is not considered complete merely because its design is documented. Tr
 3. Never silently resolve a conflict between approved decisions and existing canon.
 4. Keep runtime saves separate from the public canon repository.
 5. Prefer a small, fully tested vertical slice over a large unverified simulation.
+
+
+## Frosthold household slice
+
+**Status: implemented and awaiting CI verification; not active in the app.**
+
+- Runtime module: `app/src/main/assets/simulation/frosthold-household.js`
+- Tests: `tests/frosthold-household.test.js`, invoked by `tests/simulation.test.js`
+- Scope: daily food/fuel consumption, configurable severe-cold demand, unmet-need counters, deterministic event records, snapshot and restore.
+- Provenance: the household is unnamed and runtime-generated. All initial quantities and rates are scenario inputs, not canon.
+- Exclusions: no world clock integration, no app loading, no device persistence, no autonomous work, no replenishment, no Deed execution, no Frosthold population simulation.
+
+The module is deliberately pure and isolated. A successful unit test does not make the world active. The next step is to implement and test a bounded work/replenishment action, then atomic persistence, before any app integration.

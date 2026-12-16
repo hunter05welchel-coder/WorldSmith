@@ -117,19 +117,21 @@
         if (worldTimeMs < lastWorldTime) throw new Error('event time cannot move backwards');
         const recordClass = input.recordClass || 'objective';
         if (!classes.includes(recordClass)) throw new Error('unknown event record class');
+        const actorIds = clone(input.actorIds || []), targetIds = clone(input.targetIds || []), causeIds = clone(input.causeIds || []);
+        if (![actorIds, targetIds, causeIds].every(Array.isArray)) throw new Error('event entity and cause references must be arrays');
+        const payload = clone(input.payload || {});
         const event = {
           id: worldId + ':' + sequence,
           sequence: sequence++,
           worldTimeMs,
           type,
           recordClass,
-          actorIds: clone(input.actorIds || []),
-          targetIds: clone(input.targetIds || []),
-          causeIds: clone(input.causeIds || []),
+          actorIds,
+          targetIds,
+          causeIds,
           location: input.location == null ? null : clone(input.location),
-          payload: clone(input.payload || {})
+          payload
         };
-        if (![event.actorIds, event.targetIds, event.causeIds].every(Array.isArray)) throw new Error('event entity and cause references must be arrays');
         lastWorldTime = worldTimeMs;
         events.push(event);
         return clone(event);
@@ -173,7 +175,7 @@
         entities.set(id, next);
         return clone(next);
       },
-      list() { return clone(Array.from(entities.values()).sort((a, b) => a.id.localeCompare(b.id))); },
+      list() { return clone(Array.from(entities.values()).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)); },
       snapshot() { return this.list(); }
     };
   }

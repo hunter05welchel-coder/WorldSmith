@@ -187,6 +187,52 @@ Hollowborn mutual aid extends beyond blood relatives. A family on the road helps
 
 The Warm Barrens are not empty to them. They are a landscape of known dangers, temporary camps, and crossings that must be approached with care. The Hot Wells are avoided, and the families keep distance from places where the ground or water behaves unnaturally. Their relationship with the Seams is intimate but not omniscient: they can sense and interpret them better than other peoples, but they do not control them or know every consequence.
 
+## Where Cultures Meet
+
+Marrow's peoples are not sealed populations living behind cultural borders. The same roads, markets, ships, tunnels, and military campaigns that move goods also move people. A person can be raised in one household, work in another culture's city, marry into a third community, and still be judged differently in each place. Cultural identity is inherited and learned, but it is also practiced in front of other people.
+
+The human lineages of the Heartlands, Drownlands, Ashward, Spine, Pale, and Hollowborn families belong to the same human species and can have children together. Their differences are real, visible, and culturally important, but they are not separate species. Mycel are a distinct fungal people. A mixed human family does not automatically combine every custom or erase the differences between its members. Children may grow up with more than one language, funeral expectation, food tradition, and idea of obligation; which practices they follow depends on the household and community that raises them.
+
+### The language of trade
+
+Varric is the common trade tongue, spoken by humans and Hollowborn and used across much of the known lands. It allows merchants and officials to conduct business, but it does not replace Tidespeak, Ashtongue, Deepcant, or Pale-speech in homes and community life. A trader may conduct a contract in Varric and return to a boat, forge, or clan hall where another language carries the details that matter most.
+
+Tidespeak, Ashtongue, and Deepcant are not simply accents of Varric. They carry their own vocabulary, social expectations, and ways of addressing people. A fluent Varric speaker may still misunderstand a Tidekin's indirect refusal, an Ashkin's judgment of a maker's standing, or the weight of a Deepfolk oath. Translation can convey the words while missing the obligation behind them.
+
+Interpreters are especially valuable where a dispute involves more than price. A trade contract can be rewritten; a marriage promise, clan oath, or apology cannot always be repaired after its meaning has been lost. People who regularly work between cultures often become informal mediators, even when no ruler has appointed them.
+
+### Mixed households and inherited custom
+
+Mixed human households form through trade, migration, military service, apprenticeship, exile, and marriage. They are not all treated equally. A Varric guild family may object to a marriage that crosses class or guild standing even when it accepts the spouse's lineage. A Tidekin boat clan may judge a newcomer by whether they share danger and catch. An Ashkin forge may welcome a skilled worker while withholding a forge mark until that worker has proved their craft. A Deepfolk clan may accept a person through oath and obligation but still restrict access to protected chambers.
+
+Children in such households learn practical differences early. Which language is used with grandparents? Which funeral rite applies when relatives expect different treatment of the dead? Does a child inherit a guild debt, a boat obligation, or a clan oath? These questions are settled by the family and the authorities that recognize it, not by a universal rule. A child may belong to one legal household while maintaining kinship and custom with another.
+
+The differences can create conflict without making the household unusual or impossible. A Tidekin parent may expect a child to answer a distress call from any boat; a Varric employer may consider leaving a shift to help a rival crew a breach of contract. A Deepfolk relative may treat a spoken promise as binding before witnesses; a surface merchant may believe nothing is binding until the written terms are sealed. The same act can be understood as loyalty in one setting and irresponsibility in another.
+
+### Cities as places of translation
+
+Greyhallow's quays bring together Varric boatmen, Tidekin crews, Ashkin merchants, Deepfolk traders, and Hollowborn guides. Its markets reward people who can translate measures, prices, and custom as well as language. The Foundry Ward's engine work attracts specialists whose knowledge is more valuable than their familiarity with local etiquette. The Cold Market, by contrast, is governed by Varric law and the Cold Accord; a visitor's funeral custom cannot override the requirement to cool a body.
+
+Cinderhaven receives imported grain and sends out metal, sulfur, and finished craft. Its workers encounter Varric buyers often enough to learn the habits of southern contracts, but they do not need to adopt Varric manners to do business. The Concord's guild marks and inspection practices remain the authority inside its own workshops.
+
+The Deep Market is a controlled threshold. Surface traders can buy and sell without being invited into the private rings of Karrow Deep. A merchant who treats access as a right rather than a negotiated privilege will find doors closed. This is not a lack of hospitality in the ordinary sense; it is a cultural and security boundary built into the city's layout.
+
+Lastlight is more mixed and less stable. Relic hunters arrive from different regions, and a guide's value can outweigh their standing elsewhere. People learn enough Varric to negotiate lift fees and broker claims, but a crew's private language may change when it wants to conceal a route or keep a rival from understanding a dispute. The boomtown makes cultural exchange rapid, transactional, and frequently exploitative.
+
+### Customs that travel, and customs that do not
+
+Some practices spread because they solve shared problems. The use of Varric for trade, written measures, safe handling of dangerous leavings, and the need to account for engine components cross borders easily. Other practices resist transfer because they depend on a local institution or environment. Pale guest-right is tied to winter survival and the hearth. Tidekin boat aid depends on a life lived on water. Deepfolk oath-law depends on witnesses and a clan structure capable of enforcing the promise. Ashkin forge standards depend on recognized craft marks and the authority to withdraw them.
+
+The Cold Rites are widespread in the realms bound by the Cold Accord, but their local expression differs. Varric families bring bodies to the Cold Market; the Wardens operate the Coldhouse; other communities arrange cooling and burial through their own institutions. The Pale's frozen dead are governed by its own established practice and its exemption from the Accord. Similar outcomes do not mean identical beliefs.
+
+Cultural borrowing is often selective. A Varric household may adopt a Tidekin method of preserving fish without adopting the Tide Courts' funeral customs. An Ashkin smith may use Deepfolk stone-cutting techniques without accepting a clan oath. A Hollowborn guide may carry a Varric map while relying on knowledge that cannot be reduced to ink. The result is not a blended universal culture. It is a world where people borrow what works and argue over what it means.
+
+### Prejudice and practical dependence
+
+Cultural prejudice survives partly because people can avoid one another in ordinary life while depending on one another in moments of need. Varric nobles may look down on Tidekin boat crews while relying on their ships. Ashkin forge-masters may dismiss southern buyers while needing their grain. Deepfolk may distrust surface settlements while selling the stillglass that keeps their engines running. Hollowborn guides may be treated as unwelcome guests until a relic crew needs someone who can feel a dangerous crossing.
+
+This dependence does not automatically produce tolerance. It can produce stricter contracts, controlled access, insults, exploitation, and resentment. A person may be respected for a skill while being denied a room, a guild mark, or a place at a family table. The distinction between needing someone's work and accepting them as an equal is one of the recurring tensions of life across Marrow.
+
 ## Religion Entry Template
 ### [Religion / Belief System Name] `[status]`
 - **Followers:** —

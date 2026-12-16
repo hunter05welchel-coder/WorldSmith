@@ -99,9 +99,10 @@ Keep the engine modular. A first implementation can live inside the existing app
 | Canon loader | Read world files, validate required source fields, resolve links, and build a read-only canonical manifest |
 | World clock | Maintain world time, foreground lifecycle, calendar conversion, and skip targets |
 | Scheduler | Queue due processes and decisions without updating every entity every frame |
-| Entity registry | Own stable IDs and the authoritative current record for each persistent entity |
-| Relationship store | Track typed relationships such as residence, kinship, ownership, membership, employment, custody, control, and hostility |
-| Rules and Currents | Resolve weather, tides, decay, resource flows, disease, ecology, and other ongoing processes |
+| World-state repository | Own durable world partitions, stable entity identities, aggregate populations, and authoritative current state; load records on demand |
+| Entity registry | Resolve stable IDs and hold only the active working set; it is not the complete population database |
+| Relationship store | Track typed relationships such as residence, kinship, ownership, membership, employment, custody, control, and hostility, including links across unloaded partitions |
+| Rules and Currents | Resolve weather, tides, decay, resource flows, disease, ecology, and other ongoing processes without requiring every affected entity to be resident in memory |
 | Deed planner | Generate actions that an actor is actually eligible and able to attempt |
 | Action resolver | Reserve costs, advance actions, resolve outcomes, and apply validated consequences |
 | Mind service | Evaluate motives, memory, temperament, bonds, knowledge, and available choices |
@@ -352,9 +353,17 @@ Use four presentation scales already described in LIVING-WORLD.md:
 
 Every scale reads the same underlying state. Zooming in increases visual detail; it does not start a separate simulation or change event outcomes.
 
-Use level-of-detail simulation as well as level-of-detail rendering. Named people and active scenes may receive individual updates. Distant households, populations, markets, and ecosystems may be aggregated. Aggregation must preserve conservation, migration, disease pressure, resource flow, and important event causes. When a consequential event occurs, the affected group can be expanded into individual records without losing continuity.
+**The world is not stored inside the map.** Marrow's authoritative state exists independently as durable, evolving world data: entity identities and current records, relationships, populations and aggregates, spatial facts, active processes, scheduled work, and the append-only event journal. The map is a read-only spatial projection of that state. It can be opened, closed, zoomed, rebuilt, or replaced without creating, deleting, pausing, or changing the world it displays.
 
-A scene may fail to render, an animation may be skipped, or a device may lack the performance to display every actor. The underlying event still occurs and remains in the journal.
+The renderer requests a view of the world; it does not own the world. It receives the relevant geography, visible entities, current conditions, and event effects from the simulation and presentation adapters. Map pins, rendered characters, meshes, labels, animations, and scene objects are disposable presentation objects. Their existence in memory is not proof that an entity exists, and their absence from the screen is never proof that an entity stopped existing.
+
+**The simulation does not need every person and object loaded at once.** The durable world repository holds the full authoritative population and state, while the runtime maintains a bounded working set. Entities are hydrated by stable ID when a scheduled process, decision, event, inspection, or close-up view needs their detail. When no longer needed, their runtime objects can be released after all state changes are committed. Their identity, history, relationships, needs, memories, and pending work remain in persistent records or compact state representations.
+
+Use level-of-detail simulation as well as level-of-detail rendering. Named people and active scenes may receive individual updates. Distant households, populations, markets, and ecosystems may be represented by aggregates and scheduled processes. Aggregation must preserve conservation, migration, disease pressure, resource flow, relationships that matter to outcomes, and important event causes. When a consequential event requires individual detail, promote the relevant people or objects from an aggregate into stable individual records. Promotion must conserve population and history, avoid duplicate identities, and preserve the aggregate's prior causal record. Demotion may compact inactive detail again, but must never erase consequential personal history or merge distinct named identities.
+
+A scheduler determines what needs processing from elapsed world time, due work, dependencies, and event triggers. It does not scan every entity on every render frame. A regional Current can update an aggregate; a household process can hydrate its members; an individual decision can load one mind and its relevant relationships. Each transaction commits to the authoritative state and journal before a renderer is told to depict it.
+
+A scene may fail to render, an animation may be skipped, or a device may lack the performance to display every actor. The underlying event still occurs and remains in the journal. Reopening the map reconstructs the correct view from current state and event history rather than relying on objects left alive in graphics memory.
 
 ## 14. Canon invariants the engine must protect
 
@@ -605,3 +614,74 @@ No entity may refer to prompts, API calls, tokens, model providers, developers, 
 The modules are covered by deterministic tests for normal save/restore, checksum corruption, interrupted manifest commit, damaged manifest recovery, orphan minds, duplicate minds, and invalid clock state.
 
 **Boundary:** these components are not loaded by the app and have not been exercised through Android process termination, device restart, browser storage pressure, or a running simulation. They establish a save pipeline; they do not establish an active world. Before activation, connect the adapter to the app lifecycle, add crash/restart integration tests, and prove that an interrupted world transaction cannot produce a save containing only half its consequences.
+
+## 23. World state is authoritative; the map is a projection
+
+**Product architecture clarification confirmed by Hunter, 2026-12-16.**
+
+Marrow is a persistent world simulation that happens whether or not the Observer is looking at a particular place. The map is a visual representation of that world, not the container in which the world lives. The distinction is foundational, not merely a rendering optimization.
+
+### Authority and ownership
+
+- The world-state repository owns the durable truth: stable identities, current entity state, relationships, spatial locations and extents, population aggregates, scheduled processes, active actions, memories and knowledge, resources, and event history.
+- The event journal records what happened and why. Current world state is a materialized, recoverable result of committed events and process updates.
+- The scheduler and simulation systems decide what advances. They operate from world time, due work, dependencies, and causal triggers, not from camera position or rendered-object count.
+- The map, globe, settlement views, scene views, event cards, and Chronicle are projections of the same authoritative world. None is permitted to own a competing mutable version of world truth.
+- Visual objects are temporary. A character mesh, map pin, animation, or scene can be destroyed and recreated without affecting the entity it depicts.
+
+### Full world, bounded working set
+
+The world may contain far more persistent entities than a phone or Chromebook can keep loaded at once. Therefore:
+
+1. Durable storage contains the complete world identity and its authoritative records, partitioned by suitable geography, entity type, or other access pattern.
+2. The runtime loads only the records needed for due simulation work, causal dependencies, the current interaction, and the active presentation view.
+3. Scheduled processes can operate on compact regional, ecological, institutional, market, household, or population aggregates when individual detail is not needed.
+4. A person, animal, object, or place can be hydrated into a detailed runtime record when an event, decision, Observer inspection, or close-up view requires it.
+5. Hydration never creates a new identity. It resolves the existing stable ID and restores its state, relationships, relevant history, memory, and pending work.
+6. When detail is no longer needed, the runtime can release the in-memory object after committing changes. Persistent identity and consequences remain.
+7. Promotion from an aggregate to individual records conserves population and resources, preserves causal history, and prevents duplicate people. Compaction may reduce inactive detail but cannot erase named identities or consequential memories.
+
+This is not permission to simulate distant regions carelessly. Aggregates must preserve the quantities and causal influences that matter to later outcomes. If an event depends on a particular individual, the simulation must resolve or promote that individual before applying the consequence.
+
+### Event-to-view flow
+
+The authoritative flow is:
+
+1. World time or a causal trigger makes a process or decision due.
+2. The scheduler loads the minimum required state and dependencies.
+3. Deterministic rules and, where available, an entity's bounded mind produce or validate an attempted action.
+4. The action resolver commits costs, state changes, outcomes, and causal links as one transaction.
+5. The event journal and materialized world state are updated durably.
+6. Presentation adapters publish an event/view update to any interested map, scene, event card, or Chronicle.
+7. The renderer depicts the committed result. If no view is open, the event still happened and remains discoverable later.
+
+No renderer callback may cause a world action merely because an animation started or finished. Animation is evidence of presentation, not authority for the event.
+
+### Observation and loading
+
+- The Observer can request any stable entity or place by identity, even if it is outside the current viewport or not currently hydrated.
+- Inspection loads the required record and history on demand. It does not require all of Marrow to be resident in memory.
+- A focus request can stream progressively richer detail: cosmic, planetary, regional, settlement, household, individual, microscopic.
+- The active map viewport may prioritize which visual assets and nearby details to load, but it never decides which world processes run.
+- Opening a scene reconstructs it from the committed event and relevant entity history. Closing it releases presentation resources only.
+- A map can be offline, unavailable, or replaced while the world repository and simulation continue according to the approved world-clock policy.
+
+### Time policy remains separate
+
+This clarification establishes independence between world simulation and map rendering. It does not silently change the separately approved clock policy. The current approved behavior remains: world time advances while Worldsmith is active and freezes when the app is closed or backgrounded; there is no offline catch-up. If continuous progression while the app is closed is later approved, that is a separate clock, scheduling, and background-execution decision. The map must remain irrelevant to either policy.
+
+### Required verification
+
+Before this architecture is called active, tests must prove:
+
+- Closing and rebuilding the map leaves world state and event history unchanged.
+- An entity outside the viewport continues to receive due simulation updates.
+- An entity not currently hydrated can be found and loaded by stable ID without duplication.
+- Aggregate-to-individual promotion preserves population, resources, history, and identity.
+- Releasing an inactive runtime object does not erase its memories, relationships, or pending processes.
+- A committed event is discoverable and can be rendered after the original scene and map session are gone.
+- A render failure or dropped frame cannot change event outcomes or world time.
+- The same world state produces consistent views at cosmic, regional, settlement, and individual scales.
+- Storage and scheduler work remain bounded when the persistent world is much larger than the active working set.
+
+**Status:** approved architecture and design direction. The current app still renders a map from canon files and does not yet have the durable world repository, aggregate simulation, lazy entity hydration, or independent event-driven presentation pipeline required to make this behavior real.

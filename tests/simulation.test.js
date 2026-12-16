@@ -109,3 +109,4 @@ console.log('simulation core: ' + checks + ' checks passed');
 
 require('./frosthold-household.test.js');
 require('./observer.test.js');
+require('./minds.test.js');

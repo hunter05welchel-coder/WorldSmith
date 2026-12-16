@@ -24,7 +24,7 @@
 - **The Ash Season** — region/feature — — — 03 — _also heard as: —_
 - **Ashdrakes** — creature/plant — Dragon — the great fire-breathing fliers of the Ashward (what our stories call a dragon, but not that… — 09 — _also heard as: —_
 - **Ashhounds** — creature/plant — Wild dog — tamed ones guard Ashkin homes; yoked ones are ridden by the Concord's war-queens — 09 — _also heard as: —_
-- **Ashkin** — people — Dark-skinned and lean, covered in deliberate burn-scar patterns that mark family and rank — 05 — _also heard as: —_
+- **Ashkin** — people — Human lineage adapted to the volcanic south — 05 — _also heard as: —_
 - **Ashkin Culture** — culture/religion/language — The Ashkin of the Ashward — 06 — _also heard as: —_
 - **Ashsteel** — item/material — Dark steel smelted with volcanic minerals; strong and slow to rust — 11 — _also heard as: —_
 - **Ashtongue** — culture/religion/language — The Ashkin — 06 — _also heard as: —_
@@ -79,7 +79,7 @@
 - **The Deep Clans** — faction — Underground clan alliance — 07 — _also heard as: —_
 - **The Deep Roads** — region/feature — Tunnel network — 03 — _also heard as: —_
 - **Deepcant** — culture/religion/language — The Deepfolk — 06 — _also heard as: —_
-- **Deepfolk** — people — Pale, with large dark eyes and wide pupils, sharp hearing, and short, strong builds — 05 — _also heard as: —_
+- **Deepfolk** — people — Human lineage adapted to life underground — 05 — _also heard as: —_
 - **Deepfolk Culture** — culture/religion/language — The Deepfolk of the Spine and the Sink — 06 — _also heard as: —_
 - **Deepwyrms** — creature/plant — Dragon — a great sea serpent (our stories' sea serpent, but the size of a real animal). Wild; can't be… — 09 — _also heard as: —_
 - **The Dicecasters** — faction — Wandering followers of Vail — 07 — _also heard as: —_
@@ -145,14 +145,14 @@
 - **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
 - **The Hollow Sea Gales** — region/feature — — — 03 — _also heard as: —_
 - **The Hollow Sea Lane** — region/feature — Sea route — 03 — _also heard as: —_
-- **Hollowborn** — people — Skin so pale the veins show blue-black, fully black eyes, and an extra joint in each finger. Some are born… — 05 — _also heard as: —_
+- **Hollowborn** — people — Human lineage changed by generations of living near ichor — 05 — _also heard as: —_
 - **Hollowborn Culture** — culture/religion/language — Hollowborn families — 06 — _also heard as: —_
 - **The Hot Wells** — place — Natural reactor ground — 04 — _also heard as: —_
 - **House Kessel** — faction — Noble house — 07 — _also heard as: —_
 - **House Varrow** — faction — Royal house — 07 — _also heard as: —_
 - **How Often Magic Kills** — power/magic/invention — — — 10 — _also heard as: —_
 - **Hum-stones** — power/magic/invention — Two pieces of the same ichor-soaked crystal hum together when either is tapped, at any distance — used to… — 10 — _also heard as: —_
-- **Humans** — people — As in our world. Skin, hair, and build vary by region, from the dark, broad Ashward-born to the pale, tall… — 05 — _also heard as: —_
+- **Humans** — people — Species — 05 — _also heard as: —_
 - **Hush** — person/being — Being of silence, emptiness, and peace; holds up the void — the empty space between everything, which is… — 08 — _also heard as: —_
 - **Husk** — creature — a body raised by Pall — 09 — _also heard as: —_
 - **Husk-lung** — creature/plant — A cough caught from breathing the dust of things decayed by Wither; the lungs slowly rot — 09 — _also heard as: —_
@@ -204,7 +204,7 @@
 - **Mirren Cole** — person/being — The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk… — 08 — _also heard as: —_
 - **Mother Cindral** — person/being — Leader of the Warm Hand — 08 — _also heard as: —_
 - **Mute** — person/being — Leviathan — 08 — _also heard as: —_
-- **The Mycel** — people — Grey threads under the soil, fruiting caps on the dead, and the corpses it grows through and wears — 05 — _also heard as: —_
+- **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
 
 ## N
 - **Noll Ferrow** — person/being — Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits — 08 — _also heard as: —_
@@ -298,7 +298,7 @@
 - **The Tide Courts** — faction — Elected council of sea clans — 07 — _also heard as: —_
 - **Tide Law** — government — — — 13 — _also heard as: —_
 - **The Tide Wars** — event/era — 902 – 915 AV — 12 — _also heard as: —_
-- **Tidekin** — people — Sea-pale grey eyes, sun-dark skin, and in some families webbing between the fingers — 05 — _also heard as: —_
+- **Tidekin** — people — Human lineage adapted to the sea — 05 — _also heard as: —_
 - **Tidekin Culture** — culture/religion/language — The Tidekin of the Drownlands — 06 — _also heard as: —_
 - **Tidespeak** — culture/religion/language — The Tidekin — 06 — _also heard as: —_
 - **Titans** — creature/plant — Titan — giant wild land beasts (our stories' titans, but beasts, not gods or giants). Wild; can't be… — 09 — _also heard as: —_

@@ -132,9 +132,33 @@ public class MainActivity extends Activity {
             try (InputStream in = new FileInputStream(f)) { return readAll(in); } catch (Exception e) { return ""; }
         }
 
-        @JavascriptInterface public void writeFile(String name, String text) {
-            File f = new File(getFilesDir(), name.replaceAll("[^A-Za-z0-9._-]", "_"));
-            try (OutputStream out = new FileOutputStream(f)) { out.write(text.getBytes(StandardCharsets.UTF_8)); } catch (Exception ignored) { }
+        @JavascriptInterface public boolean writeFile(String name, String text) {
+            File dir = getFilesDir();
+            File target = new File(dir, name.replaceAll("[^A-Za-z0-9._-]", "_"));
+            File temp = new File(dir, target.getName() + ".tmp");
+            File backup = new File(dir, target.getName() + ".bak");
+            boolean hadOriginal = target.exists();
+            try {
+                if (temp.exists() && !temp.delete()) return false;
+                try (FileOutputStream out = new FileOutputStream(temp)) {
+                    out.write((text == null ? "" : text).getBytes(StandardCharsets.UTF_8));
+                    out.flush();
+                    out.getFD().sync();
+                }
+                if (backup.exists() && !backup.delete()) { temp.delete(); return false; }
+                if (hadOriginal && !target.renameTo(backup)) { temp.delete(); return false; }
+                if (!temp.renameTo(target)) {
+                    if (hadOriginal) backup.renameTo(target);
+                    temp.delete();
+                    return false;
+                }
+                if (backup.exists()) backup.delete();
+                return true;
+            } catch (Exception e) {
+                if (temp.exists()) temp.delete();
+                if (!target.exists() && backup.exists()) backup.renameTo(target);
+                return false;
+            }
         }
 
         @JavascriptInterface public String appVersion() {

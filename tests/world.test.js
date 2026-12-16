@@ -97,7 +97,13 @@ ok(rl === 'see [[08 > The Dread]] and [[08 > The Dread]], not [[10 > Dread]]', '
 
 // Glossary: the app builds exactly what tools/glossary.py builds.
 const glossJs = W.buildGlossary(files);
-ok(glossJs === fs.readFileSync(path.join(dir, '16_glossary.md'), 'utf8'), 'app glossary matches the checked-in glossary');
+const checkedGloss = fs.readFileSync(path.join(dir, '16_glossary.md'), 'utf8');
+if (glossJs !== checkedGloss) {
+  const a = glossJs.split('\n'), b = checkedGloss.split('\n');
+  let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  console.error('Glossary first mismatch at line ' + (i + 1) + '\nGenerated: ' + (a[i] || '<end>') + '\nChecked-in: ' + (b[i] || '<end>'));
+}
+ok(glossJs === checkedGloss, 'app glossary matches the checked-in glossary');
 try {
   const os = require('os'), cp = require('child_process');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gl-'));

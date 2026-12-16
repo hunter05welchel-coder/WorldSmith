@@ -593,3 +593,15 @@ Implementation requirements:
 No entity may refer to prompts, API calls, tokens, model providers, developers, game mechanics, saves, or simulation internals as in-world facts. In-world theology about creators or gods is permitted only when supported by that entity's culture, canon, and knowledge. The beings' beliefs about the Observer must preserve the established historical distance and uncertainty.
 
 **Implementation status:** versioned Mind Bible records, event-provenanced memory/knowledge updates, and an isolated entity-specific context assembler are implemented in `app/src/main/assets/simulation/minds.js`. `app/src/main/assets/simulation/decisions.js` adds a strict intention/action proposal gate: models can select only currently eligible action IDs, permitted targets, declared parameters, and claims supported by the entity's own evidence IDs. It returns a validated proposal and cannot mutate world state. Automated tests cover mortal, creature, distributed-mind, and being-specific awareness; metadata isolation; memory provenance; and invalid actions/targets/claims. These modules are not loaded by the app, have no provider adapter or durable save integration, and do not schedule decisions or execute actions. Next: persist mind records and action/event transactions atomically, then add a provider-neutral adapter and deterministic fallback.
+
+## 22. Validated world-and-mind save snapshots
+
+**Implementation record, 2026-12-16.** The isolated save pipeline now has three layers:
+
+1. `persistence.js` writes alternating slots, verifies serialized payloads, and commits a manifest only after a slot validates. It can fall back to the previous generation or discover the newest valid slot when the manifest is damaged.
+2. `snapshot.js` combines a frozen clock, entity registry snapshot, relationships, scheduled processes, journal, deterministic random state, and Mind Bibles into one envelope. It validates the base save schema and confirms every Mind Bible is unique and bound to an entity in that same save.
+3. Android's native file bridge performs synced temporary-file replacement and retains a backup for recovery. Browser writes verify the stored value and return a failure signal.
+
+The modules are covered by deterministic tests for normal save/restore, checksum corruption, interrupted manifest commit, damaged manifest recovery, orphan minds, duplicate minds, and invalid clock state.
+
+**Boundary:** these components are not loaded by the app and have not been exercised through Android process termination, device restart, browser storage pressure, or a running simulation. They establish a save pipeline; they do not establish an active world. Before activation, connect the adapter to the app lifecycle, add crash/restart integration tests, and prove that an interrupted world transaction cannot produce a save containing only half its consequences.

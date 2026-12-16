@@ -114,6 +114,40 @@ _Alliances, hatreds, treaties, old grudges._
 - Everyone distrusts the Hollowborn. Everyone burns the Mycel when they can find it.
 - The Mycel trades quietly with the Warm Hand, which keeps it supplied with bodies.
 
+## The Mycel and the People Who Live Above It
+
+The Mycel does not organize itself as a human kingdom or a collection of individual citizens. A connected network is one mind. Its threads spread through soil and deadwood; its fruiting bodies appear above ground; and a corpse it has fully colonized can become a Choir-walker. The body is not the person returned. The mortal soul has gone to the Quiet and does not come back. What moves is the Mycel using a body whose memories may still be available to the network.
+
+### What a network remembers
+
+A Choir-walker can carry information from the dead person's life because the Mycel gathers memories through the body it occupies. This makes a corpse valuable for more than movement. A dead porter may remember a route, a dead clerk may remember a ledger, and a dead soldier may remember a password or the faces of officers. The network does not need to understand these memories as a human would in order to preserve and exchange them.
+
+When threads from separate networks touch, memories can pass between them. A network in one forest may therefore know something that was learned by a body in a distant graveyard, provided the relevant threads have met. This is not instant communication across all Mycel everywhere. Networks that have never touched do not automatically share every memory, and the total extent of their connections is unknown.
+
+### Why bodies matter
+
+The Mycel grows through dead bodies and uses them as Choir-walkers. The Warm Hand supplies bodies, and the Choir trades secrets in return. This is a practical exchange between two forces whose interests overlap but are not identical. The Warm Hand wants husks and labor; the Mycel wants material through which it can grow, move, and gather memories. Neither relationship makes the other a subordinate servant.
+
+A body is not interchangeable with every other body. A corpse's condition, age, location, and time since death affect whether the Mycel can colonize it. A body that has been burned, frozen, or badly damaged may be unusable. The exact limits of colonization remain tied to the established Mycel biology; the network cannot simply animate every corpse it encounters.
+
+### How mortals encounter a Choir
+
+Most people encounter the Mycel indirectly: gravecaps near a body, grey threads beneath disturbed soil, a rustle where there should be no wind, or a corpse moving after it should have been safely cooled. Woodcutters may find a patch of forest that has become strangely quiet. A Warden may discover that a body recorded as cooled is missing. A family may hear a familiar voice working through a dead mouth and mistake the sound for the return of the person they lost.
+
+These encounters do not mean every grave is occupied or every forest is conscious in a human way. The Mycel is present where its network reaches and can survive. Fire, severe cold, and dry ground are genuine limits. A village that burns a patch of infected ground may destroy threads there, but it cannot assume that every connected root has been reached.
+
+### Bargains and the danger of interpretation
+
+The Mycel trades secrets for bodies, but a bargain with it is not a conversation between equal minds. Mortals may ask a question and receive an answer drawn from a dead person's memory. They cannot assume that the answer is complete, current, or understood in the same way by the network. A memory can be accurate and still mislead when the dead person lacked context or misunderstood what they saw.
+
+The Mycel does not need to lie for a bargain to be dangerous. It may provide exactly the remembered fact requested while omitting what the dead person never knew. It may preserve a face without knowing the name, a route without knowing whether the bridge still stands, or a spoken promise without understanding why it mattered. A secret bought from a Choir is evidence from a particular life, not an omniscient account of the world.
+
+### A different scale of time
+
+A human household measures time in meals, wages, seasons, children growing, and the approach of winter. A Mycel network can persist for centuries. It may wait through years when no useful body reaches its soil, then grow rapidly when a battle, plague, or mass death supplies new material. This does not make it all-knowing or incapable of local urgency. Fire, cold, drought, and the loss of suitable ground can threaten a network faster than its long memory can help it respond.
+
+The Greyroot Choir is the oldest known network and extends beneath much of the forest. Smaller choirs exist elsewhere, including graves and fever pits. Their memories may overlap where networks touch, but the known count of networks is not the total population of the species. Mortals have mapped only the parts they have encountered.
+
 ## Interbreeding / Mixed Ancestry
 - Humans, Hollowborn, Deepfolk, Tidekin, and Ashkin are all one species and have children together freely. Children often take the traits of the parent whose people lived in the harsher place.
 - A child with one Hollowborn parent is called "touched" — usually pale with black eyes, but without the extra joints.

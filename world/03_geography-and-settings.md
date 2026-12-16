@@ -402,6 +402,60 @@ _Entry template:_
 - **Dangers:** Seamrot, exiles, cracks that open overnight
 - **Path:** 64.1, 41.8 · 70, 44 · 75, 47 · 79.5, 49.0
 
+## How Movement Connects the Regions
+
+_The routes above are not interchangeable lines on a map. Each carries different goods, people, information, risks, and seasonal limits. Travel times remain the established averages; the details below explain what makes a journey succeed or fail._
+
+### The Vell: the kingdom's moving storehouse
+
+The Vell is Varrow's cheapest way to move heavy goods between the capital and the coast. Grain, timber, iron, engine parts, salt, and people travel by barge because the river can carry loads that would require long strings of carts on the roads. Downstream traffic is faster because the current does part of the work. Upstream crews need more time, towing, or favorable water, and a barge delayed by weather or inspection can miss the next market day.
+
+The river's importance creates a single point of failure. When the Ironguard turns upriver vessels back, the effects reach beyond the boat being inspected. Warehouses fill, buyers wait, prices change, and settlements that depend on regular deliveries begin using reserves. The quarantine therefore functions as both a public-health measure and an economic blockade, even though the people enforcing it do not understand the fever's actual transmission route.
+
+The lower landings are not all equally visible from the official crossings. Marsh paths, working docks, and familiar local pilots allow traffic to move outside the main inspection points. That geography makes the river difficult to seal completely. It also gives local officials such as Edric Pike opportunities to sell access without appearing to break the main line.
+
+### Roads: reliable only where people maintain them
+
+A road's listed travel speed assumes a passable surface, bridges in service, animals in condition, and no major obstruction. The King's Road carries relic hunters and trade toward Lastlight, but its high passes can close in storms. A traveler may reach the foot of the Spine on schedule and then wait several days for the route to reopen. Food and shelter near the pass become more valuable during those delays.
+
+The Coast Road is a different problem. Mud and floods slow coaches, while the last stretch toward Saltmere can be cut by the Widow's Tides. The road may be physically open while the destination is under quarantine. A merchant who reaches the city but cannot unload has not completed the journey in any commercially useful sense.
+
+The North Road is governed by the Ice Gate. Its closure is not simply bad weather; it is a seasonal boundary that changes who can reach the Pale and when. Once the gate shuts, a message from Frosthold cannot be treated as a routine courier delivery. It may wait until the next opening, travel by a dangerous alternative, or never arrive.
+
+The Pilgrims' Way carries a different kind of traffic. At the Dead Days, people travel toward the Gallows Field and the Crossroads of Seven Ruins for rites, gambling, vows, and offerings. Pilgrims bring money and stories as well as supplies. Crowds make the route more profitable for innkeepers and thieves alike, and a traveler can disappear into a procession more easily than into a small caravan.
+
+### The sea lanes: speed, weather, and political visibility
+
+The Hollow Sea Lane connects Vellmouth and Cinderhaven. Sailing ships take longer than engine ships, but they do not require the same engine infrastructure or stillglass supply. Engine ships are faster and more valuable, which makes them both commercial assets and visible statements of political power. Their movements are watched by Varric and Concord vessels because every crossing can carry trade, spies, or military advantage.
+
+The Gullet's whirlpools make the southern route dangerous even in good weather. Captains choose between speed and distance from the worst currents. Summer storms can erase the advantage of a fast departure; winter sailing is slower and colder. A ship's arrival date is therefore a range of expectation, not a promise.
+
+The Salt Run between Saltmere and Vellmouth is short, but quarantine boats and the Widow's Tides make it disproportionately risky. The shortest route is not necessarily the safest or most usable. During the fever, a boat may be stopped because of its origin even when its crew appears healthy. That delay affects the movement of medicine and food as well as the movement of people.
+
+### The Deep Roads: dependable routes with controlled access
+
+The Deep Roads provide the most direct connection between Karrow Deep and Lastlight. Tunnel carts can move goods without the weather exposure of the surface, but they depend on maintained tracks, ventilation, stable ceilings, and the agreements of the clans whose territory they cross. A tunnel closed by its keepers is not bypassed by simply choosing another road; alternate routes may be longer, narrower, or unsafe for carts.
+
+The Deep Clans' control of gates and passages is a form of economic power. It allows them to decide which loads pass, when repairs take priority, and whether relic hunters can reach the Sink's walls. Broker crews cutting new tunnels are not merely trespassing on land. They threaten the controlled network that keeps settlements supplied and gives the clans leverage over surface trade.
+
+### The Barrens Track: a route measured in exposure
+
+The Barrens Track is not a road in the ordinary sense. It is a known line through a landscape where cracks open, warm ground carries ichor, and Seamrot accumulates with exposure. A guide's value lies in knowing where not to walk, where to rest without sleeping on a Seam, and when the heat makes a crossing unsafe.
+
+The Hollowborn's ability to feel the Seams is valuable but does not make them immune to the damage. A guide who knows a safe line still needs water, shelter, and time away from ichor. A College expedition that treats the guide as a living instrument rather than a person will lose the very knowledge it hired them to provide.
+
+### Freight, messages, and the time between places
+
+Goods and information do not travel at the same speed. A barge can carry weeks of grain in one journey, while a messenger carries only what can be kept dry and understood by the recipient. A ship can arrive before a letter sent overland if the road is blocked; a rumor can arrive before either because it passes from crew to crew at every landing.
+
+This creates local versions of the same event. Greyhallow may believe a river crossing is secure while Vellmouth knows of night landings. Cinderhaven may hear that the king is dead before a reliable dispatch arrives to deny it. Frosthold may make a winter decision without knowing what happened at the Vell weeks earlier. The world does not share a single instant of knowledge simply because the calendar gives it one date.
+
+### When routes fail
+
+A route can fail without disappearing from the map. A bridge may remain standing but become unsafe under heavy traffic. A pass may be open but impossible for a loaded cart. A harbor may be ice-free but closed by quarantine. A tunnel may be physically clear but closed by oath or armed guard. A sea lane may be navigable but watched by a rival fleet.
+
+The consequences depend on what the route carries. Losing a road used by pilgrims changes income and religious attendance. Losing the Vell changes food prices and engine production. Losing the Deep Roads changes the movement of stillglass and the balance of power between the clans and surface settlements. Losing the Salt Run during fever season can isolate families from medical aid.
+
 ## Borders and Frontiers
 - The Rime Wall marks the old border between Varrow and the Pale Holds; raids still cross it in hard winters.
 - The Drownland border moves every year as the coast sinks, and Varrow and the Tide Courts argue over who owns what's left.

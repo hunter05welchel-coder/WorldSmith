@@ -269,6 +269,66 @@ Keep three layers separate: what objectively happened; what surviving records sa
 - **What this means for later history:** These crises are simultaneous and can compound one another. The fever threatens labor, transport, public order, and the Engine Age's industrial center; the relic rush draws people and resources into the Sink while worsening the Deep Clans' territorial conflict; the chosen-one rumors create political and religious pressure around a person whose identity is not yet publicly confirmed.
 - **Not established:** The eventual outcome of any active crisis. The Stillness remains at 9 Longdark, 1312 AV; no future consequence should be written as an event that has already happened.
 
+### The past as it survives in ordinary life
+
+History in Marrow is not confined to chronicles. It survives in the shape of streets, the words people choose, the rules they obey without remembering who first demanded them, and the things families refuse to throw away. The following are established historical consequences carried into the present, not new events.
+
+#### Old Varrow beneath the Sink
+
+The Swallowing remains the defining rupture in Varric political memory. Greyhallow's authority rests on being the capital that replaced a lost one, not on being the city in which the kingdom began. The old capital is simultaneously a national wound and a physical place beneath the relic hunters' feet.
+
+The ballad "The Night the City Fell" gives children a memorable account, but a song cannot preserve the names of sixty thousand people. The number itself is difficult to imagine; the lost households, streets, workshops, and records are harder still. The Bare Crown's absence makes the disaster a question of legitimacy as well as grief. A relic hunter may speak of the Sink as a place to become rich. An older Varric listener may hear the same words as a description of a grave.
+
+The capital's move also changed what it meant to be near power. Old Varrow's location is lost beneath a dangerous basin, while the royal court, College, treasury, and foundries now occupy Greyhallow. The new capital's river position makes it prosperous, but its authority is not protected from the geography that destroyed the first one.
+
+#### The Salt Wars and the memory of the flats
+
+The Tide Wars are remembered differently because the two sides teach different lessons. Tidekin memory emphasizes the invaders who drowned in armor when the clans withdrew across the flats. Varrow's silence in formal teaching avoids celebrating a defeat in a campaign for salt and territory. The Saltmere Pact recognizes the Tide Courts, but it does not erase Varrow's continuing claim to the coast.
+
+That disagreement appears in ordinary language. A Tidekin account of the old campaigns presents the flats as a homeland whose dangers were understood and used by its people. A Varric account that omits the war leaves the impression that the western coast is simply a disputed border. Neither account is neutral, and neither changes the underlying sequence of campaigns and recognition.
+
+The Tide Courts' authority is therefore older than the present fever and older than the current Tide-Queen. It was won through resistance and recognized by treaty. The present crisis tests whether that authority can still protect the people who granted it legitimacy.
+
+#### The drowned streets beneath Saltmere
+
+The 1009 flood is not only a story about a moonlit disaster. The city above it occupies the same footprint as a drowned settlement. At low tide, the old stone shows beneath the newer houses; at ordinary high tide, the water moves below the floorboards; during the Widow's Tides, the lower levels are reclaimed again.
+
+The Drowned Bell makes the past audible. Its bell hangs over the central channel, and its movement is tied to the tide that drowned the old town. The Black Tongue, recovered by divers after the flood, connects that local catastrophe to the wider relic history. Nine divers died bringing it up. The recovery is therefore remembered as both a discovery and a cost.
+
+Tidekin building practice carries the disaster forward. Stilts are not an aesthetic preference. They are an adaptation to a coast whose waterline has changed and continues to rise. A household that raises its floor is responding to the same history as the one that remembers the old church below the channel.
+
+#### The War of Ash in the law of the living and the dead
+
+The War of Ash left two different kinds of fear. Wither made the Ashward an enemy associated with rot in crops, walls, and bodies. Pall made the battlefield itself unsafe after the fighting ended, because the dead could be raised and the husk plagues could continue violence among survivors.
+
+The Treaty of Cinders and the Cold Accord answer different dangers. The former bans Wither in war. The latter prohibits Pall, requires cooling of the dead, and establishes the Wardens. Confusing the two laws erases the distinct lessons the world learned from the conflict. A soldier may fear Wither on a battlefield; a family may fear an uncooled body at home.
+
+The Coldhouse at Vellmouth stands on the site of the fort where Queen Oriel died. The institution built to prevent the dead from becoming another army therefore occupies ground associated with the end of the war that made the law necessary. Its work is a daily reminder that victory did not end the consequences of the conflict.
+
+The Deep Clans also carry the war in their population and political structure. Refugees from the War of Ash entered the tunnels and swelled the clans. Their descendants are not outsiders to Deepfolk history; they are part of the living population shaped by that period. The precise routes and settlement numbers are not established, but the demographic consequence is.
+
+#### The College's divided inheritance
+
+The Lantern College began as a response to preventable deaths. Rowan Lamplighter wrote down what spells cost because lamplighters were dying by drawing too much from their own bodies. The first students inherited a habit of recording cost, not simply a tradition of performing magic.
+
+The Ledger–Ember Split in 1201 AV divided the institution over whether beings take part in every spell. The frosted wall was plastered over, but the mark remains in the ritual behavior of Ember students, who touch the place for luck. The College's architecture thus preserves an argument its leaders could not settle.
+
+The two schools still share a roof and a founding history. Their rivalry is not a division between knowledge and ignorance. It is a disagreement over interpretation, evidence, and the role of the beings. A student who enters the College inherits that dispute before choosing a lecturer.
+
+#### The Engine Age and the speed of change
+
+The first Thace Engine ran for a full day on 12 Ember, 1290 AV. Engine Day commemorates the demonstration, but the Engine Age is defined by what followed: a new demand for tempered stillglass, a competition between Varrow and the Ash Concord, and a widening gap between places able to build engines and places that must buy their benefits.
+
+The Ash Concord's first engine ship in 1309 AV made the change maritime and military. A ship powered by an engine is not merely faster transport. It is a costly strategic asset that depends on rare materials, skilled work, maintenance, and political protection. The race therefore reaches mines, foundries, banks, harbors, and the households of workers.
+
+The present scarcity shows that the Engine Age has not made Marrow's old constraints disappear. It has made some of them more valuable. Grain must still be grown, ships still need crews, roads still close in storms, and a furnace still needs safe heat. The engine changes the scale of the consequences when one of those dependencies fails.
+
+#### A calendar shared without a single memory
+
+The Varric Reckoning supplies a common date, but it does not create a common historical identity. The Pale can use the same year while remembering its chiefs through the Ice Barrows. Tidekin can date a record in AV while telling the Tide Wars as the Drowning of the Iron. Ashkin can observe Engine Day while remembering the War of Ash through its own losses and pride. Deepfolk records may preserve tunnel obligations and clan memory that a surface chronicle never sees.
+
+A shared calendar makes trade, treaties, and correspondence possible across cultures. It does not make every community commemorate the same event, agree on its meaning, or organize its year around the same customs. The date is shared; the memory remains local.
+
 ### Event-completion standard for future entries
 
 When adding a historical event, record the following where evidence exists:

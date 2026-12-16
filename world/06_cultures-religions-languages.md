@@ -235,6 +235,60 @@ Each culture preserves knowledge in forms suited to its work. Tidekin use tide k
 
 These forms are not lesser or greater versions of the same thing. A written map can be copied and carried far, but it may not tell a Hollowborn guide whether a Seam has shifted. An oath can be remembered by witnesses, but it may be difficult to enforce when the witnesses die or the clan is scattered. A craft mark can identify a maker, but it cannot guarantee that every piece is sound. Knowledge is only as reliable as the people, practices, and records that preserve it.
 
+## The Work That Keeps a Community Alive
+
+The most visible people in a settlement are rarely the people who keep it functioning. A ruler can issue an order, a guild can set a price, and a merchant can promise delivery, but ordinary life depends on workers whose names seldom enter a chronicle. Their work is repetitive, skilled, and often dangerous. When it stops, the failure becomes visible quickly.
+
+### Water, waste, and the work beneath the street
+
+Every settled community needs people who maintain wells, channels, drains, cisterns, pumps, and the places where waste is kept away from food and drinking water. The work differs by region, but it is never optional. A blocked drain can flood a cellar; a damaged underground channel can threaten several Deepfolk rings; a neglected bilge can become a stagnant reservoir; a broken water store can force a household to buy from a less reliable source.
+
+In the Heartlands, this work is divided among town laborers, property holders, and whoever has authority over the relevant street or watercourse. Responsibility is often disputed because the people who benefit from a drain are not always the people who own the land beneath it. In the Deep Clans, water channels are part of shared infrastructure and their maintenance is tied to oath and clan duty. In the Drownlands, the tide moves through a landscape that no household can fully control, so boat keepers and channel workers watch for silting, blocked passages, and stagnant pockets.
+
+The Greywater Fever crisis exposes the cost of treating this work as low status. People may pay for visible quarantine barriers while leaving the pool, cellar, or bilge that carries the disease untouched. The worker who drains a low channel may prevent more illness than an official who posts a notice, but the official's work is easier to see and record.
+
+### Food preparation and preservation
+
+A harvest is not food until it has been sorted, cleaned, stored, preserved, and brought to the household that needs it. Millers, bakers, fish cleaners, salt workers, smokehouse keepers, storehouse clerks, brewers, and carriers form a chain between producer and table. Each stage can fail independently. Grain can arrive but remain unground; fish can be caught but spoil before salting; a store can be full while a road closure prevents distribution.
+
+Tidekin salt workers are part of the boat-clan economy, not an unrelated trade. Their work turns a temporary catch into food that can travel and be stored. Pale households depend on people who prepare meat, oil, hides, and stores before the worst weather arrives. Deepfolk food preparation is tied to underground water and ventilation, while Varric towns rely on mills and markets that connect rural grain to urban demand.
+
+These jobs are often performed inside households or small work groups and may not appear in a guild register. A family can be skilled at preserving food without holding a formal craft title. Their knowledge is still a form of infrastructure.
+
+### Roads, boats, lifts, and repair crews
+
+Movement requires people who maintain the route, not only people who travel it. Road crews clear drainage and repair surfaces; bridge workers inspect supports; ferrymen and barge crews move goods through the Vell; Tidekin boat crews maintain hulls, ropes, and moorings; Deepfolk crews keep lifts, gates, and tunnels usable. At Lastlight, rope crews and lift operators manage the machinery that carries people and finds over the rim.
+
+A route's official status does not guarantee that it is usable. A road can be open but too damaged for a loaded cart. A harbor can be declared safe while its moorings are failing. A Deep Road can exist on a map while a clan gate remains closed. The workers who know the actual condition of a route may have more useful information than the official who controls its toll.
+
+Repair work is often seasonal and reactive. A storm creates immediate demand for carpenters, rope-makers, smiths, and laborers. A long period without maintenance turns a small defect into a costly failure. The cost is paid by whoever depends on the route when it finally breaks.
+
+### Care, injury, birth, and death
+
+Healers, midwives, attendants, bone-setters, herb workers, and those who prepare the dead occupy different positions in different communities. Their work is shaped by what a culture understands about the body and by which institutions can pay for care. A Blossom Sister may have knowledge and authority that a village healer does not; a household may still rely on an older relative who knows how to clean a wound or recognize a dangerous fever.
+
+Care is also labor performed by family members. Someone must feed a sick person, carry water, keep a fire, watch a child, or sit with an injured worker who cannot be left alone. This labor is easily omitted from wage accounts even though it removes time from farming, craft, and trade.
+
+Death creates another chain of work. Bodies must be prepared, recorded, cooled where required, and transferred according to local law and custom. The Wardens of the Cold formalize part of this work under the Cold Accord. In places beyond their reach, families and local officials still have to manage the dead. The Mycel makes this work dangerous in Greyroot and around mass graves: a body that is not secured may become material for the network.
+
+The Quiet remains the destination of mortal souls. No burial practice, Choir-walker, or preserved memory reverses that passage. Communities may disagree about what a body means after death, but the world does not return the person who inhabited it.
+
+### Records, measurement, and trust
+
+Clerks, counters, witnesses, interpreters, and record keepers turn spoken agreements into something that can be checked later. Their work is not neutral simply because it uses ink or marks. A clerk decides what is entered, a witness decides what they can truthfully attest, and an interpreter chooses how to carry meaning between languages.
+
+Varrow's royal offices and guilds depend heavily on written records. Ashkin workshops use marks and inspection records to protect craft reputation. Deepfolk oaths rely on witnesses and carved or spoken memory. Tidekin accounts track catches and obligations. Pale households keep stores and lineage in forms that can be carried through winter. Hollowborn route knowledge often remains spoken because a map can become unsafe when the Seams shift.
+
+A record can preserve a fact while leaving out the context that makes it useful. A ledger may show that a carrier accepted a Tithe without showing the debt that made refusal impossible. A quarantine register may show that a barge was stopped without recording whether its water stores were inspected. A route map may be accurate when copied and dangerous when followed months later.
+
+### The price of invisible work
+
+Communities often notice maintenance only when it fails. A clean channel is treated as normal until fever spreads. A repaired bridge is forgotten until a cart falls through it. A well-kept store is taken for granted until a winter shipment is delayed. This creates a recurring imbalance: the people who prevent crises are paid less, hold less authority, and receive less credit than the people who respond after the crisis becomes public.
+
+The imbalance is not identical everywhere. Deepfolk oath-law can give infrastructure keepers recognized responsibility, but it also exposes them to blame when a shared system fails. Tidekin obligation can protect a household after a poor catch, but it can also demand labor when the household is already exhausted. Guild systems can reward skilled repair, but they can restrict who is allowed to certify the work. Pale hospitality gives a household honor while consuming stores it may need later.
+
+These tensions give ordinary workers reasons to cooperate, bargain, hide information, refuse unsafe work, or leave. A living society is shaped as much by the people who maintain its water and food as by the people who claim to govern it.
+
 ## Where Cultures Meet
 
 Marrow's peoples are not sealed populations living behind cultural borders. The same roads, markets, ships, tunnels, and military campaigns that move goods also move people. A person can be raised in one household, work in another culture's city, marry into a third community, and still be judged differently in each place. Cultural identity is inherited and learned, but it is also practiced in front of other people.

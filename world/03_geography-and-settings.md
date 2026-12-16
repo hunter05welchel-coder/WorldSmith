@@ -25,7 +25,6 @@ _Entry template:_
 - **Connected entries:** —
 
 ### The Heartlands of Varrow `[CANON]`
-- **Picture:** images/heartlands-varrow.jpg
 - **Location on the map:** South-central Ossland, west of the Spine
 - **Terrain:** Rolling farmland and river valleys along the Vell
 - **Climate:** Temperate, with wet springs and cold winters

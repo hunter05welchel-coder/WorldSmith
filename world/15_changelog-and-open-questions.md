@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | 20, simulation | Expanded the Deed catalogue from 93 to 101 actions with six explicit daily-life and care actions (food preparation, sanitation, tool maintenance, water supply, childcare, route maintenance) and two Mycel-specific actions (network extension and corpse colonization). Added 44 culturally and ecologically grounded Forms examples. Unknown costs, rates, and colonization limits remain unspecified. Updated the readiness audit; the catalogue is still not an executable simulation contract. |
+
 | 2026-12-16 | LIVING-WORLD, simulation | Approved persistent Mind Bibles for every AI-driven character, creature, and thinking entity. Each experiences Marrow as reality and does not know it is simulated. Defined individual godlike self-understanding for the beings, species-specific creature cognition, local knowledge, persistent event-sourced memory, prompt isolation, and deterministic fallback. Full out-of-world specification in simulation/MIND-BIBLES.md; runtime not yet implemented. |
 
 | 2026-12-16 | simulation, tests, 15 | Added isolated Observer primitives for unrestricted stable-ID focus, read-only entity inspection, linked history, and thought planting into any registered target category with explicit event provenance. Added tests across people, animals, plants, relics, beings, objects, and distributed minds. Not loaded by the app; no world time advances. |

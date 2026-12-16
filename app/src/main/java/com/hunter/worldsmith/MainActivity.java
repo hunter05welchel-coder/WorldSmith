@@ -128,8 +128,17 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public String readFile(String name) {
             File f = new File(getFilesDir(), name.replaceAll("[^A-Za-z0-9._-]", "_"));
+            File backup = new File(getFilesDir(), f.getName() + ".bak");
+            if (!f.exists() && backup.exists()) f = backup;
             if (!f.exists()) return "";
-            try (InputStream in = new FileInputStream(f)) { return readAll(in); } catch (Exception e) { return ""; }
+            try (InputStream in = new FileInputStream(f)) { return readAll(in); }
+            catch (Exception e) {
+                if (backup.exists() && !f.equals(backup)) {
+                    try (InputStream in = new FileInputStream(backup)) { return readAll(in); }
+                    catch (Exception ignored) { }
+                }
+                return "";
+            }
         }
 
         @JavascriptInterface public boolean writeFile(String name, String text) {

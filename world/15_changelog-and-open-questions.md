@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-16 | 07, 15 | Expanded the day-to-day operation of the Ironguard, Wardens of the Cold, Blossom Sisters, Lantern College, Tithers' Guild, Relic Brokers, Warm Hand, Fifth Seat, Choir, and Pale Moot. Added grounded institutional routines, resource constraints, internal tensions, and consequences of the current crises. |
 | 2026-12-16 | 04, 13, 15 | Expanded the lived-in operation of Greyhallow, Cinderhaven, Saltmere, Karrow Deep, Lastlight, Vellmouth, Frosthold, and the Coldhouse: work, food, transport, law in practice, household pressures, quarantine, trade, and death care. Added concrete settlement life grounded in existing geography and institutions. |
 | 2026-12-16 | 06, 13 | Expanded all six established cultures with concrete household, work, food, education, kinship, trade, and daily-life details; expanded each government with how authority is exercised in practice and added grounded analysis of debt, wages, engine wealth, and crisis pressures. These are substantive canon additions, not planning templates. |
 | 2026-12-16 | 12, 15 | Added a source-grounded historical continuity ledger linking established events to their lasting political, demographic, economic, institutional, material, and cultural consequences. Added an event-completion standard; unknown outcomes remain explicitly unknown. |

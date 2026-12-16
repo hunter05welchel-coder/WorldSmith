@@ -263,3 +263,10 @@ No new naturalist has been silently inserted into the character register. Where 
 - Seam Moth life cycle and the relationship between its dust and Seamrot.
 - Whether ichor-altered Titans reproduce normally, and whether their offspring inherit any alteration.
 - The long-term condition of bodies used by Pall and the Mycel, keeping the two processes distinct.
+
+
+## Atlas Index
+### Dragon Family Reference `[CANON]`
+- **What it is:** Comparative biological charts for the eleven dragon kinds and the established animals, plants, fungi, and altered life forms.
+- **Source entries:** [[09 > Creatures, Flora, and Fauna]]
+- **Connected entries:** [[09 > Creatures, Flora, and Fauna]], [[22 > Comparative Peoples Chart]], [[24 > Disease and Pathology Atlas]]

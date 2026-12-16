@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | 16 | Regenerated the glossary after adding named settlements and local inhabitants; added the new canon terms with their source-file references. |
+
 | 2026-12-16 | 04, 08, 13, 15 | Added seven named communities beyond the great cities, including fixed villages, a Deepfolk gate-hold, a Pale winter station, and a mobile Hollowborn camp. Added seven local inhabitants with practical roles, bounded knowledge, relationships, health, means, and current pressures. Regional population estimates already include fixed-settlement populations; six fixed settlements received map pins, while the mobile camp remains unpinned. Added their economic dependencies and institutional obligations. |
 
 

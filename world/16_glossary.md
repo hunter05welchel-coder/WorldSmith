@@ -95,7 +95,6 @@
 - **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_
 - **The Dreaming** — realm/concept — Where minds go when bodies sleep; held up by Lull — 02 — _also heard as: —_
 - **The Drowned Bell** — place — Tavern — 04 — _also heard as: —_
-- **Reedwake** — place — Outer boat-cluster and fish-smoking settlement — 04 — _also heard as: —_
 - **The Drownland Storm Season** — region/feature — — — 03 — _also heard as: —_
 - **The Drownlands** — region/feature — Ossland's west coast and the islands off it — 03 — _also heard as: —_
 - **Drowse** — person/being — Leviathan — 08 — _also heard as: —_
@@ -222,6 +221,7 @@
 
 - **Neris Vale** — person/being — Hollowborn route-keeper and keeper of Nine Carts' shared crossing record — 08 — _also heard as: —_
 - **The Nine Carts** — place — Mobile Hollowborn family camp — 04 — _also heard as: —_- **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
+- **Nine Carts** — place — Mobile Hollowborn family camp — 04 — _also heard as: —_
 - **Noll Ferrow** — person/being — Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits — 08 — _also heard as: —_
 - **The North Road** — region/feature — Road — 03 — _also heard as: —_
 
@@ -257,6 +257,7 @@
 
 ## R
 - **Reach** — person/being — Being of distance, space, and separation; holds up space itself — 08 — _also heard as: —_
+- **Reedwake** — place — Outer boat-cluster and fish-smoking settlement — 04 — _also heard as: —_
 - **Relic Brokers of Lastlight** — faction — Trading company — 07 — _also heard as: —_
 - **Relics of the Ancients** — item/material — Ungodly tools and special relics from the gods — 11 — _also heard as: —_
 - **The Rime Freeze** — region/feature — — — 03 — _also heard as: —_
@@ -306,15 +307,15 @@
 - **The Swallowing of Old Varrow** — event/era — The night of 9 Deepcold, 412 AV — 12 — _also heard as: —_
 
 ## T
-- **Tallow** — person/being — Sink Crawler — 08 — _also heard as: —_
 - **Talla Reed** — person/being — Tidekin boatwright and keeper of Reedwake's shared landing — 08 — _also heard as: —_
+- **Tallow** — person/being — Sink Crawler — 08 — _also heard as: —_
 - **Temper** — power/magic/invention — Puts will and energy into objects — enchanted tools and armor, and stores of energy others can draw on… — 10 — _also heard as: —_
 - **Teshka the Unbent** — person/being — Speaker of the nine forge-masters of the Ash Concord and master of the Glassworks, where the stolen Thace… — 08 — _also heard as: —_
 - **Testimony of the Faceless** — term — Spoken testimony, written down by a Fifth Seat cell — 19 — _also heard as: —_
 - **Tether** — power/magic/invention — Links two or more willing people so they share strength, feel each other's pain and emotions, and can… — 10 — _also heard as: Teather_
 - **The Thace Engine** — power/magic/invention — Turns energy stored in tempered stillglass into steady motion — the first engine that runs on magic… — 10 — _also heard as: —_
-- **The Thirteenth Stone** — term — Children's skipping rhyme — 19 — _also heard as: —_
 - **Third Bell** — place — Deepfolk hold and tunnel junction — 04 — _also heard as: —_
+- **The Thirteenth Stone** — term — Children's skipping rhyme — 19 — _also heard as: —_
 - **The Tide Courts** — faction — Elected council of sea clans — 07 — _also heard as: —_
 - **Tide Law** — government — — — 13 — _also heard as: —_
 - **The Tide Wars** — event/era — 902 – 915 AV — 12 — _also heard as: —_

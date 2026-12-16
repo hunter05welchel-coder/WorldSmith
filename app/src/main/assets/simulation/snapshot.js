@@ -12,7 +12,7 @@
   function createSnapshot(input) {
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('snapshot input is required');
     const clock = input.clock;
-    if (!clock || !Number.isSafeInteger(clock.elapsedMs) || typeof clock.fractionalMs !== 'number') {
+    if (!clock || clock.running !== false || !Number.isSafeInteger(clock.elapsedMs) || typeof clock.fractionalMs !== 'number') {
       throw new Error('frozen clock snapshot is required');
     }
     const snapshot = {

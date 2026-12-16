@@ -37,3 +37,8 @@ A feature is not considered complete merely because its design is documented. Tr
 - Exclusions: no world clock integration, no app loading, no device persistence, no autonomous work, no replenishment, no Deed execution, no Frosthold population simulation.
 
 The module is deliberately pure and isolated. A successful unit test does not make the world active. The next step is to implement and test a bounded work/replenishment action, then atomic persistence, before any app integration.
+
+
+## Observer primitives
+
+**Status: implemented and tested in isolation; not active in the app.** The `app/src/main/assets/simulation/observer.js` module can focus any registered entity by stable ID, inspect its actual stored state and linked event history, and plant a thought into any target category. Thought planting creates a journal event with explicit Observer provenance and a target-side record. It does not force the target's later behavior or advance world time. Tests are in `tests/observer.test.js`, included in the simulation test suite. The cosmic entity renderer, app-wide focus controls, full mind-response service, and persistent integration remain future work.

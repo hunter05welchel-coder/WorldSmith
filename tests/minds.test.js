@@ -8,7 +8,7 @@ const mortal = Minds.createMindBible({
   entityId: 'person-frosthold-001',
   cognitionMode: 'mortal',
   sourceRevision: 'canon-main',
-  identity: { name: 'Test Miller', kind: 'person', developerNote: 'hidden' },
+  identity: { name: 'Test Miller', kind: 'person', developerNote: 'hidden', beliefSystem: 'The river remembers.' },
   nature: { source: 'canon-derived', note: 'Human; no invented biography.' },
   personality: { patience: 'unknown' },
   drives: { immediate: ['secure food'] },
@@ -61,6 +61,7 @@ const mortalJson = JSON.stringify(mortalContext);
 ok(!mortalJson.includes('secret global fact') && !mortalJson.includes('hiddenWar'), 'ordinary mind cannot receive global or privileged Observer knowledge');
 ok(!mortalJson.includes('apiKey') && !mortalJson.includes('provider') && !mortalJson.includes('developerNote'), 'provider, credential, and nested implementation metadata never enter context');
 ok(mortalContext.entity.memories[0].content === 'Saw the mill wheel stop.', 'mind receives its own memories');
+ok(mortalContext.entity.identity.beliefSystem === 'The river remembers.', 'in-world belief systems are preserved in context');
 ok(mortalContext.situation.eligibleActions.length === 2, 'mind receives only the eligible action list supplied by the rules engine');
 ok(mortalContext.responseContract.worldStateMutationAllowed === false, 'model context cannot authorize direct world mutation');
 

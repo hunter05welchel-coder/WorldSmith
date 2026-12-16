@@ -3,6 +3,7 @@
 **Purpose:** The record of how the world has grown, and everything still undecided.
 
 ## Changelog
+| 2026-12-16 | 15 | Recorded the approved Leviathan gifting decisions (Cosmology Q39–Q40) alongside the unresolved interface with the existing being-gift rules. Preserved both sources without silently redefining Leviathans, gift withdrawal, recipient costs, or capacity recovery. |
 | 2026-12-16 | 04, 15 | Added regional construction and maintenance practices for Heartland towns and farms, Greyroot villages, Drownland stilt settlements, Ashward work towns, Deepfolk holds, Pale homes and barrows, Hollowborn camps, and Lastlight's temporary structures. Connected materials and building choices to climate, labor, storage, and local hazards. |
 | 2026-12-16 | 14, 15 | Expanded the current rumor network with ten region-specific claims, their routes of transmission, and what is actually known. Distinguished false explanations, partial truths, secret facts, and unresolved predictions without advancing any active event. |
 | 2026-12-16 | 19, 15 | Added six everyday in-world records: a Varric apprenticeship account, Tidekin boat-share ledger, Deepfolk first oath, Pale guest-hearth record, Ashkin forge inspection, and Hollowborn route recitation. These documents show how customs operate in ordinary decisions without presenting one local practice as universal law. |

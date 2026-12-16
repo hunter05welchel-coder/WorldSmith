@@ -160,6 +160,82 @@
 - **What it gets wrong or hides:** Half right. The beings hold up the physics every spell runs on — but a spell isn't a prayer, and no being answers it. Heave was made by Surge and the Vigil by Hush, neither known to mortals. That handwritten question is how Ember scholars end up in the Fifth Seat.
 - **Connected entries:** [[10 > Magic]], [[07 > The Fifth Seat]], [[08 > Surge]], [[08 > Hush]], [[19 > On the Cost of Things]]
 
+## Working Records and Public Notices
+
+### Notice of the Vell Quarantine [CANON]
+- **Type:** Public river notice
+- **Written by:** The office of Lord Marshal Garrick Hale [[08 > Garrick Hale]], issued through the Ironguard
+- **Written for:** River crews, ferry keepers, merchants, and settlements along the Vell
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** Posted at watched crossings and copied into the Vell camp registers
+- **Text:** By order of the Lord Marshal, no vessel shall pass a watched crossing without declaring its crew, cargo, last landing, and intended port. Any vessel carrying a person with grey skin, grey froth, or the drowning cough shall be held apart from the living traffic. No crew shall transfer cargo between vessels while under inspection. No dead body shall be carried upriver without a Warden's seal.
+  
+  A captain who conceals a sick passenger or alters a manifest shall lose the vessel and answer to the Ironguard. A settlement that refuses inspection shall receive no river escort until it submits.
+  
+  The fever is carried by the dead and by foul cargo. Keep the river clean. Keep the crossings watched.
+- **What it gets wrong or hides:** The notice treats the dead and visible sick as the principal danger. Greywater Fever is transmitted through standing water. The notice does not mention the illegal night landings below the line, which the Lord Marshal does not know are occurring. Its orders are sincere but cannot stop a disease whose actual route is not understood.
+- **Connected entries:** [[08 > Garrick Hale]], [[08 > Edric Pike]], [[09 > Greywater Fever]], [[14 > The Greywater Fever]]
+
+### Vellmouth Harbor Dues: Night Ledger [CANON]
+- **Type:** Private harbor accounting record
+- **Written by:** A clerk in the office of Edric Pike, royal reeve of Vellmouth [[08 > Edric Pike]]
+- **Written for:** Edric Pike alone
+- **Date:** 8–9 Longdark, 1312 AV
+- **Where it's kept:** A false-bottom drawer in the reeve's office, Vellmouth [[04 > Vellmouth]]
+- **Text:** Night tide, lower landing. Two barges entered without the north seal. Fees received in coin. One portion to the landing hands, one to the watch, one retained by the office.
+  
+  Second night: one barge, shallow draft, no declared passengers. The watch asked why the manifest carried no names. Paid the difference and entered the cargo as salt fish.
+  
+  Third night: no landing. Tide too low and the lower path watched by a Warden patrol. Hold the next payment until the route is clear.
+  
+  Balance held: 1,800 crowns. No further entry under the river account.
+- **What it gets wrong or hides:** The ledger calls the cargo salt fish, but the night barges are part of the route by which fever and bodies pass the Ironguard line. Pike records payments but not the full chain of recipients. He believes the entries protect Vellmouth's trade and his own future. He does not know the barges are helping the fever spread.
+- **Connected entries:** [[08 > Edric Pike]], [[08 > Garrick Hale]], [[14 > The Greywater Fever]], [[14 > The Vell line and the fever's passage]]
+
+### Rimegate: Winter Stores and Strength [CANON]
+- **Type:** Garrison supply return
+- **Written by:** Captain Ilse Harrow [[08 > Ilse Harrow]]
+- **Written for:** Lord Marshal Garrick Hale and the Rimegate command archive
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** Rimegate signal tower [[04 > Rimegate]]
+- **Text:** Present strength: three hundred fit for the wall. Required strength: six hundred.
+  
+  The Ice Gate is expected to close within days. No message has arrived from the Pale since Ashfall. The first snow has settled on the north road. Stores remain sufficient for the present garrison if no additional force is quartered here and no prolonged siege begins.
+  
+  Request remains: return the companies sent to the Vell when the river line can spare them. Until then, the gate will be held with the strength available.
+  
+  I will not request a second time before the gate closes.
+- **What it gets wrong or hides:** Harrow's return is accurate as a garrison report, but it cannot account for Orm Blackwater's planned raids or the old goat path that remains open after the Ice Gate shuts. Her anger at Garrick is partly personal: she believes he has taken the men she needs, but she does not know the full pressure on the Vell.
+- **Connected entries:** [[08 > Ilse Harrow]], [[08 > Orm Blackwater]], [[08 > Garrick Hale]], [[14 > Frosthold before the Ice Gate closes]]
+
+### The Glassworks: Yoke Issue Register [CANON]
+- **Type:** Restricted materials register
+- **Written by:** A storekeeper of the Ash Concord's Glassworks, under the authority of Teshka the Unbent [[08 > Teshka the Unbent]]
+- **Written for:** The forge-masters' stores office
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** The sealed stores room at the Glassworks, Cinderhaven [[04 > Cinderhaven]]
+- **Text:** All issues of yoke are to be entered by dose, recipient, beast, and witnessing handler. No foreman may authorize a replacement dose without the mark of a forge-master. No beast is to be presented as available for service until its bond has been tested under load.
+  
+  The present reserve is not to be discussed outside the stores office. Requests for new bonds are to be deferred. Existing bonds are not to be disturbed.
+  
+  The storekeeper is not to estimate the next bloom. The date is already known. The supply between now and then is the matter under review.
+- **What it gets wrong or hides:** The register deliberately avoids stating the reserve quantity. Ama the Quiet Hand knows it is about a season's worth at the current rate of purchase. The next bloom is due in 1351 AV, not soon enough to relieve the present shortage. The order hides the scale of the problem from most of the Concord, including people whose military plans depend on yoke.
+- **Connected entries:** [[08 > Teshka the Unbent]], [[08 > Ama the Quiet Hand]], [[11 > The Yokebloom]], [[14 > The Engine Race]]
+
+### Broker Row: Notice to New Diggers [CANON]
+- **Type:** Commercial safety notice
+- **Written by:** The board of the Relic Brokers of Lastlight, issued under Dace Mallory's authority [[08 > Dace Mallory]]
+- **Written for:** Newly arrived diggers and independent salvage crews
+- **Date:** 6 Longdark, 1312 AV
+- **Where it's kept:** Posted at the lifts and hiring boards on Broker Row, Lastlight [[04 > Lastlight]]
+- **Text:** No leaving is to be carried against bare skin. No unknown crystal is to be slept beside. A finder that hums is not proof of a relic. A clock that loses time is not proof that the ground is safe. All finds are to be wrapped, marked, and brought to a licensed broker for assessment.
+  
+  Crews entering the fifth shelf must carry rope, water, a second light, and a guide who knows the route. No crew is to cut into a marked Deepfolk wall. No member is to enter a Mirage-marked tunnel without written authority from the board.
+  
+  The board accepts no liability for sickness, collapse, loss of time, or the conduct of independent crews.
+- **What it gets wrong or hides:** The notice is sensible about exposure and basic equipment, but the board's own crews are violating its restrictions. Dace's hidden fourth-shelf tunnel runs under a Mirage toward Sunken Varrow's palace. The notice protects the board from liability more effectively than it protects diggers from the board's private operations.
+- **Connected entries:** [[08 > Dace Mallory]], [[08 > Sable Wren]], [[08 > Old Brann]], [[11 > Leavings]], [[09 > Seamrot]], [[14 > The Lastlight Relic Rush]]
+
 ## Scripture, Songs, and Rhymes
 
 ### From the Book of Four Debts `[CANON]`

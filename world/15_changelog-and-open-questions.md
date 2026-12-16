@@ -83,7 +83,13 @@ _Newest first. One line per update._
 _Gaps Claude has flagged. Answered questions move to the bottom with the answer._
 | # | Question | Related file / entry | Status |
 |---|----------|----------------------|--------|
-| Q26 | Where are the other seven leviathans right now? Ten are placed; Shiver, Gulf, Mute, and Fathom live in the deep, Lode in the rock, Peer is never seen, and Flicker is never the same shape twice. | 14 > Where the Leviathans Are | Open — the deep ones wait for an underwater view; Peer and Flicker need their own way of being shown |
+| Q26 | How should the seven unplaced leviathans be represented in the map and world view? Their broad whereabouts are known: Shiver, Gulf, Mute, and Fathom in the deep; Lode in the rock; Peer is never seen; Flicker is never the same shape twice. | 14 > Where the Leviathans Are | Open — representation and exact placements remain to be completed |
+| Q27 | Can Leviathans grant magic to mortals, and if so is this a separate form of gift from a being's gift? Existing canon says only the beings grant magical gifts and those gifts are free to the recipient; later approved development decisions give Leviathans a costly, capacity-limited gifting ability. | 08 > Named Beasts; 10 > Magic from the Ancients | Open — preserve both records until their relationship is explicitly reconciled |
+| Q28 | Does the Measure of Magic balance energy, momentum, and entropy for every power? In particular, reconcile Heave's recoil and long toll, Tether's zero-energy bond, the numerical spell costs, and the rule that every mortal spell feeds Vail. | 10 > The Measure of Magic | Open — numerical rules exist; a complete conservation and accounting audit is still needed |
+| Q29 | What exact physical quantities support Marrow's 140,000 km diameter and slightly stronger-than-Earth surface gravity, and how does Reach hold the planet apart? | 02 > The Size of Marrow | Open — preserve the established size and gravity; calculate mass, density, and structural implications without changing canon |
+| Q30 | What are the full mechanics and lifecycle of the Seams: whether they move, open, grow, weaken, branch, or change their ichor flow, and how they interact with geology and living things? | 03 > The Seams; 02 > Ichor | Open — the existing entry defines invisible ichor lines and crossings, but not their complete behavior |
+| Q31 | What is the precise mechanism by which Reach stretches every sea around the known lands and helps hold Marrow apart? How do the endless seas relate to the planet's physical surface, navigation, currents, and map geometry? | 02 > The Size of Marrow; 03 > The Western Deep; 08 > Reach | Open — preserve the endless-sea effect and planetary support; underlying mechanism remains undefined |
+| Q32 | Which biological measurements remain to be confirmed by in-world research, including lineage-specific anatomy, creature growth and reproduction, Mycel network formation, and population sustainability? | 22 > Biological Atlas; 23 > Creature and Flora Biological Atlas | Open — reference estimates are now recorded; field measurements and researcher records remain to be developed |
 
 ## Contradictions Flagged
 _Places where new info conflicts with existing canon. Hunter decides._
@@ -125,6 +131,13 @@ _Anything replaced or removed, kept for history._
 - 2026-12-14 — **Power names**: Deathcraft, Painbinding, Bloomcraft, Heartbond, Veilcraft, Forgecraft, Fatecraft, Rotcraft, Forcecraft, the Stillness. Replaced by Pall, Tithe, Quicken, Tether, Mirage, Temper, Hazard, Wither, Heave, Vigil (Hunter didn't like the old names). [[10 > The Ten Powers]]
 - 2026-12-14 — **The two families of beings** (Matter and Experience) — cut by Hunter before it became canon.
 - 2026-12-13 — **The Creation used nuclear fission.** Replaced by fusion. [[02 > The Creation (fission version)]]
+
+
+
+## Review Guardrails
+- 2026-12-16 — **The Quiet is one-way.** Every mortal soul passes into the Quiet when the body dies; nothing comes back. Pall moves bodies but never returns souls. Broad later development answers about possible afterlife destinations, resurrection, or reincarnation do not override this established rule.
+- 2026-12-16 — **Human lineages remain one species.** Humans, Hollowborn, Deepfolk, Tidekin, and Ashkin are populations or lineages of the human species and can have children together. The Mycel is a distinct fungal species.
+- 2026-12-16 — **Biological atlases are supplements.** Files 22–24 expand the existing records in 05 and 09. They do not replace established species, populations, or supernatural rules.
 
 ## Answered Questions
 - Q24 Do the beings know the Observer is real — they know there was once an Observer, but last knew of it trillions of years ago; to them it's almost an urban legend (Hunter, 2026-12-15).

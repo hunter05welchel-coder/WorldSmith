@@ -42,6 +42,7 @@
 - **Being** — concept — the in-world word for the gods Hunter calls the Ancients — 08 — _also heard as: —_
 - **Bertram Aske** — person/being — Lord Chancellor of Varrow and head of the royal council, 74. If the crown has no living child, the… — 08 — _also heard as: —_
 - **The Black Tongue** — item/material — Relic — a living liquid — 11 — _also heard as: —_
+- **Blackstep** — place — Ore-working and forge town — 04 — _also heard as: —_
 - **Blight** — person/being — Being of sickness and small life; holds up the tiny living things — germs, molds, and rot — that break the… — 08 — _also heard as: —_
 - **Blindfish** — creature/plant — Cave fish — wild — 09 — _also heard as: —_
 - **Bloodbirch** — creature/plant — Plant — a birch tree; wild, and planted around the woodcutters' villages for its sap — 09 — _also heard as: —_
@@ -78,6 +79,7 @@
 - **Dace Mallory** — person/being — Chair of the Relic Brokers' board, and the only founding member still alive  — 08 — _also heard as: —_
 - **Dark Drakes** — creature/plant — Dragon — a blind cave dragon (our stories' cave wyrms, but it hunts by sound). Wild; can't be domesticated… — 09 — _also heard as: —_
 - **The Debt Roll** — power/magic/invention — Makes one unlikely thing happen right now — a missed shot, a held rope — 10 — _also heard as: —_
+- **Dera Stonewake** — person/being — Deepfolk lift-keeper and witness to gate agreements at Third Bell — 08 — _also heard as: —_
 - **The Deep Clans** — faction — Underground clan alliance — 07 — _also heard as: —_
 - **The Deep Roads** — region/feature — Tunnel network — 03 — _also heard as: —_
 - **Deepfolk** — people — Human lineage adapted to life underground — 05 — _also heard as: —_
@@ -93,6 +95,7 @@
 - **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_
 - **The Dreaming** — realm/concept — Where minds go when bodies sleep; held up by Lull — 02 — _also heard as: —_
 - **The Drowned Bell** — place — Tavern — 04 — _also heard as: —_
+- **Reedwake** — place — Outer boat-cluster and fish-smoking settlement — 04 — _also heard as: —_
 - **The Drownland Storm Season** — region/feature — — — 03 — _also heard as: —_
 - **The Drownlands** — region/feature — Ossland's west coast and the islands off it — 03 — _also heard as: —_
 - **Drowse** — person/being — Leviathan — 08 — _also heard as: —_
@@ -136,7 +139,8 @@
 - **The Gullet** — region/feature — Ocean trench — 03 — _also heard as: —_
 
 ## H
-- **Haven** — person/being — Leviathan — 08 — _also heard as: —_
+
+- **Hadrik Sorn** — person/being — Ashkin ore inspector at Blackstep — 08 — _also heard as: —_- **Haven** — person/being — Leviathan — 08 — _also heard as: —_
 - **Hazard** — power/magic/invention — Tilts chance: makes an arrow miss, a rope hold, a fever break — 10 — _also heard as: —_
 - **The Heartlands of Varrow** — region/feature — South-central Ossland, west of the Spine — 03 — _also heard as: —_
 - **The Heartstone Key** — item/material — Relic — a key — 11 — _also heard as: —_
@@ -169,6 +173,7 @@
 - **Ilse Harrow** — person/being — This winter's captain at Rimegate, 34, holding the gate with half a garrison — 08 — _also heard as: —_
 - **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
 - **Ione Varga** — person/being — A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember… — 08 — _also heard as: —_
+- **Iven Moss** — person/being — Human path-keeper and timber tallyman at Mossbridge — 08 — _also heard as: —_
 - **The Ironguard** — faction — Royal army — 07 — _also heard as: —_
 
 ## K
@@ -201,18 +206,22 @@
 - **Magic from the Ancients** — power/magic/invention — Magic granted to a mortal by a being — 10 — _also heard as: —_
 - **Mags Tolle** — person/being — Owner of the Drowned Bell tavern — 08 — _also heard as: —_
 - **The Making** — event/era — The Creation — 12 — _also heard as: —_
+- **Mara Venn** — person/being — Human miller and keeper of Millcross's public grain measure — 08 — _also heard as: —_
 - **Marrow** — realm/concept — The physical world — 02 — _also heard as: Mirror_
 - **Maw** — person/being — Being of weight, falling, and hunger; holds up gravity — the pull of every piece of matter on every other — 08 — _also heard as: —_
 - **Merci** — person/being — Being of forgiveness, love, and hope — 08 — _also heard as: Mercy_
 - **Mirage** — power/magic/invention — Works on perception: illusions, turning unseen, false sounds and feelings — and seeing through other… — 10 — _also heard as: —_
 - **Mirewyrms** — creature/plant — Dragon — a two-legged swamp serpent (our stories' lindworm, but it lives like a crocodile). Wild; can't be… — 09 — _also heard as: —_
 - **Mirren Cole** — person/being — The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk… — 08 — _also heard as: —_
+- **Mossbridge** — place — Forest-edge village and timber station — 04 — _also heard as: —_
 - **Mother Cindral** — person/being — Leader of the Warm Hand — 08 — _also heard as: —_
 - **Mute** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
 
 ## N
-- **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
+
+- **Neris Vale** — person/being — Hollowborn route-keeper and keeper of Nine Carts' shared crossing record — 08 — _also heard as: —_
+- **The Nine Carts** — place — Mobile Hollowborn family camp — 04 — _also heard as: —_- **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
 - **Noll Ferrow** — person/being — Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits — 08 — _also heard as: —_
 - **The North Road** — region/feature — Road — 03 — _also heard as: —_
 
@@ -257,6 +266,7 @@
 - **Rimewhales** — creature/plant — Whale — wild; can't be tamed or ridden — 09 — _also heard as: —_
 - **Rowan Lamplighter** — person/being — A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern… — 08 — _also heard as: —_
 - **Ruk the Hollow-Eyed** — person/being — A forge-master of the Ash Concord, 51, and the loudest voice for war with Varrow — 08 — _also heard as: —_
+- **Runa Kett** — person/being — Pale station keeper responsible for Whale's Rest and its winter shelters — 08 — _also heard as: —_
 - **Rush** — person/being — Leviathan — 08 — _also heard as: —_
 
 ## S
@@ -297,12 +307,14 @@
 
 ## T
 - **Tallow** — person/being — Sink Crawler — 08 — _also heard as: —_
+- **Talla Reed** — person/being — Tidekin boatwright and keeper of Reedwake's shared landing — 08 — _also heard as: —_
 - **Temper** — power/magic/invention — Puts will and energy into objects — enchanted tools and armor, and stores of energy others can draw on… — 10 — _also heard as: —_
 - **Teshka the Unbent** — person/being — Speaker of the nine forge-masters of the Ash Concord and master of the Glassworks, where the stolen Thace… — 08 — _also heard as: —_
 - **Testimony of the Faceless** — term — Spoken testimony, written down by a Fifth Seat cell — 19 — _also heard as: —_
 - **Tether** — power/magic/invention — Links two or more willing people so they share strength, feel each other's pain and emotions, and can… — 10 — _also heard as: Teather_
 - **The Thace Engine** — power/magic/invention — Turns energy stored in tempered stillglass into steady motion — the first engine that runs on magic… — 10 — _also heard as: —_
 - **The Thirteenth Stone** — term — Children's skipping rhyme — 19 — _also heard as: —_
+- **Third Bell** — place — Deepfolk hold and tunnel junction — 04 — _also heard as: —_
 - **The Tide Courts** — faction — Elected council of sea clans — 07 — _also heard as: —_
 - **Tide Law** — government — — — 13 — _also heard as: —_
 - **The Tide Wars** — event/era — 902 – 915 AV — 12 — _also heard as: —_
@@ -344,6 +356,7 @@
 - **The Warm Hand Rising** — situation — The Warm Hand is raising fever victims as husks faster than the Wardens can stop them — 14 — _also heard as: —_
 - **Warm Raising** — power/magic/invention — Raises a freshly dead body as a husk that obeys simple commands — 10 — _also heard as: —_
 - **The Weeping Grove** — place — Sacred grove — 04 — _also heard as: —_
+- **Whale's Rest** — place — Pale coastal station and winter shelter — 04 — _also heard as: —_
 - **The Western Deep** — region/feature — Ocean — 03 — _also heard as: —_
 - **What a Body Can Pay** — power/magic/invention — — — 10 — _also heard as: —_
 - **What Common Casts Cost** — power/magic/invention — — — 10 — _also heard as: —_

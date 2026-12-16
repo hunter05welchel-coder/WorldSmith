@@ -137,62 +137,18 @@ _In-world, no one says "the Ancients"; people simply worship the beings by name.
 - **Heresies and rivals:** The Warm Hand, who call it a waste
 - **Real effect on the world (if any):** It makes Pall almost impossible in the cities.
 
-## Language Entry Template
-### [Language Name] `[status]`
-- **Speakers:** —
-- **Written form / script:** —
-- **Sound and feel:** —
-- **Sample words and phrases:** —
-- **Naming conventions:** —
-- **Related languages:** —
-- **Grammar and dictionary:** —
-
 ## Languages
 
-### Varric `[CANON]`
-- **Speakers:** Most of Ossland; the common trade tongue everywhere
-- **Written form / script:** A simple alphabet of 26 letters, printed in broadsheets
-- **Sound and feel:** Plain and blunt, like English — and shown as English [[21 > Reading This File]]
-- **Sample words and phrases:** "Stand well" (hello) · "cool your dead" (be careful) · "warm" (necromancer)
-- **Naming conventions:** Given name plus family or trade name — Hesper Coldwell, Tomas Reed
-- **Related languages:** Pale-speech is an old dialect of it
-- **Grammar and dictionary:** None needed — it is shown as English [[21 > Reading This File]]
+Language identity, sound systems, scripts, grammar, dictionaries, translation rules, and sample dialogue are maintained in the dedicated [[21 > Languages]] reference. This section records only the cultural relationship between language and daily life; it is not a second dictionary.
 
-### Tidespeak `[CANON]`
-- **Speakers:** The Tidekin
-- **Written form / script:** Knotted cords, read by touch; Varric letters for trade
-- **Sound and feel:** Soft and flowing, full of long vowels that carry over water
-- **Sample words and phrases:** "imara" (high water) · "sal" (salt) · "na Toa" (the Pull, the drowning current) · "Imarē!" (hello — "high water!") · "Umarē!" (goodbye — "low water")
-- **Naming conventions:** A given name plus a sea-word for the family — Imara Salt
-- **Related languages:** None
-- **Grammar and dictionary:** Native name Lomara, "water-speech" [[21 > Tidespeak Grammar]], [[21 > Tidespeak Dictionary]]
-
-### Ashtongue `[CANON]`
-- **Speakers:** The Ashkin
-- **Written form / script:** Angular marks burned into wood or skin
-- **Sound and feel:** Hard and clipped, with many stops
-- **Sample words and phrases:** "kret" (fire) · "orr" (iron) · "Darkreto!" (hello — "burn bright!")
-- **Naming conventions:** One name, plus a scar-name earned in adulthood — Oriel the Burned
-- **Related languages:** None
-- **Grammar and dictionary:** Native name Ushdak, "ash-tongue" [[21 > Ashtongue Grammar]], [[21 > Ashtongue Dictionary]]
-
-### Deepcant `[CANON]`
-- **Speakers:** The Deepfolk
-- **Written form / script:** Raised dots carved into stone, read by fingertip
-- **Sound and feel:** Low hums and clicks that carry through tunnels; mostly spoken in near-darkness
-- **Sample words and phrases:** "bra nn" (old stone — Brann) · "ǃǃ", a double click, means "danger" · "mmǃa" (hello)
-- **Naming conventions:** One name, usually a stone or tunnel word
-- **Related languages:** Borrowed many words from Varric
-- **Grammar and dictionary:** Native name Nǀumbra, "stone-speech" [[21 > Deepcant Grammar]], [[21 > Deepcant Dictionary]]
-
-### Spore-speech `[CANON]`
-- **Speakers:** The Mycel
-- **Written form / script:** None
-- **Sound and feel:** Rustling, puffing spores, or a dead mouth working slowly
-- **Sample words and phrases:** Untranslated by any mortal
-- **Naming conventions:** Networks are named by the places they grow — the Greyroot Choir
-- **Related languages:** None
-- **Grammar and dictionary:** No native name. What it says is recorded for Hunter, not known in the world [[21 > Spore-speech Grammar]], [[21 > Spore-speech Dictionary]]
+- **Varric:** Common trade tongue across Ossland; shown as English in the app.
+- **Tidespeak (Lomara):** Tidekin language, shaped by water travel, shared labor, and oral navigation.
+- **Ashtongue (Ushdak):** Ashkin language, with formal distinctions tied to rank, craft, and the quality of completed work.
+- **Deepcant (Nǀumbra):** Deepfolk language, adapted to low light, touch-readable writing, and communication through stone.
+- **Pale-speech:** An old dialect of Varric spoken in the Pale.
+- **Hollowborn:** Speak Varric; family and road vocabulary varies between wandering groups.
+- **Spore-speech:** Mycel communication; its grammar and dictionary are documented separately and are not ordinary mortal speech.
+- **Connected entries:** [[21 > Reading This File]], [[21 > Tidespeak Grammar]], [[21 > Ashtongue Grammar]], [[21 > Deepcant Grammar]], [[21 > Spore-speech Grammar]]
 
 ## Common Sayings, Proverbs, and Curses
 - "Every spell leaves a husk." — magic always costs something.

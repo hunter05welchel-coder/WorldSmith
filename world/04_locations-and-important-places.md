@@ -498,6 +498,74 @@ Every small settlement depends on places it may never see. A Heartland village n
 
 This dependence is not a weakness that can be removed by making every settlement self-sufficient. It is the basis of exchange, specialization, obligation, and political leverage. It also means that a broken bridge, closed pass, failed harvest, quarantined harbor, or withheld contract can change life far from the place where the trouble began.
 
+## Building, Repairing, and Living in Marrow's Settlements
+
+Architecture in Marrow is shaped by weather, materials, labor, and the kind of danger a household expects. A house is not only a shelter. It is a store of food, a workshop, a place to keep tools dry, a defense against local hazards, and a claim that a family expects to remain in one place. The differences between regions are visible in foundations, roofs, doors, heat, and the work required to keep a building usable.
+
+### Heartland stone, timber, and brick
+
+In the Heartlands, permanent buildings commonly use local stone for foundations and lower walls, timber for floors and roof frames, and brick where kilns and workshops can supply it. Slate roofs are common in towns and wealthier villages. Farm buildings are more practical: barns, byres, granaries, sheds, and covered yards are arranged around the work of the holding rather than around a formal street plan.
+
+A town house often grows by alteration. A family adds a room above a shop, closes an old passage, divides a larger room for lodgers, or turns a yard into a workshop. Older north-bank Greyhallow buildings have been rebuilt around narrow lanes and steep stairs, while the south bank's newer streets allow larger foundry buildings and straighter freight movement. The difference is not merely architectural fashion; it reflects the city's growth on two different kinds of ground.
+
+Smoke and damp are constant maintenance problems. Chimneys need clearing, roof slate must be replaced after storms, and timber exposed to river moisture needs regular repair. Foundry districts must also manage soot, sparks, and vibration. A building beside an engine works may be structurally sound and still be a poor place to dry laundry or store flour.
+
+### Greyroot timber and the problem of rot
+
+Greyroot villages use timber more heavily, especially near the southern forest edge. Houses are built to be repaired with local material, but the wet climate makes untreated wood short-lived. Roofs need good runoff, lower timbers must be inspected for rot, and stores are kept raised or well ventilated where damp ground threatens grain and tools.
+
+Bloodbirch is valuable, but it is not the only wood used in construction. Its sap and tempering qualities make it desirable for specialized work, while ordinary timber remains necessary for framing, fencing, carts, and fuel. A village that uses bloodbirch for every repair would be spending a valuable resource on jobs that other woods can perform.
+
+The forest changes the building site over time. Roots lift paths and foundations; moss and fungus take hold in neglected corners; deadwood can be useful fuel but may also be part of the Mycel's living network. Clearing a building plot is therefore not a one-time act. Residents must keep drainage open and watch the edges where forest growth returns.
+
+### Drownland stilt houses and replaceable parts
+
+Tidekin houses stand on tarred timber piles above tidal ground. Their construction assumes that water will pass beneath the home and sometimes rise into its lower spaces. Rope bridges and plank walks connect clusters, while boats remain tied beneath the houses. Tar protects wood from ordinary wetting, but every joint, pile, and mooring still needs inspection after storms and exceptional tides.
+
+A stilt house is built in layers of permanence. The main living floor is kept above ordinary high water; lower platforms may be used for boat gear, nets, or work that can be moved quickly. Walkways are repaired plank by plank, and a damaged section can isolate a household even when the house itself remains standing. When the Widow's Tides rise, families secure boats, lift vulnerable stores, and accept that some lower rooms may be lost.
+
+The best-built house is not necessarily the largest. A well-maintained mooring, a roof that sheds storm rain, a dry food loft, and a walkway that can be repaired with shared labor may matter more than ornament. Shells and pearls at a doorway display family identity and prosperity, but they do not keep a piling from splitting.
+
+### Ashward black stone and vent-built interiors
+
+Ashkin buildings use volcanic stone where it is available. In Cinderhaven, homes and workshops are cut into or built against the slope, and heat channels carry vent warmth beneath streets and floors. Obsidian is used as a visible finish around important doorways. Flat roofs are practical under the local building pattern, but they must be cleared of accumulated ash and checked for damage after heavy rain.
+
+The interior of an Ashkin home is organized around heat and clean air. Sleeping spaces are kept away from the hottest work areas, water is covered against ash, and tools are stored where fumes will not corrode them. A forge household separates the work that needs intense heat from the rooms where children and older relatives sleep. The house may be warm without a large hearth, but it is not free of danger: vent channels can leak, ash can enter through shutters, and concentrated fumes remain harmful even to Ashkin.
+
+Smaller Ashward work towns build around their local resource. A sulfur settlement needs covered stores and safe handling areas; a harbor needs dry rope and sheltered repair space; a forge needs room for ore, fuel, inspection, and finished stock. Black stone gives the region a shared appearance, but the shape of each building follows the work taking place inside it.
+
+### Deepfolk carved homes and shared infrastructure
+
+Deepfolk homes are rooms cut back from the ring streets and chambers of the underground settlements. Stone is both structure and interior surface. Raised-dot carvings along walls preserve information through touch, and a household may add marks that identify a room, a family, or an obligation. Oil lamps provide local light, while larger shafts and forge levels create the broader glow that helps residents orient themselves.
+
+The most important building work is often invisible. Ventilation passages, water channels, lift shafts, drainage, and tunnel supports keep a settlement alive. A family may decorate its doorway, but it cannot safely ignore a crack in the ceiling or a change in the air. Repair crews are respected because a failure can affect several rings at once.
+
+Sound also shapes construction. The Oath Hall is carved so a whisper carries to every seat, while ordinary homes need enough separation to preserve privacy. A tunnel that carries sound clearly can help warn of danger, but it can also expose a private conversation. Deepfolk builders understand that a chamber's acoustic behavior is part of how it functions.
+
+### Pale turf houses and whalebone halls
+
+Pale homes are sunk partly into the ground, using turf and stone to shelter against wind and retain warmth. Entrances are kept low, and sleeping areas are arranged close enough to share heat. Whalebone halls provide larger communal spaces, their arches visible above the snow when smaller buildings disappear beneath drifts. Snow walls outside Frosthold add another barrier against winter wind.
+
+A household's architecture is inseparable from its stores. Dry food, fuel, hides, and tools must be protected from damp and scavengers. Roofs and entrances are checked after whiteouts, and snow is cleared before it becomes heavy enough to damage a structure. A house that is warm but cannot store food safely is not a good winter home.
+
+The Ice Barrows are built from packed ice and stone beyond Frosthold's north wall. They are not ordinary burial mounds. Their construction preserves the dead chiefs in the cold, and the barrows are maintained as part of the visible memory of Pale authority.
+
+### Hollowborn portable shelter
+
+Hollowborn camps are built to move. Tents, carts, coverings, and cooking gear are arranged so that a family can pack without leaving essential tools behind. The camp is placed where the ground is judged safe, away from Seam crossings and the Hot Wells. Water, shade, and a route out matter more than a permanent wall.
+
+A family's carts are both transport and storage. They hold maps, food, tools, clothing, and the possessions that cannot be replaced on the road. A damaged wheel or broken axle can be more dangerous than a torn tent because it can prevent the whole family from moving before conditions change. Repairs are therefore done with whatever can be traded for or salvaged, and the family keeps shared knowledge of how to maintain its equipment.
+
+The tents are not evidence that Hollowborn cannot build. They are evidence that a fixed house can become a trap when a family is unwelcome, when the Seams shift, or when the next safe water source lies beyond the current camp.
+
+### Lastlight's temporary architecture
+
+Lastlight's shacks and halls are built quickly from timber, canvas, rope, and whatever can be hauled to the rim. The Lift Yards require heavy timber frames, secure anchors, ropes, cages, and space for crews to work without crowding the edge. Broker halls use stronger doors and guarded stores because the value of a find can make a simple building a target.
+
+Most residents cannot afford permanent foundations. Their homes are repaired after every hard rain, moved when the mud becomes too deep, and rebuilt when a new lift or work yard changes the flow of people. Lanterns along the rim provide the settlement's night identity, but they also mark a dangerous edge in fog and poor weather. A light can guide a returning crew and still fail to reveal a sudden collapse.
+
+The settlement's architecture is therefore temporary in material but not in consequence. A rope lift that fails can kill a crew; a broker strongroom can decide who gets paid; a tavern can become the only place where a missing person's last route is remembered. Lastlight's most important structures are the ones that control access, information, and survival.
+
 ## Other Important Places
 - The Cold Market in Greyhallow, where families bring their dead to be cooled before burial (part of [[04 > Greyhallow]]).
 - The Lift Yards of Lastlight, where hunters are lowered into the Sink (part of [[04 > Lastlight]]).

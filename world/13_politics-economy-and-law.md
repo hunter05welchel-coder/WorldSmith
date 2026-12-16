@@ -245,6 +245,78 @@ The current crises expose these differences. The Cold Law is clear but its publi
 
 These are not signs that the laws are meaningless. They are the pressures through which people test them, bend them, and sometimes defend them at real cost.
 
+## Status, Work, and the Chances of Moving Up
+
+A social class is not the same thing in every realm. Varrow's nobles inherit land and titles; the Ash Concord's forge-masters hold office through guild selection; Tidekin standing rests heavily on clan obligations and boats; Pale authority is rooted in the hearth and the clan; Deepfolk status depends on lineage, oath, and responsibility for shared infrastructure. A person who is powerful in one system may be an outsider in another.
+
+### Varrow: inherited position and purchased opportunity
+
+A Varric person's prospects are shaped by land, debt, guild permission, and proximity to the crown. A noble family may own the ground on which several villages depend, while a tenant household works it under obligations that survive a poor harvest. A guild master controls access to a recognized trade. A wealthy merchant can buy influence without acquiring a title, and House Kessel demonstrates how credit can rival inherited authority.
+
+The Engine Age has created a new route upward for skilled workers, but it is narrow. An engine fitter may earn more than an ordinary laborer, yet the tools, training, and stillglass needed to become independent remain expensive. A worker who learns a scarce skill can improve a household's position; a worker displaced by machinery may find that the new wealth is concentrated in the hands of the person who owns the engine.
+
+Mage status is similarly double-edged. A licensed mage is respected because their training is rare and their work useful. The Draw can also shorten their life, and the license places their practice under royal oversight. A family may hope that a child passes the mage's test while fearing the cost of the path that follows.
+
+### The Ashward: reputation earned in the workshop
+
+Ashkin standing is measured through craft, guild membership, burn-scar rank, and the ability to keep a forge productive. A worker can rise through skill, but the guild decides which marks and qualifications it recognizes. A person with exceptional ability but no recognized standing may be hired for labor while being denied authority over a finished piece.
+
+A forge-master's household can be wealthy and influential, but its position depends on fuel, ore, workers, contracts, and quality. A failed batch or a public defect can damage a reputation built over decades. The system rewards skill and accountability, yet it also gives established masters control over entry and advancement. An apprentice's future depends on both what they can do and who is willing to certify it.
+
+### The Drownlands: standing measured through obligation
+
+Tidekin status is distributed through boat clans rather than arranged as a simple ladder of wealth. A family with several seaworthy boats and reliable crews has influence, but a boat that refuses aid to another in distress can lose standing quickly. A person without a boat may still be valued as a pilot, net-maker, salt worker, healer, or keeper of channels.
+
+The annual change of Tide-Queen or Tide-King resets certain inter-clan debts, but it does not erase reputation. A clan that repeatedly takes more than its share or fails to help in a storm carries that memory into the next election. The fever has made this system harsher because boats and catches cannot circulate normally. A household's standing may be damaged by an illness it did not cause and a quarantine it cannot challenge.
+
+### The Pale: wealth that must survive winter
+
+In the Pale, stored food, healthy elk, whale oil, shelter, and the willingness to honor guest-right matter more than coin alone. A chief's authority is fragile if their households cannot survive the winter. A rich clan that refuses a traveler in dangerous weather may possess stores but lose the respect that makes it a legitimate host.
+
+Thralls occupy a dependent position for seven winters after capture. Their labor can support a household, but their presence also reflects the clan's conduct and reputation. A chief's treatment of thralls can become a political matter if it violates the expectations of other clans. The possibility of joining the clan or leaving after the term creates a path out of dependence, though it does not erase the years of constrained choice.
+
+### The Deep Clans: obligation before private wealth
+
+Deepfolk standing is bound to the clan's obligations and the infrastructure it maintains. A family responsible for a gate, lift, mine, water source, or ventilation route holds influence because other households depend on that work. This influence comes with duties: a failed repair can endanger an entire ring, and a clan that collects a share without maintaining its passage weakens its own claim to authority.
+
+A trader may be rich in surface coin and still have little standing in Karrow Deep. Access is negotiated through the Deep Market and the relevant clan authorities. A person who keeps an oath can gain trust over time; a person who breaks one may lose the ability to live below, regardless of how much wealth they carry.
+
+### Hollowborn: skill without secure belonging
+
+Hollowborn guides can earn well when a relic rush creates demand for their knowledge, but their income is unstable and their social acceptance is often conditional. A broker may pay for a safe route while refusing a guide a room inside the town. A family may possess knowledge that no outsider can replace and still be treated as disposable labor.
+
+Their wealth is portable: maps, remembered routes, contacts, carts, and tools. That makes it harder for a landlord or local ruler to seize everything, but it also means a lost cart or separated family can destroy years of accumulated security. A Hollowborn person can become indispensable to an expedition without gaining a durable place in the settlement that profits from it.
+
+### Carriers and the market in pain
+
+Carriers form a class created by the legal and commercial use of Tithe. They accept other people's pain for payment, often because ordinary work cannot meet a household's needs. The work can pay several times a laborer's daily wage, but the risk is physical and cumulative. A carrier's body becomes the place where a wealthier person's injury is stored.
+
+The existence of a contract does not make the bargain equal. A debtor may accept a dangerous transfer because refusing means losing a home or leaving dependants without food. A noble who buys relief can describe the transaction as lawful while the carrier bears the injury. The Guild's records preserve the transfer, but they do not ensure that the person receiving the pain had a meaningful choice.
+
+## Treaties, Borders, and the Work of Diplomacy
+
+A treaty is only as strong as the people and institutions that continue to honor it. The Treaty of Cinders, Cold Accord, and Saltmere Pact are not interchangeable documents. Each answers a different historical conflict and gives different institutions a reason to preserve it.
+
+The Treaty of Cinders restrains the use of Wither in war. Its force depends on states accepting the prohibition and on the cost of being seen to violate it. It does not end the rivalry between Varrow and the Ash Concord, and it does not prevent either power from competing through engines, trade, espionage, or naval construction.
+
+The Cold Accord binds signatory realms to cool the dead and surrender Pall casters to the Wardens. It creates shared obligations across borders, but it does not give the Wardens unlimited authority in every territory. The Pale Holds' exemption is part of the established settlement. Their frozen-dead custom is not an act of rebellion against a treaty they never signed.
+
+The Saltmere Pact recognizes the Tide Courts after the Tide Wars, while Varrow continues to claim the coast. This unresolved overlap means that a dispute over a harbor, salt shipment, or patrol can carry the weight of an older war. The Pact's full boundary and enforcement terms are not recorded; local officials therefore operate within a political settlement whose exact wording is not available to every person affected by it.
+
+### The people who make diplomacy function
+
+Diplomacy is carried by more than rulers. A treaty needs clerks who preserve copies, interpreters who convey meaning, captains who allow passage, merchants who continue trade, and local authorities who decide whether a visitor is safe. A royal envoy may agree to terms in a hall, but a harbor master can still delay the ship that carries the agreement home.
+
+Trade creates relationships that formal diplomacy cannot fully control. Varrow needs Ashward metal and engines; the Ash Concord needs Varric grain; both depend on Deepfolk stillglass and routes. Tidekin ships carry goods through waters that southern powers cannot simply command. The Pale sells resources it can spare but refuses trade that would make its winter survival dependent on Varrow. These dependencies make war costly without making peace inevitable.
+
+### Border communities live with unfinished agreements
+
+A border household may not know the full text of a treaty, but it knows which patrol collects tolls, which road is safe, and which official can be trusted to honor a pass. The people closest to a border often live with the gap between a ruler's claim and the authority that can actually be enforced.
+
+At Vellmouth, the Saltmere Pact's legacy meets the Cold Accord and the current quarantine. At Rimegate, Varrow's border fort faces a Pale territory whose clans do not accept the southern crown's authority. Along the Deep Roads, clan control and surface claims overlap in tunnels where a gate can be closed regardless of what a distant treaty says. In the Sink, Varrow and the Deep Clans both claim territory while neither controls all the people working there.
+
+These unresolved arrangements are not empty spaces in the political map. They are where local officials, traders, guides, soldiers, and families negotiate the real meaning of sovereignty.
+
 ## Currency and Economy
 - **Currencies and exchange rates:** Varrow: gold crowns, silver marks, copper bits (1 crown = 20 marks = 240 bits). The Ashward pays in stamped ashsteel bars. The Drownlands use salt-scrip. Deepfolk prefer stillglass shards.
 - **What the coins are worth:** a standard ashsteel bar is worth about 5 crowns. Drownland salt-scrip trades at about a mark a note, and less every month of the fever. Deepfolk weigh their stillglass shards: a finger-length shard is worth about 3 crowns now, three times what it was in 1310 AV.

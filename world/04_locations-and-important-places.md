@@ -422,6 +422,82 @@ The Wardens' work is also a form of public reassurance. Families need to know wh
 
 The fever has broken the ordinary rhythm. The halls are crowded, the Wardens are exhausted, and the Burning Yard is used more often than anyone wants. Hesper Coldwell's insistence on counting the dead is both discipline and protest: each number is a person the city might otherwise allow itself to forget.
 
+## The Settlements Beyond the Great Cities
+
+The great cities concentrate power, but most people in Marrow do not live within their walls. They live in farmsteads, forest villages, boat clusters, mining holds, herding camps, and roadside settlements whose names rarely reach a royal map. These places are not smaller versions of Greyhallow. Their shape follows the work that keeps them alive, the terrain they occupy, and the authority that can reach them.
+
+### Heartland farms and river villages
+
+Across the Heartlands, settlement follows the Vell and the smaller streams that feed it. The largest villages stand where a road meets a ford, bridge, mill, or barge landing. Farmsteads farther from the river are spaced around wells, barns, and the fields their households can work without spending half the day walking. A prosperous holding may keep a cart and several animals; a poorer household may share tools and draft animals with relatives or neighbors.
+
+The farm year determines the rhythm of local life. Spring is spent repairing ditches and fences after the floods, then planting as soon as the ground can be worked. Summer brings haymaking and the constant work of keeping animals out of crops. Harvest is a period of long days and hired hands, followed by threshing, storage, and the settlement of debts. In winter, work shifts toward repairs, spinning, tool maintenance, and hauling goods when roads allow.
+
+A mill, bakehouse, smith, cooper, and stable can serve several villages. Their owners are not merely convenient tradespeople: they are points through which grain, labor, credit, and news pass. The miller knows which farms have delivered less than expected. The smith knows whose plough broke and who can afford a replacement. The innkeeper hears which road is unsafe before a royal messenger has written it down. When a harvest fails, the shortage is first visible in these small exchanges, long before a lord's steward revises a tax account.
+
+The Vell's spring floods make riverside villages wealthy and vulnerable at once. Their land is fertile because it receives water and silt, but a bad flood can destroy seed stores, drown livestock, and leave pools behind in fields and cellars. The Greywater Fever's established transmission through standing water makes those pools dangerous even after the flood has passed. A household may clean its well and still fail to recognize a contaminated hollow beyond the barn.
+
+### Greyroot's edge villages
+
+Most Greyroot inhabitants live in villages along the southern forest edge, where cleared ground meets old trees. Houses are built close enough for neighbors to help with a fallen roof or a sick child, but each household still depends on its own woodlot, garden, animals, and stores. Timber crews work deeper into the forest in small groups, returning with bloodbirch, ordinary hardwood, sap, and the knowledge of which paths have changed.
+
+The forest edge is not a clean boundary. Roots push beneath fences, fallen trees block old tracks, and damp wood rots faster than a newcomer expects. Villagers distinguish between managed coppice, useful deadwood, and the older stands where cutting is avoided. That distinction is practical as well as reverent: a village that strips every accessible tree must haul its fuel farther each year, and the forest is not obliged to make that easy.
+
+Blossom Sisters travel between settlements to treat injuries and illness. Their presence is welcomed, but a village may be reluctant to surrender a sick relative to a forest hospice or to accept that a condition has become dangerous. People know the forest's ordinary remedies and the uses of bloodbirch sap; that knowledge does not make them immune to the Choir or the things that walk beneath the trees.
+
+### Drownland villages and outer boat clusters
+
+Outside Saltmere, Tidekin settlements are spread across islands, marsh channels, mangrove stands, and tidal flats. Some are clusters of houses on stilts; others are boat households that move between seasonal fishing grounds and sheltered anchorages. A settlement's center may be a landing platform, a shared smokehouse, a salt store, or the house of the clan-speaker rather than a formal square.
+
+The tide sets the working day. Nets are checked when channels can be crossed, shellfish gathered when flats are exposed, and boats secured before the water rises. Saltreed is cut and dried above the reach of ordinary tides. Roofs and walkways are repaired with the expectation that water will eventually reach them. A household that cannot maintain its boat, roof, or mooring may lose access to work as surely as a farmer who loses a plough.
+
+The Widow's Tides change settlement planning. Goods are stored above the highest ordinary waterline, boats are tied with room for an exceptional rise, and families keep track of which walkways can be abandoned without cutting off an entire cluster. The sea takes land gradually, so relocation is often a series of small decisions rather than one dramatic evacuation: a lower room is abandoned, a walkway is raised, a grave is moved, then a whole house is dismantled and rebuilt farther inland.
+
+The fever has damaged the trust that made these dispersed settlements function. A boat arriving from another cluster may bring food, medicine, or infection. A family may be refused entry by neighbors who shared its mooring the previous season. The outer villages are particularly exposed when a hospital, court, or reliable cooler is several channels away.
+
+### Ashward work towns and island harbors
+
+Beyond Cinderhaven and Kretmouth, Ashkin settlement follows usable harbors, forge sites, vents, mines, and the routes between them. A working town grows around a specific task: unloading ore, smelting ashsteel, cutting obsidian, handling sulfur, repairing ships, or guarding a cave entrance. Its houses are built from black stone where it is available, with roofs and shutters designed to keep ash out of sleeping spaces and stores.
+
+A forge settlement needs more than furnaces. It needs water that can be carried safely, fuel that does not poison the workers, a place to sort and dry ore, storage for finished metal, and a route down to a harbor or across the island. Workshops cluster where heat and transport are useful, while sleeping rooms are placed where families can escape the worst smoke and vent air. The best location for a furnace is not necessarily the best place to raise children.
+
+The Ash Season changes work. Rain brings ash down from the air and into gutters, cisterns, doorways, and ship rigging. Workers cover stores, clear roof channels, and protect exposed metal. A harbor can remain open while its road becomes difficult to climb. Settlements that depend on imported grain must maintain stores because the Ashward grows only part of its food and cannot assume every ship arrives on schedule.
+
+The Concord's guild authority is present even in small work towns. A skilled worker's standing affects whether their household can secure contracts, apprenticeships, and reliable wages. A town may resent Cinderhaven's control of stores or the Gate-keepers' restrictions while still depending on the same institutions to keep dangerous work regulated.
+
+### Spine herder settlements and the Deepfolk's lesser holds
+
+Above the Spine, human herders live in small seasonal settlements where valleys offer grazing and shelter. Their homes are built for cold nights and sudden storms rather than permanence. Animals are moved between summer pasture and lower winter ground; stores must be protected from damp and predators. A herding family measures wealth in healthy breeding animals, preserved food, and the condition of its shelter as much as in coin.
+
+The King's Road and the Deep Roads create different kinds of settlement. Surface inns and pass huts serve travelers when weather closes the high route. They need fuel, dry bedding, stored food, and someone willing to keep watch through a storm. Their business is seasonal and uncertain: a pass can be profitable for weeks, then silent for days while snow makes travel impossible.
+
+Deepfolk settlements beyond Karrow Deep are organized around clan halls, gates, water, ventilation, and the work that supports a particular chamber or route. A hold may be small in population but important because it guards a junction, maintains a lift, or controls access to a mine. Homes are cut into the rock near communal spaces; food stores and workshops are placed according to heat, damp, and the movement of air. The settlement's most important public space may be a gate chamber or oath-stone rather than a market.
+
+A smaller hold is not politically insignificant. If it controls a tunnel junction, its clan can delay trade between much larger cities. If its ventilation fails, a whole district may become uninhabitable. If a water source is fouled, the effects travel through the connected underground network. Deepfolk infrastructure makes isolated-looking settlements interdependent.
+
+### Pale camps, whale stations, and winter shelters
+
+The Pale's population is spread across clan territories and seasonal camps, with Frosthold serving as a gathering place rather than the permanent home of everyone who attends the Moot. Herding camps follow grazing and shelter. Coastal stations support whaling, fishing, and the handling of oil, bone, and meat. Smaller winter shelters are maintained along routes where a traveler might otherwise die between one hearth and the next.
+
+A camp is built around what can be moved and what must be left behind. Hides, poles, sledges, cooking gear, and portable stores travel with the household. Heavy structures, caches, and marked routes remain in place. Families remember where food was stored and which shelters can be trusted after a whiteout. Losing that knowledge can be as serious as losing a herd.
+
+Whale stations are exposed places. Crews need boats, lines, cutting tools, protected storage, and enough labor to process a catch before cold or scavengers ruin it. Oil must be rendered and stored safely; meat and blubber are divided among households and trade obligations. A station that produces wealth during the open-water season may be nearly empty once the ice closes in.
+
+The refusal to sell whale oil to Varrow is not felt uniformly. A clan with a strong catch and good stores can hold to the decision more easily than one whose trade income pays for grain and iron. The Pale's political unity depends on customs and obligations that can become harder to maintain when one territory bears more of the cost than another.
+
+### Hollowborn camps and the moving settlements of the Barrens
+
+Hollowborn camps in the Warm Barrens are arranged around safe ground, water, shade, and routes through the Seams. Their shelters are made to be repaired or moved. Carts carry food, tools, maps, and the possessions that cannot be replaced. Families keep route knowledge across generations because the safest path can change with a collapse, a new exposure, or a shift in the local heat.
+
+A camp's location is a practical judgment, not a claim that the surrounding ground is harmless. Hollowborn can feel the Seams, but they remain vulnerable to ichor and Seamrot. A place that is safe for crossing may not be safe for sleeping; a route that was tolerable in cool weather may become dangerous under summer heat. Guides therefore judge the ground repeatedly rather than relying on a map as if it were permanent.
+
+Exile settlements are not all the same. Some people arrive with family, carts, and a trade skill; others arrive alone with little more than what they can carry. They depend on smuggled food and the sale of Seamstone or leavings, which makes their survival vulnerable to Lastlight prices and the willingness of brokers to buy. A broker's refusal can leave a camp without enough food even when the ground around it contains valuable material.
+
+### The settlement is also a supply chain
+
+Every small settlement depends on places it may never see. A Heartland village needs a millstone quarried elsewhere and iron brought by road. A Drownland cluster needs timber that has survived the journey through wet channels. An Ashward forge town needs grain from across the Hollow Sea. A Pale camp needs metal tools and sometimes southern grain. A Deepfolk hold needs food moved through tunnels it does not control alone. Lastlight needs almost everything brought in from outside the Sink.
+
+This dependence is not a weakness that can be removed by making every settlement self-sufficient. It is the basis of exchange, specialization, obligation, and political leverage. It also means that a broken bridge, closed pass, failed harvest, quarantined harbor, or withheld contract can change life far from the place where the trouble began.
+
 ## Other Important Places
 - The Cold Market in Greyhallow, where families bring their dead to be cooled before burial (part of [[04 > Greyhallow]]).
 - The Lift Yards of Lastlight, where hunters are lowered into the Sink (part of [[04 > Lastlight]]).

@@ -5,7 +5,7 @@
 ## How the Languages Work
 
 ### Reading This File `[CANON]`
-- **Varric is English:** Varric, the common tongue of Ossland and of trade everywhere, is shown as English. Everything said in Varric appears in plain English with no subtitles [[06 > Varric]].
+- **Varric is English:** Varric, the common tongue of Ossland and of trade everywhere, is shown as English. Everything said in Varric appears in plain English with no subtitles [[06 > Varric Culture]].
 - **Who has a language of their own:** The Tidekin (Tidespeak), the Ashkin (Ashtongue), the Deepfolk (Deepcant), and the Mycel (Spore-speech). The Pale speak Pale-speech, an old dialect of Varric, and the Hollowborn speak Varric.
 - **Subtitles (Hunter, 2026-12-15):** When people speak in any language other than Varric, their own words are shown with a translated subtitle underneath. The words are real: each line is built from the grammar and dictionary in this file, so it can be translated back word for word.
 - **Learning other languages:** Anyone can learn another people's language, and many do — traders, sailors, spies, healers, diplomats. Most Tidekin, Ashkin, and Deepfolk who deal with Ossland speak some Varric. Each person's languages are listed under **Speaks** in their entry [[08 > Major Characters]], and learning one is a Deed [[20 > Learn a Language]]. People speak a learned language with the accent of their own, described under each grammar.
@@ -44,7 +44,7 @@
   - **Inunō uwī pōna nalu.** “Twelve boats went out.” — inunō = go.PST · uwī = boat.PL · pōna nalu = 12
   - **Mo mahewa!** “Don't dive!” — mo mahewa = dive.NEG.IMP
   - **Umahoka na sīhu roli na numēi hupa.** “The new queen will forgive all the debts.” — umahoka = forgive debt.FUT · na sīhu = queen.DEF · roli = new · na numēi = debt.PL.DEF · hupa = all
-- **Connected entries:** [[06 > Tidespeak]], [[05 > Tidekin]], [[06 > Tidekin Culture]], [[21 > Tidespeak Dictionary]]
+- **Connected entries:** [[05 > Tidekin]], [[06 > Tidekin Culture]], [[21 > Tidespeak Dictionary]]
 
 ### Tidespeak Dictionary `[CANON]`
 - **Pointing at people (pronouns):** I = au · you = ko · he = sa · we incl = mā · we = nai · you pl = kō · they = sā
@@ -112,7 +112,7 @@
   - **Kretesh orr higo!** “Make iron with fire!” — kretesh = fire.INS · orr = iron · higo = make.IMP
   - **Norgrot drum kar grar.** “The year 1312.” — norgrot drum kar = 1312 · grar = year
   - **Oriel kretad** “Oriel the Burned” — Oriel = Oriel · kretad = burn.PST
-- **Connected entries:** [[06 > Ashtongue]], [[05 > Ashkin]], [[06 > Ashkin Culture]], [[21 > Ashtongue Dictionary]]
+- **Connected entries:** [[05 > Ashkin]], [[06 > Ashkin Culture]], [[21 > Ashtongue Dictionary]]
 
 ### Ashtongue Dictionary `[CANON]`
 - **Pointing at people (pronouns):** I = ek · you = ish · he = ka · we = ekut · we incl = ekut · you pl = ishut · they = kaut
@@ -181,7 +181,7 @@
   - **Mu guǃigra gogoinu ǀu ǀa.** “I swear to give you the coins.” — mu = I · guǃigra = give.OATH · gogoinu = coin.PL · ǀu ǀa = you.DAT
   - **Goinu ǀohundu** “two hundred coins” — goinu = coin · ǀohundu = 200
   - **Bra nn** “old stone (Brann)” — bra = stone · nn = old
-- **Connected entries:** [[06 > Deepcant]], [[05 > Deepfolk]], [[06 > Deepfolk Culture]], [[21 > Deepcant Dictionary]]
+- **Connected entries:** [[05 > Deepfolk]], [[06 > Deepfolk Culture]], [[21 > Deepcant Dictionary]]
 
 ### Deepcant Dictionary `[CANON]`
 - **Pointing at people (pronouns):** I = mu · you = ǀa · he = ba · we = mumu · we incl = mumu · you pl = ǀaǀa · they = baba
@@ -241,7 +241,7 @@
   - **Pasushuhri fa su sushastepu ki tiskaku.** “A secret — we will give it, for a dead one.” — pasushuhri fa = secret.TOP · su = we · sushastepu = give.CHOIR.UNTASTED · ki tiskaku = person.DEAD.LOC
   - **Hute husisa hesi?** “Are you afraid?” — hute = you · husisa = fear.LIV · hesi = Q
   - **Papastiskashi suki** “three bodies” — papastiskashi = body.PL · suki = 3
-- **Connected entries:** [[06 > Spore-speech]], [[05 > The Mycel]], [[07 > The Choir]], [[21 > Spore-speech Dictionary]]
+- **Connected entries:** [[05 > The Mycel]], [[07 > The Choir]], [[21 > Spore-speech Dictionary]]
 
 ### Spore-speech Dictionary `[CANON]`
 - **Pointing at people (pronouns):** I = su · we = su · you = hute · he = hua · you pl = huhute · they = huhua

@@ -71,6 +71,8 @@ ok(filled['Alive / dead / unknown'] === 'Alive' && filled['Secrets'] === '—', 
 // Links and search.
 ok(W.resolveLink(files, '08 > Dread').entry.name === 'Dread', 'link to entry');
 ok(W.resolveLink(files, '10 > 1. Pall').entry, 'link to numbered entry');
+ok(W.resolveLink(files, '06 > Varric Culture').entry, 'language links resolve to the authoritative Varric culture entry');
+ok(W.resolveLink(files, '23 > Creature and Flora Biological Atlas'), 'living systems atlas links to the actual creature atlas title');
 ok(W.search(files, 'wendigo').length > 0, 'search finds field text');
 
 // Every section of every file: opening the text editor and saving without changes leaves the file exactly as it was,

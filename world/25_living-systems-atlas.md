@@ -207,7 +207,7 @@ A city may be wealthy and still fragile if it depends on one bridge, one river, 
 - Predators, prey, parasites, decomposers, pollinators, and competitors form local relationships. Removing one population can affect several others.
 - Seasonal change alters migration, breeding, food availability, disease pressure, and human work.
 - Ichor and Seams can alter life, but not every unusual organism is supernatural. Preserve the distinction between ordinary adaptation, ichor-induced change, deliberate creation, and the work of a being.
-- Biological specifics belong in [[22 > Biological Atlas]] and [[23 > Creature Biology Atlas]].
+- Biological specifics belong in [[22 > Biological Atlas]] and [[23 > Creature and Flora Biological Atlas]].
 - Ecological change should have a cause and a timescale. A forest does not vanish overnight because a nearby town grows; it changes through harvesting, fire, disease, grazing, soil exhaustion, and regeneration.
 
 ## 10. Law, Institutions, and Informal Power

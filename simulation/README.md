@@ -83,3 +83,13 @@ The next implementation step is to connect the isolated save store to a validate
 - Rejects duplicate Mind Bibles and minds whose stable entity IDs do not exist in the saved world.
 - Saves only validated snapshots through the two-slot persistence store and revalidates them after loading.
 - This connects the data contracts in isolation. The app still does not create, load, or run a live world snapshot.
+
+## Authoritative world state and presentation
+
+**Status: approved architecture; not yet implemented as an active runtime.**
+
+The full model is specified in section 23 of `ARCHITECTURE.md`.
+
+Marrow's durable world data is authoritative. The map, globe, event cards, Chronicle, and close-up scenes are disposable visual projections. The runtime keeps a bounded working set, loads entities by stable ID when needed, and uses aggregates for distant or inactive populations where individual detail is unnecessary. The scheduler advances processes independently of camera and render frames. Committed events remain in world state and history even when no map or scene is open.
+
+This does not change the current approved time policy: the world advances while Worldsmith is active and freezes when the app is closed or backgrounded. Continuous offline progression would require a separate explicit clock-policy decision.

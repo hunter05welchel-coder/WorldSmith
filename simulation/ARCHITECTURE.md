@@ -447,3 +447,12 @@ No system is called simulation-ready merely because its prose is detailed.
 8. **Scale and harden.** Larger populations, skip performance, save recovery, cross-device provider, long-duration testing, and expansion support.
 
 Do not begin a planet-wide simulation before the first slice can prove correct causality, persistence, and recovery.
+
+
+## 18. First slice implementation record
+
+**Frosthold household slice — implemented in isolation, not active.** The module `app/src/main/assets/simulation/frosthold-household.js` provides a deterministic daily household update, configurable food and fuel stores and demand, a severe-cold input, separate unmet-need counters, and an append-only local event history. It supports exact snapshot/restore of its own state.
+
+The initial household is unnamed and runtime-generated. Its member count, stores, consumption rates, and scenario conditions are explicit test inputs, not canon facts. The slice does not infer Frosthold's real household size, diet, fuel source, weather sequence, work, replenishment, or survival thresholds. It does not start the world clock, load into the app, persist to device storage, execute Deeds, or simulate the town. Its purpose is to prove deterministic state transitions and traceable consequences before adding those dependencies.
+
+**Next implementation boundary:** add a bounded, canon-grounded replenishment/work action and test resource reservation, interruption, and completion. Then introduce a real persistence adapter with atomic recovery. Only after those are reliable should the slice be connected to app lifecycle or world time.

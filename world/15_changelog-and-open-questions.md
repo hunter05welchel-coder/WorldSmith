@@ -3,6 +3,7 @@
 **Purpose:** The record of how the world has grown, and everything still undecided.
 
 ## Changelog
+| 2026-12-16 | 19, 15 | Added five in-world working records: Vell quarantine notice, Vellmouth night harbor ledger, Rimegate winter strength return, Ash Concord yoke issue register, and Lastlight digger safety notice. Each reflects its author's limited knowledge and connects public instructions to hidden conditions in the present crisis. |
 | 2026-12-16 | 11, 15 | Expanded how established resources move from source to usable supply: stillglass, yoke, ashsteel, bloodbirch, floatstone, Seamstone, leavings, and regional food commodities. Connected material bottlenecks to labor, processing, transport, storage, industrial power, and household security. Preserved unresolved stillglass control discrepancy. |
 | 2026-12-16 | 09, 15 | Expanded the established regional ecosystems into connected food webs and material relationships across Greyroot, the Sink, the Pale, the Spine, the Drownlands, the Ashward, the Warm Barrens, and the open seas. Connected ecological pressures to settlement, trade, disease, and extraction without adding species or changing established ranges. |
 | 2026-12-16 | 14, 15 | Expanded the operational present at 9 Longdark, 1312 AV: the Vell quarantine line, Saltmere hospital and cooling boats, Coldhouse capacity, stillglass and yoke bottlenecks, Lastlight's relic economy, Varrow's succession pressures, Frosthold's winter logistics, and what remains unknown. No crisis was advanced or resolved. |

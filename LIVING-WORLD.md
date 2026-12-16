@@ -4,6 +4,8 @@ Marrow will run on its own. Until then it waits in **the Stillness**: time stopp
 
 **This isn't a simulation of Marrow. It's Marrow:** the world we built together, set going and left to itself (Hunter, 2026-12-15). Every rule below only describes how the world already works, so it keeps working once we let it go. Nothing here may change the canon we started with.
 
+**Engineering reference:** The technical runtime design and current readiness audit live in simulation/README.md. Those documents translate this vision into implementation contracts; they do not create canon or claim that the engine already exists.
+
 ## Hunter's decisions (2026-12-14)
 - **Time speed (Hunter, 2026-12-15):** Marrow runs in real time — one real hour is one Marrow hour. A Marrow day is 26 hours, so a Marrow year is about 420 days of watching. Time never speeds up, pauses, or turns back; skipping ahead (below) is the only way to move faster. _This replaces the earlier rule of one real hour per Marrow day (2026-12-14), and the speed-up control (dropped by Hunter, 2026-12-15: "Skipping is enough")._
 - **Skipping ahead (Hunter, 2026-12-15):** Hunter can skip forward a day, a week, a month, or a year. The world runs through the whole span on its own, then freezes and shows a pop-up log of everything that happened in that time. Closing the log carries on at normal speed. A skip can't be undone. During a skip the AI is spent only on the biggest moments, and it writes the log.

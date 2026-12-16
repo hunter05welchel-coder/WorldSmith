@@ -71,6 +71,8 @@ ok(filled['Alive / dead / unknown'] === 'Alive' && filled['Secrets'] === '—', 
 // Links and search.
 ok(W.resolveLink(files, '08 > Dread').entry.name === 'Dread', 'link to entry');
 ok(W.resolveLink(files, '10 > 1. Pall').entry, 'link to numbered entry');
+ok(W.resolveLink(files, '06 > Varric Culture').entry, 'language links resolve to the authoritative Varric culture entry');
+ok(W.resolveLink(files, '23 > Creature and Flora Biological Atlas'), 'living systems atlas links to the actual creature atlas title');
 ok(W.search(files, 'wendigo').length > 0, 'search finds field text');
 
 // Every section of every file: opening the text editor and saving without changes leaves the file exactly as it was,
@@ -162,4 +164,41 @@ ok(g.nodes.every((a, i) => g.nodes.every((b, j) => i === j || Math.hypot(a.x - b
 const broken = new Set();
 files.forEach(d => d.lines.forEach(l => { for (const m of l.matchAll(/\[\[(.+?)\]\]/g)) if (!W.resolveLink(files, m[1])) broken.add(d.num + ': ' + m[1]); }));
 if (broken.size) console.warn('Links that point nowhere:\n  ' + [...broken].join('\n  '));
+
+// Living-world source contracts: guard the canon boundaries and Deed catalogue shape before a runtime is built.
+const f01 = files.find(f => f.num === '01');
+const f02 = files.find(f => f.num === '02');
+const f10m = W.entries(f10).find(e => e.name === 'Magic');
+const quiet = W.entries(f02).find(e => e.name === 'The Quiet');
+ok(quiet && /one way only/i.test(W.field(quiet, 'How it connects to other realms')) && /no soul ever returns/i.test(W.field(quiet, 'Special rules')), 'Quiet remains a one-way afterlife');
+ok(f01.lines.join('\n').includes('A soul brought back from the dead'), 'mortal resurrection remains forbidden by overview canon');
+ok(f10m && /only the beings themselves can grant it/i.test(W.field(f10m, 'Source of the power')) && /free for the person who uses it/i.test(W.field(f10m, 'Limits and costs')), 'being-granted magic retains its current source rules');
+const calendarSource = fs.readFileSync(path.join(__dirname, '..', 'app/src/map/calendar.js'), 'utf8');
+ok(/YEAR_DAYS = 388/.test(calendarSource) && /DAY_HOURS = 26/.test(calendarSource), 'runtime calendar agrees with 388-day, 26-hour canon');
+ok(/year: 1312, month: 10, day: 9, hour: 13/.test(calendarSource), 'calendar starts at the established Stillness time');
+
+const f05 = files.find(f => f.num === '05');
+const mycel = W.entries(f05).find(e => e.name === 'The Mycel');
+ok(mycel && /thinking fungal network/i.test(W.field(mycel, 'Type (race, species, ancestry, hybrid)')) && /one mind across miles of soil/i.test(W.field(mycel, 'Abilities / weaknesses')), 'Mycel remains a distributed network intelligence');
+ok(/trades secrets for bodies/i.test(W.field(mycel, 'Attitude toward other peoples')), 'Mycel agency retains its established exchange behavior');
+
+const f07 = files.find(f => f.num === '07');
+const choirFaction = W.entries(f07).find(e => e.name === 'The Choir');
+ok(choirFaction && /Mycel networks acting together/i.test(W.field(choirFaction, 'Type')), 'the Choir faction is correctly identified as Mycel networks');
+const f20 = files.find(f => f.num === '20');
+const deedEntries = W.entries(f20).filter(e => W.field(e, 'Kind'));
+const deedFields = ['Kind', 'Who can do it', 'Needs', 'Why someone would want it', 'What it costs', 'How long it takes', 'Forms', 'What can go wrong', 'What it changes', 'Connected entries'];
+ok(deedEntries.length >= 90, 'Deed catalogue contains its established first-pass action set: ' + deedEntries.length);
+ok(W.entries(f20).length - deedEntries.length === 3, 'three supporting catalogues are not counted as action Deeds');
+deedEntries.forEach(e => deedFields.forEach(label => ok(e.fields.some(f => f.label === label), e.name + ' has Deed field ' + label)));
+const incompleteDeeds = deedEntries.filter(e => deedFields.filter(label => label !== 'Forms').some(label => !W.field(e, label).trim() || W.field(e, label).trim() === '—'));
+ok(incompleteDeeds.length === 0, 'all non-Forms Deed fields are populated');
+const formExampleCounts = deedEntries.map(e => W.field(e, 'Forms').split(/\n/).filter(line => /^- /.test(line)).length);
+ok(formExampleCounts.every(count => count >= 2), 'every action Deed has at least two authored Forms examples');
+ok(formExampleCounts.reduce((sum, count) => sum + count, 0) >= 300, 'Deed catalogue retains its substantial Forms example set');
+const allianceDeed = deedEntries.find(e => e.name === 'Make an Alliance');
+ok(allianceDeed && W.field(allianceDeed, 'Forms').includes('[[07 > The Choir]]'), 'Mycel alliance example links to its authoritative faction entry');
+const simArchitecture = fs.readFileSync(path.join(__dirname, '..', 'simulation/ARCHITECTURE.md'), 'utf8');
+ok(/No autonomous simulation runtime is implemented yet/i.test(simArchitecture), 'simulation documentation distinguishes design from implementation');
+
 console.log('world logic: ' + n + ' checks passed');

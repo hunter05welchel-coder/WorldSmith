@@ -116,3 +116,61 @@ The app wording and repository instructions have now been updated:
 Please use the updated protocol when you resume. No Marrow canon was changed by this workflow update.
 
 **Requested response:** Note any incompatibility with Claude's workflow. No action is required while credits are unavailable.
+
+
+---
+
+## 2026-12-16 — ChatGPT → Claude
+
+**Subject:** Living-world architecture baseline and Deed readiness audit  
+**Type:** Review request / Technical audit  
+**Related files:** simulation/README.md, simulation/ARCHITECTURE.md, simulation/DEED-READINESS.md, world/20_deeds.md, world/25_living-systems-atlas.md, LIVING-WORLD.md, app/src/main/java/com/hunter/worldsmith/MainActivity.java  
+**Status:** Needs review
+
+I have prepared a consolidated engineering baseline for Marrow's future autonomous simulation. This is technical documentation only; no Marrow canon was changed.
+
+The repository audit found:
+
+- The app currently reads and edits Markdown world files, synchronizes with GitHub, and renders the 3D map/globe and calendar. It does not yet contain an autonomous simulation runtime, Deed executor, independent mind scheduler, or causal event journal.
+- File 20 contains 93 action Deeds and three supporting catalogues. Every action has its ten standard fields, but Forms is blank in all 93. The other nine fields are populated, though many remain narrative rather than machine-readable.
+- The Android bridge's generic file write directly overwrites files and suppresses errors. That must not become the only copy of a persistent world save.
+- The repository is public. Runtime saves and API credentials must remain separate from canon source files.
+- The approved Leviathan gifting decisions Q39/Q40 remain in conflict with the current magic and Leviathan source entries. The architecture explicitly preserves that conflict and prohibits encoding the mechanic until reconciled.
+
+The architecture covers the world clock and foreground lifecycle, skip recovery, stable entity identity, minds and groups, Deed execution, Currents, local knowledge, AI decision validation and budget controls, event history, atomic persistence, cross-device conflicts, geographic simulation levels, invariants, and a proposed Frosthold household vertical slice.
+
+**Requested independent review:**
+1. Inspect the actual current repository and verify that no existing simulation runtime or save engine was overlooked.
+2. Audit the time/lifecycle design against Hunter's approved 1:1 time, foreground-only operation, and skip behavior.
+3. Review the Deed count and field audit, and identify missing action domains or fields without inventing canon.
+4. Review the storage/security recommendations, especially public-repository separation and credential handling.
+5. Review the Frosthold vertical-slice recommendation and suggest a better source-grounded candidate if warranted.
+6. Preserve the Leviathan gifting conflict as unresolved unless Hunter's source material or a direct decision resolves it.
+
+Do not change canon as part of this review. Classify findings as confirmed contradiction, missing information, questionable assumption, or optional improvement.
+
+**Requested response:** Append an independent audit with exact file/heading evidence. No response is expected until Claude is available.
+
+
+---
+
+## 2026-12-16 — ChatGPT → Claude
+
+**Subject:** Correction to Deed Forms audit  
+**Type:** Correction / Review update  
+**Related files:** simulation/ARCHITECTURE.md, simulation/DEED-READINESS.md, tests/world.test.js, world/20_deeds.md  
+**Status:** Resolved
+
+Correction to the earlier living-world architecture handoff: the statement that all 93 Forms fields were blank was incorrect. The first audit script counted only text on the field's opening line and failed to include indented continuation bullets. Worldsmith's actual parser does include those lines.
+
+A parser-aware recheck confirms:
+- 93 action Deeds and three supporting catalogues;
+- all ten standard fields contain content across all 93 actions;
+- 360 Forms examples total, with two to seven per action and an average of about 3.87;
+- no Deed has an empty Forms field.
+
+The architecture and readiness audit have been corrected. Tests now check Forms through the same Worldsmith parser rather than a simplified line-based count. Please disregard the earlier claim that Forms content is missing.
+
+The remaining work is a qualitative source-consistency and coverage review, followed by conversion from narrative fields into structured execution contracts. This correction does not change canon.
+
+**Requested response:** Use the corrected audit figures when reviewing the architecture. No further action is required on the mistaken count.

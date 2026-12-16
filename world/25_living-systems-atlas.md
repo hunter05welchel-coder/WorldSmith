@@ -279,3 +279,82 @@ These are development questions, not new canon questions:
 - Which state should be stored per person, and which can be aggregated at household or settlement level?
 - How should the simulation represent uncertain reports without converting them into objective history?
 - What is the smallest useful set of save snapshots and event records that permits recovery and inspection?
+
+
+## 14. Simulation Contracts and State Integrity
+
+The following are **operational implementation requirements**, not additional facts about Marrow. They define how a future simulator should represent the world without changing its rules.
+
+### Entity identity and ownership
+
+- Every persistent person, household, settlement, route, institution, market, ecosystem region, vessel, and important object needs a stable internal identifier. Names and locations may change; identity must not.
+- An entity has one authoritative record. Other systems refer to its identifier instead of keeping editable copies of its state.
+- Every entity records its type, current state, creation or first-observed event, current location where applicable, and provenance.
+- Ownership, custody, membership, employment, residence, and control are separate relationships. Owning a building does not automatically mean living in it; belonging to a faction does not mean obeying every order.
+- Relationships should record their participants, type, start, end when applicable, and relevant conditions. Avoid reducing every relationship to a single friendship score.
+
+### Lifecycle and state transitions
+
+- Persistent entities move through explicit states. A person may be alive, dead, missing, imprisoned, travelling, or otherwise unavailable; the valid states depend on the entity type and established canon.
+- A transition must have a cause, an actor or process where applicable, a time, and consequences for dependent systems.
+- Death, disappearance, destruction, retirement, abandonment, and transfer are different events. Do not treat them as interchangeable deletion commands.
+- A mortal death must preserve the established boundary of the Quiet: the soul passes one way and never returns. Ancient reformation is a separate established process and must not be generalized to mortals.
+- Birth, recruitment, migration, construction, founding, and discovery create new records linked to the events and existing entities that caused them.
+- A transition that cannot be justified by an established rule or an approved operational model should be flagged, not improvised into canon.
+
+### Needs, intentions, and actions
+
+- Needs are pressures on a person or group, not automatic commands. Hunger may motivate someone to seek food, but available choices depend on knowledge, ability, law, resources, risk, and personal priorities.
+- Intentions should be distinguishable from actions. A person can plan, attempt, abandon, fail, or complete an action.
+- Actions should declare their prerequisites, resource costs, duration or completion condition, possible failure modes, and affected entities.
+- An action's result must update every dependent system. For example, moving a household changes its location, local labor, housing demand, stores, relationships, and the knowledge available to nearby people.
+- AI-generated dialogue or narrative may describe an event, but it must not silently decide state changes that the simulation has not validated.
+
+### Event record and causal history
+
+Every consequential state change should produce an event record with, where applicable:
+
+- a unique event identifier and world timestamp;
+- event type and the entities involved;
+- location and affected area;
+- initiating cause, action, and outcome;
+- resources consumed or transferred;
+- witnesses and information sources;
+- what each relevant observer learned, and when;
+- whether the record is objective history, a report, a rumor, or an interpretation;
+- links to earlier events that materially caused it.
+
+Events should be append-only in the historical record. Corrections should add a correcting or superseding record rather than silently rewriting what inhabitants previously witnessed or believed. Current state can be rebuilt or checked against the event history.
+
+### Save, load, and recovery
+
+- A save must capture a coherent world state, not a mixture of values from different simulation moments.
+- Save metadata should identify the world-time position, simulation version, schema version, and last fully applied event.
+- Loading must restore entity state, relationships, active processes, pending actions, local knowledge, and event history consistently.
+- A failed save or interrupted update must leave either the previous valid save or the new valid save recoverable; never a half-applied world.
+- Long-running processes must resume from stored state. They must not restart, duplicate, or disappear merely because the app closed.
+- Schema migrations must be versioned, tested against a copy, and reversible or recoverable before being applied to the only world save.
+- Random outcomes that affect important history should retain enough seed or outcome data to explain and reproduce the result when practical.
+
+### Simulation versus presentation
+
+- The simulation owns truth: positions, state transitions, resources, relationships, and event outcomes.
+- The presentation layer reads simulation state and renders maps, scenes, animation, subtitles, alerts, and chronicles. Camera movement must not change world state.
+- A visual animation may be simplified or skipped without changing the underlying event.
+- AI narration is a presentation and interpretation layer unless a validated Deed explicitly delegates a bounded decision to it.
+- If a scene cannot be rendered, the event still occurs and remains in the Chronicle.
+
+### Acceptance checks for a vertical slice
+
+A first settlement simulation is not complete until it can demonstrate all of the following:
+
+1. A household consumes and replenishes food and water through recorded causes.
+2. Work, illness, absence, or injury changes available household labor.
+3. A route disruption changes delivery, access, or cost without teleporting replacement goods into the settlement.
+4. Two inhabitants with different knowledge can respond differently to the same event.
+5. A failed action leaves a coherent state and a recorded explanation.
+6. Closing and reopening the app preserves the same world-time position and all completed state changes under the selected time rules.
+7. Replaying or auditing the event history explains how the current settlement state was reached.
+8. A visual or AI narration failure does not erase or invent simulation outcomes.
+
+These checks define implementation readiness for the first slice. They do not claim that the simulator has been built or tested.

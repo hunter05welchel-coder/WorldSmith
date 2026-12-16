@@ -3,6 +3,7 @@
 **Purpose:** The record of how the world has grown, and everything still undecided.
 
 ## Changelog
+| 2026-12-16 | 08, 15 | Expanded the supporting cast with lived personal pressures and institutional roles for Edric Pike, Ilse Harrow, Bertram Aske, Lys Merrow, Sefa Kessel, Ruk, Ama, Drusa, Orra, Hessa, Shale, Noll, Lira, Corwin, and Grey Plover. Connected their choices to the Vell, succession, yoke, war, relic rush, and expedition without advancing the present. |
 | 2026-12-16 | 13, 15 | Added concrete encounters with law across the Vell quarantine, unpaid cooling obligations, Tithers' contracts, relic claims, Concord craft standards, Pale guest-right, and Deepfolk oath-law. Connected formal rules to enforcement capacity, unequal resources, incomplete evidence, and current character conflicts without resolving pending cases. |
 | 2026-12-16 | 03, 15 | Expanded the practical operation of the King's Road, Vell, Coast Road, North Road, sea lanes, Deep Roads, Pilgrims' Way, and Barrens Track. Added grounded freight, message, seasonal, quarantine, maintenance, and access consequences without changing established travel times or geography. |
 | 2026-12-16 | 19, 15 | Added five in-world working records: Vell quarantine notice, Vellmouth night harbor ledger, Rimegate winter strength return, Ash Concord yoke issue register, and Lastlight digger safety notice. Each reflects its author's limited knowledge and connects public instructions to hidden conditions in the present crisis. |

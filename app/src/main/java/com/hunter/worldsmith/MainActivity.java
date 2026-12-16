@@ -146,7 +146,7 @@ public class MainActivity extends Activity {
             File target = new File(dir, name.replaceAll("[^A-Za-z0-9._-]", "_"));
             File temp = new File(dir, target.getName() + ".tmp");
             File backup = new File(dir, target.getName() + ".bak");
-            boolean hadOriginal = target.exists();
+            boolean targetExists = target.exists();
             try {
                 if (temp.exists() && !temp.delete()) return false;
                 try (FileOutputStream out = new FileOutputStream(temp)) {
@@ -154,10 +154,10 @@ public class MainActivity extends Activity {
                     out.flush();
                     out.getFD().sync();
                 }
-                if (backup.exists() && !backup.delete()) { temp.delete(); return false; }
-                if (hadOriginal && !target.renameTo(backup)) { temp.delete(); return false; }
+                if (targetExists && backup.exists() && !backup.delete()) { temp.delete(); return false; }
+                if (targetExists && !target.renameTo(backup)) { temp.delete(); return false; }
                 if (!temp.renameTo(target)) {
-                    if (hadOriginal) backup.renameTo(target);
+                    if (!target.exists() && backup.exists()) backup.renameTo(target);
                     temp.delete();
                     return false;
                 }

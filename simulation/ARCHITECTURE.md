@@ -456,3 +456,46 @@ Do not begin a planet-wide simulation before the first slice can prove correct c
 The initial household is unnamed and runtime-generated. Its member count, stores, consumption rates, and scenario conditions are explicit test inputs, not canon facts. The slice does not infer Frosthold's real household size, diet, fuel source, weather sequence, work, replenishment, or survival thresholds. It does not start the world clock, load into the app, persist to device storage, execute Deeds, or simulate the town. Its purpose is to prove deterministic state transitions and traceable consequences before adding those dependencies.
 
 **Next implementation boundary:** add a bounded, canon-grounded replenishment/work action and test resource reservation, interruption, and completion. Then introduce a real persistence adapter with atomic recovery. Only after those are reliable should the slice be connected to app lifecycle or world time.
+
+
+## 16. Cinematic event sources and world-visible consequences
+
+**Product requirement confirmed by Hunter, 2026-12-16.** Every consequential event in Marrow must be observable as it happens, and its actual outcome must be visible in the world. This is a presentation of simulation truth, not a scripted narrative layer.
+
+### One event, multiple views
+
+The event journal is the source of truth. A presentation adapter subscribes to committed events and assembles a view model for:
+- a live event/action card that identifies what is happening, where, who is involved, and whether it is proposed, underway, or resolved;
+- an expandable cinematic source containing the event's actual sequence of actions, dialogue when present, witnesses, physical effects, causal links, and resolution;
+- the relevant map/globe/settlement scene, showing the same entities and state changes in spatial context;
+- the Chronicle, which retains the durable account after the live moment has passed.
+
+These are different views of the same event IDs and state. They must never maintain independent outcomes or invent effects for dramatic presentation.
+
+### Event lifecycle and honest presentation
+
+The UI must distinguish an intention from an attempt, an action in progress, and a committed result. It must not show success before the resolver commits success. Failed, interrupted, abandoned, partial, and mixed outcomes are first-class events. A scene may reveal uncertainty while an action is unresolved; it must not imply an outcome that has not occurred.
+
+When an event has meaningful visual consequences, the renderer applies them from the committed state: entity movement, changed occupancy, damaged or constructed structures, altered stocks, environmental effects, casualties, changed control, or other supported world-state effects. Effects persist for as long as the underlying state persists. Transient animation must not substitute for a durable state change.
+
+### Emergent, not authored as plot
+
+No library of fixed story scenes may decide what happens. The simulation's eligible actors, minds, Deeds, Currents, rules, available resources, knowledge, and uncertainty determine what can be attempted and how it resolves. The renderer uses reusable visual grammar and composable actions/effects to depict the resulting event. It must not restrict the world to a small list of prewritten plot outcomes.
+
+The requirement is broad: ordinary work, travel, trade, care, arguments, discovery, diplomacy, violence, disasters, and rare supernatural events all use the same event pipeline. The user's illustrative example in the 2026-12-16 conversation is not a request to add that particular scenario to canon.
+
+### Camera and geography
+
+Watching is observational. Camera position, zoom, selected event, or whether a place is currently visible must not alter actor choices, event probability, simulation cadence, or outcomes. The map is a view into one continuous world. Opening an event card or zooming into its location reveals more detail about the same event; it does not start a separate instance.
+
+### Coverage and verification
+
+For each event type implemented, tests must verify:
+1. a committed event can produce a card and a scene source from the same event identity;
+2. success and failure both render their actual committed consequences;
+3. the map and Chronicle agree with the authoritative state and causal event chain;
+4. reopening or replaying a view does not reapply effects or duplicate events;
+5. an event remains discoverable after it leaves the live feed;
+6. presentation failure cannot change or roll back simulation state.
+
+This requirement is documented and approved, but is not yet implemented in the app. The current Frosthold household slice still has no integrated event presentation, map consequence renderer, or active world clock.

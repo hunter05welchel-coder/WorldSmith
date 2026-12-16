@@ -226,6 +226,7 @@
   }
 
   /* ---------- the glossary (file 16) — same output as tools/glossary.py ---------- */
+  // Keep these numbered-file categories aligned with tools/glossary.py; 22–24 are the biological and pathology atlases.
   const G_TYPE = { '02': 'realm/concept', '03': 'region/feature', '04': 'place', '05': 'people', '06': 'culture/religion/language',
     '07': 'faction', '08': 'person/being', '09': 'creature/plant', '10': 'power/magic/invention', '11': 'item/material',
     '12': 'event/era', '13': 'government', '14': 'situation', '22': 'biological atlas', '23': 'creature biology', '24': 'pathology' };

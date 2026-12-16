@@ -358,3 +358,307 @@ A first settlement simulation is not complete until it can demonstrate all of th
 8. A visual or AI narration failure does not erase or invent simulation outcomes.
 
 These checks define implementation readiness for the first slice. They do not claim that the simulator has been built or tested.
+
+
+## 15. Population, Demography, and Migration
+
+Population is a changing system, not a decorative number attached to a region. A population figure is meaningful only when its date, geographic boundary, and inclusion rules are clear.
+
+### Established reference points
+
+- The regional and faction records contain population estimates for the world as it stands in 1312 AV. Treat these as the present-day baseline, not timeless totals.
+- The Greywater Fever has already reduced the Drownlands population from its pre-fever estimate. This is an active demographic shock, not merely a background danger.
+- The known-world population is recorded as approximately 7.6 million in the population reconciliation notes. The word *approximately* matters: regional and lineage figures are not all census-quality counts.
+- **Boundary example:** The established Deepfolk total of about 480,000 is a lineage-wide figure, not a count confined to the Spine. The Spine's regional estimate is about 450,000 Deepfolk, while the separately counted Sink population is mostly Deepfolk. Treat the figures as overlapping categories by residence and lineage, not as numbers to add together. The exact split of Sink residents by lineage is not specified.
+- Regional population, people/lineage population, and faction membership are different measures. A person may live in one region, belong to a lineage, and owe allegiance to an institution whose territory overlaps neither boundary.
+
+### Operational model
+
+A credible demographic record should distinguish:
+
+- **Total population:** everyone normally resident inside the defined boundary.
+- **Resident population:** people who live there, including children, elders, dependants, and people unable to work.
+- **Mobile population:** seasonal workers, sailors, traders, soldiers, pilgrims, itinerant families, refugees, and people temporarily displaced.
+- **Population by settlement:** cities, towns, villages, isolated households, camps, ships, and mobile communities.
+- **Age and life stage:** infants, children, working-age adults, and elders, using life stages appropriate to the established biology of the population.
+- **Household structure:** household size, kinship, dependants, apprentices, servants, thralls, and people living outside family units.
+- **Labor availability:** not every resident is a worker; illness, disability, age, pregnancy, care duties, training, imprisonment, and seasonal work affect available labor.
+- **Population change:** births, deaths, immigration, emigration, displacement, and changes in the boundary or counting method.
+
+Do not infer a population's age structure, birth rate, death rate, fertility, life expectancy, or migration rate from its total size. Those require evidence or a clearly labelled reference estimate.
+
+### Causal pressures
+
+- A disease outbreak changes mortality, care needs, labor availability, household income, food production, prices, migration, and confidence in institutions.
+- War changes population through death, injury, conscription, displacement, captivity, refugee movement, and the loss of skilled workers. Its effects continue after fighting stops.
+- A new road, port, engine route, mine, or market can attract workers and dependants, but only if housing, food, water, safety, and wages make settlement viable.
+- A bad harvest can cause debt, diet changes, seasonal migration, land loss, and household separation before it causes mass death.
+- A new industry may increase a town's population while draining skilled labor from villages or rival towns.
+- Population loss is not automatically reversed. Births, migration, housing, food, and social stability constrain recovery.
+
+### Measurement and uncertainty
+
+Every population figure should record its reference date, boundary, whether it is a count or estimate, and what groups are included. Round estimates to a precision justified by the method. Do not present an exact figure merely because a spreadsheet needs one.
+
+Where no census system is established, possible sources of knowledge include tax rolls, household registers, clan rolls, guild records, military musters, temple records, port tallies, grain assessments, and local estimates. These sources count different people for different purposes and may omit people deliberately or unintentionally. Their existence in a particular realm must be established before it is treated as canon.
+
+**Open:** The current files do not yet define a consistent census method, age structure, urban/rural split, household-size distribution, birth and death rates, or migration flows for every region. These are important future reference gaps, not permission to invent precise figures.
+
+## 16. Markets, Money, Credit, and Trade
+
+### Established reference points
+
+- File [[13 > Currency and Economy]] records the currencies, exchange values, wages, prices, industries, trade routes, debt, and class divisions known for 1312 AV.
+- Those wages and prices are specifically anchored to Greyhallow unless another location is stated. They are not universal prices for all Marrow.
+- Varrow uses crowns, marks, and bits; the Ashward uses stamped ashsteel bars; the Drownlands use salt-scrip; and Deepfolk prefer measured stillglass shards. These are not automatically interchangeable forms of a single stable currency.
+
+### Operational model
+
+A functioning economy needs more than a list of prices. It needs producers, buyers, intermediaries, rules, transport, storage, risk, and a way to settle obligations.
+
+- **Price formation:** availability, harvests, season, distance, spoilage, labor, material scarcity, taxes, tolls, monopoly, danger, and urgency all affect what a buyer actually pays.
+- **Purchasing power:** compare wages with the recurring costs of food, shelter, fuel, clothing, transport, care, taxes, and debt. A high daily wage does not mean prosperity if essential goods are scarce or expensive.
+- **Markets:** distinguish wholesale exchange, local markets, specialist markets, auctions, contract sales, barter, informal trade, and black markets where the source supports them.
+- **Credit:** a loan creates an obligation with a lender, borrower, principal, terms, due date, collateral or guarantor where applicable, and consequences for default. Debt can transfer power long after the original transaction.
+- **Commodity money:** where value is tied to a material such as ashsteel, salt, or stillglass, the material's usefulness, purity, supply, storage, transport, and changing demand affect its exchange value.
+- **Trade balance:** a region that imports food or fuel depends on the people and routes that supply it. A region that exports a strategic material can gain leverage, but also becomes vulnerable to blockade, substitution, theft, or depletion.
+- **Access:** goods can exist in a market while remaining unaffordable to most households. Record who can buy, who receives credit, who is excluded, and who controls distribution.
+- **Informal exchange:** gifts, reciprocal labor, household sharing, clan obligations, favors, patronage, and religious relief may move resources without a posted price.
+
+### Economic consequences
+
+A price increase should have a cause and should affect different groups differently. Higher grain prices help some sellers and harm buyers; a higher stillglass price benefits some producers while making engines more expensive to build and maintain. A trade interruption may first create delays and uncertainty, then stockpiling, rationing, substitution, debt, unemployment, and political pressure.
+
+Do not make every shortage produce an immediate market collapse. Households draw on stores, merchants change routes, authorities intervene, substitutes appear, and some people go without. The sequence depends on reserves, wealth, transport, law, and the duration of the shock.
+
+### Economic completeness test
+
+For each major good or industry, identify its source, labor, tools, processing, ownership, storage, transport, buyers, substitutes, hazards, waste, and the people who profit or bear the cost. For each major market, identify who sets rules, who can enter, how disputes are settled, and how fraud or default is handled.
+
+**Open:** The current currency entries do not fully establish who issues each currency, what backs each issue, the institutions that exchange currencies, the normal credit instruments outside Varrow, or the standard weights and measures used between regions. Do not invent a universal banking system or fixed exchange rates beyond those recorded in file 13.
+
+**Open supply-chain conflict:** The Deep Clans claim a monopoly on stillglass crystal, but the resource entry records crystal veins under both the Spine and Ashward, while the Ash Concord is a major stillglass producer and exporter. The sources do not yet clarify whether the distinction is between raw crystal and finished stillglass, deposit quality, extraction rights, or trade control. Preserve this as an unresolved source conflict; do not build a definitive trade model around it until reconciled.
+
+## 17. Warfare, Security, and Strategic Logistics
+
+War is an extension of political, economic, geographic, and social systems. An army cannot exist independently of the population and infrastructure that sustain it.
+
+### Established reference points
+
+- File [[07 > Military Forces and Orders]] records the known armed organizations, manpower, ships, and strategic relationships.
+- File [[13 > Governments]] records each realm's form of rule, institutions, taxation, enforcement, and foreign relations.
+- Geography, seasons, routes, engines, food production, and material supply constrain movement and military capability.
+
+### Operational model
+
+A force's practical strength depends on more than its nominal headcount:
+
+- **Recruitment:** who can be called, who volunteers, who is compelled, what exemptions exist, and what happens to households when workers leave.
+- **Training:** time, instructors, equipment, discipline, unit cohesion, and experience.
+- **Command:** authority, communication, succession, coordination, intelligence, and the ability to change a plan when information is wrong.
+- **Sustainment:** food, clean water, fuel, ammunition or other established consumables, clothing, shelter, medical care, replacement parts, animal care, and transport.
+- **Readiness:** a soldier, ship, engine, or fortification may exist on a roster but be unavailable because of illness, repair, weather, crew shortage, poor supply, or political refusal.
+- **Geography:** roads, rivers, passes, tides, coastlines, caves, weather, and local guides determine where forces can move and how quickly.
+- **Finance:** wages, provisions, shipbuilding, repairs, fortifications, pensions, and compensation compete with every other public expense.
+- **Civilian effects:** requisition, displacement, damaged crops, interrupted trade, disease, conscription, and the return of injured people alter the society that survives the war.
+- **Political limits:** allies may refuse, commanders may compete, local leaders may withhold supplies, and a victory may create debts or territorial problems the ruler cannot afford.
+
+A fleet's number of hulls is not the same as the number ready to sail. A force's number of fighters is not the same as the number it can deploy at one time. Record the difference whenever the source provides enough evidence.
+
+### Conflict as a process
+
+A conflict should have identifiable interests, decision-makers, grievances, resources, constraints, escalation points, and possible exits. War changes incentives and creates new interests; it does not pause ordinary life. Armies still need food, merchants still seek profit, families still make decisions, and institutions still compete for authority.
+
+Do not add battle outcomes, casualty totals, equipment, or military doctrine simply to make a faction seem formidable. Establish the strategic purpose and logistical conditions first. Keep operational assumptions separate from canon.
+
+**Open:** The existing records establish broad force sizes and some equipment, but not consistent readiness rates, recruitment systems, training cycles, command structures, supply consumption, medical capacity, reserve forces, or replacement rates across every realm.
+
+## 18. Institutional Capacity and Everyday Power
+
+A government or organization is not powerful merely because its entry says it rules a region. Its authority has to be carried by people, records, resources, communication, and enforcement.
+
+### Operational model
+
+For each major institution, distinguish:
+
+- **Formal authority:** what its charter, law, oath, custom, or ruler says it may do.
+- **Practical reach:** where its officers can actually travel, communicate, collect, inspect, judge, or intervene.
+- **Personnel:** who performs the work, how they are appointed or trained, who pays them, and who can replace them.
+- **Resources:** money, food, buildings, tools, records, transport, weapons, and specialist knowledge.
+- **Information:** what the institution knows, how it learns it, how reliable its records are, and what it chooses to conceal.
+- **Legitimacy:** why people obey: fear, habit, belief, mutual benefit, loyalty, law, dependence, or lack of alternatives.
+- **Accountability:** who can challenge a decision, inspect a record, remove an official, or punish abuse.
+- **Competing authority:** family, clan, guild, temple, military command, landowner, local custom, and informal networks may overlap with the state.
+- **Failure modes:** unpaid staff, missing records, local resistance, corruption, factional capture, poor communication, resource shortage, and contradictory orders.
+
+A law's written text, the official interpretation, the local custom, and what actually happens to a person can all differ. Record those distinctions rather than treating the law as uniformly enforced across an entire realm.
+
+### Institutional consequences
+
+When a ruler changes a law, the effect should travel through the institution that implements it. Officials need to hear the order, understand it, have the authority and resources to act, and decide to comply. Local people may adapt, evade, resist, exploit, or misunderstand it. The gap between decree and lived reality is a major source of believable political history.
+
+## 19. Worldbuilding Completeness and Realism Review
+
+Use this review when creating or expanding a major entry. It is a quality standard, not a requirement to fill every field with invented detail.
+
+### The system test
+
+- **Identity and origin:** What is this, where did it come from, and what makes it distinct?
+- **Place:** Where is it, what surrounds it, and what physical conditions shape it?
+- **People:** Who uses, maintains, controls, depends on, fears, or opposes it?
+- **Inputs:** What does it consume or require: labor, food, water, energy, materials, knowledge, money, trust, or time?
+- **Outputs:** What does it produce, provide, change, or make possible?
+- **Constraints:** What limits its scale, range, speed, reliability, access, or use?
+- **Maintenance:** Who repairs, renews, teaches, governs, cleans, feeds, funds, or replaces it?
+- **Costs and distribution:** Who pays, who benefits, who is excluded, and who bears hidden or delayed costs?
+- **Dependencies:** Which other people, places, institutions, species, routes, resources, or rules must work for it to function?
+- **Failure modes:** What happens when a key person, resource, route, belief, or institution fails?
+- **Time:** How does it change by day, season, generation, political era, or historical event?
+- **Knowledge:** What is objectively true, what do inhabitants know, what do they believe, and how could they find out?
+- **Conflict:** Who wants it to remain as it is, who wants it changed, and what can each side realistically do?
+- **Evidence and status:** Is the detail established canon, a derived calculation, an operational model, an estimate, or an open question?
+
+### The ordinary-life test
+
+For a place and the people who live there, be able to explain how an ordinary household obtains drinking water, food, fuel, shelter, clothing, work, care, news, and protection; how it handles waste and the dead; what it owes to family, guild, clan, temple, ruler, or creditor; and what changes when a harvest fails, a worker becomes ill, a road closes, or a relative dies.
+
+The answer should differ by region, class, occupation, species, season, and household circumstances. If the same answer fits every settlement, the world has probably been flattened too far.
+
+### The history test
+
+A major institution, border, custom, technology, rivalry, or social division should have a history. Explain what created it, what it replaced, who benefited, who resisted, what unintended consequences followed, and why it still exists. Do not make every old event a war or every custom the result of one king's decree.
+
+### The consistency test
+
+Before adding a detail, check its dependencies in the source files. A new population figure must agree with regional and lineage totals. A new trade route must fit geography and travel conditions. A new technology must have materials, workers, energy, maintenance, and a reason to spread. A new law must fit the government and its enforcement capacity. A new cultural practice must fit the people, environment, history, and existing beliefs.
+
+If the evidence does not settle a question, preserve the uncertainty. A believable unknown is better than a confident contradiction.
+
+
+## 20. Regional Systems: How the Known Lands Depend on One Another
+
+These snapshots connect established regional facts into working systems. They are not new canon and do not add unrecorded settlements, crops, institutions, or statistics. **Established** points repeat source material; **Operational implications** describe dependencies that a writer or future simulation should preserve.
+
+### The Heartlands of Varrow
+
+**Established**
+- The Vell's river valleys support extensive farmland; the region grows about ten percent more food than it consumes in a good year.
+- Grain, wool, timber, iron, and engine production support its economy. It exports grain, wool, and engines and imports stillglass, salt, ashsteel, whale oil, and Greyroot timber.
+- Spring floods, Greywater Fever, Warm Hand activity, and engine explosions are recorded dangers.
+- The Kingdom of Varrow controls the region. The Vell barges and King's Road connect it to other parts of the known lands.
+
+**Operational implications**
+- The Heartlands are a major food supplier, so harvest conditions affect more than local households. A surplus is only useful to distant buyers if it can be stored, transported, protected, and sold.
+- The region's dependence on imported stillglass and ashsteel constrains its engine industry. A shortage can delay expansion and repairs even when local workshops and workers are available.
+- River access is both an economic advantage and a vulnerability. Floods, contamination, tolls, conflict, or disruption along the Vell can affect movement as well as nearby farms.
+- Engine growth links the crown's industrial ambitions to imported materials, skilled labor, credit, and the timber demands of Greyroot.
+
+### The Spine
+
+**Established**
+- The Spine contains high mountains, deep valleys, extensive caves, and the Deep Roads. Deepfolk live mainly below ground; some human herders live above.
+- The region produces about two-fifths of its food from cave mushrooms, blindfish, and goats. It imports grain and exports iron, silver, coal, and stillglass crystal.
+- Pass storms, cave-ins, earthquakes, and Sink crawlers are established hazards. The underground environment is described as cool and damp, around 50°F.
+
+**Operational implications**
+- The Deep Clans' food security depends partly on reliable surface trade. The region cannot be treated as fully self-sufficient simply because its mines are productive.
+- The Deep Roads are simultaneously transport infrastructure, a security boundary, a source of toll revenue, and a means of political leverage.
+- Mining, settlement, and transport share the same underground environment. A collapse can threaten workers, homes, routes, stored goods, and the ability to move food.
+- The value of stillglass crystal creates a tension between commercial extraction and the safety of tunnels, clan territory, and sealed places.
+
+### The Sink
+
+**Established**
+- The Sink is a forty-mile collapsed basin with unstable walls and recurring sinkholes. Lastlight stands on its rim; Sunken Varrow lies below.
+- It produces almost no food. Lastlight imports nearly all its provisions at about three times Greyhallow prices and exports leavings and Seamstone.
+- No single authority controls the region. Varrow and the Deep Clans both claim it; relic brokers enforce their own rules in Lastlight.
+- Collapses, falls, Sink crawlers, and rival relic hunters are established dangers.
+
+**Operational implications**
+- Lastlight's economy depends on a continuous flow of food, water, rope-lift access, replacement equipment, and people willing to accept unusual risks. High prices reflect isolation and danger, not simply merchant greed.
+- The brokers' control over claims and rope lifts gives them power over both commerce and physical survival.
+- The region's valuable finds create incentives for dangerous excavation. A discovery can enrich a crew while destabilizing the very ground and routes that sustain the town.
+- Competing territorial claims do not automatically produce effective government. Authority should be tracked by the specific activity, location, and group able to enforce it.
+
+### The Pale
+
+**Established**
+- The Pale is a cold northern region of tundra, ice fields, and frozen coast. Its people rely on elk, fish, whales, and Pale lichen; a hard winter can bring hunger.
+- It exports furs and whale oil and imports grain and iron. The Pale Holds are a confederation of about forty clans; the Moot can call roughly twelve thousand spears, and about seventy whaling boats are recorded.
+- Whiteouts, severe cold, elk stampedes, and seasonal limits on travel shape life. The Pale never signed the Cold Accord.
+
+**Operational implications**
+- Food stores and winter preparation are central to household security. A poor hunting season, unsafe ice, or loss of boats can matter more than a distant political dispute.
+- Clan-level obligations and guest-right provide social resilience, but they do not remove scarcity. The decision to feed a guest, adopt an outsider, or retain a thrall has material consequences.
+- Whale oil is both a trade good and a strategic resource. Refusing to sell it to Varrow is an economic and political decision with costs for both sides.
+- Military strength is tied to the seasonal availability of people, food, transport, and hunting equipment, not simply the number of adults.
+
+### Greyroot
+
+**Established**
+- Greyroot is a cool, wet ancient forest of birch and wild cherry, moss, and fungus. Villages cluster mainly along its southern edge.
+- The region grows about seven-tenths of its food and obtains the rest from the Heartlands. It exports timber, bloodbirch sap, and gravecaps, and buys grain.
+- Varrow claims Greyroot, while the Mycel actually holds it. The Weeping Grove, Choir-walkers, and the danger of getting lost are established features.
+
+**Operational implications**
+- Timber extraction is not an unlimited resource stream. Harvesting affects habitat, future timber supply, travel, and the organisms that depend on the forest.
+- The difference between Varrow's claim and Mycel control should shape access, negotiation, and enforcement. A map border does not guarantee that a government can collect taxes or protect workers there.
+- Dependence on imported grain connects forest households to Heartland harvests and transport routes.
+- The region's ecology and political authority are unusually entangled: decisions about roads, cutting, settlement, or extraction may affect both human livelihoods and the Mycel's interests.
+
+### The Drownlands
+
+**Established**
+- The Drownlands comprise marsh, mangrove, tidal flats, islands, and drowned forests along Ossland's west coast. Settlements use stilt houses and waterways.
+- The Tidekin rely on fish, shellfish, saltreed, and salt. The region normally feeds itself from coastal resources, but Greywater Fever has reduced food production to about three-quarters of normal.
+- The population has fallen from about 660,000 to 600,000. The Tide Courts comprise about thirty boat clans, with roughly four thousand fishing boats and sixty armed ships recorded.
+- Storm season, the Widow's Tides, fever, and wailers are established dangers.
+
+**Operational implications**
+- Water is transport, food source, boundary, and public-health risk at once. A route that is navigable can still be unsafe because of tides, storms, disease, or local control.
+- The fever's waterborne route means access to safe drinking water, drainage, boiling, and knowledge of contamination can matter more than the visible presence of sick people.
+- A fall in fishing and shellfish production affects household meals, trade exports, salt-scrip confidence, clan obligations, and the Tide Courts' ability to fund a response.
+- Boat ownership, seaworthiness, crews, nets, landing rights, preservation capacity, and weather all constrain the nominal size of the fishing fleet.
+
+### The Ashward
+
+**Established**
+- The Ashward is a volcanic island chain with black rock, obsidian fields, hot springs, active volcanoes, and floatstone around active vents.
+- The Ashkin grow about three-fifths of their food on volcanic soil and from the sea, importing the rest, mostly grain from Varrow.
+- The Ash Concord's nine forge-states produce ashsteel, sulfur, obsidian, stillglass, and yoke. Its recorded fleet is about 140 ships, including fourteen engine ships, with six more under construction.
+- Eruptions, poisonous fumes, ashhounds, and the ash season are established hazards.
+
+**Operational implications**
+- The same volcanic conditions that support valuable materials also threaten workers, settlements, crops, ships, and transport.
+- Forge production depends on a chain of extraction, fuel or heat, skilled labor, tools, maintenance, and safe movement of finished goods. A forge-state's output cannot be inferred from its number of furnaces alone.
+- Imported grain creates a strategic dependency on sea lanes and relations with Varrow. A naval rivalry can threaten food security as well as military security.
+- The Ash Concord's industrial and naval ambitions compete for labor, materials, money, and shipbuilding capacity.
+
+### The Warm Barrens
+
+**Established**
+- The Warm Barrens are dry, cracked badlands at Ossland's eastern edge. The ground remains warm, rain is rare, and violent spring cloudbursts can flood the cracks.
+- About twelve thousand Hollowborn camps and exiles live there. No government controls it; Varrow sends exiles there.
+- The region grows almost nothing. Its inhabitants rely on smuggled food and trade Seamstone and leavings to Lastlight.
+- The Hot Wells, Seamrot, and dangerous inhabitants are established threats.
+
+**Operational implications**
+- Food access is the region's central dependency. Control of a smuggling route, water source, or reliable buyer can be more powerful than formal political title.
+- Seamstone and leavings create a dangerous export economy: the people most exposed to the material's hazards may have the least ability to refuse the work.
+- Exile is not merely a legal sentence. It changes a person's access to food, shelter, protection, family, and ordinary trade.
+- The region's lack of formal government does not mean an absence of power. Camps, traders, armed groups, guides, and whoever controls scarce supplies can exert local authority.
+
+### Cross-region dependencies
+
+The known lands are not eight independent backdrops. Their established exchanges create a network:
+
+- The Heartlands supply grain and depend on imported industrial materials and Greyroot timber.
+- The Spine supplies minerals and stillglass crystal but imports a substantial share of its food.
+- The Sink depends on imported provisions and exports dangerous finds.
+- The Pale exports furs and whale oil while importing grain and iron.
+- Greyroot supplies timber and forest products while depending on Heartland grain.
+- The Drownlands supply salt and coastal food while facing a disease-driven production crisis.
+- The Ashward supplies manufactured materials but imports much of its grain from Varrow.
+- The Warm Barrens depend on smuggling and trade with Lastlight.
+
+A disruption in one region can therefore travel through several others. The effects should be traced through actual routes, goods, institutions, and decisions rather than represented by a generic world-wide shortage.

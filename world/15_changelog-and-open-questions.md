@@ -6,6 +6,8 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-16 | 03, 05, 07, 15 | Audited the Deepfolk population across regional and lineage boundaries: the Spine's approximately 450,000 and the mostly-Deepfolk population of the Sink are components of the established 480,000 total. No population correction was needed. |
+| 2026-12-16 | 25 | Expanded the living-systems reference with demography, markets and credit, military logistics, institutional capacity, a practical realism/completeness review, and connected regional economic/dependency snapshots. These are operational models, not new canon. |
 | 2026-12-16 | 02, 12, 15 | Reconciled the open-question register with the current source, recorded the one-way Quiet and the established stillglass surplus, linked unresolved technical mechanics, and corrected the master timeline order and ongoing Engine Age status. |
 | 2026-12-16 | 22–24, 05, 09, 16, app, tools | Added searchable atlas indexes, cross-links, glossary categories, and clinical/biological reference documents for existing canon. |
 | 2026-12-16 | 09, 24 | Added a clinical atlas for Greywater Fever, Seamrot, and Husk-lung. It preserves their established transmission routes, severity, and treatment while distinguishing observed symptoms from clinical models and unresolved causes. |
@@ -110,6 +112,8 @@ _Places where new info conflicts with existing canon. Hunter decides._
 | C11 — The Pale's Sunreturn ("when the sun rises after the long dark") needs polar night, which the known lands — all within one degree of latitude on a world this big — can't have in only one place. | 06 > Pale Culture, 02 > The Size of Marrow | Resolved 2026-12-14 — the known lands lie about 40° north; Sunreturn marks the end of the winter whiteout on the high Pale |
 | C12 — The beings always know what is happening (Hunter), but Luxna's gift is "knows anything it has studied" and its goal is to know everything, which would mean nothing if every being already knew it all. | 01 > Canon Rules, 08 > The Ancients (group), 08 > Luxna | Resolved 2026-12-14 — every being sees what happens; Luxna alone knows the inside of what it has studied: secrets, thoughts, and how things work |
 | C13 — The Observer is older than every other being (Hunter), but Hush is recorded as "the first being of all" (08 Hush; Vail's secret; 19 The Testimony of the Faceless). | 08 > The Observer, 08 > Hush, 08 > Vail, 19 > The Testimony of the Faceless | Resolved 2026-12-15 — the Observer made the beings; Hush was the first it made, so Hush is still the first being (Hunter) |
+
+| C14 — The Deep Clans claim a monopoly on stillglass crystal, but the Stillglass entry records deposits in both the Spine and Ashward, and the Ash Concord is a major stillglass producer and exporter. | 03 > The Spine and The Ashward; 07 > The Deep Clans and The Ash Concord; 11 > Stillglass | Open — clarify whether the deposits differ in quality, whether control applies to extraction or trade rather than geology, or whether the monopoly claim is overstated. Do not reconcile by assumption. |
 
 ## Ideas Awaiting Hunter
 _Claude's proposals that aren't canon yet._

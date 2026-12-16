@@ -46,7 +46,7 @@ assert.throws(() => journal.append({ type: 'old', worldTimeMs: 4 }), /backwards/
 assert.throws(() => journal.append({ type: 'bad-shape', worldTimeMs: 9, actorIds: 'not-an-array' }), /must be arrays/); checks++;
 const afterInvalid = journal.append({ type: 'after-invalid', worldTimeMs: 9 });
 ok(afterInvalid.sequence === 3, 'rejected event does not consume a journal sequence');
-ok(journal.snapshot().events.length === 2, 'journal snapshot preserves event history');
+ok(journal.snapshot().events.length === 3, 'journal snapshot preserves event history');
 
 const registry = Core.createEntityRegistry();
 registry.add({ id: 'person-1', type: 'person', lifecycle: 'alive', name: 'Test Person' });

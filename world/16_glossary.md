@@ -209,6 +209,7 @@
 - **Marrow** — realm/concept — The physical world — 02 — _also heard as: Mirror_
 - **Maw** — person/being — Being of weight, falling, and hunger; holds up gravity — the pull of every piece of matter on every other — 08 — _also heard as: —_
 - **Merci** — person/being — Being of forgiveness, love, and hope — 08 — _also heard as: Mercy_
+- **Millcross** — place — River village and milling settlement — 04 — _also heard as: —_
 - **Mirage** — power/magic/invention — Works on perception: illusions, turning unseen, false sounds and feelings — and seeing through other… — 10 — _also heard as: —_
 - **Mirewyrms** — creature/plant — Dragon — a two-legged swamp serpent (our stories' lindworm, but it lives like a crocodile). Wild; can't be… — 09 — _also heard as: —_
 - **Mirren Cole** — person/being — The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk… — 08 — _also heard as: —_

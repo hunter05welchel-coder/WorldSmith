@@ -22,7 +22,7 @@ Marrow will run on its own. Until then it waits in **the Stillness**: time stopp
 - **The cap (Hunter, 2026-12-14):** $5 a month to start, raised to $20 a month on Friday, 18 December 2026. Time won't start before then, so the world will begin on $20. The credits are bought on the Claude Console before the start. Because the world runs in the app, the API key goes into the app's settings on each device, the same way the GitHub token does — only Hunter ever sees it.
 - **The world doesn't wait for the camera (Hunter, 2026-12-14):** like a film that follows one story while the rest of the world keeps moving. While the app is open, every place moves forward, not just the one on screen, and everything is kept on record: who did what, where, and when. Cut back to a place and everything that happened while you were away has happened, and the Chronicle lets you catch up. Watching never changes what happens. AI choices go by importance alone; the camera only adds the words and voices for what you're watching.
 - **Hunter's role once time starts:** watch, and add expansions. The present is never edited.
-- **When time starts:** when the setup checklist below is done. World fundamentals come first, and time doesn't start until every possible Deed — every little and major choice anyone could make — is written.
+- **When time starts:** only after the complete world and its visual representation are both finished and integrated. They are one and the same: neither the simulation nor the living map starts on its own. World fundamentals come first, and time doesn't start until every possible Deed — every little and major choice anyone could make — is written and the visual world can show the world actually happening.
 
 ## How it will run
 - **Only while watched (Hunter, 2026-12-15).** The world runs while the app is open and stops the moment it's closed, and no one inside notices. So it runs in the app itself, on the phone or the Chromebook, with no always-on server and no hourly job, and it's saved as it goes so it picks up exactly where it stopped, on either device. _This replaces running all the time on a server, and the hourly GitHub job before that._
@@ -80,7 +80,12 @@ Every item on this list needs a solid first pass, not every last thing: section 
 12. **Town layouts** — each town's real shape and size: where it sits against its river, coast, or hill; walls and gates; streets; where each district and landmark stands; how many buildings and what they look like. With this, every town can be drawn in 3D true to canon, and grows from there. ✓ (first pass: Layout and Look for all 18 places in 04)
 
 ## Build stages (after the fundamentals)
-1. The world in the app: a clock that runs only while the app is open, skipping ahead with its log, saved world state, the Chronicle, stage directions, and live movement on the map.
-2. Minds and groups; the Currents.
-3. Watching moments: zooming from the world into a city in 3D, its buildings and people seen from above in a western-animation style; outlines and subtitles; AI voices with the spending cap.
+1. **Build the integrated world and its visual form together.** The world-state engine, clock, persistence, minds, groups, Currents, Deeds, Observer, Chronicle, and causal event history must be developed alongside the globe/map, terrain, settlements, buildings, inhabitants, creatures, cosmic beings, close-up views, movement, and live event scenes. Both sides share one authoritative state and one clock. Neither is activated independently.
+2. Complete end-to-end integration and verification: every consequential simulation event can be seen at the appropriate scale, and every visible state is derived from committed world truth. Test save/restore, entity focus, scene reconstruction, rendering failure, and consistency across scales while the world clock remains stopped.
+3. **First start.** Only after the integrated world-and-visual readiness gate passes does Marrow leave the Stillness and begin advancing from 9 Longdark, 1312 AV. The active-foreground clock and approved skip behavior then apply.
 4. Expansions.
+
+
+## One world, one start (Hunter, 2026-12-16)
+
+Marrow's simulation and its visual world are not separate products. The world is what is happening; the map, globe, settlements, inhabitants, creatures, cosmic entities, and watchable events are how that same world exists visibly to the Observer. The simulation must not start behind an unfinished map, and a map preview must not be mistaken for the living world. Both may be developed and tested as inactive components, but neither the world clock nor the live visual world is activated until they are complete, integrated, and verified together. Their shared state, identities, spatial facts, clock, and event transactions must remain consistent. Until that single activation gate passes, Marrow remains in the Stillness.

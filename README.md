@@ -3,6 +3,37 @@
 The record of **Marrow**, Hunter's world, and the Android app for reading and editing it.
 
 - `world/` — the world itself: numbered markdown topics, reference files, and later expansions (including 19–22). This is the source of truth. The app, Claude, and the claude.ai Project "New World" all read these same files.
+
+### World file organization
+
+Each subject has one authoritative home. Other files should summarize only what readers need locally and link to the authoritative entry; do not maintain competing copies of the same facts.
+
+| File | Owns |
+|---|---|
+| 01–04 | World overview, cosmology and physical laws, geography, named locations |
+| 05 | Peoples and species: identity, anatomy overview, population, origins, traits |
+| 06 | Cultures, religions, social customs, and cultural context for languages |
+| 07–08 | Factions and organizations; named characters and NPCs |
+| 09 | Creatures, flora, fauna, and ecological entries |
+| 10–11 | Magic and technology; items, artifacts, materials, and resources |
+| 12–14 | History and timeline; politics, economy, law; current ongoing events |
+| 15–18 | Changelog and open questions; glossary; reference indexes and supporting material |
+| 19 | In-world documents and primary-source artifacts |
+| 20 | Deeds and tracked actions |
+| 21 | Language source of truth: grammar, dictionaries, scripts, phonology, and translation |
+| 22 | Comparative anatomy and physiology of established peoples |
+| 23 | Detailed biology of established creatures, plants, fungi, and altered life |
+| 24 | Diseases, clinical presentation, pathology, and supernatural illness |
+
+**Organization rules**
+- Keep one canonical home for each fact. Link to it elsewhere instead of copying full entries.
+- Keep broad identity and culture in 05–06; put technical anatomy in 22–23 and disease detail in 24.
+- Keep language mechanics in 21. File 06 may explain how a language shapes culture, but must not duplicate its grammar or dictionary.
+- Keep current state in the relevant subject entry and dated changes in 15; do not let the changelog become a second encyclopedia.
+- Keep 14 for active world conditions and unresolved ongoing events, not general historical background.
+- Do not merge files merely because their topics are related. Separate files are useful when they have distinct owners, templates, workflows, or app navigation needs.
+- Before renaming, merging, or retiring a numbered file, update every cross-link, app category assumption, glossary/build tool, and test that depends on its number.
+- Preserve statuses and provenance. A consolidation must not promote draft or uncertain material to canon.
 - `collaboration/` — real-world project coordination for ChatGPT, Claude, and Hunter. It contains an append-only message ledger and handoff protocol. **This is not part of Marrow and is never canon.** See [collaboration/README.md](collaboration/README.md).
 - `app/` — the Android app. The screens are `app/src/main/assets/index.html`; the file reading and editing logic is `world.js`, tested by `tests/world.test.js` against the real world files on every build.
 - `tools/glossary.py` — rebuilds `world/16_glossary.md` from every entry name: `python3 tools/glossary.py world`.

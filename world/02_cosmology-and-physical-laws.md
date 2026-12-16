@@ -127,7 +127,7 @@ The default rule in Marrow is physical consistency. Matter, energy, heat, light,
 
 ### The defined exceptions
 
-There are only specific, established departures from ordinary physics:
+For the material world, the defined departures from ordinary physical law are specific:
 
 | Exception | What is different | What remains true |
 |---|---|---|

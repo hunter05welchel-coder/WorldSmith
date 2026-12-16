@@ -91,6 +91,85 @@ _Entry template:_
 - **Current state:** Held still in the Stillness. Seven haven't been placed yet: Shiver, Gulf, Mute, and Fathom live in the deep; Lode is in the rock; Peer is never seen; Flicker is never the same shape twice.
 - **Last updated:** 9 Longdark, 1312 AV
 
+## The Present Day Beneath the Headlines
+
+_This section describes the practical condition of the world at the same frozen moment: 9 Longdark, 1312 AV, midday. These are concurrent pressures, not a sequence of new events. No outcome below has occurred merely because its consequences are foreseeable._
+
+### The Vell line and the fever's passage
+
+The Ironguard's line is not a continuous wall. It is a chain of camps, river watches, ferry controls, road patrols, supply points, and quarantine posts. Six thousand soldiers are assigned along the Vell, but that number does not mean six thousand are available at every crossing. Men rotate through watch, food distribution, sick duty, repairs, and escort work. A post can be properly manned on its muster roll and still be weak at the moment a boat appears.
+
+The fever's movement is made harder to read by the river's ordinary traffic. Grain, fuel, salt, timber, medicine, and people still need to move. Every barge turned away can leave a settlement short of food; every barge admitted can carry infection beyond the quarantine. The line's officers are forced to make decisions with incomplete manifests and inconsistent reports. The fever's presence in standing water is not known to them, so they tend to judge danger by sick passengers, visible cargo, and the origin of a vessel.
+
+Edric Pike's night unloadings exploit the difference between the official line and the river's working geography. The barges are brought ashore below the watched crossings, and paid soldiers look away. Pike believes he is protecting Vellmouth's trade and earning enough to survive whichever authority rules next. He does not know that these unloadings are helping the fever pass the line. The soldiers taking his money know they are breaking orders; they do not know the full consequence either.
+
+Garrick Hale receives reports that describe the line as holding. The reports are not wholly false: the main crossings remain watched, and the Ironguard has not abandoned its posts. They are incomplete because the illegal landings sit outside the reporting chain. A commander can only correct a breach he can see. His current confidence is therefore stronger than the actual security of the river.
+
+### Saltmere's hospital, docks, and missing dead
+
+Saltmere's fever hospital has 300 beds and 412 sick people. The difference is managed through overflow spaces, improvised bedding, and people waiting for a place that may not become available. The Blossom Sisters are short of food as well as medicine. Quicken can close wounds and rebuild damaged flesh, but it cannot create nourishment without drawing on the healer's own body. Ysolde is already showing the physical cost.
+
+The cooling boats are a second system running beside the hospital. They are supposed to carry the dead to the Wardens, where bodies can be cooled before they are raised. The boats leave with more bodies than they deliver. This discrepancy is visible to dock workers, healers, and families, but each group sees only one part of the route. Ysolde has counted the hospital's departures and written to the Tide Court three times. Corra Brine has counted the missing members of her own household. Hesper has found evidence that locked boats arrive light. None yet holds the complete chain of proof.
+
+Imara's bargain with the Warm Hand has become part of the city's emergency routine, even though it remains secret. She can tell herself that the bodies would otherwise overwhelm the docks and that the living need the boats. That practical argument does not change what happens to the dead after they are taken. The arrangement also gives Cindral leverage: the Warm Hand is not simply stealing bodies from the Court; it is receiving bodies through a ruler who needs the service.
+
+The Drowned Bell's trapdoor provides one local transfer point. Mags Tolle does not ask what passes through it. Pell Grubb knows which fever houses have someone close to death and when the tide permits a quiet landing. Their small roles connect the hospital crisis to Cindral's wider supply chain. Neither needs to know the whole plan for the plan to function.
+
+### The Coldhouse and the limits of pursuit
+
+The Wardens cannot be everywhere. Hesper is in the fever pits, while Noll Ferrow keeps the Coldhouse, its archive, and the Ice Cells operating. The institution must continue receiving bodies, maintaining coldboxes, training replacements, recording deaths, and holding prisoners even as its commander pursues the Warm Hand. The Coldhouse is not a single force that can move as one body; every Warden sent into the Drownlands is one less person available to keep the dead cold elsewhere.
+
+Mirren Cole remains a source whose usefulness is inseparable from her unreliability. Hesper brings her pieces of husks and asks for the raiser's direction. Mirren has twice pointed the wrong way on purpose. Noll suspects it but cannot prove it. The Wardens have not dismissed her because the ability is rare and the alternative is to search without it. Their dependence on a prisoner they distrust is a weakness Cindral can exploit without ever speaking to Mirren.
+
+The Warm Hand's advantage is not simply that it can raise bodies quickly. It has local contacts, heated storage, knowledge of the fever houses, and people willing to move bodies for money or protection. The Wardens must identify a death, reach the body, secure it, and prevent a raising. The Warm Hand needs only one successful transfer to add another husk to its labor force.
+
+### The engine race and the stillglass bottleneck
+
+Varrow and the Ash Concord are not competing over a finished machine alone. They compete over stillglass, trained makers, fuel, skilled labor, shipyards, repair capacity, and the ability to replace a failed component. An engine ship that cannot be repaired is a temporary advantage. A foundry that cannot secure stillglass becomes a building full of idle workers and expensive tools.
+
+Varrow has nine engine ships; the Ash Concord has fourteen. The Concord's advantage at sea does not settle the contest because the crown still has foundries, debt leverage, and the Thace Engine's original design lineage. House Kessel owns twenty-three foundries and six banks, and the crown owes it about 2.2 million crowns. Corin can influence the race through finance even when he cannot command the College or the Ironguard directly.
+
+Stillglass prices have tripled. The Deep Clans' control of the Deep Roads and their claims over deposits make every purchase a political negotiation. The Ash Concord's yoke shortage is a separate but related industrial limit: its vaults hold about a season's supply at the rate the crowns are buying. Ama knows the exact amount and has not told the council. Teshka knows the shortage is real but not the full reserve. Orra suspects the vaults are lower than officials admit. Drusa does not know there is a shortage at all.
+
+The stolen Thace Engine drawings have reached the Glassworks. Copying the design does not provide the original maker's tacit knowledge, nor does it explain the unexplained surplus in Thace's best stillglass. Thace's expedition to the Warm Barrens is planned for Thaw, 1313 AV. It has not departed. Grey Plover's family is being considered for guiding work, but the Hot Wells remain dangerous and the Hollowborn's knowledge of the Seams is not a guarantee of safety.
+
+### Lastlight and the crowded edge of the Sink
+
+The relic rush has changed Lastlight's ordinary economy. Lodging, food, rope, lamps, guides, digging tools, cart hire, salvage rights, and medical care are all in greater demand. A digger's wages may be paid in advance and then swallowed by a failed descent. Broker Row earns money from every crew that enters, but the deaths of board members who touched leavings have made the board's own position less secure.
+
+The Sink is not empty territory. Broker crews are cutting into Deepfolk tunnels, and Shale has already led guards against them twice this month. Old Brann wants the hunters driven out, but he has not chosen open war. Dace's fourth-shelf crew is tunneling toward Sunken Varrow's palace beneath a Mirage. The rest of the board does not know the tunnel is his. Sable's gift makes concealed routes less secure, but she has not agreed to become anyone's permanent instrument.
+
+The Bare Crown is a prize that different people want for different reasons. Corin believes it can expose lies. Dace intends to sell it twice. Sable wants to keep her independence. The Deep Clans want the incursions stopped. These goals cannot all be satisfied by one successful expedition, and the palace has not yet been reached.
+
+### The court's succession problem
+
+Aldric is alive, but his health is failing. His physicians believe he has a year or two; Vessa's Tithe has concealed some of his heart pain by transferring it into condemned prisoners. Three have died. Lys Merrow knows the king's condition is worse than the public understands and suspects the Tithers' Guild. Maren knows her father is ill but not how ill, and does not know the prisoners are carrying his pain.
+
+The rumor of the king's death was started by Ambrose Fell to see who would move. Corin has moved quickly. The rumor has not made the king dead, but it has made the succession question immediate in the minds of people who can profit from it. Bertram Aske knows three of the council's seven seats owe House Kessel money. If Maren dies, the council chooses the next ruler from the royal blood. Her six tethered guards make her security unusually intimate: their injuries reach her, and their deaths would kill her.
+
+The succession crisis therefore has no clean separation between family, law, finance, and physical security. A threat to Maren is also a threat to the crown's continuity. A debt held by Kessel is not merely a financial instrument when its owner wants the throne. The king's secrecy protects him in the short term while leaving his heir less prepared for the responsibilities she may soon inherit.
+
+### Frosthold before the Ice Gate closes
+
+The first snows have reached Rimegate. The Ice Gate is days from closing, and Captain Ilse Harrow holds it with about 300 soldiers where there should be 600. She wants the soldiers returned from the fever line, but Garrick cannot release them without weakening the Vell. She has not heard from the Pale since Ashfall and expects the usual winter pressure without knowing Orm Blackwater's exact plans.
+
+Frosthold's stores are a political fact. Hild Seventusk has whale oil and not enough food to carry her clan to Thaw. Asta refuses Varrow's offer because she fears dependence on mainland grain. Orm wants to raid south and replace Asta as the Moot's voice. These positions become harder to reconcile as travel closes and the season removes the option of waiting for better terms.
+
+The Pale's winter decisions are not made in a vacuum. A raid can bring food and prestige to one clan while drawing retaliation against another. A trade agreement can save lives now and create leverage for a foreign crown later. The Moot has not met at Sunreturn, and Orm has not yet made his challenge.
+
+### What remains unknown at the Stillness
+
+- The fever travels in standing water, but the people managing the quarantine do not know this.
+- The full route by which bodies pass from Saltmere's hospital and cooling boats to the Warm Hand is not yet established by any single investigator.
+- The three missing King's Listeners in Cinderhaven have not been found, and their fate is unknown.
+- Thace's stillglass surplus remains unexplained.
+- The exact consequences of the Ash Concord's hidden yoke shortage have not yet occurred.
+- The Bare Crown has not been recovered from Sunken Varrow.
+- The Sink's possible widening remains a vision and a threat, not a present confirmed physical event.
+- The Warm Hand's search for a relic has not succeeded.
+- The Pale Moot has not met at Sunreturn, and no succession or challenge has been decided.
+- No mortal soul has returned from the Quiet. The dead moved by the Warm Hand are husks, not restored people.
+
 ## Active Wars and Conflicts
 - No open wars. The Wardens of the Cold are fighting the Warm Hand in the Drownlands; the Deep Clans are skirmishing with relic hunters in the Sink; Pale raiders cross the Rime Wall in hard winters.
 

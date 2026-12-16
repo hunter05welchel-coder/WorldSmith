@@ -169,7 +169,7 @@ Named people receive individual simulation detail. Groups such as households, cr
 
 Named beasts are characters and must use the same identity, memory, and event principles as named people, with species-specific biology and capabilities.
 
-The Mycel requires a different agency model. Each network is one thinking choir spread across miles of soil; connected threads exchange memories, and it can move bodies it has fully grown through. It speaks through spores or a worked dead mouth, is vulnerable to fire and cold, and is starved by dry ground. Its established trade is secrets for bodies. Represent a choir as one distributed mind with a spatial network, connected threads, memory propagation, body access, and its own environmental limits. Do not model each fruiting cap or occupied corpse as a separate person, and do not assume that human household, family, or market Deeds automatically fit it.
+The Mycel requires a different agency model. Each network is one thinking choir spread across miles of soil; connected threads exchange memories, and it can move bodies it has fully grown through. It speaks through spores or a worked dead mouth, is vulnerable to fire and cold, and is starved by dry ground. Its established trade is secrets for bodies. Represent each network as one distributed mind with a spatial extent, connected threads, memory propagation, body access, and its own environmental limits. The faction The Choir in file 07 represents Mycel networks acting together; distinguish that wider coalition from the identity of each individual network. Do not model each fruiting cap or occupied corpse as a separate person, and do not assume that human household, family, or market Deeds automatically fit it.
 
 ## 7. Deeds and action execution
 

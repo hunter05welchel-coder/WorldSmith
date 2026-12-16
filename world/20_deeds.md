@@ -1138,7 +1138,7 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - The Wardens and the Blossom Sisters work the fever together.
   - House Kessel and the Relic Brokers trade money for relics.
   - Two Pale clans swear a blood-oath.
-  - The Warm Hand and the Choir share the dead.
+  - The Warm Hand and the Choir share the dead [[07 > The Choir]].
 - **What can go wrong:** One side betrays, or drags the other into its wars.
 - **What it changes:** The standings between them [[07 > Relationship Web]].
 - **Connected entries:** [[07 > Relationship Web]]

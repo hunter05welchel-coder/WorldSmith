@@ -180,6 +180,9 @@ const mycel = W.entries(f05).find(e => e.name === 'The Mycel');
 ok(mycel && /thinking fungal network/i.test(W.field(mycel, 'Type (race, species, ancestry, hybrid)')) && /one mind across miles of soil/i.test(W.field(mycel, 'Abilities / weaknesses')), 'Mycel remains a distributed network intelligence');
 ok(/trades secrets for bodies/i.test(W.field(mycel, 'Attitude toward other peoples')), 'Mycel agency retains its established exchange behavior');
 
+const f07 = files.find(f => f.num === '07');
+const choirFaction = W.entries(f07).find(e => e.name === 'The Choir');
+ok(choirFaction && /Mycel networks acting together/i.test(W.field(choirFaction, 'Type')), 'the Choir faction is correctly identified as Mycel networks');
 const f20 = files.find(f => f.num === '20');
 const deedEntries = W.entries(f20).filter(e => W.field(e, 'Kind'));
 const deedFields = ['Kind', 'Who can do it', 'Needs', 'Why someone would want it', 'What it costs', 'How long it takes', 'Forms', 'What can go wrong', 'What it changes', 'Connected entries'];
@@ -191,6 +194,8 @@ ok(incompleteDeeds.length === 0, 'all non-Forms Deed fields are populated');
 const formExampleCounts = deedEntries.map(e => W.field(e, 'Forms').split(/\n/).filter(line => /^- /.test(line)).length);
 ok(formExampleCounts.every(count => count >= 2), 'every action Deed has at least two authored Forms examples');
 ok(formExampleCounts.reduce((sum, count) => sum + count, 0) >= 300, 'Deed catalogue retains its substantial Forms example set');
+const allianceDeed = deedEntries.find(e => e.name === 'Make an Alliance');
+ok(allianceDeed && W.field(allianceDeed, 'Forms').includes('[[07 > The Choir]]'), 'Mycel alliance example links to its authoritative faction entry');
 const simArchitecture = fs.readFileSync(path.join(__dirname, '..', 'simulation/ARCHITECTURE.md'), 'utf8');
 ok(/No autonomous simulation runtime is implemented yet/i.test(simArchitecture), 'simulation documentation distinguishes design from implementation');
 

@@ -234,6 +234,70 @@ _Entry template:_
 - **Uses:** Tool handles, staffs, cheap tempered goods
 - **Rarity and value:** Common
 
+## How Marrow's Materials Move Through the World
+
+_This section follows established materials from source to use. It describes dependencies and practical consequences, not new ownership claims or invented production totals._
+
+### Stillglass: the engine age's narrow throat
+
+Stillglass begins as rare crystal in veins beneath the Spine and in the Ashward. Extraction is only the first step. The crystal must be selected, cut, worked, and tempered by people who understand how easily a flaw can become an explosive failure under charge. A deposit does not automatically become a supply of reliable engine components. Skilled makers, safe workshops, transport, and the ability to replace cracked pieces all limit how much useful stillglass reaches an engine.
+
+The Lantern College's work gives Varrow an advantage in design and established practice. The Ash Concord's Glassworks gives Cinderhaven the capacity to copy and adapt the Thace Engine. House Kessel's foundries and banks give Corin influence over the financing and industrial scale of the race. The Deep Clans control important routes and claim authority over stillglass trade. These powers do not control the same part of the chain, which is why none can simply dictate the market.
+
+The existing records contain a genuine tension: Deep Clan claims describe a monopoly over stillglass, while deposits are also recorded in the Ashward and the Ash Concord is a major producer and exporter. This remains unresolved. Raw extraction rights, finished crystal, access to transport, and commercial control may be different things, but no reconciliation is established yet. Until that is clarified, no faction should be described as having an uncontested monopoly over every stage.
+
+The tripling of prices is not only a cost to kings. It reaches smiths who need crystal for repairs, shipyards waiting on engine parts, workers whose wages depend on foundry orders, and settlements whose fuel or transport contracts are tied to the engine economy. A failed batch can idle a workshop. A cracked component can destroy equipment and injure the people closest to it. The value of good stillglass includes the failures it prevents.
+
+### Yoke: a living resource with a century-long calendar
+
+Yoke comes from the Yokebloom, a single living plant whose connected stems share one root system deep beneath the Ashward. The bloom comes once every hundred years, and the last was in 1251 AV. The next is due in 1351 AV. The current shortage is therefore not a temporary bad harvest that can be corrected next season. It is the consequence of a finite stored supply being consumed between blooms.
+
+The Ash Concord guards the caves and controls the trade in yoke. The Gate-keepers protect the caves, and Ama the Quiet Hand knows the remaining amount more precisely than the council. The crowns hold their own stores, but those stores are not renewable on a human political timetable. A dose used to bind a beast is a dose that cannot be used later to replace it or to secure another alliance.
+
+The shortage affects more than royal spectacle. Yoked beasts serve as transport, labor, military assets, and symbols of authority. A ruler whose beast dies cannot simply choose another animal and expect it to obey. A new bond requires yoke and the correct first sight. The permanent nature of the bond makes every use a long-term decision, not an ordinary purchase.
+
+Thinned yoke used recreationally is also part of the resource economy. Its misuse can create a permanent bond when the dose is not thinned enough. The risk is not merely a bad batch; it is a consequence of the substance's actual power. The same material that secures a kingdom's great beasts can permanently alter the lives of two people seeking a shared trance.
+
+### Ashsteel: strength built from heat and labor
+
+Ashsteel is smelted in the Ashward from iron and volcanic minerals. Its resistance to rust makes it valuable for ship fittings and exposed engine parts, while its strength makes it useful for weapons and armor. Its price reflects not only the material but the heat, skill, fuel, and transport needed to make and move it.
+
+The Ash Concord's forges turn volcanic geography into military and industrial capacity. That advantage depends on reliable access to ore, fuel, skilled smiths, and the ability to keep workshops operating through the Ash Season. Ashsteel does not replace ordinary iron everywhere. Its expense makes it most useful where durability or performance justifies the price.
+
+### Bloodbirch: the forest's many competing uses
+
+Bloodbirch is common in Greyroot, but its value is divided among several users. Its sap helps wounds clot. Its wood holds a tempering better than other woods and is used for tool handles, staffs, and cheaper tempered goods. It also burns quickly as engine fuel. These uses compete for different parts of the same tree and create different kinds of demand.
+
+A household may value a small quantity of sap more than a load of timber. A smith wants straight, sound wood. An engine buyer wants fuel in bulk. A village near the forest may earn good money from supplying all three and still lose the trees that protect its soil and provide future material. Bloodbirch is renewable, but not instantly. A market that pays for mature trees can outpace the forest's ability to replace them.
+
+### Floatstone: cheap locally, difficult to exploit at scale
+
+Floatstone is common around Ashward vents and hot springs, where heat makes it rise. Its usefulness falls as it cools, and the lift itself consumes heat. This makes it a poor substitute for a permanent lifting material. It can support small experiments and specialized uses, but it cannot be treated as a free source of endless lift.
+
+The Concord's failed floating furnaces demonstrate the difference between a material property and a working technology. A furnace that rises while hot may become useless when its fire fails, and the failure can strand the crew as well as the equipment. The stone's abundance near vents does not remove the need for heat management, safe anchoring, and a reliable way to control its cooling.
+
+### Seamstone and leavings: wealth with an exposure cost
+
+Seamstone and leavings are gathered in places where ichor has altered the ground. Seamstone can hum near a relic and is used by hunters as a finder. Leavings are more varied: warm crystal, black ichor-glass, fused metal, and ancient bones. Some retain heat without fuel; some cause clocks to drift; some form hum-stone pairs capable of signaling across distance.
+
+The market does not always distinguish a useful leaving from a true relic. Diggers and brokers often call both relics, but the distinction is fundamental. There are seven true relics, each unique and made by a being. Leavings are altered remnants of the Creation, not deliberate artifacts. A buyer who pays a relic price for an ordinary leaving may be cheated; a buyer who handles an unknown leaving without protection may be poisoned by exposure.
+
+The new Seam in the Sink has made small leavings common enough to enter ordinary commerce. That abundance creates a dangerous feedback loop: more finds attract more diggers, more diggers disturb the Sink's walls, and more people spend time near ichor. The economic reward arrives quickly. Seamrot may take days or longer to become obvious, and the cost is often borne by the digger rather than the broker who bought the find.
+
+### Food and drink as regional trade
+
+Marrow's food economy is built from local staples that reflect climate and ecology. Varric burnwine uses grain that might otherwise be poor food or animal feed. Tidekin saltbread uses saltreed flour from the marshes. Deepfolk mushroom beer draws on underground cultivation and stored fungi. The Ashward's black tea is shaped by local growing conditions and taste. Lullweed tea is traded for sleep, but its effects require care.
+
+These foods travel differently. Saltbread and saltreed products depend on marsh harvests, drying, and storage. Mushroom beer can be made below ground, where climate is more stable but access depends on tunnels and ventilation. Grain spirits depend on harvests and the movement of bulk crops. Whale oil, fish, and salt can preserve food and serve as trade goods, while also competing with industrial demand.
+
+A famine or blockade does not affect every region in the same way. The Pale may have elk and whale products but need grain after a poor fishing year. The Drownlands may have fish and saltreed while fever makes standing water dangerous. The Deepfolk may have underground fish and fungi but be cut off by tunnel closures. The Heartlands may grow grain and keep greybacks but depend on river transport to move surpluses. Local abundance is not the same as universal food security.
+
+### The difference between a resource and a supply
+
+A resource is something that exists in the world. A supply is what people can safely extract, process, transport, store, and deliver in usable form. The Ashward may contain floatstone, but a distant smith cannot use it without transport. The Spine may contain stillglass, but an engine builder needs worked crystal of reliable quality. The Drownlands may produce fish, but quarantine and disease can interrupt delivery. A forest may contain bloodbirch, but cutting faster than it regrows turns a renewable material into a local shortage.
+
+This distinction is central to Marrow's economy. Political power often belongs not to whoever lives nearest a resource, but to whoever controls the difficult steps between the resource and the person who needs it.
+
 ## Food, Drink, and Potions
 - **Burnwine:** Cheap, strong Varric spirit made from rotten grain.
 - **Saltbread:** Tidekin bread of saltreed flour.

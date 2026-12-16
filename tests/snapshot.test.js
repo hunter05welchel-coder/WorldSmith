@@ -1,0 +1,50 @@
+// Full save snapshot validation binds persistent minds to stable world entities.
+const assert = require('assert');
+const Core = require('../app/src/main/assets/simulation/core.js');
+const Persistence = require('../app/src/main/assets/simulation/persistence.js');
+const Snapshots = require('../app/src/main/assets/simulation/snapshot.js');
+let checks = 0;
+function ok(value, message) { assert.ok(value, message); checks++; }
+
+const input = {
+  worldId: 'marrow-snapshot-test',
+  canonRevision: 'canon-test',
+  engineVersion: '0.1.0',
+  clock: { elapsedMs: 500, fractionalMs: 0.25, running: false },
+  randomState: 12345,
+  lastEventSequence: 1,
+  entities: [{ id: 'miller-001', type: 'person', location: 'Frosthold' }],
+  relationships: [],
+  processes: [],
+  journal: [{ id: 'marrow-snapshot-test:1', sequence: 1, worldTimeMs: 400 }],
+  mindBibles: [{
+    entityId: 'miller-001',
+    cognitionMode: 'mortal',
+    identity: { name: 'Miller' },
+    memories: [{ id: 'm1', eventId: 'marrow-snapshot-test:1', worldTimeMs: 400, source: 'direct-experience', content: 'The mill wheel stopped.' }]
+  }]
+};
+const snapshot = Snapshots.createSnapshot(input);
+ok(snapshot.format === Core.SAVE_FORMAT && snapshot.worldElapsedMs === 500, 'snapshot maps frozen clock into the canonical save envelope');
+ok(Snapshots.validateSnapshot(snapshot).ok, 'complete snapshot validates');
+ok(snapshot.mindBibles[0].entityId === snapshot.entities[0].id, 'Mind Bible remains bound to its stable world entity');
+
+const duplicateMind = Object.assign({}, snapshot, { mindBibles: [snapshot.mindBibles[0], snapshot.mindBibles[0]] });
+ok(!Snapshots.validateSnapshot(duplicateMind).ok, 'duplicate minds for one entity are rejected');
+const orphanMind = Object.assign({}, snapshot, { mindBibles: [Object.assign({}, snapshot.mindBibles[0], { entityId: 'missing-entity' })] });
+ok(!Snapshots.validateSnapshot(orphanMind).ok, 'orphan Mind Bibles are rejected');
+const malformed = Object.assign({}, snapshot, { worldFractionalMs: 1 });
+ok(!Snapshots.validateSnapshot(malformed).ok, 'invalid clock remainder rejects the entire snapshot');
+
+const files = Object.create(null);
+const store = Persistence.createSaveStore({
+  readFile(name) { return files[name] || ''; },
+  writeFile(name, value) { files[name] = value; return true; }
+}, { prefix: 'snapshot-test' });
+const saved = Snapshots.saveSnapshot(store, snapshot);
+ok(saved.generation === 1, 'validated world and mind snapshot is committed through the durable save store');
+const restored = Snapshots.loadSnapshot(store);
+ok(restored.ok && restored.state.mindBibles[0].memories[0].content === 'The mill wheel stopped.', 'save and restore preserve mind continuity with the world state');
+
+assert.throws(() => Snapshots.saveSnapshot(store, orphanMind), /refusing to save invalid snapshot/); checks++;
+console.log('simulation snapshots: ' + checks + ' checks passed');

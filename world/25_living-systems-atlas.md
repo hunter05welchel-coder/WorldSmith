@@ -437,6 +437,8 @@ For each major good or industry, identify its source, labor, tools, processing, 
 
 **Open:** The current currency entries do not fully establish who issues each currency, what backs each issue, the institutions that exchange currencies, the normal credit instruments outside Varrow, or the standard weights and measures used between regions. Do not invent a universal banking system or fixed exchange rates beyond those recorded in file 13.
 
+**Open supply-chain conflict:** The Deep Clans claim a monopoly on stillglass crystal, but the resource entry records crystal veins under both the Spine and Ashward, while the Ash Concord is a major stillglass producer and exporter. The sources do not yet clarify whether the distinction is between raw crystal and finished stillglass, deposit quality, extraction rights, or trade control. Preserve this as an unresolved source conflict; do not build a definitive trade model around it until reconciled.
+
 ## 17. Warfare, Security, and Strategic Logistics
 
 War is an extension of political, economic, geographic, and social systems. An army cannot exist independently of the population and infrastructure that sustain it.

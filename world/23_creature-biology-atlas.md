@@ -1,0 +1,265 @@
+# 23 — Creature and Flora Biological Atlas
+
+**Purpose:** A biological companion to [[09 > Creatures, Flora, and Fauna]]. It expands the existing animals, dragons, plants, fungi, and altered life forms without adding replacement species or changing their established identities.
+
+**Measurement key**
+- **Recorded** — stated directly in the existing world files.
+- **Estimate** — a working biological range inferred from the recorded size, behavior, habitat, or real-world analogues. It is a useful reference for anatomy, medicine, ecology, and map scale, not a claim that every individual has been measured.
+- **Unknown** — not established. A plausible answer is not silently substituted for missing evidence.
+- All lengths, masses, and temperatures use metric units. Population figures retain the wording and precision of the source.
+
+## Dragon Family Reference
+
+The eleven dragon kinds are Brood's oldest work. They are real animals with real bodies and biological needs. Where they exceed ordinary physical limits, Marrow's magic supports the effect and still imposes a cost. The family entry in [[09 > Dragons]] remains the overview; the individual entries below are the biological records.
+
+| Kind | Recorded size and population | Estimated adult mass | Life history model | Principal biological constraint |
+|---|---|---:|---|---|
+| Ashdrakes | 8–10 m long; 16 m wingspan; about 40 | 1.2–1.8 tonnes | 1–2 eggs every few years in warm caldera nests; solitary outside mating | Floatstone wears down; cold removes lift; fire scorches its own mouth |
+| Cliff Wyverns | 9–10 m wingspan; about 600 | 120–160 kg, consistent with the recorded weight of two men | Long-term pairs; 1–2 eggs in a cliff nest in a breeding season | Needs a ledge or updraft to launch; weak on flat ground |
+| Stormdrakes | 5–7 m long; a few hundred | 25–40 kg, consistent with “light as a child” | Eggs laid on bare high peaks; clutch size not measured | Nearly helpless when grounded |
+| Barrens Basilisks | About 3 m long; about 2,000 | 150–250 kg | Egg-laying in warm cracks is the working model; clutch size unmeasured | Cold slows them; venom causes progressive tissue calcification |
+| Cherry Drakes | Sparrow-sized; tens of thousands | 20–50 g | Small clutches in hollow birches during the blossom season | Small body size; dependent on nectar, insects, and tree hollows |
+| Sootwings | Rat-sized; thousands in Cinderhaven and hundreds in Greyhallow | 0.3–0.6 kg | Small clutches in warm chimneys; exact number unmeasured | Cold exposure; fire risk from oil-spark spit |
+| Mirewyrms | 8–10 m long; about 300 | 1–3 tonnes | Egg-laying in warm, sheltered banks is the working model | Young are vulnerable to hard winters; adults are clumsy on land |
+| Deepwyrms | Up to 25 m long; a few dozen | 1–3 tonnes | Deep-water spawning is the working model; eggs and breeding grounds unobserved | Surface light and rapid pressure change disorient them |
+| Icewyrms | 5–6 m long; about 800 | 200–350 kg | Egg-laying in sheltered ice-edge dens is the working model | Young are vulnerable away from ice and cold-water prey |
+| Dark Drakes | Big-dog to pony size; a few hundred | 40–180 kg | Small clutches in deep cave chambers are the working model | Light-sensitive; depends on sound-based hunting |
+| Sink Hydras | 4–6 m long; about 30 | 250–600 kg | Egg-laying is the working model; clutch size unknown | Ichor near Seams causes extra heads to bud from wounds; Seamrot eventually kills them |
+
+### Ashdrakes — Biological Notes
+
+- **Body plan:** Four-legged, winged reptilian dragon with a deep chest and a specialized stone-crop.
+- **Lift mechanism:** Young ashdrakes swallow floatstone from volcanic vents. The stone lodges in the crop, and the animal's own heat keeps it buoyant enough for its wings to carry its otherwise heavy body. This is a Marrow-specific biological/magical interaction, not ordinary gas-filled buoyancy.
+- **Thermal biology:** The high body temperature needed to keep the floatstone lifting also drives a large food requirement. A grown animal eats roughly one goat every day or two.
+- **Fire mechanism:** Oil glands under the tongue supply fuel; pyrite plates in the jaws strike sparks. The flame damages the mouth, so old animals show cumulative injury.
+- **Reproduction:** The every-few-years ash-season mating pattern is recorded. A small clutch in warm volcanic nesting ground is the working model; exact clutch size and incubation time remain unmeasured.
+- **End of life:** As the stone-crop wears down, lift declines. Old animals become grounded rather than dying suddenly from loss of flight.
+
+### Cliff Wyverns — Biological Notes
+
+- **Body plan:** Two hind legs; the forelimbs are wings. Hollow bones and large wings keep mass low.
+- **Flight:** Ordinary aerodynamic flight aided by mountain updrafts; no floatstone is involved. The animal is adapted to launch from cliffs and is poor at ground take-off.
+- **Feeding:** Uses ledge ambush and bone-dropping behavior. The foul stomach oil is a defensive regurgitant, not magical fire.
+- **Social life:** Long-term pair bonds and cliff rookeries are recorded. Nesting density and fledgling survival vary with ledge availability.
+- **Reproduction:** A small clutch in a protected cliff nest is the working model. Eggs and young are vulnerable to storms and cliff predators.
+
+### Stormdrakes — Biological Notes
+
+- **Body plan:** Long, light, legless serpent with four narrow wings and a whip-like tail.
+- **Flight:** Uses storm updrafts and can remain aloft for weeks. Its low mass is essential; it is not a powerful flier in still air.
+- **Sleep and feeding:** The recorded ability to sleep on the wing is consistent with a highly specialized low-energy resting state. It feeds on small flying animals and rain.
+- **Lightning response:** Lightning strikes are sometimes survived; the faint glow that follows is a temporary post-strike effect, not a controllable electrical attack.
+- **Reproduction:** Eggs are laid on bare high peaks. The number per clutch and incubation period are not recorded.
+
+### Barrens Basilisks — Biological Notes
+
+- **Body plan:** Low, eight-legged reptile, about three metres long. The eight legs are a deliberate and established distinction from the other dragons.
+- **Venom:** The spit acts systemically after entering tissue, disrupting calcium balance and causing progressive calcification and muscle failure. Early wound bleeding and milk are recorded as slowing the process, not curing it.
+- **Hunting:** Lies in warm fissures for long periods and ambushes prey. The yellow eye-ring and horn crown are display and threat signals; the “petrifying gaze” is folklore.
+- **Reproduction:** Egg-laying in warm ground is a working model, consistent with the animal's habitat. Exact clutch size and parental care remain unmeasured.
+- **Yoke:** Only one is recorded as successfully yoked, Grask. A yoke is not domestication and does not make the species generally rideable.
+
+### Cherry Drakes — Biological Notes
+
+- **Body plan:** Tiny four-legged flier with two thin wings; sparrow-scale mass.
+- **Flight:** Hovering is supported by rapid wingbeats and a low body mass, analogous to small nectar-feeding birds and insects.
+- **Diet:** Nectar, insects, and bloodbirch sap. The seasonal swarm follows cherry blossom availability.
+- **Camouflage and mimicry:** Colour change helps conceal the animal among bark and blossom. Voice mimicry is a learned acoustic behavior, not speech or human-level language.
+- **Reproduction:** Hollow birches are the established nesting site. Small clutches timed to spring bloom are the working model.
+
+### Sootwings — Biological Notes
+
+- **Body plan:** Rat-sized flying dragon with leathery wings and a heat-resistant outer hide.
+- **Thermal tolerance:** Its chimney habitat selects for tolerance of hot surfaces and fluctuating heat. Heat resistance is not immunity to flame or oxygen deprivation.
+- **Fire behavior:** Oil spit and spark-flash are a defensive and territorial mechanism. Their presence in chimneys creates a genuine urban fire hazard.
+- **Diet:** Insects and small vermin make them useful pest predators around foundries.
+- **Reproduction:** Warm chimney nests and small clutches are the working model. Their spread north follows coal barges and foundry traffic.
+
+### Mirewyrms — Biological Notes
+
+- **Body plan:** Large semi-aquatic predator with forelimbs, a broad head, and eyes and nostrils positioned above the waterline.
+- **Submersion:** Can wait underwater for about an hour, using a low-activity ambush state. This does not mean it can breathe underwater.
+- **Hunting:** Uses water vibration to locate prey, then coils and performs a death roll. It is dangerous in tidal channels and much less capable on land.
+- **Reproduction:** Warm banks and drowned-forest margins are likely nesting sites. Egg laying is the working model; exact clutch size and incubation remain unmeasured.
+- **Range change:** The recorded spread inland follows the sinking coast and expansion of suitable wet habitat.
+
+### Deepwyrms — Biological Notes
+
+- **Body plan:** Ribbon-flat deep-water serpent with a rippling dorsal crest and large eyes.
+- **Pressure adaptation:** The body is adapted to deep pressure. Rapid ascent produces disorientation and stress; surface stranding is often fatal.
+- **Movement:** The crest provides propulsion through wave-like motion rather than powerful tail strokes.
+- **Diet:** Squid and deep fish; occasional drowned bodies are scavenged rather than actively hunted.
+- **Reproduction:** No breeding site is known. Deep-water spawning is a working hypothesis only.
+
+### Icewyrms — Biological Notes
+
+- **Body plan:** Heavy, streamlined cold-water reptile with paddle-feet, thick fat, and hooked teeth.
+- **Thermal biology:** Fat and cold-adapted circulation retain heat in frigid water. Hauling out on floes allows rest and warming.
+- **Hunting:** Packs pursue seals, fish, and vulnerable rimewhale calves. Scraping breathing holes into ice is a documented behavior.
+- **Reproduction:** A sheltered ice-edge den is the working model. Exact nesting behavior and clutch size remain unobserved.
+- **Population pressure:** The recorded population is about 800 and follows the ice edge seasonally; any sustained change in ice cover would affect prey and breeding habitat.
+
+### Dark Drakes — Biological Notes
+
+- **Body plan:** Four-legged, pale, eyeless cave dragon. The wings have regressed into rib ridges and no longer support flight.
+- **Senses:** Echolocation through clicks and returning echoes. Large cupped ear-frills collect sound; the animal is highly light-sensitive.
+- **Hunting:** Takes cave fish, shrimp, Sink crawlers, and isolated Deepfolk. It is a specialist predator of the deep cave system.
+- **Reproduction:** Deep cave nesting is the working model. The number of eggs and age at maturity are not known.
+
+### Sink Hydras — Biological Notes
+
+- **Body plan:** Serpentine dragon with two to seven heads, each with distinct behavior and appetite.
+- **Head growth:** Hatches with one head. Ichor near a Seam can cause new heads to bud from an old wound. This is a localized supernatural alteration; it does not happen everywhere.
+- **Trade-off:** More heads increase feeding competition and coordination difficulty. Each head has its own appetite, and the heads quarrel.
+- **Disease:** Seamrot affects hydras as it affects other organisms exposed to ichor; regrowth does not make them immortal.
+- **Reproduction:** Egg-laying is the working model, but nests and clutch size have not been documented.
+
+## Other Animals
+
+| Entry | Recorded population / range | Estimated size and mass | Estimated lifespan and reproduction | Biological role |
+|---|---|---|---|---|
+| Ashhounds | A few thousand; packs of 6–12 on Ashward slopes | Wolf-sized; about 30–45 kg | 8–14 years; 4–8 pups in a litter is the working model | Heat- and sulfur-tolerant scavenger/predator; follows herds and carrion |
+| Blindfish | Common in underground rivers beneath the Spine | Forearm length, about 25–35 cm; 0.1–0.3 kg | 3–7 years; egg-laying cave fish | Cave food-web prey and Deepfolk staple |
+| Coldcrows | Flocks of hundreds near mass death | Large crow; about 1–2 kg | 10–20 years; 3–5 eggs in a clutch is the working model | Carrion removal and indicator of warm uncooled bodies |
+| Greybacks | About 600,000 across the Heartlands | Heavy ox; roughly 600–1,000 kg | 15–25 years; usually one calf after a long gestation | Domesticated draft animal for plowing and carts |
+| Pale Elk | About 200,000 across the Pale | Large elk; roughly 350–650 kg | 15–25 years; usually one calf per year | Grazing herd animal, transport, meat, milk, antler |
+| Rimewhales | About 3,000 in the Rimewater; about 60 taken yearly | About 20–30 m; roughly 60–100 tonnes | Over 200 years recorded; one calf every 3–5 years is the working model | Baleen filter-feeder; major prey/resource species of the Pale |
+| Sink Crawlers | A few thousand in the Sink and deep Spine caves | Pony-sized; roughly 300–700 kg | 60 years or more recorded; egg-laying with slow juvenile growth is the working model | Large cave scavenger and predator; prey for hydras and dark drakes |
+| Vent Lizards | Common on Ashward vents and warm Barrens ground | Hand-long; about 15–25 cm and 30–100 g | 2–5 years; small egg clutches in warm cracks are the working model | Insect predator and prey for larger vent animals |
+| Wailers | A few hundred in Drownlands tidal channels | Human-sized fish; about 1.5–2 m and 50–100 kg | 15–25 years; channel spawning is the working model | Ambush predator using a lure that mimics a drowning person's arm |
+
+### Ashhounds
+
+Ashhounds are not simply dogs that happen to live near volcanoes. Their hairless hide, cracked skin, and tolerance of hot rock and sulfur fumes are the traits that let them scavenge near vents. They still need shade and water, and cold water remains an aversive stressor. Their pack behavior makes them dangerous to weak or isolated prey. Domesticated guard animals and yoked war mounts are trained individuals, not evidence that the species is naturally obedient.
+
+### Blindfish
+
+Blindfish have no eyes and use water movement to detect nearby prey. Their translucent skin is consistent with low-light cave life. They feed on cave shrimp and organic material washed down from above. Their abundance supports both Deepfolk diets and cave predators. They are not adapted to surface sunlight.
+
+### Coldcrows
+
+Coldcrows are highly intelligent scavenging birds. Their ability to locate warm corpses is an extraordinary sense of smell, not supernatural detection. They lose interest once a body is cooled and the odor stops rising, which makes their behavior useful to the Wardens of the Cold. Their presence is an ecological response to available carrion, not proof of Pall.
+
+### Greybacks
+
+Greybacks are domesticated oxen selected for steady pulling strength, tractability, and tolerance of farm work. Their replacement by engines is an economic and social shift, not a biological decline. Their population is large enough that feed supply, breeding stock, disease, and working-animal welfare materially affect Heartland agriculture.
+
+### Pale Elk
+
+Pale Elk are large cold-adapted herd animals with broad hooves that distribute weight over snow. Their lichen diet links them directly to the Pale's slow-growing ground flora. Herd ownership is a central store of clan wealth. Whiteouts create starvation pressure, especially for calves and old animals.
+
+### Rimewhales
+
+Rimewhales are long-lived baleen filter-feeders, modeled on cold-water whales. Their blubber insulates them in the Rimewater; the missing dorsal fin reduces snagging under ice. They migrate toward the ice edge in summer and spend winter beneath it, singing through the ice. A harvest of 60 from a population of 3,000 is about 2% of the recorded population each year; sustainable harvest depends on calf survival, age structure, and unrecorded natural mortality.
+
+### Sink Crawlers
+
+Sink Crawlers are giant cave arthropods with a hard external shell, many legs, and vibration-sensitive sensory structures. They are blind and avoid bright light. Their long lifespan and slow cave ecology make them vulnerable to overharvesting. Their shell is useful for light armor, while their legs are food for some Deepfolk. Yoke can bind an individual, but does not make the species domesticated.
+
+### Wailers
+
+Wailers are fish predators with a lure that mimics a drowning person's arm and a gurgling call. The lure exploits human social response; it is not evidence of human-level intelligence. They are dangerous in tidal channels but helpless when stranded on land. Their population is small enough that local removal could sharply reduce encounters, though the species' breeding rate is unknown.
+
+## Plants, Fungi, and Lichens
+
+| Entry | Recorded habitat and abundance | Estimated size / lifespan | Growth and reproduction model | Ecological and practical role |
+|---|---|---|---|---|
+| Bloodbirch | Common in Greyroot; rare elsewhere | Up to about 15–20 m; 100–250 years is a working estimate | Seed-bearing catkins; likely wind-pollinated; roots associated with Mycel threads | Sap helps clot wounds; wood takes Temper well and burns fast |
+| Ember Moss | Common across Ashward volcanic rock | Mats about 2–3 cm thick; lifespan of a mat varies | Spore and fragment spread; grows on warm wet rock near vents | Slow-burning fuel and ground cover |
+| Gravecap | Common wherever Mycel reaches dead bodies | Cap about 2–10 cm across | Fruiting body of the Mycel; releases spores; exact spore role in founding new networks unknown | Poisonous; visible sign of Mycel activity |
+| Lullweed | Common along the Vell and streams | About 40–60 cm tall; life span not measured | Seasonal flowering; seed spread by water is the working model | Root brewed for sleep; excessive dose can prevent waking |
+| Pale Lichen | Common across the Pale | Thin crust; grows only a few centimetres per century | Slow fragment and spore dispersal; colony may persist for centuries | Main food of Pale Elk; famine food for people |
+| Saltreed | Common in Drownlands marshes | About 3.5–4.5 m tall | Perennial clumps spreading by rhizomes and seed | Stems ground into flour; woven into roofs |
+| Widow's Lace | Rare on Drownlands tidal flats | Small flower, about 10–25 cm tall | Tide-triggered flowering; seed production after pollination is the working model | Bitter root sharpens focus; associated with Widow's Night |
+
+### Bloodbirch
+
+Bloodbirch is a tree, not an animal or supernatural body. Red sap flows when the bark is cut. The sap's clotting effect is medicinal but does not replace proper wound care. Its wood's unusual response to Temper makes it economically valuable, and its rapid burning makes it useful as engine fuel. The Mycel's threads around its roots indicate a close ecological association; whether this is mutualistic, parasitic, or both in different conditions remains to be measured.
+
+### Ember Moss
+
+Ember Moss grows on warm volcanic rock and stays warm to the touch. It drinks steam near vents and dries into a slow-burning mat. The orange colour and heat retention are biological traits; it is not itself a magical flame. Dry mats ignite easily, so large stands near settlements require care.
+
+### Gravecap
+
+Gravecap is the fruiting body of the Mycel where its threads have reached a corpse. It is poisonous and cannot be deliberately cultivated by ordinary gardeners. Its appearance indicates that the Mycel is active in the area. A gravecap does not prove that the dead person is a Choir-walker, nor does it mean the dead person's soul remains.
+
+### Lullweed
+
+Lullweed is a damp-bank herb with heavy blue-grey flowers. Its root contains the sedating compound responsible for deep sleep. Dose, preparation, and individual sensitivity matter: too much can make a person fail to wake. The active compound, safe dose, and antidote have not been chemically identified.
+
+### Pale Lichen
+
+Pale Lichen is a slow-growing crust that survives severe cold and wind. It grows only a few centimetres in a century, so grazing pressure and harvesting can remove decades of growth quickly. It is the main food source for Pale Elk and a famine food for people after boiling.
+
+### Saltreed
+
+Saltreed is a tall marsh plant that tolerates brackish water. Its underground rhizomes let it return after storms and hold soft ground together. The salty stem can be ground into flour, and the stalks are a common roofing material. Cutting roots too heavily weakens marsh banks.
+
+### Widow's Lace
+
+Widow's Lace opens only when the Widow's Tide floods the flats at night, then closes by morning. Its flowering is synchronized with the moon-driven tide. The root's focus-sharpening effect is useful to Mirage-workers but is not a substitute for sleep or training. The seed cycle is poorly observed because the flower is open for such a short period.
+
+## Altered, Animated, and Supernatural Life
+
+These entries are not ordinary biological species. Their stats describe the body or supernatural form, not a normal animal population.
+
+| Form | Recorded count / scale | Persistence | What it is biologically |
+|---|---|---|---|
+| Choir-walkers | About 250 | The corpse lasts while the fungus can maintain it; the Mycel network may persist for centuries | Corpses colonized and moved by the Mycel; not resurrected people |
+| Husks | About 700 walking in 1312 AV | Days to weeks before the body rots apart | Corpses moved by Pall; no soul returns, no food is eaten |
+| Leviathans | 17; from hundreds of metres to several kilometres | Functionally immortal; they never age | Ichor-sustained companions created by the beings; no natural reproduction |
+| Titans | A few thousand across the whole planet; 50 to several hundred metres tall | Centuries, until Seamrot kills them | Ordinary wild animals altered by ichor where Seams cross; not created by a being |
+
+### Choir-walkers
+
+A Choir-walker is a dead body colonized by Mycel threads and used as a mobile extension of the network. The fungus can speak through the body's mouth, but the original person has not returned. Fire and cold kill the fungal growth and the body drops. The walker spreads spores and helps the network reach more corpses. Its apparent intelligence is the intelligence of the Mycel network behind it.
+
+### Husks
+
+A husk is a corpse moved by Pall. It does not eat, tire, or feel pain. It follows simple commands and otherwise stands still. It continues to rot, and the person who raised it feels the injuries it suffers. Cold prevents a fresh body from being raised, but does not stop an already raised husk. Destroying the body ends its movement. Pall does not return the soul from the Quiet.
+
+### Leviathans
+
+Leviathans are not animals in the ordinary biological sense. Each was made by its being from that being's own ichor at the Creation. Ichor carries their otherwise impossible mass and sustains them without food. They do not age, cannot reproduce, can be injured, and eventually heal. Their abilities and forms are individual. The seventeen companions and their locations remain documented in [[08 > Named Beasts]] and [[14 > Where the Leviathans Are]].
+
+### Titans
+
+Titans begin as ordinary kinds of wild animal. They grow to impossible size where Seams cross in the uncharted lands, becoming saturated with ichor. Ichor carries their mass and prevents their bones and muscles from collapsing under it. The transformation does not make them immortal: ichor also exposes them to Seamrot, which kills them slowly over centuries. They are not made by the beings and are not domesticated.
+
+## Field Researchers and Evidence Standards
+
+The biological atlas should be built from the records of people who actually observe, treat, hunt, raise, or study these organisms. The existing world already names several relevant sources:
+
+- **Hesper Coldwell:** Warden field observations, corpse condition, husks, cold, and field evidence. Her existing record is [[19 > Hesper Coldwell's Field Book]].
+- **Sister Ysolde:** Hospital observations, Quicken outcomes, fever progression, and the limits of healing. Her existing record is [[19 > The Ward Ledger of Saltmere]].
+- **Lys Merrow:** Royal physician; the most appropriate existing source for comparative human anatomy and clinical medicine.
+- **Orlen Thace and the Ledger School:** Measurement discipline, controlled experiments, and physical accounting. Their work should not be mistaken for direct field biology.
+- **The Lantern College:** The strongest existing institution for a future natural-history register, combining measurement, archives, and debate between Ledger and Ember scholars.
+- **Local specialists:** Tidekin divers, Ashkin vent workers, Deepfolk tunnelers, Pale hunters, Hollowborn guides, and Mycel observers possess practical knowledge that a distant college may lack.
+
+No new naturalist has been silently inserted into the character register. Where an entry needs a named researcher, the researcher should be created as a real character with a home, training, affiliations, motives, methods, and limits on what they know.
+
+## Biological Consistency Rules
+
+1. No creature from Earth is copied unchanged. Real biology is a reference, and Marrow's magic follows Marrow's established laws.
+2. Magic does not remove the cost of an animal's extraordinary ability. Ashdrakes pay through heat, food, injury, and worn floatstone; other dragons have their own specific constraints.
+3. Ichor is the special exception that can support impossible mass or alter ordinary organisms. Do not use it as a universal explanation for unrelated traits.
+4. The eleven dragon kinds are related through Brood's work, but each has a distinct body plan and ecology.
+5. Leviathans are individually created, functionally immortal supernatural beings, not a breeding animal population.
+6. Titans are ichor-altered wild animals, not gods, giants, or created species.
+7. Husks and Choir-walkers are moved corpses. Neither process returns the original soul.
+8. Plants, fungi, and lichens need energy, water, nutrients, and viable growth conditions unless a specific supernatural rule says otherwise.
+9. Population estimates must be reconciled with regional food supply, predation, harvesting, disease, and breeding rates.
+10. Any estimated measurement must remain labelled as an estimate until the world contains a credible measurement record.
+
+## Measurements Still Needed
+
+- Reliable body mass, age, sex differences, growth curves, and reproductive observations for all eleven dragon kinds.
+- Population surveys and breeding rates for Ashhounds, Coldcrows, Sink Crawlers, Wailers, and the less visible cave species.
+- Rimewhale age structure and calf survival to test whether the recorded annual hunt is sustainable.
+- Bloodbirch growth rings, sap yield, and the effect of Mycel at the roots.
+- Lullweed active compound and safe dose; Widow's Lace flowering and seed cycle.
+- Seam Moth life cycle and the relationship between its dust and Seamrot.
+- Whether ichor-altered Titans reproduce normally, and whether their offspring inherit any alteration.
+- The long-term condition of bodies used by Pall and the Mycel, keeping the two processes distinct.

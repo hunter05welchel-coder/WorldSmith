@@ -6,7 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
-| 2026-12-16 | 03, 15 | Reconciled the Spine's regional Deepfolk estimate with the established 480,000 lineage/faction figure; the region's approximately 520,000 total still includes human herders. |
+| 2026-12-16 | 03, 05, 07, 15 | Audited the Deepfolk population across regional and lineage boundaries: the Spine's approximately 450,000 and the mostly-Deepfolk population of the Sink are components of the established 480,000 total. No population correction was needed. |
 | 2026-12-16 | 25 | Expanded the living-systems reference with demography, markets and credit, military logistics, institutional capacity, a practical realism/completeness review, and connected regional economic/dependency snapshots. These are operational models, not new canon. |
 | 2026-12-16 | 02, 12, 15 | Reconciled the open-question register with the current source, recorded the one-way Quiet and the established stillglass surplus, linked unresolved technical mechanics, and corrected the master timeline order and ongoing Engine Age status. |
 | 2026-12-16 | 22–24, 05, 09, 16, app, tools | Added searchable atlas indexes, cross-links, glossary categories, and clinical/biological reference documents for existing canon. |

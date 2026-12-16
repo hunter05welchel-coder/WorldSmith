@@ -47,7 +47,7 @@ _Entry template:_
 - **Weather through the year:** On the peaks, winter −20 to 10°F and summer 30–50°F; storms close the high passes for days at a time in deep winter [[03 > The Pass Storms]]. The valleys are milder. Underground it is a steady, damp 50°F all year.
 - **Notable landmarks:** Karrow Deep, the Scorch Line, the Deep Roads
 - **Who lives here:** Deepfolk below, a few human herders above
-- **Population:** About 520,000 — about 480,000 Deepfolk below and a few tens of thousands of human herders above
+- **Population:** About 520,000 — about 450,000 Deepfolk below and a few tens of thousands of human herders above
 - **Who controls it:** The Deep Clans
 - **Resources:** Iron, silver, crystal veins used for stillglass, coal
 - **Food and trade:** Grows about two-fifths of its food (cave mushrooms, blindfish, goats). Sells iron, silver, coal, and stillglass crystal; buys grain through the Deep Roads.

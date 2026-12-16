@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-16 | 04, 13, 15 | Expanded the lived-in operation of Greyhallow, Cinderhaven, Saltmere, Karrow Deep, Lastlight, Vellmouth, Frosthold, and the Coldhouse: work, food, transport, law in practice, household pressures, quarantine, trade, and death care. Added concrete settlement life grounded in existing geography and institutions. |
 | 2026-12-16 | 06, 13 | Expanded all six established cultures with concrete household, work, food, education, kinship, trade, and daily-life details; expanded each government with how authority is exercised in practice and added grounded analysis of debt, wages, engine wealth, and crisis pressures. These are substantive canon additions, not planning templates. |
 | 2026-12-16 | 12, 15 | Added a source-grounded historical continuity ledger linking established events to their lasting political, demographic, economic, institutional, material, and cultural consequences. Added an event-completion standard; unknown outcomes remain explicitly unknown. |
 | 2026-12-16 | 03, 05, 07, 15 | Audited the Deepfolk population across regional and lineage boundaries: the Spine's approximately 450,000 and the mostly-Deepfolk population of the Sink are components of the established 480,000 total. No population correction was needed. |

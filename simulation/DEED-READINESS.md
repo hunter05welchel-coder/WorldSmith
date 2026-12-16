@@ -4,9 +4,9 @@
 
 ## Summary
 
-The file contains **96 canonical entries**: **93 action Deeds** and **3 supporting catalogues**. The catalogues describe targets and ways of making a living; they are not actions themselves.
+The file contains **104 canonical entries**: **101 action Deeds** and **3 supporting catalogues**. The catalogues describe targets and ways of making a living; they are not actions themselves.
 
-All 93 action entries contain the standard ten Deed fields. All ten fields have content. The Forms field contains **360 indented examples across the 93 actions**, from two to seven examples per Deed, averaging about 3.87.
+The 101 action entries contain the standard ten Deed fields. The Forms field now contains **404 indented examples**, including six daily-life and care actions and two Mycel-specific actions. The examples are authored possibilities, not exhaustive or mandatory recipes.
 
 This is a substantial authored foundation. It does not mean the Deeds are already executable: most fields are narrative prose rather than structured constraints, and the examples still need a source-consistency, coverage, and implementation audit.
 
@@ -29,7 +29,9 @@ This is a substantial authored foundation. It does not mean the Deeds are alread
 | Beasts | 4 | 14 |
 | Health and Care | 3 | 9 |
 | Culture and Leisure | 3 | 10 |
-| **Total action Deeds** | **93** | **360** |
+| Daily Maintenance and Care | 6 | 36 |
+| Mycel Network Actions | 2 | 8 |
+| **Total action Deeds** | **101** | **404** |
 
 ## Supporting catalogues
 
@@ -58,23 +60,23 @@ This is a substantial authored foundation. It does not mean the Deeds are alread
 
 ## What this audit does and does not prove
 
-- It proves that 93 action entries exist across 15 domains and that all ten standard fields contain content.
-- It records 360 authored Forms examples, with at least two examples for every action Deed.
+- It records 101 action entries across 17 domains and 404 authored Forms examples.
+- It adds explicit actions for food preparation, sanitation, tool maintenance, water supply, childcare, route maintenance, Mycel network extension, and corpse colonization.
 - It proves that the three catalogues are separate supporting entries, not additional Deeds.
 - It does not prove that every possible action in Marrow has been enumerated.
 - It does not prove that every example is exhaustive, universally representative, or free of source conflicts.
 - It does not prove that current prose fields are machine-readable action contracts.
 - It does not prove that any Deed has been implemented or tested in a simulation.
 
-The 93 are a first-pass catalogue. Generic Deeds and supporting catalogues produce many variations, but a coverage review is still needed for ordinary life, care, maintenance, institutions, travel, conflict, and unusual species-specific behavior. Candidate additions must be checked against existing generic actions before new entries are created.
+The 101 are a first-pass catalogue. Generic Deeds and supporting catalogues produce many variations, but a coverage review is still needed for ordinary life, care, maintenance, institutions, travel, conflict, and unusual species-specific behavior. Candidate additions must be checked against existing generic actions before new entries are created.
 
 ### Special actor coverage: the Mycel
 
-The Forms examples do not use the species label Mycel, but the Make an Alliance Deed names the Choir sharing the dead with the Warm Hand. File 07 identifies the Choir as Mycel networks acting together, so this is an existing, source-grounded reference; it now links directly to that faction entry. That single alliance example does not fully define Mycel agency. The Mycel is a distributed fungal network, not a humanoid culture, and many ordinary Deeds do not fit it. Its established agency must still be represented deliberately. Each choir is one mind across miles of soil; connected threads exchange memories; it can move bodies it has grown through; and it trades secrets for bodies. The runtime needs a distinct network-agent capability model and a review of which Deeds, bespoke actions, or Currents apply. Do not force it into household, marriage, ordinary labor, or human market behavior merely to increase its representation in the catalogue.
+The new Mycel-specific entries explicitly cover network extension and corpse colonization. They preserve the established limits: one mind per connected choir, memory exchange only where threads meet, no return of the dead person's soul, and vulnerability to fire, cold, and dry ground. Exact growth rates, colonization timing, and resource costs remain unspecified. The runtime must not invent these values. Further work is needed to distinguish actions available to a choir from ordinary human household, marriage, labor, and market Deeds.
 
 ## Recommended completion order
 
-1. Review the 360 Forms examples for canon consistency, cultural nuance, local geography, and unintended universal claims.
+1. Review the 404 Forms examples for canon consistency, cultural nuance, local geography, and unintended universal claims.
 2. Review the three catalogues for missing targets and ensure each catalogue item can be reached through at least one appropriate Deed.
 3. Convert the prose into a structured execution schema with explicit unknowns rather than invented numbers.
 4. Map every Deed to eligible actor types, prerequisite checks, costs, duration, success/failure effects, and affected entities.

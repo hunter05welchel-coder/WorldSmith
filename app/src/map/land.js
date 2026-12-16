@@ -214,8 +214,11 @@ void main(){
     vec3 sc = seaColour(d, vW, 1.0, 1.0);
     vec3 bed = paint(mix(vec3(0.62, 0.55, 0.42), col, 0.3), vec3(0.0, 1.0, 0.0), sh, 1.0);
     sc = mix(sc, bed, smoothstep(9.0, 0.0, d)*0.45);
-    // the Rime Freeze: pack ice spreads out from the north shore
-    float iceEdge = uPackIce*0.11 - uv.y + (wash - 0.5)*0.035;
+    // the Rime Freeze: pack ice spreads out from the north shore over the shallows, past sight of land, with a ragged
+    // edge that follows the sea floor — not a sheet to the horizon [[03 > The Rime Freeze]]
+    float north = smoothstep(0.30, 0.08, uv.y)*smoothstep(0.0, 0.03, uv.y + (wash - 0.5)*0.02)*smoothstep(0.0, 0.03, min(uv.x, 1.0 - uv.x) + (wash2 - 0.5)*0.02);
+    float reach = uPackIce*1000.0*north + (texture2D(uNoise, uv*1.3 + 0.37).g - 0.5)*1100.0 + (wash - 0.5)*420.0 + (wash2 - 0.5)*180.0;   // big lobes and bays, then ragged edges
+    float iceEdge = north > 0.001 ? (reach - d)/8000.0 : -1.0;
     float pack = smoothstep(0.0, 0.012, iceEdge);
     vec4 floe = texture2D(uCells, vW.xz*0.25);
     vec3 iceC = paint(vec3(0.80, 0.87, 0.93)*(0.9 + 0.1*fine), vec3(0.0, 1.0, 0.0), sh, 1.0);
@@ -259,8 +262,6 @@ void main(){
   vec2 uv = vW.xz/${S.toFixed(1)} + 0.5;
   vec3 c = seaColour(2400.0, vW, 1.0, 0.0);
   float wash = texture2D(uNoise, uv*5.0).r;
-  float pack = smoothstep(0.0, 0.012, uPackIce*0.11 - uv.y + (wash - 0.5)*0.035);
-  c = mix(c, paint(vec3(0.78, 0.85, 0.92), vec3(0.0, 1.0, 0.0), 1.0, 1.0), pack);
   gl_FragColor = vec4(shoulder(haze(c, vW)), 1.0);
 }`;
 
@@ -449,9 +450,11 @@ export function makeLand(renderer, land, meta, U) {
     if (count >= MAXT) return;
     tiles[count * 3] = i * size; tiles[count * 3 + 1] = j * size; tiles[count * 3 + 2] = size; count++;
   }
-  function update(camera) {
+  function update(camera, level) {
     pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pm);
-    count = 0; visit(0, 0, 0, camera.position);
+    count = 0;
+    if (level != null) { const c = 1 << level; for (let j = 0; j < c && count < MAXT; j++) for (let i = 0; i < c && count < MAXT; i++) { tiles[count * 3] = i / c; tiles[count * 3 + 1] = j / c; tiles[count * 3 + 2] = 1 / c; count++; } }
+    else visit(0, 0, 0, camera.position);
     geo.instanceCount = count; tileAttr.addUpdateRange(0, count * 3); tileAttr.needsUpdate = true;
     return count;
   }

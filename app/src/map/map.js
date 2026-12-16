@@ -5,7 +5,7 @@
    Map coordinates are 0..1 west→east (x) and north→south (y); entries store them ×100 as "Map pin: x, y". */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX } from './globe.js';
+import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM } from './globe.js';
 import { BEASTS, placeOf, loadBeast, face, makeSea } from './beasts.js';
 import { readLand, MASKS } from './data.js';
 import { makeLand, seasonColours, S, UNIT, REALM_COLOURS, REALM_NAMES } from './land.js';
@@ -466,7 +466,7 @@ function build(root, T, L, opts) {
         if (t.dataset.hour) { clock.mode = 'preview'; clock.hour = t.dataset.hour; }
         if (t.dataset.season) { clock.mode = 'preview'; clock.season = t.dataset.season; }
         b.classList.toggle('on', clock.mode === 'preview');
-        applyTime(); closeMenu();
+        applyTime(); if (mode === 'globe') bakeGlobe(); closeMenu();
       });
       root.appendChild(menu);
     }
@@ -563,6 +563,45 @@ function build(root, T, L, opts) {
   let toastEl = null;
   function toast(t) { if (toastEl) toastEl.remove(); toastEl = document.createElement('div'); toastEl.className = 'wm-toast'; toastEl.textContent = t; root.appendChild(toastEl); const me = toastEl; setTimeout(() => { me.style.opacity = 0; setTimeout(() => me.remove(), 450); }, 1800); }
   function doFlash() { flash.style.transition = 'none'; flash.style.background = U.uNight.value > 0.5 ? '#0b0e16' : '#8ea3b8'; flash.style.opacity = 1; flash.getBoundingClientRect(); flash.style.transition = ''; flash.style.opacity = 0; }
+  // --- the globe shows the known lands exactly as the 3D map paints them right now: the land is drawn from straight
+  // above, in this moment's light without the haze, into a picture the globe wears. Done each time you zoom out (and
+  // every so often while you stay out), so the season, the hour and the lamps at night always match.
+  let bakeRT = null; const bakeCam = new THREE.OrthographicCamera(-S / 2, S / 2, S / 2, -S / 2, 0.1, 200);
+  bakeCam.position.set(0, 60, 0); bakeCam.up.set(0, 0, -1); bakeCam.lookAt(0, 0, 0); bakeCam.updateMatrixWorld();
+  function bakeGlobe() {
+    const N = (renderer.capabilities.maxTextureSize || 4096) >= 4096 ? 2048 : 1024;
+    if (!bakeRT) { bakeRT = new THREE.WebGLRenderTarget(N, N, { depthBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }); bakeRT.texture.anisotropy = 4; }
+    const keep = {}, keys = ['uSunDir', 'uSunCol', 'uAmbSky', 'uAmbGround', 'uMoonCol', 'uFogCol', 'uHazeCol'];
+    keys.forEach(k => { keep[k] = U[k].value.clone(); });
+    const keepFog = U.uFogDensity.value, keepNight = U.uNight.value, lu = land.uniforms, keepLava = lu.uLava.value, keepLights = lu.uLights.value;
+    U.uFogDensity.value = 0;
+    const vis = scene.children.map(o => o.visible); scene.children.forEach(o => { o.visible = o === land.mesh; });
+    land.update(bakeCam, 4);
+    renderer.setRenderTarget(bakeRT); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, bakeCam);
+    // the colour of the open sea at the map's edges, so the globe's sea meets it without a seam
+    const px = new Uint8Array(4), sea = [0, 0, 0]; let ns = 0;
+    [[0.01, 0.01], [0.5, 0.005], [0.99, 0.01], [0.005, 0.5], [0.995, 0.5], [0.01, 0.99], [0.5, 0.995], [0.99, 0.99]].forEach(([x, y]) => {
+      renderer.readRenderTargetPixels(bakeRT, Math.floor(x * N), Math.floor(y * N), 1, 1, px);
+      if (px[2] > px[0] + 10) { sea[0] += px[0]; sea[1] += px[1]; sea[2] += px[2]; ns++; }
+    });
+    renderer.setRenderTarget(null);
+    scene.children.forEach((o, i) => { o.visible = vis[i]; });
+    keys.forEach(k => U[k].value.copy(keep[k])); U.uFogDensity.value = keepFog; U.uNight.value = keepNight; lu.uLava.value = keepLava; lu.uLights.value = keepLights;
+    const seaC = ns ? new THREE.Color(sea[0] / ns / 255, sea[1] / ns / 255, sea[2] / ns / 255) : new THREE.Color(0.03, 0.10, 0.18);
+    globe.setBaked(bakeRT.texture, seaC);
+  }
+  // a cross-fade instead of a cut: the last frame of where you were fades out over the new view
+  const fadeCv = document.createElement('canvas'); fadeCv.className = 'wm-fade'; fadeCv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .55s ease;z-index:1'; root.appendChild(fadeCv);
+  function crossFade(drawLast) {
+    const cv = renderer.domElement;
+    try {
+      drawLast();
+      fadeCv.width = cv.width; fadeCv.height = cv.height;
+      fadeCv.getContext('2d').drawImage(cv, 0, 0);
+      fadeCv.style.transition = 'none'; fadeCv.style.opacity = 1; fadeCv.getBoundingClientRect();
+      fadeCv.style.transition = ''; fadeCv.style.opacity = 0;
+    } catch (e) { doFlash(); }
+  }
   function showGlobeUI(on) {
     overlay.style.display = on ? 'none' : ''; compass.style.display = on ? 'none' : ''; cap.style.display = on ? '' : 'none';
     glEl.style.display = on ? '' : 'none'; if (on) { select(null); closeMenu(); } else levs.forEach(b => { if (b.el) b.el.style.display = 'none'; });
@@ -573,22 +612,27 @@ function build(root, T, L, opts) {
     if (mode === 'sea') {
       G.lat = seaB.lat; G.lon = seaB.lon; G.alt = ALT_HAND * 1.06; G.roll = 0; G.anim = null;
       seaCtl.enabled = false; seaFly = null; seaCap.style.display = 'none';
-      mode = 'globe'; outAcc = 0; showGlobeUI(true); doFlash(); applyTime();
+      crossFade(() => renderer.render(seaW.scene, seaCam));
+      mode = 'globe'; outAcc = 0; showGlobeUI(true); applyTime(); bakeGlobe();
       if (alt) G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: G.lat, lon: G.lon, alt }, t: 0, dur: 1.6 };
       return;
     }
     const t = controls.target, ll = latLonOf(mapToDir(t.x / S + 0.5, t.z / S + 0.5));
-    G.lat = ll.lat; G.lon = ll.lon; G.alt = ALT_HAND * 1.06; G.roll = -controls.getAzimuthalAngle(); G.anim = null;
-    mode = 'globe'; outAcc = 0; showGlobeUI(true); doFlash();
+    bakeGlobe();
+    crossFade(() => renderer.render(scene, camera));
+    G.lat = ll.lat; G.lon = ll.lon; G.alt = Math.max(ALT_HAND, camera.position.distanceTo(t) / PLANET_KM); G.roll = -controls.getAzimuthalAngle(); G.anim = null;
+    mode = 'globe'; outAcc = 0; showGlobeUI(true);
     if (alt) G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: G.lat, lon: G.lon, alt }, t: 0, dur: 1.6 };
   }
   function toMap(x, y) {
     if (mode === 'map') return;
     if (x == null) { const m = dirToMap(dirOf(G.lat, G.lon)); x = Math.min(0.9, Math.max(0.1, m.x)); y = Math.min(0.9, Math.max(0.1, m.y)); }
-    if (mode === 'sea') { seaCtl.enabled = false; seaFly = null; seaCap.style.display = 'none'; }
-    mode = 'map'; G.anim = null; showGlobeUI(false); doFlash(); applyTime();
+    if (mode === 'sea') { seaCtl.enabled = false; seaFly = null; seaCap.style.display = 'none'; crossFade(() => renderer.render(seaW.scene, seaCam)); }
+    else if (mode === 'globe') crossFade(() => globe.render());
+    const roll = mode === 'globe' ? G.roll : 0;
+    mode = 'map'; G.anim = null; showGlobeUI(false); applyTime();
     controls.target.copy(toWorld(x, y, 0));
-    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(controls.maxDistance * 0.96, 0.36, 0));
+    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(controls.maxDistance * 0.96, 0.05, -roll));
     controls.update();
   }
   function globeZoom(f) {
@@ -637,7 +681,7 @@ function build(root, T, L, opts) {
     showGlobeUI(false); overlay.style.display = 'none'; compass.style.display = 'none'; controls.enabled = false; seaCtl.enabled = true;
     seaCap.innerHTML = '<b></b><br><span></span>' + (opts.beastRef && opts.onOpen ? ' <u>Read more</u>' : '');
     seaCap.querySelector('b').textContent = def.name; seaCap.querySelector('span').textContent = def.blurb; seaCap.style.display = '';
-    doFlash();
+    crossFade(() => globe.render());
     seaCtl.minDistance = def.size * 0.4; seaCtl.maxDistance = def.size * 40;
     seaCtl.minPolarAngle = 0.05; seaCtl.maxPolarAngle = def.storm ? 2.4 : 1.52;
     seaCtl.target.set(0, Math.max(def.y, def.size * 0.12), 0);
@@ -733,7 +777,7 @@ function build(root, T, L, opts) {
 
   // --- the frame loop
   const tmp = new THREE.Vector3();
-  let last = performance.now(), raf = 0, alive = true, gone = false, timeTick = 0;
+  let last = performance.now(), raf = 0, alive = true, gone = false, timeTick = 0, bakeTick = 0;
   const perf = { t: 0, n: 0, max: Math.min(window.devicePixelRatio || 1, 1.5) };
   function frame(now) {
     if (!alive) return;
@@ -751,7 +795,7 @@ function build(root, T, L, opts) {
       else if (avg < 1 / 52 && pr < perf.max) { renderer.setPixelRatio(Math.min(perf.max, pr + 0.25)); resize(); }
       perf.t = 0; perf.n = 0;
     }
-    timeTick += dt; if (timeTick > 1) { timeTick = 0; if (clock.mode === 'live' && opts.worldTime) applyTime(); }
+    timeTick += dt; if (timeTick > 1) { timeTick = 0; if (clock.mode === 'live' && opts.worldTime) { applyTime(); if (mode === 'globe' && ++bakeTick >= 20) { bakeTick = 0; bakeGlobe(); } } }
 
     if (mode === 'sea') {
       if (keys['+'] || keys['='] || keys.r) seaZoom(1 - dt * 1.5);
@@ -898,7 +942,7 @@ function build(root, T, L, opts) {
     });
   }
   applyTime();
-  if (opts.view && opts.view.globe && !opts.placing) { toGlobe(); Object.assign(G, opts.view.globe); flash.style.opacity = 0; }
+  if (opts.view && opts.view.globe && !opts.placing) { toGlobe(); Object.assign(G, opts.view.globe); flash.style.opacity = 0; fadeCv.style.opacity = 0; }
   raf = requestAnimationFrame(frame);
   // --- the finer land, loaded after the first view
   function loadHD() {
@@ -909,6 +953,7 @@ function build(root, T, L, opts) {
       readLand(window.MARROW_TERRAIN_HD).then(H => {
         if (!alive) return;
         land.setData(H);
+        if (mode === 'globe') bakeGlobe();
         marks.forEach(m => { m.w = pinPos(m.pin); });
         buildRoutes();
       }).catch(() => {});
@@ -928,7 +973,7 @@ function build(root, T, L, opts) {
     mode() { return mode; },
     view() { if (mode === 'globe') return { globe: { lat: G.lat, lon: G.lon, alt: G.alt } }; const t = controls.target; return { x: t.x / S + 0.5, y: t.z / S + 0.5, dist: camera.position.distanceTo(t), az: controls.getAzimuthalAngle(), polar: controls.getPolarAngle() }; },
     renderOnce(t) { last = performance.now() - 16; step(performance.now()); },
-    setPreview(hour, season) { clock.mode = hour ? 'preview' : 'live'; if (hour) clock.hour = hour; if (season) clock.season = season; applyTime(); },
+    setPreview(hour, season) { clock.mode = hour ? 'preview' : 'live'; if (hour) clock.hour = hour; if (season) clock.season = season; applyTime(); if (mode === 'globe') bakeGlobe(); },
     look(x, y, dist, polar, az) { controls.target.copy(toWorld(x, y, land.heightAt(x, y))); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar == null ? 0.7 : polar, az || 0)); controls.update(); },
     debug(v) { land.uniforms.uDebug.value = v; },
     sea(name) { const b = levs.find(x => x.def.name === name && x.def.sea); if (b) toSea(b); return !!b; },
@@ -941,7 +986,7 @@ function build(root, T, L, opts) {
     unmount() {
       alive = false; gone = true; cancelAnimationFrame(raf); ro.disconnect();
       window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
-      controls.dispose(); globe.dispose(); land.dispose(); if (seaW) { seaCtl.dispose(); seaW.dispose(); }
+      controls.dispose(); globe.dispose(); land.dispose(); if (seaW) { seaCtl.dispose(); seaW.dispose(); } if (bakeRT) bakeRT.dispose();
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { Object.values(o.material.uniforms || {}).forEach(u => u && u.value && u.value.isTexture && u.value.dispose()); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
       renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) { }
       root.remove();

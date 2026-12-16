@@ -30,7 +30,7 @@ float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a*
 const planetVS = `varying vec3 vP; varying vec3 vV;
 void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`;
 const planetFS = `
-uniform sampler2D uAlb, uDep, uGlow; uniform vec3 uC, uE, uN, uSun; uniform float uW, uTime, uClouds, uAlt;
+uniform sampler2D uAlb, uDep, uGlow; uniform vec3 uC, uE, uN, uSun, uSeaNear; uniform float uW, uTime, uClouds, uAlt, uBaked;
 uniform vec4 uSign[12]; uniform vec4 uSignF[12];   // where a leviathan's sign is (xyz) and what it is (w); the way it faces (xyz) and its size (w)
 varying vec3 vP; varying vec3 vV;
 ${NOISE}
@@ -43,14 +43,22 @@ void main(){
   float cd = dot(d, uC);
   vec2 uv = cd > 0.0 ? vec2(dot(d, uE), dot(d, uN)) / cd / uW : vec2(1e3);
   float r = max(abs(uv.x), abs(uv.y));
-  vec3 sea = vec3(0.05, 0.11, 0.15);
+  vec3 sea = uBaked > 0.5 ? uSeaNear : vec3(0.05, 0.11, 0.15);
   vec3 col = mix(unk, sea, smoothstep(4.0, 0.6, r));
   float known = 0.0, glow = 0.0;
+  vec3 prelit = uSeaNear;   // the map's picture is already lit for this moment, so near the known lands it's shown as it is
   if (r < 0.5) {
     vec2 mp = vec2(0.5 + uv.x, 0.5 - uv.y);
     float dep = texture2D(uDep, mp).r;
-    vec3 water = mix(mix(vec3(0.20, 0.31, 0.32), sea, smoothstep(0.0, 0.5, dep)), sea, smoothstep(0.3, 0.5, r));
-    vec3 kc = mix(texture2D(uAlb, mp).rgb, water, smoothstep(0.0, 0.006, dep));
+    vec3 kc;
+    if (uBaked > 0.5) {
+      prelit = mix(texture2D(uAlb, vec2(mp.x, 1.0 - mp.y)).rgb, uSeaNear, smoothstep(0.455, 0.5, r));
+      // the known lands exactly as the 3D map paints them right now (season, snow, ice, rivers), seen from straight above
+      kc = mix(texture2D(uAlb, vec2(mp.x, 1.0 - mp.y)).rgb, uSeaNear, smoothstep(0.455, 0.5, r));
+    } else {
+      vec3 water = mix(mix(vec3(0.20, 0.31, 0.32), sea, smoothstep(0.0, 0.5, dep)), sea, smoothstep(0.3, 0.5, r));
+      kc = mix(texture2D(uAlb, mp).rgb, water, smoothstep(0.0, 0.006, dep));
+    }
     known = smoothstep(0.5, 0.47, r);
     col = mix(col, kc, known);
     glow = texture2D(uGlow, mp).r * known;
@@ -107,6 +115,9 @@ void main(){
   float nightSign = max(foam, stain)*(1.0 - day);
   // the night side: lit faintly by the moons and stars, so the world is dark there but never quite black
   vec3 lit = col*(vec3(0.08, 0.10, 0.16)*(1.0 - day) + 0.035 + 1.15*max(ndl, 0.0)) + col*vec3(0.30, 0.10, 0.03)*smoothstep(0.22, 0.0, abs(ndl));
+  float pre = uBaked*smoothstep(3.5, 0.5, r);
+  lit = mix(lit, prelit, pre);
+  glow *= 1.0 - pre;
   // weather over the whole world, thinner over the known lands and gone when you're down near the map
   float cl = fbm(d*13.0 + vec3(uTime*0.004, 0.0, uTime*0.002)) * 0.75 + fbm(d*41.0 - vec3(0.0, uTime*0.003, 0.0)) * 0.25;
   float cloud = smoothstep(0.54, 0.72, cl) * uClouds * mix(0.8, 0.15, smoothstep(3.0, 0.4, r)) * smoothstep(0.02, 0.14, uAlt);
@@ -142,7 +153,7 @@ export function makeGlobe(renderer, tex, pins) {
   // the painted map (made by map.js from the land data, sea already painted in), stored north-up like the depth grid
   const albT = tex.albedo;
   const pu = { uAlb: { value: albT }, uDep: { value: tex.depth }, uGlow: { value: tex.glow }, uC: { value: C }, uE: { value: E }, uN: { value: N },
-    uSun: { value: sun }, uW: { value: W }, uTime: { value: 0 }, uClouds: { value: 1 }, uAlt: { value: 1 },
+    uSun: { value: sun }, uW: { value: W }, uTime: { value: 0 }, uClouds: { value: 1 }, uAlt: { value: 1 }, uBaked: { value: 0 }, uSeaNear: { value: new THREE.Color(0.05, 0.11, 0.15) },
     uSign: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uSignF: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) } };
   const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), new THREE.ShaderMaterial({ vertexShader: planetVS, fragmentShader: planetFS, uniforms: pu }));
   scene.add(planet);
@@ -204,6 +215,7 @@ export function makeGlobe(renderer, tex, pins) {
       place();
       renderer.render(scene, camera);
     },
+    render() { renderer.render(scene, camera); },
     // where a point on the planet lands on screen (for the label), or null if it's round the back
     project(d, w, h) {
       const camDir = tmp.copy(camera.position).normalize();
@@ -213,6 +225,8 @@ export function makeGlobe(renderer, tex, pins) {
       return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h };
     },
     sunDir: sun,
+    // paint the known lands with a picture of the 3D map (a render target, whose first row is the south edge) and the sea colour round it
+    setBaked(tex, sea) { pu.uAlb.value = tex; pu.uBaked.value = 1; pu.uSeaNear.value.copy(sea); },
     // the leviathans' signs: [{ dir, kind, fwd, k }]
     setSigns(list) {
       const K = { petals: 1, storm: 2, steam: 3, mist: 4, grey: 5, wake: 6, reef: 7 };

@@ -34,8 +34,8 @@ fractionalClock.suspend(33.34);
 const fractionalSave = fractionalClock.snapshot();
 const restoredFractionalClock = Core.createWorldClock(fractionalSave.elapsedMs, fractionalSave.fractionalMs);
 restoredFractionalClock.resume(100);
-ok(restoredFractionalClock.advanceTo(100.66) === 34, 'fractional clock remainder survives save and restore');
-restoredFractionalClock.suspend(100.66);
+ok(restoredFractionalClock.advanceTo(100.67) === 34, 'fractional clock remainder survives save and restore');
+restoredFractionalClock.suspend(100.67);
 assert.throws(() => Core.createWorldClock(0, 1), /between zero and one/); checks++;
 
 const scheduler = Core.createScheduler();

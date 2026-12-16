@@ -626,7 +626,7 @@ Marrow is a persistent world simulation that happens whether or not the Observer
 - The world-state repository owns the durable truth: stable identities, current entity state, relationships, spatial locations and extents, population aggregates, scheduled processes, active actions, memories and knowledge, resources, and event history.
 - The event journal records what happened and why. Current world state is a materialized, recoverable result of committed events and process updates.
 - The scheduler and simulation systems decide what advances. They operate from world time, due work, dependencies, and causal triggers, not from camera position or rendered-object count.
-- The map, globe, settlement views, scene views, event cards, and Chronicle are projections of the same authoritative world. None is permitted to own a competing mutable version of world truth.
+- The map, globe, settlement views, scene views, event cards, and Chronicle are the visual and observational expression of the same authoritative world. They do not own competing mutable versions of world truth. The simulation and its visual world are one product and one runtime, not independently startable systems.
 - Visual objects are temporary. A character mesh, map pin, animation, or scene can be destroyed and recreated without affecting the entity it depicts.
 
 ### Full world, bounded working set
@@ -664,11 +664,23 @@ No renderer callback may cause a world action merely because an animation starte
 - A focus request can stream progressively richer detail: cosmic, planetary, regional, settlement, household, individual, microscopic.
 - The active map viewport may prioritize which visual assets and nearby details to load, but it never decides which world processes run.
 - Opening a scene reconstructs it from the committed event and relevant entity history. Closing it releases presentation resources only.
-- A map can be offline, unavailable, or replaced while the world repository and simulation continue according to the approved world-clock policy.
+- A view may be closed, moved, zoomed, rebuilt, or temporarily unloaded without changing world truth. This is a presentation lifecycle detail, not permission to run a world with no functioning visual world. The integrated Marrow runtime is not activated until both the simulation and the visual world are complete and operate together.
 
-### Time policy remains separate
+### Integrated world-and-visual activation gate
 
-This clarification establishes independence between world simulation and map rendering. It does not silently change the separately approved clock policy. The current approved behavior remains: world time advances while Worldsmith is active and freezes when the app is closed or backgrounded; there is no offline catch-up. If continuous progression while the app is closed is later approved, that is a separate clock, scheduling, and background-execution decision. The map must remain irrelevant to either policy.
+**Hunter's explicit product decision, 2026-12-16:** neither Marrow's world clock/simulation nor its live visual world may start until both are complete and integrated. They are one and the same product. The map is not an optional client that can be added after the simulation, and the simulation is not permitted to run invisibly while the visual world is unfinished.
+
+This creates a hard activation gate:
+
+1. The world-state model, persistence, scheduler, causal rules, Deeds, Currents, minds, Observer capabilities, and event history must be sufficiently complete to support the intended living world.
+2. The visual world must be sufficiently complete to represent that same state: world/globe, geography, regions, settlements, buildings, inhabitants, creatures, movement, cosmic entities, focus/inspection, and live event presentation at the required scales.
+3. Both must be connected to the same authoritative identities, spatial data, clock, committed events, and state transactions. No shadow map-state or invisible simulation-state may diverge from the other.
+4. End-to-end tests must demonstrate that real simulation events produce corresponding visible changes and watchable scenes, and that visual operations cannot invent, suppress, or alter world outcomes.
+5. Only after the integrated readiness review passes may the initial world clock be started. Until then, Marrow remains in the Stillness at its approved initial date and time.
+
+Subsystems may be developed, tested, and previewed in isolation while the world remains stopped. Those engineering tests are not a running Marrow, do not advance its clock, and must not create a live world save that implies time has begun. The map may be previewed as a design surface, but it is not the active living world until connected to the simulation and the activation gate is passed.
+
+The approved clock policy still applies after activation: world time advances while Worldsmith is active and freezes when the app is closed or backgrounded; there is no offline catch-up. The map and simulation share that one world clock.
 
 ### Required verification
 
@@ -685,3 +697,8 @@ Before this architecture is called active, tests must prove:
 - Storage and scheduler work remain bounded when the persistent world is much larger than the active working set.
 
 **Status:** approved architecture and design direction. The current app still renders a map from canon files and does not yet have the durable world repository, aggregate simulation, lazy entity hydration, or independent event-driven presentation pipeline required to make this behavior real.
+
+
+## 24. One world, one activation
+
+The world and its visual representation must be delivered as a single integrated release. Development may proceed in parallel across simulation and rendering, but neither may be activated as Marrow independently. Every authoritative event must have a visible representation appropriate to its scale, and every visible representation must derive from committed world state. The first live start is a deliberate one-time transition out of the Stillness, gated on integrated simulation, visual completeness, persistence/recovery, Observer access, and end-to-end causal presentation tests. No hidden background simulation, no premature clock, and no map-only launch as the living world.

@@ -114,13 +114,49 @@ No additional planets, moons, orbital periods, constellations, or celestial laws
 - **Anything odd about how time works:** Time runs as in our world, held up by Ebb. Near strong ichor, clocks drift and no one can explain why.
 
 ## Natural / Physical Laws
-_Gravity, light, death, life, healing, aging, energy, anything that differs from real-world rules._
-- Physics works the same as in the real world. `[CANON]`
-- Nuclear fission and the elements work the same as in the real world. `[CANON]`
-- The Ancients are not bound by these laws; the laws depend on them. `[CANON]`
-- Magic works through real-world physics and could exist in our world. `[CANON]` [[10 > Magic]]
-- Magic can't create energy from nothing; its power always comes from somewhere. `[CANON]`
-- Ichor, the beings' gifts, and the world's own size are the only things that sit outside physics. The leviathans and titans are only as big as they are because ichor carries their weight [[09 > Leviathans]], [[09 > Titans]]. Marrow is far too big to hold itself together; Reach holds it apart against its own weight [[02 > The Size of Marrow]]. `[CANON]`
+
+The default rule in Marrow is physical consistency. Matter, energy, heat, light, charge, motion, gravity, chemistry, biology, and ordinary cause and effect work as they do in the real world. A strange name or supernatural reputation does not by itself exempt an object or creature from those rules. Where Marrow differs, the exception is specific and has an established source.
+
+### Ordinary physical law
+
+- Ordinary matter is made from the elements and behaves according to the same physical and chemical principles as matter in our world.
+- Nuclear fission and the elements work as in the real world. The creation account says the Ancients used fusion and the elements; it does not make ordinary physical processes supernatural.
+- Bodies need energy and material. Heat is not free, movement takes energy, structures bear loads, and living things are subject to injury, disease, aging, and environmental limits.
+- Weather and climate follow recognizable physical processes. Regional patterns are shaped by geography, elevation, sea currents, volcanic activity, and the world's tilt. The beings' influence may be present beneath an event without being visible or understood by the people experiencing it.
+- Ordinary magic does not abolish energy accounting. It works through physical processes and draws on a source; it cannot create energy from nothing [[10 > Magic]].
+
+### The defined exceptions
+
+There are only specific, established departures from ordinary physics:
+
+| Exception | What is different | What remains true |
+|---|---|---|
+| The Ancients | The beings themselves exist and act outside physics. The laws of nature depend on them. | Their existence does not make every event supernatural or remove ordinary physical rules from mortal life. |
+| Ichor | The leftover power of the beings' making is a substance that sits outside physics. It runs along the Seams and saturates relics and leavings. | Exposure has established consequences, including Seamrot and the long-term changes associated with the Hollowborn. Ichor is not ordinary fuel with an unusually high energy density. |
+| A being's gift | Magic granted directly by a being comes from outside physics. It is free for the chosen mortal and can be withdrawn by the granting being. | A gift is rare, personal, and not the same system as mortal-learned magic. |
+| Marrow's size | Reach holds the planet apart against its own weight, allowing a rocky world roughly Jupiter-wide to exist. | The pull underfoot remains a little stronger than Earth's; Reach's intervention does not make the world weightless. |
+| Ichor-supported giants | Ichor carries the weight of leviathans and titans, allowing their extraordinary size. | Their existence does not mean every creature can grow to any size without consequence. |
+
+These are not interchangeable explanations. Ichor is a substance; a being is an entity beyond physics; a gift is power granted by a being; and Reach's support of Marrow is a specific cosmic condition. A new supernatural event must be tied to an established mechanism or deliberately added to canon. It must not be explained away by a vague claim that "magic did it."
+
+### Mortal magic and gifted magic
+
+Mortal magic is part of the physical world. Its powers have fuels, laws, skill requirements, and costs. The caster pays through the established system of drawing and bodily expenditure. A spell may be extraordinary, but its energy must come from somewhere and its consequences remain part of the world's causal history.
+
+A being's gift is categorically different. The being chooses the recipient, the power is given rather than learned, the recipient pays no cost to use it, and the being may withdraw it. The gift can act outside physics because its source is the being, not because the mortal has discovered a way to ignore energy conservation [[10 > Magic from the Ancients]].
+
+The established Leviathan gifting decisions are recorded separately. They have not been silently merged with the general rule for gifts from beings; the relationship between those decisions and older source wording remains an explicit consistency question in [[15 > Open Questions]].
+
+### Causal discipline
+
+When describing an event, distinguish what physically happened from what caused it and what people believe caused it. A storm may have ordinary meteorological features and still be one of Arc's storms. A clock may drift near strong ichor without time itself becoming ordinary local folklore. A corpse may move through Pall or Mycel growth without the dead person returning. The visible result is not enough to identify the mechanism.
+
+The world should preserve three separate records wherever evidence allows:
+- **The event:** what changed in the physical world.
+- **The cause:** the actual process, power, action, or combination that produced the change.
+- **The account:** what witnesses, scholars, rulers, and later historians believe happened.
+
+This distinction lets Marrow have objective underlying rules while allowing its inhabitants to disagree, misunderstand, conceal, or discover them.
 
 ## Weather and Elemental Forces
 - Weather works as in our world. Storms come from Arc and Surge's work, though no one knows it.

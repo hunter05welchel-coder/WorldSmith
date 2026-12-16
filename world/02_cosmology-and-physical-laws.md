@@ -130,10 +130,52 @@ _Gravity, light, death, life, healing, aging, energy, anything that differs from
 - The Ashward has an ash season, when volcanic ash falls like snow.
 
 ## Life, Death, and the Afterlife
-- When a body dies, its soul passes into the Quiet and never returns.
-- The body keeps its energy only while it's warm — which is why Pall needs fresh corpses and why the Cold Rites cool every body.
-- Lull holds the dreams of the dead a little while, so the dead sometimes visit sleepers.
-- Masters of the Vigil who never return went into the Quiet whole, without dying first.
+
+Marrow distinguishes the living body, the mortal soul, and the memories that may remain in material things. They are connected during life, but they are not interchangeable. This distinction is essential to understanding the Quiet, Pall, the Mycel, the Dreaming, and the rites performed for the dead.
+
+### The living body
+
+A living body is physical. It needs energy, exchanges matter and heat with its surroundings, ages, suffers injury, and eventually dies. Ordinary healing works within the limits of the body and the available energy, materials, and skill. Magic may alter what can be done, but it does not make every injury reversible or every illness curable [[10 > Magic]].
+
+After death, the body remains matter. It cools, decays, and becomes vulnerable to the ordinary processes of its environment. The energy available to Pall is the remaining energy of the dying body, including stored food energy and heat. Once a corpse has cooled to the surrounding air, usually within a day, it is empty to Pall and cannot be raised. The Cold Rites cool bodies deliberately so that the dead cannot be turned into husks [[10 > Pall]], [[06 > The Cold Rites]].
+
+### The mortal soul and the Quiet
+
+When a mortal body dies, its soul passes into the Quiet. The passage is one-way. No mortal soul returns to Marrow. This is not a question of whether a ritual is powerful enough, whether a body is preserved, or whether a memory survives: the soul has gone, and the boundary does not reverse.
+
+The Quiet is not another country that the living can reach by ordinary travel. It is the afterlife held by Hush. Its defining rule for mortals is finality. No known power, relic, being's gift, or act of Pall returns a mortal soul to its body. A body may move after death, but movement is not life restored.
+
+The fate of the soul must be kept separate from the fate of the body and from any information preserved about the person. A corpse can be moved, altered, studied, or used by another organism without the dead person returning.
+
+### The Dreaming and the dreams of the dead
+
+The Dreaming is where minds go when bodies sleep, held by Lull. It is not the Quiet and is not the destination of every dead soul. A sleeper enters the Dreaming while their body remains alive in Marrow.
+
+The dreams of the dead linger in the Dreaming for a while before passing on. This is why the dead may sometimes visit sleepers. Such an encounter is not a mortal soul returning to its body or resuming life in Marrow. The exact duration and mechanics of a lingering dream are not defined here.
+
+Nothing in the Dreaming can touch the sleeper's body except Lull, who can keep a sleeper there forever. This makes the Dreaming a real part of the world's cosmology, not a second physical world where ordinary actions can be carried out against sleeping bodies.
+
+### Memory without resurrection
+
+Memory can survive in forms that are not the person. The Mycel may gather and preserve information through a corpse it has grown through. A Choir-walker may retain fragments of a dead person's experience, such as a route, a face, or a remembered fact. The network is using a body and its remaining information; it is not restoring the dead person's soul or identity [[05 > The Mycel]].
+
+Pall likewise acts on the body's remaining energy and physical remains. A husk is a moving corpse that continues to decay. It does not contain the returning soul, and whatever the husk suffers is felt by the caster, not by the dead person. The soul's passage into the Quiet remains complete [[10 > Pall]].
+
+These distinctions also matter to records, testimony, and grief. A voice reproduced by a dead mouth, a memory recovered from a body, or a dream of someone who died may be meaningful, but none is proof that the mortal has returned.
+
+### Exceptional cases that are not mortal resurrection
+
+The Ancients are not mortal people. When an Ancient is killed, its essence eventually reforms its original body. Its powers disappear while the body is absent and return only when it reforms. This is an established property of Ancient existence, not a loophole in the Quiet and not a rule that applies to mortal souls [[08 > The Ancients]].
+
+Masters of the Vigil who never return are recorded as having gone into the Quiet whole, without dying first. This is an established exceptional outcome. Its exact mechanism is not defined here, and it must not be generalized into a method by which ordinary mortals can enter the Quiet and return.
+
+### Consequences for the living
+
+- The living have reason to distinguish cooling, burial, mourning, and protection of the body. These practices do not reverse death; they shape what happens to the remains and protect the living from further harm.
+- A body can be evidence, property under a local legal system, a source of disease, a target for Pall, or material sought by the Mycel. Those interests can conflict with the wishes of the dead person's family.
+- A preserved memory is not a complete person. Testimony recovered from a corpse is limited by what the dead person actually saw, understood, and remembered.
+- A dream encounter may affect a sleeper emotionally or religiously without establishing that the dead have returned.
+- Any account of a mortal resurrection contradicts the world's established law and must not be introduced as a new Deed, relic power, disease, or exception.
 
 ## Open Rules Still Undefined
 - No new fundamental natural law is being added by this review. The established rules remain as written above.

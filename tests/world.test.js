@@ -177,7 +177,7 @@ ok(/year: 1312, month: 10, day: 9, hour: 13/.test(calendarSource), 'calendar sta
 
 const f05 = files.find(f => f.num === '05');
 const mycel = W.entries(f05).find(e => e.name === 'The Mycel');
-ok(mycel && /thinking fungal network/i.test(W.field(mycel, 'Type')) && /one mind across miles of soil/i.test(W.field(mycel, 'Abilities / weaknesses')), 'Mycel remains a distributed network intelligence');
+ok(mycel && /thinking fungal network/i.test(W.field(mycel, 'Type (race, species, ancestry, hybrid)')) && /one mind across miles of soil/i.test(W.field(mycel, 'Abilities / weaknesses')), 'Mycel remains a distributed network intelligence');
 ok(/trades secrets for bodies/i.test(W.field(mycel, 'Attitude toward other peoples')), 'Mycel agency retains its established exchange behavior');
 
 const f20 = files.find(f => f.num === '20');

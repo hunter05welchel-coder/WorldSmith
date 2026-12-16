@@ -32,6 +32,13 @@ main{padding:12px 14px 96px;max-width:760px;margin:0 auto}
 .chip.CANON{color:var(--gold);border-color:#5a4a2c}.chip.DRAFT{color:#8fb3d9;border-color:#2c4258}.chip.UNSURE{color:#d9b48f;border-color:#58432c}.chip.RETIRED{color:#777;text-decoration:line-through}
 .banner{border-radius:12px;padding:11px 12px;margin:10px 0;display:flex;gap:10px;align-items:center;font-size:14px;border:1px solid var(--line);background:var(--card)}
 .banner.red{border-color:#5a2420;background:#1f1210}.banner.gold{border-color:#5a4a2c;background:#1d1810}
+.marrow-hero{position:relative;overflow:hidden;min-height:190px;padding:0!important;display:flex;align-items:flex-end;background:#0b1017;border:1px solid #5a4a2c}
+.marrow-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.76}
+.marrow-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.12) 92%),linear-gradient(0deg,rgba(0,0,0,.52),transparent)}
+.marrow-hero .hero-copy{position:relative;z-index:1;padding:20px;max-width:78%;color:#fff}
+.marrow-hero .hero-copy b{font-size:19px;letter-spacing:.02em}
+.marrow-hero .hero-copy span{color:#e0d9d0}
+.marrow-hero .hero-read{position:absolute;right:16px;bottom:16px;z-index:2;color:#fff;font-weight:600}
 .banner .b{flex:1}
 .btn{background:var(--blood);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600}
 .btn.g{background:var(--card2);color:var(--bone);border:1px solid var(--line);font-weight:500}
@@ -384,8 +391,8 @@ function vHome() {
   $('#title').textContent = 'Worldsmith';
   const files = S.docs.filter(d => !d.path.includes('reference/') && d.num !== '00'), refs = S.docs.filter(d => d.path.includes('reference/'));
   let h = `<h1>${esc(worldName())}</h1><div class="premise">${esc(premise())}</div>`;
-  const introduction = files.find(d => d.num === '00');
-  if (introduction) h += `<a class="banner gold" style="display:block;margin-top:14px;text-decoration:none" href="#/f/${enc(introduction.path)}"><div class="b"><b>Discover Marrow</b><br><span class="small muted">A first introduction to the world, its mysteries, peoples, and the forces beneath it.</span></div><span style="float:right">Read →</span></a>`;
+  const introduction = S.docs.find(d => d.num === '00');
+  if (introduction) h += `<a class="banner gold marrow-hero" style="margin-top:14px;text-decoration:none" href="#/f/${enc(introduction.path)}"><img id="marrowHero" alt="Marrow: a vast world beneath two moons"><div class="hero-copy"><b>Discover Marrow</b><br><span class="small">A world of costly magic, ancient powers, and an age beginning to move.</span></div><span class="hero-read">Explore →</span></a>`;
   h += `<form id="qf" style="margin-top:12px"><input class="search" id="q" type="search" enterkeyhint="search" placeholder="Search everything…" autocomplete="off"></form>`;
   if (!S.token) h += `<div class="banner gold"><div class="b"><b>Connect to GitHub</b><br><span class="small muted">Add your token once so Worldsmith can read and save the world.</span></div><button class="btn s" onclick="go('/settings')">Set up</button></div>`;
   if (S.update) h += `<div class="banner gold"><div class="b"><b>Worldsmith ${esc(S.update.v)} is out</b><br><span class="small muted">Download it from GitHub to update.</span></div><button class="btn s" onclick="N.openUrl('${esc(S.update.url)}')">Get it</button></div>`;
@@ -400,6 +407,7 @@ function vHome() {
   h += '<div class="grid">' + files.map(d => `<a class="tile" href="#/f/${enc(d.path)}"><span class="n">${esc(d.num)}</span><span class="nm">${esc(d.title)}</span><span class="c">${World.entries(d).length || ''} ${World.entries(d).length ? 'entries' : ''}</span></a>`).join('') + '</div>';
   if (refs.length) h += '<h2>Reference</h2>' + refs.map(d => `<a class="row" href="#/f/${enc(d.path)}"><div class="b"><div class="nm">${esc(d.title)}</div></div></a>`).join('');  h += `<p class="small muted" style="margin-top:20px">${S.lastSync ? 'Last synced ' + new Date(S.lastSync).toLocaleString() : ''}</p>`;
   $('#view').innerHTML = h;
+  if (introduction) loadImage('world/images/marrow-world-overview.jpg').then(u => { const im = $('#marrowHero'); if (im && u) im.src = u; });
   $('#qf').onsubmit = e => { e.preventDefault(); const v = $('#q').value.trim(); $('#q').blur(); if (v) go('/s/' + enc(v)); };
 }
 

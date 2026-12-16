@@ -8,9 +8,9 @@
 
 Marrow is a world almost too vast to map: a planet roughly as wide as Jupiter, beneath two moons. Its kingdoms are built from stone, iron, trade, and hard-won survival. Now an engine age is beginning, and the old order is starting to move.
 
-Magic is real, but it is never free. It draws on heat, life, flesh, and the energies of the world itself. Beneath the land, the Seams carry the residue of creation. Beyond the laws of nature stand beings on whom those laws depend: distant, unknowable powers whose attention can be a blessing or a terror.
+Magic is real, and every mortal spell has a cost. Its power is drawn from somewhere: the caster's own body, living things, the heat and motion of the world, stored energy, or the strange ichor that runs through the Seams. The beings who stand beyond physics are the exception; their gifts cost the recipient nothing. These are not distant gods neatly divided into good and evil, but unknowable powers on whom the laws of nature themselves depend.
 
-Six distinct peoples inhabit a world of frozen frontiers, volcanic islands, drowned forests, ancient woods, dangerous seas, and cities rising around new machines. Their lives are shaped by politics and belief, but also by weather, hunger, disease, trade, ecology, and the consequences of ordinary decisions.
+Six distinct peoples inhabit a world of frozen frontiers, volcanic lands, tidal settlements, ancient forests, dangerous seas, and cities rising around new machines. Their lives are shaped by politics and belief, but also by weather, hunger, disease, trade, ecology, and the consequences of ordinary decisions.
 
 Marrow is grim, gruesome dark fantasy grounded in real science, with cosmic horror at its edges. It is a world where power always has a price, knowledge can be dangerous, and death is final for mortals. The story is not waiting to begin. The world is already there, and its future is uncertain.
 

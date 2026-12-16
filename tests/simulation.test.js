@@ -112,3 +112,4 @@ require('./observer.test.js');
 require('./minds.test.js');
 require('./decisions.test.js');
 require('./persistence.test.js');
+require('./snapshot.test.js');

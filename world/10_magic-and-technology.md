@@ -319,6 +319,62 @@ _Entry template:_
 - **Construction and engineering:** Stone and iron, engine-driven cranes and pumps, Deepfolk tunneling
 - **Anything advanced, lost, or forbidden:** The relics, which no one understands; anything built on Pall
 
+## Technology in Ordinary Life
+
+Marrow is entering an industrial age, not living in a fully industrialized one. A few hundred Thace Engines exist, concentrated in foundries and the Ash Concord's copies. Most households still depend on muscle, animals, wind, water, fire, and ordinary tools. The difference between a city with an engine works and a village without one is visible in the speed of production, the movement of heavy loads, and the number of people whose work has changed.
+
+### Light, heat, and the working day
+
+Most homes rely on hearths, lamps, candles, or lanterns. Fuel quality and availability vary by region: wood and charcoal in forested and settled areas, coal where it can be mined and moved, whale oil in the Pale and through trade, and local fuels such as ember moss in the Ashward. A household's light is a recurring expense. Poor families work around daylight and share lit rooms; workshops that must continue after dark pay for fuel and accept the fire risk.
+
+Heave can move heat and light a fire, but it does not make energy free. A skilled caster may draw heat from the surroundings, leaving frost or a cold patch elsewhere. This can be useful in a forge or a Warden's hall, but it is not a universal replacement for fuel. A careless draw can injure the caster or damage the place where the energy is taken.
+
+Cinderhaven is unusual because the volcano supplies heat through vents and channels beneath the streets. That convenience is also a hazard: a blocked vent, damaged channel, or change in volcanic activity can affect homes and workshops at once. In Greyhallow, foundry heat is concentrated around the south-bank industrial ward, while most households still heat their rooms separately.
+
+### Water, sanitation, and storage
+
+Water is carried from wells, streams, rivers, springs, or collected rain. The reliability of a source depends on the settlement. A Deepfolk hold may have a protected underground flow; a Drownland household may draw from a channel affected by the tide; a Warm Barrens camp may have to negotiate access to a scarce safe source. A plentiful river is not automatically clean, and a familiar well is not safe merely because it has served a family for generations.
+
+Waste is handled locally through privies, pits, drains, ash, and the movement of refuse away from living spaces. The arrangements differ with ground and water. A city with stone drains can move waste away from crowded streets, but it can also move contamination into a river. A stilt settlement must keep waste away from the channels on which its boats, fish, and drinking water depend. The Greywater Fever has exposed the danger of standing water and the limits of sanitation practices that were designed around ordinary conditions.
+
+Food storage is more widespread than mechanical refrigeration. Drying, salting, smoking, fermentation, cool cellars, ice, and sealed stores do most of the work. Coldboxes are valuable and uncommon outside Warden service and wealthy homes. Their existence does not mean every market or village can keep food cold. A broken coldbox is a serious loss if medicine or a body depends on it.
+
+### Work before and after the engine
+
+Water mills and animal power remain important. Mills grind grain, saw timber, and drive local machinery where the flow is reliable. Oxen and horses move carts; dock crews, porters, and cranes load ships; wind and sail move most vessels. These systems are familiar, repairable, and distributed. They can be slow, but a village does not need a trained Temper master to keep a hand mill working.
+
+Engines change the scale of work where they are installed. They can drive pumps, cranes, rail carts, and industrial machinery with a steadiness that muscle cannot match. They also create new dependencies: tempered stillglass, trained operators, repair specialists, safe housings, and a supply of replacement parts. A foundry that owns an engine but cannot replace a cracked component may be less reliable than a workshop with a well-maintained waterwheel.
+
+Engine work does not eliminate labor. It changes which labor is valuable. Someone must load material, inspect parts, maintain the engine, monitor heat, move finished goods, and respond when a mechanism fails. Workers who understand both machinery and Temper become strategically important, while older guilds dispute who may certify their skill.
+
+### Messages and the speed of news
+
+Most information travels by person. Couriers carry letters and sealed orders; ships and barges carry news with cargo; signal towers pass warnings across visible distances; printed broadsheets spread reports through towns that have presses and readers. Each method has a different reliability. A signal can say that danger is coming without explaining why. A letter can carry detail but arrive late. A broadsheet can reach many people and still repeat a rumor.
+
+Hum-stones are exceptional. Fewer than twenty pairs exist, and each pair can send simple signals across any distance. They are leavings, not a technology that can be manufactured on demand. Their rarity makes them instruments of state, military, and wealthy private power rather than ordinary household communication. A ruler cannot equip every outpost with one, and a broken or lost stone may be irreplaceable.
+
+This uneven communication shapes politics. A local captain may have to decide before a royal order arrives. A merchant may hear a rumor from a ship's crew before a formal price notice is printed. A village can be affected by a quarantine long before anyone explains its legal basis. The speed of a message is part of the power it carries.
+
+### Medicine and the limits of healing
+
+Most people receive ordinary care from family, local healers, herbalists, midwives, and surgeons where available. Quicken can close wounds and regrow tissue, but it consumes the body's stores and ages the healed. A patient may survive an injury only to emerge thin, weak, and in need of food and rest. The Blossom Sisters' hospitals are valuable because they combine trained practitioners with organized care; they are not limitless sources of healing.
+
+Tithers can move pain and injury, but the harm must land somewhere. Wealthy clients can pay to transfer suffering, while the poor may be the people who receive it. The existence of a magical treatment does not mean a disease has a cure. Greywater Fever's spread through standing water is a physical problem that cannot be solved merely by moving symptoms from one body to another.
+
+The Cold Rites are a separate matter from medicine. Cooling a corpse is a public safety obligation under the Cold Accord, not an attempt to heal the dead. The Coldbox and Warden practice preserve the body for handling and burial; they do not preserve the person's life or soul.
+
+### Weapons and the reach of state power
+
+Firelocks are standard for soldiers, but their presence does not make every armed person a gunfighter. Powder, maintenance, training, and safe storage matter. Pikes, swords, crossbows, armor, and shields remain useful, especially where powder is damp, ammunition is scarce, or a fight takes place in close quarters. Heave casters can move objects and heat, but their recoil and energy costs make them specialists rather than effortless artillery.
+
+The engine ship changes the reach of states at sea, but it does not make older vessels obsolete. Sailing ships remain useful where engine infrastructure is absent or stillglass is too expensive. The first rail carts and engine-driven cranes are concentrated tools, not a transport network covering the continent. A soldier or merchant travelling between regions still depends on roads, rivers, ships, animals, and the weather.
+
+### The gap between invention and access
+
+A device can exist without being common. A wealthy household may own a coldbox while a neighboring family stores food in a cellar. A city may have an engine crane at its docks while carts still move goods through every side street. A ruler may possess a hum-stone pair while a border captain waits days for a courier.
+
+Access depends on price, trained labor, repair, fuel, legal permission, and proximity to the people who control the device. This is why new technology can make a kingdom more powerful while leaving most daily routines recognizable. In Marrow, invention spreads through institutions and supply chains, not by appearing in every home at once.
+
 ## Inventions and Devices
 _Entry template:_
 ### [Invention Name] `[status]`

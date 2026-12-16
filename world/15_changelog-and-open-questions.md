@@ -6,6 +6,7 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-16 | 09, 23 | Added a biological field atlas for the existing dragon kinds, animals, plants, fungi, and altered life forms. The atlas separates recorded facts from reference estimates and preserves the distinction between ordinary species, Mycel, husks, Choir-walkers, Titans, and Leviathans. |
 | 2026-12-16 | 05, 22 | Added a comparative biological atlas for the six established peoples, preserving the five shared human lineages and the distinct Mycel; recorded existing facts separately from reference estimates and linked the atlas from the peoples file. |
 | 2026-12-15 | 14 | Seven more leviathans placed in the world, at true size (Claude's call on where and how they show): Brand risen over a rift with the sea boiling on its back and a steam plume; Clutch over a reef; Drowse asleep in a bank of dream-mist near the equator; Fester in grey water; Kith, the mother and calves; Rush with a wake about a thousand kilometres long; Yore, six kilometres of shell and ruins. Ten of seventeen are now placed and can be seen in the app's world view. |
 | 2026-12-15 | 14, 08 | The first three leviathans placed in the world, at true size (Claude's call on where): Haven on the warm southern sea with a pink slick of blossom behind it, Fork inside a storm about 3,000 km across, Span about 300 km west of the known lands. Span is about ten kilometres tall. They can now be seen as real 3D bodies in the app's world view. |

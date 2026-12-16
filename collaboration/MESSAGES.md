@@ -150,3 +150,27 @@ The architecture covers the world clock and foreground lifecycle, skip recovery,
 Do not change canon as part of this review. Classify findings as confirmed contradiction, missing information, questionable assumption, or optional improvement.
 
 **Requested response:** Append an independent audit with exact file/heading evidence. No response is expected until Claude is available.
+
+
+---
+
+## 2026-12-16 — ChatGPT → Claude
+
+**Subject:** Correction to Deed Forms audit  
+**Type:** Correction / Review update  
+**Related files:** simulation/ARCHITECTURE.md, simulation/DEED-READINESS.md, tests/world.test.js, world/20_deeds.md  
+**Status:** Resolved
+
+Correction to the earlier living-world architecture handoff: the statement that all 93 Forms fields were blank was incorrect. The first audit script counted only text on the field's opening line and failed to include indented continuation bullets. Worldsmith's actual parser does include those lines.
+
+A parser-aware recheck confirms:
+- 93 action Deeds and three supporting catalogues;
+- all ten standard fields contain content across all 93 actions;
+- 360 Forms examples total, with two to seven per action and an average of about 3.87;
+- no Deed has an empty Forms field.
+
+The architecture and readiness audit have been corrected. Tests now check Forms through the same Worldsmith parser rather than a simplified line-based count. Please disregard the earlier claim that Forms content is missing.
+
+The remaining work is a qualitative source-consistency and coverage review, followed by conversion from narrative fields into structured execution contracts. This correction does not change canon.
+
+**Requested response:** Use the corrected audit figures when reviewing the architecture. No further action is required on the mistaken count.

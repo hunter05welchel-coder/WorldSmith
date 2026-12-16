@@ -1,35 +1,35 @@
 # Deed Catalogue Readiness Audit
 
-**Status:** Source audit, not canon. Counts reflect world/20_deeds.md on the baseline commit 08eadb87339a7f1312809b9a1ebe8b59b5ae9431.
+**Status:** Source audit, not canon. Counts reflect world/20_deeds.md on baseline commit 08eadb87339a7f1312809b9a1ebe8b59b5ae9431, parsed using Worldsmith's actual Markdown parser rules.
 
 ## Summary
 
 The file contains **96 canonical entries**: **93 action Deeds** and **3 supporting catalogues**. The catalogues describe targets and ways of making a living; they are not actions themselves.
 
-All 93 action entries contain the standard ten Deed fields. Nine fields have populated values in every action entry. The **Forms** field is blank in all 93 action entries.
+All 93 action entries contain the standard ten Deed fields. All ten fields have content. The Forms field contains **360 indented examples across the 93 actions**, from two to seven examples per Deed, averaging about 3.87.
 
-This means the catalogue has useful descriptions of actors, needs, motives, costs, durations, failure modes, and consequences, but it is not yet complete enough to drive culturally distinct action execution. The blank Forms field is a systematic gap, not 93 unrelated omissions.
+This is a substantial authored foundation. It does not mean the Deeds are already executable: most fields are narrative prose rather than structured constraints, and the examples still need a source-consistency, coverage, and implementation audit.
 
 ## Action coverage by section
 
-| Section | Action entries |
-|---|---:|
-| Building | 6 |
-| Land and Food | 9 |
-| Work and Craft | 5 |
-| Trade | 7 |
-| Travel and Settling | 8 |
-| Family and Bonds | 8 |
-| Faith | 5 |
-| Magic | 10 |
-| Crime | 8 |
-| Politics | 6 |
-| War and Peace | 6 |
-| Knowledge | 5 |
-| Beasts | 4 |
-| Health and Care | 3 |
-| Culture and Leisure | 3 |
-| **Total action Deeds** | **93** |
+| Section | Action entries | Forms examples |
+|---|---:|---:|
+| Building | 6 | 29 |
+| Land and Food | 9 | 39 |
+| Work and Craft | 5 | 18 |
+| Trade | 7 | 26 |
+| Travel and Settling | 8 | 30 |
+| Family and Bonds | 8 | 35 |
+| Faith | 5 | 20 |
+| Magic | 10 | 35 |
+| Crime | 8 | 28 |
+| Politics | 6 | 25 |
+| War and Peace | 6 | 22 |
+| Knowledge | 5 | 20 |
+| Beasts | 4 | 14 |
+| Health and Care | 3 | 9 |
+| Culture and Leisure | 3 | 10 |
+| **Total action Deeds** | **93** | **360** |
 
 ## Supporting catalogues
 
@@ -49,7 +49,7 @@ This means the catalogue has useful descriptions of actors, needs, motives, cost
 | Why someone would want it | Populated | Map to motives and decision relevance, not an automatic command |
 | What it costs | Populated | Identify payer, resource type, amount or unknown range, and timing |
 | How long it takes | Populated | Define duration, completion, interruption, and time basis |
-| Forms | Blank in all 93 action entries | Must be completed with context-sensitive forms and cultural/material constraints |
+| Forms | 360 indented examples across 93 Deeds | Audit source grounding, cultural nuance, local constraints, and possible combinations; examples are not mandatory recipes |
 | What can go wrong | Populated | Convert to bounded failure conditions and consequences |
 | What it changes | Populated | Convert to explicit affected entities and state effects |
 | Connected entries | Populated | Resolve to stable canon references and dependency links |
@@ -58,17 +58,19 @@ This means the catalogue has useful descriptions of actors, needs, motives, cost
 
 ## What this audit does and does not prove
 
-- It proves that 93 action entries exist across 15 domains and that their Forms fields are blank.
+- It proves that 93 action entries exist across 15 domains and that all ten standard fields contain content.
+- It records 360 authored Forms examples, with at least two examples for every action Deed.
 - It proves that the three catalogues are separate supporting entries, not additional Deeds.
-- It does not prove that all possible actions in Marrow have been enumerated.
+- It does not prove that every possible action in Marrow has been enumerated.
+- It does not prove that every example is exhaustive, universally representative, or free of source conflicts.
 - It does not prove that current prose fields are machine-readable action contracts.
 - It does not prove that any Deed has been implemented or tested in a simulation.
 
-The current 93 are a first-pass catalogue. Generic Deeds and supporting catalogues produce many variations, but a coverage review is still needed for ordinary life, care, maintenance, institutions, travel, conflict, and unusual species-specific behavior. Candidate additions must be checked against existing generic actions before new entries are created.
+The 93 are a first-pass catalogue. Generic Deeds and supporting catalogues produce many variations, but a coverage review is still needed for ordinary life, care, maintenance, institutions, travel, conflict, and unusual species-specific behavior. Candidate additions must be checked against existing generic actions before new entries are created.
 
 ## Recommended completion order
 
-1. Populate Forms for all 93 actions with grounded examples and constraints. Treat examples as possible forms, not mandatory behavior for every person in a culture.
+1. Review the 360 Forms examples for canon consistency, cultural nuance, local geography, and unintended universal claims.
 2. Review the three catalogues for missing targets and ensure each catalogue item can be reached through at least one appropriate Deed.
 3. Convert the prose into a structured execution schema with explicit unknowns rather than invented numbers.
 4. Map every Deed to eligible actor types, prerequisite checks, costs, duration, success/failure effects, and affected entities.

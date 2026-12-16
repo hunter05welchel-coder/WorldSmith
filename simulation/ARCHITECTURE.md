@@ -212,7 +212,7 @@ A Deed's form must emerge from the actor and context, not from a universal recip
 
 Examples in LIVING-WORLD.md establish the intended principle: a Tidekin jetty, an Ashkin quay, a Deepfolk landing, a royal engine dock, and a smuggler's hidden dock may all answer the same broad need while looking and functioning differently. Such examples are possibilities, not mandatory templates for every member of a culture.
 
-The current Forms fields are blank across the 93 action entries. This is an explicit content-readiness gap, tracked in DEED-READINESS.md. Do not mark the action catalogue complete until these variations and the executable data contract are addressed.
+All 93 action entries already contain Forms examples: 360 indented examples in total, ranging from two to seven per Deed (about 3.87 each). This is useful authored variation, not proof that every example is exhaustive, fully source-grounded, or machine-executable. Audit the examples and compile them into validated runtime constraints; do not flatten them into mandatory cultural recipes.
 
 ## 8. Currents and autonomous processes
 

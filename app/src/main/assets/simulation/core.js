@@ -193,7 +193,14 @@
         state = x >>> 0;
         return state;
       },
-      next() { return this.nextUint32() / 4294967296; },
+      next() {
+        let x = state;
+        x ^= x << 13;
+        x ^= x >>> 17;
+        x ^= x << 5;
+        state = x >>> 0;
+        return state / 4294967296;
+      },
       snapshot() { return state; }
     };
   }
@@ -205,6 +212,9 @@
     if (save.schemaVersion !== SAVE_SCHEMA_VERSION) errors.push('unsupported save schema version');
     if (typeof save.worldId !== 'string' || !save.worldId.trim()) errors.push('world id is required');
     if (!Number.isSafeInteger(save.worldElapsedMs) || save.worldElapsedMs < 0) errors.push('world elapsed time is invalid');
+    if (typeof save.canonRevision !== 'string' || !save.canonRevision.trim()) errors.push('canon revision is required');
+    if (typeof save.engineVersion !== 'string' || !save.engineVersion.trim()) errors.push('engine version is required');
+    if (!Number.isSafeInteger(save.randomState) || save.randomState < 0 || save.randomState > 0xffffffff) errors.push('deterministic random state is invalid');
     if (!Number.isSafeInteger(save.lastEventSequence) || save.lastEventSequence < 0) errors.push('last event sequence is invalid');
     ['entities', 'relationships', 'processes', 'journal'].forEach(key => {
       if (!Array.isArray(save[key])) errors.push(key + ' must be an array');
@@ -218,11 +228,33 @@
         if (!entity || typeof entity.type !== 'string' || !entity.type.trim()) errors.push('entity ' + i + ' has no type');
       });
     }
+    if (Array.isArray(save.relationships)) {
+      const ids = new Set();
+      save.relationships.forEach((relationship, i) => {
+        if (!relationship || typeof relationship.id !== 'string' || !relationship.id.trim()) errors.push('relationship ' + i + ' has no stable id');
+        else if (ids.has(relationship.id)) errors.push('duplicate relationship id: ' + relationship.id);
+        else ids.add(relationship.id);
+        if (!relationship || typeof relationship.type !== 'string' || !relationship.type.trim()) errors.push('relationship ' + i + ' has no type');
+        if (!relationship || !Array.isArray(relationship.participantIds)) errors.push('relationship ' + i + ' has no participant list');
+      });
+    }
+    if (Array.isArray(save.processes)) {
+      const ids = new Set();
+      save.processes.forEach((process, i) => {
+        if (!process || typeof process.id !== 'string' || !process.id.trim()) errors.push('process ' + i + ' has no stable id');
+        else if (ids.has(process.id)) errors.push('duplicate process id: ' + process.id);
+        else ids.add(process.id);
+        if (!process || typeof process.type !== 'string' || !process.type.trim()) errors.push('process ' + i + ' has no type');
+        if (!process || !Number.isSafeInteger(process.dueAtMs) || process.dueAtMs < 0) errors.push('process ' + i + ' has an invalid due time');
+      });
+    }
     if (Array.isArray(save.journal)) {
       let previous = 0;
       save.journal.forEach((event, i) => {
         if (!event || !Number.isSafeInteger(event.sequence) || event.sequence <= previous) errors.push('journal sequence is invalid at event ' + i);
         else previous = event.sequence;
+        if (!event || typeof event.id !== 'string' || !event.id.trim()) errors.push('journal event ' + i + ' has no stable id');
+        if (!event || !Number.isSafeInteger(event.worldTimeMs) || event.worldTimeMs < 0 || event.worldTimeMs > (save.worldElapsedMs || 0)) errors.push('journal event ' + i + ' has an invalid world time');
       });
       if (previous > (save.lastEventSequence || 0)) errors.push('journal is ahead of the save event cursor');
     }

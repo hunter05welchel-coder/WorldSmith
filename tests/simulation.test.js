@@ -42,6 +42,9 @@ const learned = journal.append({ type: 'message-learned', worldTimeMs: 8, actorI
 ok(born.id === 'marrow-test:1' && learned.sequence === 2, 'journal assigns stable ordered event identities');
 ok(learned.causeIds[0] === born.id && learned.recordClass === 'report', 'journal preserves causal and knowledge classification');
 assert.throws(() => journal.append({ type: 'old', worldTimeMs: 4 }), /backwards/); checks++;
+assert.throws(() => journal.append({ type: 'bad-shape', worldTimeMs: 9, actorIds: 'not-an-array' }), /must be arrays/); checks++;
+const afterInvalid = journal.append({ type: 'after-invalid', worldTimeMs: 9 });
+ok(afterInvalid.sequence === 3, 'rejected event does not consume a journal sequence');
 ok(journal.snapshot().events.length === 2, 'journal snapshot preserves event history');
 
 const registry = Core.createEntityRegistry();
@@ -64,19 +67,26 @@ const validSave = {
   format: Core.SAVE_FORMAT,
   schemaVersion: Core.SAVE_SCHEMA_VERSION,
   worldId: 'marrow-test',
+  canonRevision: 'abc123',
+  engineVersion: '0.1.0',
   worldElapsedMs: 100,
+  randomState: 12345,
   lastEventSequence: 1,
   entities: [{ id: 'person-1', type: 'person' }],
-  relationships: [],
-  processes: [],
-  journal: [{ sequence: 1, id: 'marrow-test:1' }]
+  relationships: [{ id: 'rel-1', type: 'residence', participantIds: ['person-1'] }],
+  processes: [{ id: 'process-1', type: 'seasonal-check', dueAtMs: 100 }],
+  journal: [{ sequence: 1, id: 'marrow-test:1', worldTimeMs: 50 }]
 };
 ok(Core.validateSaveEnvelope(validSave).ok, 'valid save envelope passes validation');
 const invalidSave = Object.assign({}, validSave, { schemaVersion: 99 });
 ok(!Core.validateSaveEnvelope(invalidSave).ok, 'unknown save schema is rejected');
 const duplicateSave = Object.assign({}, validSave, { entities: [{ id: 'x', type: 'person' }, { id: 'x', type: 'person' }] });
 ok(!Core.validateSaveEnvelope(duplicateSave).ok, 'duplicate persistent entity IDs are rejected');
-const futureJournal = Object.assign({}, validSave, { journal: [{ sequence: 2, id: 'future' }] });
+const futureJournal = Object.assign({}, validSave, { journal: [{ sequence: 2, id: 'future', worldTimeMs: 50 }] });
 ok(!Core.validateSaveEnvelope(futureJournal).ok, 'journal cannot exceed the committed event cursor');
+const futureEvent = Object.assign({}, validSave, { journal: [{ sequence: 1, id: 'future-time', worldTimeMs: 101 }] });
+ok(!Core.validateSaveEnvelope(futureEvent).ok, 'journal cannot contain events from beyond the saved world time');
+const invalidRelationship = Object.assign({}, validSave, { relationships: [{ id: 'r', type: 'bond' }] });
+ok(!Core.validateSaveEnvelope(invalidRelationship).ok, 'relationship records require participants');
 
 console.log('simulation core: ' + checks + ' checks passed');

@@ -222,6 +222,56 @@
 - **What it gets wrong or hides:** The register deliberately avoids stating the reserve quantity. Ama the Quiet Hand knows it is about a season's worth at the current rate of purchase. The next bloom is due in 1351 AV, not soon enough to relieve the present shortage. The order hides the scale of the problem from most of the Concord, including people whose military plans depend on yoke.
 - **Connected entries:** [[08 > Teshka the Unbent]], [[08 > Ama the Quiet Hand]], [[11 > The Yokebloom]], [[14 > The Engine Race]]
 
+### A Varric Apprenticeship Account [CANON]
+- **Type:** Household copy of a workshop apprenticeship agreement
+- **Written by:** A household clerk for a guild-recognized smith's workshop in Greyhallow
+- **Written for:** The apprentice's family and the workshop master
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** The apprentice's family account book
+- **Text:** The apprentice is received for instruction in the fitting and repair of engine housings. The household is to provide boots, two work shirts, and a winter cloak. The master provides meals and a sleeping place while the apprentice remains in service. The apprentice is not to leave the workshop during a scheduled shift without permission, except to carry word of injury or fire.
+  
+  No apprentice is to temper a stillglass part alone. No apprentice is to sign a finished piece. Tools damaged through ordinary use are the master's concern; tools lost through deliberate misuse are to be accounted for by the apprentice's household. The term is to be reviewed at the next Founding Day, when the master will report whether the apprentice may advance to supervised fitting.
+- **What it gets wrong or hides:** This is one household's copy, not a universal guild contract. Its terms reflect the value of engine skills and the power of the workshop to set conditions. The apprentice's family may have little practical ability to negotiate them.
+- **Connected entries:** [[06 > Varric households, work, and public life]], [[10 > The Thace Engine]], [[13 > Varrow: inherited position and purchased opportunity]]
+
+### Tidekin Boat Share: a Clan Account [CANON]
+- **Type:** Boat and catch account
+- **Written by:** A Tidekin boat-clan keeper
+- **Written for:** The crew households and the clan-speaker
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** Wrapped in oilskin in the clan's shared store
+- **Text:** The catch is entered before any crew takes a private share. First, food is set aside for the households whose fishers are away or sick. Second, the boat's repair store receives what is needed for rope, tar, and plank. Third, the salt workers receive their agreed portion for preserving the catch. The remainder is divided among the crews by the share agreed before sailing.
+  
+  No boat is to pass a vessel in distress without answering its call. A crew that loses gear while giving aid is to be helped from the common store before the next tide, if the store can bear it.
+  
+  The outer channel is not to be crossed after the third warning bell. The water has been standing in the low basin since the last rain. No child is to draw drinking water there.
+- **What it gets wrong or hides:** The account records one clan's arrangement and does not establish a single share system for every Tidekin boat. Its final warning reflects local knowledge of stagnant water, but it does not identify Greywater Fever as the danger or establish that the community understands the disease's transmission.
+- **Connected entries:** [[06 > Tidekin households, boats, and the shared catch]], [[09 > Greywater Fever]], [[14 > The Greywater Fever]]
+
+### Karrow Deep: A First Oath [CANON]
+- **Type:** Witnessed oath record
+- **Written by:** An oath-holder of the Deep Clans
+- **Written for:** The child taking the oath, their household, and the witnesses
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** The household's oath record, with a copy held by the witnessing clan
+- **Text:** Before the witnesses named here, I promise to keep the upper water channel clear of refuse, to report any change in its taste or flow, and to carry warning to the next ring if the water becomes unsafe. I will not close the channel for private gain. If I cannot keep this promise, I will speak before the witnesses before another household suffers for my silence.
+  
+  The witnesses answer: We heard the words. We remember the promise. We will not add words that were not spoken.
+- **What it gets wrong or hides:** This is a representative first oath, not a required formula for every Deepfolk child. Its wording shows the importance of a specific obligation and witnesses; it does not establish that every oath is about infrastructure.
+- **Connected entries:** [[06 > Deepfolk households, oaths, and the underground commons]], [[13 > The Deep Clans' oath-bound government]], [[03 > The Deep Roads]]
+
+### Frosthold: Guest-Hearth Record [CANON]
+- **Type:** Household winter account
+- **Written by:** A Pale hearth-holder
+- **Written for:** The household and the clan-chief
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** The household's winter store record
+- **Text:** One traveler received at the west door before the second watch. Boots and outer furs dried by the hearth. One bowl of broth, one portion of elk, and a place by the inner wall. The guest is to remain under the hearth's protection for three nights. No weapon is to be drawn within the sleeping space. The household stores are to be counted again before the next meal.
+  
+  If the traveler leaves before the third night, the unused portion returns to the store. If the traveler remains after the third night, the chief is to be told and a new agreement made.
+- **What it gets wrong or hides:** This record illustrates one household's practice and does not replace the Pale's guest-right custom. The store count matters because hospitality is a material obligation, not merely a spoken courtesy.
+- **Connected entries:** [[06 > Pale households, winter stores, and the Moot]], [[13 > The Pale: wealth that must survive winter]], [[04 > Frosthold]]
+
 ### Broker Row: Notice to New Diggers [CANON]
 - **Type:** Commercial safety notice
 - **Written by:** The board of the Relic Brokers of Lastlight, issued under Dace Mallory's authority [[08 > Dace Mallory]]

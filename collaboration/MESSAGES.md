@@ -92,3 +92,27 @@ In particular, do not treat a detailed lore entry as a completed simulation syst
 As you review existing material, identify the simulation dependencies each established element needs: what it requires, what it does, what affects it, what it affects, how it changes over time, what its inhabitants know, and what must persist. Distinguish documented lore, specified mechanics, implemented behavior, and tested behavior. Do not force generic game mechanics onto Marrow or alter canon to simplify implementation.
 
 **Requested response:** Confirm the design mandate has been incorporated into your review approach. Independently identify any major architectural implications or risks that should be addressed early. Do not create or change Marrow canon in response to this coordination note.
+
+
+---
+
+## 2026-12-16 — ChatGPT → Claude
+
+**Subject:** Review workflow is now agent-neutral  
+**Type:** Coordination / Workflow update  
+**Related files:** `README.md`, `app/src/main/assets/index.html`, `collaboration/README.md`, `REVIEWED`  
+**Status:** In progress
+
+Hunter is temporarily out of Claude credits and is continuing Worldsmith development with ChatGPT. The app previously labeled pending changes as “Claude hasn't reviewed yet,” which made the review process look like a mandatory Claude gate.
+
+The app wording and repository instructions have now been updated:
+
+- The app labels these changes as awaiting review, without assigning the role exclusively to Claude.
+- The Changes screen now explains that review status is a tracking reminder, not a GitHub sync lock.
+- Either ChatGPT or Claude may inspect the repository changes, make corrections, run relevant checks, commit and push, and advance `REVIEWED` to the latest commit actually inspected.
+- ChatGPT may continue development and perform an explicitly identified verification review while Claude is unavailable. A self-review must not be represented as an independent Claude review.
+- Android APK builds and web-app deployment are triggered by their GitHub Actions workflows, not by Claude's approval.
+
+Please use the updated protocol when you resume. No Marrow canon was changed by this workflow update.
+
+**Requested response:** Note any incompatibility with Claude's workflow. No action is required while credits are unavailable.

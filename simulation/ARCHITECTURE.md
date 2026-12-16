@@ -1,0 +1,445 @@
+# Marrow Simulation Architecture
+
+**Status:** Technical design baseline. No autonomous simulation runtime is implemented yet.
+
+**Authority:** This document is an out-of-world engineering specification. It does not create or amend Marrow canon. Canon remains in the numbered world files. Hunter's product decisions remain in LIVING-WORLD.md. Where they conflict, record the conflict and stop before encoding an irreversible rule.
+
+## 1. The system being built
+
+Marrow is intended to become the world itself, running according to its established rules. It is not a collection of scripted scenes and not a generic settlement simulator with Marrow names pasted over it.
+
+The runtime must support:
+
+- a persistent world state that changes through causes and consequences;
+- autonomous people, groups, creatures, institutions, and beings;
+- local knowledge rather than universal mortal awareness;
+- actions chosen from needs, motives, relationships, beliefs, capabilities, and available resources;
+- environmental and social processes that continue without a camera watching them;
+- a durable record of what actually happened, what was reported, and what someone believes;
+- one continuous world viewed at different geographic scales;
+- AI-assisted decisions and narration within a hard spending limit, with non-AI rules continuing when the limit is reached.
+
+The governing separation is simple: **canon defines what is possible; the simulation determines what happens; the presentation shows what happened.**
+
+## 2. Authority and data boundaries
+
+There are four distinct layers.
+
+| Layer | Owns | Must not do |
+|---|---|---|
+| Canon source | Established facts, laws, identities, places, powers, histories, and current starting conditions in world/ | Store changing runtime state or silently absorb generated events |
+| Product decisions | Approved behavior such as time speed, foreground-only running, skips, AI budget, and viewing levels in LIVING-WORLD.md | Override canon or imply an unapproved technical choice is settled |
+| Simulation design | Data contracts, algorithms, persistence, validation, and implementation plans in simulation/ | Invent world facts or promote an operational assumption to canon |
+| Runtime save | Current mutable state, generated people and places, active processes, event history, and simulation progress | Rewrite the canon source or be committed to the public repository |
+
+A canon file is an initial source for the world, not the live database. Once the world starts, births, deaths, migrations, construction, discoveries, political changes, and other outcomes belong in the runtime state and event history. They do not rewrite the source files automatically.
+
+A later expansion may add new source material, but it must enter the running world through a plausible in-world discovery, arrival, creation, or other event. It must not retroactively edit the present.
+
+## 3. Verified baseline and current gaps
+
+Repository inspection at the time of this design established:
+
+- The app parses, searches, edits, and synchronizes Markdown world files.
+- The map and globe render canon-backed geography, map pins, terrain, named creatures, and calendar/sky presentation.
+- The calendar module defines a 26-hour day, a 388-day year, and the Stillness date.
+- The app does not yet have an autonomous world-state engine, a Deed execution engine, a scheduler for independent minds, or a causal event journal.
+- The current Android file bridge writes a file directly and suppresses write errors. That is acceptable for replaceable cache data, not for the only copy of a living world's state.
+- The browser fallback stores app files in localStorage. Large world saves should not use localStorage as their primary database.
+- The current app lifecycle resumes synchronization, but it does not yet expose a complete simulation suspend/flush contract for Android pause and stop events.
+
+These are implementation gaps, not canon gaps. Do not describe the world as already simulating merely because the map animates or the calendar can render a date.
+
+## 4. World time and runtime lifecycle
+
+### Approved time behavior
+
+The current owner-approved rules are:
+
+- One real hour equals one Marrow hour.
+- One Marrow day contains 26 hours.
+- One Marrow year contains 388 days: twelve 32-day months plus four Dead Days.
+- A Marrow year therefore lasts about 420.33 real days at the approved 1:1 rate.
+- The initial world time is midday, hour 13, on 9 Longdark, 1312 AV.
+- The world runs only while Worldsmith is open and active. It freezes when the app is closed or leaves the active foreground.
+- All places continue to advance while the app is active. Camera position and zoom must never determine which places exist or progress.
+- There is no ordinary pause control and no offline catch-up.
+- The approved skip choices are a day, week, month, or year. A skip runs the world through the requested interval, then freezes and presents a Chronicle log. Closing that log resumes ordinary real-time operation. A skip cannot be undone.
+
+The calendar implementation in app/src/map/calendar.js is the current reference for the 26-hour day, 388-day year, and calendar conversion. Do not create a second incompatible calendar implementation.
+
+### Clock implementation contract
+
+- Store world time as an integer count of world milliseconds or a finer integer tick from a fixed world epoch. Avoid floating-point accumulation as the authoritative clock.
+- While the app is active, advance world time from a monotonic elapsed-time source. Device wall-clock changes must not add, remove, or reverse world time.
+- On Android, the runtime must receive explicit activity lifecycle transitions. On web, it must respond to page visibility and lifecycle events.
+- Before suspension, commit the current world time and every completed state transaction. On resume, establish a new monotonic baseline from the saved world time. Do not count time spent in the background.
+- The world clock is independent of render frames. A dropped frame, camera movement, paused animation, or failed scene must not alter elapsed world time.
+- The runtime must never advance past the last durable state checkpoint after a crash.
+
+### Skip semantics
+
+A skip is a controlled fast-forward operation, not a change to the world's time scale.
+
+- Run the same causal systems used during ordinary play, but process scheduled work in bounded batches rather than attempting to render every moment.
+- Keep an explicit target world time and a durable progress cursor. If the app closes during a skip, no time passes while it is closed; the unfinished skip resumes from its last committed checkpoint when the app is opened again.
+- The world remains frozen at the skip endpoint while its summary is open.
+- Preserve all consequential events in the journal. The visible log may summarize routine events, but it must not erase the underlying history.
+- Spend AI only on the highest-priority moments during a skip. Deterministic rules continue to process ordinary events.
+- Make skip execution idempotent: reopening or retrying a partially completed skip must not duplicate births, costs, journeys, attacks, or other effects.
+- A 32-day month is the natural calendar unit, but the exact behavior of a month skip across the four Dead Days should be confirmed before shipping the time-skip feature. A year skip is 388 days.
+
+## 5. Runtime architecture
+
+Keep the engine modular. A first implementation can live inside the existing app, but its responsibilities should remain separable.
+
+| Module | Responsibility |
+|---|---|
+| Canon loader | Read world files, validate required source fields, resolve links, and build a read-only canonical manifest |
+| World clock | Maintain world time, foreground lifecycle, calendar conversion, and skip targets |
+| Scheduler | Queue due processes and decisions without updating every entity every frame |
+| Entity registry | Own stable IDs and the authoritative current record for each persistent entity |
+| Relationship store | Track typed relationships such as residence, kinship, ownership, membership, employment, custody, control, and hostility |
+| Rules and Currents | Resolve weather, tides, decay, resource flows, disease, ecology, and other ongoing processes |
+| Deed planner | Generate actions that an actor is actually eligible and able to attempt |
+| Action resolver | Reserve costs, advance actions, resolve outcomes, and apply validated consequences |
+| Mind service | Evaluate motives, memory, temperament, bonds, knowledge, and available choices |
+| Event journal | Append consequential events and preserve causal links, witnesses, and information spread |
+| Save repository | Commit coherent snapshots and journal progress with recovery protection |
+| AI gateway | Request bounded decisions or narrative, validate structured responses, and account for spending |
+| Presentation adapter | Render maps, places, people, movement, dialogue, alerts, and Chronicle views from state |
+
+No module should keep a competing editable copy of another module's authoritative data. Use stable IDs and explicit interfaces.
+
+## 6. Entity and relationship model
+
+### Stable identity
+
+Every persistent entity needs a stable internal ID that does not depend on its name, title, location, or current owner. Names can change; identity cannot.
+
+Initial entity types should cover the world material already present:
+
+- person and named creature;
+- household and settlement;
+- building and infrastructure;
+- route and vessel;
+- faction, institution, and market;
+- ecosystem region and population group;
+- item, resource stock, and important object;
+- being and Leviathan.
+
+Each record should include, where relevant:
+
+- stable ID and entity type;
+- source references into canon;
+- creation event and provenance;
+- lifecycle state;
+- current location or spatial extent;
+- components owned by the relevant systems;
+- relationships to other entity IDs;
+- last applied event sequence.
+
+Do not use one generic relationship score for everything. A person may own a building without living in it, belong to a faction without obeying it, love someone while distrusting them, or control a route without owning the land around it.
+
+### Lifecycle
+
+Lifecycle states must be explicit and type-specific. For a mortal person, alive, dead, missing, travelling, imprisoned, and otherwise unavailable are not interchangeable. A building can be under construction, usable, damaged, abandoned, or destroyed. A ship can be docked, travelling, disabled, or lost.
+
+A lifecycle transition must have a world timestamp, a cause, an actor or process, and its dependent effects. Never delete a persistent entity merely because it is no longer active.
+
+### People and minds
+
+The runtime should map the existing character records rather than invent a parallel personality system. The current mind fields in file 08 include Drives, Temper, Bonds, Magic, Health, Means, Knows, and Speaks. Preserve their meaning and existing scales.
+
+Temporary conditions such as fatigue, fear, hunger, grief, suspicion, or confidence may be derived from events and current needs. They must not overwrite enduring traits or established biography.
+
+A mind needs to distinguish:
+
+- what the person wants;
+- what they fear or value;
+- what they can do;
+- what resources and obligations they have;
+- whom they trust, love, owe, obey, or oppose;
+- what they have personally experienced;
+- what they believe, including false beliefs;
+- what they know how to do and which languages they speak.
+
+Named people receive individual simulation detail. Groups such as households, crowds, armies, herds, and institutions can act through aggregate state where individual detail is not necessary. An unnamed person may become a fully tracked mind after a consequential event, as already specified in LIVING-WORLD.md. Promotion must preserve the group's population and history without duplicating a person.
+
+Named beasts are characters and must use the same identity, memory, and event principles as named people, with species-specific biology and capabilities.
+
+## 7. Deeds and action execution
+
+A Deed is a kind of action an actor may choose, not a script that forces the actor to act. The current file 20 contains 93 action entries and three supporting catalogues. The current entries are a useful first pass, not proof that every possible choice in Marrow has been covered.
+
+The existing Deed fields provide a narrative foundation: kind, eligible actors, needs, motive, cost, duration, forms, failure modes, consequences, and connected entries. These fields are not yet a complete machine-readable execution contract.
+
+### Required runtime representation
+
+Before a Deed can execute, it must be converted into a validated structured definition containing:
+
+- stable Deed ID and source entry reference;
+- eligible actor and group types;
+- prerequisites and knowledge requirements;
+- resource requirements, quantities or bounded ranges, and who pays;
+- duration, completion conditions, and interruption rules;
+- possible forms, constrained by culture, materials, skill, wealth, purpose, and local conditions;
+- success outcomes and state effects;
+- failure outcomes and partial costs;
+- risks, detection, witnesses, and information consequences;
+- affected entity IDs and the event types to append.
+
+Do not infer precise quantities from vague prose. Unknown costs, rates, and durations remain explicitly unknown until supported by canon or approved operational decisions.
+
+### Execution lifecycle
+
+Represent an attempted action as a persistent process with explicit states:
+
+1. Available — the actor is eligible and can know about the action.
+2. Considered — the actor's mind weighs it against other options.
+3. Planned — an intention exists, but no resources have been committed.
+4. Reserved — required resources or capacity are committed.
+5. In progress — the action has begun and has a completion condition.
+6. Completed, failed, interrupted, or abandoned — a terminal outcome with a recorded cause.
+
+A plan is not an event. An attempt is not a success. Costs must not be deducted twice. Failed or abandoned actions may still have consequences and must remain in the record.
+
+The action resolver is responsible for applying all dependent effects atomically. A household moving, for example, changes residence, stores, labor, local demand, relationships, route exposure, and what nearby people can know. A Deed cannot update only the visible field and leave the rest of the world inconsistent.
+
+### Forms and cultural variation
+
+A Deed's form must emerge from the actor and context, not from a universal recipe. Relevant constraints include the actor's people, local custom, available materials, wealth, skill, tools, purpose, climate, law, and what they have seen others do.
+
+Examples in LIVING-WORLD.md establish the intended principle: a Tidekin jetty, an Ashkin quay, a Deepfolk landing, a royal engine dock, and a smuggler's hidden dock may all answer the same broad need while looking and functioning differently. Such examples are possibilities, not mandatory templates for every member of a culture.
+
+The current Forms fields are blank across the 93 action entries. This is an explicit content-readiness gap, tracked in DEED-READINESS.md. Do not mark the action catalogue complete until these variations and the executable data contract are addressed.
+
+## 8. Currents and autonomous processes
+
+Currents are processes that continue whether or not an individual chooses them. Deeds are chosen actions; Currents are ongoing conditions and flows that shape what choices are possible and carry consequences forward.
+
+Candidate process families already supported by canon include:
+
+- weather, seasons, storms, tides, floods, freezing, and volcanic activity;
+- food growth, harvest, spoilage, predation, reproduction, migration, and ecological change;
+- water availability, contamination, drainage, and supply;
+- fatigue, healing, disease exposure, recovery, and mortality;
+- decay, maintenance, wear, fire, erosion, and structural failure;
+- transport capacity, route hazards, trade flow, stock, demand, and debt;
+- rumor, message travel, institutional response, and changing political pressure.
+
+Each Current needs a defined geographic scope, inputs, outputs, cadence, dependencies, limits, and event consequences. A process must not create resources from nowhere, move goods without a route, or spread a disease through a route contradicted by its established pathology.
+
+Use event scheduling and elapsed-time accumulation. Do not run every creature, household, market, and building on every animation frame. Fine detail can be local; distant regions can be aggregated as long as their causal effects remain consistent.
+
+## 9. Decisions, AI, and the spending cap
+
+### Who decides
+
+A person's choices should reflect that person's own drives, temperament, bonds, knowledge, means, health, fears, and circumstances. A group's choices should reflect its internal structure and the people who can actually influence it.
+
+The AI may make high-level choices for minds when budget is available, consistent with Hunter's product decision. It must choose from valid opportunities and return a structured intention or action request. The deterministic rules engine validates eligibility, knowledge, costs, timing, and consequences before any state changes.
+
+When the monthly AI budget is exhausted, deterministic decision rules continue the world. The world becomes less narratively rich, not less alive.
+
+### AI is not the authority on state
+
+- AI may propose a choice, explain a motive, write dialogue, create a letter, name a newborn, or narrate a witnessed event.
+- AI must not directly edit entity state, invent a resource transfer, declare a death, move a person, or create a new canon law without a validated action or approved rule.
+- AI inputs must contain only the knowledge available to the acting mind, except for beings whose established omniscience is a deliberate exception.
+- AI outputs must be schema-validated and checked against current state before execution.
+- A stale AI response must be rejected or re-evaluated if its assumptions no longer match the world.
+- Narrative text is not evidence that an event occurred. The event journal is the evidence.
+
+### Budget control
+
+The AI gateway needs a hard monthly budget ledger. Reserve expected cost before a call, record actual provider usage after it, and reject or downgrade calls that would exceed the cap. Use importance and narrative value to rank eligible calls. Keep deterministic fallback behavior for every AI-assisted function.
+
+The API key must never be written into the canon repository, world save, event log, Chronicle, crash report, or AI prompt. The existing generic preference bridge is not an acceptable secret store. Android should use platform-backed encrypted secret storage; the web version should use a secure, explicit session or credential strategy rather than silently treating ordinary localStorage as a vault.
+
+## 10. Knowledge, witnesses, and rumor
+
+Objective world events and individual beliefs are separate records.
+
+When an event occurs, determine who could perceive it directly. People may then learn through conversation, letters, messengers, ships, institutions, magical communication, or other established means. Each information item should preserve:
+
+- the event or claim it concerns;
+- the source or speaker;
+- when and where it was learned;
+- the path by which it travelled;
+- confidence or credibility;
+- whether it is direct observation, testimony, rumor, inference, or deliberate deception.
+
+Knowledge can be incomplete, outdated, mistaken, or contradictory. Do not grant ordinary inhabitants access to the global entity database. The beings' established world-wide awareness is a distinct exception, not a pattern for mortal minds.
+
+The world journal records what happened. A person's memory records what that person experienced or learned. A Chronicle report may summarize both, but must label the difference.
+
+## 11. Events, causality, and history
+
+Every consequential state change must be committed with an event record. An event should include, where applicable:
+
+- stable event ID and monotonically increasing sequence;
+- world timestamp and location or affected area;
+- event type and participating entity IDs;
+- initiating cause, action, and outcome;
+- resources consumed, created, moved, or destroyed;
+- earlier events that materially caused it;
+- witnesses and information generated;
+- random seed or stored outcome for reproducibility;
+- source references and confidence where the event is inferred.
+
+The journal is append-only. If a prior record is wrong, add a correction or superseding record; do not silently rewrite what people previously witnessed or believed.
+
+Current state is a materialized view of the latest applied events and processes. Periodic snapshots make loading efficient, while the journal provides auditability and recovery. The event journal is not the same thing as the public changelog in file 15.
+
+## 12. Persistence, recovery, and multiple devices
+
+### Local save contract
+
+A world save must contain a coherent checkpoint:
+
+- world ID and world timestamp;
+- save schema and simulation engine versions;
+- canon revision used to initialize or last reconcile the world;
+- entity and relationship state;
+- active processes and in-progress actions;
+- pending scheduled work;
+- local knowledge and memories;
+- event sequence and journal position;
+- deterministic random state;
+- skip progress, if a skip is in progress;
+- AI budget ledger and call references, excluding secrets.
+
+Write the save as a transaction. A failed write must leave the previous valid checkpoint usable. Use temporary writes, flush and verify, then atomic replacement where the platform supports it. Keep at least one recoverable prior checkpoint and validate checksums before loading.
+
+Do not use the current direct-overwrite, error-suppressing file bridge as the only save path. On Android, implement a dedicated atomic save interface backed by app-private storage. In the browser/PWA, use transactional IndexedDB rather than localStorage for the world database. Keep a portable export format for backup and migration.
+
+### Canon and save separation
+
+The WorldSmith repository is public. Runtime history, private notes, credentials, and mutable save data must not be pushed into the public world/ directory or committed as ordinary Git changes.
+
+A save references the canon revision it was built from. A later canon update requires an explicit migration or expansion event; it must not silently overwrite a running world's present.
+
+### Cross-device continuity
+
+The product vision expects the same world to be available on the phone and Chromebook, but the current repository does not provide a private world-save service.
+
+Treat storage as a provider interface so local save, export/import, and a future private sync service can be added without rewriting simulation logic. Until a secure sync provider exists:
+
+- local saves on two devices are separate copies;
+- importing a save must identify its world ID, revision, schema, and last event;
+- conflicting branches must be detected, not merged with last-write-wins;
+- only one active writer should advance a given save at a time;
+- an explicit backup/export is safer than silently uploading world state to the public canon repository.
+
+The final cross-device provider remains an implementation decision. Do not promise automatic cross-device continuity until it is implemented and tested.
+
+## 13. Simulation scale and presentation
+
+The camera is an observer. It must never determine which parts of Marrow advance.
+
+Use four presentation scales already described in LIVING-WORLD.md:
+
+1. World — globe, major geography, large movements, and world-wide alerts.
+2. Region — routes, settlements, ships, armies, weather, and regional pressures.
+3. Place — canon-accurate streets, districts, buildings, and named inhabitants.
+4. Scene — a close overhead view of a specific event, with movement and speech.
+
+Every scale reads the same underlying state. Zooming in increases visual detail; it does not start a separate simulation or change event outcomes.
+
+Use level-of-detail simulation as well as level-of-detail rendering. Named people and active scenes may receive individual updates. Distant households, populations, markets, and ecosystems may be aggregated. Aggregation must preserve conservation, migration, disease pressure, resource flow, and important event causes. When a consequential event occurs, the affected group can be expanded into individual records without losing continuity.
+
+A scene may fail to render, an animation may be skipped, or a device may lack the performance to display every actor. The underlying event still occurs and remains in the journal.
+
+## 14. Canon invariants the engine must protect
+
+These are not optional simulation flavor rules:
+
+- Mortal souls pass to the Quiet one way. No mortal soul returns.
+- Pall can move and animate bodies, but it does not restore the person or return the soul.
+- Ancient essence reformation is a distinct established process and must never be generalized to mortal resurrection.
+- Mortal magic cannot create energy from nothing and has a cost.
+- Magic granted by a being is free to the recipient under the current source text; the being may withdraw its gift.
+- Beings operate outside ordinary physics and have their own established powers and agency.
+- Ordinary inhabitants do not share the beings' world-wide knowledge.
+- Ichor is not ordinary matter and must retain its established special behavior.
+- Creature biology, disease transmission, travel, and resource movement must obey their authoritative source entries.
+
+### Unresolved magic authority conflict
+
+The approved cosmology interview decisions state that a Leviathan can grant magic to multiple mortals and that exceeding its gifting capacity can exhaust or incapacitate it, destabilize existing gifts, and cause additional gifts to fail.
+
+However, the current magic source says only the beings themselves can grant magic, while the Leviathan source describes Leviathans as companions who answer to their being. The source does not yet define whether a Leviathan's gift is its own, a being's gift conveyed through it, or a distinct mechanism. Recipient cost, withdrawal, and persistence rules are also not settled.
+
+This is a confirmed source conflict, not an implementation detail. Do not encode Leviathan gifting, its capacity, or its costs into the runtime until the authority and mechanics are reconciled. Preserve the approved Q39/Q40 decisions and request a canon clarification; do not silently discard either side.
+
+## 15. First vertical slice
+
+A first slice should prove that a small part of Marrow can live, not attempt to simulate the whole planet.
+
+**Recommended candidate: one household in Frosthold, then its connection to the wider town.** Frosthold has an established layout, about 3,000 inhabitants, roughly 400 turf houses, a central Moot Ring, Ice Barrows, a cold environment, and established hunting and marine food sources. Its current state is comparatively quiet, avoiding the Greywater Fever and Lastlight relic rush as initial confounding systems.
+
+The exact household and its members must come from established entries or be introduced as a clearly recorded runtime household without changing canon. Do not invent a named family and present it as an existing source fact.
+
+The slice should demonstrate:
+
+1. household membership, stores, shelter, needs, and work;
+2. food and fuel consumption with local replenishment;
+3. seasonal weather and travel constraints;
+4. an individual making a choice from their actual knowledge and motives;
+5. a Deed reserving resources, taking time, and producing a validated outcome;
+6. a Current changing conditions without anyone choosing it;
+7. a message or rumor travelling to someone who was not a witness;
+8. a durable event record and recoverable save;
+9. a camera change that reveals more detail without changing the simulation;
+10. a repeatable test showing that the same initial state and random seed produce the same result where determinism is required.
+
+Frosthold is a recommended engineering test location, not a new canon decision.
+
+## 16. Test strategy and completion gates
+
+### Unit tests
+
+- calendar conversion, 26-hour day, 388-day year, Stillness start, and skip boundaries;
+- stable entity IDs and typed relationships;
+- lifecycle transitions and forbidden transitions;
+- Deed eligibility, resource reservation, duration, failure, cancellation, and idempotency;
+- resource conservation and route capacity;
+- knowledge provenance and rumor propagation;
+- save transactions, checksums, migrations, and crash recovery;
+- AI output validation, stale-response rejection, and budget enforcement.
+
+### Integration tests
+
+- the Frosthold household slice from initial state through several world days;
+- a closed route changing supply without teleporting replacement goods;
+- a disease event following only its established transmission route;
+- two people receiving different information and making different choices;
+- closing and reopening the app without advancing time while it was closed;
+- interrupted skip resuming without duplicated events;
+- a rendering failure leaving simulation state intact.
+
+### Completion gates
+
+A capability moves through five explicit statuses:
+
+1. Documented — source material exists.
+2. Specified — its state, rules, dependencies, and outcomes are defined.
+3. Implemented — working code exists.
+4. Tested — relevant automated and integration checks pass.
+5. Active — it is enabled in the running world and its persistence has been verified.
+
+No system is called simulation-ready merely because its prose is detailed.
+
+## 17. Implementation sequence
+
+1. **Close the source audit.** Reconcile conflicts, inventory all entity types and Deeds, complete missing forms, and identify unknown quantities without inventing them.
+2. **Build the safe runtime shell.** World clock, foreground lifecycle, atomic local save, schema versioning, stable IDs, event journal, and invariant tests. Do not start world time yet.
+3. **Build one vertical slice.** Frosthold household, food, fuel, work, shelter, weather, and one complete Deed.
+4. **Add local minds and groups.** Needs, drives, memory, knowledge, relationships, intention, and promotion from aggregate populations.
+5. **Add Currents.** Ecology, seasonal pressure, trade, disease, wear, and migration, each with causal tests.
+6. **Add AI selectively.** Validated decisions, dialogue, Chronicle, budget ledger, secure credentials, and deterministic fallback.
+7. **Add geographic detail.** World, region, place, and scene views backed by the same simulation state.
+8. **Scale and harden.** Larger populations, skip performance, save recovery, cross-device provider, long-duration testing, and expansion support.
+
+Do not begin a planet-wide simulation before the first slice can prove correct causality, persistence, and recovery.

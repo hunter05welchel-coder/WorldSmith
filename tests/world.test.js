@@ -162,4 +162,29 @@ ok(g.nodes.every((a, i) => g.nodes.every((b, j) => i === j || Math.hypot(a.x - b
 const broken = new Set();
 files.forEach(d => d.lines.forEach(l => { for (const m of l.matchAll(/\[\[(.+?)\]\]/g)) if (!W.resolveLink(files, m[1])) broken.add(d.num + ': ' + m[1]); }));
 if (broken.size) console.warn('Links that point nowhere:\n  ' + [...broken].join('\n  '));
+
+// Living-world source contracts: guard the canon boundaries and Deed catalogue shape before a runtime is built.
+const f01 = files.find(f => f.num === '01');
+const f02 = files.find(f => f.num === '02');
+const f10m = W.entries(f10).find(e => e.name === 'Magic');
+const quiet = W.entries(f02).find(e => e.name === 'The Quiet');
+ok(quiet && /one way only/i.test(W.field(quiet, 'How it connects to other realms')) && /no soul ever returns/i.test(W.field(quiet, 'Special rules')), 'Quiet remains a one-way afterlife');
+ok(f01.lines.join('\\n').includes('A soul brought back from the dead'), 'mortal resurrection remains forbidden by overview canon');
+ok(f10m && /only the beings themselves can grant it/i.test(W.field(f10m, 'Source of the power')) && /free for the person who uses it/i.test(W.field(f10m, 'Limits and costs')), 'being-granted magic retains its current source rules');
+const calendarSource = fs.readFileSync(path.join(__dirname, '..', 'app/src/map/calendar.js'), 'utf8');
+ok(/YEAR_DAYS = 388/.test(calendarSource) && /DAY_HOURS = 26/.test(calendarSource), 'runtime calendar agrees with 388-day, 26-hour canon');
+ok(/year: 1312, month: 10, day: 9, hour: 13/.test(calendarSource), 'calendar starts at the established Stillness time');
+const f20 = files.find(f => f.num === '20');
+const deedEntries = W.entries(f20).filter(e => W.field(e, 'Kind'));
+const deedFields = ['Kind', 'Who can do it', 'Needs', 'Why someone would want it', 'What it costs', 'How long it takes', 'Forms', 'What can go wrong', 'What it changes', 'Connected entries'];
+ok(deedEntries.length >= 90, 'Deed catalogue contains its established first-pass action set: ' + deedEntries.length);
+ok(W.entries(f20).length - deedEntries.length === 3, 'three supporting catalogues are not counted as action Deeds');
+deedEntries.forEach(e => deedFields.forEach(label => ok(e.fields.some(f => f.label === label), e.name + ' has Deed field ' + label)));
+const incompleteDeeds = deedEntries.filter(e => deedFields.filter(label => label !== 'Forms').some(label => !W.field(e, label).trim() || W.field(e, label).trim() === '—'));
+ok(incompleteDeeds.length === 0, 'all non-Forms Deed fields are populated');
+const formsPending = deedEntries.filter(e => !W.field(e, 'Forms').trim() || W.field(e, 'Forms').trim() === '—');
+if (formsPending.length) console.warn('Deed readiness: ' + formsPending.length + ' action entries still need grounded Forms examples; see simulation/DEED-READINESS.md.');
+const simArchitecture = fs.readFileSync(path.join(__dirname, '..', 'simulation/ARCHITECTURE.md'), 'utf8');
+ok(/No autonomous simulation runtime is implemented yet/i.test(simArchitecture), 'simulation documentation distinguishes design from implementation');
+
 console.log('world logic: ' + n + ' checks passed');

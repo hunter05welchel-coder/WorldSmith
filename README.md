@@ -36,6 +36,7 @@ Each subject has one authoritative home. Other files should summarize only what 
 - Do not merge files merely because their topics are related. Separate files are useful when they have distinct owners, templates, workflows, or app navigation needs.
 - Before renaming, merging, or retiring a numbered file, update every cross-link, app category assumption, glossary/build tool, and test that depends on its number.
 - Preserve statuses and provenance. A consolidation must not promote draft or uncertain material to canon.
+- `simulation/` — out-of-world technical architecture and readiness audits for the future living-world runtime. These documents are engineering specifications, not canon.
 - `collaboration/` — real-world project coordination for ChatGPT, Claude, and Hunter. It contains an append-only message ledger and handoff protocol. **This is not part of Marrow and is never canon.** See [collaboration/README.md](collaboration/README.md).
 - `app/` — the Android app. The screens are `app/src/main/assets/index.html`; the file reading and editing logic is `world.js`, tested by `tests/world.test.js` against the real world files on every build.
 - `tools/glossary.py` — rebuilds `world/16_glossary.md` from every entry name: `python3 tools/glossary.py world`.

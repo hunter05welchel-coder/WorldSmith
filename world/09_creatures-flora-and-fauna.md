@@ -569,6 +569,66 @@ The engine age changes the scale and speed of extraction. Bloodbirch becomes fue
 
 No single ecological response should be assumed. Some species recover quickly, some reproduce slowly, and some are limited by habitat rather than direct hunting. The existing entries establish different life histories; the living world must preserve those differences instead of applying one generic population rule.
 
+
+
+## Ecological Rhythms and Encounters
+
+Marrow's ecosystems are not static collections of species. Their most important changes happen at boundaries: forest meets settlement, tidal channel meets drinking-water store, vent ground meets a cold road, and a cave river passes beneath a working mine. These edges are where people and animals encounter one another most often, and where small changes can create consequences beyond the immediate site.
+
+### Greyroot through the year
+
+Greyroot's wet ground supports bloodbirch, cherry trees, and the Mycel's root network. The forest floor changes as leaves fall, deadwood accumulates, and the network breaks down material. Woodcutters work within this cycle, but the value of bloodbirch creates pressure to take mature trees faster than a village can replace their shade and root structure. A cleared patch does not become safe or empty: roots remain, damp returns, and the Mycel may still occupy the soil and deadwood.
+
+Cherry drakes depend on the forest canopy and fruiting trees. Their presence is tied to the health of the upper forest, while the Mycel is tied to what reaches the ground and dies. This creates two overlapping habitats: the canopy where fruit and nesting opportunities matter, and the forest floor where decomposition and fungal growth continue. A forest can appear green from the road while its lower structure has been damaged by repeated cutting, trampling, or disturbance.
+
+The practical consequence is that a woodlot cannot be judged only by the number of standing trees. Woodcutters who leave deadwood, preserve root zones, and avoid cutting every mature bloodbirch retain more of the forest's structure. This is not a formal conservation system shared by all villages; it is a set of practices that experienced households may adopt because they know what happens when a familiar wood becomes exhausted.
+
+### The Sink's pulses of abundance
+
+The Sink receives food unevenly. Ordinary cave life depends on material carried through water, growth around damp stone, and whatever reaches the lower levels. A collapse or fall can deliver a sudden quantity of carrion and organic matter. Scavengers respond first; predators may follow the movement; and the temporary concentration of food can make a previously quiet route dangerous.
+
+This pulse is useful to some creatures and dangerous to anything caught near it. Sink crawlers can detect movement through the ground and may converge on a site where food or disturbance is present. Sink hydras gather near Seams, but their presence should not be read as proof that a collapse has exposed a relic. A digger who sees scavengers gathering may be observing a food event, an ichor source, or both. The animal's behavior is evidence of local conditions, not a reliable map of buried wealth.
+
+The same pulse can attract human scavengers. A crew may descend to recover equipment or bodies after a collapse and find that the food chain has already begun to reorganize around the debris. The danger is not simply that a predator attacks. It is that a site changes from a known route into a feeding ground while the crew is still inside it.
+
+### The Pale's herd decisions
+
+Pale elk are both mobile wealth and a living food reserve. Their condition reflects the quality and accessibility of lichen grazing, the length of whiteouts, and the decisions made by the clan that owns them. A clan facing a difficult winter has to decide which animals to preserve for breeding, which can be slaughtered, and how much grazing pressure the ground can bear.
+
+Rimewhales offer a different kind of reserve. They are long-lived, migrate with the ice edge, and provide oil, meat, and bone. Their annual harvest is limited relative to the known population, but a whale is not interchangeable with an elk: it requires a dangerous hunt, a capable crew, and access to the water. A clan that loses boats or hunting skill cannot simply replace whale oil with more elk without changing its grazing burden.
+
+These two resources can buffer one another, but not perfectly. A poor whale season increases pressure on stores and herds. A long whiteout can weaken elk even when the sea remains productive. Pale leaders therefore judge wealth by whether resources can carry the clan through the next season, not merely by the size of a herd or the number of successful hunts recorded in a hall.
+
+### Drownland water as habitat and infrastructure
+
+The Drownlands' tidal channels serve several functions at once. They are routes for boats, habitat for fish and wailers, water sources for some households, and places where saltreed grows. A channel that is useful for transport is not necessarily safe for drinking. A channel that carries a healthy fish population can still contain stagnant pockets where Greywater Fever persists.
+
+The distinction between moving and standing water matters at the scale of a household. A boat can travel through the main current while its bilge holds stagnant water. A tide can refresh one reach while leaving a sheltered pool behind a bank. Salt pans and low cellars can retain water after the visible flood has receded. People who judge safety by whether the main channel looks clean can therefore miss the places where exposure occurs.
+
+Wailers complicate rescue and recovery. Their lure and call make a person in the water appear to need help, so a community must distinguish a genuine accident from a predator's ambush. This does not mean Tidekin become indifferent to drowning. It means rescue practice depends on ropes, boats, and observation rather than sending another swimmer blindly toward a cry.
+
+### The Ashward's thermal boundaries
+
+Ashward life is arranged around heat, but not every heat source provides the same habitat. Vent lizards can bask on rock too hot for human contact and die quickly in cold. Ashhounds range across volcanic ground, while ashdrakes return to the calderas and upper slopes after hunting farther afield. Ember moss occupies warm surfaces and can be harvested, but removing it from a vent does not create more safe ground for other species.
+
+The boundary between warm and cold is especially important to ashdrakes. Their floatstone provides lift only while their bodies remain hot enough to maintain it. A drake can hunt over the sea and return to the volcanic chain, but a fall into cold water may leave it unable to rise. This makes the sea a hunting range and a physical hazard at the same time.
+
+Ashkin settlements exploit the same thermal landscape through vent channels and forge heat. Their buildings and industries depend on understanding where warmth can be safely directed. A vent that supports lizards and moss can also release fumes or shift in activity. Folk signs may preserve useful observations, but a vent lizard leaving its rock is not a substitute for inspecting the ground and air.
+
+### The Barrens' moving safe ground
+
+In the Warm Barrens, a safe route is not defined by distance alone. The location of warm cracks, ichor-rich soil, water, shade, and the ground's current condition determines whether a camp can remain in place. Hollowborn guides read the Seams through bodily sensation and remembered landmarks, but they still have to reassess a crossing when conditions change.
+
+Vent lizards occupy the warmest ground and feed on insects drawn to it. Barrens basilisks hunt around warm cracks and can remain hidden until prey comes close. These species make the same thermal features useful to one animal and dangerous to another. A guide who finds lizards may have found a warm habitat, not necessarily a safe campsite.
+
+The Seams also draw Seam moths, whose swarms can reveal ichor and fresh leavings. Their presence can lead a crew toward valuable material, but their dust creates exposure to Seamrot. The Barrens therefore contain a recurring human trap: the sign that a place is economically promising may also indicate that it is biologically hazardous.
+
+### Ecological knowledge is local knowledge
+
+No inhabitant needs to understand an entire food web to make a useful decision. A Tidekin boat keeper knows which channel silts up after a storm. An Ashkin vent tender knows which stone holds heat after the surface cools. A Pale herder knows which lichen ground has been grazed too hard. A Deepfolk fisher knows the sound of a river changing behind a wall. A Hollowborn guide recognizes a shift in a Seam before an outsider can see it.
+
+These observations are reliable within the experience that produced them. They can also fail when conditions move beyond that experience. A familiar channel can become contaminated; a known vent can change; an old route can cross a shifted Seam. Local ecological knowledge is not primitive guesswork, but neither is it omniscient. The living world should preserve both its practical value and its limits.
+
 ## Diseases and Plagues
 
 **Clinical atlas:** Detailed transmission, progression, treatment, and public-health references are in [[24 > Disease and Pathology Atlas]].

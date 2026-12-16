@@ -1283,33 +1283,33 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 
 ### The Observer `[CANON]`
 - **Also known as:** None known
-- **Role / title:** A being rumored to be older than all the others, and greater than all of them and their powers combined
-- **People / species:** A being, by the rumor. Out of world, it's Hunter.
-- **Age and birth date:** Believed to be older than every other being
-- **Appearance:** Unknown. The rumor says it is more dangerous and more beautiful than all the other beings together.
-- **Mortal depiction:** None. No one carves or paints what no one knows.
-- **Personality:** Unknown
-- **Voice / speech habits:** Unknown
-- **Home / where found:** Unknown
-- **Faction(s):** None known
-- **Skills and abilities:** Believed to know and see everything, and to be able to do anything and be anything. Its power is beyond what even the beings can fathom.
-- **Goals and motivations:** Unknown
-- **Fears and weaknesses:** Unknown
-- **Family and relationships:** Unknown
-- **Allies:** Unknown
-- **Enemies:** Unknown
-- **Backstory:** Believed to be what decided the universe would exist at all, before the beings made the world inside it [[02 > The Creation]]. In truth it made the beings themselves, and Hush was the first it made (Hunter, 2026-12-15) [[08 > Hush]].
-- **Secrets:** It's real, and it's Hunter. Marrow runs only while he watches; when he looks away, everything stops, and no one inside notices [[01 > Canon Rules]].
-- **Current situation:** Only a rumor. Nothing is really known about it. The beings know there was once an Observer, but it's been trillions of years since they last knew of it; to them it's almost an urban legend (Hunter, 2026-12-15).
-- **What moves it to act:** Unknown in the world. Out of world, Hunter's own choices.
-- **How it can change the world:** The rumor says anything. Out of world, Hunter starts time, watches, skips ahead, and adds expansions — new lands, seas, and beings — but never changes the present [[01 > Canon Rules]].
-- **Alive / dead / unknown:** Unknown
+- **Role / title:** The origin of the beings; the out-of-world identity of the world's Observer
+- **People / species:** A being beyond the beings' comprehension. Out of world, the Observer is Hunter.
+- **Age and birth date:** Older than the beings; made them, Hush first.
+- **Appearance:** No definitive form is established. The Observer can be anything and be any form; no single portrait is authoritative.
+- **Mortal depiction:** None. Mortals do not know the truth of the Observer.
+- **Personality:** Not defined by in-world accounts.
+- **Voice / speech habits:** Not defined.
+- **Home / where found:** Not applicable in any ordinary spatial sense.
+- **Faction(s):** None.
+- **Skills and abilities:** Unrestricted knowledge, observation, action, and form. The Observer can focus on any entity or thing at any scale, from the whole cosmos to the smallest individual or object. It can plant thoughts and ideas into any target. It can be or appear as anything. No target category is excluded by the Observer's authority.
+- **Goals and motivations:** Out of world, the Observer watches Marrow, shapes its development, and may intervene by planting thoughts and ideas.
+- **Fears and weaknesses:** None established.
+- **Family and relationships:** Creator of the beings, Hush first.
+- **Allies:** None required.
+- **Enemies:** None established.
+- **Backstory:** It made the beings themselves, beginning with Hush [[02 > The Creation]].
+- **Secrets:** The Observer is real and is Hunter. The world runs only while observed; when the Observer looks away, time stops and no one inside notices [[01 > Canon Rules]].
+- **Current situation:** The beings last knew of the Observer trillions of years ago. To them it is almost an urban legend.
+- **What moves it to act:** The Observer's own choice.
+- **How it can change the world:** It may observe without changing the target, or plant a thought or idea into any target. A planting is an actual world intervention, recorded with source, target, content, and downstream consequences. It does not predetermine the target's entire future or replace the causal simulation; the target's response and later events remain part of world history. The Observer may also add expansions as already established.
+- **Alive / dead / unknown:** Not meaningfully described by mortal life/death categories.
 - **Connected entries:** [[08 > The Ancients (group)]], [[02 > The Creation]], [[01 > Canon Rules]], [[14 > Rumors and Whispers]]
 
 ### The Ancients (group) `[CANON]`
 - **In-world name:** None. They are simply beings, or gods, known by their own names.
 - **Who they are:** Deities of unfathomable purpose who created the world [[02 > The Creation]]. The Observer made them, Hush first (Hunter, 2026-12-15) [[08 > The Observer]].
-- **Nature:** They work outside physics altogether. Physics relies on them, and the universe relies on physics.
+- **Nature:** They work outside physics altogether. Physics relies on them, and the universe relies on physics. They are not merely distant forces or symbols: each has its own actual existence and form in the cosmos. Their true forms may be vast, abstract, beautiful, terrible, or unlike any mortal conception; the existing individual entries describe their natures and appearances.
 - **Costs:** They don't pay any price for their power.
 - **What they know:** Each knows what and who it is and its place in the world, and always knows what is happening in it — every deed, every death, where everyone is. Each acts only when it decides to, in whatever way it decides [[01 > Canon Rules]]. What happens inside minds and behind what's hidden is Luxna's to know [[08 > Luxna]]. Of the Observer they know only that there once was one; they last knew of it trillions of years ago, and to them it's almost an urban legend [[08 > The Observer]].
 - **How many:** Many more than the four mortals know — seventeen are recorded here. In-world, some theorize there are more than four (a belief the Fifth Seat is persecuted for).
@@ -1317,6 +1317,7 @@ _**Known to mortals:** only Dread, Merci, Luxna, and Vail — and the Observer, 
 - **Role in magic:** They made the ten powers, and they can grant free magic to mortals they notice — "one in a billion." [[10 > Magic from the Ancients]]
 - **What they leave behind:** Ichor, the leftover power of their making, and relics hidden in the lands [[10 > Magic]], [[11 > Relics of the Ancients]]
 - **Companions:** Each has a leviathan, made from its own ichor at the Creation and shaped by its nature, roaming the uncharted world (Hunter, 2026-12-15) [[09 > Leviathans]]. Mortals know them only as legends.
+- **Cosmic presence and movement:** The beings exist as visible entities in the Observer's cosmic view, not merely as icons, distant stars, or abstract labels. They may wander through the cosmos and look upon the world. Any being may descend to Marrow and manifest at whatever size it chooses, from a scale beyond planetary measurement to a size that can stand among ordinary inhabitants. Their scale and manifestation are not constrained by ordinary physics. This is their creation and they may act within it as they choose, through their own natures and powers. Their presence is real in the shared world state, whether or not mortals can perceive them.
 - **Once time runs:** Each being can change the world through its own powers, in keeping with who it is — see How it can change the world under each one. Any being can grant free magic to a mortal it chooses, or make a new relic: one of a kind, made from its own nature, left wherever it likes [[11 > Relics of the Ancients]]. It can also quietly keep someone alive, or let them fall. To mortals it just looks like luck. They can also make new laws of the world and new things of every kind — peoples, sicknesses, creatures, plants, hazards, places, anything — in keeping with who they are. What a being makes starts where it puts it: if a being blesses a kingdom with a new kind of animal, that animal lives only there, until it's sold, given away, or escapes and breeds in the wild, becoming a new species wherever it settles (Hunter, 2026-12-15). Each makes what fits its nature: Brood new breeds and species, Blight new sicknesses, Merci new life and healing, Kiln new metals and fires, Undertow new things of the deep, Strata new stone, Luxna new mysteries.
 
 ### Dread `[CANON]`

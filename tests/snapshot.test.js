@@ -35,6 +35,7 @@ const orphanMind = Object.assign({}, snapshot, { mindBibles: [Object.assign({}, 
 ok(!Snapshots.validateSnapshot(orphanMind).ok, 'orphan Mind Bibles are rejected');
 const malformed = Object.assign({}, snapshot, { worldFractionalMs: 1 });
 ok(!Snapshots.validateSnapshot(malformed).ok, 'invalid clock remainder rejects the entire snapshot');
+assert.throws(() => Snapshots.createSnapshot(Object.assign({}, input, { clock: { elapsedMs: 500, fractionalMs: 0, running: true } })), /frozen clock/); checks++;
 
 const files = Object.create(null);
 const store = Persistence.createSaveStore({

@@ -418,6 +418,88 @@
 - **Connected entries:** [[05 > The Mycel]]
 - **Picture:** images/the-choir.jpg
 
+## How the Major Organizations Function Day to Day
+
+The entries above describe what these organizations are. The following describes how their members actually keep them operating at the present date, 9 Longdark, 1312 AV. These are the routines and pressures behind the established institutions, not new offices or a second hierarchy.
+
+### The Ironguard: orders, supplies, and the river line
+
+An Ironguard company is only useful while it can be fed, paid, supplied, and kept in communication with the command above it. Captains submit strength and supply returns; quartermasters count food, shot, powder, boots, and replacement parts; sergeants keep the daily lists that reveal who is sick, absent, injured, or dead. The army's paper strength and the number of soldiers who can actually stand a watch are not the same thing.
+
+The fever line on the Vell is a chain of posts rather than one continuous wall. Soldiers inspect boats, question crews, turn traffic back, and watch the banks for night landings. A post needs dry shelter, clean water, a cook, and a way to send word upriver. When a boat is refused, the soldiers may be obeying the order while creating a hungry crowd on the wrong side of the line. Some captains enforce the rule without exception; others quietly distinguish between a healthy crew, a fever patient, and a family that has nowhere else to go. That difference creates resentment between companies and makes the line uneven.
+
+The 800 or so Heave and Tether casters are spread across the army. They are not interchangeable specialists: a caster attached to a company is expected to support its ordinary duties as well as its emergencies. The army cannot simply gather every caster at the river without weakening its other posts. Garrick Hale must therefore decide which gaps can be tolerated and which will become dangerous. The officers' debts to House Kessel make those decisions politically vulnerable. A captain who needs credit for winter supplies may find that a private lender knows more about his orders than the marshal should permit.
+
+### The Wardens of the Cold: custody of the dead
+
+A Warden team begins its work when someone reports a death. The team must reach the body, establish that it is safe to handle, cool it, record where it came from, and arrange its transfer or burial. In a town, the family may bring the dead to a cooling hall. On a road or riverbank, a coldbox team must take the work to the body. The longer the delay, the harder the work becomes and the more likely a family is to hide what happened.
+
+The order's records are as important as its cold rooms. A body is not meant to vanish into a tally. The place of death, the person who identified it, the Warden who cooled it, and the place it was taken should be traceable. This is why missing bodies are alarming even when the dead were poor or unknown. A broken chain of custody can conceal grave robbery, illegal raising, or a simple administrative failure; the Wardens cannot assume which one without investigating.
+
+The fever has turned a disciplined service into a triage system. Hesper Coldwell has to choose where a limited number of coldboxes and trained hands will do the most good. Some teams are exhausted; others have been lost or infected. The order's alliance with the Blossom Sisters is essential because cooling cannot heal the living, and healing cannot make the dead safe. Their work overlaps at the bedside and diverges at the moment of death.
+
+### The Blossom Sisters: healing without pretending it is free
+
+A hospital run by the Blossom Sisters is sustained by gifts, food, clean cloth, beds, and the labor of people who can keep caring for patients after the Quicken healers have spent their strength. A healing gift does not make a ward self-sufficient. Patients still need water, warmth, nursing, clean bandages, and someone to remain beside them when the healer must rest.
+
+The Sisters do not treat every illness as a contest to be won by magic. They distinguish between a patient who can recover, one who can be made comfortable, and one whose suffering cannot be ended by the strength available. Their vows to heal and forgive do not mean they can save everyone. This is especially painful during Greywater Fever, when a healer may spend herself on one patient while several others worsen in nearby beds.
+
+The order's public trust comes from remaining when families are frightened of the sick and when the work is unpleasant. Its internal strain comes from the same source. Sisters who give too much of themselves may quietly leave for Greyroot, where they expect to die among the birches. The order does not advertise this as a cure or a triumph. It is a cost its members understand and rarely discuss with those they are trying to comfort.
+
+### The Lantern College: two schools sharing one roof
+
+The College's rivalry is carried out through lectures, appointments, access to restricted texts, control of research funds, and the quiet struggle to decide which questions count as respectable. The Ledger School favors measurements that can be repeated and explanations that fit physical law. The Ember School argues that the beings are real forces in the structure of magic and cannot be explained away as ignorance. Both teach students, examine work, and compete for the attention of the same patrons.
+
+Students do not choose a school only because of belief. A lecturer's recommendation, a research placement, access to a laboratory, or a chance to work on an engine can shape a career. Some students keep their private views quiet until they know which master controls the opportunity they need. The College's public unity is therefore maintained by shared facilities and the need to keep the crown's license, while its intellectual life remains divided.
+
+The Thace Engine patents provide the College with money and political leverage, but they also make independent research harder. The king expects results that strengthen Varrow; House Kessel wants profitable production; the Ash Concord is copying the design; and Orlen Thace wants to know why his stillglass works better than his calculations predict. The Warm Barrens expedition is not a neutral scholarly trip. Its findings could redirect engine development, enrich one school, embarrass the other, or expose the expedition to a danger the College cannot yet measure.
+
+### The Tithers' Guild: a market in pain
+
+The Guild matches people who need pain moved with carriers willing to receive it for payment. A licensed tither performs the transfer; the carrier accepts the burden; the client pays the fee. The Guild's masters maintain licenses and accounts, while journeymen and carriers do much of the work that makes the trade visible in the streets. The fee reflects more than the moment of transfer: it includes the risk that a carrier will be unable to work afterward and the Guild's ability to find someone willing to take the burden.
+
+The trade creates a sharp divide between clients and carriers. Wealthy households can arrange relief quickly and discreetly. Poor laborers may sell their capacity to endure pain because the payment is needed for rent or food. The Guild calls this a contract between consenting adults; the Blossom Sisters see a business that turns suffering into an asset. Both understand that the fever has made the demand for relief enormous.
+
+Vessa Thorne's power rests on trust that the Guild can provide a carrier and keep a client's secrets. Its records also make it dangerous. Noble injuries, private illnesses, and the pain transferred from one body to another can become political leverage. The secret practice of moving the king's heart pain into prisoners is not an ordinary service. It is a breach that could destroy the Guild's standing if exposed, and it places Vessa's institution closer to the succession struggle than its public business admits.
+
+### The Relic Brokers: claims, stamps, and controlled access
+
+The Brokers' board does not need to own every relic to control the market. It controls the routes by which many finds become money: licenses, appraisers, stamps, guarded strongrooms, buyers, and access to the lifts. A digger may physically recover a leaving, but without a recognized sale the object can be difficult to move openly. The board's fighters enforce the rules where its money and reputation are concentrated.
+
+A claim begins when a crew marks a working place and records who has paid for the descent. The stamp system is meant to prevent crews from stealing one another's finds, but it also lets the board decide whose claim counts. Appraisers are valuable because leavings are dangerous and poorly understood; a wrong guess can cost a life or cause a buyer to pay a fortune for something nearly worthless. The Brokers' business depends on making uncertainty profitable without letting it become so chaotic that buyers stop coming.
+
+The board's promise of the Bare Crown to House Kessel puts the whole company at risk. Some brokers want the highest possible price; others fear that delivering a relic to a creditor-backed noble house will make Lastlight a private Kessel possession. Dace Mallory must keep the board's five seats together while the Deep Clans contest the tunnels, the diggers demand access, and Sable Wren's knowledge becomes more valuable than any ordinary guide's wages. The board's control is strongest at the surface. The Sink itself does not recognize its stamps.
+
+### The Warm Hand: a hidden supply chain
+
+The Warm Hand survives by separating the work of raising a husk from the work of obtaining a body. Snatchers find or divert the dead; warmers preserve bodies long enough for the raisers to work; raisers perform Pall; buyers arrange the labor or conceal the result. This division makes a cell harder to expose all at once. A person who carries a covered cart may know nothing about the buyer, while a buyer may never meet the raiser.
+
+The fever has overwhelmed the normal boundaries between crime and desperate necessity. Families need bodies cooled, the Wardens are short of capacity, and the Tide-Queen secretly pays for corpses to be removed. The Warm Hand can exploit all three conditions. Some people who deal with its intermediaries may believe they are paying for disposal rather than raising. Others know exactly what is being done and accept it because the money keeps their household alive.
+
+Mother Cindral's search for a relic that stops decay is not merely a cult project. It is tied to the weakness of the Warm Hand's entire practice: bodies deteriorate, husks require handling, and the order's supply depends on the dead remaining usable. The cult's alliance with the Choir gives it access to bodies and memories, but also brings it into contact with a power whose purposes are not necessarily human. Cindral can direct her followers; she cannot assume that every partner shares her ends.
+
+### The Fifth Seat: cells that protect a dangerous truth
+
+The Fifth Seat's cells of three limit how much any member can betray at once. Members are invited, not recruited in public, and the faceless are recognized by what they have survived rather than by a name or office. A cell may spend years studying fragments, comparing accounts, or seeking a particular relic without knowing what another cell is pursuing.
+
+The Black Tongue makes the society feared even by people who agree with its central claim. Its use is not a harmless test of faith. The society's willingness to feed condemned people to it has created a moral boundary that some members may accept and others may quietly resent. The faceless hold authority because they have survived what others have not, but survival does not make their judgment infallible.
+
+The Sink's new leavings have given the Fifth Seat a rare opportunity and a serious problem. More evidence may emerge, but every new object draws brokers, nobles, scholars, and thieves. A society that depends on secrecy must now work in the busiest and least controllable market in the known world. Its members cannot assume that discovery will make them safer.
+
+### The Choir: memory carried through living networks
+
+The Choir does not organize itself like a human order. Its networks grow through suitable ground and bodies, and memories become available where the living network connects. A Choir-walker can carry the network's influence into places its roots do not reach directly, but a walker is not simply a human agent following spoken orders. The network's interests emerge through its growth, its contact with bodies, and the memories it gathers.
+
+The fever dead are both nourishment and memory. The Choir can learn from what a body knew, but a memory is not the same as a complete, reliable account. Fear, confusion, secrecy, and mistaken belief are part of what a dead person carried. The Choir may possess a memory of an event without understanding the human meaning its owner gave it.
+
+Its cooperation with the Warm Hand is useful while the cult supplies bodies and access to places where the network can grow. The Wardens' efforts to cool or burn the dead deny it that material. The conflict is therefore not simply a religious disagreement: it is a struggle over what happens to bodies after death, who has the right to handle them, and whether a person's memories should remain beyond the reach of the living.
+
+### The Pale Moot: authority that must travel home
+
+The Moot can speak for the Pale only when the chiefs and their clans are prepared to carry its decisions home. A ruling made at Frosthold does not enforce itself across the tundra. Chiefs must explain it before their hearths, persuade households to accept its cost, and rely on custom and reputation to make it hold. The absence of a central tax collector is not an absence of obligation; it means the obligation is carried through kinship, food, labor, and the expectation that a clan will answer when called.
+
+The refusal to sell whale oil to Varrow tests this arrangement. The decision is made in the name of keeping the Pale out of the engine race, but its cost falls unevenly. Clans with good hunting grounds can endure the lost trade more easily than households already short of stores. Orm Blackwater can challenge Asta Ninewinters at the Sunreturn Moot, but he must persuade other chiefs that his alternative would feed their people rather than merely embarrass the eldest.
+
 ## Relationship Web
 _Alliances, rivalries, wars, treaties between factions._
 - **How standing is measured:** at war (−3) · hostile (−2) · wary (−1) · neutral (0) · friendly (+1) · allied (+2) · sworn (+3). Standing doesn't have to match both ways, and it shifts with what happens.

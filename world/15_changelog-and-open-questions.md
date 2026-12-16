@@ -3,6 +3,7 @@
 **Purpose:** The record of how the world has grown, and everything still undecided.
 
 ## Changelog
+| 2026-12-16 | 19, 15 | Added six everyday in-world records: a Varric apprenticeship account, Tidekin boat-share ledger, Deepfolk first oath, Pale guest-hearth record, Ashkin forge inspection, and Hollowborn route recitation. These documents show how customs operate in ordinary decisions without presenting one local practice as universal law. |
 | 2026-12-16 | 05, 15 | Expanded the Mycel's relationship with mortals: memory-bearing Choir-walkers, the limits of network memory exchange, the body trade with the Warm Hand, how communities encounter a Choir, and the risks of interpreting memories as complete truth. Preserved the finality of mortal death and the distinction between Mycel use of a corpse and resurrection. |
 | 2026-12-16 | 06, 15 | Added detailed childhood, learning, and coming-of-age practices for Varric, Tidekin, Ashkin, Deepfolk, Pale, and Hollowborn communities. Expanded the unequal distribution of literacy and the distinct ways cultures preserve technical, legal, ecological, and historical knowledge. |
 | 2026-12-16 | 13, 15 | Expanded social position and mobility across Varrow, the Ash Concord, Tide Courts, Pale Holds, Deep Clans, Hollowborn families, and carriers. Developed the practical operation of the Treaty of Cinders, Cold Accord, and Saltmere Pact through border communities, trade, interpreters, and local enforcement without inventing treaty text or settled boundaries. |

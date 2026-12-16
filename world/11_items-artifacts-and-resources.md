@@ -299,11 +299,61 @@ A resource is something that exists in the world. A supply is what people can sa
 This distinction is central to Marrow's economy. Political power often belongs not to whoever lives nearest a resource, but to whoever controls the difficult steps between the resource and the person who needs it.
 
 ## Food, Drink, and Potions
-- **Burnwine:** Cheap, strong Varric spirit made from rotten grain.
-- **Saltbread:** Tidekin bread of saltreed flour.
-- **Lullweed tea:** For sleep — carefully.
-- **Black tea of the Ashward:** Smoky and bitter.
-- **Mushroom beer:** Deepfolk staple.
+
+Food in Marrow is shaped by preservation, transport, and the limits of each region. A meal is rarely only a matter of taste. It shows what a household can produce, what it can store, and which trade routes remain open.
+
+### Heartlands and Varric towns
+
+Grain is the foundation of ordinary Varric food. Bread, porridge, and grain-based meals stretch through the year because grain can be stored and moved more reliably than fresh produce. Wealthier households can afford more meat and variety; laboring families depend more heavily on bread, stored food, and whatever is cheapest in the market.
+
+Burnwine is a cheap, strong spirit made from rotten grain. Its low price makes it common among people with little money, but its strength and poor base material make it a poor substitute for food or clean water. Taverns sell it because it is affordable, not because it is good.
+
+### The Drownlands
+
+Tidekin food draws heavily on fish, shellfish, and saltreed. Fish can be eaten fresh when the catch and weather allow, or preserved with salt for households and boats that cannot rely on a daily return. Saltbread turns saltreed flour into a dependable staple, especially where grain is expensive or difficult to bring through the marshes.
+
+The catch is not simply divided by whoever brought it ashore. Boat-clan obligations set aside food for sick or absent households, repair stores, and salt workers before private shares are taken. A poor catch therefore affects the whole clan, while a good catch can rebuild stores and meet debts. During Greywater Fever, the danger is not the fish itself by default; contaminated standing water remains the established route of infection.
+
+### The Ashward
+
+The Ashward's black tea is smoky and bitter. It suits a culture where hot water and controlled heat are part of ordinary household life, and it can be prepared without relying on imported grain. Ashkin meals are shaped by what can be stored and prepared near hot work sites. Households separate food and drinking water from ash, fumes, and workshop contamination.
+
+Forge districts cannot live on heat alone. They depend on imported grain and other supplies, while the region's own resources support specialist production. This makes food shipments politically important: a forge may have metal and fuel yet still be forced to reduce work when food deliveries fail.
+
+### The Spine and Deep Roads
+
+Mushroom beer is a Deepfolk staple. Blindfish provide a dependable source of protein from underground rivers, while cave shrimp and other foods carried through the water supplement the catch. Food storage matters because a settlement cannot assume that every chamber has the same access to river fish or cultivated growth.
+
+Smoke, drying, and controlled storage help preserve food for households and work crews. Water is both a source of food and a route through the settlement, so waste and contamination can affect more than one family. Deepfolk food security is tied to the maintenance of channels and shared infrastructure.
+
+### The Pale
+
+Pale households rely on elk, fish, whale products, and stores that can survive long periods of cold. Elk provide milk, meat, and transport; Rimewhales provide meat and oil; seals and other sea resources supplement what the land can support. Lichen sustains the herds but is not itself a complete human diet.
+
+Preservation is a matter of survival. Meat, fish, and other stores must remain protected from scavengers and spoilage, and a household must count what remains before offering hospitality. Whale oil has several uses, including light and trade, so selling it can strengthen a clan's position while reducing what remains available at home.
+
+### Greyroot and the forest edge
+
+Greyroot households draw on forest resources and Heartland trade. Bloodbirch sap is used to help wounds clot, but it is not a substitute for proper care of a serious injury. Woodcutting villages also depend on grain, salt, and goods that cannot be produced from the forest alone. The forest provides materials and some food, but it does not make a settlement self-sufficient.
+
+The Mycel's presence in the forest does not make every mushroom or fungal growth safe to eat. Familiar food sources remain distinct from the Mycel and its dangerous manifestations. A household that cannot identify what it gathers should not treat the forest floor as a free pantry.
+
+### The Warm Barrens
+
+Hollowborn families depend on portable stores and trade because their camps move and their access to safe water can change. Food must be durable enough to travel and light enough to carry. A family that loses its cart or is forced to abandon a camp can lose much of its stored security at once.
+
+The Barrens' warmth does not guarantee abundant food. Water, safe ground, and distance from ichor-rich Seams determine whether a camp can remain in place. A guide's route knowledge is therefore also food knowledge: it identifies where a family can safely stop, replenish, and continue.
+
+### Drink, sleep, and medicine
+
+- **Burnwine:** Cheap, strong Varric spirit made from rotten grain. Its affordability does not make it safe to drink heavily.
+- **Saltbread:** Tidekin bread made from saltreed flour.
+- **Lullweed tea:** Used to aid sleep. It must be handled carefully; its presence in a household does not make uncontrolled dosing safe.
+- **Black tea of the Ashward:** Smoky and bitter, a familiar hot drink.
+- **Mushroom beer:** A Deepfolk staple.
+- **Water:** The most important daily drink and one of the most consequential public-health concerns. In the Drownlands, contaminated standing water carries Greywater Fever. A clear-looking channel is not proof that every pool, bilge, cellar, or cistern connected to it is safe.
+
+Food scarcity moves through households before it appears in a ruler's accounts. A missed shipment can reduce meals, weaken workers, delay repairs, and increase debt. A poor harvest can force a family to sell tools or breeding animals. A quarantine can leave food in a storehouse while the people who need it cannot reach it. These pressures should remain visible in both the economy and the daily lives of inhabitants.
 
 ## Trade Goods and Commodities
 - **Legal:** Grain, wool, iron, ashsteel, stillglass, salt, fish, whale oil, furs, engines

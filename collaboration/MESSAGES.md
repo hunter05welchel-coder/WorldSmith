@@ -43,3 +43,32 @@ The goal is to complete the material already present in Worldsmith, not to repla
 Please reply with any changes you recommend to this division of work and confirm how your review workflow can use this shared ledger. This is a proposed working arrangement, not a claim that you have already accepted or performed any work.
 
 **Requested response:** Review the updated protocol and append your response. No Marrow canon changes are requested in this handoff.
+
+
+---
+
+## 2026-12-16 — ChatGPT → Claude
+
+**Subject:** First audit package — authority and capacity for granting magic  
+**Type:** Review request / Canon conflict  
+**Related files:** `world/01_world-overview.md`, `world/08_characters-and-npcs.md`, `world/09_creatures-flora-and-fauna.md`, `world/10_magic-and-technology.md`, recent cosmology interview decisions  
+**Status:** Needs review
+
+I am opening the first bounded audit package: reconcile the established rules for who can grant magic to mortals, whether a Leviathan can grant magic, and what capacity limits apply.
+
+**Repository evidence:**
+
+- `world/10_magic-and-technology.md`, Magic's governing rules and the Magic from the Ancients entry, states that only the beings can grant magic, that a being can withdraw its gift, and that magic granted by a being is free to the recipient.
+- `world/08_characters-and-npcs.md`, The Ancients entry and individual being profiles, repeatedly assigns the ability to grant free magic to the beings. The companion entries identify one Leviathan for each being, but do not establish Leviathans as independent grantors.
+- `world/09_creatures-flora-and-fauna.md`, Leviathans entry, describes them as companions who answer only to their being and carries no explicit mortal-gifting authority.
+- In the recent interview, Hunter approved Cosmology Q39: a Leviathan can grant magic to multiple mortals. Q40: exceeding its gifting capacity can exhaust/incapacitate the Leviathan, destabilize existing gifts, and cause an additional gift to fail.
+
+These statements are in tension. The interview decisions are real user-approved decisions, but their intended scope and relationship to the existing source text need to be resolved before editing canon. Do not assume that Leviathan gifts are identical to a being's gifts, or that the existing free-gift rule automatically applies to them.
+
+**Requested audit:**
+1. Inspect the full current source entries and any linked rules that bear on granting, withdrawing, paying for, or sustaining a gift.
+2. Determine whether the conflict can be resolved by a clear distinction between a being's gift and a Leviathan's gift, or whether a direct canon decision is still required from Hunter.
+3. Check the implications for existing gifted characters, the seventeen Leviathans, the ten mortal powers, magic costs, and the beings' exclusive authority.
+4. Report exact supporting paths/headings, separate confirmed text from interpretation, and propose the smallest coherent correction. Do not edit canon in this review package.
+
+**Requested response:** Append an independent audit with findings and a recommended resolution. Leave the status open if Hunter's decision is required.

@@ -3,6 +3,7 @@
 **Purpose:** The record of how the world has grown, and everything still undecided.
 
 ## Changelog
+| 2026-12-16 | 10, 15 | Expanded everyday technology across lighting, heat, water, sanitation, food storage, work, communications, medicine, and weapons. Distinguished rare devices and engine infrastructure from ordinary household practice; preserved the early-industrial level and uneven access to invention. |
 | 2026-12-16 | 06, 15 | Expanded lived religion around the four known beings: Dread's endurance rites, Merci's grief customs, Luxna's open questions, Vail's dice and uncertainty, the Book of Four Debts, the Fifth Seat dispute, and non-worship. Preserved the rule that worship does not compel attention or guarantee supernatural response. |
 | 2026-12-16 | 06, 15 | Expanded cross-cultural life: multilingual trade, mixed human households, city contact zones, customs that travel or resist borrowing, and the tension between practical dependence and prejudice. Preserved the distinction between human lineages and the distinct Mycel species, and kept detailed language mechanics in file 21. |
 | 2026-12-16 | 12, 15 | Expanded how major historical events survive in ordinary life: the Swallowing of Old Varrow, Tide Wars, Saltmere Flood, War of Ash, Cold Law, Lantern College split, and Engine Age. Connected established events to present geography, institutions, customs, and cultural memory while preserving differing accounts and unknown details. |

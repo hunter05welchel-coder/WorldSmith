@@ -26,6 +26,18 @@ clock.suspend(200000);
 ok(clock.snapshot().running === false, 'save snapshot records a frozen clock after suspension');
 assert.throws(() => Core.createWorldClock(-1), /non-negative/); checks++;
 
+const fractionalClock = Core.createWorldClock();
+fractionalClock.resume(0);
+ok(fractionalClock.advanceTo(16.67) === 16, 'clock retains the whole-millisecond portion of fractional frames');
+ok(fractionalClock.advanceTo(33.34) === 33, 'fractional frame time accumulates instead of being discarded');
+fractionalClock.suspend(33.34);
+const fractionalSave = fractionalClock.snapshot();
+const restoredFractionalClock = Core.createWorldClock(fractionalSave.elapsedMs, fractionalSave.fractionalMs);
+restoredFractionalClock.resume(100);
+ok(restoredFractionalClock.advanceTo(100.66) === 34, 'fractional clock remainder survives save and restore');
+restoredFractionalClock.suspend(100.66);
+assert.throws(() => Core.createWorldClock(0, 1), /between zero and one/); checks++;
+
 const scheduler = Core.createScheduler();
 scheduler.schedule({ id: 'late', type: 'routine', dueAtMs: 20 });
 scheduler.schedule({ id: 'second', type: 'decision', dueAtMs: 10, priority: 2 });
@@ -71,6 +83,7 @@ const validSave = {
   canonRevision: 'abc123',
   engineVersion: '0.1.0',
   worldElapsedMs: 100,
+  worldFractionalMs: 0.25,
   randomState: 12345,
   lastEventSequence: 1,
   entities: [{ id: 'person-1', type: 'person' }],
@@ -81,6 +94,8 @@ const validSave = {
 ok(Core.validateSaveEnvelope(validSave).ok, 'valid save envelope passes validation');
 const invalidSave = Object.assign({}, validSave, { schemaVersion: 99 });
 ok(!Core.validateSaveEnvelope(invalidSave).ok, 'unknown save schema is rejected');
+const invalidFraction = Object.assign({}, validSave, { worldFractionalMs: 1 });
+ok(!Core.validateSaveEnvelope(invalidFraction).ok, 'save rejects an invalid fractional clock remainder');
 const duplicateSave = Object.assign({}, validSave, { entities: [{ id: 'x', type: 'person' }, { id: 'x', type: 'person' }] });
 ok(!Core.validateSaveEnvelope(duplicateSave).ok, 'duplicate persistent entity IDs are rejected');
 const futureJournal = Object.assign({}, validSave, { journal: [{ sequence: 2, id: 'future', worldTimeMs: 50 }] });

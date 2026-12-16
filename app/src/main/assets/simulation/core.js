@@ -22,8 +22,10 @@
     return value == null ? value : JSON.parse(JSON.stringify(value));
   }
 
-  function createWorldClock(initialElapsedMs) {
+  function createWorldClock(initialElapsedMs, initialFractionalMs) {
     let elapsedMs = requireTime(initialElapsedMs == null ? 0 : initialElapsedMs, 'initial elapsed time');
+    let fractionalMs = initialFractionalMs == null ? 0 : initialFractionalMs;
+    if (typeof fractionalMs !== 'number' || !Number.isFinite(fractionalMs) || fractionalMs < 0 || fractionalMs >= 1) throw new Error('fractional milliseconds must be between zero and one');
     let active = false;
     let lastMonotonicMs = null;
 
@@ -31,8 +33,10 @@
       if (!active) throw new Error('world clock is not active');
       if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs)) throw new Error('monotonic time must be finite');
       if (monotonicMs < lastMonotonicMs) throw new Error('monotonic time moved backwards');
-      const delta = Math.floor(monotonicMs - lastMonotonicMs);
-      elapsedMs = requireTime(elapsedMs + delta, 'world elapsed time');
+      const accumulated = (monotonicMs - lastMonotonicMs) + fractionalMs;
+      const wholeMs = Math.floor(accumulated);
+      fractionalMs = accumulated - wholeMs;
+      elapsedMs = requireTime(elapsedMs + wholeMs, 'world elapsed time');
       lastMonotonicMs = monotonicMs;
       return elapsedMs;
     }
@@ -63,7 +67,7 @@
       isActive() { return active; },
       snapshot() {
         if (active) throw new Error('suspend the world clock before saving');
-        return { elapsedMs, running: false };
+        return { elapsedMs, fractionalMs, running: false };
       }
     };
   }
@@ -212,6 +216,7 @@
     if (save.schemaVersion !== SAVE_SCHEMA_VERSION) errors.push('unsupported save schema version');
     if (typeof save.worldId !== 'string' || !save.worldId.trim()) errors.push('world id is required');
     if (!Number.isSafeInteger(save.worldElapsedMs) || save.worldElapsedMs < 0) errors.push('world elapsed time is invalid');
+    if (typeof save.worldFractionalMs !== 'number' || !Number.isFinite(save.worldFractionalMs) || save.worldFractionalMs < 0 || save.worldFractionalMs >= 1) errors.push('world fractional milliseconds are invalid');
     if (typeof save.canonRevision !== 'string' || !save.canonRevision.trim()) errors.push('canon revision is required');
     if (typeof save.engineVersion !== 'string' || !save.engineVersion.trim()) errors.push('engine version is required');
     if (!Number.isSafeInteger(save.randomState) || save.randomState < 0 || save.randomState > 0xffffffff) errors.push('deterministic random state is invalid');

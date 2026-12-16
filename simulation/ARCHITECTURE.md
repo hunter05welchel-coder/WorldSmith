@@ -70,7 +70,7 @@ The calendar implementation in app/src/map/calendar.js is the current reference 
 
 ### Clock implementation contract
 
-- Store world time as an integer count of world milliseconds or a finer integer tick from a fixed world epoch. Avoid floating-point accumulation as the authoritative clock.
+- Store world time as integer milliseconds plus a persisted fractional-millisecond remainder from a fixed world epoch. Avoid floating-point accumulation as the authoritative clock, but do not discard the fractional part of each monotonic sample: repeated flooring at frame cadence would systematically slow the world. The remainder must survive save and restore.
 - While the app is active, advance world time from a monotonic elapsed-time source. Device wall-clock changes must not add, remove, or reverse world time.
 - On Android, the runtime must receive explicit activity lifecycle transitions. On web, it must respond to page visibility and lifecycle events.
 - Before suspension, commit the current world time and every completed state transaction. On resume, establish a new monotonic baseline from the saved world time. Do not count time spent in the background.

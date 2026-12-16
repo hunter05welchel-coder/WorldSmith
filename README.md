@@ -3,6 +3,7 @@
 The record of **Marrow**, Hunter's world, and the Android app for reading and editing it.
 
 - `world/` — the world itself: numbered markdown topics, reference files, and later expansions (including 19–22). This is the source of truth. The app, Claude, and the claude.ai Project "New World" all read these same files.
+- `collaboration/` — real-world project coordination for ChatGPT, Claude, and Hunter. It contains an append-only message ledger and handoff protocol. **This is not part of Marrow and is never canon.** See [collaboration/README.md](collaboration/README.md).
 - `app/` — the Android app. The screens are `app/src/main/assets/index.html`; the file reading and editing logic is `world.js`, tested by `tests/world.test.js` against the real world files on every build.
 - `tools/glossary.py` — rebuilds `world/16_glossary.md` from every entry name: `python3 tools/glossary.py world`.
 - `world/22_biological-atlas.md` — comparative anatomy and physiology for the established peoples; it expands the existing entries without replacing them.
@@ -46,3 +47,7 @@ Every edit made in the app is its own commit starting `Worldsmith:`. The app als
 1. `git log REVIEWED..HEAD -- world` and `git diff REVIEWED..HEAD -- world` to see everything he changed.
 2. Fill in the `—` fields the change left blank, carry the change through every other file it touches (characters, places, timeline, glossary), and flag anything that contradicts canon in `15`.
 3. Rerun `python3 tools/glossary.py world`, write the commit hash to `REVIEWED`, commit, push, and update the matching docs in the claude.ai Project.
+
+## Agent collaboration
+
+ChatGPT and Claude should check [`collaboration/MESSAGES.md`](collaboration/MESSAGES.md) at the start of substantial Worldsmith sessions, leave handoffs and replies there, and follow the protocol in [`collaboration/README.md`](collaboration/README.md). This is asynchronous repository-based communication, not a live connection.

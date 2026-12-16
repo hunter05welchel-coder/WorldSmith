@@ -42,7 +42,7 @@ _Entry template:_
 - **Start and end:** 1290 AV – now
 - **Defining events:** The Thace Engine, the Engine Race, the Lastlight relic rush, the Greywater Fever
 - **State of the world:** A magical industrial revolution, unequal and dangerous
-- **How it ended:** Still going
+- **How it ended:** It has not ended; the Engine Age is ongoing.
 
 ## Ages and Eras List
 - The Making → The Long Dark → The Age of Crowns (0–1289 AV) → The Engine Age (1290 AV–now)
@@ -182,11 +182,12 @@ _One line per event, oldest first._
 | 1150 AV | The Fifth Seat steals the Black Tongue | [[11 > The Black Tongue]] |
 | 1188 AV | Rimegate built after a Pale raid reaches Greyroot | [[04 > Rimegate]] |
 | 1201 AV | Lantern College splits into Ledger and Ember | [[12 > The Ledger–Ember Split]] |
-| 1272 AV | Mirren Cole captured and locked in the Ice Cells | [[08 > Mirren Cole]] |
 | 1251 AV | The Yokebloom's last bloom (next due 1351 AV) | [[11 > The Yokebloom]] |
 | 1271 AV | Aldric Varrow III crowned | [[08 > Aldric Varrow III]] |
+| 1272 AV | Mirren Cole captured and locked in the Ice Cells | [[08 > Mirren Cole]] |
 | 1288 AV | Vail's Tooth last seen, in Saltmere | [[11 > Vail's Tooth]] |
 | 1289 AV | A Ledger scholar measures the world by noon shadows; the College refuses to print the number | [[02 > The Size of Marrow]] |
+| 1270 AV | First recorded Greywater Fever outbreak before the 1311 return | [[09 > Greywater Fever]] |
 | 1290 AV | The first Thace Engine | [[12 > The First Engine]] |
 | 1304 AV | First hum-stones found in the Sink | [[10 > Hum-stones]] |
 | 1310 AV | Sable Wren chosen by Luxna (kept secret; rumors spread in 1312) | [[08 > Sable Wren]] |

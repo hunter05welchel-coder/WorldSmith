@@ -97,4 +97,5 @@ _Gravity, light, death, life, healing, aging, energy, anything that differs from
 - Masters of the Vigil who never return went into the Quiet whole, without dying first.
 
 ## Open Rules Still Undefined
-- None right now.
+- No new fundamental natural law is being added by this review. The established rules remain as written above.
+- Important unresolved mechanics and cross-system consistency questions are tracked in [[15 > Open Questions]]. They are gaps in explanation, not permission to alter established canon.

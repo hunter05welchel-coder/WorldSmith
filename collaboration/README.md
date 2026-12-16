@@ -113,3 +113,25 @@ Use these labels in messages: `Proposed`, `In progress`, `Needs review`, `Change
 - For quantitative reference charts, include units, measurement basis, source/status, and uncertainty where applicable. Use `Unknown` or `Not yet established` rather than fabricating precision.
 - Do not mark a whole work package complete merely because one overview document exists. Track coverage of each existing entry.
 - Never claim the other agent has read, accepted, or acted on a message until a reply or repository change verifies it.
+
+
+## Long-term product vision: a living, autonomous world
+
+**Marrow is intended to become a persistent, real-time world simulation, not merely a static encyclopedia, lore archive, or backdrop for stories.** When the project is complete, the world should continue to exist and change on its own, whether or not a player or observer is present. This is a core product and engineering requirement, not decorative language.
+
+All development and review should account for that destination:
+
+- **Persistent world state:** geography, settlements, populations, resources, infrastructure, relationships, institutions, and ongoing events must have state that can change and be saved over time.
+- **Autonomous inhabitants:** existing characters, peoples, creatures, and organizations need motivations, needs, knowledge, capabilities, relationships, routines, and decision rules appropriate to what they are. They should not behave as if they exist only when a player looks at them.
+- **Causal simulation:** actions and events should have understandable causes and consequences. Ecology, food, disease, climate, trade, conflict, migration, technology, magic, and politics should interact where the established world supports those interactions.
+- **Time and continuity:** the world needs a coherent passage of time, schedules, life cycles, aging, births, deaths, travel, seasons, and long-running processes. Events should continue across save/load and periods when no player is present.
+- **Canon-grounded mechanics:** simulation rules must emerge from Marrow's established geography, biology, history, cosmology, magic, and cultures. Do not invent a generic simulation and force the world to fit it.
+- **Knowledge is local:** inhabitants should act on what they can perceive, learn, remember, or reasonably believe, not on the complete world database. Rumor, error, secrecy, delayed information, and conflicting beliefs should arise naturally.
+- **Emergent outcomes:** systems should be capable of producing events and histories that were not individually scripted, while remaining consistent with the world's rules and causal constraints.
+- **Observable history:** meaningful changes should be traceable through records, timelines, memories, reports, and world-state history. Distinguish what actually happened from what inhabitants believe happened.
+- **Practical simulation architecture:** design for persistence, deterministic or reproducible updates where useful, scalable simulation of distant regions, efficient real-time updates, save integrity, testing, and clear separation between simulation state and presentation.
+- **No false completeness:** a detailed description is not yet a functioning mechanic. Track whether an element is documented, specified as a rule, implemented, tested, and active in the simulation.
+
+When expanding any existing entry, ask what it needs in order to function as part of a living world: what it needs, what it does, what it affects, what affects it, how it changes over time, what information it has, and what persists when nobody is watching. Not every entry needs every field, but the simulation-relevant dependencies must be identified rather than left implicit.
+
+This vision does not authorize changing established canon. It raises the standard for completion: the goal is not merely to describe Marrow convincingly, but ultimately to make its established systems operate together as a persistent world.

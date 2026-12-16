@@ -499,3 +499,65 @@ For each event type implemented, tests must verify:
 6. presentation failure cannot change or roll back simulation state.
 
 This requirement is documented and approved, but is not yet implemented in the app. The current Frosthold household slice still has no integrated event presentation, map consequence renderer, or active world clock.
+
+
+## 19. Observer-scale inspection, intervention, and cosmic presence
+
+**Product and canon direction approved by Hunter, 2026-12-16.** The Observer is not limited to a strategic camera or a map-level spectator. The Observer can focus on anything in Marrow at any point and at any scale, and can plant thoughts and ideas into any target. The beings must exist as actual cosmic entities in the Observer's spatial view and may wander the cosmos or descend to Marrow at any size they choose.
+
+### Unrestricted inspection
+
+The Observer's selection system must resolve any entity or thing in the authoritative world registry, not merely currently rendered or nearby objects. This includes:
+- any mortal, from a ruler to an otherwise unremarkable peasant;
+- every named or unnamed living animal, plant, fungus, and other lifeform;
+- distributed minds such as a Mycel network;
+- any being, Ancient, or Leviathan;
+- any relic, leaving, structure, tool, object, or place;
+- any other registered or discoverable world entity.
+
+The Observer can move continuously between cosmic, planetary, regional, settlement, household, individual, and microscopic/detail views. There is no gameplay visibility, distance, line-of-sight, rarity, importance, or scene-loading restriction on Observer inspection. The renderer may stream detail as needed, but the authoritative entity and its continuity remain the same. A focus change is observational and does not advance time, alter simulation state, or create a duplicate.
+
+Observer inspection may expose the target's complete actual state and history, including internal thoughts, knowledge, memories, motives, relationships, and hidden conditions. This is privileged Observer knowledge; it must not leak into ordinary inhabitants' minds, local AI prompts, public records, or dialogue unless an in-world process makes it known.
+
+### Thought and idea planting
+
+Planting a thought or idea is an explicit Observer intervention, distinct from camera movement and inspection. Any target may receive it; the Observer's authority does not impose a target-category restriction. The event record must preserve:
+- Observer as the intervention source;
+- exact target identity;
+- the thought or idea planted;
+- world time and location/context;
+- the target's state before and after the intervention;
+- later responses and causal consequences, linked to the originating intervention.
+
+The planted thought is a real input to the world, not a scripted scene or guaranteed outcome. It must not silently rewrite unrelated memories, personality, relationships, or the target's entire future. The target's subsequent behavior is resolved and recorded by the ordinary simulation. This preserves a traceable distinction between the Observer's intervention and what the world does with it.
+
+### The beings as spatially present cosmic entities
+
+The beings are represented as actual entities in the cosmic view, with spatial presence and movement. Their presentation must be derived from their established identities, forms, scale, and nature, not generic god icons. The Observer can watch them wander, turn their attention toward Marrow, approach it, and descend.
+
+Any being may manifest on or near the planet at whatever size it chooses. Scale is not a physical limitation for beings, who exist outside physics. The manifestation must nevertheless be represented as a real entity in the same authoritative world, with location, chosen scale/form, actions, and any consequences it causes. A descent is not a cutscene or a separate instance. If it changes the planet, that change must flow through the world state and event journal. Mortals may or may not perceive the being; Observer visibility does not imply mortal visibility.
+
+### Interface and rendering
+
+- A universal focus action must work from the globe, map, event cards, search, Chronicle, and entity links.
+- A scale transition may be cinematic, but it must preserve exact target identity and world continuity.
+- The cosmic view must show the beings as spatially present and capable of movement; the planet and its surroundings remain part of the same navigable space.
+- A being's descent and chosen scale must be visible in relation to geography and other entities, not represented only by a text notice.
+- The UI must distinguish observer-only information, public in-world knowledge, and a thought planted by the Observer.
+- Observer inspection never changes the world. Thought planting does and therefore enters the authoritative event journal.
+- Presentation must never constrain what the simulation can represent. It should stream the required detail for the selected target without requiring every microscopic entity to be rendered simultaneously.
+
+### Verification
+
+Tests must establish that:
+1. an entity can be selected at every supported scale without a visibility or proximity gate;
+2. focusing the same entity from different views resolves to the same stable ID and state;
+3. inspection does not advance time or mutate the world;
+4. Observer-only information never appears in ordinary actor knowledge without a causal information path;
+5. thought planting creates one durable intervention event with exact provenance and target;
+6. downstream actions are not predetermined by the planted thought;
+7. beings can move through cosmic space and manifest at different chosen scales without duplicate identities;
+8. a being's planetary manifestation and its consequences are visible in the same map/world state;
+9. rendering or camera failure cannot alter the simulation.
+
+This direction is approved and documented. It is not yet implemented in the app or active simulation.

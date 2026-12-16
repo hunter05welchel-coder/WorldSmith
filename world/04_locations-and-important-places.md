@@ -517,6 +517,7 @@ The following places are named, persistent communities rather than generic examp
 - **Secrets / hidden things:** The public granary's lower stone bins take seepage during severe floods. Their contents can look sound above while spoiling underneath.
 - **Current state:** Grain deliveries are irregular as the fever quarantine disrupts river traffic. Mara is keeping separate records for village grain, Crown requisitions, and flour that has spoiled.
 - **Connected entries:** [[03 > The Spring Floods]], [[09 > Greywater Fever]], [[13 > Varric Law]]
+- **Map pin:** 30.2, 54.1
 
 ### Mossbridge `[CANON]`
 - **Type:** Forest-edge village and timber station
@@ -532,6 +533,7 @@ The following places are named, persistent communities rather than generic examp
 - **Secrets / hidden things:** A section of the northern track is deliberately left uncleared because the ground beneath it is threaded by a Mycel choir. The boundary is not marked on the Crown's maps.
 - **Current state:** Engine-fuel demand has increased the pressure to cut deeper into Greyroot. Iven's tallies distinguish permitted timber from wood taken beyond the customary line.
 - **Connected entries:** [[04 > The Weeping Grove]], [[05 > The Mycel]], [[09 > Choir-walkers]]
+- **Map pin:** 34.1, 33.8
 
 ### Reedwake `[CANON]`
 - **Type:** Outer boat-cluster and fish-smoking settlement
@@ -547,6 +549,7 @@ The following places are named, persistent communities rather than generic examp
 - **Secrets / hidden things:** The old piling line marks houses abandoned to the water. Some families still use the submerged foundations as concealed low-tide moorings.
 - **Current state:** Quarantine has reduced the number of boats willing to call. Talla maintains a landing ledger recording where each visiting crew last took on water, though it cannot establish whether a boat carries the fever.
 - **Connected entries:** [[04 > Saltmere]], [[09 > Greywater Fever]], [[13 > Tide Law]]
+- **Map pin:** 12.8, 50.5
 
 ### Blackstep `[CANON]`
 - **Type:** Ashkin ore-working and forge town
@@ -562,6 +565,7 @@ The following places are named, persistent communities rather than generic examp
 - **Secrets / hidden things:** A sealed vent passage beneath the old sorting shed is still warm. The guild records list it as collapsed, though its condition has not been inspected in years.
 - **Current state:** The engine race has increased throughput demands. Hadrik is refusing to clear several loads until their origin and handling are recorded, putting him at odds with merchants paid by volume.
 - **Connected entries:** [[07 > The Ash Concord]], [[11 > Stillglass]], [[14 > The Engine Race]]
+- **Map pin:** 58.4, 93.0
 
 ### Third Bell `[CANON]`
 - **Type:** Deepfolk hold and tunnel junction
@@ -577,6 +581,7 @@ The following places are named, persistent communities rather than generic examp
 - **Secrets / hidden things:** One branch of the junction predates the present Deep Roads. Its stonework is older than the hold's records, and the clan has not agreed whether it should be opened.
 - **Current state:** Relic traffic toward Lastlight has increased pressure on the gate. Dera is recording every load and every repair request because the hold cannot afford a tunnel failure.
 - **Connected entries:** [[03 > The Deep Roads]], [[04 > Karrow Deep]], [[07 > The Deep Clans]]
+- **Map pin:** 57.2, 31.6
 
 ### Whale's Rest `[CANON]`
 - **Type:** Pale coastal station and winter shelter
@@ -592,6 +597,7 @@ The following places are named, persistent communities rather than generic examp
 - **Secrets / hidden things:** One shelter's store count is deliberately kept separate from the station's public tally. It is reserved for travelers who arrive without a clan sponsor.
 - **Current state:** The station is preparing for the ice closure. Runa is checking oil stores, dry fuel, and the condition of the inland shelters before the last boats leave.
 - **Connected entries:** [[03 > The Rime Freeze]], [[07 > The Pale Holds]], [[09 > Rimewhales]]
+- **Map pin:** 41.0, 7.8
 
 ### Nine Carts `[CANON]`
 - **Type:** Mobile Hollowborn family camp

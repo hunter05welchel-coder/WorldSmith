@@ -183,6 +183,53 @@ The Engine Age produces new wealth but does not distribute it evenly. Owners cap
 
 The fever adds simultaneous shocks: fewer available workers, disrupted routes, higher risk for carriers and sailors, refugees needing food, and a rising demand for cooling. Prices in Lastlight are already three times Greyhallow's because every sack of grain must bear the danger and expense of reaching the Sink. A crisis does not affect every market equally; a port under quarantine, a capital with a functioning river route, and a frontier camp with one dangerous lift experience different shortages.
 
+
+## The Local Economy of the Named Settlements
+
+The great trade routes are sustained by small places that perform work larger institutions rarely see. Their output is not interchangeable, and their local keepers have leverage precisely because a distant ruler cannot replace their knowledge or infrastructure overnight.
+
+### Millcross and the Vell grain chain
+
+Millcross receives grain from nearby farms, mills it, and separates household flour from bulk shipments intended for river barges. The public granary is a buffer, not an unlimited reserve. During a bad flood, grain may be present but unusable because lower bins have taken water; during the fever quarantine, flour can be ready while barges are prevented from carrying it upriver. The village's practical conflict is therefore about storage, inspection, and allocation rather than simply how much grain the region grows.
+
+Mara Venn's separate ledgers make it harder for a reeve or buyer to disguise Crown requisitions as ordinary market purchases. They do not give her authority to refuse a lawful levy. If a requisition leaves the village short, the cost appears first in household stores, mill wages, and the credit extended by local bakers.
+
+### Mossbridge and the Greyroot timber boundary
+
+Mossbridge's timber yard is a point of exchange between village labor, Varrow's engine demand, and the forest's limits. Loads are tallied by type and origin because ordinary timber, bloodbirch, and material taken from older stands do not have the same value or permissions. A cart that reaches the yard is not automatically a lawful load.
+
+The forest reeve can record a cutting order, but the Mycel's presence means a paper boundary does not guarantee that a path is safe or that the ground beyond it is inert. Iven Moss's path records are useful because they preserve local observations that do not fit cleanly into the Crown's land descriptions. His work cannot make the forest predictable.
+
+### Reedwake and the Drownlands food chain
+
+Reedwake turns a catch into preserved food that can survive transport to Saltmere and other boat clusters. Its smokehouse and salt store are shared infrastructure: a household that loses access to either may still catch fish but cannot preserve enough to trade or feed itself through a storm closure.
+
+The quarantine interrupts more than passenger movement. It breaks the circulation of crews, salt, tools, and preserved catch. Talla Reed's landing ledger helps the Tide Courts reconstruct where boats have travelled, but it cannot diagnose infection. The distinction matters because a reliable record of contact is not the same as knowledge of transmission.
+
+### Blackstep and the Concord's material chain
+
+Blackstep's inspectors stand between extraction and manufacture. Ore that is poorly sorted, contaminated, or mishandled can damage equipment and endanger workers farther down the chain. The Concord's pressure for greater engine output creates a conflict between throughput and inspection, but skipping inspection does not create more usable material; it only moves risk to the next workshop.
+
+Hadrik Sorn's records are local evidence. They can show that a load passed through Blackstep and who approved it, but they cannot by themselves establish what happened at the mine or whether a later defect came from ore, furnace practice, or the finished component.
+
+### Third Bell and the cost of an open tunnel
+
+Third Bell earns its importance by maintaining a junction. Its gate-clan must keep the lift, ventilation, drainage, and tunnel supports in working order while allowing traffic to pass under the Deep Clans' agreements. Toll income is tied to obligations: a clan that collects but does not repair loses the trust that makes its gate authority defensible.
+
+Relic traffic toward Lastlight increases wear and creates pressure to admit loads that the junction was not built to carry. Dera Stonewake's reports reach the clan authorities, but the decision to close a tunnel is political as well as technical. A closure protects lives and may also strand merchants, delay food, and weaken the Deep Clans' bargaining position.
+
+### Whale's Rest and Pale guest-right
+
+Whale's Rest is not a private storehouse. Its shelters and reserves are maintained through shared obligations among the coastal clans. The station's keeper must preserve enough food and fuel for people who arrive after the season has turned, including travelers with no local sponsor. That obligation can conflict with a clan's desire to keep its own stores secure.
+
+Asta Ninewinters receives the station's tallies because the Moot needs to know which routes remain survivable when the Rimewater closes. The figures do not guarantee that every clan will contribute equally. A station can be well stocked while a neighboring camp is already hungry, and the choice to share or refuse becomes a matter of standing as much as arithmetic.
+
+### Nine Carts and the market in route knowledge
+
+Nine Carts has no permanent land claim and no fixed market. Its families trade route guidance, labor, repairs, and warnings in a region where a map can become dangerous when the ground changes. Some knowledge is sold to relic crews; some is kept for family use and mutual aid.
+
+The camp's refusal to sell certain crossings is not a claim that those routes are magical or perfectly safe. They are conditional knowledge: a route may be passable in one season and unsafe after a collapse or a change in heat. Neris Vale's record preserves who has travelled a line and under what conditions, not a promise that it will remain open.
+
 ## Law as People Encounter It
 
 _Law is experienced at a dock, a workshop, a family table, a gate, or a court. The following examples describe how established laws and institutions meet the present pressures. They do not decide pending cases or invent verdicts._

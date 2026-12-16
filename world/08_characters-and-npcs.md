@@ -762,7 +762,7 @@
 - **Notable trait:** Records the origin and handling of each load before allowing it into the sorting sheds.
 - **Drives:** Keep workers alive, protect the integrity of the town's output, and prevent the engine race from making inspection meaningless.
 - **Temper:** Severe, disciplined, not easily intimidated by rank.
-- **Bonds:** The inspection crew and several forge households who depend on safe work.
+- **Bonds:** The inspection crew and several forge households who depend on safe work; reports disputed loads to Teshka the Unbent through the Concord's inspection chain.
 - **Magic:** None known.
 - **Health:** Early respiratory damage from years near ore and vent work.
 - **Means:** A guild wage and a small family home; no ownership stake in the ore trade.
@@ -775,7 +775,7 @@
 - **Notable trait:** Can hear a failing lift cable by the change in its vibration.
 - **Drives:** Keep the junction open without allowing speed or profit to outrank structural safety.
 - **Temper:** Deliberate, dry, difficult to rush.
-- **Bonds:** The gate-clan, lift crews, and traders who pass through the guest ring.
+- **Bonds:** The gate-clan, lift crews, and traders who pass through the guest ring; sends structural and traffic reports to Old Brann's council.
 - **Magic:** None known.
 - **Health:** Healthy; reduced hearing in the left ear from a past machinery failure.
 - **Means:** A clan room, maintenance tools, and a share of the gate-keeper's stores.
@@ -788,7 +788,7 @@
 - **Notable trait:** Counts stores by the number of people they can keep alive, not by their trade value.
 - **Drives:** Keep the shelters supplied and uphold guest-right even when the station's own stores are low.
 - **Temper:** Reserved, fair, unyielding when a store count is falsified.
-- **Bonds:** The local whaling crews, two neighboring clans, and travelers who have used the shelters.
+- **Bonds:** The local whaling crews, two neighboring clans, and travelers who have used the shelters; reports winter stores to Asta Ninewinters before the Moot.
 - **Magic:** None known.
 - **Health:** Sound; old frost damage in two fingers.
 - **Means:** Holds no private claim to the station; her authority comes from the clans' shared trust.
@@ -801,7 +801,7 @@
 - **Notable trait:** Keeps safe routes and family-only routes in separate records.
 - **Drives:** Keep the camp mobile, protect children and injured travelers, and stop brokers from buying knowledge that was never offered for sale.
 - **Temper:** Wary, quick to notice pressure, slow to trust.
-- **Bonds:** The families of Nine Carts and guides who have shared water or shelter on the Barrens Track.
+- **Bonds:** The families of Nine Carts and guides who have shared water or shelter on the Barrens Track; has exchanged route warnings with Sable Wren, though neither holds the other's full map.
 - **Magic:** No formal spell known; senses Seams as heat and pressure.
 - **Health:** Brittle bones and recurring pain consistent with Hollowborn physiology.
 - **Means:** A share in two carts, route records, and tools held in common with the camp.
@@ -1847,3 +1847,4 @@ _Who is tied to whom and how._
 - **Allies:** Merci + Kiln · Merci + Kin · Arc + Surge · Dread + Hush · Dread + Maw · Dread + Blight · Luxna + Reach · Ebb + Hush · Ebb + Kin · Ebb + Strata · Vail + Hush · Vail + Brood · Vail + Blight · Brood + Blight · Maw + Undertow · Maw + Strata · Lull + Hush · Lull + Ebb
 - **Rivals and enemies:** Luxna vs. Arc · Luxna vs. Dread · Kiln vs. Maw · Kiln vs. Vail · Ebb vs. Merci · Reach vs. Tether · Surge vs. Strata · Surge vs. Lull
 - **Mortals:** King Aldric ↔ Corin Kessel (rivals) · Hesper Coldwell ↔ Mother Cindral (hunter and hunted) · Sable Wren ← Luxna (chosen) · Orlen Thace + King Aldric (patron) · Imara Salt ↔ the Warm Hand (secret deal)
+- **Local ties:** Talla Reed → Imara Salt (landing and quarantine reports) · Hadrik Sorn → Teshka the Unbent (ore inspection returns) · Dera Stonewake → Old Brann (gate maintenance and oath reports) · Runa Kett → Asta Ninewinters (winter-store tallies) · Neris Vale ↔ Sable Wren (shared Hollowborn route knowledge)

@@ -3,6 +3,7 @@
 **Purpose:** The record of how the world has grown, and everything still undecided.
 
 ## Changelog
+| 2026-12-16 | simulation, tests, 15 | Implemented the first isolated Frosthold household simulation slice: configurable runtime-generated household state, food and fuel consumption, severe-cold demand, separate shortage tracking, deterministic event history, and snapshot/restore. Scenario quantities are explicitly not canon; the slice is not yet integrated or active. |
 | 2026-12-16 | 19, 15 | Added three local records: a Greyhallow drainage work order, a Vellmouth bilge-water inspection notice, and a Frosthold winter-store inventory. Each illustrates the gap between what a local institution records and the wider conditions it has not yet understood. |
 | 2026-12-16 | 06, 15 | Added the often-invisible work that keeps settlements functioning: water and waste maintenance, food preservation, route and lift repair, care and death work, records, witnesses, and interpreters. Connected these occupations to regional institutions and crisis pressures without inventing a universal guild or labor system. |
 | 2026-12-16 | 11, 15 | Expanded regional foodways and food security across the Heartlands, Drownlands, Ashward, Deep Roads, Pale, Greyroot, and Warm Barrens. Connected staples, preservation, trade dependence, water safety, household stores, and shortages to existing resources without adding unsupported crops or named dishes. |

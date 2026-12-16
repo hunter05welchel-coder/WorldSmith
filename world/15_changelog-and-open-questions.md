@@ -6,6 +6,8 @@
 _Newest first. One line per update._
 | Date | File | What was added or changed |
 |------|------|---------------------------|
+| 2026-12-16 | 02, 12, 15 | Reconciled the open-question register with the current source, recorded the one-way Quiet and the established stillglass surplus, linked unresolved technical mechanics, and corrected the master timeline order and ongoing Engine Age status. |
+| 2026-12-16 | 22–24, 05, 09, 16, app, tools | Added searchable atlas indexes, cross-links, glossary categories, and clinical/biological reference documents for existing canon. |
 | 2026-12-16 | 09, 24 | Added a clinical atlas for Greywater Fever, Seamrot, and Husk-lung. It preserves their established transmission routes, severity, and treatment while distinguishing observed symptoms from clinical models and unresolved causes. |
 | 2026-12-16 | 09, 23 | Added a biological field atlas for the existing dragon kinds, animals, plants, fungi, and altered life forms. The atlas separates recorded facts from reference estimates and preserves the distinction between ordinary species, Mycel, husks, Choir-walkers, Titans, and Leviathans. |
 | 2026-12-16 | 05, 22 | Added a comparative biological atlas for the six established peoples, preserving the five shared human lineages and the distinct Mycel; recorded existing facts separately from reference estimates and linked the atlas from the peoples file. |
@@ -89,7 +91,7 @@ _Gaps Claude has flagged. Answered questions move to the bottom with the answer.
 | Q29 | What exact physical quantities support Marrow's 140,000 km diameter and slightly stronger-than-Earth surface gravity, and how does Reach hold the planet apart? | 02 > The Size of Marrow | Open — preserve the established size and gravity; calculate mass, density, and structural implications without changing canon |
 | Q30 | What are the full mechanics and lifecycle of the Seams: whether they move, open, grow, weaken, branch, or change their ichor flow, and how they interact with geology and living things? | 03 > The Seams; 02 > Ichor | Open — the existing entry defines invisible ichor lines and crossings, but not their complete behavior |
 | Q31 | What is the precise mechanism by which Reach stretches every sea around the known lands and helps hold Marrow apart? How do the endless seas relate to the planet's physical surface, navigation, currents, and map geometry? | 02 > The Size of Marrow; 03 > The Western Deep; 08 > Reach | Open — preserve the endless-sea effect and planetary support; underlying mechanism remains undefined |
-| Q32 | Which biological measurements remain to be confirmed by in-world research, including lineage-specific anatomy, creature growth and reproduction, Mycel network formation, and population sustainability? | 22 > Biological Atlas; 23 > Creature and Flora Biological Atlas | Open — reference estimates are now recorded; field measurements and researcher records remain to be developed |
+| Q32 | Which biological measurements remain to be confirmed by in-world research, including lineage-specific anatomy, creature growth and reproduction, Mycel network formation, and population sustainability? | [[22 > Comparative Peoples Chart]], [[23 > Dragon Family Reference]] | Open — reference estimates are now recorded; field measurements and researcher records remain to be developed |
 
 ## Contradictions Flagged
 _Places where new info conflicts with existing canon. Hunter decides._

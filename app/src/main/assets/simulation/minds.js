@@ -10,6 +10,16 @@
   const MODES = ['mortal', 'creature', 'distributed-mind', 'being', 'ancient', 'other'];
 
   function clone(value) { return value == null ? value : JSON.parse(JSON.stringify(value)); }
+  function safeContext(value) {
+    if (Array.isArray(value)) return value.map(safeContext);
+    if (!value || typeof value !== 'object') return value;
+    const blocked = /observer|runtime|provider|api.?key|prompt|developer|simulation|save.?file|token|secret|instruction|system.?message/i;
+    const result = {};
+    Object.keys(value).forEach(key => {
+      if (!blocked.test(key)) result[key] = safeContext(value[key]);
+    });
+    return result;
+  }
   function id(value, label) {
     if (typeof value !== 'string' || !value.trim()) throw new Error((label || 'id') + ' must be a non-empty string');
     return value;
@@ -105,25 +115,28 @@
       entity: {
         id: bible.entityId,
         cognitionMode: bible.cognitionMode,
-        identity: clone(bible.identity),
-        nature: clone(bible.nature),
-        perception: clone(bible.perception),
-        personality: clone(bible.personality),
-        drives: clone(bible.drives),
-        capabilities: clone(bible.capabilities),
-        voice: clone(bible.voice),
-        relationships: clone(bible.relationships),
-        memories: clone(bible.memories),
-        knowledge: clone(bible.knowledge),
-        activeIntentions: clone(bible.activeIntentions),
-        conditions: clone(bible.conditions)
+        identity: safeContext(bible.identity),
+        nature: safeContext(bible.nature),
+        perception: safeContext(bible.perception),
+        personality: safeContext(bible.personality),
+        drives: safeContext(bible.drives),
+        capabilities: safeContext(bible.capabilities),
+        voice: safeContext(bible.voice),
+        relationships: safeContext(bible.relationships),
+        memories: safeContext(bible.memories).map(memory => {
+          if (memory.source === 'observer-intervention') memory.source = 'direct-experience';
+          return memory;
+        }),
+        knowledge: safeContext(bible.knowledge),
+        activeIntentions: safeContext(bible.activeIntentions),
+        conditions: safeContext(bible.conditions)
       },
       situation: {
         worldTimeMs: Number.isSafeInteger(situation.worldTimeMs) && situation.worldTimeMs >= 0 ? situation.worldTimeMs : null,
         location: situation.location == null ? null : clone(situation.location),
-        immediateConditions: publicConditions,
-        perceivedEntities: ownPerception,
-        eligibleActions
+        immediateConditions: safeContext(publicConditions),
+        perceivedEntities: safeContext(ownPerception),
+        eligibleActions: safeContext(eligibleActions)
       },
       responseContract: {
         proposeIntentionsOnly: true,
@@ -136,10 +149,10 @@
     if (bible.cognitionMode === 'being') {
       // This is the canon-defined exception: world-wide awareness of Marrow,
       // not access to Observer privileges or implementation metadata.
-      context.worldAwareness = clone(list(situation.worldAwareness || [], 'being world awareness'));
+      context.worldAwareness = safeContext(list(situation.worldAwareness || [], 'being world awareness'));
     }
     if (bible.cognitionMode === 'distributed-mind') {
-      context.networkPerception = clone(list(situation.networkPerception || ownPerception, 'network perception'));
+      context.networkPerception = safeContext(list(situation.networkPerception || ownPerception, 'network perception'));
     }
 
     // Observer interventions arrive as experienced thoughts, without exposing the

@@ -58,3 +58,17 @@ The module is deliberately pure and isolated. A successful unit test does not ma
 - Exclusions: no AI provider adapter, API-key handling, budget ledger, mind scheduler, runtime save integration, app loading, or live world execution.
 
 The next boundary is durable persistence for mind records and validated event/action transactions. Provider integration comes after that boundary, not before it.
+
+## Durable save foundation
+
+**Status: implemented in isolation; native bridge hardened; not yet connected to a running world.**
+
+- Save store: `app/src/main/assets/simulation/persistence.js`
+- Tests: `tests/persistence.test.js`, invoked by `tests/simulation.test.js`
+- Uses two alternating save slots, payload checksums, read-back verification, and a manifest committed only after the new slot validates.
+- If the current slot is corrupt, it can recover the previous committed generation. If the manifest is damaged, it can discover the newest valid slot.
+- Android's `Native.writeFile` now writes to a temporary file, syncs it, renames it into place, retains a backup during replacement, and returns success/failure. `readFile` can recover that backup after interruption.
+- Browser fallback writes now verify the stored value and report failure instead of silently swallowing quota/storage errors.
+- Exclusions: the save store is not yet loaded by the app, connected to a complete world save envelope, or tested through real Android process-kill/restart cycles. The browser's localStorage remains a preview fallback, not the intended large-world database.
+
+The next implementation step is to connect the isolated save store to a validated simulation snapshot and test restore across the actual Android and browser lifecycle boundaries.

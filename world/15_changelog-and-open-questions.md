@@ -3,6 +3,7 @@
 **Purpose:** The record of how the world has grown, and everything still undecided.
 
 ## Changelog
+| 2026-12-16 | 04, 15 | Added regional construction and maintenance practices for Heartland towns and farms, Greyroot villages, Drownland stilt settlements, Ashward work towns, Deepfolk holds, Pale homes and barrows, Hollowborn camps, and Lastlight's temporary structures. Connected materials and building choices to climate, labor, storage, and local hazards. |
 | 2026-12-16 | 14, 15 | Expanded the current rumor network with ten region-specific claims, their routes of transmission, and what is actually known. Distinguished false explanations, partial truths, secret facts, and unresolved predictions without advancing any active event. |
 | 2026-12-16 | 19, 15 | Added six everyday in-world records: a Varric apprenticeship account, Tidekin boat-share ledger, Deepfolk first oath, Pale guest-hearth record, Ashkin forge inspection, and Hollowborn route recitation. These documents show how customs operate in ordinary decisions without presenting one local practice as universal law. |
 | 2026-12-16 | 05, 15 | Expanded the Mycel's relationship with mortals: memory-bearing Choir-walkers, the limits of network memory exchange, the body trade with the Warm Hand, how communities encounter a Choir, and the risks of interpreting memories as complete truth. Preserved the finality of mortal death and the distinction between Mycel use of a corpse and resurrection. |

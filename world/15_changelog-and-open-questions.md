@@ -3,6 +3,8 @@
 **Purpose:** The record of how the world has grown, and everything still undecided.
 
 ## Changelog
+| 2026-12-16 | 25, 15 | Connected Marrow's established ecological processes to living-world simulation: Mycel connectivity, food pulses, herd management, standing-water disease, thermal habitats, Seam exposure, local knowledge, resource regeneration, and traceable ecological cascades. Unspecified biological rates remain unasserted rather than being fabricated. |
+| 2026-12-16 | 09, 15 | Expanded ecological rhythms and habitat-edge relationships across Greyroot, the Sink, the Pale, the Drownlands, the Ashward, and the Warm Barrens. Added concrete seasonal pressures, resource conflicts, predator encounters, and limits of local ecological knowledge without introducing new species or changing established counts. |
 | 2026-12-16 | 15 | Recorded the approved Leviathan gifting decisions (Cosmology Q39–Q40) alongside the unresolved interface with the existing being-gift rules. Preserved both sources without silently redefining Leviathans, gift withdrawal, recipient costs, or capacity recovery. |
 | 2026-12-16 | 04, 15 | Added regional construction and maintenance practices for Heartland towns and farms, Greyroot villages, Drownland stilt settlements, Ashward work towns, Deepfolk holds, Pale homes and barrows, Hollowborn camps, and Lastlight's temporary structures. Connected materials and building choices to climate, labor, storage, and local hazards. |
 | 2026-12-16 | 14, 15 | Expanded the current rumor network with ten region-specific claims, their routes of transmission, and what is actually known. Distinguished false explanations, partial truths, secret facts, and unresolved predictions without advancing any active event. |

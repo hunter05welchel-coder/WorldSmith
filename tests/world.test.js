@@ -182,7 +182,7 @@ ok(W.entries(f20).length - deedEntries.length === 3, 'three supporting catalogue
 deedEntries.forEach(e => deedFields.forEach(label => ok(e.fields.some(f => f.label === label), e.name + ' has Deed field ' + label)));
 const incompleteDeeds = deedEntries.filter(e => deedFields.filter(label => label !== 'Forms').some(label => !W.field(e, label).trim() || W.field(e, label).trim() === '—'));
 ok(incompleteDeeds.length === 0, 'all non-Forms Deed fields are populated');
-const formExampleCounts = deedEntries.map(e => W.field(e, 'Forms').split('\\n').filter(line => /^- /.test(line)).length);
+const formExampleCounts = deedEntries.map(e => W.field(e, 'Forms').split(/\n/).filter(line => /^- /.test(line)).length);
 ok(formExampleCounts.every(count => count >= 2), 'every action Deed has at least two authored Forms examples');
 ok(formExampleCounts.reduce((sum, count) => sum + count, 0) >= 300, 'Deed catalogue retains its substantial Forms example set');
 const simArchitecture = fs.readFileSync(path.join(__dirname, '..', 'simulation/ARCHITECTURE.md'), 'utf8');

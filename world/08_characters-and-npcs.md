@@ -716,6 +716,74 @@
 - **Speaks:** Varric; trader's Deepcant.
 - **Picture:** images/tomas-reed.jpg
 
+## Interlocking Lives at the Stillness
+
+_These are the pressures already in motion at 9 Longdark, 1312 AV. They describe relationships, intentions, dependencies, and private knowledge at the frozen present; they do not advance the calendar or decide the outcome of any active situation._
+
+### Greyhallow: a crown held together by debts
+
+Aldric's court is not divided neatly into loyalists and traitors. Most of the people keeping the kingdom functioning have reasons to preserve the crown, and reasons to prepare for its failure.
+
+Princess Maren is the person Aldric most wants to protect and the person least able to be protected from the consequences of his rule. Her Tether makes the six guards around her more than a household guard: their injuries reach her, and her survival is bound to theirs. She has begun to understand that her father's illness is worse than he admits, but she does not know that Vessa Thorne has been transferring his heart pain into prisoners. If she discovers it, the question will not be merely whether Aldric has committed a crime. It will be whether the heir can expose the king without breaking the institution she is expected to inherit.
+
+Garrick Hale stands between the crown and the army that makes the crown more than a title. He remains personally loyal to Aldric, but House Kessel owns his debts. Corin does not need to order Garrick to betray the king; he needs only to make the marshal believe that refusing a request will ruin his household. Garrick's ignorance is itself a vulnerability: he does not know that some of his soldiers are taking Kessel money to let fever barges unload below the Vell line. If he discovers the arrangement, he must decide whether to punish men whose posts are already exhausted, expose a breach that may destroy public confidence, or quietly close the route and pretend the line never failed.
+
+Vessa Thorne and Ambrose Fell hold different kinds of leverage over Aldric. Vessa knows what has been done to keep his heart from overwhelming him, and her scar ledger makes the king dependent on a guild whose records could ruin nobles beyond the palace. Ambrose knows the king is alive and deliberately allowed the death rumor to spread. Each believes the secret is manageable because each controls a different part of it. Neither has accounted for Maren learning the truth from the other.
+
+Ambrose's rumor has also changed the behavior it was meant to measure. Corin has moved quickly, but the spymaster's three missing Listeners in Cinderhaven show that the Ash Concord is not simply another court to be watched. Ambrose has information networks in several languages, yet the people who disappear beyond his reach are precisely those whose silence matters most.
+
+Orlen Thace depends on Aldric's patronage to keep the Lantern College's engines funded. Aldric depends on Thace to make the engine race real. Their closeness is genuine, but neither can afford to tell the other everything: Thace hides the unexplained surplus in his best stillglass, while Aldric hides the true depth of his illness and the prisoners who have paid for it. The Ledger School's confidence in measurement and the Ember School's conviction that beings are involved are not merely academic positions. They are competing explanations for the same dangerous machinery, and both have political consequences.
+
+### Saltmere and the Drownlands: the dead are evidence
+
+Imara Salt's bargain with Mother Cindral began as an attempt to keep Saltmere from drowning in its own dead. It has become a secret that threatens the legitimacy of the Tide Courts. Imara tells herself the Warm Hand is a temporary means of removing bodies while the fever overwhelms the city. Cindral sees the bargain differently: every body transferred is proof that the living can be persuaded to surrender the dead when the alternative is unbearable.
+
+Sister Ysolde is the person most likely to expose the arrangement without intending to. She has written three times to the Tide Court because the number of bodies leaving her hospital does not match the number reaching the Wardens. Her letters have not produced an answer. She still considers Imara an ally, but that trust is thinning under the arithmetic of the missing dead. Her own Quicken practice makes the shortage worse: when food is unavailable, she spends her body's stores to heal others. She is approaching a point where her compassion may leave the hospital without its most capable healer.
+
+Corra Brine's grief is political because the missing bodies are her husband and sons. She wants Imara's seat, but her demand to know where the dead go is not a campaign invention. She has a reason to keep Ysolde alive, a reason to trust Hesper, and a reason to suspect the Court. If she challenges Imara before she can prove the bargain, she risks dividing Saltmere during a fever. If she waits, more families may lose the right even to bury their dead.
+
+Hesper Coldwell believes the Wardens are hunting a necromancer network and losing ground because the Warm Hand moves faster than the Cold Accord can respond. She has evidence that bodies vanished from locked cooling boats, but not yet the political explanation. Her suspicion of Imara is growing, though she has not established the Tide-Queen's role. Hesper's history with Mother Cindral is not clean hatred: she once let a raiser go so her dying mother could say goodbye. That mercy is the reason she knows exactly how easily a humane exception can become a system.
+
+Mirren Cole is Hesper's most useful source and one of her least reliable instruments. Mirren can feel the direction of a husk's raiser through a piece of it, but she has twice deliberately sent Hesper the wrong way. She wants the Warm Hand to win because the end of the Cold Law would free her. Hesper knows Mirren has been wrong before; she has not yet accepted that the errors were choices. The Wardens' pursuit therefore contains a quiet sabotage at its centre.
+
+Pell Grubb and Mags Tolle make the conspiracy ordinary. Pell moves warm bodies because the Warm Hand pays him. Mags lets the trapdoor beneath the Drowned Bell be used because the payments keep her tavern open. Neither needs to believe in Cindral's vision of a laborless world. Their smaller motives keep the supply chain alive: debt, fear, rent, food, and the belief that someone else is responsible for what happens after the body leaves.
+
+Cindral's own certainty is beginning to fail at the edges. She loves her husk children and believes she is preserving them, but their bodies are rotting faster than she can conceal. She searches for a relic because she cannot accept that her work has a limit. Her gentleness is real; so is the harm she inflicts. The two facts must remain visible together.
+
+### Lastlight and the Sink: everyone wants the thing Sable can see
+
+Sable Wren's gift makes her valuable to people who do not care whether she survives being useful. She wants enough money to leave Lastlight, but every successful expedition makes departure harder: the brokers need her, Kessel wants her, and the Warm Hand wants her body. Her ability to see hidden things does not mean she understands every hidden motive. She can perceive a concealed tunnel or a veiled object; she cannot automatically know why someone built it or what they intend to do with it.
+
+Tomas Reed understands this distinction better than anyone close to her. He keeps her secret because he values her, not because he expects a reward. His missing fingers are a permanent reminder of what the Sink takes from people who mistake proximity for knowledge. He has kept Sable's note and knows someone is asking for her by her hands. He does not know who has made the request or what they plan to do with her.
+
+Dace Mallory has made Sable's gift part of a business plan without telling the rest of the Relic Brokers' board. His hidden fourth-shelf crew is tunneling toward the palace of Sunken Varrow, beneath a Mirage, while he promises the Bare Crown to Corin Kessel. He intends to sell it twice. His problem is that a secret route is only valuable while he controls who knows it, and Sable's presence makes hidden routes less dependable than he assumes.
+
+Old Brann sees the relic rush as an invasion of the Deep Clans' walls, not an opportunity for free trade. His alliance with Sable is genuine but limited: he respects her usefulness and suspects what she is, while still wanting the hunters out of the Sink. His long life and the Heartstone Key give him patience, not omniscience. He knows the cave below Karrow Deep and the oaths attached to it; he does not know every tunnel the brokers have opened.
+
+Corin's interest in Sable is instrumental. He wants the Bare Crown because he believes it can expose lies, and he wants Sable because she can see what others conceal. He has not understood that neither possession guarantees judgment. Dace intends to cheat him, and Sable intends not to belong to him. Corin's money can buy access, guards, and silence, but it cannot make either of them loyal.
+
+### Cinderhaven and the Lantern College: a stolen machine, two explanations
+
+Teshka the Unbent and Orlen Thace are rivals who respect each other's work more than either would admit publicly. The Ash Concord has stolen the Thace Engine drawings and is copying them at the Glassworks. Teshka wants the Concord to overtake Varrow, but she also knows that copying a machine is not the same as understanding every reason it works. The stillglass shortage threatens both sides, and her decision to hide the shortage buys time at the cost of making every future failure harder to explain.
+
+Ione Varga works inside the College while leading the Ember School in secret. Thace considers her a capable lecturer and does not know she leads the school that challenges his central explanation of magic. Ione's contact with a Fifth Seat cell gives her access to knowledge she cannot safely share with her students. Her devotion to Luxna is not proof that she understands Luxna's purposes; being chosen, noticed, or studied by a being does not make a mortal its equal.
+
+The three missing King's Listeners in Cinderhaven connect the palace's political crisis to the engine race. Their disappearance is known to Ambrose, but its cause remains unknown. It is not yet established whether the Glassworks, the Ember School, the Fifth Seat, or another actor is responsible.
+
+### Frosthold: the price of keeping a promise
+
+Asta Ninewinters refuses Varrow's offers for whale oil because she believes dependence on the crown would cost the Pale their freedom. Hild Seventusk believes the refusal will leave her people hungry before Thaw. Neither position is abstract. Asta must hold the Moot together while Hild has stores that cannot feed her clan indefinitely without a buyer.
+
+Orm Blackwater's intended challenge at Sunreturn makes the dispute more dangerous. If the Moot fractures over trade, the Pale may enter winter divided. Asta suspects some chiefs send Pall raiders south deliberately, but suspicion is not proof, and she cannot treat every hungry clan as an enemy without losing the authority she is trying to preserve.
+
+### What the connected lives reveal
+
+No single person holds the whole picture. Aldric knows the crown's finances but not who owns Garrick's debts. Garrick knows the river line but not the bribes beneath it. Imara knows the body bargain but not every consequence Cindral is pursuing. Ysolde counts the missing dead but lacks the political proof. Hesper sees the pattern of necromancy but not the Tide-Queen's hand. Sable sees hidden things but cannot read every intention. Dace knows his tunnel but not what Sable might expose. Thace knows his engines but not why the stillglass exceeds his calculations.
+
+The result is not a puzzle waiting for one clever person to solve. It is a world in which partial knowledge, conflicting needs, and ordinary self-interest keep producing consequences. These pressures are already present at the Stillness; none has yet played out.
+
+---
+
 ## Named Beasts
 _A creature with a name of its own — a king's yoked dragon, a beast everyone knows — is a character like any person, with a mind (Hunter, 2026-12-15) [[01 > Canon Rules]]. A beast's temper counts only what an animal has: Bold, Kind, Loyal, and Rash. A yoked beast is Loyal 10 to the one it serves and to no one else [[11 > The Yokebloom]]. The leviathans are the beings' companions, one for each being, and are Loyal 10 to it by nature (Hunter, 2026-12-15) [[09 > Leviathans]]._
 

@@ -125,6 +125,7 @@ Initial entity types should cover the world material already present:
 - route and vessel;
 - faction, institution, and market;
 - ecosystem region and population group;
+- distributed organism or network mind, such as a Mycel choir;
 - item, resource stock, and important object;
 - being and Leviathan.
 
@@ -167,6 +168,8 @@ A mind needs to distinguish:
 Named people receive individual simulation detail. Groups such as households, crowds, armies, herds, and institutions can act through aggregate state where individual detail is not necessary. An unnamed person may become a fully tracked mind after a consequential event, as already specified in LIVING-WORLD.md. Promotion must preserve the group's population and history without duplicating a person.
 
 Named beasts are characters and must use the same identity, memory, and event principles as named people, with species-specific biology and capabilities.
+
+The Mycel requires a different agency model. Each network is one thinking choir spread across miles of soil; connected threads exchange memories, and it can move bodies it has fully grown through. It speaks through spores or a worked dead mouth, is vulnerable to fire and cold, and is starved by dry ground. Its established trade is secrets for bodies. Represent a choir as one distributed mind with a spatial network, connected threads, memory propagation, body access, and its own environmental limits. Do not model each fruiting cap or occupied corpse as a separate person, and do not assume that human household, family, or market Deeds automatically fit it.
 
 ## 7. Deeds and action execution
 
@@ -222,6 +225,7 @@ Candidate process families already supported by canon include:
 
 - weather, seasons, storms, tides, floods, freezing, and volcanic activity;
 - food growth, harvest, spoilage, predation, reproduction, migration, and ecological change;
+- distributed organism growth, network connectivity, memory exchange, and access to suitable bodies where established biology supports them;
 - water availability, contamination, drainage, and supply;
 - fatigue, healing, disease exposure, recovery, and mortality;
 - decay, maintenance, wear, fire, erosion, and structural failure;

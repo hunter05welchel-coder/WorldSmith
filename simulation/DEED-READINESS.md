@@ -68,6 +68,10 @@ This is a substantial authored foundation. It does not mean the Deeds are alread
 
 The 93 are a first-pass catalogue. Generic Deeds and supporting catalogues produce many variations, but a coverage review is still needed for ordinary life, care, maintenance, institutions, travel, conflict, and unusual species-specific behavior. Candidate additions must be checked against existing generic actions before new entries are created.
 
+### Special actor coverage: the Mycel
+
+The current Forms examples do not explicitly name the Mycel. That is not automatically a missing example: the Mycel is a distributed fungal network, not a humanoid culture, and many ordinary Deeds do not fit it. However, its established agency must be represented deliberately. Each choir is one mind across miles of soil; connected threads exchange memories; it can move bodies it has grown through; and it trades secrets for bodies. The runtime needs a distinct network-agent capability model and a review of which Deeds, bespoke actions, or Currents apply. Do not force it into household, marriage, ordinary labor, or human market behavior merely to increase its representation in the catalogue.
+
 ## Recommended completion order
 
 1. Review the 360 Forms examples for canon consistency, cultural nuance, local geography, and unintended universal claims.

@@ -491,6 +491,84 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **The Ashward:** Ember moss, lizards, and ashhounds scavenging the vents; ashdrakes over the calderas, and floatstone drifting up from the vents [[11 > Floatstone]].
 - **New kinds of life:** Once time runs, a being may make a new creature, plant, or sickness. It starts only where the being puts it, and spreads the way any living thing does — traded, carried, escaped, gone wild — until it's a native somewhere new [[01 > Canon Rules]].
 
+## Regional Ecology in Practice
+
+_These accounts connect the established species into working ecological relationships. They do not add new species or change the established ranges and counts. Where the world has not yet established a mechanism, the uncertainty remains explicit._
+
+### Greyroot: a forest with two layers of life
+
+Greyroot's visible forest is built around bloodbirch and cherry trees, but its living structure continues beneath the soil. The Mycel's threads occupy the root zone and the deadwood, breaking down fallen leaves, branches, and animal remains. The forest's fertility is therefore tied to decomposition as much as to growth. A woodcutter who takes a living bloodbirch removes more than timber: the tree's roots and the Mycel network around them are disturbed, and the red sap that makes the tree valuable is not a substitute for the living forest.
+
+Cherry drakes use the upper forest and its fruiting trees. Their presence links the canopy to the wider food web, while the bloodbirch groves provide timber and sap to settlements. Woodcutting villages therefore depend on a resource that renews slowly enough to be damaged by short-term demand. The engine age increases that pressure because bloodbirch wood tempers well and burns quickly. A village can earn more from a cut tree this season while leaving less shade, nesting space, and root structure for the next.
+
+The Mycel's role in decay does not make it a simple forest caretaker. It consumes what dies, including things people would rather preserve, and its distributed nature means a local disturbance may be felt beyond the place where a tree was felled. The exact speed and distance of such responses remain dependent on Mycel biology already established elsewhere; the forest should not be treated as a single human-like mind.
+
+### The Sink: food, darkness, and the danger of falling
+
+The Sink's ecology is organized around vertical movement and the scarcity of safe ground. Lichen holds to stone and fog limits sight. Blind insects and Seam moths exploit the damp and the ichor-rich places, while Sink crawlers move through the dark by vibration. Sink hydras gather near the Seams, where the concentration of leavings and ichor makes the environment unlike ordinary cave habitat. Whatever falls into the Sink becomes food for scavengers or is broken down over time.
+
+This is not a stable food chain in the familiar surface sense. A collapse can deliver a sudden mass of dead animals, timber, or people to a level that normally receives little food. Scavengers gather; predators follow; and the temporary abundance can draw creatures toward routes used by diggers. Sink crawlers' ability to feel footsteps makes the movement of crews detectable long before a guide sees them. Their shells are useful to Deepfolk, but hunting them is dangerous because a crawler can detect the hunters through the stone.
+
+Seam moths provide a different kind of warning. Their swarms point toward ichor and freshly opened leavings, which makes them valuable to relic hunters. Their dust also exposes people to Seamrot over time. The same insect can therefore be a guide to wealth and a source of illness. Experienced guides distinguish following a swarm at a distance from sleeping or working inside it.
+
+### The Pale and Rimewater: a short growing season
+
+The Pale's terrestrial food base is narrow. Pale lichen survives where most plants cannot, and Pale elk graze it across the cold ground. Elk provide milk, meat, hides, antler, transport, and a visible measure of clan wealth. Their numbers are not simply a livestock count: they represent stored food that can move with a clan, but they also require enough lichen and grazing ground to survive the whiteouts.
+
+When snow and wind cover the lichen for too long, weak animals starve first. A clan that loses breeding animals loses future herds as well as immediate food. This makes winter stores and access to sheltered grazing politically important. It also explains why a poor fishing year can become a crisis even for a clan with a large herd: the herd is not an unlimited reserve, and slaughtering too many animals weakens the next season.
+
+Rimewhales and seals connect the Pale's economy to the sea. Rimewhales filter tiny marine life and migrate with the seasonal ice edge; their oil, meat, and bone support Pale households and attract mainland buyers. The Pale take about sixty whales a year from a population of about three thousand. The harvest is a small fraction of the known population, but local conditions, calf protection, and the safety of hunting crews still matter. Whale oil is both food-preserving wealth and an engine commodity, so a decision to sell it to Varrow changes more than a clan's purse.
+
+### The Spine and Deep Roads: water as food and transport
+
+Underground rivers carry blindfish and cave shrimp through the Spine. The fish feed on the small life and organic material carried through the water, while Deepfolk harvest them as a dependable food source. The rivers also connect otherwise separated chambers, making water quality and access important to settlements that cannot easily replace a contaminated stream.
+
+Dark drakes hunt in the underground environment, and cliff wyverns occupy the heights above. These predators do not make every cave unsafe, but they shape where people keep animals, store food, and travel. A river passage can be a trade route and a hunting ground at once. Deepfolk knowledge of currents, vibration, and seasonal runoff is practical infrastructure, not folklore.
+
+The Deep Roads are therefore both ecological corridors and political assets. Whoever can keep a route open can move food and goods; whoever controls a spring or a narrow passage can restrict them. A blockage caused by rockfall, creature movement, or deliberate closure can affect settlements far beyond the immediate tunnel.
+
+### The Drownlands: productivity and disease share the same water
+
+The Drownlands' marshes are productive because tidal water continually moves nutrients and supports fish, shellfish, and saltreed. Saltreed provides flour and roofing material. Wailers hunt in tidal channels, while mirewyrms and other aquatic predators occupy deeper or less predictable water. Birds and scavengers follow fish runs, exposed mud, and the bodies left by floods.
+
+The same slow channels that sustain the marsh can become dangerous when water stops moving. Greywater Fever is carried by standing water, not by breath, touch, or the dead. Flooded fields, cellars, stagnant channels, salt pans, and bilges can become reservoirs. The people of the Drownlands understand tides and channels as part of daily life, but that knowledge has not yet led them to identify the fever's actual route. Their current explanations focus on corpses, bad air, and the Warm Hand.
+
+This produces a tragic mismatch. Cooling bodies and turning back visibly sick barges may reduce some dangers, but they do not remove the standing water that carries the fever. Draining pools and boiling water would interrupt transmission, but no authority has yet recognized that as the central intervention. The fever is not a supernatural punishment that can be negotiated away; Blight's role is real, but the disease still moves through a specific physical medium.
+
+Wailers also shape local behavior. Their lure resembles a drowning person's arm, and their call exploits the instinct to rescue someone in the water. Tidekin warnings about answering a cry from a channel are therefore practical survival advice, even when wrapped in stories about the drowned.
+
+### The Ashward: heat creates a narrow but rich habitat
+
+The Ashward's volcanic slopes support life adapted to heat and unstable ground. Ember moss grows on warm rock and can be dried as fuel. Vent lizards feed on insects drawn to the vents and tolerate temperatures that would injure other animals. Ashhounds scavenge and hunt around the volcanic terrain. Ashdrakes occupy the calderas and upper slopes, relying on prey and the heat that keeps the floatstone in their chests buoyant.
+
+These species are connected by the vents. A change in volcanic activity can alter feeding grounds, nesting sites, and safe routes at once. Ashdrakes return to the heat after hunting across the island chain; their range is therefore broader than their nesting habitat. Their presence is not proof that every vent is safe or that the volcano is dormant. The vent lizard's departure from a vent is a folk warning, not a reliable geological instrument.
+
+The Ashkin harvest ember moss and keep vent lizards as pets, but industrial demand adds pressure to the same hot ground. Ashdrakes require prey, and their scarcity — about forty across the Ashward — makes them vulnerable to disturbance even if they are too dangerous to hunt casually. Yoke can bind one, but binding does not make the animal's needs disappear.
+
+### The Warm Barrens: a dangerous heat gradient
+
+The Warm Barrens are not uniformly hot. The Hot Wells and ichor-rich ground create local zones where exposure can cause Seamrot, while cooler margins support Hollowborn camps and the movement of herds. Barrens basilisks hunt around the warm cracks, ambushing lizards, carrion, and goats. Vent lizards also occupy the warmest ground. Their shared habitat does not mean they share a food source or tolerate one another at close range.
+
+The Hollowborn's ability to feel the Seams is an adaptation to this landscape, not immunity to it. They can recognize dangerous crossings and read the ground in ways outsiders cannot, but prolonged exposure to ichor remains harmful. Grey Plover's maps and family knowledge are therefore valuable because they preserve safe routes through a landscape that changes in local ways. The Lantern College expedition cannot replace that knowledge with instruments alone.
+
+The basilisks' venom creates a slow hazard. A victim may survive the encounter and still die days later as the venom draws lime from the blood and stiffens muscle. This changes how guides assess injuries: a person who can walk away from a bite is not necessarily safe. The treatment slows the process; it is not a cure.
+
+### The open seas: migration, giants, and the limits of charts
+
+The Hollow Sea and Rimewater contain animals whose ranges exceed the waters regularly travelled by known peoples. Deepwyrms inhabit deep water and surface during storms or to die. Rimewhales follow the ice edge. Leviathans move on scales that make ordinary charts inadequate, and their presence can change water, weather, and habitat around them. Sailors may record a boiling sea, a long wake, a bloom slick, or a storm that turns around a moving shape without understanding the being behind it.
+
+The ordinary creatures and the Leviathans must not be collapsed into one ecological category. Deepwyrms and whales are animals with diets, habitats, and life histories. Leviathans are beings whose movement follows will and whose effects can reshape the environment. Their wake may create new conditions for ordinary life, but the beings are not simply unusually large animals in a food chain.
+
+Sailors' stories preserve useful observations mixed with interpretations. A deepwyrm surfacing may precede dangerous currents because it is associated with storms and the Gullet, not because the animal deliberately announces a supernatural appetite. A Leviathan sighting may be accurate while the explanation attached to it is wrong. Coastal communities build practices around both.
+
+### Ecological pressure from people
+
+People are not outside these food webs. They harvest bloodbirch, Pale elk, Rimewhales, blindfish, saltreed, ember moss, and creature materials. They alter habitats with roads, mines, canals, engine works, quarantine barriers, and settlements. Their choices can reduce a species locally without making it extinct across its entire range.
+
+The engine age changes the scale and speed of extraction. Bloodbirch becomes fuel and tempering material; whale oil becomes a strategic commodity; stillglass and yoke support machinery; the Sink's leavings attract crews who disturb cave habitat. The consequences are not identical in every region. A forest can lose mature trees while a marsh loses access to clean channels; a Pale clan can lose breeding elk while an Ashkin forge runs short of yoke.
+
+No single ecological response should be assumed. Some species recover quickly, some reproduce slowly, and some are limited by habitat rather than direct hunting. The existing entries establish different life histories; the living world must preserve those differences instead of applying one generic population rule.
+
 ## Diseases and Plagues
 
 **Clinical atlas:** Detailed transmission, progression, treatment, and public-health references are in [[24 > Disease and Pathology Atlas]].

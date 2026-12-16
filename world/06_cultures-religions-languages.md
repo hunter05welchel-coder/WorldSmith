@@ -267,6 +267,62 @@ _In-world, no one says "the Ancients"; people simply worship the beings by name.
 - **Heresies and rivals:** The Warm Hand, who call it a waste
 - **Real effect on the world (if any):** It makes Pall almost impossible in the cities.
 
+## Worship in Daily Life
+
+There is no single church of the four known beings, no universal priesthood, and no shared creed that every household must recite. Worship is local, personal, and often practical. People turn toward a being whose domain touches the problem in front of them, but they do not possess a reliable method for making that being answer. The difference between asking and being heard is understood even by many devoted followers.
+
+### Dread: the discipline of pain and endurance
+
+Dread's followers include soldiers, executioners, and people living with chronic illness. Their offerings are small pains given deliberately: a cut, a held breath, a period of fasting, or the refusal of a comfort. The act is meant to acknowledge that suffering exists and cannot always be avoided. It is not a contract that guarantees protection, and a person who suffers more is not thereby more favored.
+
+The Held Breath gives this worship a recognizable public form. Its members may be asked to witness an offering, advise on a rite, or help a person prepare for a dangerous duty. The order's presence is most visible where pain is already part of life: military camps, prisons, sickrooms, and places of execution. Their work can comfort people who fear pain, but it can also be used to justify needless suffering. The distinction between endurance and cruelty is argued over by followers themselves.
+
+A soldier may offer a moment of pain before a march, while a chronically ill person may use the same rite to mark another day survived. Neither act means the worshipper expects Dread to remove the danger. The offering is a way to face it.
+
+### Merci: grief given a place to rest
+
+Merci's worship is often quiet. The grieving write regrets on scraps of paper and bury them beneath birch trees, especially in places where the Weeping Grove's influence is felt. The writing may be an apology, a confession, or a sentence the living never managed to say to the dead. It is not believed to return a soul or alter the Quiet. Mortal death remains final.
+
+The Blossom Sisters carry Merci's association with healing into ordinary work. Their care is not limited to worshippers, and a patient does not need to share their beliefs to receive treatment. A Sister may help a family prepare a body for the Cold Rites, tend a wound, or sit with someone who has lost a relative. Their religious association gives the work meaning, but their authority also comes from practical skill and the trust built by repeated care.
+
+People who are not devout may still bury a written regret because the custom gives grief a physical action. Others refuse the rite because they do not want their private words left in the forest. Neither response is treated as proof of moral worth.
+
+### Luxna: questions left open
+
+Luxna's followers are drawn to scholarship, exploration, invention, and unanswered questions. Their rites do not require a grand temple. A question carved at a cave mouth, a sealed room deliberately left open, or a record of an experiment that failed can serve as an act of devotion. The important thing is not to pretend that the answer is known.
+
+The Ember School shelters some of Luxna's worshippers within the Lantern College. Their position is delicate because the College's public purpose is the teaching and measurement of magic, while private devotion can be mistaken for a claim that Luxna has endorsed a theory or chosen a scholar. A researcher may be devout and still refuse to treat a strange result as a miracle. Another may interpret the same result as a sign. The school does not resolve the difference.
+
+Luxna's name is also invoked by people who want permission to investigate what authorities have sealed. That can make genuine curiosity difficult to distinguish from ambition. The rite asks a question to remain open; it does not grant the worshipper a right to endanger everyone else in pursuit of an answer.
+
+### Vail: chance acknowledged, not controlled
+
+Vail's followers gather at crossroads and throw dice before decisions. The result is not a reliable forecast. The ritual recognizes that a choice can have consequences beyond the chooser's control, and that apparent luck may conceal a cost. Gamblers may use it to ask for a favorable turn; people facing a dangerous journey may use it to acknowledge that planning cannot remove every risk.
+
+The Dicecasters are the most visible order associated with Vail. Their work sits close to games of chance, wagers, and the interpretation of luck. That proximity gives them influence and makes them suspect. A Dicecaster who claims to guarantee a win is selling certainty the faith does not possess.
+
+The saying "May your luck be your own" carries a darker meaning than an ordinary wish for good fortune. Hazard can move the consequences of a person's luck onto others. Vail's worshippers therefore disagree about whether a lucky outcome should be celebrated before its cost is known.
+
+### The Book of Four Debts
+
+The *Book of Four Debts* is a collection of sayings, not a single revealed scripture with a universally accepted interpretation. Its lines are quoted in different circumstances and can be used to comfort, warn, persuade, or threaten. A person may know several sayings without worshipping any being. A merchant may quote Vail before a risky voyage; a healer may quote Merci at a bedside; a soldier may use Dread's language to steady a frightened recruit.
+
+The book's name encourages people to think of the beings through what they take, but the sayings do not establish a complete theory of their motives. Worshippers disagree about whether the debts are literal, moral, or simply a way of describing the cost of living. No collection of sayings can make the beings predictable.
+
+### The Fifth Seat and the limits of accepted worship
+
+The Fifth Seat is regarded as heretical by people who accept only the four known beings. Its claim that more beings exist threatens the familiar arrangement of worship and the authority of those who interpret it. The dispute is not merely about counting. If there are other beings, then the boundaries of accepted knowledge and devotion may be wrong.
+
+The Fifth Seat's existence does not mean every believer accepts its claims, nor does rejection prove that the claim is false. Most people have little direct knowledge of the group. Some treat it as dangerous blasphemy; others regard it as a political conspiracy; a few are drawn to the possibility that the known order is incomplete. Its secrecy makes rumor easier than understanding.
+
+People who refuse all worship also exist. Some are convinced that the beings are real but do not deserve devotion; some consider worship useless because the beings choose whom they notice; others simply organize their lives around family, work, law, and custom. Their lack of faith does not remove them from the world's supernatural reality.
+
+### Rites without certainty
+
+A rite can be meaningful without producing a supernatural response. A written regret beneath a birch tree may help a grieving person without changing the Quiet. A dice throw may help someone face uncertainty without predicting the future. A question carved at a cave mouth may preserve a researcher's humility without attracting Luxna's attention.
+
+The beings' actual choices remain independent of mortal worship. No rite purchases attention, grants a gift, or guarantees protection. A person may be devout and never be noticed; another may be chosen without having asked. This uncertainty is part of the lived religion of Marrow, not a flaw that a priesthood can solve.
+
 ## Languages
 
 **Language source of truth:** Detailed grammar, dictionaries, phonology, writing systems, sample sentences, and translation rules are maintained in [[21 > Languages]]. This file records cultural context only; language mechanics are not duplicated here.

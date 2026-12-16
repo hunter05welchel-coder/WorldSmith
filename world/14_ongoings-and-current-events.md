@@ -201,6 +201,23 @@ _What people believe, true or not._
 - Beasts as big as islands roam the seas beyond the edge of the world. (True — the leviathans, one for each being, though no one knows that part.)
 - Beyond the Rimewater, mountains walk. (True — the titans.)
 
+
+
+### How the present rumors travel
+
+Rumors in the Stillness are not a single list heard by everyone. They move through specific routes: a barge crew repeats what it heard at a landing; a Warden speaks to a family; an apprentice carries a workshop story home; a relic hunter sells a warning as if it were a map. The same rumor changes as it crosses a border, because each listener fits it to what they already fear.
+
+- **“The dead carry the fever upriver.”** Heard in Vellmouth, Greyhallow, and the Ironguard camps. It grows from the visible link between bodies, cooling boats, and the outbreak. **Truth:** false. Greywater Fever spreads through contaminated standing water; corpses do not transmit it. The belief directs effort toward bodies and away from the pools and bilges that matter.
+- **“The Coldhouse is full of people who can raise the dead.”** Repeated by frightened families in Vellmouth and by people who see prisoners taken uphill. **Truth:** misleading. The Coldhouse holds captured necromancers, including Mirren Cole, but its main work is cooling and recording the dead. Its prisoners are not the source of the fever.
+- **“The chosen guide can see every lie.”** Told by diggers who want Sable Wren to certify a claim or expose a rival. **Truth:** false. Sable's gift is not universal knowledge or an automatic lie detector. Her ability has limits, and she has not agreed to become the brokers' instrument.
+- **“The Ash Concord has already spent its last yoke.”** Passed between ship crews and forge workers after new bonds are refused. **Truth:** false in its literal form. The vaults hold about a season's worth at the current rate of purchase. The shortage is severe, but not yet an empty vault.
+- **“Rimegate sells powder to the people it is meant to stop.”** Carried by soldiers, traders, and Pale scouts. **Truth:** true. Some soldiers trade firelock powder to Pale raiders, while the raiders use other passes as well. The trade does not explain every raid or mean every soldier is involved.
+- **“The Tide-Queen has given the fever dead to the Warm Hand.”** Whispered among Saltmere dock workers and families who notice that cooling boats return light. **Truth:** true. Imara's bargain is secret at the level of the Court, but its physical consequences are visible to people who handle the boats. Most do not know the full arrangement.
+- **“The engines run on the lives of the workers who build them.”** Heard in foundry districts after accidents and among laborers displaced by new machinery. **Truth:** false as a literal account of the Thace Engine. Stillglass stores tempered energy; engine work carries real risks, and mortal magic used in the process has its own costs. The rumor turns an unfamiliar technology and genuine exploitation into one explanation.
+- **“A map from a Hollowborn family stays true forever.”** Sold by dishonest guides and repeated by buyers who want certainty before a descent. **Truth:** false. Hollowborn route knowledge is valuable precisely because the Seams can shift and must be felt again. A copied map is a memory of a place, not a guarantee that the crossing remains safe.
+- **“The Deep Clans are closing every road to starve the surface.”** Heard in surface markets when a toll rises or a tunnel is closed. **Truth:** false as a general claim. The clans control important gates and can restrict access, but they also depend on trade and maintain the routes that carry food and materials. Their current conflict is focused on incursions into their walls and territory.
+- **“The Pale will raid as soon as the Ice Gate shuts.”** Repeated by southern villagers who remember earlier winters. **Truth:** unknown as a prediction. Orm Blackwater is planning raids, but not every Pale clan supports him, and the Moot has not met. The rumor turns one chief's ambition into the intention of an entire people.
+
 ## Threats on the Horizon
 - The fever reaching Greyhallow.
 - An engine's stillglass cracking and leveling a foundry district.

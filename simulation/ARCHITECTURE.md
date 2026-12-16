@@ -572,3 +572,23 @@ This direction is approved and documented. It is not yet implemented in the app 
 - a target-side thought record that later mind/simulation systems can consume without treating the thought as a forced action.
 
 Tests cover ordinary people, animals, plants, relics, beings, objects, and distributed minds, read-only inspection, event provenance, and invalid targets/inputs. This is a tested primitive only: the app does not yet load it, no full mind service consumes planted thoughts, and no cosmic scene or universal focus UI exists yet. The module does not start or advance the world clock.
+
+
+## 21. Persistent Mind Bibles for AI-driven inhabitants
+
+**Approved product requirement, 2026-12-16.** Every AI-driven character, creature, and thinking entity must have a persistent Mind Bible: its authoritative in-world identity and inner-life reference. Each entity experiences Marrow as reality and does not know it is simulated, AI-driven, or software. The beings are a special case: each genuinely understands itself as a godlike being, with individual identity and motives, while remaining unaware of out-of-world implementation.
+
+The full specification is maintained in `simulation/MIND-BIBLES.md`. It defines identity and self-understanding, nature and perception, personality, drives, knowledge and uncertainty, memory, relationships, capabilities and limits, voice, change over time, prompt isolation, persistence, budget fallback, and verification.
+
+Implementation requirements:
+- Bind each Mind Bible to a stable entity ID and version it. Canon facts, generated detail, acquired knowledge, current beliefs, memories, and temporary conditions remain separately typed.
+- Build entity-specific model context from an allowlist. Ordinary minds receive only their own identity, legitimate knowledge, relevant memories, current perceptions, and eligible actions. Never pass global state or Observer-only inspection to them.
+- Preserve the beings' established world-wide awareness of Marrow as a specific canon exception, not as access to software, provider metadata, project files, or the Observer interface.
+- Keep animal cognition species-specific. A living plant or fungus does not automatically become a conscious AI mind. The Mycel network remains one distributed mind per connected choir, not one agent per body or fruiting cap.
+- AI proposes intentions and language; the simulation validates and commits actions and consequences.
+- Persist memories and learning with event provenance. Do not rely on provider conversational memory or regenerate a character's past from scratch.
+- When AI is unavailable or budget is exhausted, deterministic rules preserve the same entity and continuity.
+
+No entity may refer to prompts, API calls, tokens, model providers, developers, game mechanics, saves, or simulation internals as in-world facts. In-world theology about creators or gods is permitted only when supported by that entity's culture, canon, and knowledge. The beings' beliefs about the Observer must preserve the established historical distance and uncertainty.
+
+**Implementation status:** specification saved; runtime Mind Bible schema, prompt/context assembler, and live AI behavior are not yet implemented. Validate one mortal and one non-human mind before scaling to all AI-driven entities, with the beings as a separate special-case test.

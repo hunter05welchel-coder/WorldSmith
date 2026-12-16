@@ -4,13 +4,16 @@ Everything is laid out in map coordinates: x runs west (0) to east (1), y runs n
 The same coordinates, times 100, are what the app stores in an entry's "Map pin" field. The map is
 1,000 km across, and heights are real metres: sea floor below 0, the Spine's highest peaks about 5,000 (canon: −1 to 10 °C on the peaks in summer).
 
-Steps: the canon layout (coasts, the Spine, the Pale, the Sink, the Ashward's volcanoes) gives real
-landforms; tools/erode.c rains on them so water carves valleys and ridges; then the land is painted
-into masks the map's shader colours (forest, farmland, rock, marsh, sand, volcanic rock, barrens,
-tundra, rivers, lava, ice, towns).
+Steps: the canon layout (coasts, the Spine, the Pale, the Sink, the Ashward's volcanoes) gives the big
+shapes at 2048 px; tools/landscape.py runs FastScape landscape evolution over them so rivers carve real
+valleys and hills everywhere, then puts the canon shapes back; that is raised to 4096 px (about 244 m a
+sample) and tools/erode.c rains on it for the fine gullies; then the land is painted into masks the map's
+shader colours (forest, farmland, rock, marsh, sand, volcanic rock, barrens, tundra, rivers, lava, ice, towns).
 
-Writes app/src/main/assets/map/terrain.js (512 px, loads first) and map/terrain-hd.js (2048 px heights,
-1024 px masks, loaded after). Run: python3 tools/make_terrain.py   (numpy, scipy, Pillow, gcc)
+Writes app/src/main/assets/map/terrain.js (512 px, loads first), map/terrain-hd.js (2048 px heights,
+1024 px masks, loaded after), and map/tiles/ (the full 4096 px heights in 16 x 16 tiles the map streams in
+only where you look, the way big games stream terrain). Run: python3 tools/make_terrain.py
+(numpy, scipy, Pillow, gcc, fastscapelib)
 To change the land itself (a coastline, a mountain), change the layout below and run it again.
 """
 import base64, zlib, io, json, os, subprocess, sys
@@ -20,9 +23,10 @@ from scipy import ndimage
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'map')
-N = int(os.environ.get('N', 2048))          # height samples per side (2048 = about half a kilometre each)
+N = int(os.environ.get('N', 4096))          # height samples per side (4096 = about a quarter of a kilometre each)
+N_MACRO = int(os.environ.get('N_MACRO', 2048))   # the big shapes and the landscape evolution run at this size
 KM = 1000.0 / N                              # kilometres per sample
-DROPS = int(os.environ.get('DROPS', N * N // 3))
+DROPS = int(os.environ.get('DROPS', N * N // 4))
 rng = np.random.default_rng(1312)
 
 # ---------------------------------------------------------------- noise
@@ -429,14 +433,35 @@ def river_lines(ts):
     for _ in range(3): a[1:-1] = (a[:-2] + 2 * a[1:-1] + a[2:]) / 4
     return [['The Vell', [[round(float(x), 5), round(float(y), 5)] for x, y in a]]]
 
+TILES, TB = 16, 2           # 16 x 16 tiles of the full heights, each with a 2-sample border shared with its neighbours
+
+def write_tiles(h):
+    """The full-resolution heights as tiles the map loads only where you look. All-sea tiles are left out:
+    the sea floor needs no more detail than the HD file has."""
+    d = os.path.join(OUT, 'tiles'); os.makedirs(d, exist_ok=True)
+    for f in os.listdir(d): os.remove(os.path.join(d, f))
+    n = h.shape[0]; ts = n // TILES; have = []
+    pad = np.pad(h, TB, mode='edge')
+    total = 0
+    for j in range(TILES):
+        for i in range(TILES):
+            t = pad[j * ts: j * ts + ts + 2 * TB, i * ts: i * ts + ts + 2 * TB]
+            if t.max() < -30: have.append('0'); continue
+            have.append('1')
+            body = 'MARROW_TILE(%d,%d,"%s");\n' % (i, j, pack_heights(t))
+            open(os.path.join(d, 't_%d_%d.js' % (i, j)), 'w').write(body); total += len(body)
+    print('tiles', have.count('1'), 'of', TILES * TILES, round(total / 1048576, 1), 'MB')
+    return dict(tiles=TILES, tileN=ts, tileBorder=TB, tileHave=''.join(have))
+
 def write_outputs(h, ts, meta, realm):
     os.makedirs(OUT, exist_ok=True)
     n = h.shape[0]
-    meta = dict(meta, rivers=river_lines(ts))
+    meta = dict(meta, rivers=river_lines(ts), fullN=n, **write_tiles(h))
+    rk = max(1, realm.shape[0] // 1024)
     base = dict(meta, v=2, masks=MASKS, n=512, heights=pack_heights(shrink(h, n // 512)),
-                sn=512, splat=pack_masks([shrink(t, n // 512) for t in ts]), rn=realm.shape[0] // 2, realm=pack_realm(realm[::2, ::2]))
+                sn=512, splat=pack_masks([shrink(t, ts[0].shape[0] // 512) for t in ts]), rn=realm.shape[0] // rk, realm=pack_realm(realm[::rk, ::rk]))
     open(os.path.join(OUT, 'terrain.js'), 'w').write('window.MARROW_TERRAIN=' + json.dumps(base, separators=(',', ':')) + ';\n')
-    hd = dict(v=2, n=n, heights=pack_heights(h), sn=n // 2, splat=pack_masks([shrink(t, 2) for t in ts]))
+    hd = dict(v=2, n=2048, heights=pack_heights(shrink(h, n // 2048)), sn=1024, splat=pack_masks([shrink(t, ts[0].shape[0] // 1024) for t in ts]))
     open(os.path.join(OUT, 'terrain-hd.js'), 'w').write('window.MARROW_TERRAIN_HD=' + json.dumps(hd, separators=(',', ':')) + ';\n')
     for nm in ('terrain.js', 'terrain-hd.js'):
         print(nm, round(os.path.getsize(os.path.join(OUT, nm)) / 1024), 'KB')
@@ -446,10 +471,27 @@ if __name__ == '__main__':
     if os.environ.get('PACK_ONLY'):   # re-pack the last build without eroding again
         h = np.load('/tmp/marrow_h.npy'); ts = [np.load(f'/tmp/marrow_t{k + 1}.npy') for k in range(3)]
         write_outputs(h, ts, json.load(open('/tmp/marrow_meta.json')), np.load('/tmp/marrow_realm.npy')); raise SystemExit
-    x, y, h0, hard, m = build(N)
-    print('built', N, 'px; eroding with', DROPS, 'raindrops...', flush=True)
+    import landscape as ls
+    me = sys.modules[__name__]
+    x, y, h0, hard, m = build(N_MACRO)
+    print('built', N_MACRO, 'px; landscape evolution...', flush=True)
+    hfs, area, heart, east = ls.evolve(me, x, y, h0, hard, m, log=lambda s: print(s, flush=True))
+    hc = ls.compose(me, x, y, h0, hfs, area, heart, east, m)
+    del hfs, area
+    k = N // N_MACRO
+    print('raising to', N, 'px...', flush=True)
+    keep = {kk: v for kk, v in m.items() if not isinstance(v, np.ndarray)}
+    m = {kk: (ls.upsample(v.astype(np.float32), k, 1) if isinstance(v, np.ndarray) and v.shape == h0.shape else v) for kk, v in m.items()}
+    m['land'] = m['land'] > 0.5; m.update(keep)
+    h0 = ls.upsample(hc, k); hard = ls.upsample(hard, k, 1)
+    del x, y, hc
+    x, y = grid(N)
+    land = h0 > 0
+    h0 = h0 + np.where(land, (5 * nz(x * 160, y * 160, 3, 83) + 2.5 * nz(x * 420, y * 420, 2, 84)) * (1 - sstep(0.3, 0.7, m['wD'])), 0)   # something for the rain to work on
+    print('eroding with', DROPS, 'raindrops...', flush=True)
     h1, flow = erode(h0, hard, N)
-    h, f = finish(x, y, h1, m, flow)
+    del h0, flow
+    h, f = finish(x, y, h1, m, None)
     ts = paint(x, y, h, m, f)
     meta = dict(size_km=1000, volcanoes=m['volcanoes'], sink=list(SINK), gullet=list(GULLET), hotWells=list(HOT_WELLS),
                 drownlands=[[0.14, 0.40], [0.12, 0.52], [0.18, 0.62]],

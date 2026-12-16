@@ -8,10 +8,43 @@ export const S = 1000;             // the map is 1,000 km across
 export const EX = 2.6;             // heights are shown 2.6× real
 export const UNIT = EX / 1000;     // world units per metre of height
 const G = 32;                      // quads along a tile's edge
-const LMAX = 6;                    // finest tiles are 1/64 of the map (about 16 km)
+const LMAX = 8;                    // finest tiles are 1/256 of the map (about 4 km, a vertex every 122 m)
+const FINE_LEVEL = 5;              // tiles this fine (about 31 km) or finer ask for the full-resolution heights
 const SPLIT = 2.6;                 // split a tile while the camera is nearer than this many tile-widths
 
 /* ---------------------------------------------------------------- shared shader code */
+/* Heights, the way large-terrain games do it: a whole-map height texture with mipmaps for distance; the
+   full-resolution heights streamed in tiles only where you look, kept in a page atlas on the GPU and found
+   through a small page table (virtual texturing); and below the data's own resolution, procedural detail whose
+   finest octaves are left out wherever they'd be smaller than a pixel. */
+export const HEIGHT_GLSL = `
+uniform sampler2D uPages, uPageTab;
+uniform vec4 uTileInfo;            // tiles per side, samples per tile, border, atlas size in texels
+uniform float uFineOn, uFullN;
+float Hc(vec2 p){ return textureLod(uH, p, 0.0).r; }
+float Hf(vec2 p, out float w){
+  vec2 t = clamp(p, 0.0, 0.99999)*uTileInfo.x, ti = floor(t);
+  vec4 e = textureLod(uPageTab, (ti + 0.5)/uTileInfo.x, 0.0);
+  w = e.b*uFineOn;
+  if (w < 0.004) { w = 0.0; return 0.0; }
+  vec2 slot = floor(e.rg*255.0 + 0.5);
+  vec2 q = (slot*(uTileInfo.y + 2.0*uTileInfo.z) + uTileInfo.z + (t - ti)*uTileInfo.y)/uTileInfo.w;
+  return textureLod(uPages, q, 0.0).r;
+}
+// how rough the ground is at a finer scale than the data: rock and badlands most, farmland less, marsh and water none
+float roughAt(vec4 m1, vec4 m2, vec4 m3){
+  return (0.75 + 2.2*m1.b + 1.3*m2.b + 0.8*m2.g + 0.35*m1.r - 0.35*m1.g + 0.3*m2.a)*(1.0 - m1.a)*(1.0 - m3.r)*(1.0 - 0.6*m3.a);
+}
+// relief finer than the data, in metres; px is the ground size (km) of one pixel or vertex here
+float Hd(vec2 p, float px, float rough){
+  vec2 k = (p - 0.5)*uS;
+  float d = (texture(uNoise, k/32.0).g - 0.5)*26.0*smoothstep(1.3, 0.55, px);
+  d += (texture(uNoise, k/11.0 + 0.31).g - 0.5)*11.0*smoothstep(0.5, 0.2, px);
+  d += (texture(uNoise, k/4.0 + 0.67).a - 0.5)*4.5*smoothstep(0.18, 0.07, px);
+  d += (texture(uNoise, k/1.6 + 0.13).g - 0.5)*1.7*smoothstep(0.07, 0.028, px);
+  return d*rough;
+}`;
+
 export const SKY_GLSL = `
 uniform vec3 uSunDir, uSunCol, uAmbSky, uAmbGround, uMoonDir, uMoonCol, uFogCol, uHazeCol;
 uniform float uFogDensity, uTime, uNight;
@@ -73,11 +106,26 @@ vec3 seaColour(float d, vec3 wp, float calm, float foamAmt){
 
 const landVS = `
 attribute vec3 aTile;
-uniform sampler2D uH; uniform float uUnit, uS;
+uniform sampler2D uH, uM1, uM2, uM3, uNoise; uniform float uUnit, uS, uSplit, uG;
 varying vec2 vUv; varying vec3 vW;
+${HEIGHT_GLSL}
 void main(){
-  vec2 uv = aTile.xy + position.xz*aTile.z;
-  float h = texture2D(uH, uv).r;
+  // CDLOD: near the far edge of its range a tile's odd vertices slide onto its parent's grid, so neighbouring
+  // tiles of different sizes meet exactly and nothing pops when a tile splits or joins
+  vec2 g = position.xz*uG;
+  vec2 uv0 = aTile.xy + position.xz*aTile.z;
+  float w = aTile.z*uS;
+  vec3 p0 = vec3((uv0.x - 0.5)*uS, max(Hc(uv0), 0.0)*uUnit, (uv0.y - 0.5)*uS);
+  float far = uSplit*2.0*w;
+  float morph = clamp((distance(cameraPosition, p0) - far*0.68)/(far*0.27), 0.0, 1.0);
+  vec2 gm = g - fract(g*0.5)*2.0*morph;
+  vec2 uv = aTile.xy + gm/uG*aTile.z;
+  float wf; float hf = Hf(uv, wf);
+  float h = mix(Hc(uv), hf, wf);
+  if (h > 0.0) {
+    float rough = roughAt(textureLod(uM1, uv, 0.0), textureLod(uM2, uv, 0.0), textureLod(uM3, uv, 0.0));
+    h += Hd(uv, w/uG*(1.0 + morph), rough*smoothstep(0.0, 8.0, h));
+  }
   float y = max(h, 0.0)*uUnit - position.y*aTile.z*uS*0.03;      // the skirt hangs below each tile's edge
   vUv = uv;
   vW = vec3((uv.x - 0.5)*uS, y, (uv.y - 0.5)*uS);
@@ -94,7 +142,32 @@ uniform sampler2D uRealm; uniform vec2 uRealmTexel; uniform float uBorders; unif
 varying vec2 vUv; varying vec3 vW;
 ${'$'}{SKY}
 ${'$'}{WATER}
-float H(vec2 p){ return texture2D(uH, p).r; }
+${HEIGHT_GLSL}
+float Hm(vec2 p){ return texture2D(uH, p).r; }      // the whole-map heights, mipmapped for distance
+// hand-painted materials (a texture array): two scales, one turned, so no repeat shows
+uniform highp sampler2DArray uMat; uniform vec3 uMatAvg[11]; uniform float uMatOn;
+vec4 matS(float l, vec2 k, float sz){
+  vec4 a = texture(uMat, vec3(k/sz, l));
+  vec4 b = texture(uMat, vec3(mat2(0.80, 0.60, -0.60, 0.80)*k/(sz*5.3) + 0.37, l));
+  return mix(a, b, 0.4);
+}
+// on slopes every material is also projected from the side, so nothing smears down a hillside (biplanar mapping)
+vec4 matRock(float l, vec3 wp, vec3 n, float sz){
+  vec4 top = matS(l, wp.xz, sz);
+  float ws = smoothstep(0.8, 0.4, n.y);
+  if (ws < 0.01) return top;
+  vec2 sd = abs(n.x) > abs(n.z) ? wp.zy : wp.xy;
+  return mix(top, matS(l, sd*vec2(1.0, 0.8), sz), ws);
+}
+// layers meet along their painted heights: the higher-standing paint shows through first
+float hmix(float a, float hNew, float hOld){ return clamp(a + (hNew - hOld)*a*(1.0 - a)*2.6, 0.0, 1.0); }
+vec3 tint(vec3 want, int l, float k){ return mix(vec3(1.0), clamp(want/max(uMatAvg[l], vec3(0.02)), 0.3, 2.6), k); }
+float Hx(vec2 p, float fine, float px, float rough){
+  float h = Hm(p);
+  if (fine > 0.0) { float w; float hf = Hf(p, w); h = mix(h, hf, w*fine); }
+  if (h > 0.0 && px < 1.3) h += Hd(p, px, rough*smoothstep(0.0, 8.0, h));
+  return h;
+}
 float realmAt(vec2 p){ return floor(texture2D(uRealm, p).r*255.0 + 0.5); }
 float sunShadow(vec2 uv, float y0){
   vec2 d2 = uSunDir.xz; float l = length(d2);
@@ -103,7 +176,7 @@ float sunShadow(vec2 uv, float y0){
   d2 /= l; float rise = uSunDir.y/l;
   float s = 1.0, dist = 0.6;
   for (int i = 0; i < 7; i++){
-    float hh = max(H(uv + d2*dist/uS), 0.0)*uUnit;
+    float hh = max(Hm(uv + d2*dist/uS), 0.0)*uUnit;
     float ray = y0 + rise*dist + 0.015*dist;
     s = min(s, clamp(1.0 - (hh - ray)/(0.04 + 0.05*dist), 0.0, 1.0));
     dist *= 2.0;
@@ -113,14 +186,20 @@ float sunShadow(vec2 uv, float y0){
 void main(){
   vec2 uv = vUv;
   vec2 fw = fwidth(uv);
-  float e = max(uTexel.x, max(fw.x, fw.y)*0.9);
-  float hc = H(uv);
-  float hl = H(uv - vec2(e, 0.0)), hr = H(uv + vec2(e, 0.0)), hu = H(uv - vec2(0.0, e)), hd = H(uv + vec2(0.0, e));
+  float fwm = max(fw.x, fw.y), px = fwm*uS;
+  vec4 m1 = texture2D(uM1, uv), m2 = texture2D(uM2, uv), m3 = texture2D(uM3, uv);
+  float rough = roughAt(m1, m2, m3);
+  // the full-resolution heights, where they've streamed in and a pixel is small enough to see them
+  float fineW; Hf(uv, fineW);
+  fineW *= smoothstep(3.0, 1.5, fwm*uFullN);
+  float e = max(mix(uTexel.x, 1.0/uFullN, step(0.01, fineW)), fwm*0.9);
+  float hc = Hx(uv, fineW, px, rough);
+  float hl = Hx(uv - vec2(e, 0.0), fineW, px, rough), hr = Hx(uv + vec2(e, 0.0), fineW, px, rough);
+  float hu = Hx(uv - vec2(0.0, e), fineW, px, rough), hd = Hx(uv + vec2(0.0, e), fineW, px, rough);
   float span = 2.0*e*uS;
   vec3 n = normalize(vec3((max(hl, 0.0) - max(hr, 0.0))*uUnit, span, (max(hu, 0.0) - max(hd, 0.0))*uUnit));
   float lap = (hl + hr + hu + hd - 4.0*hc)/(e*uS*1000.0);          // + in hollows, − on ridges
   float slope = 1.0 - n.y;
-  vec4 m1 = texture2D(uM1, uv), m2 = texture2D(uM2, uv), m3 = texture2D(uM3, uv);
   float forest = m1.r, farm = m1.g, rock = m1.b, marsh = m1.a, sand = m2.r, volc = m2.g, barren = m2.b, tundra = m2.a;
   float river = m3.r, glow = m3.g, ice = m3.b, urban = m3.a;
   // rivers are thinner than a texel in places: take the strongest of a few nearby samples so they don't break into dashes
@@ -175,7 +254,7 @@ void main(){
   // bare rock on steep ground and high peaks, banded like painted strata
   vec3 rockC = mix(vec3(0.40, 0.37, 0.35), vec3(0.52, 0.47, 0.41), 0.5 + 0.5*sin(hc*0.025 + wash*9.0));
   rockC = mix(rockC, basalt*1.3, volc);
-  float rk = clamp(rock + smoothstep(0.42, 0.62, slope*1.6 + 0.2*brush), 0.0, 1.0);
+  float rk = clamp(rock + smoothstep(0.55, 0.78, slope*1.6 + 0.2*brush)*(1.0 - 0.75*forest), 0.0, 1.0);   // forest holds steep ground; only near-cliffs go bare
   col = mix(col, rockC*(0.85 + 0.3*brush), rk);
   // towns: a warm jumble of roofs
   vec3 roofs = mix(vec3(0.47, 0.30, 0.24), vec3(0.58, 0.56, 0.52), step(0.55, fine));
@@ -193,11 +272,42 @@ void main(){
   float ashfall = uAsh*smoothstep(0.76, 0.81, uv.y)*(1.0 - glow)*smoothstep(0.3, 0.55, fine*0.4 + wash2*0.3 + 0.3*uAsh)*smoothstep(0.16, 0.04, slope);   // it settles on the gentle ground; steep gully walls stay black
   col = mix(col, vec3(0.42, 0.41, 0.40)*(0.85 + 0.3*fine), ashfall*0.8);
 
+  // up close, hand-painted materials take over from the broad colours (terrain splatting, as real games do): the same
+  // masks, slope and snow decide each layer; layers meet along their painted heights; the vegetation keeps the season
+  float close = uMatOn*smoothstep(0.10, 0.025, px);
+  if (close > 0.001) {
+    vec2 k = vW.xz;
+    vec4 t = matRock(0.0, vW, n, 0.06);
+    vec3 tc = t.rgb*tint(grass, 0, 1.0); float th = t.a, a;
+    if (farm > 0.01) { t = matS(2.0, fp, 0.05); a = hmix(farm, t.a, th); tc = mix(tc, t.rgb*tint(fieldC, 2, 0.9), a); th = mix(th, t.a, a); }
+    if (forest > 0.01) { t = matRock(3.0, vW + 0.21, n, 0.14); a = hmix(forest, t.a, th); tc = mix(tc, t.rgb*tint(tree, 3, 1.0), a); th = mix(th, t.a, a); }
+    if (marsh > 0.01) { t = matS(10.0, k, 0.10); a = hmix(marsh, t.a, th); tc = mix(tc, t.rgb*tint(reed, 10, 0.4), a); th = mix(th, t.a, a); }
+    if (sand > 0.01) { t = matS(7.0, k, 0.08); a = hmix(sand, t.a, th); tc = mix(tc, t.rgb, a); th = mix(th, t.a, a); }
+    if (barren > 0.01) { t = matRock(9.0, vW, n, 0.10); a = hmix(barren, t.a, th); tc = mix(tc, t.rgb*tint(barC, 9, 0.3), a); th = mix(th, t.a, a); }
+    if (tundra > 0.01) { t = matRock(1.0, vW, n, 0.08); a = hmix(tundra, t.a, th); tc = mix(tc, t.rgb, a); th = mix(th, t.a, a); }
+    if (volc > 0.01) { t = matRock(8.0, vW, n, 0.10); a = hmix(volc, t.a, th); tc = mix(tc, t.rgb, a); th = mix(th, t.a, a); }
+    if (rk > 0.01) {
+      vec4 r = matRock(4.0, vW, n, 0.16);
+      vec4 sc = matRock(5.0, vW, n, 0.10);
+      t = mix(r, sc, smoothstep(0.5, 0.25, slope*1.6)*0.85);        // loose scree on the gentler rocky ground, cliff faces on the steep
+      t.rgb = mix(t.rgb, t.rgb*tint(basalt*1.6, 4, 1.0), volc);
+      a = hmix(rk, t.a, th); tc = mix(tc, t.rgb, a); th = mix(th, t.a, a);
+    }
+    float sn = clamp(snow, 0.0, 1.0)*(1.0 - glow);
+    if (sn > 0.01) { t = matRock(6.0, vW, n, 0.12); a = hmix(sn, t.a + 0.2, th); tc = mix(tc, t.rgb, a); }
+    tc = mix(tc, tc*vec3(0.78, 0.77, 0.76), ashfall*0.6);
+    col = mix(col, tc, close);
+  }
+
   col *= 0.9 + 0.2*brush;   // brushwork over everything
   // light: cast shadows from the hills, darker hollows and brighter ridges
   float sh = sunShadow(uv, max(hc, 0.0)*uUnit);
   float ao = clamp(1.0 - lap*0.9, 0.55, 1.15);
-  vec3 c = paint(col, n, sh, ao);
+  // shading only: gentle hills are lit as if a little steeper, the way relief maps and terrain renderers bring out
+  // low relief, so rolling country reads even under a high sun; steep ground is lit as it is
+  vec3 ns = normalize(vec3(n.x*2.0, n.y, n.z*2.0));
+  ns = mix(ns, n, smoothstep(0.10, 0.35, slope));
+  vec3 c = paint(col, ns, sh, ao);
   c *= 1.0 + clamp(-lap, 0.0, 0.6)*0.25*smoothstep(-0.05, 0.3, uSunDir.y);
 
   // rivers (wider in the spring floods)
@@ -355,6 +465,181 @@ function maskTex(planes, sn, k) {
   return tex(d, sn, 4, false);
 }
 
+/* ---------------------------------------------------------------- hand-painted materials */
+// map/materials.js holds the eleven painted ground textures stacked top to bottom (tools/make_materials.py) and
+// their painted heights; together they become one texture array, mipmapped on the GPU
+const MAT_N = 11, MAT_SIZE = 512;
+function emptyArray() { const t = new THREE.DataArrayTexture(new Uint8Array(4), 1, 1, 1); t.needsUpdate = true; return t; }
+function loadImage(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
+function blobImage(b64) {
+  const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return loadImage(URL.createObjectURL(new Blob([u], { type: 'image/jpeg' })));
+}
+function loadMaterials(uni) {
+  const got = window.MARROW_MATERIALS ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'map/materials.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  got.then(() => Promise.all([blobImage(window.MARROW_MATERIALS.c), blobImage(window.MARROW_MATERIALS.h)])).then(([ci, hi]) => {
+    const w = MAT_SIZE, hgt = MAT_SIZE * MAT_N, cv = document.createElement('canvas'); cv.width = w; cv.height = hgt;
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    g.drawImage(ci, 0, 0); const c = g.getImageData(0, 0, w, hgt).data;
+    g.drawImage(hi, 0, 0); const h = g.getImageData(0, 0, w, hgt).data;
+    const data = new Uint8Array(w * hgt * 4);
+    for (let i = 0; i < w * hgt; i++) { data[i * 4] = c[i * 4]; data[i * 4 + 1] = c[i * 4 + 1]; data[i * 4 + 2] = c[i * 4 + 2]; data[i * 4 + 3] = h[i * 4]; }
+    const per = w * w;
+    uni.uMatAvg.value.forEach((col, l) => {           // each layer's average colour, so the season can tint it
+      let r = 0, gg = 0, b = 0;
+      for (let i = l * per; i < (l + 1) * per; i += 7) { r += data[i * 4]; gg += data[i * 4 + 1]; b += data[i * 4 + 2]; }
+      const k = Math.ceil(per / 7) * 255; col.setRGB(r / k, gg / k, b / k);
+    });
+    const t = new THREE.DataArrayTexture(data, w, w, MAT_N);
+    t.format = THREE.RGBAFormat; t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
+    const old = uni.uMat.value; uni.uMat.value = t; uni.uMatOn.value = 1; old.dispose();
+  }).catch(() => {});
+}
+
+/* ---------------------------------------------------------------- streaming the full-resolution heights */
+/* The full heights (4096 samples a side) are 256 tiles written by tools/make_terrain.py; only the ones under
+   the finer parts of the view are loaded, decoded, and copied into free pages of a GPU atlas, nearest first,
+   a few at a time; the least recently used page is reused when the atlas is full; each tile fades in over a
+   moment so nothing pops; decoded tiles stay in a small memory cache so coming back is instant. */
+function makeStream(renderer, meta, uni) {
+  if (!meta.tiles || !meta.tileHave) return null;
+  const NT = meta.tiles, TN = meta.tileN, TB = meta.tileBorder, P = TN + 2 * TB, SL = 8, A = P * SL, have = meta.tileHave;
+  const pages = new THREE.DataTexture(new Uint16Array(A * A), A, A, THREE.RedFormat, THREE.HalfFloatType);
+  pages.magFilter = pages.minFilter = THREE.LinearFilter; pages.generateMipmaps = false; pages.wrapS = pages.wrapT = THREE.ClampToEdgeWrapping; pages.needsUpdate = true;
+  const tab = new Uint8Array(NT * NT * 4);
+  const pageTab = new THREE.DataTexture(tab, NT, NT, THREE.RGBAFormat); pageTab.magFilter = pageTab.minFilter = THREE.NearestFilter; pageTab.generateMipmaps = false; pageTab.needsUpdate = true;
+  renderer.initTexture(pages);
+  Object.assign(uni.uPages, { value: pages }); uni.uPageTab.value = pageTab; uni.uTileInfo.value.set(NT, TN, TB, A); uni.uFineOn.value = 1;
+  const state = new Map();            // tile index -> { half, slot, used, t0, loading }
+  const slots = new Array(SL * SL).fill(-1);
+  const want = new Map(); let frame = 0, busy = 0;
+  const cpuCache = [];                // most recent decoded tiles, kept for a quick return
+  const stats = { loaded: 0, resident: 0, requests: 0 };
+  const waiting = new Map();
+  const onTile = (i, j, b64) => { const k = j * NT + i, cb = waiting.get(k); if (cb) { waiting.delete(k); cb(b64); } };
+  window.MARROW_TILE = onTile;
+  function fetchTile(k) {
+    const i = k % NT, j = (k / NT) | 0;
+    return new Promise((res, rej) => {
+      waiting.set(k, res);
+      const sc = document.createElement('script'); sc.src = `map/tiles/t_${i}_${j}.js`; sc.async = true;
+      sc.onload = () => sc.remove(); sc.onerror = () => { sc.remove(); waiting.delete(k); rej(new Error('tile ' + k)); };
+      document.head.appendChild(sc);
+    });
+  }
+  // tiles are decoded off the main thread (a Web Worker): inflate, undo the prediction, turn metres into half floats
+  const WORKER_SRC = `
+    const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer);
+    function toHalf(v){ f32[0] = v; const x = u32[0], s = (x >>> 16) & 0x8000; let e = ((x >>> 23) & 0xff) - 112, m = x & 0x7fffff;
+      if (e <= 0) return s; if (e >= 31) return s | 0x7c00; return s | (e << 10) | ((m + 0x1000) >>> 13); }
+    onmessage = async (ev) => {
+      const { id, b64, P } = ev.data;
+      try {
+        const bin = atob(b64), raw = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
+        const st = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'));
+        const r = new Uint16Array(await new Response(st).arrayBuffer());
+        const out = new Uint16Array(P * P);
+        let prev = new Int32Array(P), row = new Int32Array(P);
+        for (let y = 0; y < P; y++) {
+          for (let x = 0; x < P; x++) {
+            const p = y && x ? row[x - 1] + prev[x] - prev[x - 1] : x ? row[x - 1] : y ? prev[x] : 0;
+            const q = (r[y * P + x] + p) & 65535; row[x] = q; out[y * P + x] = toHalf(q * 0.2 - 6000);
+          }
+          const t = prev; prev = row; row = t;
+        }
+        postMessage({ id, out }, [out.buffer]);
+      } catch (e) { postMessage({ id, err: String(e) }); }
+    };`;
+  let worker = null, wid = 0; const wcb = new Map();
+  try {
+    worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' })));
+    worker.onmessage = (ev) => { const cb = wcb.get(ev.data.id); if (cb) { wcb.delete(ev.data.id); ev.data.err ? cb[1](new Error(ev.data.err)) : cb[0](ev.data.out); } };
+  } catch (e) { worker = null; }
+  async function decodeHere(b64) {      // the same, on the main thread, where workers aren't allowed
+    const bin = atob(b64), raw = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
+    const st = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'));
+    const r = new Uint16Array(await new Response(st).arrayBuffer());
+    const out = new Uint16Array(P * P), toH = THREE.DataUtils.toHalfFloat;
+    let prevRow = new Int32Array(P), row = new Int32Array(P);
+    for (let y = 0; y < P; y++) {
+      for (let x = 0; x < P; x++) {
+        const p = y && x ? row[x - 1] + prevRow[x] - prevRow[x - 1] : x ? row[x - 1] : y ? prevRow[x] : 0;
+        const q = (r[y * P + x] + p) & 65535; row[x] = q;
+        out[y * P + x] = toH(q * 0.2 - 6000);
+      }
+      const t = prevRow; prevRow = row; row = t;
+    }
+    return out;
+  }
+  function decode(b64) {
+    if (!worker) return decodeHere(b64);
+    return new Promise((res, rej) => { const id = ++wid; wcb.set(id, [res, rej]); worker.postMessage({ id, b64, P }); })
+      .catch(() => { worker = null; return decodeHere(b64); });
+  }
+  function place(k, half) {
+    // a free page, or the one used least recently that isn't needed right now
+    let sl = slots.indexOf(-1);
+    if (sl < 0) {
+      let best = -1, bu = Infinity;
+      slots.forEach((o, s) => { const st = state.get(o); if (st && st.used < frame && st.used < bu) { bu = st.used; best = s; } });
+      if (best < 0) return false;
+      const old = slots[best], os = state.get(old);
+      if (os) { os.slot = -1; tab[old * 4 + 2] = 0; }
+      sl = best;
+    }
+    slots[sl] = k;
+    const src = new THREE.DataTexture(half, P, P, THREE.RedFormat, THREE.HalfFloatType);
+    renderer.copyTextureToTexture(src, pages, null, new THREE.Vector2((sl % SL) * P, ((sl / SL) | 0) * P));
+    const st = state.get(k); st.slot = sl; st.t0 = performance.now();
+    tab[k * 4] = sl % SL; tab[k * 4 + 1] = (sl / SL) | 0; tab[k * 4 + 2] = 1; pageTab.needsUpdate = true;
+    return true;
+  }
+  function start(k) {
+    const st = { half: null, slot: -1, used: frame, t0: 0, loading: true };
+    state.set(k, st); busy++; stats.requests++;
+    const cached = cpuCache.find(c => c.k === k);
+    const got = cached ? Promise.resolve(cached.half) : fetchTile(k).then(decode);
+    got.then(half => {
+      busy--; st.loading = false; st.half = half; stats.loaded++;
+      if (!cached) { cpuCache.push({ k, half }); if (cpuCache.length > 40) cpuCache.shift(); }
+      if (st.used >= frame - 2) place(k, half);
+    }).catch(() => { busy--; st.loading = false; st.failed = true; });
+  }
+  return {
+    stats,
+    begin() { frame++; want.clear(); },
+    want(x0, y0, dist) {
+      const k = Math.min(NT - 1, Math.floor(y0 * NT + 1e-6)) * NT + Math.min(NT - 1, Math.floor(x0 * NT + 1e-6));
+      if (have[k] !== '1') return;
+      const d = want.get(k); if (d === undefined || dist < d) want.set(k, dist);
+    },
+    end() {
+      const order = [...want.entries()].sort((a, b) => a[1] - b[1]);
+      const now = performance.now();
+      for (const [k] of order) {
+        let st = state.get(k);
+        if (st) { st.used = frame; if (!st.loading && st.slot < 0 && st.half && !st.failed) place(k, st.half); }
+        else if (busy < 3) start(k);
+      }
+      // fade tiles in as they arrive
+      let dirty = false; stats.resident = 0;
+      slots.forEach(k => {
+        if (k < 0) return; const st = state.get(k); if (!st || st.slot < 0) return;
+        stats.resident++;
+        const f = Math.min(255, Math.round((now - st.t0) / 350 * 255));
+        if (tab[k * 4 + 2] !== Math.max(1, f)) { tab[k * 4 + 2] = Math.max(1, f); dirty = true; }
+      });
+      if (dirty) pageTab.needsUpdate = true;
+      // forget tiles that have left the view and have no page
+      for (const [k, st] of state) if (st.slot < 0 && !st.loading && st.used < frame - 60) state.delete(k);
+    },
+    dispose() { pages.dispose(); pageTab.dispose(); if (window.MARROW_TILE === onTile) window.MARROW_TILE = () => {}; waiting.clear(); if (worker) worker.terminate(); },   // a tile still on its way after the map closes is simply ignored
+  };
+}
+
 /* ---------------------------------------------------------------- the tiles */
 function tileGeometry() {
   const pos = [], idx = [], v = (x, y, skirt) => { pos.push(x / G, skirt, y / G); return pos.length / 3 - 1; };
@@ -386,7 +671,12 @@ export function makeLand(renderer, land, meta, U) {
     uLava: { value: 1 }, uLights: { value: 0 }, uDebug: { value: 0 },
     uRealm: { value: null }, uRealmTexel: { value: new THREE.Vector2(1 / 1024, 1 / 1024) }, uBorders: { value: 0 },
     uRealmCol: { value: REALM_COLOURS.map(c => new THREE.Color(...c)) }, uGrey: { value: new THREE.Vector4(...(meta.greyroot || [0, 0, 0, 0])) },
+    uSplit: { value: SPLIT }, uG: { value: G },
+    uMat: { value: emptyArray() }, uMatAvg: { value: Array.from({ length: 11 }, () => new THREE.Color(0.5, 0.5, 0.5)) }, uMatOn: { value: 0 },
+    uPages: { value: null }, uPageTab: { value: null }, uTileInfo: { value: new THREE.Vector4(1, 1, 0, 1) }, uFineOn: { value: 0 }, uFullN: { value: meta.fullN || 2048 },
   }, U);
+  const stream = makeStream(renderer, meta, uni);
+  loadMaterials(uni);
   const mat = new THREE.ShaderMaterial({ vertexShader: landVS, fragmentShader: fill(landFS), uniforms: uni });
   const geo = tileGeometry();
   const MAXT = 900, tiles = new Float32Array(MAXT * 3);
@@ -449,12 +739,16 @@ export function makeLand(renderer, land, meta, U) {
     }
     if (count >= MAXT) return;
     tiles[count * 3] = i * size; tiles[count * 3 + 1] = j * size; tiles[count * 3 + 2] = size; count++;
+    if (stream && l >= FINE_LEVEL && !baking) stream.want(x0 / S + 0.5, z0 / S + 0.5, box.distanceToPoint(cam));
   }
+  let baking = false;
   function update(camera, level) {
     pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pm);
-    count = 0;
+    count = 0; baking = level != null;
+    if (stream && !baking) stream.begin();
     if (level != null) { const c = 1 << level; for (let j = 0; j < c && count < MAXT; j++) for (let i = 0; i < c && count < MAXT; i++) { tiles[count * 3] = i / c; tiles[count * 3 + 1] = j / c; tiles[count * 3 + 2] = 1 / c; count++; } }
     else visit(0, 0, 0, camera.position);
+    if (stream && !baking) stream.end();
     geo.instanceCount = count; tileAttr.addUpdateRange(0, count * 3); tileAttr.needsUpdate = true;
     return count;
   }
@@ -480,7 +774,7 @@ export function makeLand(renderer, land, meta, U) {
   }
 
   return { mesh, ocean, uniforms: uni, update, setData, heightAt, groundY, hit, get data() { return L; },
-    dispose() { [uni.uH.value, uni.uM1.value, uni.uM2.value, uni.uM3.value, uni.uRealm.value, noise, cells].forEach(t => t && t.dispose()); geo.dispose(); og.dispose(); mat.dispose(); ocean.material.dispose(); } };
+    stream: stream && stream.stats, dispose() { if (stream) stream.dispose(); uni.uMat.value.dispose(); [uni.uH.value, uni.uM1.value, uni.uM2.value, uni.uM3.value, uni.uRealm.value, noise, cells].forEach(t => t && t.dispose()); geo.dispose(); og.dispose(); mat.dispose(); ocean.material.dispose(); } };
 }
 
 /* Realm colours, from each faction's own colours in world/07 (the index is the realm number from make_terrain.py):

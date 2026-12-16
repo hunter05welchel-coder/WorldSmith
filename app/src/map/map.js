@@ -390,7 +390,7 @@ function build(root, T, L, opts) {
   // --- camera
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.screenSpacePanning = false;
-  controls.minDistance = 5; controls.maxDistance = 1150; controls.maxPolarAngle = 1.32; controls.minPolarAngle = 0.08;
+  controls.minDistance = 0.7; controls.maxDistance = 1150;   // down to low flight, about half a kilometre over the hills controls.maxPolarAngle = 1.32; controls.minPolarAngle = 0.08;
   controls.rotateSpeed = 0.55; controls.zoomSpeed = 1.1; controls.panSpeed = 0.9;
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
@@ -865,13 +865,14 @@ function build(root, T, L, opts) {
     if (cx !== controls.target.x || cz !== controls.target.z) { tmp.set(cx - controls.target.x, 0, cz - controls.target.z); controls.target.add(tmp); camera.position.add(tmp); }
     const gt = groundAt(controls.target.x / S + 0.5, controls.target.z / S + 0.5);
     controls.target.y += (gt - controls.target.y) * Math.min(1, dt * 3);
-    const gc = groundAt(camera.position.x / S + 0.5, camera.position.z / S + 0.5) + 0.4;
+    const gc = groundAt(camera.position.x / S + 0.5, camera.position.z / S + 0.5) + 0.15;
     if (camera.position.y < gc) camera.position.y = gc;
     compass.querySelector('svg').style.transform = `rotate(${controls.getAzimuthalAngle()}rad)`;
 
     const dist = camera.position.distanceTo(controls.target);
-    const above = Math.max(0.2, camera.position.y - gc + 0.4);
-    camera.near = Math.min(20, Math.max(0.05, above * 0.25)); camera.far = 90000; camera.updateProjectionMatrix();
+    const above = Math.max(0.06, camera.position.y - gc + 0.15);
+    // depth range that fits the view: a close near plane when low, and a far plane only as far as the haze lets you see
+    camera.near = Math.min(20, Math.max(0.02, above * 0.3)); camera.far = Math.min(90000, Math.max(3000, dist * 45)); camera.updateProjectionMatrix();
     U.uFogDensity.value = 0.55 / (dist + 600);
     sky.position.copy(camera.position);
 
@@ -981,7 +982,7 @@ function build(root, T, L, opts) {
     seaReady() { return !!(seaW && seaW.beast); },
     _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
-    stats() { return { routes: routes.children.length, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
+    stats() { return { routes: routes.children.length, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     pause() { alive = false; cancelAnimationFrame(raf); },
     unmount() {
       alive = false; gone = true; cancelAnimationFrame(raf); ro.disconnect();

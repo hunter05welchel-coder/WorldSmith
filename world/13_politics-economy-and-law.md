@@ -183,6 +183,68 @@ The Engine Age produces new wealth but does not distribute it evenly. Owners cap
 
 The fever adds simultaneous shocks: fewer available workers, disrupted routes, higher risk for carriers and sailors, refugees needing food, and a rising demand for cooling. Prices in Lastlight are already three times Greyhallow's because every sack of grain must bear the danger and expense of reaching the Sink. A crisis does not affect every market equally; a port under quarantine, a capital with a functioning river route, and a frontier camp with one dangerous lift experience different shortages.
 
+## Law as People Encounter It
+
+_Law is experienced at a dock, a workshop, a family table, a gate, or a court. The following examples describe how established laws and institutions meet the present pressures. They do not decide pending cases or invent verdicts._
+
+### A barge stopped on the Vell
+
+A river inspection begins with a manifest, not a courtroom. The crew names its last landing, cargo, passengers, and destination. A Warden or Ironguard officer looks for visible signs of fever and checks whether the vessel carries a properly cooled dead body. If the papers are incomplete, the barge can be held while the officer decides whether the omission is carelessness, fraud, or an attempt to evade quarantine.
+
+The law gives the officer authority to stop the vessel, but it does not give the officer perfect knowledge. A clean manifest can conceal an unrecorded landing. A healthy crew can have used contaminated standing water. A cargo declared as salt fish may be something else. The Vell's night landings show how corruption turns procedure into a performance: the papers can be correct because the person paid to inspect them has agreed not to look.
+
+For the ordinary barge family, detention means lost wages, spoiled cargo, and the cost of food while waiting. For a wealthy merchant, it is an expensive delay. For a poor crew, it may be the difference between keeping the boat and losing it. The same rule reaches everyone, but the ability to survive its enforcement is unequal.
+
+### A family that cannot pay for a cooler
+
+The Cold Law requires a body to be cooled within one day and says the crown should pay when a family cannot. In the Drownlands, that promise has not been reliably honored. A poor household may have to choose between buying food for the living and paying a licensed cooler. If it hides the body, it risks a Warden search and the accusation of body-snatching. If it leaves the body visible, it risks shame, fear, and the loss of control over the remains.
+
+The Warm Hand exploits this gap by offering money or taking bodies through intermediaries. The family may understand that the body will be raised, may suspect it, or may be told only that the dead will be moved. These are not the same moral choice. The law treats the handling of the body as a public danger; the household experiences it as grief, expense, and the fear of being punished for poverty.
+
+This is why the Fourth article of the Cold Law matters. Its failure is not merely a bookkeeping omission. It creates a market for the very crime the Accord was written to prevent.
+
+### A tithe entered into a noble's account
+
+A Tithers' Guild contract records the injury, the person who receives it, and the person who bears it. In formal Varrow practice, this can be described as a voluntary service or a lawful punishment. In practice, the distinction depends on who has the power to refuse. A servant, debtor, or condemned prisoner may appear to consent while facing a choice between pain and a worse consequence.
+
+The king's use of Tithe is an extreme example of the law protecting the powerful. His pain is moved into prisoners, and the Guild records each transfer. The ledger creates a trail, but the record does not itself create justice. Vessa's position is secure because nobles need the service and fear what the Guild knows about their bodies. A law that licenses the transfer of pain can be obeyed exactly and still produce cruelty.
+
+### A leaving brought out of the Sink
+
+Lastlight's broker rules are commercial rules backed by hired fighters and the practical need to keep trade moving. A digger who finds a leaving is expected to wrap it, mark it, and bring it to a licensed broker. The board claims the right to assess the find and charge for its handling. The Deep Clans claim the tunnels and walls being cut into. Varrow claims the Sink as territory. None of these claims gives a digger a simple answer about who owns a particular piece of ichor-changed stone.
+
+The board's safety notices warn against bare-skin contact and unauthorized tunnels, but its own chair has a hidden crew cutting toward the palace. A digger can be punished for violating a rule that a powerful broker quietly violates for profit. The danger is not only legal. Exposure can cause Seamrot, and a broker who buys a find may not bear the medical cost of the person who carried it.
+
+### A forge-master accused of selling flawed work
+
+Concord law treats knowingly passing off flawed work as sound as a grave professional offense. The forge-master's reputation is part of the enforcement system: other workshops can refuse to take the maker, and a life-long ban can destroy a person's livelihood. The rule encourages careful work because the cost of a hidden flaw can fall on a ship, an engine crew, or a whole forge district.
+
+The same system can protect powerful masters. A laborer has no forge to speak for them, and the forge-master's guild may control the evidence, the workshop, and the judgment. The Starheart's standard is stricter still: a maker who knowingly lets flawed work leave the forge may lose the right to lift it. That is a supernatural judgment tied to the work itself, not a court sentence that can be appealed to the Concord Hall.
+
+Teshka's hidden knowledge about the flawed piece that left her forge is therefore more than personal shame. It touches her standing, the Starheart, and the credibility of the Concord's claim that its craft law is strict.
+
+### A guest who arrives after the winter stores are counted
+
+Pale guest-right is strongest when it is most expensive. A clan that welcomes a traveler in winter must share heat, shelter, and food even if the stores are low. The custom prevents a stranger from being abandoned to the cold, but it also places a real burden on households already counting their elk and dried fish.
+
+The Moot can settle disputes between clans, but it cannot create food that does not exist. A chief who welcomes too many guests may weaken their own household. A chief who turns one away risks losing standing among the clans. The rule is maintained because people know that next winter they may be the ones arriving at another fire.
+
+The current dispute over whale oil and grain tests this custom indirectly. If Hild's clan runs short before Thaw, neighboring clans may be expected to share. Asta's refusal to trade with Varrow preserves political independence but does not remove the immediate duty to feed people.
+
+### An oath broken below the Spine
+
+Deepfolk oath-law is not simply a written contract. An oath binds the speaker to a known obligation before witnesses who understand the kinship and material consequences. The Oath Hall can judge a broken oath, but the community's memory also enforces it. Exile to the surface is severe because it removes a person from the routes, protection, and obligations that make underground life possible.
+
+This gives the clans a powerful means of coordination, but it can also make compromise difficult. A clan-mother who believes a broker crew has violated the walls may see negotiation as a failure to protect an oath. A clan-father who accepts a trade concession may be accused of weakening the whole clan's claim. Old Brann's caution and Shale's demand for force are not merely differences in temperament; they are competing judgments about what the clans' obligations require.
+
+### The distance between law and justice
+
+Across Marrow, law is strongest where an institution can observe conduct, record it, and enforce a consequence. It is weakest where authority is distant, evidence is hidden, or the people who profit from a breach control the records. A law can be clear and still fail because the state lacks personnel, money, information, or the trust of the people it governs.
+
+The current crises expose these differences. The Cold Law is clear but its public provision for poor families fails. The Vell quarantine is enforced at watched crossings but bypassed at night landings. The Ash Concord's craft standards are strict but the yoke shortage is concealed from those who depend on it. The Pale's guest-right is strong but cannot make winter stores inexhaustible. The Deep Clans' oaths protect tunnels but do not prevent every broker from cutting a new one.
+
+These are not signs that the laws are meaningless. They are the pressures through which people test them, bend them, and sometimes defend them at real cost.
+
 ## Currency and Economy
 - **Currencies and exchange rates:** Varrow: gold crowns, silver marks, copper bits (1 crown = 20 marks = 240 bits). The Ashward pays in stamped ashsteel bars. The Drownlands use salt-scrip. Deepfolk prefer stillglass shards.
 - **What the coins are worth:** a standard ashsteel bar is worth about 5 crowns. Drownland salt-scrip trades at about a mark a note, and less every month of the fever. Deepfolk weigh their stillglass shards: a finger-length shard is worth about 3 crowns now, three times what it was in 1310 AV.

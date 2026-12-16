@@ -4,3 +4,4 @@ app/build/
 local.properties
 *.apk
 node_modules/
+__pycache__/

@@ -113,6 +113,8 @@ _Places where new info conflicts with existing canon. Hunter decides._
 | C12 — The beings always know what is happening (Hunter), but Luxna's gift is "knows anything it has studied" and its goal is to know everything, which would mean nothing if every being already knew it all. | 01 > Canon Rules, 08 > The Ancients (group), 08 > Luxna | Resolved 2026-12-14 — every being sees what happens; Luxna alone knows the inside of what it has studied: secrets, thoughts, and how things work |
 | C13 — The Observer is older than every other being (Hunter), but Hush is recorded as "the first being of all" (08 Hush; Vail's secret; 19 The Testimony of the Faceless). | 08 > The Observer, 08 > Hush, 08 > Vail, 19 > The Testimony of the Faceless | Resolved 2026-12-15 — the Observer made the beings; Hush was the first it made, so Hush is still the first being (Hunter) |
 
+| C14 — The Deep Clans claim a monopoly on stillglass crystal, but the Stillglass entry records deposits in both the Spine and Ashward, and the Ash Concord is a major stillglass producer and exporter. | 03 > The Spine and The Ashward; 07 > The Deep Clans and The Ash Concord; 11 > Stillglass | Open — clarify whether the deposits differ in quality, whether control applies to extraction or trade rather than geology, or whether the monopoly claim is overstated. Do not reconcile by assumption. |
+
 ## Ideas Awaiting Hunter
 _Claude's proposals that aren't canon yet._
 | # | Idea | Would affect | Status |

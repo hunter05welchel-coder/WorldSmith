@@ -16,7 +16,7 @@ The record of **Marrow**, Hunter's world, and the Android app for reading and ed
   - Zoom out past the map and it becomes a globe (`app/src/map/globe.js`): Marrow is about as wide as Jupiter, so the map is a 940 km speck on it, and everything else is drawn as uncharted. The size and where the known lands sit (`PLANET_KM`, `MAP_KM`, `LAT0`) are at the top of that file.
 - The web app: every push that changes `app/src/main/assets` or `web/` publishes the same app to GitHub Pages (`.github/workflows/pages.yml`), at https://hunter05welchel-coder.github.io/WorldSmith/ — install it from Chrome. `web/` holds its manifest, icons, and offline worker.
 - New categories made in the app become new files numbered from 20 up (19 is saved for in-world documents).
-- `REVIEWED` — the commit Claude last reviewed. App changes after it show as "not reviewed yet" in the app.
+- `REVIEWED` — the latest world commit reviewed by ChatGPT or Claude. App changes after it show as "awaiting review". This is a review-status indicator, not a sync or update lock.
 
 ## Installing and updating
 
@@ -41,12 +41,19 @@ First-time setup, once:
 - Cross-links are `[[08 > Sable Wren]]`.
 - An empty field is `—`. Nothing is ever deleted: retired entries get `[RETIRED]` and a `Retired:` field with the date and reason.
 
-## Reviewing app changes (for Claude)
+## Reviewing changes (ChatGPT or Claude)
 
-Every edit made in the app is its own commit starting `Worldsmith:`. The app also writes `Worldsmith auto:` commits that add a line per change to the changelog in 15 and rebuild the glossary in 16 (the app's glossary builder matches `tools/glossary.py` exactly — the tests check). When Hunter asks for a review:
-1. `git log REVIEWED..HEAD -- world` and `git diff REVIEWED..HEAD -- world` to see everything he changed.
-2. Fill in the `—` fields the change left blank, carry the change through every other file it touches (characters, places, timeline, glossary), and flag anything that contradicts canon in `15`.
-3. Rerun `python3 tools/glossary.py world`, write the commit hash to `REVIEWED`, commit, push, and update the matching docs in the claude.ai Project.
+Every edit made in the app is its own commit starting `Worldsmith:`. The app also writes `Worldsmith auto:` commits that add a line per change to the changelog in 15 and rebuild the glossary in 16 (the app's glossary builder matches `tools/glossary.py` exactly — the tests check).
+
+Either ChatGPT or Claude may review the repository changes, make corrections, and push the resulting commits. Claude's independent second-pass review is valuable when available, but it is not a prerequisite for syncing the app or publishing an app build. ChatGPT can continue development and perform a clearly identified verification review while Claude is unavailable. A self-review must never be described as an independent Claude review.
+
+When reviewing world changes:
+1. Read the current `REVIEWED` marker, then inspect `git log REVIEWED..HEAD -- world` and `git diff REVIEWED..HEAD -- world` (or the equivalent GitHub commit comparison) to see the complete unreviewed range.
+2. Check canon consistency and dependencies. Fill routine missing fields only where the source supports them; carry changes through affected characters, places, timeline, glossary, and other references. Flag unresolved canon conflicts rather than silently choosing.
+3. Run relevant tests and rebuild the glossary with `python3 tools/glossary.py world` when applicable.
+4. Only after actually reviewing the range, update `REVIEWED` to the latest commit inspected, and identify the reviewer. Keep the commit SHA on the first line; an optional second line may say `Reviewer: ChatGPT` or `Reviewer: Claude`.
+
+**Important:** `REVIEWED` is only a review-progress marker. It does not control the app's GitHub pull/push sync, Android APK build, or web-app deployment. App sync and publishing are driven by GitHub permissions and the configured Actions workflows.
 
 ## Agent collaboration
 

@@ -263,3 +263,10 @@ No dedicated naturalist or comparative anatomist is currently named in the chara
 - Comparative blood, tissue, organ, and disease studies across the human lineages.
 
 These measurements should be added to this atlas as the existing characters and institutions obtain evidence. Do not overwrite the source entries in 05 or 09; update both sides only when a measured result genuinely changes or clarifies a recorded fact.
+
+
+## Atlas Index
+### Comparative Peoples Chart `[CANON]`
+- **What it is:** Comparative biological reference for the five human lineages and the distinct Mycel, with recorded facts separated from reference estimates.
+- **Source entries:** [[05 > Peoples and Species]]
+- **Connected entries:** [[05 > Peoples and Species]], [[23 > Dragon Family Reference]]

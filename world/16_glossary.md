@@ -11,6 +11,8 @@
 
 
 ## A
+- **A Letter to the Board of Lastlight** — term — Business letter — 19 — _also heard as: —_
+- **A Note Under Tomas Reed's Door** — term — Note in pencil on the back of a broker's receipt — 19 — _also heard as: —_
 - **The Age of Crowns** — event/era — The founding of Varrow, the Swallowing of Old Varrow, the Tide Wars, the War of Ash, the Cold Law — 12 — _also heard as: —_
 - **Aldric Varrow III** — person/being — King of Varrow — 08 — _also heard as: —_
 - **Ama the Quiet Hand** — person/being — Head of the Gate-keepers, the guild sworn to guard the yoke caves, 63 — 08 — _also heard as: —_
@@ -47,6 +49,7 @@
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
 - **The Blossom Sisters** — faction — Healing order of Merci — 07 — _also heard as: —_
 - **Brand** — person/being — Leviathan — 08 — _also heard as: —_
+- **The Broker Row Price Board** — term — Public notice, painted, with prices chalked fresh each morning — 19 — _also heard as: —_
 - **Broker Rule in Lastlight** — government — — — 13 — _also heard as: —_
 - **Brood** — person/being — Being of birth, change, and mutation; holds up the slow change of one thing into another — the force by… — 08 — _also heard as: —_
 
@@ -65,7 +68,7 @@
 - **Coldcall** — power/magic/invention — Pulls the heat out of a body or object until it frosts over. The Wardens' standard way of making a corpse… — 10 — _also heard as: —_
 - **Coldcrows** — creature/plant — Bird — wild; can be tamed like any crow — 09 — _also heard as: —_
 - **The Coldhouse** — place — Fortress — 04 — _also heard as: —_
-- **Comparative Peoples Chart** — biological atlas — Comparative biological reference for the five human lineages and the distinct Mycel, with recorded facts… — 22 — _also heard as: —_
+- **Comparative Peoples Chart** — term — Comparative biological reference for the five human lineages and the distinct Mycel, with recorded facts… — 22 — _also heard as: —_
 - **Concord Law** — government — — — 13 — _also heard as: —_
 - **Corin Kessel** — person/being — Heir of House Kessel and owner of most of Varrow's engine foundries; wants the throne — 08 — _also heard as: —_
 - **Corra Brine** — person/being — A clan-speaker of the Tide Courts, 41, who wants to be the next Tide-Queen — 08 — _also heard as: —_
@@ -83,9 +86,10 @@
 - **Deepfolk Culture** — culture/religion/language — The Deepfolk of the Spine and the Sink — 06 — _also heard as: —_
 - **Deepwyrms** — creature/plant — Dragon — a great sea serpent (our stories' sea serpent, but the size of a real animal). Wild; can't be… — 09 — _also heard as: —_
 - **The Dicecasters** — faction — Wandering followers of Vail — 07 — _also heard as: —_
+- **The Digger's Last Pages** — term — Journal pages — 19 — _also heard as: —_
 - **Discovery and Invention** — power/magic/invention — — — 10 — _also heard as: —_
-- **Disease and Pathology Atlas** — pathology — Clinical reference for Greywater Fever, Seamrot, and Husk-lung, preserving their established transmission… — 24 — _also heard as: —_
-- **Dragon Family Reference** — creature biology — Comparative biological charts for the eleven dragon kinds and the established animals, plants, fungi, and… — 23 — _also heard as: —_
+- **Disease and Pathology Atlas** — term — Clinical reference for Greywater Fever, Seamrot, and Husk-lung, preserving their established transmission… — 24 — _also heard as: —_
+- **Dragon Family Reference** — term — Comparative biological charts for the eleven dragon kinds and the established animals, plants, fungi, and… — 23 — _also heard as: —_
 - **Dragons** — creature/plant — A family of creatures, every kind cousin to every other — Brood's oldest work . All are wild; a few can be… — 09 — _also heard as: —_
 - **The Draw** — concept — what people call magic in-world — 10 — _also heard as: —_
 - **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_
@@ -100,6 +104,7 @@
 - **Ebb** — person/being — Being of time, memory, and endings; holds up the flow of time — 08 — _also heard as: —_
 - **Edric Pike** — person/being — The royal reeve of Vellmouth, 52 — 08 — _also heard as: —_
 - **The Eldest Still** — person/being — Head of the Quiet — whoever has gone deepest into the Vigil and come back. The current one gave up her… — 08 — _also heard as: —_
+- **The Ember Answer** — term — Pamphlet, printed with no name on it — 19 — _also heard as: —_
 - **Ember Moss** — creature/plant — Moss — wild; gathered by the Ashkin — 09 — _also heard as: —_
 - **The Engine Age** — event/era — The Thace Engine, the Engine Race, the Lastlight relic rush, the Greywater Fever — 12 — _also heard as: —_
 - **The Engine Race** — situation — Varrow and the Ash Concord are racing to build more engines and to buy up all the stillglass — 14 — _also heard as: —_
@@ -115,6 +120,7 @@
 - **Fork** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Founding of the Lantern College** — event/era — 600 AV — 12 — _also heard as: —_
 - **The Founding of Varrow** — event/era — 1 Frostwake, year 0 — 12 — _also heard as: —_
+- **From the Book of Four Debts** — term — Scripture — sayings about what each being takes — 19 — _also heard as: —_
 - **Frosthold** — place — Fortress-town — 04 — _also heard as: —_
 
 ## G
@@ -139,6 +145,7 @@
 - **Heave** — power/magic/invention — Moves things and moves heat: lifts, pushes, throws, lights fires, freezes water. The most common power in… — 10 — _also heard as: —_
 - **The Held Breath** — faction — Penitent order of Dread — 07 — _also heard as: —_
 - **Hesper Coldwell** — person/being — Commander of the Wardens of the Cold — 08 — _also heard as: —_
+- **Hesper Coldwell's Field Book** — term — Warden's field book — 19 — _also heard as: —_
 - **Hessa Lark** — person/being — The newest member of the Relic Brokers' board, 33, seated this season after the last one died — 08 — _also heard as: —_
 - **Hild Seventusk** — person/being — A clan-chief of the Pale, 50, who wants to sell whale oil to Varrow for grain — 08 — _also heard as: —_
 - **Hogt'eg** — person/being — Ashhound — 08 — _also heard as: Hog teg, Hogtag, Smoke_
@@ -207,6 +214,7 @@
 - **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
 
 ## N
+- **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
 - **Noll Ferrow** — person/being — Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits — 08 — _also heard as: —_
 - **The North Road** — region/feature — Road — 03 — _also heard as: —_
 
@@ -214,6 +222,7 @@
 - **Oath-Law** — government — — — 13 — _also heard as: —_
 - **The Observer** — person/being — A being rumored to be older than all the others, and greater than all of them and their powers combined — 08 — _also heard as: —_
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
+- **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
 - **Oren Vass** — person/being — First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth… — 08 — _also heard as: —_
 - **Orlen Thace** — person/being — Head of the Lantern College and inventor of the Thace Engine — 08 — _also heard as: —_
 - **Orm Blackwater** — person/being — A clan-chief of the Pale, 45, who takes Pall raiders south on purpose — 08 — _also heard as: —_
@@ -293,11 +302,14 @@
 - **Tallow** — person/being — Sink Crawler — 08 — _also heard as: —_
 - **Temper** — power/magic/invention — Puts will and energy into objects — enchanted tools and armor, and stores of energy others can draw on… — 10 — _also heard as: —_
 - **Teshka the Unbent** — person/being — Speaker of the nine forge-masters of the Ash Concord and master of the Glassworks, where the stolen Thace… — 08 — _also heard as: —_
+- **Testimony of the Faceless** — term — Spoken testimony, written down by a Fifth Seat cell — 19 — _also heard as: —_
 - **Tether** — power/magic/invention — Links two or more willing people so they share strength, feel each other's pain and emotions, and can… — 10 — _also heard as: Teather_
 - **The Thace Engine** — power/magic/invention — Turns energy stored in tempered stillglass into steady motion — the first engine that runs on magic… — 10 — _also heard as: —_
+- **The Thirteenth Stone** — term — Children's skipping rhyme — 19 — _also heard as: —_
 - **The Tide Courts** — faction — Elected council of sea clans — 07 — _also heard as: —_
 - **Tide Law** — government — — — 13 — _also heard as: —_
 - **The Tide Wars** — event/era — 902 – 915 AV — 12 — _also heard as: —_
+- **The Tide-Queen's Letter** — term — Private letter, unsigned — 19 — _also heard as: —_
 - **Tidekin** — people — Human lineage adapted to the sea — 05 — _also heard as: —_
 - **Tidekin Culture** — culture/religion/language — The Tidekin of the Drownlands — 06 — _also heard as: —_
 - **Tidespeak** — culture/religion/language — The Tidekin — 06 — _also heard as: —_
@@ -328,6 +340,7 @@
 ## W
 - **Wailers** — creature/plant — Ambush fish — wild; can't be tamed or ridden — 09 — _also heard as: —_
 - **The War of Ash** — event/era — 1104 – 1131 AV — 12 — _also heard as: —_
+- **The Ward Ledger of Saltmere** — term — Hospital record — 19 — _also heard as: —_
 - **Warden's Hook** — item/material — Polearm — 11 — _also heard as: —_
 - **Wardens of the Cold** — faction — Order of necromancer hunters — 07 — _also heard as: —_
 - **The Warm Barrens** — region/feature — East of the Sink, at Ossland's eastern edge — 03 — _also heard as: —_

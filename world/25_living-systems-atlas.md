@@ -369,6 +369,7 @@ Population is a changing system, not a decorative number attached to a region. A
 - The regional and faction records contain population estimates for the world as it stands in 1312 AV. Treat these as the present-day baseline, not timeless totals.
 - The Greywater Fever has already reduced the Drownlands population from its pre-fever estimate. This is an active demographic shock, not merely a background danger.
 - The known-world population is recorded as approximately 7.6 million in the population reconciliation notes. The word *approximately* matters: regional and lineage figures are not all census-quality counts.
+- **Boundary example:** The established Deepfolk total of about 480,000 is a lineage-wide figure, not a count confined to the Spine. The Spine's regional estimate is about 450,000 Deepfolk, while the separately counted Sink population is mostly Deepfolk. Treat the figures as overlapping categories by residence and lineage, not as numbers to add together. The exact split of Sink residents by lineage is not specified.
 - Regional population, people/lineage population, and faction membership are different measures. A person may live in one region, belong to a lineage, and owe allegiance to an institution whose territory overlaps neither boundary.
 
 ### Operational model

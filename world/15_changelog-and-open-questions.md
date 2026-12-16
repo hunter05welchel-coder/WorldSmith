@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | 01, 08, simulation, 15 | Established the Observer's unrestricted focus on any entity or thing at any scale, inspection of actual hidden state, and authority to plant thoughts or ideas into any target as a traceable world intervention. Established the beings as spatially present cosmic entities who may wander and descend to Marrow at any chosen size. Added implementation and verification requirements; not yet active in the app. |
+
 | 2026-12-16 | LIVING-WORLD, simulation | Hunter approved the cinematic event-source requirement: every consequential event must be watchable as it unfolds, with live cards, expandable scenes, and map-visible actual outcomes. The event journal remains authoritative; success, failure, partial outcomes, and ordinary activity must all emerge from simulation rather than scripted plot scenes. The illustrative scenario is not canon. Documented the presentation pipeline and verification requirements; app implementation remains pending. |
 | 2026-12-16 | simulation, tests, 15 | Implemented the first isolated Frosthold household simulation slice: configurable runtime-generated household state, food and fuel consumption, severe-cold demand, separate shortage tracking, deterministic event history, and snapshot/restore. Scenario quantities are explicitly not canon; the slice is not yet integrated or active. |
 | 2026-12-16 | 19, 15 | Added three local records: a Greyhallow drainage work order, a Vellmouth bilge-water inspection notice, and a Frosthold winter-store inventory. Each illustrates the gap between what a local institution records and the wider conditions it has not yet understood. |

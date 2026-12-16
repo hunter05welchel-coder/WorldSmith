@@ -134,7 +134,7 @@ if (IN_BROWSER) {
 const N = window.Native || {
   getPref: k => localStorage.getItem('p_' + k) || '', setPref: (k, v) => { try { localStorage.setItem('p_' + k, v); } catch (e) { } },
   readFile: k => (k.startsWith('img_') ? webImg[k] : localStorage.getItem('f_' + k)) || '',
-  writeFile: (k, v) => { if (k.startsWith('img_')) { webImg[k] = v; return; } try { localStorage.setItem('f_' + k, v); } catch (e) { } },
+  writeFile: (k, v) => { if (k.startsWith('img_')) { webImg[k] = v; return true; } try { localStorage.setItem('f_' + k, v); return localStorage.getItem('f_' + k) === v; } catch (e) { return false; } },
   appVersion: () => 'web', openUrl: u => window.open(u, '_blank'), copy: t => navigator.clipboard && navigator.clipboard.writeText(t),
   http: (id, m, u, h, b) => fetch(u, { method: m, headers: JSON.parse(h || '{}'), body: b || undefined })
     .then(r => r.text().then(t => window.__http(id, r.status, t))).catch(e => window.__http(id, 0, String(e)))

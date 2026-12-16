@@ -493,7 +493,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 
 ## Diseases and Plagues
 
-**Clinical atlas:** Detailed transmission, progression, treatment, and public-health references are in [[24 > Greywater Fever]].
+**Clinical atlas:** Detailed transmission, progression, treatment, and public-health references are in [[24 > Disease and Pathology Atlas]].
 
 ### Greywater Fever `[CANON]`
 - **What it is:** A fever spread through standing water. The skin goes grey, the lungs fill, and the sick cough up grey froth.

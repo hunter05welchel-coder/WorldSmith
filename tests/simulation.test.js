@@ -17,12 +17,13 @@ clock.resume(100000);
 ok(clock.advanceTo(100010) === 1510, 'reopening does not count time spent away');
 ok(clock.suspend(100010) === 1510, 'suspending without elapsed time is stable');
 ok(clock.advanceSkip(Core.DAY_MS) === 1510 + Core.DAY_MS, 'skip advances a full 26-hour day while suspended');
-assert.throws(() => clock.snapshot(), /suspend/); // snapshot is only valid after suspension
+ok(clock.snapshot().running === false, 'suspended clock can be saved');
 clock.resume(200000);
+assert.throws(() => clock.snapshot(), /suspend/); // active clocks must be frozen before saving
 assert.throws(() => clock.advanceSkip(1000), /suspended clock/); checks++;
 assert.throws(() => clock.advanceTo(199999), /backwards/); checks++;
 clock.suspend(200000);
-ok(clock.snapshot().running === false, 'save snapshot records a frozen clock');
+ok(clock.snapshot().running === false, 'save snapshot records a frozen clock after suspension');
 assert.throws(() => Core.createWorldClock(-1), /non-negative/); checks++;
 
 const scheduler = Core.createScheduler();

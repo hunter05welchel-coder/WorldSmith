@@ -272,6 +272,34 @@
 - **What it gets wrong or hides:** This record illustrates one household's practice and does not replace the Pale's guest-right custom. The store count matters because hospitality is a material obligation, not merely a spoken courtesy.
 - **Connected entries:** [[06 > Pale households, winter stores, and the Moot]], [[13 > The Pale: wealth that must survive winter]], [[04 > Frosthold]]
 
+### Cinderhaven: Forge Inspection Slip [CANON]
+- **Type:** Workshop quality record
+- **Written by:** An Ashkin forge inspector
+- **Written for:** The forge-master, the receiving workshop, and the guild's record keeper
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** Attached to the shipment record for an ashsteel fitting
+- **Text:** The fitting was examined at the second bench after cooling. Weight agrees with the order. The outer surface is sound. The inner seam shows a line that does not follow the hammer marks. The piece is not to be stamped or sent.
+  
+  The master is to open the seam under controlled heat and determine whether the flaw is in the metal or the joining. No apprentice is to attempt the repair without a witness. The receiving workshop is to be told that the shipment is delayed, not that the fitting has passed.
+  
+  A mark is a promise. Do not put it on a piece you would not trust beneath your own roof.
+- **What it gets wrong or hides:** The slip records a single inspection and does not imply that every workshop uses the same wording or bench sequence. It shows why Ashkin craft marks carry economic and social weight: a false assurance can injure workers and destroy trust between guilds.
+- **Connected entries:** [[06 > Ashkin households, guilds, and the discipline of the forge]], [[13 > The Ashward: reputation earned in the workshop]], [[11 > Ashsteel]]
+
+### Hollowborn: A Route Kept in Memory [CANON]
+- **Type:** Family route recitation
+- **Written by:** A Hollowborn elder, transcribed by a younger family member
+- **Written for:** The family's children and the next guide taking the eastern crossing
+- **Date:** 9 Longdark, 1312 AV
+- **Where it's kept:** A spoken lesson repeated at the family's camp; this copy is a memory aid, not the route itself
+- **Text:** Leave the warm crack to your left until the stone turns pale. Do not cross where the moths gather thickest. Wait until the ground stops pressing against the soles. The old cart track is not safe just because it is old.
+  
+  Drink before the long descent. Do not sleep on the line, even if the ground feels gentle. If the youngest says the heat has moved, stop and listen. The map remembers where the Seam was. Your skin tells you where it is now.
+  
+  If another family is waiting at the crossing, share the water and the warning. You may need their help on the return.
+- **What it gets wrong or hides:** This is a teaching fragment, not a complete navigational route. It does not reveal a precise location and cannot replace a guide's live assessment. Its emphasis on the child's warning reflects Hollowborn practice of treating route knowledge as shared family work, not a single elder's unquestionable authority.
+- **Connected entries:** [[06 > Hollowborn families, roads, and the cost of being unwanted]], [[05 > Hollowborn]], [[09 > Seamrot]], [[03 > The Seams]]
+
 ### Broker Row: Notice to New Diggers [CANON]
 - **Type:** Commercial safety notice
 - **Written by:** The board of the Relic Brokers of Lastlight, issued under Dace Mallory's authority [[08 > Dace Mallory]]

@@ -784,6 +784,116 @@ The result is not a puzzle waiting for one clever person to solve. It is a world
 
 ---
 
+## Private Habits and the Shape of an Ordinary Day
+
+_The details below extend established character traits into ordinary behavior. They do not grant anyone new knowledge, powers, resources, or relationships. They describe how existing pressures follow these people when they are not standing at the centre of a crisis._
+
+### Aldric Varrow III: a king who measures the hours
+
+Aldric's day begins before the court is assembled. He asks for the engine accounts before the household accounts, not because the household matters less to him, but because machines give him figures that do not soften their answers. He checks the stillglass allocations himself and marks discrepancies in a narrow hand. The glove over his ruined left hand makes turning pages awkward; he refuses a clerk's offer to do it for him.
+
+He eats little at formal meals and dislikes being watched while he does. His physicians have learned to leave food within reach and speak about the weather until he has taken enough. He calls servants by their trades, remembers the exact cost of repairs, and is more patient with a broken mechanism than with a person who conceals a mistake. When his heart pain rises, he asks for the engine room to be opened. The noise gives him something external to blame.
+
+He keeps one private list of engines that work and another of those that have failed. The second list is longer. He does not destroy it. His fear is not simply death; it is that the kingdom will inherit an unfinished experiment and call the failure his legacy.
+
+### Hesper Coldwell: the commander who counts twice
+
+Hesper's first act at a Warden station is to count the coldboxes, then count the people assigned to carry them. She checks seals with the backs of her fingers because the feeling in them is unreliable. She prefers bitter broth and hard bread, food that can be eaten without removing her gloves for long. She sleeps in short stretches and wakes at small changes in temperature.
+
+She does not speak about her brother unless someone asks directly. When she does, she corrects the language: he was not lost, and he was not merely a corpse. She cooled him herself. That distinction is the centre of her life, though she rarely explains it.
+
+Hesper keeps a private tally of Wardens who have returned from a shift injured, exhausted, or frightened. She remembers what each one can still do. Her command style can look cruel because she asks for the work before comfort, but she notices who has stopped eating, who avoids the coldroom, and who has begun to make mistakes. She does not always know how to help them. She does know that pretending they are fine will get them killed.
+
+### Sable Wren: a guide who wants an unremarkable life
+
+Sable chooses seats with a view of the exits and dislikes rooms where polished surfaces multiply reflections. Her hands draw attention, so she keeps them occupied: tying cord, sorting route tokens, turning a cup, checking a strap. She asks questions when she already suspects the answer because she wants to hear how the other person chooses to lie.
+
+Before a descent, she checks ordinary things first: water, food, dry wrapping, a spare light, and the condition of the person carrying the rope. The Seams and her gift do not make hunger, exhaustion, or a broken ankle less dangerous. She refuses to let clients treat her sight as a replacement for preparation.
+
+She keeps a small reserve of money separate from her expedition pay. It is not enough to leave Lastlight, but she counts it after every job. She has not chosen where she would go. The point is to make leaving possible before she has to decide. She does not tell Tomas how often she checks the reserve.
+
+### Orlen Thace: a scholar who cannot leave a question alone
+
+Thace works best when the College is quiet. He starts with measurements made by other people, repeats the ones he distrusts, and writes the result beside the original rather than correcting it. His spectacles are often smudged with soot because he forgets to take them off before inspecting a hot assembly. The scars on his forearms are not badges to him; they are a record of experiments that were not controlled well enough.
+
+He eats at his desk when an engine is under test. Students know that bringing him a clean result earns less attention than bringing him a result that contradicts his model and can be repeated. He is impatient with vague claims, including his own. When he says a device is safe, he means that he has measured the failure conditions he knows about. He does not mean that he understands every force involved.
+
+He keeps the unexplained stillglass surplus out of the College's formal books. This is not a simple act of fraud. He fears that the Ember School will use the anomaly as proof before anyone has isolated its cause, and he fears even more that the anomaly is evidence they are right. His secrecy protects his theory and endangers his students.
+
+### Mother Cindral: tenderness made into an institution
+
+Cindral speaks to her husks in the same low voice she once used with newborns. She adjusts their wrappings, warms the stones sewn into their chests, and notices changes in their movement before her followers do. She remembers names and the small preferences of the living people those bodies once were. She does not always remember that the person is gone.
+
+She dislikes being hurried. A body is never just a body to her; it is a promise she believes she has made to someone who cannot answer. This belief lets her perform acts of care and acts of violation without feeling the contradiction as sharply as others do. She can comfort a grieving parent while concealing that the parent's child has been raised without consent.
+
+Her private fear is visible in the care she gives her own children. She checks their joints, teeth, and skin for decay. She has begun to spend more time searching for a relic than attending to the wider Warm Hand. She tells herself the movement can manage without her for a few days. It cannot manage without her for long.
+
+### Princess Maren Varrow: the heir who cannot be alone
+
+Maren's household is never truly quiet. Her six tethered guards must be fed, housed, trained, and kept near enough that the bond remains useful. Their ordinary injuries become her injuries; their fatigue can become hers by proximity and strain. She has learned to recognize each guard's gait and breathing because a change in either may warn her before anyone reports a wound.
+
+She studies law and accounts because she knows that inheriting the crown will not make its debts disappear. She asks questions about the river camps and the engine foundries, often receiving answers prepared for a sheltered heir. She has begun to compare those answers with what servants and returning guards say. She does not yet know how much of the palace's apparent stability depends on concealed suffering.
+
+Maren dislikes being treated as fragile. Her father's protection is sincere, but it leaves her poorly informed. She keeps a private record of the things she is told not to worry about. The list is growing faster than her confidence.
+
+### Corin Kessel: wealth without safety
+
+Corin's household is arranged around distance. Servants know where not to stand when his Hazard turns against him; clerks avoid remaining alone with him after a run of accidents. He has become accustomed to people watching the room rather than his face. He interprets caution as fear, and fear as respect, because the alternatives are harder to bear.
+
+He reviews debts personally. A name in a ledger is safer than a face in a room: the debt can be priced, transferred, and used without requiring him to trust the person who owes it. He keeps a careful record of foundry output and crown repayments, but his own Hazard debt cannot be settled by money. The deaths of two clerks this season have not made him less willing to use the power. They have made him more exact about who stands nearby.
+
+Corin's interest in the Bare Crown is not only political. He wants a world in which deception can be made measurable and other people can no longer hide their intentions from him. He has mistaken certainty for safety. The relic, even if found, cannot give him the judgment he lacks.
+
+### Imara Salt: a ruler counting bodies
+
+Imara's working day is split between public petitions and private tallies. She hears requests for boats, food, fever aid, and burial rights, then asks for the numbers behind them. The salt-scrip treasury is nearly spent, and every promise she makes must be balanced against boats already committed elsewhere. She has become practiced at giving an answer that buys another day.
+
+She knows the names of the families whose dead have gone missing. She does not always meet their eyes. Her bargain with the Warm Hand began as a way to clear the hospital docks and keep the fever from overwhelming the living. It has become harder to describe as temporary with each cooling boat that arrives light.
+
+Imara is not indifferent to the dead. She is afraid that admitting the bargain will destroy the Court's ability to coordinate the living. She has begun to treat silence as a resource, spending it whenever she cannot afford to spend ships or food. The cost is that every unanswered question makes the next one more dangerous.
+
+### Asta Ninewinters: authority measured in stores
+
+Asta walks the Frosthold stores before she speaks at the Moot. She knows which bins have been opened, which fish racks are failing, and which clans have reported a catch they could not plausibly have made. She listens to chiefs in the order custom requires, but she remembers who has brought food for another clan without being asked.
+
+Her refusal of Varrow's whale-oil offer is not a simple rejection of trade. She fears the precedent of allowing a mainland crown to become the Pale's winter provider. Once a clan plans its stores around grain promised by a foreign ruler, the ruler gains leverage over the next season as well. She knows that Hild's stores may not last until Thaw. She has no answer that will make that fact less true.
+
+Asta does not mistake unity for affection. She has held the Moot together by letting chiefs disagree in public and requiring them to accept the decision afterward. Orm's raids threaten that balance because they invite retaliation the whole Pale may have to pay for.
+
+### Dace Mallory: a broker who trusts no handshake
+
+Dace's gloves are part of his public appearance and a private boundary. He handles contracts with a pen, asks clerks to move objects, and avoids demonstrations that require bare contact. The board has learned not to ask why. His habit of promising the same prize to competing buyers is not an occasional lapse in judgment; it is how he keeps each buyer dependent on the next piece of information.
+
+He knows the value of a route, the cost of a guide, and the price a desperate patron will pay to avoid waiting. He is less careful about the people who make the route possible. Sable's usefulness is obvious to him, but her desire to leave is a fact he treats as temporary inconvenience rather than a decision she might act on.
+
+The fourth-shelf tunnel is his greatest private investment. He checks its progress through intermediaries and never visits while the crew is working. He believes distance protects him. It also means he receives reports from people whose survival depends on telling him what he wants to hear.
+
+### Ione Varga: devotion kept behind an open door
+
+Ione's sealed room is not a shrine crowded with offerings. It is kept spare, with the door open and the space left available. She does not force students to share her beliefs, and she is careful not to let a lecture become a recruitment meeting. Her private notes, however, are full of comparisons between observed magic and the claims made in The Ember Answer.
+
+She admires Thace's discipline even when she rejects his conclusions. She knows his methods are valuable and that the College would be poorer without them. Her secret leadership of the Ember School puts her in a position where honesty with him could end her work and concealment could damage the trust she genuinely feels.
+
+Her contact with the Fifth Seat has not made her certain of Luxna's intentions. It has made her more aware of how little a mortal can safely infer from being noticed by a being. She keeps that uncertainty private because her followers want confidence from her.
+
+### Garrick Hale: the line commander with two loyalties
+
+Garrick's day begins with the river reports. He wants the number of fever cases, the number of boats turned back, the number of soldiers absent, and the amount of food left at each camp. He does not like summaries that call a position secure without stating how many people are required to keep it that way.
+
+He keeps his old debt papers in a locked case. House Kessel's purchase of those debts has not changed his oath to the crown, but it has changed every conversation with a Kessel agent. He has not told his officers how much leverage the house now holds over him. He worries that if they know, they will begin to wonder whether his orders are his own.
+
+Garrick is proud of the Ironguard's discipline and embarrassed by the men taking bribes below the Vell line. He does not yet know they are doing it. When the truth reaches him, his first instinct will be to restore the line. His second will be to find out how many soldiers have been placed in a position where a bribe feels like the only way to feed their families.
+
+### Vessa Thorne: a ledger that remembers pain
+
+Vessa keeps her scar ledger in a dry, locked room and handles it with the care of a priest handling a relic. Every mark has an owner, a date, and a price. She does not regard the ledger as evidence of cruelty. She regards it as proof that the Tithers' Guild never takes a cost without recording it. That belief allows her to call a transaction fair even when the person paying had no meaningful choice.
+
+She dresses carefully to conceal the worst of the scars she carries from other people. She knows which nobles are ashamed of old injuries and which ones fear that their private pain will become public. Her power in Greyhallow comes from knowing that information and from making herself useful to people who would condemn the guild in public.
+
+Vessa envies the Blossom Sisters' reputation for mercy. She tells herself their compassion is wasteful because it cannot be scaled. Yet she keeps a record of every prisoner who dies carrying the king's pain, and she has not allowed the ledger to be destroyed. Some part of her knows that a record is not absolution.
+
+---
+
 ## Named Beasts
 _A creature with a name of its own — a king's yoked dragon, a beast everyone knows — is a character like any person, with a mind (Hunter, 2026-12-15) [[01 > Canon Rules]]. A beast's temper counts only what an animal has: Bold, Kind, Loyal, and Rash. A yoked beast is Loyal 10 to the one it serves and to no one else [[11 > The Yokebloom]]. The leviathans are the beings' companions, one for each being, and are Loyal 10 to it by nature (Hunter, 2026-12-15) [[09 > Leviathans]]._
 

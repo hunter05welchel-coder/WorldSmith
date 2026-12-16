@@ -3,6 +3,7 @@
 **Purpose:** The record of how the world has grown, and everything still undecided.
 
 ## Changelog
+| 2026-12-16 | 06, 15 | Added the often-invisible work that keeps settlements functioning: water and waste maintenance, food preservation, route and lift repair, care and death work, records, witnesses, and interpreters. Connected these occupations to regional institutions and crisis pressures without inventing a universal guild or labor system. |
 | 2026-12-16 | 11, 15 | Expanded regional foodways and food security across the Heartlands, Drownlands, Ashward, Deep Roads, Pale, Greyroot, and Warm Barrens. Connected staples, preservation, trade dependence, water safety, household stores, and shortages to existing resources without adding unsupported crops or named dishes. |
 | 2026-12-16 | 25, 15 | Connected Marrow's established ecological processes to living-world simulation: Mycel connectivity, food pulses, herd management, standing-water disease, thermal habitats, Seam exposure, local knowledge, resource regeneration, and traceable ecological cascades. Unspecified biological rates remain unasserted rather than being fabricated. |
 | 2026-12-16 | 09, 15 | Expanded ecological rhythms and habitat-edge relationships across Greyroot, the Sink, the Pale, the Drownlands, the Ashward, and the Warm Barrens. Added concrete seasonal pressures, resource conflicts, predator encounters, and limits of local ecological knowledge without introducing new species or changing established counts. |

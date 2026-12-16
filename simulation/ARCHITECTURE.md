@@ -561,3 +561,14 @@ Tests must establish that:
 9. rendering or camera failure cannot alter the simulation.
 
 This direction is approved and documented. It is not yet implemented in the app or active simulation.
+
+
+## 20. Observer primitive implementation record
+
+**Implemented in isolation; not active in the app.** The module `app/src/main/assets/simulation/observer.js` provides:
+- unrestricted lookup/focus by stable entity ID through the authoritative registry, without distance or visibility checks;
+- read-only inspection of the entity's actual stored state and its journal-linked history;
+- thought planting into any registered target category, recorded as an objective event with Observer source, target, content, world time, and shared event identity;
+- a target-side thought record that later mind/simulation systems can consume without treating the thought as a forced action.
+
+Tests cover ordinary people, animals, plants, relics, beings, objects, and distributed minds, read-only inspection, event provenance, and invalid targets/inputs. This is a tested primitive only: the app does not yet load it, no full mind service consumes planted thoughts, and no cosmic scene or universal focus UI exists yet. The module does not start or advance the world clock.

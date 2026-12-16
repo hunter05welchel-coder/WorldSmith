@@ -44,7 +44,8 @@ Repository inspection and the first isolated core implementation establish:
 - The map and globe render canon-backed geography, map pins, terrain, named creatures, and calendar/sky presentation.
 - The calendar module defines a 26-hour day, a 388-day year, and the Stillness date.
 - The app does not yet have an integrated autonomous world-state engine, a Deed execution engine, a scheduler for independent minds, or an active causal event journal. The isolated core primitives are building blocks only; they are not loaded by the app and do not change world state.
-- The current Android file bridge writes a file directly and suppresses write errors. That is acceptable for replaceable cache data, not for the only copy of a living world's state.
+- The Android file bridge now writes through a same-directory temporary file, flushes it to disk, and renames it into place while retaining a recoverable backup. Write success is reported to JavaScript, and reads can fall back to the backup after an interrupted replacement.
+- An isolated two-slot simulation save store now verifies each serialized payload and checksum before committing its manifest pointer. It can recover the previous committed generation after a corrupt slot or interrupted manifest write. It is not yet connected to the app's native bridge or runtime save envelope.
 - The browser fallback stores app files in localStorage. Large world saves should not use localStorage as their primary database.
 - The current app lifecycle resumes synchronization, but it does not yet expose a complete simulation suspend/flush contract for Android pause and stop events.
 

@@ -38,12 +38,12 @@ A later expansion may add new source material, but it must enter the running wor
 
 ## 3. Verified baseline and current gaps
 
-Repository inspection at the time of this design established:
+Repository inspection and the first isolated core implementation establish:
 
 - The app parses, searches, edits, and synchronizes Markdown world files.
 - The map and globe render canon-backed geography, map pins, terrain, named creatures, and calendar/sky presentation.
 - The calendar module defines a 26-hour day, a 388-day year, and the Stillness date.
-- The app does not yet have an autonomous world-state engine, a Deed execution engine, a scheduler for independent minds, or a causal event journal.
+- The app does not yet have an integrated autonomous world-state engine, a Deed execution engine, a scheduler for independent minds, or an active causal event journal. The isolated core primitives are building blocks only; they are not loaded by the app and do not change world state.
 - The current Android file bridge writes a file directly and suppresses write errors. That is acceptable for replaceable cache data, not for the only copy of a living world's state.
 - The browser fallback stores app files in localStorage. Large world saves should not use localStorage as their primary database.
 - The current app lifecycle resumes synchronization, but it does not yet expose a complete simulation suspend/flush contract for Android pause and stop events.

@@ -11,7 +11,7 @@ It is not canon. It cannot establish new laws, powers, people, places, or histor
 
 ## Current status
 
-**Design and audit only. The autonomous simulation engine has not been implemented.**
+**Architecture and isolated primitives.** A pure JavaScript core now provides tested clock, scheduler, entity registry, event journal, deterministic random, and save-envelope validation primitives. It is not yet wired into the app, does not advance Marrow, and is not an active simulation.
 
 The current app is a world-file reader/editor with GitHub synchronization, a 3D map/globe, and calendar/sky presentation. It does not yet contain a world-state simulation loop, Deed executor, autonomous mind scheduler, causal event journal, or simulation save system.
 

@@ -176,3 +176,10 @@ A researcher must distinguish observation from interpretation. A physician may k
 5. The existence of a supernatural cause does not erase the ordinary transmission route, symptoms, or public-health consequences.
 6. No cure should be invented as already discovered. A future cure must be researched, tested, and entered into the timeline.
 7. Disease prevalence, mortality, and regional spread must be reconciled with the population and current events in [[03 > Geography and Settings]] and [[14 > Ongoings and Current Events]].
+
+
+## Atlas Index
+### Disease and Pathology Atlas `[CANON]`
+- **What it is:** Clinical reference for Greywater Fever, Seamrot, and Husk-lung, preserving their established transmission routes and treatment limits.
+- **Source entries:** [[09 > Greywater Fever]], [[09 > Seamrot]], [[09 > Husk-lung]]
+- **Connected entries:** [[09 > Diseases and Plagues]], [[22 > Comparative Peoples Chart]], [[23 > Dragon Family Reference]]

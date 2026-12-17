@@ -151,13 +151,20 @@ restored.enterMarrow(150000);
 assert.throws(() => restored.skipTo(110, () => ({ updates: [], events: [] })), /suspended/); checks++;
 restored.schedule({ id: 'skip-failure', type: 'failing-process', dueAtMs: 110 });
 restored.leaveMarrow(150000);
+const begunFailedSkip = restored.beginSkip(200);
+ok(!begunFailedSkip.complete && restored.pendingSkip().targetWorldTimeMs === 200, 'a new skip target is saved before any world process is changed');
 const beforeFailedSkip = restored.diagnostics();
 const generationBeforeFailedSkip = store.inspect().manifest.currentGeneration;
-assert.throws(() => restored.skipTo(200, (job, context) => { context.random(); throw new Error('skip resolver failure'); }), /skip resolver failure/); checks++;
+assert.throws(() => restored.advanceSkipBatch((job, context) => { context.random(); throw new Error('skip resolver failure'); }, 1), /skip resolver failure/); checks++;
 const afterFailedSkip = restored.diagnostics();
 ok(afterFailedSkip.worldTimeMs === beforeFailedSkip.worldTimeMs && afterFailedSkip.randomState === beforeFailedSkip.randomState, 'failed time skip preserves clock and deterministic random state');
-ok(afterFailedSkip.pendingProcessCount === beforeFailedSkip.pendingProcessCount && afterFailedSkip.eventCount === beforeFailedSkip.eventCount, 'failed time skip preserves pending processes and the event journal');
+ok(afterFailedSkip.pendingProcessCount === beforeFailedSkip.pendingProcessCount && afterFailedSkip.eventCount === beforeFailedSkip.eventCount && afterFailedSkip.pendingSkip.targetWorldTimeMs === 200, 'failed time skip preserves pending processes, journal, and resumable target');
 ok(store.inspect().manifest.currentGeneration === generationBeforeFailedSkip, 'failed time skip does not write a partial durable checkpoint');
+const retriedSkip = restored.advanceSkipBatch((job, context) => ({
+  updates: [{ id: target.id, changes: { testCounter: 4 } }],
+  events: [{ type: 'skip-retried', worldTimeMs: context.worldTimeMs, actorIds: [target.id], targetIds: [], causeIds: [], payload: { jobId: job.id } }]
+}), 1);
+ok(retriedSkip.complete && retriedSkip.worldTimeMs === 200 && restored.getEntity(target.id).testCounter === 4, 'a failed skip batch can be retried and then commits its exact target');
 assert.throws(() => Runtime.createRuntime(Object.assign({}, snapshot, { activationEvidence: {} })), /incomplete activation evidence/); checks++;
 const failedRuntime = Runtime.createRuntime(seed);
 failedRuntime.markReady('worldRules', 'valid evidence');

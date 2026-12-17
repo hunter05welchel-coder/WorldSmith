@@ -54,6 +54,37 @@ ok(atlas.physicalScale.sinkDiameterWithinTenPercent, 'terrain Sink scale agrees 
 // semantic labels against canon region anchors instead of assuming the colours are right.
 const terrain = terrainContext.MARROW_TERRAIN;
 const realmSize = terrain.rn;
+const heightDelta = zlib.inflateSync(Buffer.from(terrain.heights, 'base64'));
+const heightN = terrain.n;
+const heightEncoded = new Uint16Array(heightDelta.buffer, heightDelta.byteOffset, heightN * heightN);
+const heightPixels = new Uint16Array(heightN * heightN);
+for (let row = 0; row < heightN; row++) for (let col = 0; col < heightN; col++) {
+  const i = row * heightN + col;
+  const predictor = row && col ? heightPixels[i - 1] + heightPixels[i - heightN] - heightPixels[i - heightN - 1] : col ? heightPixels[i - 1] : row ? heightPixels[i - heightN] : 0;
+  heightPixels[i] = (heightEncoded[i] + predictor) & 65535;
+}
+const heightAt = (x, y) => heightPixels[Math.max(0, Math.min(heightN - 1, Math.floor(y * heightN))) * heightN + Math.max(0, Math.min(heightN - 1, Math.floor(x * heightN)))] * 0.2 - 6000;
+let landBounds = { minX: heightN, minY: heightN, maxX: -1, maxY: -1, count: 0 };
+for (let y = 0; y < heightN; y++) for (let x = 0; x < heightN; x++) if (heightPixels[y * heightN + x] * 0.2 - 6000 > 0) {
+  landBounds.minX = Math.min(landBounds.minX, x); landBounds.maxX = Math.max(landBounds.maxX, x);
+  landBounds.minY = Math.min(landBounds.minY, y); landBounds.maxY = Math.max(landBounds.maxY, y); landBounds.count++;
+}
+const vell = terrain.rivers.find(river => river[0] === 'The Vell');
+const vellStartHeight = heightAt(vell[1][0][0], vell[1][0][1]);
+const vellEndHeight = heightAt(vell[1][vell[1].length - 1][0], vell[1][vell[1].length - 1][1]);
+const sinkCenterHeight = heightAt(terrain.sink[0], terrain.sink[1]);
+const sinkRimHeight = [
+  heightAt(terrain.sink[0] + terrain.sink[2] * 1.2, terrain.sink[1]),
+  heightAt(terrain.sink[0] - terrain.sink[2] * 1.2, terrain.sink[1]),
+  heightAt(terrain.sink[0], terrain.sink[1] + terrain.sink[2] * 1.2),
+  heightAt(terrain.sink[0], terrain.sink[1] - terrain.sink[2] * 1.2)
+];
+console.log('Physical terrain audit: ' + JSON.stringify({
+  landBounds, landWidthKm: (landBounds.maxX - landBounds.minX + 1) / heightN * terrain.size_km,
+  landHeightKm: (landBounds.maxY - landBounds.minY + 1) / heightN * terrain.size_km,
+  vellStartHeightM: vellStartHeight, vellEndHeightM: vellEndHeight,
+  sinkCenterHeightM: sinkCenterHeight, sinkRimHeightsM: sinkRimHeight
+}));
 const realmDelta = zlib.inflateSync(Buffer.from(terrain.realm, 'base64'));
 const realmPixels = new Uint8Array(realmSize * realmSize);
 for (let row = 0; row < realmSize; row++) for (let col = 0; col < realmSize; col++) {

@@ -231,7 +231,15 @@
   function recover(journal, mindBibles, entities) {
     if (!Array.isArray(journal) || !Array.isArray(mindBibles)) throw new Error('awakening recovery requires journal and Mind Bible arrays');
     const openingEvents = journal.filter(item => item && item.type === EVENT_TYPE);
-    if (!openingEvents.length) return null;
+    if (!openingEvents.length) {
+      const orphaned = mindBibles.some(inputBible => {
+        const bible = Minds.createMindBible(inputBible);
+        return bible.memories.some(memory => memory &&
+          (memory.messageVersion === VERSION || (typeof memory.id === 'string' && memory.id.indexOf('stillness-awakening:') === 0)));
+      });
+      if (orphaned) throw new Error('first-waking memory exists without its authoritative journal event; refusing to repeat the wipe');
+      return null;
+    }
     if (openingEvents.length !== 1) throw new Error('world history contains multiple first-waking events');
     const event = openingEvents[0];
     if (!event.payload || event.payload.version !== VERSION) {

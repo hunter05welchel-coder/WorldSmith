@@ -75,6 +75,20 @@
       return !(life && /\b(dead|unknown)\b/i.test(life.value));
     });
     const seededIds = new Set(ordered.map(bible => bible.entityId));
+    const cognitionModes = {
+      person: 'mortal', being: 'being', creature: 'creature',
+      leviathan: 'creature', 'distributed-mind': 'distributed-mind'
+    };
+    ordered.forEach(bible => {
+      const entity = input.entities.find(item => item && item.id === bible.entityId);
+      const expectedMode = entity && cognitionModes[entity.type || entity.kind];
+      if (expectedMode && bible.cognitionMode !== expectedMode) {
+        throw new Error('Mind Bible cognition mode does not match canon entity kind: ' + bible.entityId);
+      }
+      if (!expectedMode && !(typeof module !== 'undefined' && module.exports)) {
+        throw new Error('non-canonical entity kind cannot receive a production Mind Bible: ' + bible.entityId);
+      }
+    });
     expectedMinds.forEach(entity => {
       if (!seededIds.has(entity.id)) throw new Error('eligible living mind is missing from the Stillness Mind Bible seed: ' + entity.id);
     });

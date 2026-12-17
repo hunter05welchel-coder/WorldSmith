@@ -1042,17 +1042,14 @@ function build(root, T, L, opts) {
     // that result into a game-style free-look camera: retain the camera's world
     // position during rotation, while carrying actual pan translation with it.
     const cameraBeforeControlUpdate = camera.position.clone();
+    const targetBeforeControlUpdate = controls.target.clone();
     controls.update();
     if (!fly && turnTo === null) {
       const cameraAfterControlUpdate = camera.position.clone();
       const targetAfterControlUpdate = controls.target.clone();
-      const panDelta = targetAfterControlUpdate.clone().sub(controls.target.clone());
-      // controls.target is the orbit pivot and does not move for pure rotation.
-      // A panned camera is identified by the common translation of camera/pivot.
-      const targetBeforeControlUpdate = controls.target.clone().sub(panDelta);
+      const panDelta = targetAfterControlUpdate.clone().sub(targetBeforeControlUpdate);
       const orbitDirection = cameraAfterControlUpdate.clone().sub(targetAfterControlUpdate);
-      const cameraTranslation = targetAfterControlUpdate.clone().sub(targetBeforeControlUpdate);
-      camera.position.copy(cameraBeforeControlUpdate).add(cameraTranslation);
+      camera.position.copy(cameraBeforeControlUpdate).add(panDelta);
       controls.target.copy(camera.position).add(orbitDirection);
     }
     // keep the camera over the map and above the ground

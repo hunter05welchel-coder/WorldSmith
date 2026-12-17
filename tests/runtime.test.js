@@ -533,11 +533,29 @@ const responseIdentity = {
 const acceptedDecision = revisionSeedRuntime.acceptDecisionResponse(decisionEnvelope, Object.assign({}, responseIdentity, {
   proposal: { intention: 'perform the eligible action', action: { id: 'revision-action', targetId: 'self' } }
 }));
-ok(acceptedDecision.ok && acceptedDecision.proposal.entityId === fixtureId,
+ok(acceptedDecision.ok && acceptedDecision.proposal.entityId === fixtureId &&
+  acceptedDecision.proposal.action.targetId === fixtureId,
   'runtime accepts a matching response only after envelope identity and current revisions validate');
+const replayedDecision = revisionSeedRuntime.acceptDecisionResponse(decisionEnvelope, Object.assign({}, responseIdentity, {
+  proposal: { intention: 'perform the eligible action', action: { id: 'revision-action', targetId: 'self' } }
+}));
+ok(!replayedDecision.ok && replayedDecision.stale,
+  'runtime consumes each decision response once and rejects duplicate delivery');
+const staleEnvelope = revisionSeedRuntime.createDecisionEnvelope(fixtureId, envelopeSituation, {
+  decisionId: 'decision:revision:2',
+  contextSchemaVersion: 'mind-context-v1',
+  providerConfigVersion: 'provider-config:1',
+  idempotencyKey: 'idempotency:revision:2'
+});
+const staleIdentity = Object.assign({}, responseIdentity, {
+  decisionId: staleEnvelope.decisionId,
+  worldRevision: staleEnvelope.worldRevision,
+  mindRevision: staleEnvelope.mindRevision,
+  idempotencyKey: staleEnvelope.idempotencyKey
+});
 revisionSeedRuntime.schedule({ id: 'revision-change', type: 'revision-fixture', dueAtMs: 1 });
-const staleDecision = revisionSeedRuntime.acceptDecisionResponse(decisionEnvelope, Object.assign({}, responseIdentity, {
-  proposal: { intention: 'perform the eligible action', action: { id: 'revision-action', targetId: fixtureId } }
+const staleDecision = revisionSeedRuntime.acceptDecisionResponse(staleEnvelope, Object.assign({}, staleIdentity, {
+  proposal: { intention: 'perform the eligible action', action: { id: 'revision-action', targetId: 'self' } }
 }));
 ok(!staleDecision.ok && staleDecision.stale && staleDecision.reason === 'world revision changed',
   'runtime rejects a delayed decision response after authoritative world state changes');

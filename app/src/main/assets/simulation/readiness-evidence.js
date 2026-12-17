@@ -7,7 +7,7 @@
   const REQUIRED = [
     'worldRules', 'deedResolvers', 'ecology', 'population', 'minds', 'observer',
     'persistence', 'mapProjection', 'eventRenderer', 'cinematicScenes',
-    'sharedStateIntegration', 'endToEndVerification'
+    'sharedStateIntegration', 'endToEndVerification', 'worldOpening'
   ];
   const VERSION = 'readiness-audit-v1';
   const TEST_MARKER = 'worldsmith-node-test-fixture-only';

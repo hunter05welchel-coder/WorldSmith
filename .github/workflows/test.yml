@@ -7,6 +7,8 @@ on:
       - 'world/**'
       - 'tests/**'
       - 'app/src/main/assets/world.js'
+      - 'app/src/main/assets/map.bundle.js'
+      - 'app/src/main/assets/map/**'
       - 'app/src/main/assets/simulation/**'
       - 'app/src/main/java/**'
       - 'app/src/map/calendar.js'

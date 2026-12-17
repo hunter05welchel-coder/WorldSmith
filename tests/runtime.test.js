@@ -135,7 +135,7 @@ const resolveSkipProcess = (job, context) => {
 };
 const firstSkipBatch = restored.skipTo(100, resolveSkipProcess, 1);
 ok(!firstSkipBatch.complete && firstSkipBatch.worldTimeMs === 30 && firstSkipBatch.processed[0] === 'skip-parent', 'time skip commits a bounded first batch without jumping past unfinished scheduled work');
-ok(firstSkipBatch.pendingSkip.targetWorldTimeMs === 100 && firstSkipBatch.checkpoint.generation === 4, 'partial skip target and cursor are durably checkpointed');
+ok(firstSkipBatch.pendingSkip.targetWorldTimeMs === 100 && firstSkipBatch.checkpoint.generation === 5, 'partial skip target and cursor are durably checkpointed');
 const resumedLoad = Runtime.loadRuntime(store);
 ok(resumedLoad.ok && resumedLoad.runtime.pendingSkip().targetWorldTimeMs === 100, 'pending skip restores from the durable snapshot after reload');
 restored = resumedLoad.runtime;
@@ -143,7 +143,7 @@ assert.throws(() => restored.enterMarrow(120000), /pending time skip/); checks++
 ok(restored.getEntity(target.id).testCounter === 2 && restored.journal().some(event => event.type === 'seasonal-parent-resolved'), 'restored partial skip preserves its committed first batch');
 const skipped = restored.advanceSkipBatch(resolveSkipProcess, 1);
 ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed[0] === 'skip-child', 'resumed skip resolves remaining causal work and reaches the exact target');
-ok(skipped.checkpoint.generation === 5 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
+ok(skipped.checkpoint.generation === 6 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
 ok(restored.getEntity(target.id).testCounter === 3, 'time skip commits all process state changes to the authoritative entity registry');
 ok(restored.journal().some(event => event.type === 'seasonal-child-resolved' && event.worldTimeMs === 40), 'time skip preserves each event at its actual scheduled world time');
 ok(restored.diagnostics().pendingProcessCount === 0, 'time skip drains all scheduled work due before the target');

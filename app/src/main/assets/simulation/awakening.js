@@ -59,7 +59,7 @@
       if (!entity || entity.active === false || !eligibleKinds.includes(entity.type || entity.kind)) return false;
       const fields = Array.isArray(entity.fields) ? entity.fields : [];
       const life = fields.find(field => field && field.label === 'Alive / dead / unknown');
-      return !(life && /\\b(dead|unknown)\\b/i.test(life.value));
+      return !(life && /\b(dead|unknown)\b/i.test(life.value));
     });
     const seededIds = new Set(ordered.map(bible => bible.entityId));
     expectedMinds.forEach(entity => {

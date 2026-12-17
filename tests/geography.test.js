@@ -135,6 +135,27 @@ for (let y = 0; y < realmSize; y++) for (let x = 0; x < realmSize; x++) {
   if (value === 255) politicalLandCoverage.unassignedLandPixels++;
   else politicalLandCoverage.assignedLandPixels++;
 }
+const unassignedLandSeen = new Uint8Array(realmSize * realmSize);
+const unassignedLandClusters = [];
+for (let start = 0; start < realmSize * realmSize; start++) {
+  if (unassignedLandSeen[start] || realmPixels[start] !== 255) continue;
+  const sx = start % realmSize, sy = Math.floor(start / realmSize);
+  if (heightAt((sx + 0.5) / realmSize, (sy + 0.5) / realmSize) <= 0) continue;
+  const queue = [start]; unassignedLandSeen[start] = 1;
+  let minX = sx, maxX = sx, minY = sy, maxY = sy;
+  for (let head = 0; head < queue.length; head++) {
+    const index = queue[head], x = index % realmSize, y = Math.floor(index / realmSize);
+    minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    for (const next of [x > 0 ? index - 1 : -1, x + 1 < realmSize ? index + 1 : -1, y > 0 ? index - realmSize : -1, y + 1 < realmSize ? index + realmSize : -1]) {
+      if (next < 0 || unassignedLandSeen[next] || realmPixels[next] !== 255) continue;
+      const nx = next % realmSize, ny = Math.floor(next / realmSize);
+      if (heightAt((nx + 0.5) / realmSize, (ny + 0.5) / realmSize) <= 0) continue;
+      unassignedLandSeen[next] = 1; queue.push(next);
+    }
+  }
+  unassignedLandClusters.push({ cells: queue.length, bounds: [minX, minY, maxX, maxY], centerPercent: [Number(((minX + maxX + 1) / 2 / realmSize * 100).toFixed(2)), Number(((minY + maxY + 1) / 2 / realmSize * 100).toFixed(2))] });
+}
+unassignedLandClusters.sort((a, b) => b.cells - a.cells);
 function nearestRealmClass(pin, value) {
   const x = Math.floor(pin.xPercent / 100 * realmSize), y = Math.floor(pin.yPercent / 100 * realmSize);
   let best = { distance: Infinity, x: null, y: null };
@@ -150,7 +171,7 @@ const gapDiagnostics = rasterAnchorResults.filter(item => item.actual === 255).m
   expectedClass: item.expected,
   nearestExpectedClass: nearestRealmClass(item.pin, item.expected)
 }));
-console.log('Political raster anchor audit: ' + JSON.stringify({ anchors: rasterAnchorResults, classPixelCounts: realmCounts, politicalLandCoverage, gaps: gapDiagnostics }));
+console.log('Political raster anchor audit: ' + JSON.stringify({ anchors: rasterAnchorResults, classPixelCounts: realmCounts, politicalLandCoverage, unassignedLandClusters: unassignedLandClusters.slice(0, 20), gaps: gapDiagnostics }));
 const alignedAnchors = rasterAnchorResults.filter(item => item.actual === item.expected);
 const unassignedAnchors = rasterAnchorResults.filter(item => item.actual === 255);
 ok(alignedAnchors.length === 6, 'six canon region anchors currently align with their authored political raster classes');

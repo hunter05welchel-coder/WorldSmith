@@ -1038,26 +1038,22 @@ function build(root, T, L, opts) {
       const st = diff * Math.min(1, dt * 6); const off = camera.position.clone().sub(controls.target); off.applyAxisAngle(new THREE.Vector3(0, 1, 0), st); camera.position.copy(controls.target).add(off);
       if (Math.abs(diff) < 0.002) turnTo = null;
     }
-    // OrbitControls normally rotates the camera around a fixed point far ahead.
-    // Convert its rotation into an in-place look: preserve camera position while
-    // moving the look target by the same rotational offset. Pan and dolly remain
-    // ordinary camera translations/zoom, and damping still supplies smooth motion.
+    // OrbitControls computes a conventional orbit around its target. Rebase
+    // that result into a game-style free-look camera: retain the camera's world
+    // position during rotation, while carrying actual pan translation with it.
     const cameraBeforeControlUpdate = camera.position.clone();
-    const targetBeforeControlUpdate = controls.target.clone();
-    const distanceBeforeControlUpdate = cameraBeforeControlUpdate.distanceTo(targetBeforeControlUpdate);
     controls.update();
     if (!fly && turnTo === null) {
-      const targetDelta = controls.target.clone().sub(targetBeforeControlUpdate);
-      const cameraDelta = camera.position.clone().sub(cameraBeforeControlUpdate);
-      const distanceAfterControlUpdate = camera.position.distanceTo(controls.target);
-      const distanceTolerance = Math.max(0.002, distanceBeforeControlUpdate * 0.0002);
-      if (Math.abs(distanceAfterControlUpdate - distanceBeforeControlUpdate) <= distanceTolerance) {
-        const rotationDelta = cameraDelta.sub(targetDelta);
-        if (rotationDelta.lengthSq() > 1e-12) {
-          camera.position.sub(rotationDelta);
-          controls.target.sub(rotationDelta);
-        }
-      }
+      const cameraAfterControlUpdate = camera.position.clone();
+      const targetAfterControlUpdate = controls.target.clone();
+      const panDelta = targetAfterControlUpdate.clone().sub(controls.target.clone());
+      // controls.target is the orbit pivot and does not move for pure rotation.
+      // A panned camera is identified by the common translation of camera/pivot.
+      const targetBeforeControlUpdate = controls.target.clone().sub(panDelta);
+      const orbitDirection = cameraAfterControlUpdate.clone().sub(targetAfterControlUpdate);
+      const cameraTranslation = targetAfterControlUpdate.clone().sub(targetBeforeControlUpdate);
+      camera.position.copy(cameraBeforeControlUpdate).add(cameraTranslation);
+      controls.target.copy(camera.position).add(orbitDirection);
     }
     // keep the camera over the map and above the ground
     const lim = S * 0.56;

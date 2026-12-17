@@ -384,3 +384,13 @@ A dedicated regression suite covers Stillness rejection, active publication, dup
 - Added lifecycle tests for Stillness no-op behavior, no activation API exposure, paused save/restore, explicit map entry, background checkpoint, foreground non-resume, no offline catch-up, and world/canon mismatch rejection.
 - Existing two-slot generation/checksum/manifest recovery remains unchanged. Runtime restore now accepts expected world/canon identity constraints.
 - This is lifecycle and persistence integration, not proof that all simulation systems are ready. The activation gate remains closed. The runtime-to-map advancement/presentation loop is still not enabled.
+
+
+## Review 20 — Corrupt-save protection
+
+- Save-store inspection now reports whether any durable save bytes exist and identifies invalid manifest/slot files.
+- Lifecycle bootstrap refuses to silently reconstruct a fresh Stillness runtime when save bytes exist but no valid generation can be recovered. This prevents a corrupt save from being mistaken for an empty store and later overwritten.
+- Added a regression test proving corrupt runtime data blocks bootstrap instead of replacing potentially recoverable history.
+- Validation run #480 passed on source commit `e5d1b4236b783cb073139a92e489b422a6cf6a7c`, including map bundle build, JavaScript syntax checks, camera transform tests, lifecycle tests, runtime tests, snapshot tests, persistence tests, and the full existing world/simulation suite.
+- Android APK build for the latest source and web deployment were queued at the time of this documentation update. Earlier APK run #396 passed for the camera-only source commit; it does not validate the later lifecycle changes.
+- No device-level camera benchmark, on-device lifecycle interruption test, or live-world activation is claimed.

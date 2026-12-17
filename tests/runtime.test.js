@@ -138,8 +138,8 @@ ok(restored.getEntity(target.id).testCounter === 3, 'time skip commits all proce
 ok(restored.journal().some(event => event.type === 'seasonal-child-resolved' && event.worldTimeMs === 40), 'time skip preserves each event at its actual scheduled world time');
 ok(restored.diagnostics().pendingProcessCount === 0, 'time skip drains all scheduled work due before the target');
 assert.throws(() => restored.skipTo(99, () => ({ updates: [], events: [] })), /backwards/); checks++;
+restored.enterMarrow(150000);
 assert.throws(() => restored.skipTo(110, () => ({ updates: [], events: [] })), /suspended/); checks++;
-restored.enterMarrow(200000);
 restored.schedule({ id: 'skip-failure', type: 'failing-process', dueAtMs: 110 });
 restored.leaveMarrow(200000);
 const beforeFailedSkip = restored.diagnostics();

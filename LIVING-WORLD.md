@@ -92,3 +92,14 @@ Every item on this list needs a solid first pass, not every last thing: section 
 ## One world, one start (Hunter, 2026-12-16)
 
 Marrow's simulation and its visual world are not separate products. The world is what is happening; the map, globe, settlements, inhabitants, creatures, cosmic entities, and watchable events are how that same world exists visibly to the Observer. The simulation must not start behind an unfinished map, and a map preview must not be mistaken for the living world. Both may be developed and tested as inactive components, but neither the world clock nor the live visual world is activated until they are complete, integrated, and verified together. Their shared state, identities, spatial facts, clock, and event transactions must remain consistent. Until that single activation gate passes, Marrow remains in the Stillness.
+
+## Multiple minds, multiple AI providers (Hunter, 2026-12-17)
+
+WorldSmith must support multiple AI-backed inhabitants making decisions concurrently. The owner can connect provider accounts/keys and purchase credits, then assign compatible models to individual minds or groups. Different minds may use different providers, and one provider/model may serve many minds. No mind shares another mind's private prompt or provider conversation.
+
+Each AI-backed inhabitant acts only from its own in-world identity, knowledge, memories, perceptions, capabilities, and circumstances. The in-world context must not disclose that the inhabitant is an AI, that Marrow is a simulation, or that other inhabitants are AI-driven. Provider names, keys, token use, credits, budgets, model settings, and software/runtime details remain outside the world. The system must not grant minds knowledge merely because another model or the Observer has it.
+
+AI decisions are proposals, never authoritative outcomes. The world validates actions and resolves consequences. Concurrent requests must not let network response order determine events; stale proposals are rejected or refreshed, conflicts are resolved deterministically, and accepted changes are committed through one causal world history. The visible map, inhabitants, scenes, memories, and Chronicle must all depict that same committed history in accordance with canon and established physical/social rules. Models may not invent events or visual outcomes.
+
+Every mind and world process continues when AI is unavailable or credits run out. More credits may improve decision depth and expression, but cannot buy canon exceptions, extra abilities, or a different world. Provider credentials require secure storage and a hard spending cap. This is a product requirement, not a change to Marrow canon.
+

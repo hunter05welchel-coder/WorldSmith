@@ -17,6 +17,12 @@ const ok = (value, message) => { assert.ok(value, message); checks++; };
 
 ok(atlas.regions.length === 8, 'all eight canon regions are indexed');
 ok(atlas.places.length >= 20, 'named places are indexed from the authoritative place catalogue');
+const placeByName = name => atlas.places.find(place => place.name === name);
+for (const [name, x, y] of terrainContext.MARROW_TERRAIN.towns) {
+  const place = placeByName(name);
+  ok(!!place && !!place.mapPin, 'terrain settlement anchor resolves to a canon place: ' + name);
+  ok(Math.abs(place.mapPin.xPercent / 100 - x) < 0.00001 && Math.abs(place.mapPin.yPercent / 100 - y) < 0.00001, 'terrain and canon settlement coordinates agree exactly: ' + name);
+}
 ok(atlas.routes.length > 0, 'authored travel routes are indexed');
 ok(atlas.politicalGroups.some(group => group.name === 'Kingdom of Varrow'), 'Varrow is present as a canonical political entity');
 ok(atlas.politicalGroups.some(group => group.name === 'The Ash Concord'), 'the Ash Concord is present');

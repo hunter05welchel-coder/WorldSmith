@@ -380,30 +380,39 @@
 
 
     function applyFirstAwakening() {
-      if (Awakening.isCompleted(journal.list())) return null;
       if (!(typeof module !== 'undefined' && module.exports) && !saveStore) {
         throw new Error('first waking requires a durable save store before Marrow can be entered');
       }
-      const prepared = Awakening.prepare({
+      const currentBibles = Array.from(minds.values()).map(clone);
+      const recovery = Awakening.recover(journal.list(), currentBibles, registry.snapshot());
+      if (recovery && recovery.complete) return null;
+      const prepared = recovery || Awakening.prepare({
         worldId,
         worldTimeMs: clock.elapsedMs(),
         nextEventSequence: journal.lastSequence() + 1,
         entities: registry.snapshot(),
-        mindBibles: Array.from(minds.values()).map(clone)
+        mindBibles: currentBibles
       });
       const stagedJournal = makeJournal(worldId, journal.list());
-      validateEvent(prepared.event, clock.elapsedMs(), registry, stagedJournal);
-      const stagedEvent = stagedJournal.append(prepared.event);
+      let stagedEvent;
+      if (recovery) {
+        stagedEvent = recovery.event;
+      } else {
+        validateEvent(prepared.event, clock.elapsedMs(), registry, stagedJournal);
+        stagedEvent = stagedJournal.append(prepared.event);
+      }
       const stagedMinds = new Map(Array.from(minds.entries()).map(([key, value]) => [key, clone(value)]));
       prepared.transitions.forEach(transition => {
         const current = stagedMinds.get(transition.entityId);
-        if (!current || current.revision !== transition.priorRevision) throw new Error('awakening mind revision changed during preparation');
+        if (!current || current.revision !== transition.priorRevision) throw new Error('awakening mind revision changed during preparation or recovery');
         transition.nextBible.memories.forEach(memory => {
           if (!stagedJournal.has(memory.eventId)) throw new Error('awakening memory does not reference its committed opening event');
         });
         stagedMinds.set(transition.entityId, transition.nextBible);
       });
-      const stagedSpatialState = Spatial.applyCommittedEvent(clone(spatialState), stagedEvent);
+      const stagedSpatialState = recovery
+        ? clone(spatialState)
+        : Spatial.applyCommittedEvent(clone(spatialState), stagedEvent);
       stagedSpatialState.worldTimeMs = clock.elapsedMs();
       stagedSpatialState.lastEventSequence = stagedJournal.lastSequence();
 
@@ -428,7 +437,7 @@
         Snapshots.saveSnapshot(saveStore, checkpoint);
       }
 
-      journal.append(prepared.event);
+      if (!recovery) journal.append(prepared.event);
       minds.clear();
       stagedMinds.forEach((value, key) => minds.set(key, value));
       spatialState = stagedSpatialState;

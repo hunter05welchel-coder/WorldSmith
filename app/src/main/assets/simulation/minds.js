@@ -258,12 +258,6 @@
         immediateConditions: safeContext(publicConditions),
         perceivedEntities: safeContext(ownPerception),
         eligibleActions: safeContext(eligibleActions)
-      },
-      responseContract: {
-        proposeIntentionsOnly: true,
-        worldStateMutationAllowed: false,
-        distinguishKnowledgeBasis: true,
-        preserveUncertainty: true
       }
     };
 

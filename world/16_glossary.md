@@ -79,12 +79,12 @@
 - **Dace Mallory** — person/being — Chair of the Relic Brokers' board, and the only founding member still alive  — 08 — _also heard as: —_
 - **Dark Drakes** — creature/plant — Dragon — a blind cave dragon (our stories' cave wyrms, but it hunts by sound). Wild; can't be domesticated… — 09 — _also heard as: —_
 - **The Debt Roll** — power/magic/invention — Makes one unlikely thing happen right now — a missed shot, a held rope — 10 — _also heard as: —_
-- **Dera Stonewake** — person/being — Deepfolk lift-keeper and witness to gate agreements at Third Bell — 08 — _also heard as: —_
 - **The Deep Clans** — faction — Underground clan alliance — 07 — _also heard as: —_
 - **The Deep Roads** — region/feature — Tunnel network — 03 — _also heard as: —_
 - **Deepfolk** — people — Human lineage adapted to life underground — 05 — _also heard as: —_
 - **Deepfolk Culture** — culture/religion/language — The Deepfolk of the Spine and the Sink — 06 — _also heard as: —_
 - **Deepwyrms** — creature/plant — Dragon — a great sea serpent (our stories' sea serpent, but the size of a real animal). Wild; can't be… — 09 — _also heard as: —_
+- **Dera Stonewake** — person/being — Deepfolk lift-keeper and witness to gate agreements at Third Bell — 08 — _also heard as: —_
 - **The Dicecasters** — faction — Wandering followers of Vail — 07 — _also heard as: —_
 - **The Digger's Last Pages** — term — Journal pages — 19 — _also heard as: —_
 - **Discovery and Invention** — power/magic/invention — — — 10 — _also heard as: —_

@@ -27,6 +27,14 @@ const input = {
 const snapshot = Snapshots.createSnapshot(input);
 ok(snapshot.format === Core.SAVE_FORMAT && snapshot.worldElapsedMs === 500, 'snapshot maps frozen clock into the canonical save envelope');
 ok(Snapshots.validateSnapshot(snapshot).ok, 'complete snapshot validates');
+const pendingSkipSnapshot = Object.assign({}, snapshot, {
+  pendingSkip: { targetWorldTimeMs: 600, startedAtMs: 500, processedCount: 4, batchCount: 2 }
+});
+ok(Snapshots.validateSnapshot(pendingSkipSnapshot).ok, 'snapshot validates a durable in-progress skip cursor');
+const invalidPendingSkip = Object.assign({}, pendingSkipSnapshot, {
+  pendingSkip: { targetWorldTimeMs: 400, startedAtMs: 500, processedCount: 4, batchCount: 2 }
+});
+ok(!Snapshots.validateSnapshot(invalidPendingSkip).ok, 'snapshot rejects a skip target earlier than committed world time');
 ok(snapshot.mindBibles[0].entityId === snapshot.entities[0].id, 'Mind Bible remains bound to its stable world entity');
 
 const duplicateMind = Object.assign({}, snapshot, { mindBibles: [snapshot.mindBibles[0], snapshot.mindBibles[0]] });

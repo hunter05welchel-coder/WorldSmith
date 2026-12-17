@@ -111,7 +111,7 @@ const saved = runtime.save();
 ok(saved.generation === 2, 'manual save advances the verified two-slot store after the exit checkpoint');
 const loadedRuntime = Runtime.loadRuntime(store);
 ok(loadedRuntime.ok && loadedRuntime.generation === 2 && !loadedRuntime.recovered, 'runtime restores through the durable snapshot store');
-const restored = loadedRuntime.runtime;
+let restored = loadedRuntime.runtime;
 assert.throws(() => restored.addMindBible({}), /only be created in Stillness/); checks++;
 ok(restored.lifecycle() === 'paused' && restored.diagnostics().worldTimeMs === 10, 'paused snapshot restores without auto-resuming');
 ok(restored.readiness().ready, 'restored runtime retains the original integrated readiness evidence');
@@ -122,7 +122,7 @@ const afterReentry = restored.advance(100010, () => ({ updates: [], events: [] }
 ok(afterReentry.worldTimeMs === 20, 'time spent outside Marrow is excluded when the map is reopened');
 restored.schedule({ id: 'skip-parent', type: 'seasonal-parent', dueAtMs: 30 });
 restored.leaveMarrow(100010);
-const skipped = restored.skipTo(100, (job, context) => {
+const resolveSkipProcess = (job, context) => {
   if (job.id === 'skip-parent') return {
     updates: [{ id: target.id, changes: { testCounter: 2 } }],
     events: [{ type: 'seasonal-parent-resolved', worldTimeMs: context.worldTimeMs, actorIds: [target.id], targetIds: [], causeIds: [planted.event.id], payload: { scheduledTimeMs: context.scheduledTimeMs } }],
@@ -132,9 +132,17 @@ const skipped = restored.skipTo(100, (job, context) => {
     updates: [{ id: target.id, changes: { testCounter: 3 } }],
     events: [{ type: 'seasonal-child-resolved', worldTimeMs: context.worldTimeMs, actorIds: [target.id], targetIds: [], causeIds: ['runtime-test:3'], payload: { jobId: job.id } }]
   };
-});
-ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed.join(',') === 'skip-parent,skip-child', 'suspended time skip resolves scheduled processes and newly created causal work before reaching its exact target');
-ok(skipped.checkpoint && skipped.checkpoint.generation === 4, 'time skip writes a verified durable checkpoint before committing the new world state');
+};
+const firstSkipBatch = restored.skipTo(100, resolveSkipProcess, 1);
+ok(!firstSkipBatch.complete && firstSkipBatch.worldTimeMs === 30 && firstSkipBatch.processed[0] === 'skip-parent', 'time skip commits a bounded first batch without jumping past unfinished scheduled work');
+ok(firstSkipBatch.pendingSkip.targetWorldTimeMs === 100 && firstSkipBatch.checkpoint.generation === 4, 'partial skip target and cursor are durably checkpointed');
+const resumedLoad = Runtime.loadRuntime(store);
+ok(resumedLoad.ok && resumedLoad.runtime.pendingSkip().targetWorldTimeMs === 100, 'pending skip restores from the durable snapshot after reload');
+restored = resumedLoad.runtime;
+ok(restored.getEntity(target.id).testCounter === 2 && restored.journal().some(event => event.type === 'seasonal-parent-resolved'), 'restored partial skip preserves its committed first batch');
+const skipped = restored.advanceSkipBatch(resolveSkipProcess, 1);
+ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed[0] === 'skip-child', 'resumed skip resolves remaining causal work and reaches the exact target');
+ok(skipped.checkpoint.generation === 5 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
 ok(restored.getEntity(target.id).testCounter === 3, 'time skip commits all process state changes to the authoritative entity registry');
 ok(restored.journal().some(event => event.type === 'seasonal-child-resolved' && event.worldTimeMs === 40), 'time skip preserves each event at its actual scheduled world time');
 ok(restored.diagnostics().pendingProcessCount === 0, 'time skip drains all scheduled work due before the target');

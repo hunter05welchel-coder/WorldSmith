@@ -7,6 +7,7 @@ const Seed = require('../app/src/main/assets/simulation/stillness-seed.js');
 const Runtime = require('../app/src/main/assets/simulation/runtime.js');
 const Readiness = require('../app/src/main/assets/simulation/readiness-evidence.js');
 const ProcessResolvers = require('../app/src/main/assets/simulation/process-resolvers.js');
+const Minds = require('../app/src/main/assets/simulation/minds.js');
 const Core = require('../app/src/main/assets/simulation/core.js');
 const Persistence = require('../app/src/main/assets/simulation/persistence.js');
 let checks = 0;
@@ -79,6 +80,48 @@ ok(!parityRuntime.journal().some(event => event.type === 'ordinary-cancelled-res
 ok(parityRuntime.getEntity(target.id).ordinaryTransaction === 2, 'ordinary parent and child transactions commit their entity updates in sequence');
 ok(parityRuntime.journal().some(event => event.type === 'ordinary-child-resolved' && event.worldTimeMs === 2), 'ordinary child event retains its scheduled world timestamp');
 parityRuntime.leaveMarrow(22);
+
+const atomicRuntime = Runtime.createRuntime(testSeed);
+atomicRuntime.addMindBible({
+  entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,
+  identity: { name: 'Transaction Witness' }, nature: {}, perception: {}, personality: {},
+  drives: {}, capabilities: {}, voice: {}, relationships: [], memories: [],
+  knowledge: [], activeIntentions: [], conditions: {}
+});
+Runtime.REQUIRED_READINESS.forEach(component => atomicRuntime.markReady(component, Readiness.createTestEvidence(component)));
+atomicRuntime.activate(true, 30);
+atomicRuntime.enterMarrow(30);
+const atomicBible = Minds.createMindBible({
+  entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,
+  identity: { name: 'Transaction Witness' }, nature: { disposition: 'careful' }, perception: {},
+  personality: {}, drives: {}, capabilities: {}, voice: {}, relationships: [],
+  memories: [], knowledge: [], activeIntentions: [], conditions: {}, revision: 2
+});
+atomicRuntime.schedule({ id: 'atomic-mind-event', type: 'atomic-fixture', dueAtMs: 1 });
+atomicRuntime.advance(31, () => ({
+  updates: [],
+  events: [{ type: 'atomic-mind-event', worldTimeMs: 1, actorIds: [], targetIds: [fixtureId], causeIds: [], payload: {} }],
+  mindUpdates: [{ entityId: fixtureId, bible: Object.assign({}, atomicBible, {
+    memories: [{ id: 'atomic-memory', eventId: 'runtime-test:2', content: 'I witnessed the event.', source: 'direct-experience', worldTimeMs: 1 }]
+  }) }]
+}));
+atomicRuntime.schedule({ id: 'atomic-invalid-memory', type: 'atomic-fixture', dueAtMs: 2 });
+const beforeAtomicFailure = atomicRuntime.diagnostics();
+assert.throws(() => atomicRuntime.advance(32, () => ({
+  updates: [{ id: target.id, changes: { shouldNotCommit: true } }],
+  events: [{ type: 'atomic-invalid-memory', worldTimeMs: 2, actorIds: [], targetIds: [], causeIds: [], payload: {} }],
+  mindUpdates: [{ entityId: fixtureId, bible: Object.assign({}, atomicBible, {
+    revision: 3,
+    memories: [{ id: 'invalid-memory', eventId: 'missing:999', content: 'Orphaned memory.', source: 'direct-experience', worldTimeMs: 2 }]
+  }) }]
+})), /outside the staged transaction history/); checks++;
+ok(atomicRuntime.diagnostics().worldTimeMs === beforeAtomicFailure.worldTimeMs, 'invalid mind memory rolls back the entire world transaction and clock');
+ok(!atomicRuntime.getEntity(target.id).shouldNotCommit, 'invalid mind memory cannot leak staged entity updates');
+atomicRuntime.leaveMarrow(31);
+const atomicSnapshot = atomicRuntime.snapshot();
+const committedAtomicBible = atomicSnapshot.mindBibles.find(item => item.entityId === fixtureId);
+ok(committedAtomicBible.revision === 2 && committedAtomicBible.memories.some(memory => memory.id === 'atomic-memory'), 'mind memory and its causal event commit together');
+ok(!atomicSnapshot.journal.some(event => event.type === 'atomic-invalid-memory'), 'failed mind/world transaction leaves no journal event behind');
 
 assert.throws(() => Runtime.createRuntime(Object.assign({}, seed, {
   pendingSkip: { targetWorldTimeMs: 1, startedAtMs: 0, processedCount: 0, batchCount: 0 }

@@ -11,12 +11,15 @@ const root = path.join(__dirname, '..');
 const bundle = fs.readFileSync(path.join(root, 'app/src/main/assets/map.bundle.js'), 'utf8');
 const mapSource = fs.readFileSync(path.join(root, 'app/src/map/map.js'), 'utf8');
 const landSource = fs.readFileSync(path.join(root, 'app/src/map/land.js'), 'utf8');
+const appSource = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
 const terrainSource = fs.readFileSync(path.join(root, 'app/src/main/assets/map/terrain.js'), 'utf8');
 const terrainContext = { window: {} };
 vm.runInNewContext(terrainSource, terrainContext);
 const terrain = terrainContext.window.MARROW_TERRAIN;
 
 ok(mapSource.includes('const lowPower =') && mapSource.includes('const maxDpr = lowPower ? 1 : 1.35'), 'editable renderer source retains the device-aware pixel-ratio profile');
+ok(mapSource.includes("card.querySelector('.scale')") && mapSource.includes("m.pin.scaleSummary ? 'Scale · ' + m.pin.scaleSummary"), 'map detail cards display canon-derived physical dimensions without fabricating geometry');
+ok(appSource.includes('S.geographyAtlas.settlementScale') && appSource.includes('scaleSummary'), 'canon settlement dimensions are passed to the corresponding map pins');
 ok(mapSource.includes("borders: true") && mapSource.includes("Political regions (approx.)"), 'editable renderer shows canon political regions with an explicit approximation label');
 ok(mapSource.includes('Approximate regional control. Edges are not surveyed borders.'), 'political legend discloses that raster edges are not surveyed borders');
 ok(mapSource.includes('antialias: !lowPower') && mapSource.includes("powerPreference: lowPower ? 'default' : 'high-performance'"), 'editable renderer source avoids forcing expensive GPU settings on constrained devices');

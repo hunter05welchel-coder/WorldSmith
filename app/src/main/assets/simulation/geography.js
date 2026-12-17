@@ -218,7 +218,8 @@
           { value: 5, label: 'The Ash Concord', meaning: 'realm' },
           { value: 6, label: 'The Sink — claimed by Varrow and the Deep Clans', meaning: 'contested-claim' },
           { value: 7, label: 'Greyroot — claimed by Varrow, held by the Mycel', meaning: 'claim-versus-de-facto-control' }
-        ]
+        ],
+        unassigned: { value: 255, label: 'Unassigned coastal/unknown land', meaning: 'neutral-until-canon-establishes-control' }
       },
       boundaries: { polygons: [], status: 'no-vector-boundaries-yet', rule: 'Never infer a political or physical boundary from a point pin, a label, or prose territory claim. The existing political raster is a display layer, not editable authoritative vector geometry.' },
       audit: {

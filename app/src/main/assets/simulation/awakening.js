@@ -110,7 +110,7 @@
       if (!entity || entity.active === false || entity.stateKind === 'simulation-generated' || !eligibleKinds.includes(entity.type || entity.kind)) return false;
       const fields = Array.isArray(entity.fields) ? entity.fields : [];
       const life = fields.find(field => field && field.label === 'Alive / dead / unknown');
-      return !(life && /\b(dead|unknown)\b/i.test(life.value));
+      return !(life && /dead|unknown/i.test(life.value));
     });
   }
 
@@ -141,7 +141,7 @@
       const expectedMode = cognitionModeFor(entity);
       const fields = Array.isArray(entity.fields) ? entity.fields : [];
       const life = fields.find(field => field && field.label === 'Alive / dead / unknown');
-      const isLiving = entity.active !== false && !(life && /\b(dead|unknown)\b/i.test(life.value));
+      const isLiving = entity.active !== false && !(life && /dead|unknown/i.test(life.value));
       if (expectedMode && (!isLiving || bible.cognitionMode !== expectedMode)) {
         throw new Error('Mind Bible cognition mode or living status does not match canon entity kind: ' + bible.entityId);
       }

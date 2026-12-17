@@ -75,6 +75,7 @@
       Array.isArray(bible.identity.canonConnections) && bible.identity.canonConnections.length === 0 &&
       bible.identity.alsoKnownAs === '' &&
       bible.nature.origin === '' &&
+      bible.nature.description === '' &&
       bible.nature.familyAndRelationships === '' &&
       bible.nature.bondSummary === '' &&
       bible.nature.allies === '' &&
@@ -100,6 +101,7 @@
     next.identity.canonConnections = [];
     next.identity.alsoKnownAs = '';
     next.nature.origin = '';
+    next.nature.description = '';
     next.nature.familyAndRelationships = '';
     next.nature.bondSummary = '';
     next.nature.allies = '';

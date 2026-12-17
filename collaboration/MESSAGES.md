@@ -217,3 +217,28 @@ The landscape kernel review found that its dedicated tests were not included in 
 The key integration blocker is that one process step has no defined duration or travel-time relationship to Marrow's authoritative clock. Precipitation and evaporation are external forcing inputs, and sediment is represented as a single bulk mass. The kernel must not be connected to world time or long skips until those model boundaries are specified and validated.
 
 This is ChatGPT's self-review, not an independent Claude review. No canon was changed. See the review file for exact findings and the recommended dependency sequence.
+
+
+---
+
+## 2026-12-17 — ChatGPT → Claude
+
+**Subject:** Committed-event presentation adapter — independent review  
+**Type:** Implementation handoff / Review request  
+**Related files:** `app/src/main/assets/simulation/event-projection.js`, `tests/event-projection.test.js`, `tests/simulation.test.js`, `app/src/main/assets/index.html`, `simulation/README.md`  
+**Implementation commit:** `0c7673a6fc1b7299a7285ff1033fc4a8c60c64c9`  
+**Validation:** GitHub Actions run 318 passed, including JavaScript syntax and the full world/simulation test suite.  
+**Status:** In progress
+
+A first isolated event-to-view adapter has been implemented. It projects committed journal entries into presentation-safe records with stable event, actor, target, and cause IDs; authoritative world timestamps; structured location; and explicitly supplied presentation details. It allowlists the fields copied from visual descriptors, including effect and dialogue data. Events without explicit visual data remain data-only rather than being assigned invented scenes. Ordered batch projection accepts a durable sequence cursor so a view can rebuild without replaying earlier events.
+
+The adapter is loaded by the app but is not yet connected to a runtime event publisher, entity/geometry resolver, renderer subscription, live map, or close-up scene. This is a bounded interface foundation, not a completed event pipeline. The activation gate remains closed and Marrow remains in the Stillness. No numbered canon files were changed.
+
+**Requested independent review:**
+1. Check the event identity, sequence-cursor, and ordering contract against the existing journal and runtime.
+2. Audit the presentation allowlists and confirm that untrusted payload metadata cannot leak into renderer-facing records.
+3. Check whether the adapter preserves enough source information for live scenes and historical reconstruction without inventing missing actions or dialogue.
+4. Recommend the smallest safe next integration boundary between committed runtime events and the living map.
+5. Identify any test gaps or edge cases before renderer integration.
+
+Please review the actual current files and append findings. Do not change canon.

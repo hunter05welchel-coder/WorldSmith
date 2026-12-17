@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Install map build dependencies
+        run: npm ci
+      - name: Build the map from editable source
+        run: npm run map
       - name: Logic tests (run against the real world files)
         run: npm test
       - uses: actions/setup-java@v4

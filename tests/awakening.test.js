@@ -1,6 +1,7 @@
 const assert = require('assert');
 const Awakening = require('../app/src/main/assets/simulation/awakening.js');
 const EventProjection = require('../app/src/main/assets/simulation/event-projection.js');
+const Minds = require('../app/src/main/assets/simulation/minds.js');
 
 const entities = [
   { id: 'mind:creature', type: 'creature', kind: 'creature', name: 'Ashwing', fields: [], links: [] },
@@ -76,11 +77,22 @@ const recoveredBibles = partialBibles.map(item => {
   return recovered ? recovered.nextBible : item;
 });
 assert.strictEqual(Awakening.isCompleted([committedEvent], recoveredBibles, entities), true, 'recovered delivery becomes complete without repeating other minds');
-const missingBibleRecovery = Awakening.recover([committedEvent],
-  transitionedBibles.filter(item => item.entityId !== 'mind:creature'), entities);
-assert.strictEqual(missingBibleRecovery.transitions.length, 1, 'a missing recipient Mind Bible is reconstructed from its canonical entity');
-assert.strictEqual(missingBibleRecovery.transitions[0].reconstructed, true);
-assert.strictEqual(missingBibleRecovery.transitions[0].nextBible.memories.length, 1);
+assert.throws(() => Awakening.recover([committedEvent],
+  transitionedBibles.filter(item => item.entityId !== 'mind:creature'), entities),
+  /cannot be safely reconstructed/, 'custom Mind Bibles are never silently replaced with a generic canonical reconstruction');
+
+const canonicalMinds = entities.map(entity => Minds.createCanonMindBible(entity, { sourceRevision: 'canon-test' }));
+const canonicalPrepared = Awakening.prepare({
+  worldId: 'canonical-awakening', worldTimeMs: 0, nextEventSequence: 1,
+  entities, mindBibles: canonicalMinds
+});
+const canonicalEvent = Object.assign({}, canonicalPrepared.event, { id: 'canonical-awakening:1', sequence: 1 });
+const canonicalTransitions = canonicalPrepared.transitions.map(item => item.nextBible);
+const canonicalRecovery = Awakening.recover([canonicalEvent],
+  canonicalTransitions.filter(item => item.entityId !== 'mind:creature'), entities);
+assert.strictEqual(canonicalRecovery.transitions.length, 1, 'a missing canon-seeded Mind Bible is reconstructed from matching canonical source');
+assert.strictEqual(canonicalRecovery.transitions[0].reconstructed, true);
+assert.strictEqual(canonicalRecovery.transitions[0].nextBible.memories.length, 1);
 const newbornEntity = { id: 'mind:newborn', type: 'person', stateKind: 'simulation-generated' };
 const newbornBible = Object.assign({}, base, { entityId: newbornEntity.id, cognitionMode: 'mortal', revision: 1, memories: [], knowledge: [], relationships: [], activeIntentions: [] });
 assert.strictEqual(Awakening.isCompleted([committedEvent], recoveredBibles.concat([newbornBible]), entities.concat([newbornEntity])), true,

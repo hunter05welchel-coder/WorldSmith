@@ -224,7 +224,7 @@ const gapDiagnostics = rasterAnchorResults.filter(item => item.actual === 255).m
   expectedClass: item.expected,
   nearestExpectedClass: nearestRealmClass(item.pin, item.expected)
 }));
-console.log('Political raster anchor audit: ' + JSON.stringify({ anchors: rasterAnchorResults, classPixelCounts: realmCounts, politicalLandCoverage, unassignedLandClusters: unassignedLandClusters.slice(0, 20), gaps: gapDiagnostics }));
+console.log('Political raster anchor audit: ' + JSON.stringify({ anchors: rasterAnchorResults, classPixelCounts: realmCounts, politicalLandCoverage, unassignedLandClusters: unassignedLandClusters.slice(0, 20), problemClusters: unassignedLandClusters.filter(cluster => !cluster.touchesWater || cluster.dominantNeighborClass === null), gaps: gapDiagnostics }));
 const alignedAnchors = rasterAnchorResults.filter(item => item.actual === item.expected);
 const unassignedAnchors = rasterAnchorResults.filter(item => item.actual === 255);
 ok(alignedAnchors.length === 6, 'six canon region anchors currently align with their authored political raster classes');

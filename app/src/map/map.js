@@ -494,7 +494,7 @@ function build(root, T, L, opts) {
       menu = document.createElement('div'); menu.className = 'wm-menu';
       const row = (k, t) => `<button data-l="${k}">${layers[k] ? '☑' : '☐'} ${t}</button>`;
       menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('borders', 'Political regions (approx.)') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and fog');
-      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; legend.style.display = layers.borders ? '' : 'none'; closeMenu(); });
+      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; legend.style.display = layers.borders && !selected ? '' : 'none'; closeMenu(); });
       root.appendChild(menu);
     }
     if (a === 'list') {
@@ -514,7 +514,8 @@ function build(root, T, L, opts) {
   function select(m) {
     if (selected && selected.el.classList) selected.el.classList.remove('sel');
     selected = m; closeMenu();
-    if (!m) { card.style.display = 'none'; return; }
+    if (!m) { card.style.display = 'none'; legend.style.display = layers.borders ? '' : 'none'; return; }
+    legend.style.display = 'none';
     if (m.el.classList) m.el.classList.add('sel');
     const ref = m.pin.ref;
     card.innerHTML = `<img alt="" style="display:none"><div class="b"><div class="t"></div><div class="s"></div><div class="scale" style="display:none"></div><div class="wm-row">${ref && opts.onOpen ? '<button data-o>Open</button>' : ''}<button class="g" data-c>Close</button></div></div>`;
@@ -1052,7 +1053,7 @@ function build(root, T, L, opts) {
     seaView(dist, polar, az) { seaFly = null; seaCam.position.copy(seaCtl.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, az)); seaCtl.update(); },
     seaReady() { return !!(seaW && seaW.beast); },
     _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs }; },
-    setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
+    setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders && !selected ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     stats() { return { routes: routes.children.length, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     pause() { manuallyPaused = true; stopRender(); },
     resume() { manuallyPaused = false; startRender(); },

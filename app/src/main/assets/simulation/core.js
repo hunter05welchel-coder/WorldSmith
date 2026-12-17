@@ -29,6 +29,24 @@
     let active = false;
     let lastMonotonicMs = null;
 
+    function projectedElapsedMs(monotonicMs) {
+      if (!active) throw new Error('world clock is not active');
+      if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs)) throw new Error('monotonic time must be finite');
+      if (monotonicMs < lastMonotonicMs) throw new Error('monotonic time moved backwards');
+      return requireTime(elapsedMs + Math.floor((monotonicMs - lastMonotonicMs) + fractionalMs), 'projected world elapsed time');
+    }
+
+    function advanceToBounded(monotonicMs, maximumWorldTimeMs) {
+      const projected = projectedElapsedMs(monotonicMs);
+      const maximum = requireTime(maximumWorldTimeMs, 'maximum world time');
+      if (maximum < elapsedMs || maximum > projected) throw new Error('bounded world time must be between current and projected time');
+      const requestedDelta = maximum - elapsedMs;
+      const effectiveDelta = requestedDelta > 0 ? requestedDelta - fractionalMs : 0;
+      const effectiveMonotonicMs = lastMonotonicMs + effectiveDelta;
+      const advanced = advanceTo(effectiveMonotonicMs);
+      return { elapsedMs: advanced, monotonicMs: lastMonotonicMs, projectedElapsedMs: projected };
+    }
+
     function advanceTo(monotonicMs) {
       if (!active) throw new Error('world clock is not active');
       if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs)) throw new Error('monotonic time must be finite');
@@ -50,6 +68,8 @@
         return elapsedMs;
       },
       advanceTo,
+      projectedElapsedMs,
+      advanceToBounded,
       suspend(monotonicMs) {
         if (!active) return elapsedMs;
         advanceTo(monotonicMs);

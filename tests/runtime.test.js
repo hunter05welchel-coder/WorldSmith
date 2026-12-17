@@ -201,7 +201,7 @@ ok(creationRuntime.diagnostics().worldTimeMs === beforeInvalidCreate.worldTimeMs
   !creationRuntime.getEntity('sim:invalid:fixture') &&
   !creationRuntime.journal().some(event => event.type === 'invalid-create-attempt'),
   'invalid relationship participants roll back the staged entity, event, and clock together');
-creationRuntime.leaveMarrow(41);
+creationRuntime.leaveMarrow(43);
 const creationSnapshot = creationRuntime.snapshot();
 ok(creationSnapshot.mindBibles.some(item => item.entityId === newbornId && item.memories.some(memory => memory.id === 'birth-memory')), 'entity creation and its new Mind Bible commit together');
 ok(!creationSnapshot.relationships.some(item => item.id === 'relationship:newborn-parent'), 'relationship removal persists in the final world snapshot');

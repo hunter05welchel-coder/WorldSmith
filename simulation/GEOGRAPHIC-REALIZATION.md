@@ -180,8 +180,71 @@ The geographic system is not ready to activate until:
 
 ## Current implementation status
 
-The compiler is implemented at `app/src/main/assets/simulation/geography.js`. It indexes canon regions, named places, physical features, routes, political groups, government entries, explicit region-control text, and existing point pins. It reads the terrain frame and checks the terrain Sink diameter against the canon measurement. It also recognizes the existing 1024×1024 eight-class political raster in `terrain.js`, which the map renderer displays through its **Realm borders** layer, enabled by default and switchable under Layers. The raster distinguishes the Warm Barrens, Varrow, the Pale Holds, Deep Clans, Tide Courts, Ash Concord, the contested Sink, and Greyroot's Varrow-claim/Mycel-control distinction. This is a raster overlay, not editable vector boundary geometry. Six region pins sample their expected class directly; Drownlands and Ashward pins sample unassigned cells, but their nearest expected territory pixels are approximately 1.0 km and 22.3 km away, respectively. They may be offshore reference pins, so the coastline must be visually inspected before changing either anchor or mask. The compiler does not infer polygons from prose or point pins.
+The compiler is implemented at `app/src/main/assets/simulation/geography.js`. It indexes canon regions, named places, physical features, routes, political groups, government entries, explicit region-control text, and existing point pins. It reads the terrain frame and checks the terrain Sink diameter against the canon measurement. It also recognizes the existing 1024×1024 eight-class political raster in `terrain.js`, which the map renderer displays through its **Political regions (approx.)** layer, enabled by default and switchable under Layers. Its legend explicitly states that the raster depicts approximate regional control and that its edges are not surveyed borders. The raster distinguishes the Warm Barrens, Varrow, the Pale Holds, Deep Clans, Tide Courts, Ash Concord, the contested Sink, and Greyroot's Varrow-claim/Mycel-control distinction. This is a raster overlay, not editable vector boundary geometry. Six region pins sample their expected class directly; Drownlands and Ashward pins sample unassigned cells, but their nearest expected territory pixels are approximately 1.0 km and 22.3 km away, respectively. They may be offshore reference pins, so the coastline must be visually inspected before changing either anchor or mask. The compiler does not infer polygons from prose or point pins.
 
 The compiler is loaded and run during canon rebuild and map entry. Automated tests are included in the standard simulation test suite.
 
 **Not yet complete:** the terrain raster has not been proven against every canon landform; the full political raster has not been audited cell-by-cell against all claims and de facto control; region and kingdom vector polygons have not been authored; settlement footprints, streets, and building geometry are incomplete; the globe/known-world projection has not passed a metric calibration audit; and no automated screenshot grid or representative-device performance matrix has yet certified all areas and zoom levels. The map must not be called physically or politically accurate or universally device-compatible until these checks pass.
+
+
+## Review 11 — map audit addendum
+
+The current audit distinguishes automated spatial/data checks from visual inspection. The following findings are verified against the checked-in terrain data, canon entries, renderer source, compiled bundle, and automated test output.
+
+### Geographic and raster findings
+
+- The 1,000 km terrain frame contains a positive-elevation land mask approximately 756 km wide by 900 km tall. This is the current generated raster extent, not a replacement for the separately stated 940 km known-world span.
+- The 512×512 base height/material rasters and 1,024×1,024 political raster are present. The 4,096×4,096 height source is divided into 256 streamable tiles. 162 tiles (63.3%) are present; the audit found no missing high-detail tile containing positive-elevation land. The remaining absent tiles are water-only in the current generated mask.
+- The Vell's sampled source and mouth elevations descend from approximately 2,436 m to −20 m. The Sink center is approximately 85 m, below the four sampled rim points (approximately 326–775 m). These are checks of the current raster, not a claim that every river bend, slope, or landform has passed visual inspection.
+- All eight canon region pins are indexed. Six sample their expected political raster class. The Drownlands pin is about 1 km from its nearest expected class pixel; the Ashward pin is about 22.3 km from its nearest expected class pixel. Both are retained as authored point pins. Neither may be moved merely to make a raster test pass.
+- The political raster currently has 1,212 unassigned positive-elevation land pixels. They are reported and clustered by the geography audit rather than silently assigned to a kingdom.
+- The political raster generator uses broad procedural terrain/coordinate masks and ordered precedence rules. It is not a canon-authored boundary survey. The overlay therefore remains an approximate regional-control visualization, not a legal or surveyed border map. The visible legend and layer label now disclose that limitation.
+
+### Canon structure and scale findings
+
+The current map has named settlement anchors, an urban terrain mask, labels, routes, and political-region shading. It does **not** yet contain complete settlement footprints, street networks, building footprints, or canon-scale 3D architecture. A named point is not a city boundary, and a regional raster class is not a building or a kingdom polygon.
+
+The canon location entries already contain useful explicit dimensional constraints, including:
+- Greyhallow: about three miles across within a wall nine miles around; the Vell is about 300 yards wide; four old stone bridges and the iron Engine Bridge; about 24,000 buildings, forty bell towers, and 300 foundry chimneys.
+- Cinderhaven: terraces about two miles wide and two miles from the water to the highest terrace.
+- Saltmere: about two miles along tidal flats, with boat channels and clustered stilt houses.
+- Karrow Deep: a shaft about 300 yards wide and 1,000 yards deep, with thirty-odd rings.
+- Lastlight: about a mile of settlement along the Sink rim, no more than a few hundred yards back from the edge.
+- Vellmouth: about a mile across; the Coldhouse is separately described as a roughly 150-yard square fortress.
+- Frosthold: a ring of turf-and-stone walls about half a mile across, with approximately 400 turf houses.
+- Rimegate: a stone wall about 400 yards long.
+
+These measurements can drive physical dimensions. They do not, by themselves, specify every building's local coordinates, orientation, exact footprint, or height. Those missing placements must be encoded from canon before detailed geometry is treated as exact. Horizontal distances must use the map's kilometre scale. The existing terrain display vertically exaggerates elevation by its documented factor; any structure pass must account for that presentation transform instead of accidentally applying inconsistent scales.
+
+### Renderer audit and fixes
+
+The editable renderer source had fallen behind the compiled bundle. The bundle contained performance protections that a fresh source build could have lost. The source has now been brought forward to include:
+- device-aware low-power rendering and bounded pixel ratio;
+- render suspension while hidden or off-screen;
+- WebGL context-loss recovery;
+- a ResizeObserver fallback;
+- close-zoom-only high-detail terrain and material requests;
+- five-second retry backoff for failed high-detail loads;
+- temporary image URL revocation and rejection of late GPU texture uploads after teardown;
+- queued pause/resume handling while the renderer is still loading;
+- cancellation of the delayed distant-asset load on unmount;
+- reduced political-border shader noise sampling.
+
+The compiled bundle's political layer and legend were also updated to show **Political regions (approx.)** and the uncertainty note. Map-quality tests now inspect both editable source and the checked-in bundle so the main performance protections cannot silently disappear from one side.
+
+A clean regeneration/build from the editable source is still required to certify exact source-to-bundle parity. The current automated tests do not replace that build check.
+
+### Multi-perspective audit still required
+
+The data tests now inspect the complete base terrain and political rasters, all declared high-detail tile coverage, region anchors, routes, and important physical checks. They do not yet constitute a visual camera audit. Before calling the map visually audited, capture and inspect the following views, then record and fix each defect:
+
+1. Planet/globe view: full world placement, projection, poles, coastlines, and map-to-globe transitions.
+2. Whole-world oblique view: all coastlines, islands, mountain spine, Sink, Ashward, and map-frame edges.
+3. North-to-south and east-to-west orthographic sweeps: regional adjacency, river continuity, coast/land seams, and political overlay alignment.
+4. Each of the eight regions: overhead, low oblique, horizon-level, and close terrain views.
+5. Every named settlement: map anchor, approach from each cardinal direction, overhead footprint, street/building scale, and terrain intersection.
+6. Day, night, dawn, dusk, each season, fog/cloud, and weather states: z-fighting, lighting seams, disappearing labels, and atmosphere clipping.
+7. All zoom/LOD transitions and map/globe handoffs: tile seams, popping, texture changes, floating objects, and camera clipping.
+8. Narrow mobile portrait, mobile landscape, low-memory/low-core devices, tablets, and desktop: frame time, memory, load time, input latency, and recovery after backgrounding or context loss.
+
+No visual screenshot grid or representative-device certification has been completed in this pass. Do not report those checks as passed until the images and device measurements have actually been inspected.

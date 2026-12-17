@@ -31,6 +31,8 @@ ok(bundle.includes('uRealm') && bundle.includes('Realm borders'), 'political ras
 
 ok(terrain.size_km === 1000, 'terrain frame declares its 1,000 km width');
 ok(terrain.n === 512 && terrain.sn === 512 && terrain.rn === 1024, 'base height, material, and political raster resolutions are explicit');
+ok(terrain.fullN === 4096 && terrain.tileN === 256 && terrain.tiles === 16 && terrain.tileHave.length === 256, 'high-detail terrain is organized as a 4,096 grid of streamable 256-pixel tiles');
+ok(terrain.masks.length === 12 && terrain.masks.join('|') === 'forest|farm|rock|marsh|sand|volcanic|barrens|tundra|water|glow|ice|urban', 'all twelve terrain material channels are named and stable');
 ok(Math.abs(terrain.sink[2] * 2 * terrain.size_km - 65) / 65 <= 0.10, 'terrain Sink diameter remains within ten percent of canon');
 ok(Array.isArray(terrain.towns) && terrain.towns.length > 0, 'terrain metadata contains named settlement anchors');
 for (const [name, x, y] of terrain.towns) {

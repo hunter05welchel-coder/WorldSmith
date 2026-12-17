@@ -172,8 +172,8 @@
 - **Ilse Harrow** — person/being — This winter's captain at Rimegate, 34, holding the gate with half a garrison — 08 — _also heard as: —_
 - **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
 - **Ione Varga** — person/being — A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember… — 08 — _also heard as: —_
-- **Iven Moss** — person/being — Human path-keeper and timber tallyman at Mossbridge — 08 — _also heard as: —_
 - **The Ironguard** — faction — Royal army — 07 — _also heard as: —_
+- **Iven Moss** — person/being — Human path-keeper and timber tallyman at Mossbridge — 08 — _also heard as: —_
 
 ## K
 - **Karrow Deep** — place — Underground city — 04 — _also heard as: —_

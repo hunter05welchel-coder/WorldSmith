@@ -108,6 +108,37 @@ boundedExitRuntime.leaveMarrow(62, boundedResolver);
 ok(boundedExitRuntime.diagnostics().worldTimeMs === 2 && boundedExitRuntime.diagnostics().pendingProcessCount === 0,
   'map exit drains every due deterministic process before suspending and checkpointing the world');
 
+const ordinaryParity = Runtime.createRuntime(testSeed);
+Runtime.REQUIRED_READINESS.forEach(component => ordinaryParity.markReady(component, Readiness.createTestEvidence(component)));
+ordinaryParity.activate(true, 70);
+ordinaryParity.enterMarrow(70);
+ordinaryParity.schedule({ id: 'parity-parent', type: 'parity-parent', dueAtMs: 1 });
+const parityResolver = (job, context) => job.id === 'parity-parent' ? ({
+  events: [{ type: 'parity-parent-event', worldTimeMs: context.worldTimeMs, actorIds: [], targetIds: [], causeIds: [], payload: {} }],
+  schedule: [{ id: 'parity-child', type: 'parity-child', dueAtMs: 2 }]
+}) : ({
+  updates: [{ id: target.id, changes: { parityResult: 1 } }],
+  events: [{ type: 'parity-child-event', worldTimeMs: context.worldTimeMs, actorIds: [], targetIds: [target.id], causeIds: [], payload: {} }]
+});
+ordinaryParity.advance(72, parityResolver);
+ordinaryParity.leaveMarrow(72);
+
+const skipParityStore = Persistence.createMemorySaveStore();
+const skipParity = Runtime.createRuntime(Object.assign({}, testSeed, { saveStore: skipParityStore }));
+Runtime.REQUIRED_READINESS.forEach(component => skipParity.markReady(component, Readiness.createTestEvidence(component)));
+skipParity.activate(true, 70);
+skipParity.enterMarrow(70);
+skipParity.schedule({ id: 'parity-parent', type: 'parity-parent', dueAtMs: 1 });
+skipParity.leaveMarrow(70);
+skipParity.beginSkip(2);
+const skipParityResult = skipParity.advanceSkipBatch(parityResolver);
+ok(skipParityResult.complete && skipParityResult.worldTimeMs === 2, 'time skip completes the same deterministic process interval');
+const ordinaryParityEvents = ordinaryParity.journal().filter(event => event.type.indexOf('parity-') === 0);
+const skipParityEvents = skipParity.journal().filter(event => event.type.indexOf('parity-') === 0);
+ok(JSON.stringify(ordinaryParityEvents) === JSON.stringify(skipParityEvents) &&
+  ordinaryParity.getEntity(target.id).parityResult === skipParity.getEntity(target.id).parityResult,
+  'ordinary advancement and time skips produce identical causal events and entity state for the same process history');
+
 const atomicRuntime = Runtime.createRuntime(testSeed);
 atomicRuntime.addMindBible({
   entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,

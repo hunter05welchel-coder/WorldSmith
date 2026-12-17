@@ -1,5 +1,6 @@
 const assert = require('assert');
 const Awakening = require('../app/src/main/assets/simulation/awakening.js');
+const EventProjection = require('../app/src/main/assets/simulation/event-projection.js');
 
 const entities = [
   { id: 'mind:creature', type: 'creature' },
@@ -33,6 +34,9 @@ assert.strictEqual(prepared.event.type, Awakening.EVENT_TYPE);
 assert.strictEqual(prepared.transitions.length, 3, 'every seeded mind receives an individual transition');
 assert.deepStrictEqual(prepared.event.targetIds, ['mind:choir', 'mind:creature', 'mind:mortal'], 'transition ordering is stable by mind identity');
 assert.strictEqual(prepared.event.payload.memoryTransitionCount, 3);
+const projected = EventProjection.projectEvent(Object.assign({}, prepared.event, { id: 'awakening-test:1', sequence: 1 }));
+assert.strictEqual(projected.renderability, 'described', 'the opening event carries a private mental-communication scene projection');
+assert.strictEqual(projected.presentation.effects.length, 3, 'each waking mind receives its own presentation target');
 assert.ok(!JSON.stringify(prepared.event).includes('A power greater than you'), 'private message content is not copied into the shared event journal');
 for (const transition of prepared.transitions) {
   const bible = transition.nextBible;

@@ -135,7 +135,7 @@ The map renderer uses a device-aware graphics profile. Low-power devices disable
 
 The full geographic contract is in `simulation/GEOGRAPHIC-REALIZATION.md`. The governing rule is that all map levels are projections of one metric spatial state, not independent illustrations.
 
-The initial geography compiler at `app/src/main/assets/simulation/geography.js` indexes authored region, place, feature, route, political-group, and government records. It preserves explicit region-control statements and existing normalized point pins. It reads the terrain frame and checks the terrain Sink diameter against the canon scale. It does not infer polygons from point pins or faction prose.
+The geography compiler at `app/src/main/assets/simulation/geography.js` indexes authored region, place, feature, route, political-group, and government records. It preserves explicit region-control statements and existing normalized point pins, exempts mobile camps from fixed-pin requirements, and validates that every physical/weather entry declares its canonical spatial form. It reads the terrain frame and checks the terrain Sink diameter against the canon scale. It does not infer polygons from point pins or faction prose.
 
 The Stillness political baseline must preserve these distinctions:
 - Varrow governs the Heartlands, claims Greyroot and the Sink, and claims parts of the Drownland coast.

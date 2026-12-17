@@ -14,7 +14,7 @@ It is not canon. It cannot establish new laws, powers, people, places, or histor
 
 **Architecture and isolated primitives.** A pure JavaScript core now provides tested clock, scheduler, entity registry, event journal, deterministic random, and save-envelope validation primitives. It is not yet wired into the app, does not advance Marrow, and is not an active simulation.
 
-The current app is a world-file reader/editor with GitHub synchronization, a 3D map/globe, and calendar/sky presentation. It does not yet contain a world-state simulation loop, Deed executor, autonomous mind scheduler, causal event journal, or simulation save system.
+The current app is a world-file reader/editor with GitHub synchronization, a 3D map/globe, and calendar/sky presentation. The dormant runtime now includes a deterministic suspended-world skip executor: it resolves every scheduled process due before an exact target in chronological order, accepts causally scheduled follow-on work, stages entity changes, events, scheduler changes, and random state, and commits only after the entire skip validates. A failed resolver leaves the world unchanged. The executor currently has a one-million-process safety ceiling and is an in-memory atomic operation, not yet a resumable, checkpointed batch pipeline. It does not supply missing Currents or make time skips available in the app UI.
 
 A feature is not considered complete merely because its design is documented. Track each capability separately as documented, specified, implemented, tested, and active.
 
@@ -108,6 +108,10 @@ The next implementation step is to connect the isolated save store to a validate
 - Saves only validated snapshots through the two-slot persistence store and revalidates them after loading.
 - This connects the data contracts in isolation. The app still does not create, load, or run a live world snapshot.
 
+
+## Deterministic suspended time skips
+
+**Status: first runtime executor implemented and covered by runtime tests; not exposed in the app and not a complete world-process model.** `runtime.skipTo(targetWorldTimeMs, resolver)` only runs while the world is suspended. It processes scheduled work by due time, records events at their resolved world times, allows a process to schedule later causal work within the same requested interval, and advances the clock to the exact requested target only after validation succeeds. Entity updates, journal events, scheduler changes, and deterministic random state are staged so a rejected process does not partially advance the world. The current implementation is one atomic in-memory operation with a one-million-process safety ceiling. It still needs durable bounded batches, restart-safe skip progress, integration with every physical/ecological/social Current, and a user-facing skip/Chronicle flow. It does not yet make long skips complete or activate Marrow.
 
 ## Unified runtime coordinator
 

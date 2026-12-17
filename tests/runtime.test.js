@@ -80,6 +80,34 @@ ok(parityRuntime.getEntity(target.id).ordinaryTransaction === 2, 'ordinary paren
 ok(parityRuntime.journal().some(event => event.type === 'ordinary-child-resolved' && event.worldTimeMs === 2), 'ordinary child event retains its scheduled world timestamp');
 parityRuntime.leaveMarrow(22);
 
+const boundedRuntime = Runtime.createRuntime(testSeed);
+Runtime.REQUIRED_READINESS.forEach(component => boundedRuntime.markReady(component, Readiness.createTestEvidence(component)));
+boundedRuntime.activate(true, 50);
+boundedRuntime.enterMarrow(50);
+boundedRuntime.schedule({ id: 'bounded-first', type: 'bounded-fixture', dueAtMs: 1 });
+boundedRuntime.schedule({ id: 'bounded-second', type: 'bounded-fixture', dueAtMs: 2 });
+const boundedResolver = job => ({
+  events: [{ type: 'bounded-process', worldTimeMs: job.dueAtMs, actorIds: [], targetIds: [], causeIds: [], payload: { jobId: job.id } }]
+});
+const boundedFirst = boundedRuntime.advance(52, boundedResolver, 1);
+ok(boundedFirst.worldTimeMs === 1 && boundedFirst.targetWorldTimeMs === 2 && boundedFirst.pendingDueCount === 1,
+  'ordinary advancement holds world time at the last committed process when its deterministic batch is bounded');
+const boundedSecond = boundedRuntime.advance(52, boundedResolver, 1);
+ok(boundedSecond.worldTimeMs === 2 && boundedSecond.pendingDueCount === 0,
+  'the next batch reuses retained monotonic time and catches up without losing or duplicating elapsed time');
+boundedRuntime.leaveMarrow(52);
+
+const boundedExitRuntime = Runtime.createRuntime(testSeed);
+Runtime.REQUIRED_READINESS.forEach(component => boundedExitRuntime.markReady(component, Readiness.createTestEvidence(component)));
+boundedExitRuntime.activate(true, 60);
+boundedExitRuntime.enterMarrow(60);
+boundedExitRuntime.schedule({ id: 'exit-first', type: 'exit-fixture', dueAtMs: 1 });
+boundedExitRuntime.schedule({ id: 'exit-second', type: 'exit-fixture', dueAtMs: 2 });
+boundedExitRuntime.advance(62, boundedResolver, 1);
+boundedExitRuntime.leaveMarrow(62, boundedResolver);
+ok(boundedExitRuntime.diagnostics().worldTimeMs === 2 && boundedExitRuntime.diagnostics().pendingProcessCount === 0,
+  'map exit drains every due deterministic process before suspending and checkpointing the world');
+
 const atomicRuntime = Runtime.createRuntime(testSeed);
 atomicRuntime.addMindBible({
   entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,
@@ -302,7 +330,7 @@ assert.throws(() => runtime.advance(110, (job, context) => { context.random(); t
 ok(runtime.diagnostics().worldTimeMs === clockBeforeRejected, 'failed resolver does not advance the world clock');
 ok(runtime.diagnostics().randomState === randomStateBeforeRejected, 'failed resolver does not consume deterministic random state');
 ok(runtime.getEntity(target.id).id === target.id, 'rejected transaction cannot alter entity identity');
-const paused = runtime.leaveMarrow(110);
+const paused = runtime.leaveMarrow(110, () => ({ updates: [], events: [] }));
 ok(paused.lifecycle === 'paused' && !paused.insideMarrow && paused.worldTimeMs === 10, 'leaving the living map freezes elapsed world time');
 ok(runtime.snapshot().spatialState.worldTimeMs === 10, 'durable spatial state tracks elapsed time even when no geometry event occurs');
 ok(paused.checkpoint && paused.checkpoint.generation === 2, 'leaving Marrow commits a verified durable checkpoint');

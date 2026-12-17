@@ -1,0 +1,288 @@
+/* Unified Marrow runtime coordinator.
+   All state-changing systems pass through this boundary.
+   The app may load this module while Marrow remains in Stillness. */
+(function (root) {
+  'use strict';
+
+  const Core = typeof module !== 'undefined' && module.exports ? require('./core.js') : root.WorldSimulationCore;
+  const Minds = typeof module !== 'undefined' && module.exports ? require('./minds.js') : root.WorldSimulationMinds;
+  const Decisions = typeof module !== 'undefined' && module.exports ? require('./decisions.js') : root.WorldSimulationDecisions;
+  const Observer = typeof module !== 'undefined' && module.exports ? require('./observer.js') : root.WorldSimulationObserver;
+  const Snapshots = typeof module !== 'undefined' && module.exports ? require('./snapshot.js') : root.WorldSimulationSnapshots;
+
+  const REQUIRED = [
+    'worldRules', 'deedResolvers', 'ecology', 'population', 'minds',
+    'observer', 'persistence', 'mapProjection', 'eventRenderer',
+    'cinematicScenes', 'sharedStateIntegration', 'endToEndVerification'
+  ];
+
+  function clone(value) { return value == null ? value : JSON.parse(JSON.stringify(value)); }
+  function id(value, label) {
+    if (typeof value !== 'string' || !value.trim()) throw new Error((label || 'id') + ' must be a non-empty string');
+    return value;
+  }
+  function record(value, label) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error((label || 'record') + ' must be an object');
+    return value;
+  }
+  function integer(value, label) {
+    if (!Number.isSafeInteger(value) || value < 0) throw new Error((label || 'value') + ' must be a non-negative safe integer');
+    return value;
+  }
+  function makeJournal(worldId, events) {
+    const journal = Core.createEventJournal(worldId);
+    (events || []).forEach((event, index) => {
+      const created = journal.append(event);
+      if (event.id && event.id !== created.id) throw new Error('journal identity mismatch at event ' + index);
+      if (event.sequence != null && event.sequence !== created.sequence) throw new Error('journal sequence mismatch at event ' + index);
+    });
+    return journal;
+  }
+  function makeScheduler(processes) {
+    const scheduler = Core.createScheduler();
+    (processes || []).slice().sort((a, b) => (a.sequence || 0) - (b.sequence || 0)).forEach(job => scheduler.schedule(job));
+    return scheduler;
+  }
+  function validateEvent(event, worldTimeMs, registry) {
+    record(event, 'event');
+    id(event.type, 'event type');
+    if (event.worldTimeMs !== worldTimeMs) throw new Error('transaction event must use the committed world time');
+    ['actorIds', 'targetIds', 'causeIds'].forEach(key => {
+      const values = event[key] == null ? [] : event[key];
+      if (!Array.isArray(values)) throw new Error(key + ' must be an array');
+      values.forEach(entityId => {
+        id(entityId, key + ' entity id');
+        if (entityId !== Observer.OBSERVER_ID && !registry.get(entityId)) throw new Error('event references unknown entity: ' + entityId);
+      });
+    });
+    if (event.location != null && typeof event.location !== 'object') throw new Error('event location must be structured');
+    if (event.payload != null) record(event.payload, 'event payload');
+  }
+
+  function createRuntime(initialSnapshot, options) {
+    if (!Core || !Minds || !Decisions || !Observer || !Snapshots) throw new Error('all simulation modules must be loaded before creating the runtime');
+    const input = clone(record(initialSnapshot, 'initial snapshot'));
+    const valid = Snapshots.validateSnapshot(input);
+    if (!valid.ok) throw new Error('invalid initial snapshot: ' + valid.errors.join('; '));
+    if (input.activationState !== 'stillness' && input.activationState !== 'paused') throw new Error('runtime must be created from Stillness or a paused snapshot');
+    const config = options || {};
+    const worldId = id(input.worldId, 'world id');
+    const clock = Core.createWorldClock(input.worldElapsedMs, input.worldFractionalMs);
+    const registry = Core.createEntityRegistry(input.entities || []);
+    const scheduler = makeScheduler(input.processes || []);
+    const journal = makeJournal(worldId, input.journal || []);
+    const random = Core.createDeterministicRandom(input.randomState);
+    const relationships = clone(input.relationships || []);
+    const minds = new Map();
+    (input.mindBibles || []).forEach(bible => {
+      const validBible = Minds.createMindBible(bible);
+      if (!registry.get(validBible.entityId)) throw new Error('Mind Bible has no entity: ' + validBible.entityId);
+      if (minds.has(validBible.entityId)) throw new Error('duplicate Mind Bible: ' + validBible.entityId);
+      minds.set(validBible.entityId, validBible);
+    });
+    const readiness = Object.create(null);
+    REQUIRED.forEach(key => { readiness[key] = null; });
+    let lifecycle = input.activationState === 'paused' ? 'paused' : 'stillness';
+    let lastMonotonicMs = null;
+    let transactionSequence = 1;
+    const saveStore = config.saveStore || null;
+
+    function assertActive() { if (lifecycle !== 'active') throw new Error('the integrated Marrow world is not active'); }
+    function buildSnapshot() {
+      const frozenClock = clock.snapshot();
+      const snapshot = Snapshots.createSnapshot({
+        worldId,
+        canonRevision: input.canonRevision,
+        engineVersion: input.engineVersion,
+        clock: frozenClock,
+        randomState: random.snapshot(),
+        lastEventSequence: journal.lastSequence(),
+        entities: registry.snapshot(),
+        relationships,
+        processes: scheduler.pending(),
+        journal: journal.list(),
+        mindBibles: Array.from(minds.values()).map(clone)
+      });
+      snapshot.activationState = 'paused';
+      return snapshot;
+    }
+    function stagedRegistry() { return Core.createEntityRegistry(registry.snapshot()); }
+
+    return {
+      worldId,
+      lifecycle() { return lifecycle; },
+      readiness() {
+        const missing = REQUIRED.filter(key => !readiness[key]);
+        return { ready: missing.length === 0, missing, evidence: clone(readiness) };
+      },
+      markReady(component, evidence) {
+        if (lifecycle !== 'stillness') throw new Error('readiness evidence can only change in Stillness');
+        if (!REQUIRED.includes(component)) throw new Error('unknown readiness component: ' + component);
+        if (typeof evidence !== 'string' || evidence.trim().length < 8) throw new Error('readiness requires a meaningful evidence reference');
+        readiness[component] = evidence.trim();
+        return this.readiness();
+      },
+      clearReadiness(component) {
+        if (lifecycle !== 'stillness') throw new Error('readiness evidence can only change in Stillness');
+        if (!REQUIRED.includes(component)) throw new Error('unknown readiness component: ' + component);
+        readiness[component] = null;
+        return this.readiness();
+      },
+      activate(approval, monotonicMs) {
+        if (lifecycle !== 'stillness') throw new Error('only a world in Stillness can be activated');
+        if (approval !== true) throw new Error('explicit activation approval is required');
+        const status = this.readiness();
+        if (!status.ready) throw new Error('activation gate is closed: ' + status.missing.join(', '));
+        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs)) throw new Error('activation requires a finite monotonic timestamp');
+        clock.resume(monotonicMs);
+        lastMonotonicMs = monotonicMs;
+        lifecycle = 'active';
+        return { lifecycle, worldTimeMs: clock.elapsedMs() };
+      },
+      pause(monotonicMs) {
+        assertActive();
+        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs)) throw new Error('pause requires a finite monotonic timestamp');
+        clock.suspend(monotonicMs);
+        lastMonotonicMs = null;
+        lifecycle = 'paused';
+        return { lifecycle, worldTimeMs: clock.elapsedMs() };
+      },
+      resume(monotonicMs) {
+        if (lifecycle !== 'paused') throw new Error('only a paused world can resume');
+        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs)) throw new Error('resume requires a finite monotonic timestamp');
+        clock.resume(monotonicMs);
+        lastMonotonicMs = monotonicMs;
+        lifecycle = 'active';
+        return { lifecycle, worldTimeMs: clock.elapsedMs() };
+      },
+      schedule(job) {
+        assertActive();
+        if (job.dueAtMs < clock.elapsedMs()) throw new Error('new process cannot be scheduled in the past');
+        return scheduler.schedule(job);
+      },
+      advance(monotonicMs, resolver, limit) {
+        assertActive();
+        if (typeof resolver !== 'function') throw new Error('a deterministic process resolver is required');
+        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < lastMonotonicMs) throw new Error('monotonic time is invalid or moved backwards');
+        const elapsed = clock.elapsedMs() + (monotonicMs - lastMonotonicMs);
+        const targetTime = integer(Math.floor(elapsed), 'target world time');
+        const due = scheduler.pending().filter(job => job.dueAtMs <= targetTime).slice(0, limit == null ? 1000 : integer(limit, 'process limit'));
+        const staged = stagedRegistry();
+        const stagedJournal = makeJournal(worldId, journal.list());
+        const transactions = [];
+        due.forEach(job => {
+          const transaction = record(resolver(clone(job), {
+            worldTimeMs: targetTime,
+            entity: entityId => staged.get(entityId),
+            entities: () => staged.list(),
+            random: () => random.next()
+          }), 'process transaction');
+          const updates = transaction.updates == null ? [] : transaction.updates;
+          const events = transaction.events == null ? [] : transaction.events;
+          if (!Array.isArray(updates) || !Array.isArray(events)) throw new Error('process transaction updates and events must be arrays');
+          updates.forEach(update => {
+            record(update, 'entity update');
+            const entityId = id(update.id, 'updated entity id');
+            const current = staged.get(entityId);
+            if (!current) throw new Error('cannot update unknown entity: ' + entityId);
+            const changes = record(update.changes, 'entity changes');
+            if (Object.prototype.hasOwnProperty.call(changes, 'id') || Object.prototype.hasOwnProperty.call(changes, 'type')) throw new Error('entity identity and type are immutable');
+            staged.update(entityId, changes);
+          });
+          events.forEach(event => {
+            validateEvent(event, targetTime, staged);
+            stagedJournal.append(event);
+          });
+          transactions.push({ jobId: job.id, updates, events });
+        });
+        const newTime = clock.advanceTo(monotonicMs);
+        due.forEach(job => scheduler.cancel(job.id));
+        transactions.forEach(transaction => {
+          transaction.updates.forEach(update => registry.update(update.id, update.changes));
+          transaction.events.forEach(event => journal.append(event));
+        });
+        lastMonotonicMs = monotonicMs;
+        return { worldTimeMs: newTime, processed: due.map(job => job.id), events: transactions.reduce((all, item) => all.concat(item.events), []).map(clone), transactionCount: transactions.length };
+      },
+      addMindBible(inputBible) {
+        if (lifecycle === 'active') throw new Error('Mind Bible creation must be part of a validated world transaction');
+        const bible = Minds.createMindBible(inputBible);
+        if (!registry.get(bible.entityId)) throw new Error('Mind Bible has no matching entity');
+        if (minds.has(bible.entityId)) throw new Error('Mind Bible already exists');
+        minds.set(bible.entityId, bible);
+        return clone(bible);
+      },
+      mindContext(entityId, situation) {
+        const bible = minds.get(id(entityId, 'entity id'));
+        if (!bible) throw new Error('entity has no Mind Bible');
+        return Minds.buildContext(bible, situation);
+      },
+      validateDecision(entityId, situation, proposal) {
+        return Decisions.validateProposal(this.mindContext(entityId, situation), proposal);
+      },
+      inspect(entityId) {
+        return Observer.inspect(registry, journal, entityId);
+      },
+      plantThought(targetId, thought, causeIds) {
+        assertActive();
+        const result = Observer.plantThought(registry, journal, {
+          targetId,
+          thought,
+          causeIds: causeIds || [],
+          worldTimeMs: clock.elapsedMs()
+        });
+        const bible = minds.get(targetId);
+        if (bible) {
+          const memory = {
+            id: 'observer-thought:' + result.event.id,
+            eventId: result.event.id,
+            content: thought,
+            source: 'observer-intervention',
+            worldTimeMs: clock.elapsedMs()
+          };
+          minds.set(targetId, Minds.addMemory(bible, memory));
+        }
+        return result;
+      },
+      getEntity(entityId) { return registry.get(entityId); },
+      listEntities() { return registry.list(); },
+      journal() { return journal.list(); },
+      presentationFrame() {
+        return {
+          worldId,
+          lifecycle,
+          worldTimeMs: clock.elapsedMs(),
+          entities: registry.list(),
+          events: journal.list(),
+          relationships: clone(relationships)
+        };
+      },
+      snapshot() {
+        if (lifecycle === 'active') throw new Error('pause the integrated world before taking a snapshot');
+        return buildSnapshot();
+      },
+      save() {
+        if (!saveStore) throw new Error('no durable save store was supplied');
+        if (lifecycle === 'active') throw new Error('pause the integrated world before saving');
+        const snapshot = buildSnapshot();
+        return Snapshots.saveSnapshot(saveStore, snapshot);
+      },
+      diagnostics() {
+        return {
+          lifecycle,
+          worldTimeMs: clock.elapsedMs(),
+          entityCount: registry.list().length,
+          relationshipCount: relationships.length,
+          pendingProcessCount: scheduler.pending().length,
+          eventCount: journal.list().length,
+          mindCount: minds.size,
+          activation: this.readiness()
+        };
+      }
+    };
+  }
+
+  const API = { REQUIRED_READINESS: REQUIRED.slice(), createRuntime };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  else root.WorldSimulationRuntime = API;
+})(typeof window !== 'undefined' ? window : this);

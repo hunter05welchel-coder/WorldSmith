@@ -104,6 +104,21 @@ The next implementation step is to connect the isolated save store to a validate
 - Saves only validated snapshots through the two-slot persistence store and revalidates them after loading.
 - This connects the data contracts in isolation. The app still does not create, load, or run a live world snapshot.
 
+
+## Unified runtime coordinator
+
+**Status: lifecycle, readiness gate, Observer, mind, decision, scheduler, and save coordination implemented and tested; not activated.**
+
+- Runtime coordinator: `app/src/main/assets/simulation/runtime.js`
+- Tests: `tests/runtime.test.js`, included in the simulation test runner.
+- It hydrates the canonical Stillness snapshot into one entity registry, world clock, scheduler, event journal, deterministic random stream, relationships, and Mind Bible collection.
+- The integrated activation gate requires explicit evidence for world rules, Deeds, ecology, population, minds, Observer, persistence, map projection, visual event rendering, cinematic scenes, shared-state integration, and end-to-end verification. Activation also requires an explicit approval argument.
+- Once active, the coordinator owns foreground clock lifecycle, scheduled-process resolution, validated entity updates and journal events, Observer inspection/intervention, mind context, decision validation, and frozen snapshot persistence.
+- The visual layer receives presentation frames from the same authoritative registry and journal. It cannot mutate state through presentation reads.
+- The app loads the coordinator but does not instantiate or activate it. The existing map remains a Stillness atlas. No readiness flags are asserted and the world clock remains stopped.
+
+The coordinator is a boundary and integration layer, not a claim that the world systems named by its readiness gate already exist. The gate intentionally remains closed until those systems are implemented and end-to-end verified.
+
 ## Authoritative world state and presentation
 
 **Status: approved architecture; not yet implemented as an active runtime.**

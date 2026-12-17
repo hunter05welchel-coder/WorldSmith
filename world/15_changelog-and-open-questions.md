@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | app, simulation, tests, 15 | Added the unified runtime coordinator. It owns lifecycle, clock, scheduler, staged event transactions, entity registry, Observer, mind context, decision validation, snapshot persistence, and the shared presentation read model. Activation requires evidence for every simulation and visual subsystem plus explicit approval; the app loads the module but does not instantiate or activate it. |
+
 | 2026-12-16 | .github/workflows/pages.yml, 15 | Made GitHub Pages artifact names unique per workflow run and attempt so rerunning a failed deployment cannot leave duplicate `github-pages` artifacts for the deploy action to select ambiguously. |
 
 | 2026-12-16 | app, simulation, tests, 15 | Added a pre-start focus view for every indexed canon entity, reachable from its record or map pin. The view exposes source facts and linked identities only; live mind inspection and thought planting remain locked in Stillness. Made the initial Stillness snapshot deeply immutable. |

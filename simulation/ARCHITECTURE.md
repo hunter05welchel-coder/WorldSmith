@@ -708,6 +708,39 @@ Before this architecture is called active, tests must prove:
 
 **Pre-start Observer focus — source-only UI implemented.** Canon entries can be focused from their record or map pin using the shared stable ID. The view exposes authored facts and linked source entries only. It must not be mistaken for live mind inspection or a running world; thought planting and live internal-state access remain locked until the integrated activation gate opens.
 
+
+## 25. Unified runtime coordinator
+
+The runtime coordinator is the single owner of the live world lifecycle. It hydrates the frozen canon snapshot into the entity registry and owns the clock, scheduler, journal, deterministic random stream, relationships, and Mind Bibles. Observer and AI decision modules are exposed through this coordinator rather than operating as independent authorities.
+
+### Activation readiness
+
+The coordinator begins in Stillness. No subsystem is considered ready merely because its module exists or its unit tests pass. Each readiness declaration requires a named evidence record. The gate requires all of the following:
+
+- Canonical world rules and validated Deed resolvers.
+- Ecological and population simulation.
+- Persistent Mind Bibles and bounded decision execution.
+- Observer inspection and intervention.
+- Durable persistence and recovery.
+- Map projection from authoritative entity state.
+- Live event rendering and cinematic scene reconstruction.
+- Shared-state integration between simulation and visual systems.
+- End-to-end tests proving that committed events appear visually and presentation cannot mutate outcomes.
+
+The coordinator refuses activation if any evidence is missing. It also requires an explicit approval input. The app currently loads the coordinator but does not instantiate it, mark any readiness item complete, or invoke activation.
+
+### Event transaction boundary
+
+A scheduled update is resolved against a staged copy of the registry and a staged journal. All requested entity changes and event records are validated before the world clock, scheduler, or authoritative registry is committed. A resolver cannot update identity or entity type. Each event must be stamped at the proposed world time, reference existing entities, and preserve causal links. Invalid output leaves the authoritative state and pending jobs unchanged.
+
+### Observer and minds
+
+Observer inspection is read-only and can resolve any registered entity ID regardless of map position. Thought planting is only accepted in an active world, is recorded as an objective event with Observer provenance, and becomes a persistent memory input when the target has a Mind Bible. It does not force an action. Mind context is assembled through the allowlisted mind module, and model proposals pass the strict decision validator before any action resolver receives them.
+
+### Save and presentation
+
+Snapshots are only produced while the clock is suspended. They include the registry, relationships, pending processes, event history, deterministic random state, and Mind Bibles. Presentation frames are read-only projections from the same registry and journal. The coordinator does not claim that a visual renderer or the world systems are complete; the readiness gate remains closed until they are.
+
 ## 24. One world, one activation
 
 The world and its visual representation must be delivered as a single integrated release. Development may proceed in parallel across simulation and rendering, but neither may be activated as Marrow independently. Every authoritative event must have a visible representation appropriate to its scale, and every visible representation must derive from committed world state. The first live start is a deliberate one-time transition out of the Stillness, gated on integrated simulation, visual completeness, persistence/recovery, Observer access, and end-to-end causal presentation tests. No hidden background simulation, no premature clock, and no map-only launch as the living world.

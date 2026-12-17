@@ -1,0 +1,82 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const World = require('../app/src/main/assets/world.js');
+const CanonIndex = require('../app/src/main/assets/simulation/canon-index.js');
+const Seed = require('../app/src/main/assets/simulation/stillness-seed.js');
+const Runtime = require('../app/src/main/assets/simulation/runtime.js');
+const Core = require('../app/src/main/assets/simulation/core.js');
+const Persistence = require('../app/src/main/assets/simulation/persistence.js');
+let checks = 0;
+function ok(value, message) { assert.ok(value, message); checks++; }
+
+const docs = fs.readdirSync(path.join(__dirname, '..', 'world'))
+  .filter(name => /^\d\d_.*\.md$/.test(name)).sort()
+  .map(name => World.parse('world/' + name, fs.readFileSync(path.join(__dirname, '..', 'world', name), 'utf8')));
+const index = CanonIndex.build(docs, World);
+const seed = Seed.createStillnessSnapshot(index, { worldId: 'runtime-test', engineVersion: '0.1.0' });
+const files = {};
+const store = Persistence.createSaveStore({
+  readFile: name => files[name] || '',
+  writeFile: (name, value) => { files[name] = value; return true; }
+}, { prefix: 'runtime-test' });
+const runtime = Runtime.createRuntime(seed, { saveStore: store });
+ok(runtime.lifecycle() === 'stillness', 'runtime hydrates without starting the world');
+ok(runtime.diagnostics().worldTimeMs === 0, 'world clock remains at zero in Stillness');
+ok(runtime.diagnostics().entityCount === seed.entities.length, 'canonical source entities hydrate into one registry');
+ok(runtime.readiness().missing.length === Runtime.REQUIRED_READINESS.length, 'no subsystem is assumed ready by existing module presence');
+assert.throws(() => runtime.activate(true, 0), /gate is closed/); checks++;
+assert.throws(() => runtime.activate(false, 0), /approval/); checks++;
+assert.throws(() => runtime.plantThought(seed.entities[0].id, 'A thought'), /not active/); checks++;
+const target = seed.entities.find(e => e.id === index.idFor('08', 'Mara Venn'));
+ok(runtime.inspect(target.id).readOnly, 'Observer can inspect any hydrated identity without advancing time');
+ok(runtime.inspect(target.id).access === 'observer-only', 'inspection is explicitly Observer-only');
+const bible = runtime.addMindBible({
+  entityId: target.id, cognitionMode: 'mortal', sourceRevision: index.revision,
+  identity: { name: target.name, people: 'Human' },
+  nature: { mortal: true }, perception: { range: 'ordinary senses' },
+  personality: { temperament: 'practical' }, drives: { primary: 'keep household safe' },
+  capabilities: { actions: [] }, voice: { language: 'Varric' },
+  relationships: [], memories: [], knowledge: [], activeIntentions: [], conditions: {}
+});
+ok(bible.entityId === target.id, 'Mind Bible attaches to a stable entity identity before activation');
+ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.identity.name === target.name, 'mind context is built through the allowlisted mind module');
+const denied = runtime.validateDecision(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }, { intention: 'leave', action: { id: 'invented' } });
+ok(!denied.ok, 'AI decision proposals are rejected unless the action is eligible');
+assert.throws(() => runtime.markReady('mapProjection', 'looks fine'), /meaningful evidence/); checks++;
+Runtime.REQUIRED_READINESS.forEach(component => runtime.markReady(component, 'verified-test-evidence:' + component));
+ok(runtime.readiness().ready, 'activation requires evidence for every simulation and visual subsystem');
+assert.throws(() => runtime.activate(true, -1), /finite monotonic/); checks++;
+const started = runtime.activate(true, 100);
+ok(started.lifecycle === 'active' && started.worldTimeMs === 0, 'one explicit approval starts the integrated lifecycle');
+assert.throws(() => runtime.snapshot(), /pause/); checks++;
+assert.throws(() => runtime.addMindBible({}), /must be part of a validated/); checks++;
+const planted = runtime.plantThought(target.id, 'Check the north storehouse before the thaw.');
+ok(planted.event.type === 'observer-thought-planted', 'Observer thought planting creates a world event');
+ok(runtime.inspect(target.id).history.some(event => event.id === planted.event.id), 'Observer history links the planted thought to its target');
+ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.memories.some(memory => memory.eventId === planted.event.id), 'planted thought becomes persistent memory input without forcing an action');
+const scheduled = runtime.schedule({ id: 'test-process', type: 'test-resolver', dueAtMs: 5, payload: { entityId: target.id } });
+ok(scheduled.id === 'test-process', 'active runtime accepts a future scheduled process');
+const advanced = runtime.advance(105, job => ({
+  updates: [{ id: target.id, changes: { testCounter: 1 } }],
+  events: [{ type: 'test-process-completed', worldTimeMs: 5, actorIds: [target.id], targetIds: [], causeIds: [], payload: { jobId: job.id } }]
+}));
+ok(advanced.worldTimeMs === 5 && advanced.processed[0] === 'test-process', 'scheduler processes due work against the committed world time');
+ok(runtime.getEntity(target.id).testCounter === 1, 'validated process transaction updates authoritative entity state');
+ok(runtime.journal().some(event => event.type === 'test-process-completed'), 'process outcome is committed to the event journal');
+assert.throws(() => runtime.advance(110, () => ({ updates: [{ id: target.id, changes: { id: 'changed' } }], events: [] })), /identity and type are immutable/); checks++;
+ok(runtime.getEntity(target.id).id === target.id, 'rejected transaction cannot alter entity identity');
+const paused = runtime.pause(110);
+ok(paused.lifecycle === 'paused' && paused.worldTimeMs === 10, 'foreground pause freezes elapsed world time');
+const snapshot = runtime.snapshot();
+ok(snapshot.activationState === 'paused' && snapshot.worldElapsedMs === 10, 'paused runtime creates a frozen save snapshot');
+ok(snapshot.journal.length === 2 && snapshot.mindBibles.length === 1, 'snapshot preserves causal events and the target Mind Bible');
+const saved = runtime.save();
+ok(saved.generation === 1, 'runtime saves through the verified two-slot store');
+const restored = Runtime.createRuntime(snapshot, { saveStore: store });
+ok(restored.lifecycle() === 'paused' && restored.diagnostics().worldTimeMs === 10, 'paused snapshot restores without auto-resuming');
+ok(restored.journal().length === 2 && restored.getEntity(target.id).testCounter === 1, 'restored runtime preserves committed state and history');
+const failedRuntime = Runtime.createRuntime(seed);
+failedRuntime.markReady('worldRules', 'valid evidence');
+assert.throws(() => failedRuntime.activate(true, 0), /gate is closed/); checks++;
+console.log('unified runtime: ' + checks + ' checks passed');

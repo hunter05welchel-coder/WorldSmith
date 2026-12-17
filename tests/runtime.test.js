@@ -173,6 +173,9 @@ ok(approved.lifecycle === 'paused' && !approved.insideMarrow && approved.worldTi
 assert.throws(() => runtime.schedule({ id: 'outside-map', type: 'test-resolver', dueAtMs: 1 }), /not active/); checks++;
 const entered = runtime.enterMarrow(100);
 ok(entered.lifecycle === 'active' && entered.insideMarrow && runtime.insideMarrow(), 'entering the living map starts the integrated world clock');
+const openingEvents = runtime.journal().filter(event => event.type === 'stillness-curse-dissolved');
+ok(openingEvents.length === 1 && openingEvents[0].worldTimeMs === 0, 'the first-waking event commits exactly once before the world clock advances');
+ok(openingEvents[0].targetIds.length === runtime.diagnostics().mindCount, 'every seeded waking mind is included in the opening event');
 assert.throws(() => runtime.snapshot(), /pause/); checks++;
 assert.throws(() => runtime.addMindBible({}), /only be created in Stillness/); checks++;
 const planted = runtime.plantThought(target.id, 'Check the north storehouse before the thaw.');
@@ -204,6 +207,7 @@ ok(paused.lifecycle === 'paused' && !paused.insideMarrow && paused.worldTimeMs =
 ok(runtime.snapshot().spatialState.worldTimeMs === 10, 'durable spatial state tracks elapsed time even when no geometry event occurs');
 ok(paused.checkpoint && paused.checkpoint.generation === 2, 'leaving Marrow commits a verified durable checkpoint');
 const snapshot = runtime.snapshot();
+ok(snapshot.mindBibles.every(item => item.memories.some(memory => memory.id === 'stillness-awakening:' + item.entityId) && item.knowledge.length === 0), 'every waking mind retains only its new opening message and no pre-awakening acquired knowledge');
 ok(snapshot.activationState === 'paused' && snapshot.worldElapsedMs === 10, 'paused runtime creates a frozen save snapshot');
 ok(Runtime.REQUIRED_READINESS.every(component => snapshot.activationEvidence[component]), 'paused save preserves the evidence that opened the integrated gate');
 ok(snapshot.journal.length === 3 && snapshot.mindBibles.length === seed.mindBibles.length + 1, 'snapshot preserves causal events and every canon-seeded Mind Bible');
@@ -218,6 +222,7 @@ ok(restored.readiness().ready, 'restored runtime retains the original integrated
 ok(restored.journal().length === 2 && restored.getEntity(target.id).testCounter === 1, 'restored runtime preserves committed state and history');
 restored.enterMarrow(100000);
 ok(restored.lifecycle() === 'active' && restored.insideMarrow(), 'restored world resumes only on explicit map entry after recovering complete activation evidence');
+ok(restored.journal().filter(event => event.type === 'stillness-curse-dissolved').length === 1, 'restoring and re-entering never repeats the first-waking message or memory wipe');
 const afterReentry = restored.advance(100010, () => ({ updates: [], events: [] }));
 ok(afterReentry.worldTimeMs === 20, 'time spent outside Marrow is excluded when the map is reopened');
 restored.schedule({ id: 'skip-parent', type: 'seasonal-parent', dueAtMs: 30 });

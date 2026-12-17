@@ -7,7 +7,6 @@ const Seed = require('../app/src/main/assets/simulation/stillness-seed.js');
 const Runtime = require('../app/src/main/assets/simulation/runtime.js');
 const Readiness = require('../app/src/main/assets/simulation/readiness-evidence.js');
 const ProcessResolvers = require('../app/src/main/assets/simulation/process-resolvers.js');
-const Awakening = require('../app/src/main/assets/simulation/awakening.js');
 const Core = require('../app/src/main/assets/simulation/core.js');
 const Persistence = require('../app/src/main/assets/simulation/persistence.js');
 let checks = 0;
@@ -91,12 +90,10 @@ atomicRuntime.addMindBible({
 Runtime.REQUIRED_READINESS.forEach(component => atomicRuntime.markReady(component, Readiness.createTestEvidence(component)));
 atomicRuntime.activate(true, 30);
 atomicRuntime.enterMarrow(30);
+atomicRuntime.leaveMarrow(30);
 const atomicSeedSnapshot = atomicRuntime.snapshot();
-const atomicOpening = Awakening.prepare({
-  worldId: 'runtime-test', worldTimeMs: 0, nextEventSequence: 1,
-  entities: testSeed.entities, mindBibles: atomicSeedSnapshot.mindBibles
-});
-const atomicBible = atomicOpening.transitions.find(item => item.entityId === fixtureId).nextBible;
+const atomicBible = atomicSeedSnapshot.mindBibles.find(item => item.entityId === fixtureId);
+atomicRuntime.enterMarrow(31);
 const nextAtomicBible = Object.assign({}, atomicBible, {
   nature: Object.assign({}, atomicBible.nature, { disposition: 'careful' }),
   revision: atomicBible.revision + 1,
@@ -106,14 +103,14 @@ const nextAtomicBible = Object.assign({}, atomicBible, {
   }])
 });
 atomicRuntime.schedule({ id: 'atomic-mind-event', type: 'atomic-fixture', dueAtMs: 1 });
-atomicRuntime.advance(31, () => ({
+atomicRuntime.advance(32, () => ({
   updates: [],
   events: [{ type: 'atomic-mind-event', worldTimeMs: 1, actorIds: [], targetIds: [fixtureId], causeIds: [], payload: {} }],
   mindUpdates: [{ entityId: fixtureId, bible: nextAtomicBible }]
 }));
 atomicRuntime.schedule({ id: 'atomic-invalid-memory', type: 'atomic-fixture', dueAtMs: 2 });
 const beforeAtomicFailure = atomicRuntime.diagnostics();
-assert.throws(() => atomicRuntime.advance(32, () => ({
+assert.throws(() => atomicRuntime.advance(33, () => ({
   updates: [{ id: target.id, changes: { shouldNotCommit: true } }],
   events: [{ type: 'atomic-invalid-memory', worldTimeMs: 2, actorIds: [], targetIds: [], causeIds: [], payload: {} }],
   mindUpdates: [{ entityId: fixtureId, bible: Object.assign({}, nextAtomicBible, {
@@ -126,7 +123,7 @@ assert.throws(() => atomicRuntime.advance(32, () => ({
 })), /outside the staged transaction history/); checks++;
 ok(atomicRuntime.diagnostics().worldTimeMs === beforeAtomicFailure.worldTimeMs, 'invalid mind memory rolls back the entire world transaction and clock');
 ok(!atomicRuntime.getEntity(target.id).shouldNotCommit, 'invalid mind memory cannot leak staged entity updates');
-atomicRuntime.leaveMarrow(31);
+atomicRuntime.leaveMarrow(32);
 const atomicSnapshot = atomicRuntime.snapshot();
 const committedAtomicBible = atomicSnapshot.mindBibles.find(item => item.entityId === fixtureId);
 ok(committedAtomicBible.revision === 3 && committedAtomicBible.memories.some(memory => memory.id === 'atomic-memory'), 'mind memory and its causal event commit together');

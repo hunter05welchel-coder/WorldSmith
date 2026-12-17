@@ -269,6 +269,10 @@
 
         const startTimeMs = clock.elapsedMs();
         const targetWorldTimeMs = pendingSkip.targetWorldTimeMs;
+        const batchTargetWorldTimeMs = arguments.length > 2 && arguments[2] != null
+          ? Math.min(targetWorldTimeMs, integer(arguments[2], 'skip batch target'))
+          : targetWorldTimeMs;
+        if (batchTargetWorldTimeMs < startTimeMs) throw new Error('skip batch target cannot move world time backwards');
         const staged = stagedRegistry();
         const stagedJournal = makeJournal(worldId, journal.list());
         const stagedRandom = Core.createDeterministicRandom(random.snapshot());
@@ -330,7 +334,8 @@
         }
 
         const dueRemaining = stagedScheduler.pending().some(job => job.dueAtMs <= targetWorldTimeMs);
-        const newWorldTimeMs = dueRemaining ? lastProcessTimeMs : targetWorldTimeMs;
+        const blockedInsideBatch = stagedScheduler.pending().some(job => job.dueAtMs <= batchTargetWorldTimeMs);
+        const newWorldTimeMs = blockedInsideBatch ? lastProcessTimeMs : batchTargetWorldTimeMs;
         const nextPendingSkip = dueRemaining ? Object.assign({}, pendingSkip, {
           processedCount: pendingSkip.processedCount + processed.length,
           batchCount: pendingSkip.batchCount + 1
@@ -372,6 +377,8 @@
         return {
           worldTimeMs: clock.elapsedMs(),
           targetWorldTimeMs,
+          batchTargetWorldTimeMs,
+          progress: targetWorldTimeMs === pendingSkip.startedAtMs ? 1 : Math.max(0, Math.min(1, (clock.elapsedMs() - pendingSkip.startedAtMs) / (targetWorldTimeMs - pendingSkip.startedAtMs))),
           complete: !dueRemaining,
           pendingSkip: clone(pendingSkip),
           processed,

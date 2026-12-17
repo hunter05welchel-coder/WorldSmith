@@ -209,7 +209,8 @@ export function mount(el, opts) {
     mode() { return api ? api.mode() : 'map'; },
     view() { return api ? api.view() : opts.view; },
     renderOnce(t) { if (api) api.renderOnce(t); },
-    pause() { if (api) api.pause(); },
+    pause() { if (api) api.pause(); else queued.push(() => api.pause()); },
+    resume() { if (api) api.resume(); else queued.push(() => api.resume()); },
     ready() { return !!api; },
     unmount() { dead = true; if (api) api.unmount(); else root.remove(); },
   };
@@ -1014,9 +1015,13 @@ function build(root, T, L, opts) {
   }
   // Span, wading the edge of the Western Deep — on the far western horizon from the known lands, at its true size
   const spanDef = BEASTS.find(d => d.mapX != null);
-  if (spanDef) setTimeout(() => loadBeast(spanDef, U).then(g => {
-    if (gone) return; face(g, spanDef.heading); const p = toWorld(spanDef.mapX, spanDef.mapY, 0); g.position.set(p.x, spanDef.y, p.z); scene.add(g);
-  }).catch(() => {}), 900);
+  const spanTimer = spanDef ? setTimeout(() => {
+    if (!alive || gone) return;
+    loadBeast(spanDef, U).then(g => {
+      if (!alive || gone) return;
+      face(g, spanDef.heading); const p = toWorld(spanDef.mapX, spanDef.mapY, 0); g.position.set(p.x, spanDef.y, p.z); scene.add(g);
+    }).catch(() => {});
+  }, 900) : 0;
 
   return {
     flyTo(name) { const m = marks.find(x => x.pin.name === name); if (m) { if (mode !== 'map') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, 90); } },
@@ -1037,6 +1042,7 @@ function build(root, T, L, opts) {
     resume() { manuallyPaused = false; startRender(); },
     unmount() {
       alive = false; gone = true; stopRender();
+      if (spanTimer) clearTimeout(spanTimer);
       if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
       if (visibilityObserver) visibilityObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);

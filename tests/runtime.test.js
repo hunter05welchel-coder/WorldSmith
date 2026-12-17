@@ -168,10 +168,25 @@ creationRuntime.advance(41, (job, context) => ({
   }]
 }));
 ok(creationRuntime.getEntity(newbornId).name === 'Newborn', 'deterministic process transaction creates a provenance-bound entity');
+
+ok(creationRuntime.presentationFrame().relationships.some(item => item.id === 'relationship:newborn-parent'), 'new relationship is visible in the committed world state');
+creationRuntime.schedule({ id: 'relationship-update', type: 'relationship-update', dueAtMs: 2 });
+creationRuntime.schedule({ id: 'relationship-remove', type: 'relationship-remove', dueAtMs: 3 });
+creationRuntime.advance(42, job => ({
+  events: [{ type: 'relationship-updated', worldTimeMs: 2, actorIds: [], targetIds: [newbornId], causeIds: [], payload: {} }],
+  relationshipChanges: [{ operation: 'update', id: 'relationship:newborn-parent', changes: { status: 'ended' } }]
+}), 1);
+ok(creationRuntime.presentationFrame().relationships.find(item => item.id === 'relationship:newborn-parent').status === 'ended', 'relationship update is applied transactionally');
+creationRuntime.advance(43, job => ({
+  events: [{ type: 'relationship-removed', worldTimeMs: 3, actorIds: [], targetIds: [newbornId], causeIds: [], payload: {} }],
+  relationshipChanges: [{ operation: 'remove', id: 'relationship:newborn-parent' }]
+}), 1);
+ok(!creationRuntime.presentationFrame().relationships.some(item => item.id === 'relationship:newborn-parent'), 'relationship removal is applied transactionally after its causal event');
 creationRuntime.leaveMarrow(41);
 const creationSnapshot = creationRuntime.snapshot();
 ok(creationSnapshot.mindBibles.some(item => item.entityId === newbornId && item.memories.some(memory => memory.id === 'birth-memory')), 'entity creation and its new Mind Bible commit together');
-ok(creationSnapshot.relationships.some(item => item.id === 'relationship:newborn-parent'), 'relationship creation commits in the same world transaction');
+ok(!creationSnapshot.relationships.some(item => item.id === 'relationship:newborn-parent'), 'relationship removal persists in the final world snapshot');
+ok(creationSnapshot.journal.some(event => event.type === 'relationship-updated') && creationSnapshot.journal.some(event => event.type === 'relationship-removed'), 'relationship changes retain their causal event history');
 ok(creationSnapshot.journal.some(event => event.type === 'birth-recorded' && event.targetIds.includes(newbornId)), 'created entity is immediately addressable by its causal event');
 const committedAtomicBible = atomicSnapshot.mindBibles.find(item => item.entityId === fixtureId);
 ok(committedAtomicBible.revision === 3 && committedAtomicBible.memories.some(memory => memory.id === 'atomic-memory'), 'mind memory and its causal event commit together');

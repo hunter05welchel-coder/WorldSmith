@@ -2,7 +2,15 @@ name: Build APK
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'tests/**', 'world/**', 'tools/**', '*.gradle', 'gradle.properties', '.github/workflows/**']
+    paths:
+      - 'app/**'
+      - 'tests/**'
+      - 'world/**'
+      - 'tools/**'
+      - '*.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/**'
+      - '!app/src/main/assets/map.bundle.js'
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,6 +31,25 @@ jobs:
         run: npm run map
       - name: Logic tests (run against the real world files)
         run: npm test
+      - name: Commit generated map bundle
+        run: |
+          if git diff --quiet -- app/src/main/assets/map.bundle.js; then
+            echo "Map bundle is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/map.bundle.js
+          git commit -m "Build map bundle from editable source"
+          git fetch origin main
+          git rebase origin/main
+          npm run map
+          npm test
+          git add app/src/main/assets/map.bundle.js
+          if ! git diff --cached --quiet; then
+            git commit --amend --no-edit
+          fi
+          git push origin HEAD:main
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

@@ -341,7 +341,7 @@ void main(){
   c += vec3(1.0, 0.33, 0.06)*glow*uLava*flick*(0.7 + 1.2*(0.6 + 0.4*brush));
   // realm borders: each realm inks its own side of the line in its colours; claimed-but-unheld ground is hatched
   if (uBorders > 0.0) {
-    vec2 wob = (vec2(texture2D(uNoise, uv*37.0).r, texture2D(uNoise, uv*37.0 + 0.5).g) - 0.5)*uRealmTexel*3.0;
+    vec2 wob = (texture2D(uNoise, uv*37.0).rg - 0.5)*uRealmTexel*3.0;
     vec2 q = uv + wob;
     float r0 = realmAt(q);
     if (r0 < 254.5) {

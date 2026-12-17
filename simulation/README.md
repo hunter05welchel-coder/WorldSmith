@@ -61,7 +61,7 @@ The module is deliberately pure and isolated. A successful unit test does not ma
 
 ## Map rendering performance
 
-The bundled map renderer now selects a low-power profile for constrained hardware, limits initial pixel ratio, adapts resolution to frame timing, suspends while hidden/offscreen, resumes only when page and viewport are visible, handles WebGL context-loss events, and delays the 5.4 MB high-detail terrain payload until the camera approaches the surface. Political border shader noise sampling was reduced without changing border classes. The base terrain remains 512×512, the political raster 1024×1024, and the material library about 2.3 MB. These changes reduce avoidable GPU work and startup cost; compatibility fallback for missing WebGL2/DecompressionStream and physical-device performance certification remain open.
+The bundled map renderer now selects a low-power profile for constrained hardware, limits initial pixel ratio, adapts resolution to frame timing, suspends while hidden/offscreen, resumes only when page and viewport are visible, handles WebGL context-loss events, and delays the 5.4 MB high-detail terrain payload until the camera approaches the surface. Low-power devices also defer the 2.3 MB material library until close zoom, with object-URL cleanup and teardown-safe texture uploads; failed terrain loads use retry backoff. Political border shader noise sampling was reduced without changing border classes. The base terrain remains 512×512, the political raster 1024×1024, and the material library about 2.3 MB. These changes reduce avoidable GPU work and startup cost; compatibility fallback for missing WebGL2/DecompressionStream and physical-device performance certification remain open.
 
 ## Canonical geography compiler
 

@@ -58,6 +58,7 @@
       weight += edge.weight;
     });
     if (weight > 1 + EPSILON) throw new Error(cell.id + ' downstream edge weights must sum to at most one');
+    cell.downstream.sort((a, b) => String(a.to).localeCompare(String(b.to)));
     return cell;
   }
 
@@ -70,6 +71,32 @@
   function assertClose(actual, expected, label) {
     const tolerance = Math.max(1e-7, Math.abs(expected) * 1e-10);
     if (Math.abs(actual - expected) > tolerance) throw new Error(label + ' conservation failure: expected ' + expected + ', got ' + actual);
+  }
+
+  function validateLandscapeState(state) {
+    if (!state || state.schemaVersion !== 1 || state.modelVersion !== VERSION ||
+        !Number.isSafeInteger(state.stepIndex) || state.stepIndex < 0 || !Array.isArray(state.cells) || !state.cells.length) {
+      throw new Error('unsupported landscape state');
+    }
+    const cells = state.cells.map(normalizeCell);
+    const ids = new Set();
+    cells.forEach(cell => {
+      if (ids.has(cell.id)) throw new Error('duplicate landscape cell: ' + cell.id);
+      ids.add(cell.id);
+    });
+    cells.forEach(cell => cell.downstream.forEach(edge => {
+      if (edge.to !== null && !ids.has(edge.to)) throw new Error(cell.id + ' drains to unknown cell: ' + edge.to);
+    }));
+    const ledger = state.ledger;
+    if (!ledger || typeof ledger !== 'object') throw new Error('landscape ledger is required');
+    ['initialWaterM3', 'cumulativePrecipitationM3', 'cumulativeEvaporationM3',
+      'cumulativeOutletWaterM3', 'initialSedimentKg', 'cumulativeOutletSedimentKg']
+      .forEach(key => finite(ledger[key], 'ledger.' + key, 0));
+    assertClose(ledger.initialWaterM3 + ledger.cumulativePrecipitationM3,
+      waterTotal(cells) + ledger.cumulativeEvaporationM3 + ledger.cumulativeOutletWaterM3, 'saved water');
+    assertClose(ledger.initialSedimentKg,
+      sedimentTotal(cells) + ledger.cumulativeOutletSedimentKg, 'saved sediment');
+    return cells;
   }
 
   function createLandscape(input) {
@@ -104,15 +131,12 @@
   }
 
   function advanceLandscape(state, forcing) {
-    if (!state || state.schemaVersion !== 1 || state.modelVersion !== VERSION || !Array.isArray(state.cells)) {
-      throw new Error('unsupported landscape state');
-    }
     if (!forcing || typeof forcing !== 'object' || !Array.isArray(forcing.cells)) {
       throw new Error('one forcing record per cell is required');
     }
-    const beforeWater = waterTotal(state.cells);
-    const beforeSediment = sedimentTotal(state.cells);
-    const cells = state.cells.map(normalizeCell);
+    const cells = validateLandscapeState(state);
+    const beforeWater = waterTotal(cells);
+    const beforeSediment = sedimentTotal(cells);
     const byId = new Map(cells.map(cell => [cell.id, cell]));
     const forcingById = new Map();
     forcing.cells.forEach(item => {
@@ -238,7 +262,7 @@
     };
   }
 
-  const API = { VERSION, createLandscape, advanceLandscape, waterTotal, sedimentTotal };
+  const API = { VERSION, createLandscape, advanceLandscape, validateLandscapeState, waterTotal, sedimentTotal };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.WorldSimulationLandscape = API;
 })(typeof window !== 'undefined' ? window : this);

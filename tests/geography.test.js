@@ -232,6 +232,9 @@ ok(unassignedAnchors.map(item => item.name).sort().join('|') === 'The Ashward|Th
 ok(gapDiagnostics.every(item => item.nearestExpectedClass.distance <= 25), 'unassigned Drownlands and Ashward anchor points remain within 25 km of their expected political raster class');
 console.log('Unassigned political land summary: ' + JSON.stringify({ clusters: unassignedLandClusters.length, maxCells: Math.max(...unassignedLandClusters.map(cluster => cluster.cells)), notWaterAdjacent: unassignedLandClusters.filter(cluster => !cluster.touchesWater), withoutKnownNeighbour: unassignedLandClusters.filter(cluster => cluster.dominantNeighborClass === null) }));
 ok(unassignedLandClusters.every(cluster => cluster.cells <= 20), 'unassigned political land fragments remain small');
+const nonWaterFragments = unassignedLandClusters.filter(cluster => !cluster.touchesWater);
+ok(unassignedLandClusters.every(cluster => cluster.dominantNeighborClass !== null), 'every unassigned raster fragment remains adjacent to a known realm class');
+ok(nonWaterFragments.every(cluster => cluster.cells <= 2), 'non-water unassigned fragments are limited to one- or two-cell raster seams, not inland neutral territories');
 ok(Math.max(...unassignedLandClusters.map(cluster => cluster.cells)) <= 20, 'no large interior unassigned political land holes remain');
 ok([...new Set(realmPixels)].every(value => value <= 7 || value === 255), 'political raster uses only documented realm classes and unassigned cells');
 

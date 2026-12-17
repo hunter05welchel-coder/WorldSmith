@@ -120,6 +120,11 @@
     };
   }
 
+  function object(value, label) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error((label || 'value') + ' must be an object');
+    return value;
+  }
+
   function safeRevision(value, label) {
     if (!Number.isSafeInteger(value) || value < 0) throw new Error((label || 'revision') + ' must be a non-negative safe integer');
     return value;

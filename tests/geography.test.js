@@ -229,6 +229,8 @@ const unassignedAnchors = rasterAnchorResults.filter(item => item.actual === 255
 ok(alignedAnchors.length === 6, 'six canon region anchors currently align with their authored political raster classes');
 ok(unassignedAnchors.map(item => item.name).sort().join('|') === 'The Ashward|The Drownlands', 'Drownlands and Ashward raster gaps are explicitly detected rather than misrepresented');
 ok(gapDiagnostics.every(item => item.nearestExpectedClass.distance <= 25), 'unassigned Drownlands and Ashward anchor points remain within 25 km of their expected political raster class');
+ok(unassignedLandClusters.every(cluster => cluster.touchesWater && cluster.dominantNeighborClass !== null), 'all unassigned political land fragments are water-adjacent and touch a known realm');
+ok(Math.max(...unassignedLandClusters.map(cluster => cluster.cells)) <= 20, 'no large interior unassigned political land holes remain');
 ok([...new Set(realmPixels)].every(value => value <= 7 || value === 255), 'political raster uses only documented realm classes and unassigned cells');
 
 ok(Geography.validPin('38.5, 52.8').xPercent === 38.5, 'valid authored pins parse');

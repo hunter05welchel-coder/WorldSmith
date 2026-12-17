@@ -84,7 +84,7 @@
     }
     const journal = makeJournal(worldId, input.journal || []);
     let random = Core.createDeterministicRandom(input.randomState);
-    const relationships = clone(input.relationships || []);
+    let relationships = clone(input.relationships || []);
     const minds = new Map();
     (input.mindBibles || []).forEach(bible => {
       const validBible = Minds.createMindBible(bible);
@@ -155,6 +155,8 @@
       let stagedRandom = Core.createDeterministicRandom(random.snapshot());
       let stagedSpatialState = clone(spatialState);
       const stagedMinds = new Map(Array.from(minds.entries()).map(([key, value]) => [key, clone(value)]));
+      const stagedRelationships = clone(relationships);
+      const createdEntityIds = [];
       const processed = [];
       const emitted = [];
       const committedSpatialEvents = [];
@@ -190,9 +192,38 @@
         const schedules = transaction.schedule == null ? [] : transaction.schedule;
         const cancellations = transaction.cancel == null ? [] : transaction.cancel;
         const mindUpdates = transaction.mindUpdates == null ? [] : transaction.mindUpdates;
-        if (![updates, events, schedules, cancellations, mindUpdates].every(Array.isArray)) {
-          throw new Error('process transaction updates, events, schedule, cancel, and mindUpdates fields must be arrays');
+        const entityCreates = transaction.createEntities == null ? [] : transaction.createEntities;
+        const mindCreates = transaction.createMinds == null ? [] : transaction.createMinds;
+        const relationshipChanges = transaction.relationshipChanges == null ? [] : transaction.relationshipChanges;
+        if (![updates, events, schedules, cancellations, mindUpdates, entityCreates, mindCreates, relationshipChanges].every(Array.isArray)) {
+          throw new Error('process transaction fields must be arrays');
         }
+
+        entityCreates.forEach(entityInput => {
+          const entity = record(clone(entityInput), 'created entity');
+          id(entity.id, 'created entity id');
+          id(entity.type, 'created entity type');
+          if (entity.stateKind !== 'simulation-generated') throw new Error('created entities must be marked simulation-generated');
+          const provenance = record(entity.provenance, 'created entity provenance');
+          if (provenance.processId !== job.id || provenance.processType !== job.type || provenance.worldTimeMs !== processTimeMs) {
+            throw new Error('created entity provenance must identify its exact process and world time');
+          }
+          if (!Array.isArray(provenance.sourceReferences) || !provenance.sourceReferences.length ||
+              provenance.sourceReferences.some(ref => typeof ref !== 'string' || !ref.trim())) {
+            throw new Error('created entity provenance requires source references');
+          }
+          if (ProcessResolvers.isRegistry(selectedResolver)) {
+            const descriptor = selectedResolver.descriptor(job.type);
+            if (!descriptor || provenance.resolverVersion !== descriptor.version ||
+                descriptor.sourceReferences.some(ref => !provenance.sourceReferences.includes(ref))) {
+              throw new Error('created entity provenance does not match its registered resolver version and sources');
+            }
+          } else if (!(typeof module !== 'undefined' && module.exports)) {
+            throw new Error('production entity creation requires a registered resolver descriptor');
+          }
+          staged.add(entity);
+          createdEntityIds.push(entity.id);
+        });
 
         updates.forEach(update => {
           record(update, 'entity update');
@@ -214,6 +245,54 @@
         });
         committedSpatialEvents.push.apply(committedSpatialEvents, committedEvents);
 
+
+        if (relationshipChanges.length && !events.length) {
+          throw new Error('relationship mutations require a causal event in the same process transaction');
+        }
+        relationshipChanges.forEach(change => {
+          record(change, 'relationship change');
+          const operation = id(change.operation, 'relationship operation');
+          const relationshipId = id(change.id || (change.relationship && change.relationship.id), 'relationship id');
+          const index = stagedRelationships.findIndex(item => item && item.id === relationshipId);
+          if (operation === 'add') {
+            if (index >= 0) throw new Error('cannot add duplicate relationship: ' + relationshipId);
+            const relationship = record(clone(change.relationship), 'new relationship');
+            id(relationship.id, 'relationship id');
+            id(relationship.type, 'relationship type');
+            if (!Array.isArray(relationship.participantIds) || !relationship.participantIds.length) {
+              throw new Error('relationship participantIds must be a non-empty array');
+            }
+            const participants = new Set();
+            relationship.participantIds.forEach(participantId => {
+              id(participantId, 'relationship participant id');
+              if (!staged.get(participantId)) throw new Error('relationship references unknown participant: ' + participantId);
+              if (participants.has(participantId)) throw new Error('relationship contains duplicate participants');
+              participants.add(participantId);
+            });
+            stagedRelationships.push(relationship);
+          } else if (operation === 'update') {
+            if (index < 0) throw new Error('cannot update unknown relationship: ' + relationshipId);
+            const changes = record(change.changes, 'relationship changes');
+            if (Object.prototype.hasOwnProperty.call(changes, 'id') || Object.prototype.hasOwnProperty.call(changes, 'type')) {
+              throw new Error('relationship identity and type are immutable');
+            }
+            const next = Object.assign({}, stagedRelationships[index], clone(changes));
+            if (!Array.isArray(next.participantIds) || !next.participantIds.length) throw new Error('relationship participantIds must be a non-empty array');
+            const participants = new Set();
+            next.participantIds.forEach(participantId => {
+              id(participantId, 'relationship participant id');
+              if (!staged.get(participantId)) throw new Error('relationship references unknown participant: ' + participantId);
+              if (participants.has(participantId)) throw new Error('relationship contains duplicate participants');
+              participants.add(participantId);
+            });
+            stagedRelationships[index] = next;
+          } else if (operation === 'remove') {
+            if (index < 0) throw new Error('cannot remove unknown relationship: ' + relationshipId);
+            stagedRelationships.splice(index, 1);
+          } else {
+            throw new Error('unknown relationship operation: ' + operation);
+          }
+        });
         cancellations.forEach(processId => {
           id(processId, 'cancelled process id');
           stagedScheduler.cancel(processId);
@@ -227,6 +306,39 @@
             throw new Error('cannot schedule a process without a registered production resolver: ' + process.type);
           }
           stagedScheduler.schedule(process);
+        });
+
+        mindCreates.forEach(create => {
+          record(create, 'mind creation');
+          const entityId = id(create.entityId, 'created mind entity id');
+          if (!createdEntityIds.includes(entityId) || !staged.get(entityId)) {
+            throw new Error('new Mind Bibles must belong to an entity created in the same process transaction');
+          }
+          if (stagedMinds.has(entityId)) throw new Error('Mind Bible already exists for created entity: ' + entityId);
+          const nextBible = Minds.createMindBible(create.bible);
+          if (nextBible.entityId !== entityId || nextBible.revision !== 1) {
+            throw new Error('new Mind Bible must retain entity identity and begin at revision one');
+          }
+          nextBible.memories.forEach(memory => {
+            if (!stagedJournal.has(memory.eventId)) throw new Error('new mind memory references an event outside the staged transaction history: ' + memory.eventId);
+          });
+          nextBible.knowledge.forEach(item => {
+            if (item.sourceEventId != null && !stagedJournal.has(item.sourceEventId)) {
+              throw new Error('new mind knowledge references an event outside the staged transaction history: ' + item.sourceEventId);
+            }
+          });
+          stagedMinds.set(entityId, nextBible);
+        });
+        createdEntityIds.forEach(entityId => {
+          const entity = staged.get(entityId);
+          const fields = Array.isArray(entity.fields) ? entity.fields : [];
+          const life = fields.find(field => field && field.label === 'Alive / dead / unknown');
+          const isLivingMind = entity.active !== false &&
+            ['person', 'being', 'creature', 'leviathan', 'distributed-mind'].includes(entity.type) &&
+            !(life && /\\b(dead|unknown)\\b/i.test(life.value));
+          if (isLivingMind && !stagedMinds.has(entityId)) {
+            throw new Error('created living mind entity requires a Mind Bible in the same transaction: ' + entityId);
+          }
         });
         mindUpdates.forEach(update => {
           record(update, 'mind update');
@@ -252,7 +364,7 @@
       if (committedSpatialEvents.length) {
         stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedSpatialEvents);
       }
-      return { staged, stagedJournal, stagedScheduler, stagedRandom, stagedSpatialState, stagedMinds, processed, emitted, lastProcessTimeMs };
+      return { staged, stagedJournal, stagedScheduler, stagedRandom, stagedSpatialState, stagedMinds, stagedRelationships, createdEntityIds, processed, emitted, lastProcessTimeMs };
     }
 
 
@@ -313,8 +425,9 @@
     }
 
     function commitStagedProcesses(stage, newWorldTimeMs) {
+      stage.createdEntityIds.forEach(entityId => registry.add(stage.staged.get(entityId)));
       stage.staged.snapshot().forEach(entity => {
-        if (!registry.get(entity.id)) throw new Error('process transaction cannot create entities until canonical entity-creation validation exists');
+        if (!registry.get(entity.id)) throw new Error('staged process entity disappeared before commit: ' + entity.id);
         const changes = Object.assign({}, entity);
         delete changes.id;
         delete changes.type;
@@ -325,6 +438,7 @@
       random = stage.stagedRandom;
       minds.clear();
       stage.stagedMinds.forEach((value, key) => minds.set(key, value));
+      relationships = stage.stagedRelationships;
       stage.stagedSpatialState.worldTimeMs = newWorldTimeMs;
       stage.stagedSpatialState.lastEventSequence = journal.lastSequence();
       spatialState = stage.stagedSpatialState;
@@ -485,7 +599,7 @@
           randomState: stage.stagedRandom.snapshot(),
           lastEventSequence: stage.stagedJournal.lastSequence(),
           entities: stage.staged.snapshot(),
-          relationships,
+          relationships: stage.stagedRelationships,
           processes: stage.stagedScheduler.pending(),
           journal: stage.stagedJournal.list(),
           mindBibles: Array.from(stage.stagedMinds.values()).map(clone),

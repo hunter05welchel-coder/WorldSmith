@@ -89,6 +89,39 @@
       attributes: feature.attributes == null ? {} : clone(object(feature.attributes, 'feature attributes'))
     };
   }
+  function validateState(input) {
+    const state = object(input, 'spatial state');
+    if (state.schemaVersion !== VERSION) throw new Error('unsupported spatial-state schema version');
+    nonEmpty(state.worldId, 'world ID');
+    nonEmpty(state.canonRevision, 'canon revision');
+    const frame = object(state.coordinateSystem, 'spatial coordinate system');
+    if (frame.id !== 'marrow-frame-km-v1' || frame.frameWidthKm !== FRAME_WIDTH_KM ||
+        frame.units !== 'kilometres' || frame.origin !== 'upper-left' ||
+        frame.xAxis !== 'east' || frame.yAxis !== 'south') {
+      throw new Error('spatial coordinate system does not match marrow-frame-km-v1');
+    }
+    time(state.worldTimeMs, 'spatial world time');
+    time(state.lastEventSequence, 'spatial event cursor');
+    if (!Array.isArray(state.features)) throw new Error('spatial features must be an array');
+    const grouped = new Map();
+    state.features.forEach((raw, index) => {
+      let feature;
+      try { feature = validateFeature(raw); }
+      catch (error) { throw new Error('spatial feature ' + index + ': ' + error.message); }
+      if (!grouped.has(feature.id)) grouped.set(feature.id, []);
+      grouped.get(feature.id).push(feature);
+    });
+    grouped.forEach((versions, featureId) => {
+      versions.sort((a, b) => a.validTime.fromWorldTimeMs - b.validTime.fromWorldTimeMs);
+      for (let i = 1; i < versions.length; i++) {
+        const previousEnd = versions[i - 1].validTime.toWorldTimeMs;
+        if (previousEnd == null || previousEnd > versions[i].validTime.fromWorldTimeMs) {
+          throw new Error('spatial feature versions overlap: ' + featureId);
+        }
+      }
+    });
+    return { ok: true, featureCount: state.features.length };
+  }
   function createState(worldId, canonRevision) {
     return {
       schemaVersion: VERSION,
@@ -139,7 +172,7 @@
   }
   function applyCommittedEvent(inputState, event) {
     const state = clone(object(inputState, 'spatial state'));
-    if (state.schemaVersion !== VERSION) throw new Error('unsupported spatial-state schema version');
+    validateState(state);
     object(event, 'committed journal event');
     const sequence = time(event.sequence, 'event sequence');
     const eventTime = time(event.worldTimeMs, 'event world time');
@@ -186,7 +219,7 @@
     ).map(clone);
   }
 
-  const API = { VERSION, FRAME_WIDTH_KM, validateFeature, createState, fromCanonAtlas, applyCommittedEvent, visibleAt };
+  const API = { VERSION, FRAME_WIDTH_KM, validateFeature, validateState, createState, fromCanonAtlas, applyCommittedEvent, visibleAt };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.WorldSimulationSpatialState = API;
 })(typeof window !== 'undefined' ? window : this);

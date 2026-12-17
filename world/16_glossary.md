@@ -138,8 +138,8 @@
 - **The Gullet** — region/feature — Ocean trench — 03 — _also heard as: —_
 
 ## H
-
-- **Hadrik Sorn** — person/being — Ashkin ore inspector at Blackstep — 08 — _also heard as: —_- **Haven** — person/being — Leviathan — 08 — _also heard as: —_
+- **Hadrik Sorn** — person/being — Ashkin ore inspector at Blackstep — 08 — _also heard as: —_
+- **Haven** — person/being — Leviathan — 08 — _also heard as: —_
 - **Hazard** — power/magic/invention — Tilts chance: makes an arrow miss, a rope hold, a fever break — 10 — _also heard as: —_
 - **The Heartlands of Varrow** — region/feature — South-central Ossland, west of the Spine — 03 — _also heard as: —_
 - **The Heartstone Key** — item/material — Relic — a key — 11 — _also heard as: —_
@@ -219,9 +219,8 @@
 - **The Mycel** — people — Species — a thinking fungal network — 05 — _also heard as: —_
 
 ## N
-
 - **Neris Vale** — person/being — Hollowborn route-keeper and keeper of Nine Carts' shared crossing record — 08 — _also heard as: —_
-- **The Nine Carts** — place — Mobile Hollowborn family camp — 04 — _also heard as: —_- **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
+- **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
 - **Nine Carts** — place — Mobile Hollowborn family camp — 04 — _also heard as: —_
 - **Noll Ferrow** — person/being — Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits — 08 — _also heard as: —_
 - **The North Road** — region/feature — Road — 03 — _also heard as: —_

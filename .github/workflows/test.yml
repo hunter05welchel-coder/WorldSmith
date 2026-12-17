@@ -49,5 +49,6 @@ jobs:
         run: |
           node --check app/src/main/assets/map.bundle.js
           node --check app/src/main/assets/simulation/geography.js
+          node --check app/src/main/assets/simulation/spatial-state.js
       - name: Run world and simulation tests
         run: npm test

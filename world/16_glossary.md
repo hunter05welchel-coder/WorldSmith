@@ -6,10 +6,12 @@
 - Confirm the spelling of every new name before recording it.
 - List common misspellings or speech-to-text mishears so they can be recognized later.
 
+- **Suni Varn** — person/being — Halla and Eirik's daughter, 15, learning smokehouse work and the repair of small bone fittings. She has… — 08 — _also heard as: —_
 ## Entry Format
 **Term** — type (person, place, faction, object, concept) — one-line meaning — file where it lives — _also heard as: (mishears)_
 
 
+- **Eirik Varn** — person/being — A Seventusk man, 42, who repairs sled runners, whalebone roof arches, and the wooden fittings used around… — 08 — _also heard as: —_
 ## A
 - **A Letter to the Board of Lastlight** — term — Business letter — 19 — _also heard as: —_
 - **A Note Under Tomas Reed's Door** — term — Note in pencil on the back of a broker's receipt — 19 — _also heard as: —_
@@ -139,6 +141,7 @@
 
 ## H
 - **Hadrik Sorn** — person/being — Ashkin ore inspector at Blackstep — 08 — _also heard as: —_
+- **Halla Varn** — person/being — A Seventusk woman, 39, who keeps one of Frosthold's shared smokehouses and records the portion of its… — 08 — _also heard as: —_
 - **Haven** — person/being — Leviathan — 08 — _also heard as: —_
 - **Hazard** — power/magic/invention — Tilts chance: makes an arrow miss, a rope hold, a fever break — 10 — _also heard as: —_
 - **The Heartlands of Varrow** — region/feature — South-central Ossland, west of the Spine — 03 — _also heard as: —_
@@ -172,10 +175,12 @@
 - **Ilse Harrow** — person/being — This winter's captain at Rimegate, 34, holding the gate with half a garrison — 08 — _also heard as: —_
 - **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
 - **Ione Varga** — person/being — A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember… — 08 — _also heard as: —_
+- **Iven Dorr** — person/being — An Ashkin man, 22, who copies cargo tallies and checks harbor seals before loads begin the climb toward… — 08 — _also heard as: —_
 - **The Ironguard** — faction — Royal army — 07 — _also heard as: —_
 - **Iven Moss** — person/being — Human path-keeper and timber tallyman at Mossbridge — 08 — _also heard as: —_
 
 ## K
+- **Kara Dorr** — person/being — An Ashkin woman, 36, who handles the tamed ashhounds kept in the pens below Kretmouth's Cave Gate. She is… — 08 — _also heard as: —_
 - **Karrow Deep** — place — Underground city — 04 — _also heard as: —_
 - **Kida** — person/being — Ashhound — 08 — _also heard as: —_
 - **Kiln** — person/being — Being of binding, the forge, and the hearts of stars; holds up the force that binds the centers of atoms,… — 08 — _also heard as: Kill_
@@ -227,6 +232,7 @@
 
 ## O
 - **Oath-Law** — government — — — 13 — _also heard as: —_
+- **Orsa Varn** — person/being — Halla's mother, 66, a former smokehouse worker who now keeps the household's bone tallies and teaches… — 08 — _also heard as: —_
 - **The Observer** — person/being — The origin of the beings; the out-of-world identity of the world's Observer — 08 — _also heard as: —_
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
 - **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
@@ -260,6 +266,7 @@
 - **Reedwake** — place — Outer boat-cluster and fish-smoking settlement — 04 — _also heard as: —_
 - **Relic Brokers of Lastlight** — faction — Trading company — 07 — _also heard as: —_
 - **Relics of the Ancients** — item/material — Ungodly tools and special relics from the gods — 11 — _also heard as: —_
+- **Rovan Dorr** — person/being — An Ashkin man, 61, a former sulfur-works laborer who now repairs household vent grilles and stone flues… — 08 — _also heard as: —_
 - **The Rime Freeze** — region/feature — — — 03 — _also heard as: —_
 - **The Rime Wall** — region/feature — Ridge — 03 — _also heard as: —_
 - **Rimegate** — place — Border fort — 04 — _also heard as: —_

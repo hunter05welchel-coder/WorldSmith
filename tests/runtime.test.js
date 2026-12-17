@@ -7,7 +7,7 @@ const Seed = require('../app/src/main/assets/simulation/stillness-seed.js');
 const Runtime = require('../app/src/main/assets/simulation/runtime.js');
 const Readiness = require('../app/src/main/assets/simulation/readiness-evidence.js');
 const ProcessResolvers = require('../app/src/main/assets/simulation/process-resolvers.js');
-const Minds = require('../app/src/main/assets/simulation/minds.js');
+const Awakening = require('../app/src/main/assets/simulation/awakening.js');
 const Core = require('../app/src/main/assets/simulation/core.js');
 const Persistence = require('../app/src/main/assets/simulation/persistence.js');
 let checks = 0;
@@ -91,7 +91,12 @@ atomicRuntime.addMindBible({
 Runtime.REQUIRED_READINESS.forEach(component => atomicRuntime.markReady(component, Readiness.createTestEvidence(component)));
 atomicRuntime.activate(true, 30);
 atomicRuntime.enterMarrow(30);
-const atomicBible = atomicRuntime.getMindBible(fixtureId);
+const atomicSeedSnapshot = atomicRuntime.snapshot();
+const atomicOpening = Awakening.prepare({
+  worldId: 'runtime-test', worldTimeMs: 0, nextEventSequence: 1,
+  entities: testSeed.entities, mindBibles: atomicSeedSnapshot.mindBibles
+});
+const atomicBible = atomicOpening.transitions.find(item => item.entityId === fixtureId).nextBible;
 const nextAtomicBible = Object.assign({}, atomicBible, {
   nature: Object.assign({}, atomicBible.nature, { disposition: 'careful' }),
   revision: atomicBible.revision + 1,

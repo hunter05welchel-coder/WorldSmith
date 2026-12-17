@@ -44,6 +44,7 @@ ok(atlas.physicalScale.sinkDiameterWithinTenPercent, 'terrain Sink scale agrees 
 // The existing renderer already has an eight-class political raster. Verify its
 // semantic labels against canon region anchors instead of assuming the colours are right.
 const terrain = terrainContext.MARROW_TERRAIN;
+const realmSize = terrain.rn;
 const realmDelta = zlib.inflateSync(Buffer.from(terrain.realm, 'base64'));
 const realmPixels = new Uint8Array(realmSize * realmSize);
 for (let row = 0; row < realmSize; row++) for (let col = 0; col < realmSize; col++) {
@@ -51,7 +52,6 @@ for (let row = 0; row < realmSize; row++) for (let col = 0; col < realmSize; col
   const predictor = row && col ? realmPixels[i - 1] + realmPixels[i - realmSize] - realmPixels[i - realmSize - 1] : col ? realmPixels[i - 1] : row ? realmPixels[i - realmSize] : 0;
   realmPixels[i] = (realmDelta[i] + predictor) & 255;
 }
-const realmSize = terrain.rn;
 const expectedRealm = {
   'The Warm Barrens': 0,
   'The Heartlands of Varrow': 1,

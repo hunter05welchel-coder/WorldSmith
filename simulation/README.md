@@ -35,9 +35,9 @@ A feature is not considered complete merely because its design is documented. Tr
 - Tests: `tests/frosthold-household.test.js`, invoked by `tests/simulation.test.js`
 - Scope: daily food/fuel consumption, configurable severe-cold demand, separate unmet-need counters, and bounded provisioning jobs with reserved inputs, duration, interruption, completion, cancellation/refund, deterministic events, and snapshot/restore.
 - Provenance: the household is unnamed and runtime-generated. All initial quantities and rates are scenario inputs, not canon.
-- Exclusions: no world clock integration, no app loading, no device persistence, no autonomous work, no replenishment, no Deed execution, no Frosthold population simulation.
+- Exclusions: no world clock integration, no app loading, no device-backed adapter, no autonomous work selection, no canon-derived replenishment rates or supply model, no Deed execution, and no Frosthold population simulation.
 
-The module is deliberately pure and isolated. A successful unit test does not make the world active. The bounded work/replenishment action is implemented and tested. The next boundary is to connect this slice to durable save transactions and recovery, then validate it through app lifecycle boundaries before any world activation.
+The module is deliberately pure and isolated. A successful unit test does not make the world active. The bounded work/replenishment action now saves and restores through the two-slot store using a test adapter. The next boundary is to connect the store to Android's Native file adapter and verify process-kill/restart recovery before any app integration or world activation.
 
 
 ## Observer primitives

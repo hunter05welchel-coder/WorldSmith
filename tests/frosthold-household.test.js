@@ -1,6 +1,7 @@
 // Deterministic tests for the Frosthold household vertical slice.
 const assert = require('assert');
 const Slice = require('../app/src/main/assets/simulation/frosthold-household.js');
+const Persistence = require('../app/src/main/assets/simulation/persistence.js');
 let checks = 0;
 function ok(value, message) { assert.ok(value, message); checks++; }
 
@@ -71,6 +72,24 @@ assert.throws(() => Slice.beginProvisioning(initial, { id: 'bad', resource: 'foo
 assert.throws(() => Slice.beginProvisioning(workStarted, { id: 'gather-food-1', resource: 'food', amount: 1, durationDays: 1 }), /duplicate work id/); checks++;
 assert.throws(() => Slice.beginProvisioning(initial, { id: 'bad-resource', resource: 'water', amount: 1, durationDays: 1 }), /food or fuel/); checks++;
 assert.throws(() => Slice.cancelProvisioning(initial, 'missing-work'), /not found/); checks++;
+
+const savedFiles = {};
+const adapter = {
+  readFile: name => savedFiles[name] || '',
+  writeFile: (name, value) => { savedFiles[name] = value; return true; }
+};
+const store = Persistence.createSaveStore(adapter, { prefix: 'frosthold-household-test' });
+const savedActive = Slice.saveHousehold(store, workStarted);
+const savedInterrupted = Slice.saveHousehold(store, workInterrupted);
+ok(savedActive.generation === 1 && savedInterrupted.generation === 2 && savedActive.slot !== savedInterrupted.slot, 'household saves alternate durable slots');
+const currentLoad = Slice.loadHousehold(store);
+ok(currentLoad.ok && !currentLoad.recovered && JSON.stringify(currentLoad.state) === JSON.stringify(workInterrupted), 'latest household state loads with active interrupted work');
+savedFiles[store.files()[savedInterrupted.slot]] = '{"corrupt":true}';
+const recoveredLoad = Slice.loadHousehold(store);
+ok(recoveredLoad.ok && recoveredLoad.recovered && recoveredLoad.generation === 1, 'corrupt newest household save falls back to previous generation');
+ok(JSON.stringify(recoveredLoad.state) === JSON.stringify(workStarted), 'recovery restores the previous active job and its reserved inputs');
+assert.throws(() => Slice.saveHousehold({}, initial), /must provide save/); checks++;
+assert.throws(() => Slice.loadHousehold({}), /must provide load/); checks++;
 
 const saved = Slice.snapshot(day2);
 const restored = Slice.restore(saved);

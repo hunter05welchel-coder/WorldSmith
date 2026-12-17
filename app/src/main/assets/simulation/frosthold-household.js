@@ -222,9 +222,21 @@
     return state;
   }
 
+  function saveHousehold(store, state) {
+    if (!store || typeof store.save !== 'function') throw new Error('household save store must provide save');
+    return store.save(snapshot(state));
+  }
+
+  function loadHousehold(store) {
+    if (!store || typeof store.load !== 'function') throw new Error('household save store must provide load');
+    const loaded = store.load();
+    if (!loaded || loaded.ok !== true) return loaded || { ok: false, state: null };
+    return Object.assign({}, loaded, { state: restore(loaded.state) });
+  }
+
   returnRoot();
   function returnRoot() {
-    const api = { VERSION, SCENARIO_CLASS, createHousehold, beginProvisioning, cancelProvisioning, advanceDay, runDays, snapshot, restore, validateState };
+    const api = { VERSION, SCENARIO_CLASS, createHousehold, beginProvisioning, cancelProvisioning, advanceDay, runDays, snapshot, restore, saveHousehold, loadHousehold, validateState };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.FrostholdHouseholdSimulation = api;
   }

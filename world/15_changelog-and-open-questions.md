@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | simulation, tests, 15 | Connected the Frosthold household slice to the two-slot persistence store through a test adapter. Verified alternating generations, restoration of active interrupted work, and recovery to the previous committed state when the newest slot is corrupted. Android lifecycle integration remains pending. |
+
 | 2026-12-16 | simulation, tests, 15 | Extended the isolated Frosthold household slice with bounded provisioning work: input reservation, whole-day progress, interruption without lost progress, completion, cancellation with input return, and snapshot/restore of active jobs. Added resource-conservation and event-history tests. The slice remains scenario-generated and inactive in the app. |
 
 | 2026-12-16 | 20, simulation | Expanded the Deed catalogue from 101 to 106 actions with five distinct everyday and civic actions: washing and mending clothing, caring for an elder or dependent, hosting a guest, settling a dispute, and giving testimony. Added 30 culturally grounded Forms examples and updated the readiness audit to 434 examples. The catalogue remains extensible and is not yet an executable simulation contract. |

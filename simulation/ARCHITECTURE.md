@@ -465,7 +465,7 @@ Do not begin a planet-wide simulation before the first slice can prove correct c
 
 The initial household is unnamed and runtime-generated. Its member count, stores, consumption rates, and scenario conditions are explicit test inputs, not canon facts. The slice does not infer Frosthold's real household size, diet, fuel source, weather sequence, work, replenishment, or survival thresholds. It does not start the world clock, load into the app, persist to device storage, execute Deeds, or simulate the town. Its purpose is to prove deterministic state transitions and traceable consequences before adding those dependencies.
 
-**Next implementation boundary:** connect the tested work state machine to the two-slot save store and verify recovery of active, interrupted, and completed jobs across process interruption. Then connect the slice to the app lifecycle behind the integrated world-and-visual activation gate. Scenario quantities remain test inputs, not canon.
+**Persistence boundary — implemented in isolation.** The slice now saves and restores through the two-slot store using an adapter. Tests verify that active interrupted work survives a save/load cycle and that a corrupt newest generation falls back to the previous committed state without losing its reserved inputs. The remaining boundary is the Android Native file adapter and real process-kill/restart testing; the slice is still not loaded by the app. Scenario quantities remain test inputs, not canon.
 
 
 ## 16. Cinematic event sources and world-visible consequences

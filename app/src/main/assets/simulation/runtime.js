@@ -147,6 +147,121 @@
     }
     function stagedRegistry() { return Core.createEntityRegistry(registry.snapshot()); }
 
+    function stageDueProcesses(startTimeMs, batchTargetWorldTimeMs, maxProcesses, selectedResolver, finalTargetWorldTimeMs) {
+      const staged = stagedRegistry();
+      const stagedJournal = makeJournal(worldId, journal.list());
+      const stagedScheduler = makeScheduler(scheduler.pending());
+      let stagedRandom = Core.createDeterministicRandom(random.snapshot());
+      let stagedSpatialState = clone(spatialState);
+      const stagedMinds = new Map(Array.from(minds.entries()).map(([key, value]) => [key, clone(value)]));
+      const processed = [];
+      const emitted = [];
+      const committedSpatialEvents = [];
+
+      while (processed.length < maxProcesses) {
+        const next = stagedScheduler.takeDue(batchTargetWorldTimeMs, 1);
+        if (!next.length) break;
+        const job = next[0];
+        const processTimeMs = Math.max(startTimeMs, job.dueAtMs);
+        const entitySnapshot = staged.snapshot();
+        const randomStart = stagedRandom.snapshot();
+        const resolved = ProcessResolvers.resolve(selectedResolver, job, () => {
+          const localEntities = Core.createEntityRegistry(entitySnapshot);
+          const localRandom = Core.createDeterministicRandom(randomStart);
+          return {
+            context: {
+              worldTimeMs: processTimeMs,
+              scheduledTimeMs: job.dueAtMs,
+              targetWorldTimeMs: finalTargetWorldTimeMs,
+              entity: entityId => localEntities.get(entityId),
+              entities: () => localEntities.list(),
+              random: () => localRandom.next()
+            },
+            capture: () => ({ randomState: localRandom.snapshot() })
+          };
+        });
+        stagedRandom = Core.createDeterministicRandom(resolved.state.randomState);
+        const transaction = record(resolved.transaction, 'process transaction');
+        const updates = transaction.updates == null ? [] : transaction.updates;
+        const events = transaction.events == null ? [] : transaction.events;
+        const schedules = transaction.schedule == null ? [] : transaction.schedule;
+        const cancellations = transaction.cancel == null ? [] : transaction.cancel;
+        const mindUpdates = transaction.mindUpdates == null ? [] : transaction.mindUpdates;
+        if (![updates, events, schedules, cancellations, mindUpdates].every(Array.isArray)) {
+          throw new Error('process transaction updates, events, schedule, cancel, and mindUpdates fields must be arrays');
+        }
+
+        updates.forEach(update => {
+          record(update, 'entity update');
+          const entityId = id(update.id, 'updated entity id');
+          if (!staged.get(entityId)) throw new Error('cannot update unknown entity: ' + entityId);
+          const changes = record(update.changes, 'entity changes');
+          if (Object.prototype.hasOwnProperty.call(changes, 'id') || Object.prototype.hasOwnProperty.call(changes, 'type')) {
+            throw new Error('entity identity and type are immutable');
+          }
+          staged.update(entityId, changes);
+        });
+
+        const committedEvents = [];
+        events.forEach(event => {
+          validateEvent(event, processTimeMs, staged, stagedJournal);
+          const committed = stagedJournal.append(event);
+          committedEvents.push(committed);
+          emitted.push(clone(committed));
+        });
+        committedSpatialEvents.push.apply(committedSpatialEvents, committedEvents);
+
+        cancellations.forEach(processId => {
+          id(processId, 'cancelled process id');
+          stagedScheduler.cancel(processId);
+        });
+        schedules.forEach(process => {
+          record(process, 'scheduled process');
+          if (process.dueAtMs <= processTimeMs) {
+            throw new Error('a process created during a transaction must be scheduled strictly after its cause time');
+          }
+          if (!(typeof module !== 'undefined' && module.exports) && !processResolverRegistry.has(process.type)) {
+            throw new Error('cannot schedule a process without a registered production resolver: ' + process.type);
+          }
+          stagedScheduler.schedule(process);
+        });
+        mindUpdates.forEach(update => {
+          record(update, 'mind update');
+          const entityId = id(update.entityId, 'mind update entity id');
+          const current = stagedMinds.get(entityId);
+          if (!current) throw new Error('cannot update a Mind Bible that does not exist: ' + entityId);
+          const nextBible = Minds.createMindBible(update.bible);
+          if (nextBible.entityId !== entityId) throw new Error('mind update cannot change entity identity');
+          if (nextBible.revision <= current.revision) throw new Error('mind update revision must advance');
+          stagedMinds.set(entityId, nextBible);
+        });
+        processed.push(job.id);
+      }
+
+      if (committedSpatialEvents.length) {
+        stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedSpatialEvents);
+      }
+      return { staged, stagedJournal, stagedScheduler, stagedRandom, stagedSpatialState, stagedMinds, processed, emitted };
+    }
+
+    function commitStagedProcesses(stage, newWorldTimeMs) {
+      stage.staged.snapshot().forEach(entity => {
+        if (!registry.get(entity.id)) throw new Error('process transaction cannot create entities until canonical entity-creation validation exists');
+        const changes = Object.assign({}, entity);
+        delete changes.id;
+        delete changes.type;
+        registry.update(entity.id, changes);
+      });
+      stage.stagedJournal.list().slice(journal.list().length).forEach(event => journal.append(event));
+      scheduler = stage.stagedScheduler;
+      random = stage.stagedRandom;
+      minds.clear();
+      stage.stagedMinds.forEach((value, key) => minds.set(key, value));
+      stage.stagedSpatialState.worldTimeMs = newWorldTimeMs;
+      stage.stagedSpatialState.lastEventSequence = journal.lastSequence();
+      spatialState = stage.stagedSpatialState;
+    }
+
     return {
       worldId,
       lifecycle() { return lifecycle; },
@@ -221,71 +336,24 @@
         assertActive();
         const selectedResolver = resolver || processResolverRegistry;
         if (!ProcessResolvers.canResolve(selectedResolver)) throw new Error('a registered deterministic process resolver is required');
-        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < lastMonotonicMs) throw new Error('monotonic time is invalid or moved backwards');
+        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < lastMonotonicMs) {
+          throw new Error('monotonic time is invalid or moved backwards');
+        }
         const elapsed = clock.elapsedMs() + (monotonicMs - lastMonotonicMs);
         const targetTime = integer(Math.floor(elapsed), 'target world time');
-        const due = scheduler.pending().filter(job => job.dueAtMs <= targetTime).slice(0, limit == null ? 1000 : integer(limit, 'process limit'));
-        const staged = stagedRegistry();
-        const stagedJournal = makeJournal(worldId, journal.list());
-        let stagedSpatialState = clone(spatialState);
-        let stagedRandom = Core.createDeterministicRandom(random.snapshot());
-        const transactions = [];
-        const committedSpatialEvents = [];
-        due.forEach(job => {
-          const entitySnapshot = staged.snapshot();
-          const randomStart = stagedRandom.snapshot();
-          const resolved = ProcessResolvers.resolve(selectedResolver, job, () => {
-            const localEntities = Core.createEntityRegistry(entitySnapshot);
-            const localRandom = Core.createDeterministicRandom(randomStart);
-            return {
-              context: {
-                worldTimeMs: targetTime,
-                scheduledTimeMs: job.dueAtMs,
-                targetWorldTimeMs: targetTime,
-                entity: entityId => localEntities.get(entityId),
-                entities: () => localEntities.list(),
-                random: () => localRandom.next()
-              },
-              capture: () => ({ randomState: localRandom.snapshot() })
-            };
-          });
-          stagedRandom = Core.createDeterministicRandom(resolved.state.randomState);
-          const transaction = record(resolved.transaction, 'process transaction');
-          const updates = transaction.updates == null ? [] : transaction.updates;
-          const events = transaction.events == null ? [] : transaction.events;
-          if (!Array.isArray(updates) || !Array.isArray(events)) throw new Error('process transaction updates and events must be arrays');
-          updates.forEach(update => {
-            record(update, 'entity update');
-            const entityId = id(update.id, 'updated entity id');
-            const current = staged.get(entityId);
-            if (!current) throw new Error('cannot update unknown entity: ' + entityId);
-            const changes = record(update.changes, 'entity changes');
-            if (Object.prototype.hasOwnProperty.call(changes, 'id') || Object.prototype.hasOwnProperty.call(changes, 'type')) throw new Error('entity identity and type are immutable');
-            staged.update(entityId, changes);
-          });
-          const committedEvents = [];
-          events.forEach(event => {
-            validateEvent(event, targetTime, staged, stagedJournal);
-            committedEvents.push(stagedJournal.append(event));
-          });
-          committedSpatialEvents.push.apply(committedSpatialEvents, committedEvents);
-          transactions.push({ jobId: job.id, updates, events });
-        });
-        if (committedSpatialEvents.length) {
-          stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedSpatialEvents);
-        }
+        const max = limit == null ? 1000 : integer(limit, 'process limit');
+        if (max < 1) throw new Error('process limit must be a positive integer');
+        const stage = stageDueProcesses(clock.elapsedMs(), targetTime, max, selectedResolver, targetTime);
         const newTime = clock.advanceTo(monotonicMs);
-        random = stagedRandom;
-        due.forEach(job => scheduler.cancel(job.id));
-        transactions.forEach(transaction => {
-          transaction.updates.forEach(update => registry.update(update.id, update.changes));
-          transaction.events.forEach(event => journal.append(event));
-        });
-        stagedSpatialState.worldTimeMs = newTime;
-        stagedSpatialState.lastEventSequence = journal.lastSequence();
-        spatialState = stagedSpatialState;
+        commitStagedProcesses(stage, newTime);
         lastMonotonicMs = monotonicMs;
-        return { worldTimeMs: newTime, processed: due.map(job => job.id), events: transactions.reduce((all, item) => all.concat(item.events), []).map(clone), transactionCount: transactions.length };
+        return {
+          worldTimeMs: newTime,
+          processed: stage.processed,
+          events: stage.emitted,
+          transactionCount: stage.processed.length,
+          pendingDueCount: scheduler.pending().filter(job => job.dueAtMs <= newTime).length
+        };
       },
       pendingSkip() { return clone(pendingSkip); },
       beginSkip(targetWorldTimeMs) {
@@ -325,129 +393,46 @@
           ? targetWorldTimeMs
           : Math.min(targetWorldTimeMs, integer(throughWorldTimeMs, 'skip batch target'));
         if (batchTargetWorldTimeMs < startTimeMs) throw new Error('skip batch target cannot move world time backwards');
-        const staged = stagedRegistry();
-        const stagedJournal = makeJournal(worldId, journal.list());
-        let stagedSpatialState = clone(spatialState);
-        let stagedRandom = Core.createDeterministicRandom(random.snapshot());
-        const stagedScheduler = makeScheduler(scheduler.pending());
-        const processed = [];
-        const emitted = [];
-        const committedSpatialEvents = [];
-        let lastProcessTimeMs = startTimeMs;
 
-        while (processed.length < max) {
-          const next = stagedScheduler.pending().find(job => job.dueAtMs <= batchTargetWorldTimeMs);
-          if (!next) break;
-          const due = stagedScheduler.takeDue(next.dueAtMs, 1);
-          if (!due.length) break;
-          const job = due[0];
-          const processTimeMs = Math.max(startTimeMs, job.dueAtMs);
-          const entitySnapshot = staged.snapshot();
-          const randomStart = stagedRandom.snapshot();
-          const resolved = ProcessResolvers.resolve(selectedResolver, job, () => {
-            const localEntities = Core.createEntityRegistry(entitySnapshot);
-            const localRandom = Core.createDeterministicRandom(randomStart);
-            return {
-              context: {
-                worldTimeMs: processTimeMs,
-                scheduledTimeMs: job.dueAtMs,
-                targetWorldTimeMs,
-                entity: entityId => localEntities.get(entityId),
-                entities: () => localEntities.list(),
-                random: () => localRandom.next()
-              },
-              capture: () => ({ randomState: localRandom.snapshot() })
-            };
-          });
-          stagedRandom = Core.createDeterministicRandom(resolved.state.randomState);
-          const transaction = record(resolved.transaction, 'skip process transaction');
-          const updates = transaction.updates == null ? [] : transaction.updates;
-          const events = transaction.events == null ? [] : transaction.events;
-          const schedules = transaction.schedule == null ? [] : transaction.schedule;
-          const cancellations = transaction.cancel == null ? [] : transaction.cancel;
-          if (![updates, events, schedules, cancellations].every(Array.isArray)) {
-            throw new Error('skip transaction updates, events, schedule, and cancel fields must be arrays');
-          }
-          updates.forEach(update => {
-            record(update, 'entity update');
-            const entityId = id(update.id, 'updated entity id');
-            if (!staged.get(entityId)) throw new Error('cannot update unknown entity: ' + entityId);
-            const changes = record(update.changes, 'entity changes');
-            if (Object.prototype.hasOwnProperty.call(changes, 'id') || Object.prototype.hasOwnProperty.call(changes, 'type')) {
-              throw new Error('entity identity and type are immutable');
-            }
-            staged.update(entityId, changes);
-          });
-          const committedEvents = [];
-          events.forEach(event => {
-            validateEvent(event, processTimeMs, staged, stagedJournal);
-            const committed = stagedJournal.append(event);
-            committedEvents.push(committed);
-            emitted.push(clone(committed));
-          });
-          committedSpatialEvents.push.apply(committedSpatialEvents, committedEvents);
-          cancellations.forEach(processId => {
-            id(processId, 'cancelled process id');
-            stagedScheduler.cancel(processId);
-          });
-          schedules.forEach(process => {
-            record(process, 'scheduled process');
-            if (process.dueAtMs <= job.dueAtMs) {
-              throw new Error('a process created during a skip must be scheduled strictly after its cause time');
-            }
-            stagedScheduler.schedule(process);
-          });
-          processed.push(job.id);
-          lastProcessTimeMs = processTimeMs;
-        }
-
-        if (committedSpatialEvents.length) {
-          stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedSpatialEvents);
-        }
-        const dueRemaining = stagedScheduler.pending().some(job => job.dueAtMs <= targetWorldTimeMs);
-        const blockedInsideBatch = stagedScheduler.pending().some(job => job.dueAtMs <= batchTargetWorldTimeMs);
-        const newWorldTimeMs = blockedInsideBatch ? lastProcessTimeMs : batchTargetWorldTimeMs;
+        const stage = stageDueProcesses(startTimeMs, batchTargetWorldTimeMs, max, selectedResolver, targetWorldTimeMs);
+        const dueRemaining = stage.stagedScheduler.pending().some(job => job.dueAtMs <= targetWorldTimeMs);
+        const blockedInsideBatch = stage.stagedScheduler.pending().some(job => job.dueAtMs <= batchTargetWorldTimeMs);
+        const newWorldTimeMs = blockedInsideBatch
+          ? (stage.processed.length ? Math.max(startTimeMs, stage.processed.reduce((latest, processId) => {
+              const original = scheduler.pending().find(job => job.id === processId);
+              return Math.max(latest, original ? original.dueAtMs : latest);
+            }, startTimeMs)) : startTimeMs)
+          : batchTargetWorldTimeMs;
         const complete = !dueRemaining && batchTargetWorldTimeMs >= targetWorldTimeMs;
         const nextPendingSkip = !complete ? Object.assign({}, pendingSkip, {
-          processedCount: pendingSkip.processedCount + processed.length,
+          processedCount: pendingSkip.processedCount + stage.processed.length,
           batchCount: pendingSkip.batchCount + 1
         }) : null;
-        const nextRegistry = staged.snapshot();
-        nextRegistry.forEach(entity => {
-          if (!registry.get(entity.id)) throw new Error('skip cannot create entities until the entity-creation transaction is implemented');
-        });
-        stagedSpatialState.worldTimeMs = newWorldTimeMs;
-        stagedSpatialState.lastEventSequence = stagedJournal.lastSequence();
+
+        const stagedSpatial = clone(stage.stagedSpatialState);
+        stagedSpatial.worldTimeMs = newWorldTimeMs;
+        stagedSpatial.lastEventSequence = stage.stagedJournal.lastSequence();
         const frozenClock = clock.snapshot();
         const checkpointSnapshot = Snapshots.createSnapshot({
           worldId,
           canonRevision: input.canonRevision,
           engineVersion: input.engineVersion,
           clock: { elapsedMs: newWorldTimeMs, fractionalMs: frozenClock.fractionalMs, running: false },
-          randomState: stagedRandom.snapshot(),
-          lastEventSequence: stagedJournal.lastSequence(),
-          entities: nextRegistry,
+          randomState: stage.stagedRandom.snapshot(),
+          lastEventSequence: stage.stagedJournal.lastSequence(),
+          entities: stage.staged.snapshot(),
           relationships,
-          processes: stagedScheduler.pending(),
-          journal: stagedJournal.list(),
-          mindBibles: Array.from(minds.values()).map(clone),
-          pendingSkip: nextPendingSkip,
-          spatialState: clone(stagedSpatialState)
+          processes: stage.stagedScheduler.pending(),
+          journal: stage.stagedJournal.list(),
+          mindBibles: Array.from(stage.stagedMinds.values()).map(clone),
+          pendingSkip: clone(nextPendingSkip),
+          spatialState: stagedSpatial
         });
         checkpointSnapshot.activationState = 'paused';
         checkpointSnapshot.activationEvidence = clone(readiness);
         const checkpoint = Snapshots.saveSnapshot(saveStore, checkpointSnapshot);
 
-        nextRegistry.forEach(entity => {
-          const changes = Object.assign({}, entity);
-          delete changes.id;
-          delete changes.type;
-          registry.update(entity.id, changes);
-        });
-        stagedJournal.list().slice(journal.list().length).forEach(event => journal.append(event));
-        scheduler = stagedScheduler;
-        random = stagedRandom;
-        spatialState = stagedSpatialState;
+        commitStagedProcesses(stage, newWorldTimeMs);
         clock.advanceSkip(newWorldTimeMs - startTimeMs);
         pendingSkip = nextPendingSkip;
         return {
@@ -457,9 +442,9 @@
           progress: complete || targetWorldTimeMs === skipStartedAtMs ? 1 : Math.max(0, Math.min(1, (clock.elapsedMs() - skipStartedAtMs) / (targetWorldTimeMs - skipStartedAtMs))),
           complete,
           pendingSkip: clone(pendingSkip),
-          processed,
-          events: emitted,
-          transactionCount: processed.length,
+          processed: stage.processed,
+          events: stage.emitted,
+          transactionCount: stage.processed.length,
           checkpoint
         };
       },

@@ -26,7 +26,7 @@ const target = seed.entities.find(e => e.id === index.idFor('08', 'Mara Venn'));
 const fixtureId = 'test:unseeded-person';
 const testSeed = JSON.parse(JSON.stringify(seed));
 testSeed.entities.push({
-  id: fixtureId, type: 'person', name: 'Test Inhabitant',
+  id: fixtureId, type: 'test-fixture', name: 'Test Inhabitant',
   sourcePath: 'tests/fixture.md', sourceNumber: '08', status: 'CANON',
   active: true, section: 'Minor NPCs', fields: [], links: [], mapPin: null,
   stateKind: 'test-fixture'

@@ -491,4 +491,57 @@ ok(durableRestore.ok && durableRestore.runtime.getEntity(target.id).durableWrite
   durableRestore.runtime.journal().some(event => event.type === 'durable-process-committed'),
   'a process restart can recover the complete committed transaction from the active checkpoint');
 
+
+const revisionSeedRuntime = Runtime.createRuntime(testSeed);
+ok(revisionSeedRuntime.diagnostics().worldRevision === 0, 'legacy snapshots without a world revision hydrate at revision zero');
+ok(revisionSeedRuntime.snapshot().worldRevision === 0, 'new snapshots persist the initialized authoritative world revision');
+revisionSeedRuntime.addMindBible({
+  entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,
+  identity: { name: 'Revision Witness' }, nature: {}, perception: {}, personality: {},
+  drives: {}, capabilities: {}, voice: {}, relationships: [], memories: [],
+  knowledge: [], activeIntentions: [], conditions: {}
+});
+const afterBibleRevision = revisionSeedRuntime.diagnostics().worldRevision;
+ok(afterBibleRevision === 1, 'adding a Mind Bible advances the authoritative world revision');
+Runtime.REQUIRED_READINESS.forEach(component => revisionSeedRuntime.markReady(component, Readiness.createTestEvidence(component)));
+revisionSeedRuntime.activate(true, 800);
+revisionSeedRuntime.enterMarrow(800);
+const envelopeSituation = {
+  perceivedEntities: [], immediateConditions: {},
+  eligibleActions: [{ id: 'revision-action', type: 'revision-action', targetIds: [fixtureId], requiresTarget: true, parameterRules: {} }]
+};
+const decisionEnvelope = revisionSeedRuntime.createDecisionEnvelope(fixtureId, envelopeSituation, {
+  decisionId: 'decision:revision:1',
+  contextSchemaVersion: 'mind-context-v1',
+  providerConfigVersion: 'provider-config:1',
+  idempotencyKey: 'idempotency:revision:1'
+});
+const responseIdentity = {
+  decisionId: decisionEnvelope.decisionId,
+  entityId: decisionEnvelope.entityId,
+  worldRevision: decisionEnvelope.worldRevision,
+  mindRevision: decisionEnvelope.mindRevision,
+  contextSchemaVersion: decisionEnvelope.contextSchemaVersion,
+  providerConfigVersion: decisionEnvelope.providerConfigVersion,
+  idempotencyKey: decisionEnvelope.idempotencyKey
+};
+const acceptedDecision = revisionSeedRuntime.acceptDecisionResponse(decisionEnvelope, Object.assign({}, responseIdentity, {
+  proposal: { intention: 'perform the eligible action', action: { id: 'revision-action', targetId: fixtureId } }
+}));
+ok(acceptedDecision.ok && acceptedDecision.proposal.entityId === fixtureId,
+  'runtime accepts a matching response only after envelope identity and current revisions validate');
+revisionSeedRuntime.schedule({ id: 'revision-change', type: 'revision-fixture', dueAtMs: 1 });
+const staleDecision = revisionSeedRuntime.acceptDecisionResponse(decisionEnvelope, Object.assign({}, responseIdentity, {
+  proposal: { intention: 'perform the eligible action', action: { id: 'revision-action', targetId: fixtureId } }
+}));
+ok(!staleDecision.ok && staleDecision.stale && staleDecision.reason === 'world revision changed',
+  'runtime rejects a delayed decision response after authoritative world state changes');
+revisionSeedRuntime.leaveMarrow(800);
+const revisionSnapshot = revisionSeedRuntime.snapshot();
+ok(revisionSnapshot.worldRevision === revisionSeedRuntime.diagnostics().worldRevision,
+  'authoritative world revision survives a paused snapshot boundary');
+const revisionRestored = Runtime.createRuntime(revisionSnapshot);
+ok(revisionRestored.diagnostics().worldRevision === revisionSeedRuntime.diagnostics().worldRevision,
+  'authoritative world revision survives runtime restoration');
+
 console.log('unified runtime: ' + checks + ' checks passed');

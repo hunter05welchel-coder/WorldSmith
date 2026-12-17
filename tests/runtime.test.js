@@ -91,28 +91,32 @@ atomicRuntime.addMindBible({
 Runtime.REQUIRED_READINESS.forEach(component => atomicRuntime.markReady(component, Readiness.createTestEvidence(component)));
 atomicRuntime.activate(true, 30);
 atomicRuntime.enterMarrow(30);
-const atomicBible = Minds.createMindBible({
-  entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,
-  identity: { name: 'Transaction Witness' }, nature: { disposition: 'careful' }, perception: {},
-  personality: {}, drives: {}, capabilities: {}, voice: {}, relationships: [],
-  memories: [], knowledge: [], activeIntentions: [], conditions: {}, revision: 2
+const atomicBible = atomicRuntime.getMindBible(fixtureId);
+const nextAtomicBible = Object.assign({}, atomicBible, {
+  nature: Object.assign({}, atomicBible.nature, { disposition: 'careful' }),
+  revision: atomicBible.revision + 1,
+  memories: atomicBible.memories.concat([{
+    id: 'atomic-memory', eventId: 'runtime-test:2', content: 'I witnessed the event.',
+    source: 'direct-experience', worldTimeMs: 1
+  }])
 });
 atomicRuntime.schedule({ id: 'atomic-mind-event', type: 'atomic-fixture', dueAtMs: 1 });
 atomicRuntime.advance(31, () => ({
   updates: [],
   events: [{ type: 'atomic-mind-event', worldTimeMs: 1, actorIds: [], targetIds: [fixtureId], causeIds: [], payload: {} }],
-  mindUpdates: [{ entityId: fixtureId, bible: Object.assign({}, atomicBible, {
-    memories: [{ id: 'atomic-memory', eventId: 'runtime-test:2', content: 'I witnessed the event.', source: 'direct-experience', worldTimeMs: 1 }]
-  }) }]
+  mindUpdates: [{ entityId: fixtureId, bible: nextAtomicBible }]
 }));
 atomicRuntime.schedule({ id: 'atomic-invalid-memory', type: 'atomic-fixture', dueAtMs: 2 });
 const beforeAtomicFailure = atomicRuntime.diagnostics();
 assert.throws(() => atomicRuntime.advance(32, () => ({
   updates: [{ id: target.id, changes: { shouldNotCommit: true } }],
   events: [{ type: 'atomic-invalid-memory', worldTimeMs: 2, actorIds: [], targetIds: [], causeIds: [], payload: {} }],
-  mindUpdates: [{ entityId: fixtureId, bible: Object.assign({}, atomicBible, {
-    revision: 3,
-    memories: [{ id: 'invalid-memory', eventId: 'missing:999', content: 'Orphaned memory.', source: 'direct-experience', worldTimeMs: 2 }]
+  mindUpdates: [{ entityId: fixtureId, bible: Object.assign({}, nextAtomicBible, {
+    revision: nextAtomicBible.revision + 1,
+    memories: nextAtomicBible.memories.concat([{
+      id: 'invalid-memory', eventId: 'missing:999', content: 'Orphaned memory.',
+      source: 'direct-experience', worldTimeMs: 2
+    }])
   }) }]
 })), /outside the staged transaction history/); checks++;
 ok(atomicRuntime.diagnostics().worldTimeMs === beforeAtomicFailure.worldTimeMs, 'invalid mind memory rolls back the entire world transaction and clock');
@@ -120,7 +124,7 @@ ok(!atomicRuntime.getEntity(target.id).shouldNotCommit, 'invalid mind memory can
 atomicRuntime.leaveMarrow(31);
 const atomicSnapshot = atomicRuntime.snapshot();
 const committedAtomicBible = atomicSnapshot.mindBibles.find(item => item.entityId === fixtureId);
-ok(committedAtomicBible.revision === 2 && committedAtomicBible.memories.some(memory => memory.id === 'atomic-memory'), 'mind memory and its causal event commit together');
+ok(committedAtomicBible.revision === 3 && committedAtomicBible.memories.some(memory => memory.id === 'atomic-memory'), 'mind memory and its causal event commit together');
 ok(!atomicSnapshot.journal.some(event => event.type === 'atomic-invalid-memory'), 'failed mind/world transaction leaves no journal event behind');
 
 assert.throws(() => Runtime.createRuntime(Object.assign({}, seed, {

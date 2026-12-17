@@ -64,10 +64,26 @@ assert.strictEqual(controller.lifecycle(), 'paused', 'foregrounding does not res
 assert.strictEqual(controller.diagnostics().runtime.worldTimeMs, savedTime, 'no offline catch-up occurs');
 controller.dispose();
 
-const mismatch = Lifecycle.createLifecycleController;
-assert.throws(() => mismatch({
-  initialSnapshot: seed, saveStore: store, expectedWorldId: seed.worldId,
+const wrongCanon = Runtime.loadRuntime(store, {
+  expectedWorldId: seed.worldId,
+  expectedCanonRevision: 'different-canon-revision',
+  requirePaused: true
+});
+assert.strictEqual(wrongCanon.ok, false, 'restore rejects a canon revision mismatch');
+assert.match(wrongCanon.errors.join(' '), /canon revision/);
+const wrongWorld = Runtime.loadRuntime(store, {
+  expectedWorldId: 'another-world',
+  expectedCanonRevision: seed.canonRevision,
+  requirePaused: true
+});
+assert.strictEqual(wrongWorld.ok, false, 'restore rejects a world identity mismatch');
+const stillnessSave = Persistence.createSaveStore({
+  readFile: name => '',
+  writeFile: () => true
+}, { prefix: 'empty-stillness' });
+assert.throws(() => Lifecycle.createLifecycleController({
+  initialSnapshot: seed, saveStore: stillnessSave, expectedWorldId: seed.worldId,
   expectedCanonRevision: 'different-canon-revision', isMapActive: () => false,
   monotonicNow: () => 0
 }), /seed identity/);
-console.log('lifecycle controller: 18 checks passed');
+console.log('lifecycle controller: all checks passed');

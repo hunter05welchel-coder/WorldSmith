@@ -364,12 +364,21 @@ function build(root, T, L, opts) {
   // --- markers and labels
   const overlay = document.createElement('div'); overlay.style.cssText = 'position:absolute;inset:0;pointer-events:none'; root.appendChild(overlay);
   const marks = [];
-  const spatialState = opts.spatialState || null;
-  if (spatialState && (spatialState.schemaVersion !== 1 || !spatialState.coordinateSystem ||
-      spatialState.coordinateSystem.id !== 'marrow-frame-km-v1' ||
-      spatialState.coordinateSystem.frameWidthKm !== MAP_FRAME_KM || !Array.isArray(spatialState.features))) {
-    throw new Error('The supplied spatial state does not match the map coordinate contract.');
-  }
+  let spatialState = opts.spatialState || null;
+  const validateSpatialInput = state => {
+    if (!state || state.schemaVersion !== 1 || !state.coordinateSystem ||
+        state.coordinateSystem.id !== 'marrow-frame-km-v1' ||
+        state.coordinateSystem.frameWidthKm !== MAP_FRAME_KM || !Array.isArray(state.features) ||
+        !Number.isSafeInteger(state.worldTimeMs) || state.worldTimeMs < 0 ||
+        !Number.isSafeInteger(state.lastEventSequence) || state.lastEventSequence < 0) {
+      throw new Error('The supplied spatial state does not match the map coordinate contract.');
+    }
+    if (spatialState && (state.worldId !== spatialState.worldId || state.canonRevision !== spatialState.canonRevision)) {
+      throw new Error('Spatial updates must belong to the mounted world and canon revision.');
+    }
+    return state;
+  };
+  if (spatialState) validateSpatialInput(spatialState);
   const spatialById = new Map((spatialState ? spatialState.features : [])
     .filter(feature => feature.layer === 'settlement' && feature.geometry && feature.geometry.type === 'Point' &&
       feature.validTime && feature.validTime.fromWorldTimeMs <= spatialState.worldTimeMs &&
@@ -386,6 +395,95 @@ function build(root, T, L, opts) {
   (T.seas || []).forEach(([name, x, y]) => pins.push({ name, kind: 'sea', x, y }));
   (T.labels || []).forEach(([name, x, y]) => pins.push({ name, kind: 'feature', x, y }));
   const pinPos = (pin) => toWorld(pin.x, pin.y, land.heightAt(pin.x, pin.y)).add(new THREE.Vector3(0, pin.kind === 'region' ? 2.5 : 0.15, 0));
+  // Mutable simulation geometry is kept separate from canon-authored map pins.
+  // The renderer only draws geometry that already exists in the validated spatial state.
+  const spatialRoot = new THREE.Group(); spatialRoot.name = 'simulation-spatial-features'; scene.add(spatialRoot);
+  const spatialObjects = new Map();
+  const spatialStyles = {
+    physical: 0x83b9c8, settlement: 0xe9dfcf, infrastructure: 0xd7b17a,
+    sovereignty: 0xb98b72, deFactoControl: 0x9d8bc7, claim: 0xd8bd73,
+    disputed: 0xd18b72, historicalBorder: 0x8b969e, undergroundJurisdiction: 0x9a83bd
+  };
+  const spatialFingerprint = feature => JSON.stringify(feature);
+  function disposeSpatialObject(object) {
+    if (!object) return;
+    spatialRoot.remove(object);
+    object.traverse(child => {
+      if (child.geometry) child.geometry.dispose();
+      if (child.material) child.material.dispose();
+    });
+  }
+  function spatialWorldPoint(coordinate) {
+    const x = coordinate[0] / MAP_FRAME_KM, y = coordinate[1] / MAP_FRAME_KM;
+    const p = toWorld(x, y, land.heightAt(x, y));
+    if (coordinate.length > 2) p.y += Math.max(0, coordinate[2]) * UNIT;
+    return p;
+  }
+  function makeSpatialObject(feature) {
+    const color = spatialStyles[feature.layer] || 0xc8c3ba;
+    const group = new THREE.Group(); group.name = feature.id; group.userData.featureId = feature.id;
+    group.userData.featureLayer = feature.layer; group.userData.featureName = feature.name;
+    const geometry = feature.geometry;
+    if (geometry.type === 'Point') {
+      const marker = new THREE.Mesh(
+        new THREE.SphereGeometry(feature.layer === 'settlement' ? 0.72 : 0.48, 8, 6),
+        new THREE.MeshBasicMaterial({ color, depthTest: true })
+      );
+      marker.position.copy(spatialWorldPoint(geometry.coordinates));
+      group.add(marker);
+    } else {
+      const rings = geometry.type === 'LineString' ? [geometry.coordinates] : geometry.coordinates;
+      rings.forEach((ring, ringIndex) => {
+        const points = [];
+        for (let i = 0; i < ring.length; i++) {
+          const a = ring[i], b = ring[(i + 1) % ring.length];
+          const steps = geometry.type === 'LineString' ? Math.max(1, Math.min(512, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3))) : 1;
+          for (let step = 0; step < steps; step++) {
+            const t = step / steps;
+            points.push(spatialWorldPoint([
+              a[0] + (b[0] - a[0]) * t,
+              a[1] + (b[1] - a[1]) * t,
+              a.length > 2 && b.length > 2 ? a[2] + (b[2] - a[2]) * t : 0
+            ]));
+          }
+        }
+        if (geometry.type === 'Polygon' && ringIndex > 0 && points.length) points.push(points[0].clone());
+        const line = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(points),
+          new THREE.LineBasicMaterial({ color, transparent: true, opacity: feature.layer === 'historicalBorder' ? 0.55 : 0.88, depthTest: true })
+        );
+        line.frustumCulled = true; group.add(line);
+      });
+    }
+    return group;
+  }
+  function syncSpatialState(nextState) {
+    validateSpatialInput(nextState);
+    const visible = new Map();
+    nextState.features.forEach(feature => {
+      const valid = feature.validTime && feature.validTime.fromWorldTimeMs <= nextState.worldTimeMs &&
+        (feature.validTime.toWorldTimeMs == null || nextState.worldTimeMs < feature.validTime.toWorldTimeMs);
+      if (!valid || !feature.geometry || !['Point', 'LineString', 'Polygon'].includes(feature.geometry.type)) return;
+      // Existing canon pins already have their own marker and label. Never draw them twice.
+      if (feature.provenance && feature.provenance.sourceType === 'canon' && feature.status === 'anchor-only') return;
+      visible.set(feature.id, feature);
+    });
+    for (const [id, current] of spatialObjects) {
+      const next = visible.get(id);
+      if (!next || spatialFingerprint(next) !== current.fingerprint) {
+        disposeSpatialObject(current.object); spatialObjects.delete(id);
+      }
+    }
+    visible.forEach((feature, id) => {
+      if (spatialObjects.has(id)) return;
+      const object = makeSpatialObject(feature);
+      spatialRoot.add(object);
+      spatialObjects.set(id, { fingerprint: spatialFingerprint(feature), object });
+    });
+    spatialState = nextState;
+  }
+  if (spatialState) syncSpatialState(spatialState);
+
   pins.forEach(pin => {
     let elm;
     if (pin.kind === 'region' || pin.kind === 'sea' || (pin.kind === 'feature' && !pin.ref)) {
@@ -1075,6 +1173,7 @@ function build(root, T, L, opts) {
     seaReady() { return !!(seaW && seaW.beast); },
     _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders && !selected ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
+    setSpatialState(nextState) { syncSpatialState(nextState); },
     stats() { return { routes: routes.children.length, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     pause() { manuallyPaused = true; stopRender(); },
     resume() { manuallyPaused = false; startRender(); },

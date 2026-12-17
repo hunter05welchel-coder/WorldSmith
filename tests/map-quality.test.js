@@ -26,6 +26,7 @@ ok(bundle.includes('visibilityObserver.disconnect()') && bundle.includes('remove
 ok(bundle.includes('webglcontextlost') && bundle.includes('webglcontextrestored') && bundle.includes('onContextLost'), 'WebGL context loss is handled and rendering can recover');
 ok(bundle.includes('texture2D(uNoise, uv*37.0).rg - 0.5'), 'political border wobble uses one noise texture sample rather than two');
 ok(bundle.includes('let hdRequested=false;function requestHd()') && bundle.includes('dt<At*.24&&requestHd()'), 'high-detail terrain is requested only near the surface');
+ok(bundle.includes('materialsRequested=false') && bundle.includes('!lowPower&&requestMaterials()') && bundle.includes('dt<At*.24&&(requestHd(),requestMaterials())'), 'low-power devices defer material texture decoding until close zoom');
 ok(!bundle.includes('}}Ct();let wt=If.find'), 'high-detail terrain is not eagerly fetched at map startup');
 ok(bundle.includes('I.onerror=()=>{hdRequested=false}') && bundle.includes('catch(()=>{hdRequested=false})'), 'failed high-detail loads can be retried');
 ok(bundle.includes('uRealm') && bundle.includes('Realm borders'), 'political raster remains part of the map renderer');

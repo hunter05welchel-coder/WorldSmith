@@ -24,6 +24,7 @@ ok(globeSource.includes('FRAME_W = MAP_FRAME_KM / PLANET_KM') && globeSource.inc
 ok(mapSource.includes('const margin = (1 - MAP_KM / MAP_FRAME_KM) / 2') && mapSource.includes('const metresPerPixel = MAP_KM * 1000 / n'), 'globe textures crop the centred 940 km patch from the 1,000 km terrain frame without stretching');
 ok(Math.abs((1 - 940 / 1000) / 2 - 0.03) < 1e-9 && 1000 * (1 - 2 * 0.03) === 940, 'the known-world crop leaves exact 30 km margins on all sides');
 ok(mapSource.includes("card.querySelector('.scale')") && mapSource.includes("m.pin.scaleSummary ? 'Scale · ' + m.pin.scaleSummary"), 'map detail cards display canon-derived physical dimensions without fabricating geometry');
+ok(mapSource.includes("legend.style.display = layers.borders && !selected ? '' : 'none'") && mapSource.includes("legend.style.display = layers.borders ? '' : 'none'; return;"), 'the political legend yields space to selected detail cards and returns when closed');
 ok(appSource.includes('S.geographyAtlas.settlementScale') && appSource.includes('scaleSummary'), 'canon settlement dimensions are passed to the corresponding map pins');
 ok(mapSource.includes("borders: true") && mapSource.includes("Political regions (approx.)"), 'editable renderer shows canon political regions with an explicit approximation label');
 ok(mapSource.includes('Approximate regional control. Edges are not surveyed borders.'), 'political legend discloses that raster edges are not surveyed borders');

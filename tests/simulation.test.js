@@ -122,4 +122,5 @@ require('./deeds.test.js');
 require('./geography.test.js');
 require('./time-lapse.test.js');
 require('./map-quality.test.js');
+require('./realm-repair.test.js');
 require('./event-projection.test.js');

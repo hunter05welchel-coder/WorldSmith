@@ -120,7 +120,77 @@
     };
   }
 
-  const API = { validateProposal };
+  function safeRevision(value, label) {
+    if (!Number.isSafeInteger(value) || value < 0) throw new Error((label || 'revision') + ' must be a non-negative safe integer');
+    return value;
+  }
+  function deepFreeze(value) {
+    if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
+    Object.keys(value).forEach(key => deepFreeze(value[key]));
+    return Object.freeze(value);
+  }
+  function createEnvelope(input) {
+    object(input, 'decision envelope input');
+    const context = object(input.context, 'decision context');
+    if (!context.entity || !context.situation) throw new Error('decision context must contain entity and situation');
+    const envelope = {
+      schemaVersion: 1,
+      decisionId: id(input.decisionId, 'decision id'),
+      entityId: id(input.entityId, 'entity id'),
+      worldRevision: safeRevision(input.worldRevision, 'world revision'),
+      mindRevision: safeRevision(input.mindRevision, 'mind revision'),
+      contextSchemaVersion: id(input.contextSchemaVersion, 'context schema version'),
+      providerConfigVersion: id(input.providerConfigVersion, 'provider config version'),
+      idempotencyKey: id(input.idempotencyKey, 'idempotency key'),
+      context: JSON.parse(JSON.stringify(context))
+    };
+    if (envelope.context.entity.id !== 'self') throw new Error('decision context must use the private self identity alias');
+    if (envelope.context.entity.memories == null || !Array.isArray(envelope.context.entity.memories)) {
+      throw new Error('decision context must contain the mind memory boundary');
+    }
+    return deepFreeze(envelope);
+  }
+
+  function validateEnvelopeResponse(envelope, response) {
+    const errors = [];
+    if (!envelope || envelope.schemaVersion !== 1) return { ok: false, errors: ['known decision envelope is required'], proposal: null };
+    if (!response || typeof response !== 'object' || Array.isArray(response)) {
+      return { ok: false, errors: ['decision response must be an object'], proposal: null };
+    }
+    ['decisionId', 'entityId', 'worldRevision', 'mindRevision', 'contextSchemaVersion', 'providerConfigVersion', 'idempotencyKey']
+      .forEach(key => { if (response[key] !== envelope[key]) errors.push('decision response identity mismatch: ' + key); });
+    if (errors.length) return { ok: false, errors, proposal: null };
+    const validated = validateProposal(envelope.context, response.proposal);
+    return { ok: validated.ok, errors: validated.errors, proposal: validated.proposal };
+  }
+
+  function checkFreshness(envelope, current) {
+    if (!envelope || envelope.schemaVersion !== 1) return { fresh: false, reason: 'known decision envelope is required' };
+    if (!current || typeof current !== 'object') return { fresh: false, reason: 'current authoritative revisions are required' };
+    if (current.worldRevision !== envelope.worldRevision) return { fresh: false, reason: 'world revision changed' };
+    if (current.mindRevision !== envelope.mindRevision) return { fresh: false, reason: 'Mind Bible revision changed' };
+    return { fresh: true, reason: null };
+  }
+
+  function orderForArbitration(candidates) {
+    if (!Array.isArray(candidates)) throw new Error('arbitration candidates must be an array');
+    const seen = new Set();
+    const ordered = candidates.map(candidate => {
+      object(candidate, 'arbitration candidate');
+      const decisionId = id(candidate.decisionId, 'decision id');
+      const entityId = id(candidate.entityId, 'entity id');
+      const worldRevision = safeRevision(candidate.worldRevision, 'world revision');
+      if (seen.has(decisionId)) throw new Error('duplicate decision id in arbitration batch: ' + decisionId);
+      seen.add(decisionId);
+      return Object.assign({}, candidate, { decisionId, entityId, worldRevision });
+    });
+    ordered.sort((a, b) => a.worldRevision - b.worldRevision ||
+      (a.entityId < b.entityId ? -1 : a.entityId > b.entityId ? 1 : 0) ||
+      (a.decisionId < b.decisionId ? -1 : a.decisionId > b.decisionId ? 1 : 0));
+    return ordered;
+  }
+
+  const API = { validateProposal, createEnvelope, validateEnvelopeResponse, checkFreshness, orderForArbitration };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.WorldSimulationDecisions = API;
 })(typeof window !== 'undefined' ? window : this);

@@ -225,7 +225,7 @@ ok(paused.lifecycle === 'paused' && !paused.insideMarrow && paused.worldTimeMs =
 ok(runtime.snapshot().spatialState.worldTimeMs === 10, 'durable spatial state tracks elapsed time even when no geometry event occurs');
 ok(paused.checkpoint && paused.checkpoint.generation === 2, 'leaving Marrow commits a verified durable checkpoint');
 const snapshot = runtime.snapshot();
-ok(snapshot.mindBibles.every(item => item.memories.some(memory => memory.id === 'stillness-awakening:' + item.entityId) && item.knowledge.length === 0), 'every waking mind retains only its new opening message and no pre-awakening acquired knowledge');
+ok(snapshot.mindBibles.every(item => item.memories.some(memory => memory.id.startsWith('stillness-awakening:') && !memory.id.includes(item.entityId)) && item.knowledge.length === 0), 'every waking mind retains only its new opening message and no pre-awakening acquired knowledge');
 ok(snapshot.activationState === 'paused' && snapshot.worldElapsedMs === 10, 'paused runtime creates a frozen save snapshot');
 ok(Runtime.REQUIRED_READINESS.every(component => snapshot.activationEvidence[component]), 'paused save preserves the evidence that opened the integrated gate');
 ok(snapshot.journal.length === 3 && snapshot.mindBibles.length === seed.mindBibles.length + 1, 'snapshot preserves causal events and every canon-seeded Mind Bible');

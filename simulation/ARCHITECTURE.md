@@ -148,7 +148,7 @@ Physical and political geometry must be versioned by world time and changed thro
 
 Scale anchors are fixed by current canon: Marrow is about eleven Earth diameters; the known-world span is about 940 km west-to-east; the Sink is about 65 km across. The terrain raster declares a 1,000 km frame and a Sink radius fraction of 0.034, yielding 68 km across, a close scale check. The 940 km span and 1,000 km frame are distinct values until the frame margins are explicitly calibrated. Existing map pins are normalized point positions, not geodetic coordinates or area boundaries.
 
-**Current gap:** the compiler is loaded by the app and included in automated tests, but the existing renderer does not yet draw political overlays from it. Canonical region and kingdom polygons, a fully calibrated planetary projection, surveyed settlement footprints, and a verified terrain-to-canon fit remain unfinished. Keep the world activation gate closed until the acceptance tests in the geographic realization specification pass.
+**Current gap:** the compiler is loaded by the app and included in automated tests, and the renderer already has an optional eight-class Realm borders raster layer. The compiler and renderer are not yet unified through one versioned political geometry source, and the Drownlands and Ashward region pins currently fall on unassigned raster cells. Canonical region and kingdom polygons, a fully calibrated planetary projection, surveyed settlement footprints, and a verified terrain-to-canon fit remain unfinished. Keep the world activation gate closed until the acceptance tests in the geographic realization specification pass.
 
 ## 6. Entity and relationship model
 

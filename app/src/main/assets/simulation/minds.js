@@ -228,8 +228,14 @@
   function buildContext(bibleInput, situationInput) {
     const bible = createMindBible(bibleInput);
     const situation = object(situationInput || {}, 'situation');
-    const ownPerception = clone(list(situation.perceivedEntities || [], 'perceived entities'));
-    const eligibleActions = clone(list(situation.eligibleActions || [], 'eligible actions'));
+    const ownPerception = clone(list(situation.perceivedEntities || [], 'perceived entities'))
+      .filter(entity => !entity || entity.id !== bible.entityId);
+    const eligibleActions = clone(list(situation.eligibleActions || [], 'eligible actions')).map(action => {
+      if (action && Array.isArray(action.targetIds)) {
+        action.targetIds = action.targetIds.map(targetId => targetId === bible.entityId ? 'self' : targetId);
+      }
+      return action;
+    });
     const publicConditions = clone(object(situation.immediateConditions || {}, 'immediate conditions'));
 
     const visibleIdentity = safeContext(bible.identity);

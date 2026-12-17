@@ -159,15 +159,15 @@ ok(runtime.getEntity(target.id).id === target.id, 'rejected transaction cannot a
 const paused = runtime.leaveMarrow(110);
 ok(paused.lifecycle === 'paused' && !paused.insideMarrow && paused.worldTimeMs === 10, 'leaving the living map freezes elapsed world time');
 ok(runtime.snapshot().spatialState.worldTimeMs === 10, 'durable spatial state tracks elapsed time even when no geometry event occurs');
-ok(paused.checkpoint && paused.checkpoint.generation === 1, 'leaving Marrow commits a verified durable checkpoint');
+ok(paused.checkpoint && paused.checkpoint.generation === 2, 'leaving Marrow commits a verified durable checkpoint');
 const snapshot = runtime.snapshot();
 ok(snapshot.activationState === 'paused' && snapshot.worldElapsedMs === 10, 'paused runtime creates a frozen save snapshot');
 ok(Runtime.REQUIRED_READINESS.every(component => snapshot.activationEvidence[component]), 'paused save preserves the evidence that opened the integrated gate');
-ok(snapshot.journal.length === 2 && snapshot.mindBibles.length === seed.mindBibles.length + 1, 'snapshot preserves causal events and every canon-seeded Mind Bible');
+ok(snapshot.journal.length === 3 && snapshot.mindBibles.length === seed.mindBibles.length + 1, 'snapshot preserves causal events and every canon-seeded Mind Bible');
 const saved = runtime.save();
-ok(saved.generation === 2, 'manual save advances the verified two-slot store after the exit checkpoint');
+ok(saved.generation === 3, 'manual save advances the verified two-slot store after the exit checkpoint');
 const loadedRuntime = Runtime.loadRuntime(store);
-ok(loadedRuntime.ok && loadedRuntime.generation === 2 && !loadedRuntime.recovered, 'runtime restores through the durable snapshot store');
+ok(loadedRuntime.ok && loadedRuntime.generation === 3 && !loadedRuntime.recovered, 'runtime restores through the durable snapshot store');
 let restored = loadedRuntime.runtime;
 assert.throws(() => restored.addMindBible({}), /only be created in Stillness/); checks++;
 ok(restored.lifecycle() === 'paused' && restored.diagnostics().worldTimeMs === 10, 'paused snapshot restores without auto-resuming');
@@ -187,12 +187,12 @@ const resolveSkipProcess = (job, context) => {
   };
   return {
     updates: [{ id: target.id, changes: { testCounter: 3 } }],
-    events: [{ type: 'seasonal-child-resolved', worldTimeMs: context.worldTimeMs, actorIds: [target.id], targetIds: [], causeIds: ['runtime-test:3'], payload: { jobId: job.id } }]
+    events: [{ type: 'seasonal-child-resolved', worldTimeMs: context.worldTimeMs, actorIds: [target.id], targetIds: [], causeIds: ['runtime-test:4'], payload: { jobId: job.id } }]
   };
 };
 const firstSkipBatch = restored.skipTo(100, resolveSkipProcess, 1);
 ok(!firstSkipBatch.complete && firstSkipBatch.worldTimeMs === 30 && firstSkipBatch.processed[0] === 'skip-parent', 'time skip commits a bounded first batch without jumping past unfinished scheduled work');
-ok(firstSkipBatch.pendingSkip.targetWorldTimeMs === 100 && firstSkipBatch.checkpoint.generation === 5, 'partial skip target and cursor are durably checkpointed');
+ok(firstSkipBatch.pendingSkip.targetWorldTimeMs === 100 && firstSkipBatch.checkpoint.generation === 6, 'partial skip target and cursor are durably checkpointed');
 const resumedLoad = Runtime.loadRuntime(store);
 ok(resumedLoad.ok && resumedLoad.runtime.pendingSkip().targetWorldTimeMs === 100, 'pending skip restores from the durable snapshot after reload');
 restored = resumedLoad.runtime;
@@ -202,10 +202,10 @@ ok(restored.presentationFrame().spatialState.features.some(feature => feature.id
 const middleSkipBatch = restored.advanceSkipBatch(resolveSkipProcess, 1, 70);
 ok(!middleSkipBatch.complete && middleSkipBatch.worldTimeMs === 70 && middleSkipBatch.processed[0] === 'skip-child', 'time-lapse batch advances the authoritative world through an intermediate timestamp while resolving causal work');
 ok(middleSkipBatch.pendingSkip.targetWorldTimeMs === 100 && middleSkipBatch.progress === 0.625, 'intermediate visual progress retains the exact final target and reports fractional completion');
-ok(middleSkipBatch.checkpoint.generation === 6, 'intermediate time-lapse state is durably checkpointed');
+ok(middleSkipBatch.checkpoint.generation === 7, 'intermediate time-lapse state is durably checkpointed');
 const skipped = restored.advanceSkipBatch(resolveSkipProcess, 1, 100);
 ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed.length === 0, 'final time-lapse batch reaches the exact destination after the intermediate batch');
-ok(skipped.checkpoint.generation === 7 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
+ok(skipped.checkpoint.generation === 8 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
 ok(restored.presentationFrame().spatialState.worldTimeMs === 100 && restored.presentationFrame().spatialState.lastEventSequence === restored.journal().length, 'completed skip persists spatial time and event cursor at the exact destination');
 ok(restored.getEntity(target.id).testCounter === 3, 'time skip commits all process state changes to the authoritative entity registry');
 ok(restored.journal().some(event => event.type === 'seasonal-child-resolved' && event.worldTimeMs === 40), 'time skip preserves each event at its actual scheduled world time');

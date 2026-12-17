@@ -304,17 +304,37 @@
           if (safetyCount > 1000000) throw new Error('skip exceeded the one-million-process safety ceiling; no changes were committed');
         }
 
+        if (!saveStore) throw new Error('a durable save store is required for time skips');
         const nextRegistry = staged.snapshot();
-        const currentIds = new Set(registry.list().map(entity => entity.id));
         nextRegistry.forEach(entity => {
-          const current = registry.get(entity.id);
-          if (!current) throw new Error('skip cannot create entities until the entity-creation transaction is implemented');
+          if (!registry.get(entity.id)) throw new Error('skip cannot create entities until the entity-creation transaction is implemented');
+        });
+        const frozenClock = clock.snapshot();
+        const checkpointSnapshot = Snapshots.createSnapshot({
+          worldId,
+          canonRevision: input.canonRevision,
+          engineVersion: input.engineVersion,
+          clock: { elapsedMs: targetWorldTimeMs, fractionalMs: frozenClock.fractionalMs, running: false },
+          randomState: stagedRandom.snapshot(),
+          lastEventSequence: stagedJournal.lastSequence(),
+          entities: nextRegistry,
+          relationships,
+          processes: stagedScheduler.pending(),
+          journal: stagedJournal.list(),
+          mindBibles: Array.from(minds.values()).map(clone)
+        });
+        checkpointSnapshot.activationState = 'paused';
+        checkpointSnapshot.activationEvidence = clone(readiness);
+        // Persist the fully validated result before mutating the live in-memory runtime.
+        // If the durable write fails, the old world remains intact and can be retried.
+        const checkpoint = Snapshots.saveSnapshot(saveStore, checkpointSnapshot);
+
+        nextRegistry.forEach(entity => {
           const changes = Object.assign({}, entity);
           delete changes.id;
           delete changes.type;
           registry.update(entity.id, changes);
         });
-        // Commit only after every process and event has validated.
         const stagedEvents = stagedJournal.list().slice(journal.list().length);
         stagedEvents.forEach(event => journal.append(event));
         scheduler = stagedScheduler;
@@ -326,7 +346,8 @@
           complete: true,
           processed,
           events: emitted,
-          transactionCount: processed.length
+          transactionCount: processed.length,
+          checkpoint
         };
       },
       addMindBible(inputBible) {

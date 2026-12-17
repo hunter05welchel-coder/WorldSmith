@@ -66,4 +66,24 @@ assert.throws(() => ProcessResolvers.resolve(randomDivergence,
     return { context: { random: () => random.next() }, capture: () => ({ randomState: random.snapshot() }) };
   }), /different transactions|different deterministic state/);
 assert.strictEqual(ProcessResolvers.canResolve(registry), true);
+
+const unsupportedTransaction = ProcessResolvers.createRegistry([{
+  type: 'fixture-unsupported-field', version: '1.0.0',
+  sourceReferences: ['tests/process-resolvers.test.js'],
+  determinismContract: 'replay-verified-v1',
+  resolve() { return { updates: [], events: [], executeArbitraryCode: true }; }
+}]);
+assert.throws(() => ProcessResolvers.resolve(unsupportedTransaction,
+  { id: 'unsupported-1', type: 'fixture-unsupported-field' }, contextFactory(1)),
+/unsupported field: executeArbitraryCode/);
+
+const malformedTransaction = ProcessResolvers.createRegistry([{
+  type: 'fixture-malformed-list', version: '1.0.0',
+  sourceReferences: ['tests/process-resolvers.test.js'],
+  determinismContract: 'replay-verified-v1',
+  resolve() { return { updates: {}, events: [] }; }
+}]);
+assert.throws(() => ProcessResolvers.resolve(malformedTransaction,
+  { id: 'malformed-1', type: 'fixture-malformed-list' }, contextFactory(1)),
+/field must be an array: updates/);
 console.log('process resolver registry: all checks passed');

@@ -45,6 +45,7 @@ for (const transition of prepared.transitions) {
   assert.strictEqual(bible.relationships.length, 0, 'remembered relationship knowledge is cleared');
   assert.strictEqual(bible.activeIntentions.length, 0, 'pre-awakening intentions do not survive memory loss');
   assert.strictEqual(bible.memories[0].eventId, 'awakening-test:1');
+  assert.ok(!bible.memories[0].id.includes(bible.entityId), 'memory identifiers do not leak the canonical entity name');
   assert.strictEqual(bible.memories[0].source, 'communication');
   assert.ok(bible.memories[0].content.includes('mysteriously dissolved'));
   assert.ok(bible.memories[0].content.includes('wiped away your memories'));

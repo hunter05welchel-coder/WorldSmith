@@ -368,16 +368,16 @@ ok(runtime.getEntity(target.id).id === target.id, 'rejected transaction cannot a
 const paused = runtime.leaveMarrow(110, () => ({ updates: [], events: [] }));
 ok(paused.lifecycle === 'paused' && !paused.insideMarrow && paused.worldTimeMs === 10, 'leaving the living map freezes elapsed world time');
 ok(runtime.snapshot().spatialState.worldTimeMs === 10, 'durable spatial state tracks elapsed time even when no geometry event occurs');
-ok(paused.checkpoint && paused.checkpoint.generation === 2, 'leaving Marrow commits a verified durable checkpoint');
+ok(paused.checkpoint && paused.checkpoint.generation === 3, 'leaving Marrow commits a verified durable checkpoint');
 const snapshot = runtime.snapshot();
 ok(snapshot.mindBibles.every(item => item.memories.some(memory => memory.id.startsWith('stillness-awakening:') && !memory.id.includes(item.entityId)) && item.knowledge.length === 0), 'every waking mind retains only its new opening message and no pre-awakening acquired knowledge');
 ok(snapshot.activationState === 'paused' && snapshot.worldElapsedMs === 10, 'paused runtime creates a frozen save snapshot');
 ok(Runtime.REQUIRED_READINESS.every(component => snapshot.activationEvidence[component]), 'paused save preserves the evidence that opened the integrated gate');
 ok(snapshot.journal.length === 3 && snapshot.mindBibles.length === seed.mindBibles.length + 1, 'snapshot preserves causal events and every canon-seeded Mind Bible');
 const saved = runtime.save();
-ok(saved.generation === 3, 'manual save advances the verified two-slot store after the exit checkpoint');
+ok(saved.generation === 4, 'manual save advances the verified two-slot store after the exit checkpoint');
 const loadedRuntime = Runtime.loadRuntime(store);
-ok(loadedRuntime.ok && loadedRuntime.generation === 3 && !loadedRuntime.recovered, 'runtime restores through the durable snapshot store');
+ok(loadedRuntime.ok && loadedRuntime.generation === 4 && !loadedRuntime.recovered, 'runtime restores through the durable snapshot store');
 let restored = loadedRuntime.runtime;
 assert.throws(() => restored.addMindBible({}), /only be created in Stillness/); checks++;
 ok(restored.lifecycle() === 'paused' && restored.diagnostics().worldTimeMs === 10, 'paused snapshot restores without auto-resuming');
@@ -405,7 +405,7 @@ const resolveSkipProcess = (job, context) => {
 };
 const firstSkipBatch = restored.skipTo(100, resolveSkipProcess, 1);
 ok(!firstSkipBatch.complete && firstSkipBatch.worldTimeMs === 30 && firstSkipBatch.processed[0] === 'skip-parent', 'time skip commits a bounded first batch without jumping past unfinished scheduled work');
-ok(firstSkipBatch.pendingSkip.targetWorldTimeMs === 100 && firstSkipBatch.checkpoint.generation === 6, 'partial skip target and cursor are durably checkpointed');
+ok(firstSkipBatch.pendingSkip.targetWorldTimeMs === 100 && firstSkipBatch.checkpoint.generation === 7, 'partial skip target and cursor are durably checkpointed');
 const resumedLoad = Runtime.loadRuntime(store);
 ok(resumedLoad.ok && resumedLoad.runtime.pendingSkip().targetWorldTimeMs === 100, 'pending skip restores from the durable snapshot after reload');
 restored = resumedLoad.runtime;
@@ -415,10 +415,10 @@ ok(restored.presentationFrame().spatialState.features.some(feature => feature.id
 const middleSkipBatch = restored.advanceSkipBatch(resolveSkipProcess, 1, 70);
 ok(!middleSkipBatch.complete && middleSkipBatch.worldTimeMs === 70 && middleSkipBatch.processed[0] === 'skip-child', 'time-lapse batch advances the authoritative world through an intermediate timestamp while resolving causal work');
 ok(middleSkipBatch.pendingSkip.targetWorldTimeMs === 100 && middleSkipBatch.progress === 0.625, 'intermediate visual progress retains the exact final target and reports fractional completion');
-ok(middleSkipBatch.checkpoint.generation === 7, 'intermediate time-lapse state is durably checkpointed');
+ok(middleSkipBatch.checkpoint.generation === 8, 'intermediate time-lapse state is durably checkpointed');
 const skipped = restored.advanceSkipBatch(resolveSkipProcess, 1, 100);
 ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed.length === 0, 'final time-lapse batch reaches the exact destination after the intermediate batch');
-ok(skipped.checkpoint.generation === 8 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
+ok(skipped.checkpoint.generation === 9 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
 ok(restored.presentationFrame().spatialState.worldTimeMs === 100 && restored.presentationFrame().spatialState.lastEventSequence === restored.journal().length, 'completed skip persists spatial time and event cursor at the exact destination');
 ok(restored.getEntity(target.id).testCounter === 3, 'time skip commits all process state changes to the authoritative entity registry');
 ok(restored.journal().some(event => event.type === 'seasonal-child-resolved' && event.worldTimeMs === 40), 'time skip preserves each event at its actual scheduled world time');
@@ -447,4 +447,46 @@ assert.throws(() => Runtime.createRuntime(Object.assign({}, snapshot, { activati
 const failedRuntime = Runtime.createRuntime(seed);
 assert.throws(() => failedRuntime.markReady('worldRules', 'valid evidence'), /failed verification/); checks++;
 assert.throws(() => failedRuntime.activate(true, 0), /gate is closed/); checks++;
+const durableFiles = {};
+const durableBaseStore = Persistence.createSaveStore({
+  readFile: name => durableFiles[name] || '',
+  writeFile: (name, value) => { durableFiles[name] = value; return true; }
+}, { prefix: 'active-transaction-durability' });
+let rejectDurableWrite = false;
+const durableStore = {
+  save(snapshot) {
+    if (rejectDurableWrite) throw new Error('simulated durable write failure');
+    return durableBaseStore.save(snapshot);
+  },
+  load() { return durableBaseStore.load(); },
+  inspect() { return durableBaseStore.inspect(); }
+};
+const durableRuntime = Runtime.createRuntime(testSeed, { saveStore: durableStore });
+Runtime.REQUIRED_READINESS.forEach(component => durableRuntime.markReady(component, Readiness.createTestEvidence(component)));
+durableRuntime.activate(true, 500);
+durableRuntime.enterMarrow(500);
+durableRuntime.schedule({ id: 'durable-process', type: 'durable-fixture', dueAtMs: 5 });
+const durableInitialJournalCount = durableRuntime.journal().length;
+rejectDurableWrite = true;
+assert.throws(() => durableRuntime.advance(510, () => ({
+  updates: [{ id: target.id, changes: { durableWrite: 'committed' } }],
+  events: [{ type: 'durable-process-committed', worldTimeMs: 5, actorIds: [], targetIds: [target.id], causeIds: [], payload: {} }]
+})), /simulated durable write failure/); checks++;
+ok(durableRuntime.diagnostics().worldTimeMs === 0, 'failed active checkpoint leaves the world clock unchanged');
+ok(durableRuntime.diagnostics().pendingProcessCount === 1, 'failed active checkpoint retains the scheduled process for retry');
+ok(!durableRuntime.getEntity(target.id).durableWrite, 'failed active checkpoint does not leak staged entity mutations');
+ok(durableRuntime.journal().length === durableInitialJournalCount, 'failed active checkpoint does not publish a causal event');
+ok(durableBaseStore.inspect().manifest.currentGeneration === 1, 'failed active checkpoint leaves the prior durable generation intact');
+rejectDurableWrite = false;
+const durableAdvance = durableRuntime.advance(510, () => ({
+  updates: [{ id: target.id, changes: { durableWrite: 'committed' } }],
+  events: [{ type: 'durable-process-committed', worldTimeMs: 5, actorIds: [], targetIds: [target.id], causeIds: [], payload: {} }]
+}));
+ok(durableAdvance.checkpoint && durableAdvance.checkpoint.generation === 2,
+  'successful active process transaction persists its complete paused recovery checkpoint before commit');
+const durableRestore = Runtime.loadRuntime(durableStore, { requirePaused: true });
+ok(durableRestore.ok && durableRestore.runtime.getEntity(target.id).durableWrite === 'committed' &&
+  durableRestore.runtime.journal().some(event => event.type === 'durable-process-committed'),
+  'a process restart can recover the complete committed transaction from the active checkpoint');
+
 console.log('unified runtime: ' + checks + ' checks passed');

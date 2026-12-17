@@ -43,7 +43,7 @@
     (processes || []).slice().sort((a, b) => (a.sequence || 0) - (b.sequence || 0)).forEach(job => scheduler.schedule(job));
     return scheduler;
   }
-  function validateEvent(event, worldTimeMs, registry) {
+  function validateEvent(event, worldTimeMs, registry, journal) {
     record(event, 'event');
     id(event.type, 'event type');
     if (event.worldTimeMs !== worldTimeMs) throw new Error('transaction event must use the committed world time');
@@ -208,7 +208,7 @@
             staged.update(entityId, changes);
           });
           events.forEach(event => {
-            validateEvent(event, targetTime, staged);
+            validateEvent(event, targetTime, staged, stagedJournal);
             stagedJournal.append(event);
           });
           transactions.push({ jobId: job.id, updates, events });

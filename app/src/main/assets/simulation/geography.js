@@ -84,7 +84,20 @@
       sinkDiameterWithinTenPercent: sinkTerrainDiameterKm == null ? null : Math.abs(sinkTerrainDiameterKm - sinkCanonDiameterKm) / sinkCanonDiameterKm <= 0.10,
       note: 'The 940 km known-world span and 1,000 km terrain frame are distinct source measurements; do not rescale pins until the frame margins and projection are verified.'
     };
-    const missingPins = regions.concat(places, geographicFeatures).filter(record => !record.mapPin).map(record => record.id);
+    const isMobilePlace = record => /mobile|travell?ing|nomadic|itinerant|roving/i.test(
+      [record.fields.Type, record.fields.Description, record.fields.Layout].filter(Boolean).join(' ')
+    );
+    const mobilePlaces = places.filter(isMobilePlace);
+    const fixedPlaces = places.filter(record => !isMobilePlace(record));
+    const missingPins = regions.concat(fixedPlaces).filter(record => !record.mapPin).map(record => record.id);
+    const featureGeometryRequirements = geographicFeatures.map(record => ({
+      id: record.id,
+      name: record.name,
+      sourceSection: record.section,
+      spatialForm: record.fields['Spatial form'] || null,
+      role: /^weather$/i.test(record.section) ? 'time-varying-phenomenon' : 'physical-feature',
+      status: record.fields['Spatial form'] ? 'form-specified' : 'geometry-not-yet-authored'
+    }));
     const routeIssues = routes.filter(route => route.path.length < 2).map(route => route.id);
     return {
       version: 1,
@@ -98,6 +111,8 @@
       politicalGroups,
       governments,
       regionControl,
+      featureGeometryRequirements,
+      mobilePlaces: mobilePlaces.map(record => ({ id: record.id, name: record.name, reason: record.fields.Type || record.fields.Description || 'mobile entity' })),
       politicalRaster: {
         available: !!(terrain && terrain.realm && terrain.rn),
         resolution: terrain && terrain.rn || null,
@@ -123,6 +138,8 @@
         routeCount: routes.length,
         politicalGroupCount: politicalGroups.length,
         missingMapPins: missingPins,
+        mobilePlacesWithoutFixedPins: mobilePlaces.filter(record => !record.mapPin).map(record => record.id),
+        featuresWithoutSpatialForm: featureGeometryRequirements.filter(record => !record.spatialForm).map(record => record.id),
         routesWithoutUsablePath: routeIssues,
         mapFrameScaleVerified: !!(terrainInfo && scaleChecks.sinkDiameterWithinTenPercent),
         boundaryGeometryAuthored: false,

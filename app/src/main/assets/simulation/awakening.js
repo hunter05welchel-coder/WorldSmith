@@ -107,7 +107,7 @@
   function eligibleMindEntities(entities) {
     const eligibleKinds = ['person', 'being', 'creature', 'leviathan', 'distributed-mind'];
     return entities.filter(entity => {
-      if (!entity || entity.active === false || !eligibleKinds.includes(entity.type || entity.kind)) return false;
+      if (!entity || entity.active === false || entity.stateKind === 'simulation-generated' || !eligibleKinds.includes(entity.type || entity.kind)) return false;
       const fields = Array.isArray(entity.fields) ? entity.fields : [];
       const life = fields.find(field => field && field.label === 'Alive / dead / unknown');
       return !(life && /\b(dead|unknown)\b/i.test(life.value));

@@ -2,6 +2,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const zlib = require('zlib');
 const World = require('../app/src/main/assets/world.js');
 const Geography = require('../app/src/main/assets/simulation/geography.js');
 const root = path.join(__dirname, '..', 'world');
@@ -39,6 +40,40 @@ ok(atlas.physicalScale.canonKnownWorldWidthKm === 940, 'known-world width preser
 ok(atlas.physicalScale.terrainRasterFrameWidthKm === 1000, 'terrain frame retains its authored 1000 km size');
 ok(Math.abs(atlas.physicalScale.terrainSinkDiameterKm - 68) < 0.0001, 'terrain Sink diameter is measured from its actual terrain parameters');
 ok(atlas.physicalScale.sinkDiameterWithinTenPercent, 'terrain Sink scale agrees with the approximately 65 km canon diameter');
+
+// The existing renderer already has an eight-class political raster. Verify its
+// semantic labels against canon region anchors instead of assuming the colours are right.
+const terrain = terrainContext.MARROW_TERRAIN;
+const realmPixels = zlib.inflateSync(Buffer.from(terrain.realm, 'base64'));
+const realmSize = terrain.rn;
+const expectedRealm = {
+  'The Warm Barrens': 0,
+  'The Heartlands of Varrow': 1,
+  'The Pale': 2,
+  'The Spine': 3,
+  'The Drownlands': 4,
+  'The Ashward': 5,
+  'The Sink': 6,
+  'Greyroot': 7
+};
+function realmAtPin(pin) {
+  const x = Math.max(0, Math.min(realmSize - 1, Math.floor(pin.xPercent / 100 * realmSize)));
+  const y = Math.max(0, Math.min(realmSize - 1, Math.floor(pin.yPercent / 100 * realmSize)));
+  const counts = new Map();
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+    const xx = Math.max(0, Math.min(realmSize - 1, x + dx));
+    const yy = Math.max(0, Math.min(realmSize - 1, y + dy));
+    const value = realmPixels[yy * realmSize + xx];
+    counts.set(value, (counts.get(value) || 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+}
+for (const [name, expected] of Object.entries(expectedRealm)) {
+  const region = atlas.regions.find(item => item.name === name);
+  ok(!!region && !!region.mapPin, name + ' has an authored region anchor');
+  ok(realmAtPin(region.mapPin) === expected, name + ' political raster class matches its canon anchor');
+}
+ok([...new Set(realmPixels)].every(value => value <= 7 || value === 255), 'political raster uses only documented realm classes and unassigned cells');
 
 ok(Geography.validPin('38.5, 52.8').xPercent === 38.5, 'valid authored pins parse');
 ok(Geography.validPin('120, 52.8') === null, 'out-of-frame pins are rejected');

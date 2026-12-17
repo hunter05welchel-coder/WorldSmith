@@ -60,3 +60,9 @@ There are important unfinished integrations. In particular, there is no provider
 **World clock:** stopped.  
 **Activation evidence:** intentionally incomplete.  
 **Production AI dispatch:** not enabled.
+
+## Stillness awakening event
+
+**Approved requirement added 2026-12-17.** The first transition out of Stillness includes one tailored private mental message for every eligible waking mind. It explains the frozen existence, mysteriously dissolved curse, and resulting memory loss. The sender is perceived as a power greater than the recipient; its identity and motives remain unspecified. Each mind's prior autobiographical memories are cleared while canon-defined identity, instincts, language, species cognition, and other non-episodic capacities are handled according to their actual nature. The message becomes a new post-awakening memory. The Choir receives one message as one distributed mind. The beings retain their canon-defined world-awareness without having erased personal memories silently restored.
+
+This is a consequential world-opening transaction, not presentation-only text. It requires atomic/recoverable per-mind delivery and memory transitions, deterministic idempotency, durable save/restore, replay verification, and faithful scene/dialogue/Chronicle projection. The message source, curse origin, caster, and purpose must not be invented. This adds a mandatory first-awakening implementation and readiness requirement; it does not authorize runtime entry, provider dispatch, activation, or clock start.

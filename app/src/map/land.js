@@ -490,11 +490,13 @@ function loadMaterials(uni, isAlive, lowPower = false) {
     if (!isAlive()) return;
     const w = MAT_SIZE, hgt = MAT_SIZE * MAT_N, cv = document.createElement('canvas'); cv.width = w; cv.height = hgt;
     const g = cv.getContext('2d', { willReadFrequently: true });
-    g.drawImage(ci, 0, 0); const colour = g.getImageData(0, 0, w, hgt).data;
+    g.drawImage(ci, 0, 0); let colour = g.getImageData(0, 0, w, hgt).data;
     const data = new Uint8Array(w * hgt * 4);
     for (let i = 0; i < w * hgt; i++) { data[i * 4] = colour[i * 4]; data[i * 4 + 1] = colour[i * 4 + 1]; data[i * 4 + 2] = colour[i * 4 + 2]; }
-    g.clearRect(0, 0, w, hgt); g.drawImage(hi, 0, 0); const heights = g.getImageData(0, 0, w, hgt).data;
+    colour = null; ci = null;
+    g.clearRect(0, 0, w, hgt); g.drawImage(hi, 0, 0); let heights = g.getImageData(0, 0, w, hgt).data;
     for (let i = 0; i < w * hgt; i++) data[i * 4 + 3] = heights[i * 4];
+    heights = null; hi = null;
     const per = w * w;
     uni.uMatAvg.value.forEach((col, l) => {
       let r = 0, gg = 0, b = 0;

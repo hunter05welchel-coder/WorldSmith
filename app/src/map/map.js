@@ -386,7 +386,7 @@ function build(root, T, L, opts) {
   // realm legend, shown with the borders
   const legend = document.createElement('div'); legend.className = 'wm-legend'; legend.style.display = '';
   legend.innerHTML = REALM_NAMES.map((n, i) => `<div><i style="background:rgb(${REALM_COLOURS[i].map(v => Math.round(Math.min(1, v) * 255)).join(',')})${i > 5 ? ';background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(0,0,0,.45) 3px 5px)' : ''}"></i>${n}</div>`).join('') +
-    '<div class="note">Approximate regional control. Edges are not surveyed borders. Unassigned edge and mixed-control cells remain neutral.</div>';
+    '<div class="note">Approximate regional control. Edges are not surveyed borders. Unassigned edge and mixed-control cells remain unassigned and unverified.</div>';
   root.appendChild(legend);
   // goods: each region's resources, from its Resources field in world/03
   marks.forEach(m => {

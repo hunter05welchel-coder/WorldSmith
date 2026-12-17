@@ -11,7 +11,8 @@ on:
       - 'app/src/main/assets/map/**'
       - 'app/src/main/assets/simulation/**'
       - 'app/src/main/java/**'
-      - 'app/src/map/calendar.js'
+      - 'app/src/map/**'
+      - 'package-lock.json'
       - 'simulation/**'
       - '.github/workflows/**'
       - 'package.json'
@@ -38,6 +39,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Install map build dependencies
+        run: npm ci
+      - name: Build the map from editable source
+        run: npm run map
       - name: Check map and simulation JavaScript syntax
         run: |
           node --check app/src/main/assets/map.bundle.js

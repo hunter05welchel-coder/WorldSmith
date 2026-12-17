@@ -22,4 +22,6 @@ scripts.forEach((source, index) => {
 assert.ok(html.includes('simulation/lifecycle-controller.js'), 'app shell loads lifecycle controller');
 assert.ok(html.includes('onAppBackground()'), 'app shell checkpoints on background');
 assert.ok(html.includes('onAppForeground()'), 'app shell handles foreground without resuming');
+assert.ok(html.includes('isMapActive: () => isMapRoute(NAV.cur) && !!MAP && !document.hidden'), 'lifecycle map activity requires a mounted, visible map');
+assert.ok(html.includes('S.lifecycleController.leaveMap();'), 'map unmount requests suspension before renderer teardown');
 console.log('app shell syntax: ' + scripts.length + ' inline scripts passed');

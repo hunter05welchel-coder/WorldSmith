@@ -168,7 +168,7 @@ const S = {
   base: {},      // path -> {text, sha}: the world as last seen on GitHub
   queue: [],     // changes made here that haven't reached GitHub yet
   docs: [],      // parsed world, base + queued changes
-  canonIndex: null, stillnessSnapshot: null, focusEntityId: '',
+  canonIndex: null, stillnessSnapshot: null, deedCatalogue: null, deedCompileError: '', focusEntityId: '',
   syncing: false, lastSync: 0, error: '', unreviewed: [], update: null,
   images: {},    // path -> sha for pictures in the repo (downloaded only when shown)
   history: [],   // uploaded changes, newest last, for Undo
@@ -198,6 +198,13 @@ function rebuild() {
     .map(p => World.parse(p, local[p]));
   S.canonIndex = WorldSimulationCanonIndex.build(S.docs, World);
   S.stillnessSnapshot = WorldSimulationStillnessSeed.createStillnessSnapshot(S.canonIndex, { worldId: 'marrow', engineVersion: '0.1.0' });
+  try {
+    S.deedCatalogue = WorldSimulationDeeds.build(S.docs, World);
+    S.deedCompileError = '';
+  } catch (error) {
+    S.deedCatalogue = null;
+    S.deedCompileError = String(error && error.message || error);
+  }
 }
 const doc = p => S.docs.find(d => d.path === p);
 const worldName = () => { const d = S.docs.find(x => x.num === '01'); const m = d && /World name:\*\*\s*([^`\n]+)/.exec(d.lines.join('\n')); return m ? m[1].trim() : 'Your world'; };

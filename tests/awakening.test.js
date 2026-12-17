@@ -97,6 +97,11 @@ const newbornEntity = { id: 'mind:newborn', type: 'person', stateKind: 'simulati
 const newbornBible = Object.assign({}, base, { entityId: newbornEntity.id, cognitionMode: 'mortal', revision: 1, memories: [], knowledge: [], relationships: [], activeIntentions: [] });
 assert.strictEqual(Awakening.isCompleted([committedEvent], recoveredBibles.concat([newbornBible]), entities.concat([newbornEntity])), true,
   'minds born after the curse dissolves are not incorrectly treated as missing first-waking recipients');
+const laterActiveEntity = { id: 'mind:later-active', type: 'person', kind: 'person', name: 'Later Active', active: true, stateKind: 'canon-source', fields: [], links: [] };
+const laterActiveBible = Object.assign({}, base, { entityId: laterActiveEntity.id, cognitionMode: 'mortal', revision: 1, memories: [], knowledge: [], relationships: [], activeIntentions: [] });
+assert.strictEqual(Awakening.isCompleted([committedEvent], recoveredBibles.concat([newbornBible, laterActiveBible]),
+  entities.concat([newbornEntity, laterActiveEntity])), true,
+  'the original recipient manifest does not expand when previously inactive canon entities become active later');
 const unsafePartial = JSON.parse(JSON.stringify(partialRecipient));
 unsafePartial.revision += 1;
 unsafePartial.memories.push({ id: 'later-memory', eventId: 'awakening-test:2', content: 'Later experience', source: 'direct-experience', worldTimeMs: 1 });

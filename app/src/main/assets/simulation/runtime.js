@@ -76,7 +76,7 @@
     const worldId = id(input.worldId, 'world id');
     const clock = Core.createWorldClock(input.worldElapsedMs, input.worldFractionalMs);
     const registry = Core.createEntityRegistry(input.entities || []);
-    const scheduler = makeScheduler(input.processes || []);
+    let scheduler = makeScheduler(input.processes || []);
     const journal = makeJournal(worldId, input.journal || []);
     let random = Core.createDeterministicRandom(input.randomState);
     const relationships = clone(input.relationships || []);
@@ -232,6 +232,102 @@
         });
         lastMonotonicMs = monotonicMs;
         return { worldTimeMs: newTime, processed: due.map(job => job.id), events: transactions.reduce((all, item) => all.concat(item.events), []).map(clone), transactionCount: transactions.length };
+      },
+      skipTo(targetWorldTimeMs, resolver) {
+        if (lifecycle !== 'paused') throw new Error('a time skip can only run while Marrow is suspended');
+        targetWorldTimeMs = integer(targetWorldTimeMs, 'skip target');
+        const startTimeMs = clock.elapsedMs();
+        if (targetWorldTimeMs < startTimeMs) throw new Error('skip target cannot move world time backwards');
+        if (typeof resolver !== 'function') throw new Error('a deterministic process resolver is required');
+        if (targetWorldTimeMs === startTimeMs) return { worldTimeMs: startTimeMs, targetWorldTimeMs, complete: true, processed: [], events: [], transactionCount: 0 };
+
+        // Work against isolated copies. A rejected process leaves the clock, registry,
+        // scheduler, journal, and random stream exactly as they were before the skip.
+        const staged = stagedRegistry();
+        const stagedJournal = makeJournal(worldId, journal.list());
+        const stagedRandom = Core.createDeterministicRandom(random.snapshot());
+        const stagedScheduler = makeScheduler(scheduler.pending());
+        const processed = [];
+        const emitted = [];
+        let safetyCount = 0;
+
+        while (true) {
+          const next = stagedScheduler.pending().find(job => job.dueAtMs <= targetWorldTimeMs);
+          if (!next) break;
+          const due = stagedScheduler.takeDue(next.dueAtMs, 1);
+          if (!due.length) break;
+          const job = due[0];
+          const processTimeMs = Math.max(startTimeMs, job.dueAtMs);
+          const transaction = record(resolver(clone(job), {
+            worldTimeMs: processTimeMs,
+            scheduledTimeMs: job.dueAtMs,
+            targetWorldTimeMs,
+            entity: entityId => staged.get(entityId),
+            entities: () => staged.list(),
+            random: () => stagedRandom.next()
+          }), 'skip process transaction');
+          const updates = transaction.updates == null ? [] : transaction.updates;
+          const events = transaction.events == null ? [] : transaction.events;
+          const schedules = transaction.schedule == null ? [] : transaction.schedule;
+          const cancellations = transaction.cancel == null ? [] : transaction.cancel;
+          if (![updates, events, schedules, cancellations].every(Array.isArray)) {
+            throw new Error('skip transaction updates, events, schedule, and cancel fields must be arrays');
+          }
+          updates.forEach(update => {
+            record(update, 'entity update');
+            const entityId = id(update.id, 'updated entity id');
+            if (!staged.get(entityId)) throw new Error('cannot update unknown entity: ' + entityId);
+            const changes = record(update.changes, 'entity changes');
+            if (Object.prototype.hasOwnProperty.call(changes, 'id') || Object.prototype.hasOwnProperty.call(changes, 'type')) {
+              throw new Error('entity identity and type are immutable');
+            }
+            staged.update(entityId, changes);
+          });
+          events.forEach(event => {
+            validateEvent(event, processTimeMs, staged, stagedJournal);
+            stagedJournal.append(event);
+            emitted.push(clone(event));
+          });
+          cancellations.forEach(processId => {
+            id(processId, 'cancelled process id');
+            stagedScheduler.cancel(processId);
+          });
+          schedules.forEach(process => {
+            record(process, 'scheduled process');
+            if (process.dueAtMs <= job.dueAtMs) {
+              throw new Error('a process created during a skip must be scheduled strictly after its cause time');
+            }
+            stagedScheduler.schedule(process);
+          });
+          processed.push(job.id);
+          safetyCount++;
+          if (safetyCount > 1000000) throw new Error('skip exceeded the one-million-process safety ceiling; no changes were committed');
+        }
+
+        const nextRegistry = staged.snapshot();
+        const currentIds = new Set(registry.list().map(entity => entity.id));
+        nextRegistry.forEach(entity => {
+          const current = registry.get(entity.id);
+          if (!current) throw new Error('skip cannot create entities until the entity-creation transaction is implemented');
+          const changes = Object.assign({}, entity);
+          delete changes.id;
+          delete changes.type;
+          registry.update(entity.id, changes);
+        });
+        // Commit only after every process and event has validated.
+        const stagedEvents = stagedJournal.list().slice(journal.list().length);
+        stagedEvents.forEach(event => journal.append(event));
+        scheduler = stagedScheduler;
+        random = stagedRandom;
+        clock.advanceSkip(targetWorldTimeMs - startTimeMs);
+        return {
+          worldTimeMs: clock.elapsedMs(),
+          targetWorldTimeMs,
+          complete: true,
+          processed,
+          events: emitted,
+          transactionCount: processed.length
+        };
       },
       addMindBible(inputBible) {
         if (lifecycle !== 'stillness') throw new Error('new Mind Bibles can only be created in Stillness before activation');

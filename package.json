@@ -4,7 +4,7 @@
   "description": "Only used to build the 3D map bundle (app/src/main/assets/map.bundle.js) and run tests.",
   "scripts": {
     "map": "esbuild app/src/map/map.js --bundle --minify --format=iife --global-name=WorldMap --target=es2019 --outfile=app/src/main/assets/map.bundle.js",
-    "test": "node tests/world.test.js && node tests/simulation.test.js && node tests/spatial-state.test.js && node tests/landscape.test.js && node tests/lang.test.js && node tests/translate.test.js"
+    "test": "node tests/world.test.js && node tests/simulation.test.js && node tests/spatial-state.test.js && node tests/map-presentation-bridge.test.js && node tests/landscape.test.js && node tests/lang.test.js && node tests/translate.test.js"
   },
   "devDependencies": {
     "esbuild": "0.24.0",

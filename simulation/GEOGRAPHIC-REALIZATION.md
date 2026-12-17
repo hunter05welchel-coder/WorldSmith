@@ -240,7 +240,7 @@ The editable renderer source had fallen behind the compiled bundle. The bundle c
 
 The compiled bundle's political layer and legend were also updated to show **Political regions (approx.)** and the uncertainty note. Map-quality tests now inspect both editable source and the checked-in bundle so the main performance protections cannot silently disappear from one side.
 
-A clean regeneration/build from the editable source is still required to certify exact source-to-bundle parity. The current automated tests do not replace that build check.
+The source-to-bundle regeneration was verified end to end in GitHub Actions run #349: the editable source rebuilt the bundle, the complete test suite passed, the generated bundle was committed, and the Android APK build and publish steps succeeded. Bundle-only commits are excluded from the APK workflow trigger, preventing a rebuild loop.
 
 ### Multi-perspective audit still required
 
@@ -257,6 +257,10 @@ The data tests now inspect the complete base terrain and political rasters, all 
 
 No visual screenshot grid or representative-device certification has been completed in this pass. Do not report those checks as passed until the images and device measurements have actually been inspected.
 
+
+### Globe and terrain-frame scale
+
+The globe's known-world patch and full terrain frame now have separate scale constants: 940 km of known world inside a 1,000 km terrain frame, leaving 30 km of frame margin on each side. Globe texture baking samples the centered inner patch instead of stretching the full terrain frame, and globe-to-map coordinate transforms use the full-frame scale. This preserves the canon patch width without compressing the terrain.
 
 ### Source-to-bundle build integrity
 

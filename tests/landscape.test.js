@@ -38,6 +38,12 @@ const next = Landscape.advanceLandscape(initial, {
 });
 ok(JSON.stringify(initial) === original, 'advancement does not mutate its input state');
 ok(next.stepIndex === 1, 'one call advances exactly one declared process step');
+const corrupted = JSON.parse(JSON.stringify(next));
+corrupted.cells[0].surfaceWaterM3 += 1;
+assert.throws(() => Landscape.advanceLandscape(corrupted, { cells: [
+  { id: 'upper', precipitationM3: 0, evaporationDemandM3: 0 },
+  { id: 'lower', precipitationM3: 0, evaporationDemandM3: 0 }
+] }), /saved water conservation failure/); checks++;
 ok(Math.abs(Landscape.waterTotal(next.cells) - 11) < 1e-8, 'precipitation and evaporation reconcile with stored water');
 ok(next.ledger.cumulativePrecipitationM3 === 2 && next.ledger.cumulativeEvaporationM3 === 1, 'water ledger records external inputs and losses');
 const upper = next.cells.find(cell => cell.id === 'upper');

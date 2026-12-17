@@ -30,6 +30,20 @@ assert.throws(() => Spatial.applyCommittedEvent(added, { sequence: 2, worldTimeM
 assert.throws(() => Spatial.applyCommittedEvent(added, { sequence: 2, worldTimeMs: 110, payload: { spatialMutation: { operation: 'remove', featureId: state.features[0].id } } }), /cannot remove canon/); checks++;
 const removed = Spatial.applyCommittedEvent(added, { sequence: 2, worldTimeMs: 120, payload: { spatialMutation: { operation: 'remove', featureId: 'sim:settlement:1' } } });
 ok(removed.features.length === 2 && Spatial.visibleAt(removed, 119).length === 2 && Spatial.visibleAt(removed, 120).length === 1, 'removal closes the feature interval while preserving historical geometry');
+const batchEvents = [
+  { sequence: 1, worldTimeMs: 100, payload: { spatialMutation: { operation: 'add', feature: newFeature } } },
+  { sequence: 2, worldTimeMs: 120, payload: { spatialMutation: { operation: 'update', featureId: 'sim:settlement:1', feature: Object.assign({}, newFeature, { geometry: { type: 'Point', coordinates: [411, 521] }, validTime: { fromWorldTimeMs: 120, toWorldTimeMs: null }, provenance: { sourceType: 'simulation', references: ['event:marrow:2'] } }) } } },
+  { sequence: 3, worldTimeMs: 140, payload: { spatialMutation: { operation: 'remove', featureId: 'sim:settlement:1' } } }
+];
+const batchResult = Spatial.applyCommittedEvents(state, batchEvents);
+const sequentialResult = Spatial.applyCommittedEvent(
+  Spatial.applyCommittedEvent(
+    Spatial.applyCommittedEvent(state, batchEvents[0]), batchEvents[1]), batchEvents[2]);
+ok(JSON.stringify(batchResult) === JSON.stringify(sequentialResult), 'batched spatial events produce byte-identical state to sequential application');
+ok(batchResult.features.length === 3 && Spatial.visibleAt(batchResult, 119).length === 2 && Spatial.visibleAt(batchResult, 120).length === 2 && Spatial.visibleAt(batchResult, 140).length === 1, 'batched updates and removals preserve every historical geometry interval');
+const beforeInvalidBatch = JSON.stringify(state);
+assert.throws(() => Spatial.applyCommittedEvents(state, [batchEvents[0], { sequence: 3, worldTimeMs: 90 }]), /cannot move backwards/); checks++;
+ok(JSON.stringify(state) === beforeInvalidBatch, 'failed batch leaves its input state unchanged');
 const polygon = {
   id: 'sim:district:1', name: 'District', layer: 'settlement',
   geometry: { type: 'Polygon', coordinates: [[[1,1],[2,1],[2,2],[1,2],[1,1]]] },

@@ -68,11 +68,15 @@ function realmAtPin(pin) {
   }
   return [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
 }
+const rasterAnchorResults = [];
 for (const [name, expected] of Object.entries(expectedRealm)) {
   const region = atlas.regions.find(item => item.name === name);
   ok(!!region && !!region.mapPin, name + ' has an authored region anchor');
-  ok(realmAtPin(region.mapPin) === expected, name + ' political raster class matches its canon anchor');
+  const actual = region && region.mapPin ? realmAtPin(region.mapPin) : null;
+  rasterAnchorResults.push({ name, expected, actual, pin: region && region.mapPin });
 }
+console.log('Political raster anchor audit: ' + JSON.stringify(rasterAnchorResults));
+ok(rasterAnchorResults.every(item => item.actual === item.expected), 'political raster classes match all canon region anchors');
 ok([...new Set(realmPixels)].every(value => value <= 7 || value === 255), 'political raster uses only documented realm classes and unassigned cells');
 
 ok(Geography.validPin('38.5, 52.8').xPercent === 38.5, 'valid authored pins parse');

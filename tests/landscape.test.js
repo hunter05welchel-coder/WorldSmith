@@ -80,3 +80,67 @@ assert.throws(() => Landscape.advanceLandscape(initial, { cells: [
 ] }), /finite number >= 0/); checks++;
 
 console.log('landscape processes: ' + checks + ' checks passed');
+
+// Boundary cases for the current one-step routing contract.
+function basinCell(id, elevation, downstream, overrides) {
+  return Object.assign({
+    id, areaM2: 1, bedrockElevationM: elevation, soilDepthM: 0,
+    soilBulkDensityKgM3: 1000, surfaceWaterM3: 0, soilWaterM3: 0,
+    soilWaterCapacityM3: 5, infiltrationCapacityM3PerStep: 0,
+    evaporationCapacityM3PerStep: 0, runoffFraction: 1,
+    erosionCoefficientKgPerM3PerSlope: 0,
+    sedimentTransportCapacityKgPerM3Water: 0,
+    suspendedSedimentKg: 0, downstream: downstream || []
+  }, overrides || {});
+}
+function force(ids, rain) {
+  return { cells: ids.map(id => ({ id, precipitationM3: rain[id] || 0, evaporationDemandM3: 0 })) };
+}
+const basin = Landscape.createLandscape({ cells: [basinCell('basin', 0)] });
+const basinNext = Landscape.advanceLandscape(basin, force(['basin'], { basin: 5 }));
+ok(basinNext.cells[0].surfaceWaterM3 === 5, 'closed basin retains runoff when no outlet is defined');
+
+const outletCell = basinCell('outlet-source', 1, [{ to: null, weight: 1, distanceM: 1 }], {
+  surfaceWaterM3: 4, suspendedSedimentKg: 3,
+  sedimentTransportCapacityKgPerM3Water: 1
+});
+const outletStart = Landscape.createLandscape({ cells: [outletCell] });
+const outletNext = Landscape.advanceLandscape(outletStart, force(['outlet-source'], {}));
+ok(outletNext.ledger.cumulativeOutletWaterM3 === 4, 'explicit outlet records exported water');
+ok(outletNext.ledger.cumulativeOutletSedimentKg === 3, 'explicit outlet records exported sediment');
+
+const saturated = Landscape.createLandscape({ cells: [basinCell('saturated', 0, [], {
+  soilWaterM3: 5, soilWaterCapacityM3: 5, infiltrationCapacityM3PerStep: 10
+})] });
+const saturatedNext = Landscape.advanceLandscape(saturated, force(['saturated'], { saturated: 2 }));
+ok(saturatedNext.cells[0].soilWaterM3 === 5 && saturatedNext.cells[0].surfaceWaterM3 === 2,
+  'saturated soil rejects additional infiltration without losing surface water');
+
+const split = Landscape.createLandscape({ cells: [
+  basinCell('source', 10, [
+    { to: 'lower-a', weight: 0.25, distanceM: 1 },
+    { to: 'lower-b', weight: 0.75, distanceM: 1 }
+  ]),
+  basinCell('lower-a', 0, [], { runoffFraction: 0 }),
+  basinCell('lower-b', 5, [], { runoffFraction: 0 })
+] });
+const splitNext = Landscape.advanceLandscape(split, force(['source', 'lower-a', 'lower-b'], { source: 4 }));
+ok(splitNext.cells.find(cell => cell.id === 'lower-a').surfaceWaterM3 === 1 &&
+  splitNext.cells.find(cell => cell.id === 'lower-b').surfaceWaterM3 === 3,
+  'weighted downstream routing conserves and partitions water');
+
+const chain = Landscape.createLandscape({ cells: [
+  basinCell('chain-a', 10, [{ to: 'chain-b', weight: 1, distanceM: 1 }]),
+  basinCell('chain-b', 5, [{ to: 'chain-c', weight: 1, distanceM: 1 }]),
+  basinCell('chain-c', 0, [], { runoffFraction: 0 })
+] });
+const chainOne = Landscape.advanceLandscape(chain, force(['chain-a', 'chain-b', 'chain-c'], { 'chain-a': 4 }));
+ok(chainOne.cells.find(cell => cell.id === 'chain-b').surfaceWaterM3 === 4 &&
+  chainOne.cells.find(cell => cell.id === 'chain-c').surfaceWaterM3 === 0,
+  'routing transfers only one downstream edge per process step');
+const chainTwo = Landscape.advanceLandscape(chainOne, force(['chain-a', 'chain-b', 'chain-c'], {}));
+ok(chainTwo.cells.find(cell => cell.id === 'chain-b').surfaceWaterM3 === 0 &&
+  chainTwo.cells.find(cell => cell.id === 'chain-c').surfaceWaterM3 === 4,
+  'a later process step advances previously received water to the next cell');
+
+console.log('landscape boundary cases: 7 checks passed');

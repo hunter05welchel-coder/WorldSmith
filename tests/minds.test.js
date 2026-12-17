@@ -46,6 +46,34 @@ assert.throws(() => Minds.addKnowledge(mortal, {
   id: 'bad', acquiredAtMs: 20, basis: 'omniscient', content: 'secret'
 }), /knowledge basis/); checks++;
 
+
+const fs = require('fs');
+const path = require('path');
+const World = require('../app/src/main/assets/world.js');
+const CanonIndex = require('../app/src/main/assets/simulation/canon-index.js');
+const worldDocs = fs.readdirSync(path.join(__dirname, '..', 'world'))
+  .filter(name => /^\\d\\d_.*\\.md$/.test(name)).sort()
+  .map(name => World.parse('world/' + name, fs.readFileSync(path.join(__dirname, '..', 'world', name), 'utf8')));
+const canonIndex = CanonIndex.build(worldDocs, World);
+const seeded = Minds.createCanonMindBibles(canonIndex.all(), { sourceRevision: canonIndex.revision });
+const byName = name => seeded.find(bible => bible.identity.name === name);
+const aldricBible = byName('Aldric Varrow III');
+const dreadBible = byName('Dread');
+const luxnaBible = byName('Luxna');
+const yoreBible = byName('Yore');
+const tallowBible = byName('Tallow');
+const choirBible = byName('The Choir');
+ok(aldricBible && aldricBible.cognitionMode === 'mortal', 'canon seeding creates mortal Mind Bibles from named living people');
+ok(aldricBible.knowledge[0].basis === 'believed' && aldricBible.memories.length === 0, 'mortal canon knowledge is fallible and no pre-start lived memories are invented');
+ok(dreadBible && dreadBible.cognitionMode === 'being', 'individual beings receive the canon-specific being cognition mode');
+ok(luxnaBible.perception.hiddenMindAwareness.includes('Luxna alone'), 'Luxna retains its unique hidden-mind awareness');
+ok(!dreadBible.perception.hiddenMindAwareness.includes('Luxna alone'), 'other beings do not receive Luxna-only awareness');
+ok(yoreBible && yoreBible.cognitionMode === 'creature' && yoreBible.identity.species === 'Leviathan', 'Leviathans receive their own creature mind model');
+ok(tallowBible && tallowBible.cognitionMode === 'creature', 'named yoked creatures receive individual minds without human cognition assumptions');
+ok(choirBible && choirBible.cognitionMode === 'distributed-mind', 'the Mycel Choir receives one distributed-mind Bible');
+ok(!byName('The Observer') && !byName('The Ancients (group)') && !byName('Rowan Lamplighter'), 'Observer, collective reference, and historical dead are not seeded as living AI minds');
+assert.throws(() => Minds.createCanonMindBible(canonIndex.resolve('08 > The Observer'), { sourceRevision: canonIndex.revision }), /not an AI-driven living individual/); checks++;
+
 const mortalContext = Minds.buildContext(mortal, {
   worldTimeMs: 25,
   location: 'Frosthold mill',

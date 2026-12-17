@@ -74,6 +74,10 @@ The module is deliberately pure and isolated. A successful unit test does not ma
 
 The next boundary is durable persistence for mind records and validated event/action transactions. Provider integration comes after that boundary, not before it.
 
+## Canon-derived Mind Bible seeding
+
+**Status: implemented and tested as a pre-start seeding adapter; no AI provider is connected.** `minds.js` can turn eligible stable canon entities into persistent Mind Bible records. It distinguishes mortal people, individual beings, named creatures, Leviathans, and the distributed Mycel Choir. It excludes the Observer, the collective Ancients reference, historical dead, and retired/unknown individuals. Canon knowledge is marked as belief for mortals; no lived memories are invented before world time begins. Luxna's unique hidden-mind awareness is preserved separately from the other beings' world-wide awareness.
+
 ## Durable save foundation
 
 **Status: implemented in isolation; native bridge hardened; not yet connected to a running world.**

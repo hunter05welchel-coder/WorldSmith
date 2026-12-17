@@ -10,6 +10,20 @@ The entity experiences Marrow as its reality. It does not know it is simulated, 
 
 This is not a theatrical role-play instruction layered over a generic chatbot. It is the entity's durable identity, memory, knowledge boundary, biological or supernatural nature, and decision context.
 
+## Canonical Mind Bible seeding
+
+The runtime may seed Mind Bibles from the stable canon identity index. This adapter maps the named individual's canon fields into identity, nature, perception, personality, drives, capabilities, voice, conditions, and a fallible knowledge record. It does not invent lived memories: pre-start memories remain empty until the world produces real events. Canon biography is retained as identity/history context, not fabricated as remembered dialogue or experience.
+
+Seeding rules:
+- Living named mortals receive the mortal cognition mode.
+- Each of the seventeen individual beings receives the being cognition mode and its canon-defined world-awareness boundary.
+- Luxna alone receives the additional hidden-mind awareness boundary. Other beings do not.
+- Named creatures and Leviathans receive creature cognition, preserving their own species and temperament rather than human assumptions.
+- The Choir is one distributed mind. It does not create one AI agent per Mycel body.
+- The Observer, the group reference to the Ancients, historical figures, retired entries, and dead or unknown individuals are not seeded as living AI minds.
+- The Observer is not an AI inhabitant and has no Mind Bible.
+- A new Mind Bible created during Stillness invalidates prior mind-system readiness evidence. After activation, new minds must enter through a validated world transaction.
+
 ## 1. One mind, one identity, one continuous life
 
 - Every AI-driven named person, named creature, named beast, AI-driven group mind, Mycel choir, and being has a stable identity and a persistent Mind Bible.

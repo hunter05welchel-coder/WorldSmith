@@ -84,6 +84,127 @@
     return item;
   }
 
+  function createCanonMindBible(entityInput, options) {
+    const entity = object(entityInput, 'canonical entity');
+    const entityId = id(entity.id, 'entity id');
+    const name = id(entity.name, 'in-world name');
+    const o = options || {};
+    const fields = list(entity.fields || [], 'canonical fields');
+    const value = (...labels) => {
+      for (const label of labels) {
+        const field = fields.find(item => item && item.label === label);
+        if (field && typeof field.value === 'string' && field.value.trim() && field.value.trim() !== '—') return field.value.trim();
+      }
+      return '';
+    };
+    if (['observer', 'ancient-group', 'historical-person'].includes(entity.kind)) {
+      throw new Error('this canonical record is not an AI-driven living individual: ' + entity.kind);
+    }
+    const inferred = entity.kind === 'being' ? 'being'
+      : entity.kind === 'distributed-mind' ? 'distributed-mind'
+      : entity.kind === 'person' ? 'mortal'
+      : ['creature', 'leviathan'].includes(entity.kind) ? 'creature' : null;
+    const cognitionMode = o.cognitionMode || inferred;
+    if (!cognitionMode) throw new Error('canonical entity requires an explicit cognition mode');
+    const connectedCanon = (entity.links || []).filter(link => link && link.targetId).map(link => ({
+      entityId: link.targetId, sourceField: link.field
+    }));
+    const identity = {
+      name,
+      role: value('Role / title', 'Who they are', 'Kind'),
+      species: value('People / species', 'Kind'),
+      ageAndLifeStage: value('Age and birth date'),
+      home: value('Home / where found', 'Where'),
+      biography: value('Backstory'),
+      alsoKnownAs: value('Also known as'),
+      canonConnections: connectedCanon
+    };
+    const nature = {
+      kind: entity.kind,
+      section: entity.section || '',
+      appearance: value('Appearance'),
+      notableTrait: value('Notable trait'),
+      origin: value('Backstory'),
+      nature: value('Nature'),
+      description: value('Description', 'What it is', 'Who they are'),
+      familyAndRelationships: value('Family and relationships'),
+      bondSummary: value('Bonds'),
+      allies: value('Allies'),
+      enemies: value('Enemies'),
+      fearsAndWeaknesses: value('Fears and weaknesses')
+    };
+    const perception = {
+      sensoryDescription: value('Notable trait'),
+      home: value('Home / where found', 'Where')
+    };
+    if (cognitionMode === 'being') {
+      perception.worldAwarenessScope = 'Canon-defined awareness of events, deeds, deaths, and locations throughout Marrow.';
+      perception.hiddenMindAwareness = name === 'Luxna'
+        ? 'Luxna alone has the canon-defined awareness of what happens inside minds and behind hidden things.'
+        : 'The shared being-wide awareness does not include the private contents of minds or hidden things.';
+    }
+    const personality = {
+      description: value('Personality'),
+      temperament: value('Temper')
+    };
+    const drives = {
+      goals: value('Goals and motivations', 'Drives', 'What moves it to act'),
+      fears: value('Fears and weaknesses')
+    };
+    const capabilities = {
+      skills: value('Skills and abilities'),
+      magic: value('Magic'),
+      worldInfluence: value('How it can change the world'),
+      means: value('Means')
+    };
+    const voice = {
+      speechHabits: value('Voice / speech habits'),
+      languages: value('Speaks')
+    };
+    const health = value('Health');
+    const situation = value('Current situation');
+    const knowledgeText = value('Knows', 'What they know');
+    const knowledge = knowledgeText ? [{
+      id: 'canon-knowledge:' + entityId,
+      content: knowledgeText,
+      basis: cognitionMode === 'mortal' ? 'believed' : 'direct',
+      acquiredAtMs: 0
+    }] : [];
+    const bible = createMindBible({
+      entityId,
+      cognitionMode,
+      sourceRevision: o.sourceRevision || 'unversioned',
+      identity,
+      nature,
+      perception,
+      personality,
+      drives,
+      capabilities,
+      voice,
+      relationships: Array.isArray(o.relationships) ? o.relationships : [],
+      memories: [],
+      knowledge,
+      activeIntentions: [],
+      conditions: { health, currentSituation: situation, lifecycle: value('Alive / dead / unknown') }
+    });
+    return bible;
+  }
+
+  function createCanonMindBibles(entities, options) {
+    list(entities, 'canonical entities');
+    const o = options || {};
+    const eligible = entities.filter(entity => entity && entity.active !== false &&
+      ['person', 'being', 'creature', 'leviathan', 'distributed-mind'].includes(entity.kind));
+    const result = [];
+    eligible.slice().sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0).forEach(entity => {
+      const fields = Array.isArray(entity.fields) ? entity.fields : [];
+      const life = fields.find(field => field.label === 'Alive / dead / unknown');
+      if (life && /\\b(dead|unknown)\\b/i.test(life.value)) return;
+      result.push(createCanonMindBible(entity, o));
+    });
+    return result;
+  }
+
   function addMemory(bibleInput, memoryInput) {
     const bible = createMindBible(bibleInput);
     const memory = clone(validateMemory(clone(memoryInput)));
@@ -168,7 +289,7 @@
 
   const API = {
     MIND_SCHEMA_VERSION, MEMORY_SOURCES, KNOWLEDGE_BASES, MODES,
-    createMindBible, addMemory, addKnowledge, buildContext
+    createMindBible, createCanonMindBible, createCanonMindBibles, addMemory, addKnowledge, buildContext
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.WorldSimulationMinds = API;

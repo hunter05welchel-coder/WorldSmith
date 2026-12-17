@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | app, simulation, tests, 15 | Refined canonical entity kinds for people, historical figures, beings, the Observer, Leviathans, named creatures, and the distributed Mycel Choir. Added canon-derived Mind Bible seeding for eligible living individuals, preserving mortal uncertainty, Luxna's unique hidden-mind awareness, and empty pre-start memories. |
+
 | 2026-12-16 | app, simulation, tests, 15 | Hardened the unified runtime lifecycle: Stillness snapshots stay pre-start, live-world saves are refused before activation, new pre-start Mind Bibles invalidate mind readiness, and paused saves can be restored through the validated store without auto-resuming. |
 
 | 2026-12-16 | 04, 08, 13, 14, 15 | Expanded Kretmouth's ordinary life with the Dorr household: Kara tends the ashhound pens, Iven records harbor cargo, and Rovan repairs household vents after sulfur-works labor. Their knowledge is deliberately local and does not expose Ama's hidden yoke reserve. Added Kretmouth's vertical supply chain and the everyday cost of tighter gate inspections. |

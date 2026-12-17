@@ -11,7 +11,7 @@
     '05': 'people',
     '06': 'culture-religion-language',
     '07': 'faction',
-    '08': 'person-being',
+    '08': 'person',
     '09': 'creature-plant',
     '10': 'power-magic-invention',
     '11': 'item-material',
@@ -20,6 +20,26 @@
     '14': 'situation',
     '19': 'document'
   };
+
+  function entityKind(number, entry, fields, fallback) {
+    const section = entry.section ? entry.section.title : '';
+    const value = label => {
+      const field = fields.find(item => item.label === label);
+      return field ? field.value : '';
+    };
+    if (number === '08') {
+      if (section === 'Gods, Spirits, and Beings of Power') {
+        if (entry.name === 'The Observer') return 'observer';
+        if (entry.name === 'The Ancients (group)') return 'ancient-group';
+        return 'being';
+      }
+      if (section === 'Named Beasts') return /^leviathan\\b/i.test(value('Kind')) ? 'leviathan' : 'creature';
+      if (section === 'Historical Figures (dead or legendary)') return 'historical-person';
+      return 'person';
+    }
+    if (number === '07' && entry.name === 'The Choir') return 'distributed-mind';
+    return fallback || 'canon-entry';
+  }
 
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
   function normalizeName(value) { return String(value || '').trim().toLowerCase(); }
@@ -65,7 +85,7 @@
         const entity = {
           id,
           name: entry.name,
-          kind: TYPES[number] || 'canon-entry',
+          kind: entityKind(number, entry, fields, TYPES[number]),
           status: entry.status,
           active: entry.status === 'CANON',
           section: entry.section ? entry.section.title : '',

@@ -21,6 +21,7 @@
       format: Core.SAVE_FORMAT,
       schemaVersion: Core.SAVE_SCHEMA_VERSION,
       worldId: input.worldId,
+      worldRevision: input.worldRevision == null ? 0 : input.worldRevision,
       canonRevision: input.canonRevision,
       engineVersion: input.engineVersion,
       worldElapsedMs: clock.elapsedMs,
@@ -47,6 +48,7 @@
     if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) {
       return { ok: false, errors: errors.length ? errors : ['snapshot must be an object'] };
     }
+    if (snapshot.worldRevision != null && (!Number.isSafeInteger(snapshot.worldRevision) || snapshot.worldRevision < 0)) errors.push('world revision must be a non-negative safe integer');
     if (snapshot.spatialState != null) {
       try {
         Spatial.validateState(snapshot.spatialState);

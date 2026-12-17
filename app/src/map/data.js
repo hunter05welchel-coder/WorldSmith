@@ -1,3 +1,4 @@
+import { repairRealmMask } from './realm-repair.cjs';
 /* Reads the land data written by tools/make_terrain.py (map/terrain.js and map/terrain-hd.js): heights in
    metres and twelve masks for what covers the ground. Both are stored as zlib-compressed leftovers after
    predicting each value from its left, upper and upper-left neighbours; this undoes that. */
@@ -29,9 +30,12 @@ export async function readLand(T) {
   for (let i = 0; i < n * n; i++) h[i] = q[i] * 0.2 - 6000;
   const mb = await inflate(T.splat), planes = [];
   for (let k = 0; k < 12; k++) planes.push(unpredict(mb.subarray(k * sn * sn, (k + 1) * sn * sn), sn, 256, new Uint8Array(sn * sn)));
-  let realm = null;
-  if (T.realm) realm = unpredict(await inflate(T.realm), T.rn, 256, new Uint8Array(T.rn * T.rn));
-  return { n, h, sn, planes, at: sampler(h, n), realm, rn: T.rn };
+  let realm = null, realmRepair = null;
+  if (T.realm) {
+    realm = unpredict(await inflate(T.realm), T.rn, 256, new Uint8Array(T.rn * T.rn));
+    realmRepair = repairRealmMask(realm, T.rn, h, n);
+  }
+  return { n, h, sn, planes, at: sampler(h, n), realm, rn: T.rn, realmRepair };
 }
 
 export function sampler(h, n) {   // bilinear height in metres at map x, y (0..1)

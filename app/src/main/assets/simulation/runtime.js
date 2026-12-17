@@ -72,6 +72,7 @@
     const valid = Snapshots.validateSnapshot(input);
     if (!valid.ok) throw new Error('invalid initial snapshot: ' + valid.errors.join('; '));
     if (input.activationState !== 'stillness' && input.activationState !== 'paused') throw new Error('runtime must be created from Stillness or a paused snapshot');
+    if (input.activationState === 'stillness' && input.pendingSkip) throw new Error('Stillness cannot contain a pending time skip');
     const config = options || {};
     const worldId = id(input.worldId, 'world id');
     const clock = Core.createWorldClock(input.worldElapsedMs, input.worldFractionalMs);

@@ -6,12 +6,10 @@
 - Confirm the spelling of every new name before recording it.
 - List common misspellings or speech-to-text mishears so they can be recognized later.
 
-- **Suni Varn** — person/being — Halla and Eirik's daughter, 15, learning smokehouse work and the repair of small bone fittings. She has… — 08 — _also heard as: —_
 ## Entry Format
 **Term** — type (person, place, faction, object, concept) — one-line meaning — file where it lives — _also heard as: (mishears)_
 
 
-- **Eirik Varn** — person/being — A Seventusk man, 42, who repairs sled runners, whalebone roof arches, and the wooden fittings used around… — 08 — _also heard as: —_
 ## A
 - **A Letter to the Board of Lastlight** — term — Business letter — 19 — _also heard as: —_
 - **A Note Under Tomas Reed's Door** — term — Note in pencil on the back of a broker's receipt — 19 — _also heard as: —_
@@ -103,14 +101,15 @@
 - **Drusa Tidebreaker** — person/being — War-queen of the fleet, 44 — she leads the Ash Concord's marines, about 3,000 of them, aboard its ships  — 08 — _also heard as: —_
 
 ## E
+
 - **Ebb** — person/being — Being of time, memory, and endings; holds up the flow of time — 08 — _also heard as: —_
 - **Edric Pike** — person/being — The royal reeve of Vellmouth, 52 — 08 — _also heard as: —_
+- **Eirik Varn** — person/being — A Seventusk man, 42, who repairs sled runners, whalebone roof arches, and the wooden fittings used around… — 08 — _also heard as: —_
+- **Ember Moss** — creature/plant — Moss — wild; gathered by the Ashkin — 09 — _also heard as: —_
 - **The Eldest Still** — person/being — Head of the Quiet — whoever has gone deepest into the Vigil and come back. The current one gave up her… — 08 — _also heard as: —_
 - **The Ember Answer** — term — Pamphlet, printed with no name on it — 19 — _also heard as: —_
-- **Ember Moss** — creature/plant — Moss — wild; gathered by the Ashkin — 09 — _also heard as: —_
 - **The Engine Age** — event/era — The Thace Engine, the Engine Race, the Lastlight relic rush, the Greywater Fever — 12 — _also heard as: —_
 - **The Engine Race** — situation — Varrow and the Ash Concord are racing to build more engines and to buy up all the stillglass — 14 — _also heard as: —_
-
 ## F
 - **Fathom** — person/being — Leviathan — 08 — _also heard as: —_
 - **Fester** — person/being — Leviathan — 08 — _also heard as: —_
@@ -140,25 +139,19 @@
 - **The Gullet** — region/feature — Ocean trench — 03 — _also heard as: —_
 
 ## H
+
 - **Hadrik Sorn** — person/being — Ashkin ore inspector at Blackstep — 08 — _also heard as: —_
 - **Halla Varn** — person/being — A Seventusk woman, 39, who keeps one of Frosthold's shared smokehouses and records the portion of its… — 08 — _also heard as: —_
 - **Haven** — person/being — Leviathan — 08 — _also heard as: —_
 - **Hazard** — power/magic/invention — Tilts chance: makes an arrow miss, a rope hold, a fever break — 10 — _also heard as: —_
-- **The Heartlands of Varrow** — region/feature — South-central Ossland, west of the Spine — 03 — _also heard as: —_
-- **The Heartstone Key** — item/material — Relic — a key — 11 — _also heard as: —_
 - **Heave** — power/magic/invention — Moves things and moves heat: lifts, pushes, throws, lights fires, freezes water. The most common power in… — 10 — _also heard as: —_
-- **The Held Breath** — faction — Penitent order of Dread — 07 — _also heard as: —_
 - **Hesper Coldwell** — person/being — Commander of the Wardens of the Cold — 08 — _also heard as: —_
 - **Hesper Coldwell's Field Book** — term — Warden's field book — 19 — _also heard as: —_
 - **Hessa Lark** — person/being — The newest member of the Relic Brokers' board, 33, seated this season after the last one died — 08 — _also heard as: —_
 - **Hild Seventusk** — person/being — A clan-chief of the Pale, 50, who wants to sell whale oil to Varrow for grain — 08 — _also heard as: —_
 - **Hogt'eg** — person/being — Ashhound — 08 — _also heard as: Hog teg, Hogtag, Smoke_
-- **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
-- **The Hollow Sea Gales** — region/feature — — — 03 — _also heard as: —_
-- **The Hollow Sea Lane** — region/feature — Sea route — 03 — _also heard as: —_
 - **Hollowborn** — people — Human lineage changed by generations of living near ichor — 05 — _also heard as: —_
 - **Hollowborn Culture** — culture/religion/language — Hollowborn families — 06 — _also heard as: —_
-- **The Hot Wells** — place — Natural reactor ground — 04 — _also heard as: —_
 - **House Kessel** — faction — Noble house — 07 — _also heard as: —_
 - **House Varrow** — faction — Royal house — 07 — _also heard as: —_
 - **How Often Magic Kills** — power/magic/invention — — — 10 — _also heard as: —_
@@ -168,28 +161,34 @@
 - **Husk** — creature — a body raised by Pall — 09 — _also heard as: —_
 - **Husk-lung** — creature/plant — A cough caught from breathing the dust of things decayed by Wither; the lungs slowly rot — 09 — _also heard as: —_
 - **Husks** — creature/plant — Raised dead — can't be domesticated or ridden; they obey only whoever raised them — 09 — _also heard as: —_
-
+- **The Heartlands of Varrow** — region/feature — South-central Ossland, west of the Spine — 03 — _also heard as: —_
+- **The Heartstone Key** — item/material — Relic — a key — 11 — _also heard as: —_
+- **The Held Breath** — faction — Penitent order of Dread — 07 — _also heard as: —_
+- **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
+- **The Hollow Sea Gales** — region/feature — — — 03 — _also heard as: —_
+- **The Hollow Sea Lane** — region/feature — Sea route — 03 — _also heard as: —_
+- **The Hot Wells** — place — Natural reactor ground — 04 — _also heard as: —_
 ## I
+
 - **Icewyrms** — creature/plant — Dragon — a sea-going dragon of the ice (our stories' frost dragons, but closer to a seal with a dragon's… — 09 — _also heard as: —_
 - **Ichor** — realm/concept — The leftover power of the beings' making. Like the beings, it sits outside physics — the only substance in… — 02 — _also heard as: Icor, Iker_
 - **Ilse Harrow** — person/being — This winter's captain at Rimegate, 34, holding the gate with half a garrison — 08 — _also heard as: —_
 - **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
 - **Ione Varga** — person/being — A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember… — 08 — _also heard as: —_
 - **Iven Dorr** — person/being — An Ashkin man, 22, who copies cargo tallies and checks harbor seals before loads begin the climb toward… — 08 — _also heard as: —_
-- **The Ironguard** — faction — Royal army — 07 — _also heard as: —_
 - **Iven Moss** — person/being — Human path-keeper and timber tallyman at Mossbridge — 08 — _also heard as: —_
-
+- **The Ironguard** — faction — Royal army — 07 — _also heard as: —_
 ## K
+
 - **Kara Dorr** — person/being — An Ashkin woman, 36, who handles the tamed ashhounds kept in the pens below Kretmouth's Cave Gate. She is… — 08 — _also heard as: —_
 - **Karrow Deep** — place — Underground city — 04 — _also heard as: —_
 - **Kida** — person/being — Ashhound — 08 — _also heard as: —_
 - **Kiln** — person/being — Being of binding, the forge, and the hearts of stars; holds up the force that binds the centers of atoms,… — 08 — _also heard as: Kill_
 - **Kin** — person/being — Being of blood, inheritance, and oaths; holds up inheritance — how parents pass themselves into children… — 08 — _also heard as: —_
-- **The King's Road** — region/feature — Road — 03 — _also heard as: —_
 - **Kingdom of Varrow** — faction — Kingdom — 07 — _also heard as: —_
 - **Kith** — person/being — Leviathan — 08 — _also heard as: —_
 - **Kretmouth** — place — Mining and guard town — 04 — _also heard as: —_
-
+- **The King's Road** — region/feature — Road — 03 — _also heard as: —_
 ## L
 - **Lantern College** — faction — School and guild of magic — 07 — _also heard as: —_
 - **Lastlight** — place — Boomtown — 04 — _also heard as: —_
@@ -231,16 +230,16 @@
 - **The North Road** — region/feature — Road — 03 — _also heard as: —_
 
 ## O
+
 - **Oath-Law** — government — — — 13 — _also heard as: —_
-- **Orsa Varn** — person/being — Halla's mother, 66, a former smokehouse worker who now keeps the household's bone tallies and teaches… — 08 — _also heard as: —_
-- **The Observer** — person/being — The origin of the beings; the out-of-world identity of the world's Observer — 08 — _also heard as: —_
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
 - **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
 - **Oren Vass** — person/being — First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth… — 08 — _also heard as: —_
 - **Orlen Thace** — person/being — Head of the Lantern College and inventor of the Thace Engine — 08 — _also heard as: —_
 - **Orm Blackwater** — person/being — A clan-chief of the Pale, 45, who takes Pall raiders south on purpose — 08 — _also heard as: —_
 - **Orra Cinderhand** — person/being — War-queen of the slopes, 46 — she leads the Ash Concord's soldiers on land, about 6,000 of them, who hold… — 08 — _also heard as: —_
-
+- **Orsa Varn** — person/being — Halla's mother, 66, a former smokehouse worker who now keeps the household's bone tallies and teaches… — 08 — _also heard as: —_
+- **The Observer** — person/being — The origin of the beings; the out-of-world identity of the world's Observer — 08 — _also heard as: —_
 ## P
 - **The Pale** — region/feature — The far north of Ossland — 03 — _also heard as: —_
 - **Pale Culture** — culture/religion/language — The clans of the Pale — 06 — _also heard as: —_
@@ -262,57 +261,58 @@
 - **The Quiet** — realm/concept — The afterlife — Hush's silence, where every soul goes when the body dies — 02 — _also heard as: —_
 
 ## R
+
 - **Reach** — person/being — Being of distance, space, and separation; holds up space itself — 08 — _also heard as: —_
 - **Reedwake** — place — Outer boat-cluster and fish-smoking settlement — 04 — _also heard as: —_
 - **Relic Brokers of Lastlight** — faction — Trading company — 07 — _also heard as: —_
 - **Relics of the Ancients** — item/material — Ungodly tools and special relics from the gods — 11 — _also heard as: —_
-- **Rovan Dorr** — person/being — An Ashkin man, 61, a former sulfur-works laborer who now repairs household vent grilles and stone flues… — 08 — _also heard as: —_
-- **The Rime Freeze** — region/feature — — — 03 — _also heard as: —_
-- **The Rime Wall** — region/feature — Ridge — 03 — _also heard as: —_
 - **Rimegate** — place — Border fort — 04 — _also heard as: —_
-- **The Rimewater** — region/feature — Frozen sea — 03 — _also heard as: —_
 - **Rimewhales** — creature/plant — Whale — wild; can't be tamed or ridden — 09 — _also heard as: —_
+- **Rovan Dorr** — person/being — An Ashkin man, 61, a former sulfur-works laborer who now repairs household vent grilles and stone flues… — 08 — _also heard as: —_
 - **Rowan Lamplighter** — person/being — A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern… — 08 — _also heard as: —_
 - **Ruk the Hollow-Eyed** — person/being — A forge-master of the Ash Concord, 51, and the loudest voice for war with Varrow — 08 — _also heard as: —_
 - **Runa Kett** — person/being — Pale station keeper responsible for Whale's Rest and its winter shelters — 08 — _also heard as: —_
 - **Rush** — person/being — Leviathan — 08 — _also heard as: —_
-
+- **The Rime Freeze** — region/feature — — — 03 — _also heard as: —_
+- **The Rime Wall** — region/feature — Ridge — 03 — _also heard as: —_
+- **The Rimewater** — region/feature — Frozen sea — 03 — _also heard as: —_
 ## S
+
 - **Sable Wren** — person/being — Relic guide in Lastlight; one of the chosen — 08 — _also heard as: —_
-- **The Salt Run** — region/feature — Sea route — 03 — _also heard as: —_
 - **Saltmere** — place — City on stilts; seat of the Tide Courts — 04 — _also heard as: —_
-- **The Saltmere Flood** — event/era — The Widow's Night, 1009 AV — 12 — _also heard as: —_
 - **Saltreed** — creature/plant — Reed — wild, and farmed in the Drownlands' marshes — 09 — _also heard as: —_
-- **The Scorch Line** — region/feature — Landmark — 03 — _also heard as: —_
 - **Seam Moths** — creature/plant — Insect — wild — 09 — _also heard as: —_
 - **Seamrot** — creature/plant — Sickness from too long near ichor or the Hot Wells: hair falls out, gums bleed, and the skin blisters and… — 09 — _also heard as: —_
-- **The Seams** — region/feature — Lines of ichor — 03 — _also heard as: —_
 - **Seamstone** — item/material — Rock soaked in ichor; faintly warm, and it hums when a relic is near — 11 — _also heard as: —_
 - **Sefa Kessel** — person/being — Corin Kessel's younger sister, 38, next in line for House Kessel — 08 — _also heard as: —_
 - **Shale** — person/being — Clan-mother of the Deepfolk who live in the Sink's western walls, 60 — 08 — _also heard as: —_
 - **Shiver** — person/being — Leviathan — 08 — _also heard as: —_
-- **The Shrine of Five Seats** — place — Ruined shrine — 04 — _also heard as: —_
-- **The Silent Stair** — place — Monastery — 04 — _also heard as: —_
-- **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_
 - **Sink Crawlers** — creature/plant — Giant cave arthropod — wild; can be tamed only with yoke — 09 — _also heard as: —_
-- **The Sink Fogs** — region/feature — — — 03 — _also heard as: —_
 - **Sink Hydras** — creature/plant — Dragon — a many-headed serpent (our stories' hydra, but its heads come from the Seams). Wild; can't be… — 09 — _also heard as: —_
 - **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
-- **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
-- **The Skill Ladder in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
 - **Sootwings** — creature/plant — Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither). Wild;… — 09 — _also heard as: —_
 - **Span** — person/being — Leviathan — 08 — _also heard as: —_
-- **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
-- **The Spring Floods** — region/feature — — — 03 — _also heard as: —_
-- **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_
 - **Stillglass** — item/material — A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if… — 11 — _also heard as: —_
 - **Stillglass and Engines in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
 - **Stormdrakes** — creature/plant — Dragon — a legless, four-winged sky serpent (our stories' winged serpents and long sky dragons, but… — 09 — _also heard as: —_
 - **Strata** — person/being — Being of stone, burial, and deep time; holds up the slow making of rock — layer on layer, pressure turning… — 08 — _also heard as: Strada_
+- **Suni Varn** — person/being — Halla and Eirik's daughter, 15, learning smokehouse work and the repair of small bone fittings. She has… — 08 — _also heard as: —_
 - **Sunken Varrow** — place — Swallowed city — 04 — _also heard as: —_
 - **Surge** — person/being — Being of motion, heat, and restlessness; holds up motion — and heat, which is the motion of the tiniest… — 08 — _also heard as: —_
+- **The Salt Run** — region/feature — Sea route — 03 — _also heard as: —_
+- **The Saltmere Flood** — event/era — The Widow's Night, 1009 AV — 12 — _also heard as: —_
+- **The Scorch Line** — region/feature — Landmark — 03 — _also heard as: —_
+- **The Seams** — region/feature — Lines of ichor — 03 — _also heard as: —_
+- **The Shrine of Five Seats** — place — Ruined shrine — 04 — _also heard as: —_
+- **The Silent Stair** — place — Monastery — 04 — _also heard as: —_
+- **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_
+- **The Sink Fogs** — region/feature — — — 03 — _also heard as: —_
+- **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
+- **The Skill Ladder in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
+- **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
+- **The Spring Floods** — region/feature — — — 03 — _also heard as: —_
+- **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_
 - **The Swallowing of Old Varrow** — event/era — The night of 9 Deepcold, 412 AV — 12 — _also heard as: —_
-
 ## T
 - **Talla Reed** — person/being — Tidekin boatwright and keeper of Reedwake's shared landing — 08 — _also heard as: —_
 - **Tallow** — person/being — Sink Crawler — 08 — _also heard as: —_

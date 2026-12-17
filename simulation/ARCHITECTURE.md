@@ -1,6 +1,6 @@
 # Marrow Simulation Architecture
 
-**Status:** Technical design baseline. No autonomous simulation runtime is implemented yet.
+**Status:** Deterministic runtime, lifecycle, persistence, spatial, and process-transaction foundations are implemented and CI-tested. The app instantiates the runtime in Stillness, but no autonomous world processes are running; production resolver catalogues and readiness verifiers remain absent, the activation gate is closed, and the world clock is stopped.
 
 **Authority:** This document is an out-of-world engineering specification. It does not create or amend Marrow canon. Canon remains in the numbered world files. Hunter's product decisions remain in LIVING-WORLD.md. Where they conflict, record the conflict and stop before encoding an irreversible rule.
 

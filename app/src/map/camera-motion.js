@@ -5,8 +5,18 @@ export function rebaseOrbitCamera(cameraBefore, targetBefore, cameraAfter, targe
     throw new Error('camera transforms require four finite 3D vectors');
   }
   const pan = targetAfter.map((value, i) => value - targetBefore[i]);
-  const direction = cameraAfter.map((value, i) => value - targetAfter[i]);
-  const camera = cameraBefore.map((value, i) => value + pan[i]);
-  const target = camera.map((value, i) => value + direction[i]);
+  const outward = cameraAfter.map((value, i) => value - targetAfter[i]);
+  const before = cameraBefore.map((value, i) => value - targetBefore[i]);
+  const beforeDistance = Math.hypot(...before);
+  const afterDistance = Math.hypot(...outward);
+  if (beforeDistance < 1e-9 || afterDistance < 1e-9) {
+    throw new Error('camera orbit distance must be non-zero');
+  }
+  const zoomDelta = afterDistance - beforeDistance;
+  const camera = cameraBefore.map((value, i) =>
+    value + pan[i] + outward[i] / afterDistance * zoomDelta
+  );
+  // OrbitControls' camera-minus-target vector points away from the look target.
+  const target = camera.map((value, i) => value - outward[i]);
   return { camera, target };
 }

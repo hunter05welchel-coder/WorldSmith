@@ -12,6 +12,7 @@
   const Spatial = typeof module !== 'undefined' && module.exports ? require('./spatial-state.js') : root.WorldSimulationSpatialState;
   const ProcessResolvers = typeof module !== 'undefined' && module.exports ? require('./process-resolvers.js') : root.WorldSimulationProcessResolvers;
   const Readiness = typeof module !== 'undefined' && module.exports ? require('./readiness-evidence.js') : root.WorldSimulationReadiness;
+  const Awakening = typeof module !== 'undefined' && module.exports ? require('./awakening.js') : root.WorldSimulationAwakening;
 
   const REQUIRED = Readiness.REQUIRED.slice();
 
@@ -65,7 +66,7 @@
   }
 
   function createRuntime(initialSnapshot, options) {
-    if (!Core || !Minds || !Decisions || !Observer || !Snapshots || !Spatial || !ProcessResolvers || !Readiness) throw new Error('all simulation modules must be loaded before creating the runtime');
+    if (!Core || !Minds || !Decisions || !Observer || !Snapshots || !Spatial || !ProcessResolvers || !Readiness || !Awakening) throw new Error('all simulation modules must be loaded before creating the runtime');
     const input = clone(record(initialSnapshot, 'initial snapshot'));
     const valid = Snapshots.validateSnapshot(input);
     if (!valid.ok) throw new Error('invalid initial snapshot: ' + valid.errors.join('; '));
@@ -246,6 +247,56 @@
       return { staged, stagedJournal, stagedScheduler, stagedRandom, stagedSpatialState, stagedMinds, processed, emitted, lastProcessTimeMs };
     }
 
+
+    function applyFirstAwakening() {
+      if (Awakening.isCompleted(journal.list())) return null;
+      if (!(typeof module !== 'undefined' && module.exports) && !saveStore) {
+        throw new Error('first waking requires a durable save store before Marrow can be entered');
+      }
+      const prepared = Awakening.prepare({
+        worldId,
+        worldTimeMs: clock.elapsedMs(),
+        nextEventSequence: journal.lastSequence() + 1,
+        entities: registry.snapshot(),
+        mindBibles: Array.from(minds.values()).map(clone)
+      });
+      const stagedJournal = makeJournal(worldId, journal.list());
+      validateEvent(prepared.event, clock.elapsedMs(), registry, stagedJournal);
+      const stagedEvent = stagedJournal.append(prepared.event);
+      const stagedMinds = new Map(Array.from(minds.entries()).map(([key, value]) => [key, clone(value)]));
+      prepared.transitions.forEach(transition => stagedMinds.set(transition.entityId, transition.nextBible));
+      const stagedSpatialState = Spatial.applyCommittedEvent(clone(spatialState), stagedEvent);
+      stagedSpatialState.worldTimeMs = clock.elapsedMs();
+      stagedSpatialState.lastEventSequence = stagedJournal.lastSequence();
+
+      if (saveStore) {
+        const checkpoint = Snapshots.createSnapshot({
+          worldId,
+          canonRevision: input.canonRevision,
+          engineVersion: input.engineVersion,
+          clock: clock.snapshot(),
+          randomState: random.snapshot(),
+          lastEventSequence: stagedJournal.lastSequence(),
+          entities: registry.snapshot(),
+          relationships,
+          processes: scheduler.pending(),
+          journal: stagedJournal.list(),
+          mindBibles: Array.from(stagedMinds.values()).map(clone),
+          pendingSkip: clone(pendingSkip),
+          spatialState: clone(stagedSpatialState)
+        });
+        checkpoint.activationState = 'paused';
+        checkpoint.activationEvidence = clone(readiness);
+        Snapshots.saveSnapshot(saveStore, checkpoint);
+      }
+
+      journal.append(prepared.event);
+      minds.clear();
+      stagedMinds.forEach((value, key) => minds.set(key, value));
+      spatialState = stagedSpatialState;
+      return clone(stagedEvent);
+    }
+
     function commitStagedProcesses(stage, newWorldTimeMs) {
       stage.staged.snapshot().forEach(entity => {
         if (!registry.get(entity.id)) throw new Error('process transaction cannot create entities until canonical entity-creation validation exists');
@@ -307,6 +358,7 @@
         if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < 0) {
           throw new Error('map entry requires a finite non-negative monotonic timestamp');
         }
+        applyFirstAwakening();
         clock.resume(monotonicMs);
         lastMonotonicMs = monotonicMs;
         lifecycle = 'active';

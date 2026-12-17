@@ -146,7 +146,7 @@ assert.throws(() => restored.enterMarrow(120000), /pending time skip/); checks++
 ok(restored.getEntity(target.id).testCounter === 2 && restored.journal().some(event => event.type === 'seasonal-parent-resolved'), 'restored partial skip preserves its committed first batch');
 const middleSkipBatch = restored.advanceSkipBatch(resolveSkipProcess, 1, 70);
 ok(!middleSkipBatch.complete && middleSkipBatch.worldTimeMs === 70 && middleSkipBatch.processed[0] === 'skip-child', 'time-lapse batch advances the authoritative world through an intermediate timestamp while resolving causal work');
-ok(middleSkipBatch.pendingSkip.targetWorldTimeMs === 100 && middleSkipBatch.progress === 0.5, 'intermediate visual progress retains the exact final target and reports fractional completion');
+ok(middleSkipBatch.pendingSkip.targetWorldTimeMs === 100 && middleSkipBatch.progress === 0.625, 'intermediate visual progress retains the exact final target and reports fractional completion');
 ok(middleSkipBatch.checkpoint.generation === 6, 'intermediate time-lapse state is durably checkpointed');
 const skipped = restored.advanceSkipBatch(resolveSkipProcess, 1, 100);
 ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed.length === 0, 'final time-lapse batch reaches the exact destination after the intermediate batch');

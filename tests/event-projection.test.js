@@ -21,8 +21,8 @@ const committed = {
       summary: 'A traveler advances along the established route.',
       durationMs: 1800,
       path: [{ x: 10, y: 20 }, { x: 12.5, y: 44 }],
-      effects: [{ kind: 'dust', intensity: 0.2 }],
-      dialogue: [{ speakerId: 'person:a', text: 'Keep moving.' }]
+      effects: [{ kind: 'dust', intensity: 0.2, privateRuntimeField: 'hidden effect metadata' }],
+      dialogue: [{ speakerId: 'person:a', text: 'Keep moving.', privateRuntimeField: 'hidden dialogue metadata' }]
     }
   }
 };
@@ -34,6 +34,7 @@ ok(projected.causeIds[0] === 'marrow:3', 'projection preserves causal ancestry')
 ok(projected.presentation.action === 'travel' && projected.presentation.path.length === 2, 'projection carries explicit authored movement data');
 ok(projected.renderability === 'described', 'explicit presentation data is marked described');
 ok(!JSON.stringify(projected).includes('must not leak'), 'unrecognized runtime payload fields are not copied into presentation');
+ok(!JSON.stringify(projected).includes('hidden effect metadata') && !JSON.stringify(projected).includes('hidden dialogue metadata'), 'nested effect and dialogue metadata is allowlisted');
 projected.presentation.path[0].x = 999;
 ok(committed.payload.presentation.path[0].x === 10, 'presentation projection is detached from authoritative journal data');
 
@@ -49,6 +50,7 @@ assert.throws(() => Projection.projectBatch([dataOnlyEvent, committed], 0), /str
 assert.throws(() => Projection.projectEvent(Object.assign({}, committed, { sequence: 0 })), /positive integer/); checks++;
 assert.throws(() => Projection.projectEvent(Object.assign({}, committed, { actorIds: 'person:a' })), /must be an array/); checks++;
 assert.throws(() => Projection.projectEvent(Object.assign({}, committed, { payload: { presentation: { durationMs: -1 } } })), /duration/); checks++;
+assert.throws(() => Projection.projectEvent(Object.assign({}, committed, { payload: { presentation: { dialogue: [{ text: 'No speaker' }] } } })), /speaker ID/); checks++;
 assert.throws(() => Projection.projectEvent(Object.assign({}, committed, { payload: { presentation: { path: [{ x: 1, y: NaN }] } } })), /finite numbers/); checks++;
 
 console.log('event projection: ' + checks + ' checks passed');

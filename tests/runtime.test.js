@@ -469,6 +469,7 @@ durableRuntime.activate(true, 500);
 durableRuntime.enterMarrow(500);
 durableRuntime.schedule({ id: 'durable-process', type: 'durable-fixture', dueAtMs: 5 });
 const durableInitialJournalCount = durableRuntime.journal().length;
+const durableInitialRevision = durableRuntime.diagnostics().worldRevision;
 rejectDurableWrite = true;
 assert.throws(() => durableRuntime.advance(510, () => ({
   updates: [{ id: target.id, changes: { durableWrite: 'committed' } }],
@@ -478,6 +479,7 @@ ok(durableRuntime.diagnostics().worldTimeMs === 0, 'failed active checkpoint lea
 ok(durableRuntime.diagnostics().pendingProcessCount === 1, 'failed active checkpoint retains the scheduled process for retry');
 ok(!durableRuntime.getEntity(target.id).durableWrite, 'failed active checkpoint does not leak staged entity mutations');
 ok(durableRuntime.journal().length === durableInitialJournalCount, 'failed active checkpoint does not publish a causal event');
+ok(durableRuntime.diagnostics().worldRevision === durableInitialRevision, 'failed active checkpoint does not advance the authoritative world revision');
 ok(durableBaseStore.inspect().manifest.currentGeneration === 1, 'failed active checkpoint leaves the prior durable generation intact');
 rejectDurableWrite = false;
 const durableAdvance = durableRuntime.advance(510, () => ({
@@ -486,6 +488,9 @@ const durableAdvance = durableRuntime.advance(510, () => ({
 }));
 ok(durableAdvance.checkpoint && durableAdvance.checkpoint.generation === 2,
   'successful active process transaction persists its complete paused recovery checkpoint before commit');
+ok(durableRuntime.diagnostics().worldRevision === durableInitialRevision + 1 &&
+  durableAdvance.checkpoint.snapshot.worldRevision === durableInitialRevision + 1,
+  'successful active transaction persists and commits the same next world revision');
 const durableRestore = Runtime.loadRuntime(durableStore, { requirePaused: true });
 ok(durableRestore.ok && durableRestore.runtime.getEntity(target.id).durableWrite === 'committed' &&
   durableRestore.runtime.journal().some(event => event.type === 'durable-process-committed'),

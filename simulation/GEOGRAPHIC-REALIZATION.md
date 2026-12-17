@@ -1,0 +1,126 @@
+# Canonical Geography and Physical Realization
+
+**Purpose:** Build the visible, measurable, physically coherent Marrow that the canon describes. This specification governs the geographic data pipeline, the world map, political overlays, and every zoom level. It does not add new world facts.
+
+## Authority
+
+The numbered world files are authoritative. The geographic compiler reads, but never rewrites, them. The live simulation save owns later changes. A rendered mesh, map label, inferred border, or generated illustration can never outrank canon.
+
+Sources:
+- `world/01_world-overview.md`: planetary dimensions and world identity.
+- `world/03_geography-and-settings.md`: landmasses, seas, regions, physical features, routes, distances, travel speeds, borders, and the 940 km known-world span.
+- `world/04_locations-and-important-places.md`: named settlements and sites, regional membership, populations, rulers, and authored point pins.
+- `world/07_factions-and-organizations.md` and `world/13_politics-economy-and-law.md`: political entities, claims, government, control, military reach, and current conditions.
+- `world/12_history-and-timeline.md` and `world/14_ongoings-and-current-events.md`: historical and current changes that can explain why geography or political control differs from older records.
+- `app/src/main/assets/map/terrain.js`: existing terrain raster and physical feature parameters. It is a visual/engineering source, not permission to override a conflicting canon fact.
+
+## Non-negotiable requirements
+
+1. **One world, one geometry.** The globe, known-world overview, regional view, settlement view, and close-up scene are different camera scales over the same spatial database. Never create separate maps whose distances, coastlines, or locations drift apart.
+2. **True physical scale.** Distances, area, elevation, slope, depth, travel time, and visible size must share one calibrated world coordinate system. Zoom changes camera distance and detail, never the dimensions or positions of the world.
+3. **Canon before visual convenience.** Coastlines, mountains, rivers, basins, islands, the Sink, the Spine, the Rimewater, the Hollow Sea, the Drownlands, the Ashward, the Warm Barrens, settlements, and routes must match their source descriptions and measured constraints. Do not reshape the world to fit a pleasing composition.
+4. **Current political reality.** Display the current rulers and governing bodies, actual control, claims, disputed areas, contested sites, autonomous areas, and historical borders as distinct concepts. Do not convert a claim into control.
+5. **No invented precision.** A map pin is a point, not an area. Prose such as “territory / reach” is not a polygon. Never turn a point, label, broad region description, or faction claim into a sharp border. Until boundary geometry is authored or otherwise canonically established, show the known control as a region-level status with an explicitly uncertain edge.
+6. **Same state as the simulation.** Every visual feature is a projection of the same canon plus current runtime state. A city cannot be shown in two places, a river cannot ignore terrain, and a kingdom overlay cannot contradict the current government state.
+7. **Time-aware geography and politics.** The Drownlands coastline and boundary move as the land sinks. Erosion, sediment, water, ice, vegetation, settlement growth, construction, destruction, war, treaties, secession, and conquest update the same spatial state through causal events. Historical borders remain available as dated layers; they do not overwrite current borders.
+8. **Unknown is a valid map state.** Uncharted lands and seas remain unknown. The known world is a small corner of a planet vastly larger than it. Do not fill unexplored space with fabricated continents or terrain.
+
+## Scale and coordinate contract
+
+- Canon says Marrow is about Jupiter-wide, roughly eleven Earth diameters, with more than one hundred times Earth's surface area.
+- The known mapped world spans about **940 km west to east**.
+- Canon says the Sink is about **65 km across**.
+- The existing terrain frame declares **1,000 km** and a Sink radius fraction of **0.034**, which implies a terrain Sink diameter of **68 km**. This is within 5% of the approximately 65 km canon measurement and is a useful calibration check, not a license to silently change canon.
+- Treat the 1,000 km raster frame as the terrain canvas and the 940 km value as the stated known-world span. The 60 km difference must be explained by actual frame margins/coverage when the raster bounds are inspected; do not simply stretch the terrain to force both values to match.
+- Existing authored pins use normalized map-frame percentages. They are suitable for locating named points within the current frame but do not by themselves establish latitude/longitude, area, or boundary geometry.
+- The world is a planet, not a flat 940 km plane. The known-world regional projection must be georeferenced to the planetary coordinate system. The globe view must preserve planetary curvature and the true scale relationship between the known lands and the planet.
+- A local projection may be used for the known-world frame if its distortion is documented and bounded. Distances and areas must be computed geodesically or in a suitable local metric projection, not by treating screen pixels as kilometres.
+
+## Canonical physical constraints already available
+
+- Ossland is the great northern continent.
+- The Ashward is a volcanic island chain south of Ossland across the Hollow Sea.
+- The Drownlands are a sinking archipelago and marsh coast along Ossland's west side.
+- The Pale is at the frozen north; the Spine runs north to south down the middle of Ossland.
+- The Sink is in east-central Ossland, about 65 km across.
+- The Warm Barrens lie east of the Sink at Ossland's eastern edge.
+- The Vell runs from the Spine west through the Heartlands to the sea at Vellmouth.
+- The Rime Wall is a ridge across northern Ossland and marks the old Varrow–Pale border.
+- The Deep Roads pass beneath the Spine and connect Karrow Deep with the Sink walls and routes toward both coasts.
+- Existing travel speeds and authored route lengths are validation constraints. A route whose geometric length cannot support its stated travel time must be flagged for review, not “fixed” by changing the speed or moving a city without canon approval.
+- The world is much larger than the mapped corner. Reach keeps the surrounding seas without an attainable far shore; map bounds must not imply that the known region is the whole planet.
+
+## Political geography at the Stillness
+
+The following are source-grounded region-level relationships, not surveyed border polygons:
+
+| Region / area | Canonical political reality |
+|---|---|
+| Heartlands of Varrow | Governed by the Kingdom of Varrow |
+| Greyroot | Varrow claims it; the Mycel actually holds it |
+| The Spine | Controlled by the Deep Clans, especially the underground network |
+| The Sink | Claimed by Varrow and the Deep Clans; held by neither |
+| The Pale | Governed by the Pale Holds |
+| The Drownlands | Governed by the Tide Courts; Varrow claims parts of the coast |
+| The Ashward | Governed by the Ash Concord |
+| Warm Barrens | No sovereign controller; no-man's-land and exile territory |
+
+The political map must also distinguish:
+- the Rime Wall as an old Varrow–Pale border, not automatically the present legal boundary everywhere;
+- Varrow's claims on the Sink and Drownland coast from its actual administration;
+- Mycel de facto control in Greyroot from Varrow's claim;
+- Deep Clan underground control from surface sovereignty;
+- the Tide Courts' authority over the Drownlands while the sinking coast makes the boundary physically mobile;
+- the Ash Concord's nine forge-states and the Pale Holds' clan territories, which are not necessarily equivalent to a modern surveyed national border.
+
+The five principal political entities currently listed are the Kingdom of Varrow, the Ash Concord, the Tide Courts, the Pale Holds, and the Deep Clans. Other factions, houses, orders, guilds, and beings may have local influence without being sovereign states.
+
+## Required spatial data model
+
+Use a stable, versioned spatial database with separate layers:
+
+- **Planet:** radius/diameter, axial orientation, rotation, orbital context, reference ellipsoid, coordinate reference system.
+- **Physical geometry:** landmass/coastline polygons, bathymetry, elevation, slope, mountain ridges, volcanoes, rivers, lakes, wetlands, ice, soil, substrate, biomes, faults, basins, and coast processes.
+- **Named canon features:** point, line, polygon, or volume geometry with source reference and confidence.
+- **Settlements:** point location plus built-up footprint, settlement boundary where known, street/road graph, building footprints, population, and regional links.
+- **Political geography:** sovereign area, de facto control, claim, disputed territory, autonomous territory, occupation, historical border, and underground jurisdiction as separate dated geometries.
+- **Infrastructure:** roads, tracks, bridges, passes, ports, sea lanes, tunnels, canals, and route closures.
+- **Uncertainty/provenance:** every geometry records source, method, date, confidence, resolution, and whether it is canon-exact, derived from explicit constraints, approximate, or unknown.
+- **Temporal versions:** effective-from/effective-to world timestamps and causal event IDs. The Stillness snapshot is the baseline; subsequent changes are event-sourced.
+
+Polygons and lines should use a robust standard representation such as GeoJSON for interchange, with a spatially efficient binary representation or tiled mesh for runtime. Do not store a large dense world mesh as a giant Markdown field or one enormous JSON object.
+
+## Construction and validation order
+
+1. **Audit source canon.** Extract every region, feature, named place, route, population, control statement, claim, and explicit measurement. Resolve links and report missing or contradictory spatial information.
+2. **Calibrate the existing terrain.** Verify raster bounds, orientation, projection, elevation range, water mask, landmass silhouettes, the 65 km Sink constraint, 940 km known-world span, and all existing point pins. Explain the 1,000 km frame versus 940 km span.
+3. **Establish the physical base geometry.** Coastlines and bathymetry first; then elevation, ridges, basins, volcanoes, rivers, lakes, wetlands, ice, and the Drownlands' sinking shelf. Validate hydrology against terrain and gravity.
+4. **Fit canonical anchors.** Pins, routes, distances, and travel times must all fit the same metric geometry. Preserve their source values and record discrepancies rather than silently moving them.
+5. **Author region geometry.** Build boundaries from actual physical and political constraints. Region borders may follow ridges, rivers, coastlines, watersheds, passes, or surveyed boundaries only where canon supports it. Keep uncertain segments visibly uncertain.
+6. **Author political overlays.** Separate control, claim, dispute, and historical boundaries. Start with the Stillness political state and its current rulers. Validate it against the region-control statements and government/faction entries.
+7. **Place settlements and infrastructure.** Use authored pins as anchors; add actual footprints, roads, ports, bridges, buildings, and local layouts from canon. Ensure the settlement is reachable and supported by terrain, water, resources, and population.
+8. **Connect the live simulation.** Physical and political changes update geometry through causal events. The map renderer reads the same versioned state used by the simulation and time-lapse.
+9. **Validate every zoom level.** The planet view, known-world view, regional view, settlement view, and close-up view must share exact positions and scale. Level of detail changes representation density, not world geometry.
+
+## Acceptance tests
+
+The geographic system is not ready to activate until:
+- every canon region and mapped place resolves to one stable spatial identity;
+- every existing map pin and route is accounted for, with missing or conflicting data reported;
+- the known-world span and Sink diameter satisfy the stated scale constraints;
+- route geometry, travel distance, and travel time are mutually plausible under the established travel speeds and terrain penalties;
+- physical features obey elevation, gravity, drainage, and coastal relationships;
+- current political control and claims match canon, with no claim silently promoted to sovereignty;
+- uncertain borders are visibly marked as uncertain rather than fabricated;
+- historical and current geometry can be inspected independently;
+- zooming from planet to a building never changes the underlying scale or position;
+- a time skip updates the physical and political layers in lockstep with the world state;
+- map rendering is a projection only and cannot create, delete, move, or politically reassign canon entities.
+
+## Current implementation status
+
+The first compiler is implemented at `app/src/main/assets/simulation/geography.js`. It indexes canon regions, named places, physical features, routes, political groups, government entries, explicit region-control text, and existing point pins. It reads the terrain frame and checks the terrain Sink diameter against the canon measurement. It explicitly reports that boundary polygons are not authored and does not invent them.
+
+The compiler is loaded and run during canon rebuild and map entry. Automated tests are included in the standard simulation test suite.
+
+**Not yet complete:** the existing terrain raster has not been proven to reproduce all canon landforms; region and kingdom polygons have not been authored; the existing map renderer has not yet been wired to draw current political overlays from this atlas; settlement footprints, streets, and building geometry are not complete; the entire globe/known-world projection has not passed a metric calibration audit. The map must not be called physically or politically accurate until these checks pass.

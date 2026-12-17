@@ -86,4 +86,15 @@ const malformedTransaction = ProcessResolvers.createRegistry([{
 assert.throws(() => ProcessResolvers.resolve(malformedTransaction,
   { id: 'malformed-1', type: 'fixture-malformed-list' }, contextFactory(1)),
 /field must be an array: updates/);
+
+const malformedPayload = ProcessResolvers.createRegistry([{
+  type: 'fixture-malformed-payload', version: '1.0.0',
+  sourceReferences: ['tests/process-resolvers.test.js'],
+  determinismContract: 'replay-verified-v1',
+  resolve() { return { updates: [], events: [], payload: [] }; }
+}]);
+assert.throws(() => ProcessResolvers.resolve(malformedPayload,
+  { id: 'malformed-payload-1', type: 'fixture-malformed-payload' }, contextFactory(1)),
+/payload must be an object/);
+
 console.log('process resolver registry: all checks passed');

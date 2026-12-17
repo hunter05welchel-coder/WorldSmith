@@ -357,8 +357,8 @@
 - **The Warm Hand Rising** — situation — The Warm Hand is raising fever victims as husks faster than the Wardens can stop them — 14 — _also heard as: —_
 - **Warm Raising** — power/magic/invention — Raises a freshly dead body as a husk that obeys simple commands — 10 — _also heard as: —_
 - **The Weeping Grove** — place — Sacred grove — 04 — _also heard as: —_
-- **Whale's Rest** — place — Pale coastal station and winter shelter — 04 — _also heard as: —_
 - **The Western Deep** — region/feature — Ocean — 03 — _also heard as: —_
+- **Whale's Rest** — place — Pale coastal station and winter shelter — 04 — _also heard as: —_
 - **What a Body Can Pay** — power/magic/invention — — — 10 — _also heard as: —_
 - **What Common Casts Cost** — power/magic/invention — — — 10 — _also heard as: —_
 - **Where the Leviathans Are** — situation — Ten of the seventeen leviathans have been placed in the world — 14 — _also heard as: —_

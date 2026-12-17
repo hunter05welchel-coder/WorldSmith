@@ -23,6 +23,24 @@
     return 'stillness-awakening:' + opaqueMindKey(entityId);
   }
 
+  function stable(value) {
+    if (value === null || typeof value !== 'object') return JSON.stringify(value);
+    if (Array.isArray(value)) return '[' + value.map(stable).join(',') + ']';
+    return '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + stable(value[key])).join(',') + '}';
+  }
+
+  function fingerprint(value) {
+    const source = stable(value);
+    let first = 2166136261;
+    let second = 2246822519;
+    for (let i = 0; i < source.length; i++) {
+      const code = source.charCodeAt(i);
+      first = Math.imul(first ^ code, 16777619);
+      second = Math.imul(second ^ code, 3266489917);
+    }
+    return (first >>> 0).toString(16).padStart(8, '0') + (second >>> 0).toString(16).padStart(8, '0');
+  }
+
   function messageFor(bible) {
     const mode = bible.cognitionMode;
     const opening = mode === 'creature'
@@ -171,6 +189,8 @@
           messageVersion: VERSION,
           priorRevision: bible.revision,
           nextRevision: nextBible.revision,
+          sourceRevision: bible.sourceRevision,
+          seedFingerprint: fingerprint(bible),
           delivery: message.delivery,
           sourcePerceivedAs: message.sourcePerceivedAs
         }
@@ -228,6 +248,7 @@
     deliveries.forEach(delivery => {
       if (!delivery || !targetSet.has(delivery.entityId) || deliveriesById.has(delivery.entityId) ||
           delivery.messageVersion !== VERSION || delivery.messageId !== messageIdFor(delivery.entityId) ||
+          typeof delivery.sourceRevision !== 'string' || typeof delivery.seedFingerprint !== 'string' ||
           !Number.isSafeInteger(delivery.priorRevision) || delivery.nextRevision !== delivery.priorRevision + 1) {
         throw new Error('first-waking event contains an invalid private delivery record');
       }
@@ -259,9 +280,11 @@
         if (entity.stateKind === 'simulation-generated') {
           throw new Error('first-waking recovery cannot reconstruct a post-awakening entity: ' + entityId);
         }
-        bible = Minds.createCanonMindBible(Object.assign({}, entity, { kind: entity.type || entity.kind }));
-        if (bible.revision !== delivery.priorRevision) {
-          throw new Error('missing first-waking Mind Bible cannot be reconstructed at its recorded prior revision: ' + entityId);
+        bible = Minds.createCanonMindBible(Object.assign({}, entity, { kind: entity.type || entity.kind }), {
+          sourceRevision: delivery.sourceRevision
+        });
+        if (bible.revision !== delivery.priorRevision || fingerprint(bible) !== delivery.seedFingerprint) {
+          throw new Error('missing first-waking Mind Bible cannot be safely reconstructed from canonical source: ' + entityId);
         }
         reconstructed = true;
       }

@@ -247,7 +247,8 @@
           if (pendingSkip.targetWorldTimeMs !== targetWorldTimeMs) throw new Error('a different time skip is already in progress');
           return { complete: false, pendingSkip: clone(pendingSkip) };
         }
-        if (targetWorldTimeMs === startTimeMs) return { complete: true, worldTimeMs: startTimeMs, pendingSkip: null };
+        const workDueNow = scheduler.pending().some(job => job.dueAtMs <= targetWorldTimeMs);
+        if (targetWorldTimeMs === startTimeMs && !workDueNow) return { complete: true, worldTimeMs: startTimeMs, pendingSkip: null };
         pendingSkip = { targetWorldTimeMs, startedAtMs: startTimeMs, processedCount: 0, batchCount: 0 };
         try {
           const checkpoint = Snapshots.saveSnapshot(saveStore, buildSnapshot());
@@ -379,6 +380,7 @@
         };
       },
       skipTo(targetWorldTimeMs, resolver, limit) {
+        if (typeof resolver !== 'function') throw new Error('a deterministic process resolver is required');
         if (!pendingSkip) {
           const started = this.beginSkip(targetWorldTimeMs);
           if (started.complete) return { worldTimeMs: started.worldTimeMs, targetWorldTimeMs, complete: true, pendingSkip: null, processed: [], events: [], transactionCount: 0 };

@@ -110,7 +110,18 @@
           cause: 'curse-dissolution',
           scope: 'all-established-living-minds',
           memoryTransitionCount: transitions.length,
-          deliveries: transitions.map(item => item.delivery)
+          deliveries: transitions.map(item => item.delivery),
+          presentation: {
+            action: 'mental-communication',
+            phase: 'delivery',
+            summary: 'A private message is placed directly within every waking mind.',
+            durationMs: 2400,
+            effects: transitions.map(item => ({
+              kind: 'private-mental-impression',
+              targetId: item.entityId,
+              durationMs: 2400
+            }))
+          }
         }
       },
       transitions

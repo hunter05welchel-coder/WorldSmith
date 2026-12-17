@@ -8,7 +8,7 @@ function vectorNear(a, b) { return a.length === b.length && a.every((v, i) => ne
 const pureRotation = rebaseOrbitCamera([0, 0, 10], [0, 0, 0], [10, 0, 0], [0, 0, 0]);
 check(vectorNear(pureRotation.camera, [0, 0, 10]), 'pure look rotation keeps the camera world position fixed');
 check(vectorNear(pureRotation.target, [-10, 0, 10]), 'pure look rotation points toward the rotated orbit direction');
-const pan = rebaseOrbitCamera([0, 0, 10], [0, 0, 0], [0, 10, 0], [3, 0, 4]);
+const pan = rebaseOrbitCamera([0, 0, 10], [0, 0, 0], [3, 10, 4], [3, 0, 4]);
 check(vectorNear(pan.camera, [3, 0, 14]), 'pan translates the camera by the pivot movement');
 check(vectorNear(pan.target, [3, -10, 14]), 'pan preserves the independent camera viewing direction');
 const zoom = rebaseOrbitCamera([0, 0, 10], [0, 0, 0], [0, 0, 6], [0, 0, 0]);

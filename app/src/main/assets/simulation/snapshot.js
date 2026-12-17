@@ -48,7 +48,7 @@
       const skip = snapshot.pendingSkip;
       if (!skip || typeof skip !== 'object' || Array.isArray(skip)) errors.push('pendingSkip must be an object or null');
       else {
-        if (!Number.isSafeInteger(skip.targetWorldTimeMs) || skip.targetWorldTimeMs <= (snapshot.worldElapsedMs || 0)) errors.push('pending skip target must be later than the saved world time');
+        if (!Number.isSafeInteger(skip.targetWorldTimeMs) || skip.targetWorldTimeMs < (snapshot.worldElapsedMs || 0)) errors.push('pending skip target must be later than the saved world time');
         if (!Number.isSafeInteger(skip.startedAtMs) || skip.startedAtMs < 0 || skip.startedAtMs > (snapshot.worldElapsedMs || 0)) errors.push('pending skip start time is invalid');
         if (!Number.isSafeInteger(skip.processedCount) || skip.processedCount < 0) errors.push('pending skip process count is invalid');
         if (!Number.isSafeInteger(skip.batchCount) || skip.batchCount < 0) errors.push('pending skip batch count is invalid');

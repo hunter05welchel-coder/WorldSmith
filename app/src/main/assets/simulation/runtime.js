@@ -594,6 +594,7 @@
         });
       },
       getEntity(entityId) { return registry.get(entityId); },
+      getMindBible(entityId) { const bible = minds.get(id(entityId, 'entity id')); return bible ? clone(bible) : null; },
       listEntities() { return registry.list(); },
       journal() { return journal.list(); },
       presentationFrame() {

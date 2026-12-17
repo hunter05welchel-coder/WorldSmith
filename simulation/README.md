@@ -117,7 +117,7 @@ The next implementation step is to connect the isolated save store to a validate
 - The visual layer receives presentation frames from the same authoritative registry and journal. It cannot mutate state through presentation reads.
 - The app loads the coordinator but does not instantiate or activate it. The existing map remains a Stillness atlas. No readiness flags are asserted and the world clock remains stopped.
 
-The coordinator is a boundary and integration layer, not a claim that the world systems named by its readiness gate already exist. The gate intentionally remains closed until those systems are implemented and end-to-end verified.
+The coordinator is a boundary and integration layer, not a claim that the world systems named by its readiness gate already exist. The gate intentionally remains closed until those systems are implemented and end-to-end verified. Failed process resolution is staged before commit, including deterministic random state; a failed resolver leaves the clock, registry, journal, pending job, and random stream unchanged. Paused saves preserve the evidence that opened the gate, and restored worlds cannot resume without that complete evidence.
 
 ## Authoritative world state and presentation
 

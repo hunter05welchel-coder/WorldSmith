@@ -71,7 +71,7 @@
     const registry = Core.createEntityRegistry(input.entities || []);
     const scheduler = makeScheduler(input.processes || []);
     const journal = makeJournal(worldId, input.journal || []);
-    const random = Core.createDeterministicRandom(input.randomState);
+    let random = Core.createDeterministicRandom(input.randomState);
     const relationships = clone(input.relationships || []);
     const minds = new Map();
     (input.mindBibles || []).forEach(bible => {
@@ -82,6 +82,14 @@
     });
     const readiness = Object.create(null);
     REQUIRED.forEach(key => { readiness[key] = null; });
+    if (input.activationState === 'paused') {
+      const savedEvidence = input.activationEvidence;
+      if (!savedEvidence || typeof savedEvidence !== 'object' || Array.isArray(savedEvidence)) throw new Error('paused snapshot is missing activation evidence');
+      REQUIRED.forEach(key => {
+        if (typeof savedEvidence[key] !== 'string' || savedEvidence[key].trim().length < 8) throw new Error('paused snapshot has incomplete activation evidence: ' + key);
+        readiness[key] = savedEvidence[key];
+      });
+    }
     let lifecycle = input.activationState === 'paused' ? 'paused' : 'stillness';
     let lastMonotonicMs = null;
     let transactionSequence = 1;
@@ -104,6 +112,7 @@
         mindBibles: Array.from(minds.values()).map(clone)
       });
       snapshot.activationState = 'paused';
+      snapshot.activationEvidence = clone(readiness);
       return snapshot;
     }
     function stagedRegistry() { return Core.createEntityRegistry(registry.snapshot()); }
@@ -149,6 +158,7 @@
       },
       resume(monotonicMs) {
         if (lifecycle !== 'paused') throw new Error('only a paused world can resume');
+        if (!this.readiness().ready) throw new Error('restored world cannot resume without complete activation evidence');
         if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs)) throw new Error('resume requires a finite monotonic timestamp');
         clock.resume(monotonicMs);
         lastMonotonicMs = monotonicMs;
@@ -169,13 +179,14 @@
         const due = scheduler.pending().filter(job => job.dueAtMs <= targetTime).slice(0, limit == null ? 1000 : integer(limit, 'process limit'));
         const staged = stagedRegistry();
         const stagedJournal = makeJournal(worldId, journal.list());
+        const stagedRandom = Core.createDeterministicRandom(random.snapshot());
         const transactions = [];
         due.forEach(job => {
           const transaction = record(resolver(clone(job), {
             worldTimeMs: targetTime,
             entity: entityId => staged.get(entityId),
             entities: () => staged.list(),
-            random: () => random.next()
+            random: () => stagedRandom.next()
           }), 'process transaction');
           const updates = transaction.updates == null ? [] : transaction.updates;
           const events = transaction.events == null ? [] : transaction.events;
@@ -196,6 +207,7 @@
           transactions.push({ jobId: job.id, updates, events });
         });
         const newTime = clock.advanceTo(monotonicMs);
+        random = stagedRandom;
         due.forEach(job => scheduler.cancel(job.id));
         transactions.forEach(transaction => {
           transaction.updates.forEach(update => registry.update(update.id, update.changes));

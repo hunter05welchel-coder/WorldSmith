@@ -731,7 +731,7 @@ The coordinator refuses activation if any evidence is missing. It also requires 
 
 ### Event transaction boundary
 
-A scheduled update is resolved against a staged copy of the registry and a staged journal. All requested entity changes and event records are validated before the world clock, scheduler, or authoritative registry is committed. A resolver cannot update identity or entity type. Each event must be stamped at the proposed world time, reference existing entities, and preserve causal links. Invalid output leaves the authoritative state and pending jobs unchanged.
+A scheduled update is resolved against a staged copy of the registry and a staged journal. All requested entity changes and event records are validated before the world clock, scheduler, authoritative registry, or deterministic random stream is committed. Failed resolution must leave all four unchanged. Paused saves retain the evidence that opened the gate; a restored world cannot resume without it. A resolver cannot update identity or entity type. Each event must be stamped at the proposed world time, reference existing entities, and preserve causal links. Invalid output leaves the authoritative state and pending jobs unchanged.
 
 ### Observer and minds
 

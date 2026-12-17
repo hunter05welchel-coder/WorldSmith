@@ -65,17 +65,27 @@ ok(advanced.worldTimeMs === 5 && advanced.processed[0] === 'test-process', 'sche
 ok(runtime.getEntity(target.id).testCounter === 1, 'validated process transaction updates authoritative entity state');
 ok(runtime.journal().some(event => event.type === 'test-process-completed'), 'process outcome is committed to the event journal');
 assert.throws(() => runtime.advance(110, () => ({ updates: [{ id: target.id, changes: { id: 'changed' } }], events: [] })), /identity and type are immutable/); checks++;
+const randomBeforeRejected = runtime.snapshot; // snapshot remains unavailable while active
+const randomStateBeforeRejected = runtime.diagnostics().worldTimeMs;
+assert.throws(() => runtime.advance(110, (job, context) => { context.random(); throw new Error('resolver failure'); }), /resolver failure/); checks++;
+ok(runtime.diagnostics().worldTimeMs === randomStateBeforeRejected, 'failed resolver does not advance the world clock');
 ok(runtime.getEntity(target.id).id === target.id, 'rejected transaction cannot alter entity identity');
 const paused = runtime.pause(110);
 ok(paused.lifecycle === 'paused' && paused.worldTimeMs === 10, 'foreground pause freezes elapsed world time');
 const snapshot = runtime.snapshot();
 ok(snapshot.activationState === 'paused' && snapshot.worldElapsedMs === 10, 'paused runtime creates a frozen save snapshot');
+ok(Runtime.REQUIRED_READINESS.every(component => snapshot.activationEvidence[component]), 'paused save preserves the evidence that opened the integrated gate');
 ok(snapshot.journal.length === 2 && snapshot.mindBibles.length === 1, 'snapshot preserves causal events and the target Mind Bible');
 const saved = runtime.save();
 ok(saved.generation === 1, 'runtime saves through the verified two-slot store');
 const restored = Runtime.createRuntime(snapshot, { saveStore: store });
 ok(restored.lifecycle() === 'paused' && restored.diagnostics().worldTimeMs === 10, 'paused snapshot restores without auto-resuming');
+ok(restored.readiness().ready, 'restored runtime retains the original integrated readiness evidence');
 ok(restored.journal().length === 2 && restored.getEntity(target.id).testCounter === 1, 'restored runtime preserves committed state and history');
+restored.resume(500);
+ok(restored.lifecycle() === 'active', 'restored world resumes only after recovering complete activation evidence');
+restored.pause(500);
+assert.throws(() => Runtime.createRuntime(Object.assign({}, snapshot, { activationEvidence: {} })), /incomplete activation evidence/); checks++;
 const failedRuntime = Runtime.createRuntime(seed);
 failedRuntime.markReady('worldRules', 'valid evidence');
 assert.throws(() => failedRuntime.activate(true, 0), /gate is closed/); checks++;

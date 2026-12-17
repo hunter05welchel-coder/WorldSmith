@@ -622,7 +622,7 @@ The modules are covered by deterministic tests for normal save/restore, checksum
 
 **Product architecture clarification confirmed by Hunter, 2026-12-16.**
 
-Marrow is a persistent world simulation that happens whether or not the Observer is looking at a particular place. The map is a visual representation of that world, not the container in which the world lives. The distinction is foundational, not merely a rendering optimization.
+Marrow is a persistent world whose active existence is entered through its living map. The map is not a passive view onto a world that continues elsewhere: opening the living map enters Marrow, and leaving that view suspends the entire world. While inside, the world advances everywhere regardless of camera position or focus. The map and scenes are the visual expression of that same authoritative world, not separate simulations or containers. The distinction is foundational, not merely a rendering optimization.
 
 ### Authority and ownership
 
@@ -656,7 +656,7 @@ The authoritative flow is:
 4. The action resolver commits costs, state changes, outcomes, and causal links as one transaction.
 5. The event journal and materialized world state are updated durably.
 6. Presentation adapters publish an event/view update to any interested map, scene, event card, or Chronicle.
-7. The renderer depicts the committed result. If no view is open, the event still happened and remains discoverable later.
+7. The renderer depicts the committed result in the active living map. If the Observer is focused elsewhere within Marrow, the event still happens and is recorded; it can be opened as a live scene while it unfolds. If the living map is exited, world time and all processes suspend, so no new event happens until the Observer returns.
 
 No renderer callback may cause a world action merely because an animation started or finished. Animation is evidence of presentation, not authority for the event.
 
@@ -665,9 +665,12 @@ No renderer callback may cause a world action merely because an animation starte
 - The Observer can request any stable entity or place by identity, even if it is outside the current viewport or not currently hydrated.
 - Inspection loads the required record and history on demand. It does not require all of Marrow to be resident in memory.
 - A focus request can stream progressively richer detail: cosmic, planetary, regional, settlement, household, individual, microscopic.
-- The active map viewport may prioritize which visual assets and nearby details to load, but it never decides which world processes run.
-- Opening a scene reconstructs it from the committed event and relevant entity history. Closing it releases presentation resources only.
-- A view may be closed, moved, zoomed, rebuilt, or temporarily unloaded without changing world truth. This is a presentation lifecycle detail, not permission to run a world with no functioning visual world. The integrated Marrow runtime is not activated until both the simulation and the visual world are complete and operate together.
+- The active map viewport may prioritize which visual assets and nearby details to load, but it never decides which world processes run. All of Marrow advances while the Observer is inside the living map, including places outside the viewport.
+- Opening a live scene focuses the Observer on an event as it unfolds from committed simulation actions, entity behavior, dialogue, witnesses, and physical consequences. It is live observation, not a prewritten cutscene or merely a retrospective replay. The scene remains part of the active living map and does not pause world time.
+- Historical reconstruction may additionally rebuild a past event from its committed journal and entity history, but it is a separate, secondary capability. It must not be confused with or substituted for live observation, and it must never invent missing actions or dialogue.
+- Closing a scene, changing focus, moving or zooming the camera, or rebuilding a view does not change world truth or pause the clock.
+- Exiting the living map suspends world time, the scheduler, active actions, currents, and all other world processes together. Returning resumes from the exact durable state. This suspension is invisible to inhabitants: they experience no pause, gap, or discontinuity.
+- A view may be closed, moved, zoomed, rebuilt, or temporarily unloaded without changing world truth. The integrated Marrow runtime is not activated until both the simulation and the visual world are complete and operate together.
 
 ### Integrated world-and-visual activation gate
 
@@ -683,14 +686,16 @@ This creates a hard activation gate:
 
 Subsystems may be developed, tested, and previewed in isolation while the world remains stopped. Those engineering tests are not a running Marrow, do not advance its clock, and must not create a live world save that implies time has begun. The map may be previewed as a design surface, but it is not the active living world until connected to the simulation and the activation gate is passed.
 
-The approved clock policy still applies after activation: world time advances while Worldsmith is active and freezes when the app is closed or backgrounded; there is no offline catch-up. The map and simulation share that one world clock.
+The approved clock policy after activation is map-presence based: world time advances only while the living map/world view is actively open. Leaving that view suspends the clock and every world process, even if Worldsmith remains open on another screen. Backgrounding or closing the app also suspends it. Returning to the living map resumes from the exact saved state; there is no offline catch-up. Camera movement, zoom, focus changes, and live scene viewing inside the map never pause time. The map and simulation share that one world clock.
 
 ### Required verification
 
 Before this architecture is called active, tests must prove:
 
-- Closing and rebuilding the map leaves world state and event history unchanged.
-- An entity outside the viewport continues to receive due simulation updates.
+- Exiting the living map suspends world time and all processes immediately, without changing state; re-entering resumes from the exact saved state.
+- While the living map is open, an entity outside the viewport continues to receive due simulation updates.
+- Zooming, panning, focusing an entity, and opening or closing a live scene do not pause or alter world time.
+- Inhabitants perceive no pause or discontinuity when the Observer exits and later returns.
 - An entity not currently hydrated can be found and loaded by stable ID without duplication.
 - Aggregate-to-individual promotion preserves population, resources, history, and identity.
 - Releasing an inactive runtime object does not erase its memories, relationships, or pending processes.

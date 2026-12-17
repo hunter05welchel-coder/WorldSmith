@@ -129,6 +129,8 @@
         eventId,
         content: message.content,
         source: 'communication',
+        visibility: 'recipient-only',
+        experienceType: 'higher-power-communication',
         worldTimeMs: input.worldTimeMs
       });
       const validated = Minds.createMindBible(next);

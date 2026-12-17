@@ -71,4 +71,15 @@ assert.throws(() => Awakening.prepare({
   worldId: 'awakening-test', worldTimeMs: 0, nextEventSequence: 1,
   entities, mindBibles: minds.slice(1)
 }), /eligible living mind is missing/);
+assert.throws(() => Awakening.prepare({
+  worldId: 'awakening-test', worldTimeMs: 0, nextEventSequence: 1,
+  entities, mindBibles: minds.map(item => item.entityId === 'mind:mortal'
+    ? Object.assign({}, item, { cognitionMode: 'creature' }) : item)
+}), /cognition mode/);
+assert.throws(() => Awakening.prepare({
+  worldId: 'awakening-test', worldTimeMs: 0, nextEventSequence: 1,
+  entities: entities.map(item => item.id === 'mind:mortal'
+    ? Object.assign({}, item, { fields: [{ label: 'Alive / dead / unknown', value: 'dead' }] }) : item),
+  mindBibles: minds
+}), /living status/);
 console.log('Stillness awakening: all checks passed');

@@ -134,6 +134,7 @@ const skipped = restored.skipTo(100, (job, context) => {
   };
 });
 ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed.join(',') === 'skip-parent,skip-child', 'suspended time skip resolves scheduled processes and newly created causal work before reaching its exact target');
+ok(skipped.checkpoint && skipped.checkpoint.generation === 4, 'time skip writes a verified durable checkpoint before committing the new world state');
 ok(restored.getEntity(target.id).testCounter === 3, 'time skip commits all process state changes to the authoritative entity registry');
 ok(restored.journal().some(event => event.type === 'seasonal-child-resolved' && event.worldTimeMs === 40), 'time skip preserves each event at its actual scheduled world time');
 ok(restored.diagnostics().pendingProcessCount === 0, 'time skip drains all scheduled work due before the target');
@@ -143,10 +144,12 @@ assert.throws(() => restored.skipTo(110, () => ({ updates: [], events: [] })), /
 restored.schedule({ id: 'skip-failure', type: 'failing-process', dueAtMs: 110 });
 restored.leaveMarrow(150000);
 const beforeFailedSkip = restored.diagnostics();
+const generationBeforeFailedSkip = store.inspect().manifest.currentGeneration;
 assert.throws(() => restored.skipTo(200, (job, context) => { context.random(); throw new Error('skip resolver failure'); }), /skip resolver failure/); checks++;
 const afterFailedSkip = restored.diagnostics();
 ok(afterFailedSkip.worldTimeMs === beforeFailedSkip.worldTimeMs && afterFailedSkip.randomState === beforeFailedSkip.randomState, 'failed time skip preserves clock and deterministic random state');
 ok(afterFailedSkip.pendingProcessCount === beforeFailedSkip.pendingProcessCount && afterFailedSkip.eventCount === beforeFailedSkip.eventCount, 'failed time skip preserves pending processes and the event journal');
+ok(store.inspect().manifest.currentGeneration === generationBeforeFailedSkip, 'failed time skip does not write a partial durable checkpoint');
 assert.throws(() => Runtime.createRuntime(Object.assign({}, snapshot, { activationEvidence: {} })), /incomplete activation evidence/); checks++;
 const failedRuntime = Runtime.createRuntime(seed);
 failedRuntime.markReady('worldRules', 'valid evidence');

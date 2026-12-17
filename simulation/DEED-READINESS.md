@@ -1,12 +1,12 @@
 # Deed Catalogue Readiness Audit
 
-**Status:** Source audit, not canon. Counts reflect world/20_deeds.md on baseline commit 08eadb87339a7f1312809b9a1ebe8b59b5ae9431, parsed using Worldsmith's actual Markdown parser rules.
+**Status:** Source audit, not canon. Counts reflect world/20_deeds.md on the current main branch, parsed using Worldsmith's actual Markdown parser rules.
 
 ## Summary
 
-The file contains **104 canonical entries**: **101 action Deeds** and **3 supporting catalogues**. The catalogues describe targets and ways of making a living; they are not actions themselves.
+The file contains **109 canonical entries**: **106 action Deeds** and **3 supporting catalogues**. The catalogues describe targets and ways of making a living; they are not actions themselves.
 
-The 101 action entries contain the standard ten Deed fields. The Forms field now contains **404 indented examples**, including six daily-life and care actions and two Mycel-specific actions. The examples are authored possibilities, not exhaustive or mandatory recipes.
+The 106 action entries contain the standard ten Deed fields. The Forms field now contains **434 indented examples**, including eight daily-life and care actions and two Mycel-specific actions. The examples are authored possibilities, not exhaustive or mandatory recipes.
 
 This is a substantial authored foundation. It does not mean the Deeds are already executable: most fields are narrative prose rather than structured constraints, and the examples still need a source-consistency, coverage, and implementation audit.
 
@@ -19,19 +19,19 @@ This is a substantial authored foundation. It does not mean the Deeds are alread
 | Work and Craft | 5 | 18 |
 | Trade | 7 | 26 |
 | Travel and Settling | 8 | 30 |
-| Family and Bonds | 8 | 35 |
+| Family and Bonds | 9 | 41 |
 | Faith | 5 | 20 |
 | Magic | 10 | 35 |
 | Crime | 8 | 28 |
-| Politics | 6 | 25 |
+| Politics | 7 | 31 |
 | War and Peace | 6 | 22 |
-| Knowledge | 5 | 20 |
+| Knowledge | 6 | 26 |
 | Beasts | 4 | 14 |
 | Health and Care | 3 | 9 |
 | Culture and Leisure | 3 | 10 |
-| Daily Maintenance and Care | 6 | 36 |
+| Daily Maintenance and Care | 8 | 48 |
 | Mycel Network Actions | 2 | 8 |
-| **Total action Deeds** | **101** | **404** |
+| **Total action Deeds** | **106** | **434** |
 
 ## Supporting catalogues
 
@@ -51,7 +51,7 @@ This is a substantial authored foundation. It does not mean the Deeds are alread
 | Why someone would want it | Populated | Map to motives and decision relevance, not an automatic command |
 | What it costs | Populated | Identify payer, resource type, amount or unknown range, and timing |
 | How long it takes | Populated | Define duration, completion, interruption, and time basis |
-| Forms | 360 indented examples across 93 Deeds | Audit source grounding, cultural nuance, local constraints, and possible combinations; examples are not mandatory recipes |
+| Forms | 434 indented examples across 106 Deeds | Audit source grounding, cultural nuance, local constraints, and possible combinations; examples are not mandatory recipes |
 | What can go wrong | Populated | Convert to bounded failure conditions and consequences |
 | What it changes | Populated | Convert to explicit affected entities and state effects |
 | Connected entries | Populated | Resolve to stable canon references and dependency links |
@@ -60,15 +60,15 @@ This is a substantial authored foundation. It does not mean the Deeds are alread
 
 ## What this audit does and does not prove
 
-- It records 101 action entries across 17 domains and 404 authored Forms examples.
-- It adds explicit actions for food preparation, sanitation, tool maintenance, water supply, childcare, route maintenance, Mycel network extension, and corpse colonization.
+- It records 106 action entries across 17 domains and 434 authored Forms examples.
+- It adds explicit actions for food preparation, sanitation, tool maintenance, water supply, childcare, route maintenance, clothing care, elder care, hospitality, dispute settlement, testimony, Mycel network extension, and corpse colonization.
 - It proves that the three catalogues are separate supporting entries, not additional Deeds.
 - It does not prove that every possible action in Marrow has been enumerated.
 - It does not prove that every example is exhaustive, universally representative, or free of source conflicts.
 - It does not prove that current prose fields are machine-readable action contracts.
 - It does not prove that any Deed has been implemented or tested in a simulation.
 
-The 101 are a first-pass catalogue. Generic Deeds and supporting catalogues produce many variations, but a coverage review is still needed for ordinary life, care, maintenance, institutions, travel, conflict, and unusual species-specific behavior. Candidate additions must be checked against existing generic actions before new entries are created.
+The 106 are a first-pass catalogue. Generic Deeds and supporting catalogues produce many variations, but a coverage review is still needed for ordinary life, care, maintenance, institutions, travel, conflict, and unusual species-specific behavior. Candidate additions must be checked against existing generic actions before new entries are created.
 
 ### Special actor coverage: the Mycel
 
@@ -76,7 +76,7 @@ The new Mycel-specific entries explicitly cover network extension and corpse col
 
 ## Recommended completion order
 
-1. Review the 404 Forms examples for canon consistency, cultural nuance, local geography, and unintended universal claims.
+1. Review the 434 Forms examples for canon consistency, cultural nuance, local geography, and unintended universal claims.
 2. Review the three catalogues for missing targets and ensure each catalogue item can be reached through at least one appropriate Deed.
 3. Convert the prose into a structured execution schema with explicit unknowns rather than invented numbers.
 4. Map every Deed to eligible actor types, prerequisite checks, costs, duration, success/failure effects, and affected entities.

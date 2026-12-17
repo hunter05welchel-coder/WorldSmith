@@ -446,6 +446,43 @@ _Each Deed reaches many things through the catalogues at the end — what can be
 - **What it changes:** A child's health, knowledge, trust, skills, bonds, and future opportunities; it also changes the time and resources available to caregivers.
 - **Connected entries:** [[05 > Peoples and Species]], [[06 > Childhood, Learning, and the Passage into Adult Work]], [[25 > Household Life and Daily Needs]]
 
+
+### Wash and Mend Clothing `[CANON]`
+- **Kind:** Household maintenance and clothing care
+- **Who can do it:** Household members, laundresses, tailors, fullers, ship crews, and workers responsible for shared clothing or bedding.
+- **Needs:** Clothing or fabric, suitable water or another cleaning method, cleaning materials, tools for repair, drying space, and time.
+- **Why someone would want it:** To maintain hygiene, comfort, warmth, protection, and a household's supply of usable clothing without replacing garments that can still be repaired.
+- **What it costs:** Labor, water, cleaning materials, thread, patches, replacement fastenings, and fuel where heat is needed. Repeated washing also wears fabric.
+- **How long it takes:** Small repairs take minutes or hours; washing and drying a household's clothing can occupy much of a day, especially in wet or cold weather.
+- **Forms:**
+  - A Varric household washes work linen in clean flowing water and mends torn clothes before the harvest begins.
+  - Tidekin families rinse salt from clothing and dry it above ordinary tide reach before the next storm.
+  - Ashkin workers beat ash from outer wraps and replace seams damaged by heat or sparks.
+  - Deepfolk households clean mineral dust from garments in ventilated rooms and patch worn fabric by lamplight.
+  - Pale families brush, air, and carefully wash hides and furs while conserving scarce heated water.
+  - Hollowborn travellers mend clothing and wraps before a crossing because a torn layer can become a serious danger in the Barrens.
+- **What can go wrong:** Contaminated water spreads illness; damp clothing fails to dry; heat damages fabric; cleaning materials irritate skin; repairs fail under strain; or a household uses more water and fuel than it can replace.
+- **What it changes:** Clothing condition, hygiene, comfort, warmth, household stores, water and fuel demand, and the risk of exposure or illness.
+- **Connected entries:** [[06 > Varric Culture]], [[06 > Tidekin Culture]], [[06 > Ashkin Culture]], [[06 > Deepfolk Culture]], [[06 > Pale Culture]], [[06 > Hollowborn Culture]]
+
+### Care for an Elder or Dependent `[CANON]`
+- **Kind:** Household care and social obligation
+- **Who can do it:** Relatives, guardians, neighbors, paid attendants, healers, and institutions that accept responsibility for a person who cannot safely meet all their own needs.
+- **Needs:** Time, food, shelter, attention, practical assistance, and knowledge of the person's condition and abilities.
+- **Why someone would want it:** To protect a person who depends on others, honor kinship or obligation, preserve dignity, and keep knowledge and relationships within a household or community.
+- **What it costs:** Sustained labor, food, space, and sometimes medical or specialist care. Shared responsibility distributes the burden but does not remove it.
+- **How long it takes:** Recurring and often continuous; the amount and kind of help can change from day to day.
+- **Forms:**
+  - A Varric family divides visits, meals, and household work around an older relative who can no longer manage the stairs alone.
+  - Tidekin relatives keep an elder in a stable stilt-house room and arrange boat work so the person is not left isolated during a storm.
+  - An Ashkin household moves an older craftsperson away from the worst fumes and gives them inspection or teaching work they can still perform.
+  - Deepfolk kin share food, movement assistance, and household tasks while preserving an elder's place in the clan's decisions.
+  - Pale households keep an elder near the communal hearth and rely on their route and weather knowledge without forcing them into dangerous travel.
+  - Hollowborn families adjust a camp's pace and share cart space when an elder can no longer cross the Barrens at the old speed.
+- **What can go wrong:** Neglect, exhaustion, injury, illness, isolation, coercive control, loss of income, or a household becoming unable to provide the care it promised.
+- **What it changes:** The dependent person's safety, health, dignity, knowledge-sharing, and relationships; it also changes caregivers' time, resources, and freedom of movement.
+- **Connected entries:** [[05 > Humans]], [[05 > Tidekin]], [[05 > Ashkin]], [[05 > Deepfolk]], [[05 > Hollowborn]], [[06 > Childhood, Learning, and the Passage into Adult Work]]
+
 ### Maintain a Route `[CANON]`
 - **Kind:** Infrastructure and travel
 - **Who can do it:** Settlements, landholders, governments, guilds, military forces, route users, and communities whose survival depends on access.
@@ -790,6 +827,25 @@ _Each Deed reaches many things through the catalogues at the end — what can be
 - **What can go wrong:** The child is cruelly used, or brings trouble with them, or isn't who they seem.
 - **What it changes:** A life — and sometimes a line of inheritance.
 - **Connected entries:** [[07 > The Blossom Sisters]]
+
+
+### Host a Guest `[CANON]`
+- **Kind:** Hospitality and social bonds
+- **Who can do it:** Households, boat-clans, inns, ships, guild halls, clan halls, shrines, and institutions able to receive another person.
+- **Needs:** A safe place, food and water where possible, agreed boundaries, and a host willing or obliged to accept the guest.
+- **Why someone would want it:** To honor custom, build trust, exchange news, shelter a traveller, strengthen an alliance, or fulfill guest-right and mutual aid.
+- **What it costs:** Food, water, fuel, space, labor, privacy, and sometimes security. A long stay can become a substantial obligation.
+- **How long it takes:** From a single meal to weeks or longer, depending on the custom and the reason for the visit.
+- **Forms:**
+  - A Varric household gives a travelling craftsperson a bed and a place at the evening table in exchange for news and fair payment.
+  - A Tidekin boat-clan gives a visiting crew a mooring and fresh water, while agreeing which channels remain private.
+  - An Ashkin forge hall receives a visiting craftsperson and provides a meal before business or inspection begins.
+  - A Deepfolk hold assigns a visitor a place in the guest ring and makes the limits of the clan's protection clear.
+  - A Pale household accepts a traveller under guest-right even when the weather makes another mouth a serious cost.
+  - A Hollowborn camp offers a short stay to a traveller in need while keeping the carts arranged so the families can leave if danger approaches.
+- **What can go wrong:** A guest violates boundaries, a host exploits dependence, food or shelter runs short, disease is carried between households, or hospitality is mistaken for a permanent alliance.
+- **What it changes:** Trust, reputation, information, obligations, resource stores, and the movement of people between communities.
+- **Connected entries:** [[06 > Pale Culture]], [[06 > Tidekin Culture]], [[06 > Hollowborn Culture]], [[13 > Pale Law]]
 
 ### Have a Child `[CANON]`
 - **Kind:** Family
@@ -1238,6 +1294,25 @@ _Each Deed reaches many things through the catalogues at the end — what can be
 
 ## Politics
 
+
+### Settle a Dispute `[CANON]`
+- **Kind:** Mediation and law
+- **Who can do it:** The disputing parties, family elders, reeves, courts, guild officers, clan authorities, oath-witnesses, or a mediator accepted by those involved.
+- **Needs:** A disagreement, the parties or their representatives, relevant claims and evidence, and either a recognized authority or enough mutual trust to accept a settlement.
+- **Why someone would want it:** To prevent violence, resolve competing claims, restore working relationships, protect property or access, and make future obligations clear.
+- **What it costs:** Time, attention, lost work, compensation, concessions, reputation, or the authority of the person who mediates.
+- **How long it takes:** A simple disagreement may be resolved in an afternoon; a dispute over land, inheritance, treaty rights, or an oath may continue for months or years.
+- **Forms:**
+  - A Varric reeve hears a boundary or debt dispute and records the settlement under Varric law.
+  - A Tidekin clan-speaker mediates a disagreement over catch-sharing, a mooring, or a boat's failure to aid another in a storm.
+  - An Ashkin guild officer examines a disputed piece of work and decides whether the maker, inspector, or buyer bears the loss.
+  - Deepfolk parties bring an oath dispute before the relevant clan witnesses, where a broken promise can affect a family's standing.
+  - Pale chiefs bring a serious disagreement to the Moot when private settlement would threaten guest-right or winter cooperation.
+  - Hollowborn elders mediate a conflict over shared water, a guide's fee, or a route record that one family believes was withheld.
+- **What can go wrong:** A mediator is biased, evidence is hidden, a party is coerced, a powerful person refuses the result, or a settlement suppresses the dispute without resolving its cause.
+- **What it changes:** Rights, debts, access, reputation, relationships, institutional records, and the likelihood of future retaliation or cooperation.
+- **Connected entries:** [[13 > Varric Law]], [[13 > Concord Law]], [[13 > Tide Law]], [[13 > Oath-Law]], [[13 > Broker Rule in Lastlight]]
+
 ### Spread a Rumor `[CANON]`
 - **Kind:** Politics
 - **Who can do it:** Anyone with a mouth, a pen, or a printing press.
@@ -1448,6 +1523,25 @@ _Each Deed reaches many things through the catalogues at the end — what can be
 - **What can go wrong:** Failure, an explosion, Seamrot, a finding no one will believe.
 - **What it changes:** Sometimes nothing. Sometimes a new way of doing things that spreads [[10 > Discovery and Invention]].
 - **Connected entries:** [[10 > Discovery and Invention]]
+
+
+### Give Testimony `[CANON]`
+- **Kind:** Evidence and public knowledge
+- **Who can do it:** Witnesses, people directly affected, skilled observers, interpreters, record-keepers, and anyone asked to account for what they know.
+- **Needs:** A remembered or recorded observation, a person or institution willing to hear it, and a way to distinguish direct knowledge from inference, rumor, or another person's account.
+- **Why someone would want it:** To establish what happened, defend a person, accuse someone, correct a record, warn others, or make a decision possible.
+- **What it costs:** Time, attention, travel, exposure to retaliation, and sometimes social standing or personal safety.
+- **How long it takes:** A brief account may take minutes; repeated questioning, translation, or comparison with other evidence can take days or longer.
+- **Forms:**
+  - A Varric witness gives an account before a reeve or court and is asked to separate what they saw from what they heard.
+  - A Tidekin crew describes a boat's route, the tide, and the people who came aboard before a quarantine officer.
+  - An Ashkin inspector testifies about a load's origin, handling, and the defects recorded at Blackstep.
+  - A Deepfolk witness gives an oral account and points to raised-dot marks that preserve a route, repair, or oath record.
+  - A Pale witness speaks before clan elders or the Moot, with kin present to challenge or confirm the account.
+  - A Hollowborn guide describes the conditions under which a crossing was safe, including what changed after the journey.
+- **What can go wrong:** Memory is incomplete, a witness is threatened or bribed, translation changes meaning, hearsay is presented as direct knowledge, or an institution records only the testimony that supports its preferred account.
+- **What it changes:** Evidence, public and private knowledge, legal decisions, reputations, relationships, and the historical record of an event.
+- **Connected entries:** [[19 > Testimony of the Faceless]], [[13 > Varric Law]], [[13 > Tide Law]], [[13 > Oath-Law]]
 
 ### Write Something Down `[CANON]`
 - **Kind:** Knowledge and culture

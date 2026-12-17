@@ -538,7 +538,11 @@
       },
       validateDecision(entityId, situation, proposal) {
         const result = Decisions.validateProposal(this.mindContext(entityId, situation), proposal);
-        if (result.ok) result.proposal.entityId = id(entityId, 'entity id');
+        if (result.ok) {
+          const actualEntityId = id(entityId, 'entity id');
+          result.proposal.entityId = actualEntityId;
+          if (result.proposal.action.targetId === 'self') result.proposal.action.targetId = actualEntityId;
+        }
         return result;
       },
       inspect(entityId) {

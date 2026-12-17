@@ -236,6 +236,14 @@
           const nextBible = Minds.createMindBible(update.bible);
           if (nextBible.entityId !== entityId) throw new Error('mind update cannot change entity identity');
           if (nextBible.revision <= current.revision) throw new Error('mind update revision must advance');
+          nextBible.memories.forEach(memory => {
+            if (!stagedJournal.has(memory.eventId)) throw new Error('mind memory references an event outside the staged transaction history: ' + memory.eventId);
+          });
+          nextBible.knowledge.forEach(item => {
+            if (item.sourceEventId != null && !stagedJournal.has(item.sourceEventId)) {
+              throw new Error('mind knowledge references an event outside the staged transaction history: ' + item.sourceEventId);
+            }
+          });
           stagedMinds.set(entityId, nextBible);
         });
         processed.push(job.id);

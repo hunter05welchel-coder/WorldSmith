@@ -71,6 +71,9 @@
     return Object.freeze(registry);
   }
   function isRegistry(value) { return !!value && registries.has(value); }
+  function canResolve(value) {
+    return isRegistry(value) || (typeof module !== 'undefined' && module.exports && typeof value === 'function');
+  }
   function resolve(resolver, job, contextFactory) {
     if (isRegistry(resolver)) return resolver.resolve(job, contextFactory);
     if (typeof module !== 'undefined' && module.exports && typeof resolver === 'function') {
@@ -78,7 +81,7 @@
     }
     throw new Error('a registered deterministic process resolver is required');
   }
-  const API = { createRegistry, isRegistry, resolve };
+  const API = { createRegistry, isRegistry, canResolve, resolve };
   if (typeof module !== 'undefined' && module.exports) {
     API.resolveTestCallback = resolve;
     module.exports = API;

@@ -110,6 +110,7 @@ console.log('simulation core: ' + checks + ' checks passed');
 require('./frosthold-household.test.js');
 require('./native-adapter.test.js');
 require('./canon-index.test.js');
+require('./stillness-seed.test.js');
 require('./observer.test.js');
 require('./minds.test.js');
 require('./decisions.test.js');

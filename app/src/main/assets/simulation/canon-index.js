@@ -90,8 +90,17 @@
       link.targetId = byRef[refKey(link.fileNumber, link.name)] || null;
     }));
 
+    const revisionSource = entities.map(entity => entity.id + '\u001f' + entity.status + '\u001f' + entity.fields.map(field => field.label + ':' + field.value).join('\u001e')).join('\u001d');
+    let hash = 2166136261;
+    for (let i = 0; i < revisionSource.length; i++) {
+      hash ^= revisionSource.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    const revision = 'canon-' + ('00000000' + (hash >>> 0).toString(16)).slice(-8);
+
     return {
       count: entities.length,
+      revision,
       get(id) { return byId[id] ? clone(byId[id]) : null; },
       idFor(fileNumber, name) { return byRef[refKey(fileNumber, name)] || null; },
       resolve(reference) {

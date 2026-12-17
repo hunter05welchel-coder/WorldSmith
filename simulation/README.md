@@ -45,6 +45,11 @@ The module is deliberately pure and isolated. A successful unit test does not ma
 
 **Status: implemented and connected to map pins; not a live simulation.** `app/src/main/assets/simulation/canon-index.js` indexes canonical and retired named entries from the source world files, assigns deterministic IDs of the form `canon:<file-number>:<slug>`, resolves internal references, and preserves map-pin coordinates. WorldSmith rebuilds the index from its parsed source documents; map pins now carry the same entity ID used by the index. Retired entries remain inspectable but are not marked active. Draft entries and out-of-world catalogues/atlases are excluded. IDs are deterministic for the pre-start canon; canonical names are not to be renamed after the living world begins. This index stores source identity only, not mutable world state, AI minds, or an event journal.
 
+
+## Stillness seed and shared map projection
+
+**Status: constructed in the app; permanently frozen at pre-start time.** `stillness-seed.js` converts the canonical identity index into a validated source-backed snapshot. Its clock is frozen at zero; the journal, processes, relationships, and Mind Bibles are empty. The map's pins and routes now derive from this same snapshot, carrying the same entity IDs. This joins the map and the simulation's initial source state without starting either one. It does not generate ordinary inhabitants, advance time, run AI, save a world, or activate the simulation.
+
 ## Observer primitives
 
 **Status: implemented and tested in isolation; not active in the app.** The `app/src/main/assets/simulation/observer.js` module can focus any registered entity by stable ID, inspect its actual stored state and linked event history, and plant a thought into any target category. Thought planting creates a journal event with explicit Observer provenance and a target-side record. It does not force the target's later behavior or advance world time. Tests are in `tests/observer.test.js`, included in the simulation test suite. The cosmic entity renderer, app-wide focus controls, full mind-response service, and persistent integration remain future work.

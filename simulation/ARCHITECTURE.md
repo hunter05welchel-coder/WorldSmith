@@ -702,6 +702,9 @@ Before this architecture is called active, tests must prove:
 **Status:** approved architecture and design direction. The current app still renders a map from canon files and does not yet have the durable world repository, aggregate simulation, lazy entity hydration, or independent event-driven presentation pipeline required to make this behavior real.
 
 
+
+**Stillness seed — implemented and connected to the map.** The app builds a validated snapshot from the canonical identity index with `worldElapsedMs = 0`, an empty event journal, no active processes, no relationships inferred from mere cross-links, and no Mind Bibles until actual inhabitants exist. Map pins and routes are now projected from that same snapshot and preserve its entity IDs. This is a frozen source-state foundation only; it does not create dynamic populations, advance the clock, or open the activation gate.
+
 ## 24. One world, one activation
 
 The world and its visual representation must be delivered as a single integrated release. Development may proceed in parallel across simulation and rendering, but neither may be activated as Marrow independently. Every authoritative event must have a visible representation appropriate to its scale, and every visible representation must derive from committed world state. The first live start is a deliberate one-time transition out of the Stillness, gated on integrated simulation, visual completeness, persistence/recovery, Observer access, and end-to-end causal presentation tests. No hidden background simulation, no premature clock, and no map-only launch as the living world.

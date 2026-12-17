@@ -157,12 +157,14 @@
       const processed = [];
       const emitted = [];
       const committedSpatialEvents = [];
+      let lastProcessTimeMs = startTimeMs;
 
       while (processed.length < maxProcesses) {
         const next = stagedScheduler.takeDue(batchTargetWorldTimeMs, 1);
         if (!next.length) break;
         const job = next[0];
         const processTimeMs = Math.max(startTimeMs, job.dueAtMs);
+        lastProcessTimeMs = processTimeMs;
         const entitySnapshot = staged.snapshot();
         const randomStart = stagedRandom.snapshot();
         const resolved = ProcessResolvers.resolve(selectedResolver, job, () => {
@@ -241,7 +243,7 @@
       if (committedSpatialEvents.length) {
         stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedSpatialEvents);
       }
-      return { staged, stagedJournal, stagedScheduler, stagedRandom, stagedSpatialState, stagedMinds, processed, emitted };
+      return { staged, stagedJournal, stagedScheduler, stagedRandom, stagedSpatialState, stagedMinds, processed, emitted, lastProcessTimeMs };
     }
 
     function commitStagedProcesses(stage, newWorldTimeMs) {
@@ -397,12 +399,7 @@
         const stage = stageDueProcesses(startTimeMs, batchTargetWorldTimeMs, max, selectedResolver, targetWorldTimeMs);
         const dueRemaining = stage.stagedScheduler.pending().some(job => job.dueAtMs <= targetWorldTimeMs);
         const blockedInsideBatch = stage.stagedScheduler.pending().some(job => job.dueAtMs <= batchTargetWorldTimeMs);
-        const newWorldTimeMs = blockedInsideBatch
-          ? (stage.processed.length ? Math.max(startTimeMs, stage.processed.reduce((latest, processId) => {
-              const original = scheduler.pending().find(job => job.id === processId);
-              return Math.max(latest, original ? original.dueAtMs : latest);
-            }, startTimeMs)) : startTimeMs)
-          : batchTargetWorldTimeMs;
+        const newWorldTimeMs = blockedInsideBatch ? stage.lastProcessTimeMs : batchTargetWorldTimeMs;
         const complete = !dueRemaining && batchTargetWorldTimeMs >= targetWorldTimeMs;
         const nextPendingSkip = !complete ? Object.assign({}, pendingSkip, {
           processedCount: pendingSkip.processedCount + stage.processed.length,

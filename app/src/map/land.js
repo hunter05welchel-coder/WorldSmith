@@ -473,9 +473,13 @@ function emptyArray() { const t = new THREE.DataArrayTexture(new Uint8Array(4), 
 function loadImage(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
 function blobImage(b64) {
   const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-  return loadImage(URL.createObjectURL(new Blob([u], { type: 'image/jpeg' })));
+  const url = URL.createObjectURL(new Blob([u], { type: 'image/jpeg' }));
+  return loadImage(url).then(image => { URL.revokeObjectURL(url); return image; }, error => {
+    URL.revokeObjectURL(url); throw error;
+  });
 }
-function loadMaterials(uni) {
+function loadMaterials(uni, isAlive) {
+  isAlive = typeof isAlive === 'function' ? isAlive : () => true;
   const got = window.MARROW_MATERIALS ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'map/materials.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
   got.then(() => Promise.all([blobImage(window.MARROW_MATERIALS.c), blobImage(window.MARROW_MATERIALS.h)])).then(([ci, hi]) => {
     const w = MAT_SIZE, hgt = MAT_SIZE * MAT_N, cv = document.createElement('canvas'); cv.width = w; cv.height = hgt;
@@ -493,6 +497,7 @@ function loadMaterials(uni) {
     const t = new THREE.DataArrayTexture(data, w, w, MAT_N);
     t.format = THREE.RGBAFormat; t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
+    if (!isAlive()) { t.dispose(); return; }
     const old = uni.uMat.value; uni.uMat.value = t; uni.uMatOn.value = 1; old.dispose();
   }).catch(() => {});
 }
@@ -660,7 +665,7 @@ function tileGeometry() {
   return g;
 }
 
-export function makeLand(renderer, land, meta, U) {
+export function makeLand(renderer, land, meta, U, lowPower = false) {
   const noise = makeNoise(), cells = makeCells();
   const uni = Object.assign({
     uH: { value: null }, uM1: { value: null }, uM2: { value: null }, uM3: { value: null }, uNoise: { value: noise }, uCells: { value: cells },
@@ -676,7 +681,13 @@ export function makeLand(renderer, land, meta, U) {
     uPages: { value: null }, uPageTab: { value: null }, uTileInfo: { value: new THREE.Vector4(1, 1, 0, 1) }, uFineOn: { value: 0 }, uFullN: { value: meta.fullN || 2048 },
   }, U);
   const stream = makeStream(renderer, meta, uni);
-  loadMaterials(uni);
+  let disposed = false, materialsRequested = false;
+  function requestMaterials() {
+    if (materialsRequested || disposed) return;
+    materialsRequested = true;
+    loadMaterials(uni, () => !disposed);
+  }
+  if (!lowPower) requestMaterials();
   const mat = new THREE.ShaderMaterial({ vertexShader: landVS, fragmentShader: fill(landFS), uniforms: uni });
   const geo = tileGeometry();
   const MAXT = 900, tiles = new Float32Array(MAXT * 3);
@@ -773,8 +784,8 @@ export function makeLand(renderer, land, meta, U) {
     return null;
   }
 
-  return { mesh, ocean, uniforms: uni, update, setData, heightAt, groundY, hit, get data() { return L; },
-    stream: stream && stream.stats, dispose() { if (stream) stream.dispose(); uni.uMat.value.dispose(); [uni.uH.value, uni.uM1.value, uni.uM2.value, uni.uM3.value, uni.uRealm.value, noise, cells].forEach(t => t && t.dispose()); geo.dispose(); og.dispose(); mat.dispose(); ocean.material.dispose(); } };
+  return { mesh, ocean, uniforms: uni, update, setData, heightAt, groundY, hit, requestMaterials, get data() { return L; },
+    stream: stream && stream.stats, dispose() { disposed = true; if (stream) stream.dispose(); uni.uMat.value.dispose(); [uni.uH.value, uni.uM1.value, uni.uM2.value, uni.uM3.value, uni.uRealm.value, noise, cells].forEach(t => t && t.dispose()); geo.dispose(); og.dispose(); mat.dispose(); ocean.material.dispose(); } };
 }
 
 /* Realm colours, from each faction's own colours in world/07 (the index is the realm number from make_terrain.py):

@@ -144,9 +144,13 @@ ok(resumedLoad.ok && resumedLoad.runtime.pendingSkip().targetWorldTimeMs === 100
 restored = resumedLoad.runtime;
 assert.throws(() => restored.enterMarrow(120000), /pending time skip/); checks++;
 ok(restored.getEntity(target.id).testCounter === 2 && restored.journal().some(event => event.type === 'seasonal-parent-resolved'), 'restored partial skip preserves its committed first batch');
-const skipped = restored.advanceSkipBatch(resolveSkipProcess, 1);
-ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed[0] === 'skip-child', 'resumed skip resolves remaining causal work and reaches the exact target');
-ok(skipped.checkpoint.generation === 6 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
+const middleSkipBatch = restored.advanceSkipBatch(resolveSkipProcess, 1, 70);
+ok(!middleSkipBatch.complete && middleSkipBatch.worldTimeMs === 70 && middleSkipBatch.processed[0] === 'skip-child', 'time-lapse batch advances the authoritative world through an intermediate timestamp while resolving causal work');
+ok(middleSkipBatch.pendingSkip.targetWorldTimeMs === 100 && middleSkipBatch.progress === 0.5, 'intermediate visual progress retains the exact final target and reports fractional completion');
+ok(middleSkipBatch.checkpoint.generation === 6, 'intermediate time-lapse state is durably checkpointed');
+const skipped = restored.advanceSkipBatch(resolveSkipProcess, 1, 100);
+ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed.length === 0, 'final time-lapse batch reaches the exact destination after the intermediate batch');
+ok(skipped.checkpoint.generation === 7 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
 ok(restored.getEntity(target.id).testCounter === 3, 'time skip commits all process state changes to the authoritative entity registry');
 ok(restored.journal().some(event => event.type === 'seasonal-child-resolved' && event.worldTimeMs === 40), 'time skip preserves each event at its actual scheduled world time');
 ok(restored.diagnostics().pendingProcessCount === 0, 'time skip drains all scheduled work due before the target');

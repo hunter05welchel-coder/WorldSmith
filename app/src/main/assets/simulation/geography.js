@@ -49,7 +49,7 @@
       if (Object.prototype.hasOwnProperty.call(NUMBER_VALUES, token)) { current += NUMBER_VALUES[token]; continue; }
       if (token === 'hundred') { current = (current || 1) * 100; continue; }
       if (token === 'thousand') { total += (current || 1) * 1000; current = 0; continue; }
-      if (token === 'of') continue;
+      if (token === 'of' || token === 'and') continue;
       return null;
     }
     const value = total + current;

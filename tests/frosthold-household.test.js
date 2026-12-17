@@ -37,6 +37,41 @@ const b = Slice.runDays(initial, 4, conditions);
 ok(JSON.stringify(a) === JSON.stringify(b), 'same starting state and conditions produce identical history');
 ok(a.events.length === 12, 'four days preserve all generated daily records');
 
+const workStarted = Slice.beginProvisioning(initial, {
+  id: 'gather-food-1',
+  resource: 'food',
+  amount: 8,
+  durationDays: 2,
+  inputs: { fuel: 1 }
+});
+ok(workStarted.stores.fuel === 5 && workStarted.jobs.length === 1, 'provisioning reserves its required inputs when it begins');
+ok(workStarted.jobs[0].elapsedDays === 0 && workStarted.events[workStarted.events.length - 1].type === 'provisioning-started', 'new work begins with a durable event and zero elapsed days');
+const activeWorkSave = Slice.restore(Slice.snapshot(workStarted));
+ok(JSON.stringify(activeWorkSave) === JSON.stringify(workStarted), 'active work survives snapshot and restore');
+const workDay1 = Slice.advanceDay(workStarted, { severeCold: false });
+ok(workDay1.jobs[0].elapsedDays === 1 && workDay1.stores.food === 4, 'work progresses by one day without producing early');
+const workInterrupted = Slice.advanceDay(workDay1, { severeCold: false, interruptedWorkIds: ['gather-food-1'] });
+ok(workInterrupted.jobs[0].elapsedDays === 1 && workInterrupted.stores.food === 0, 'interruption preserves progress and does not duplicate output');
+ok(workInterrupted.events.some(e => e.type === 'provisioning-interrupted'), 'interrupted work is recorded');
+const workComplete = Slice.advanceDay(workInterrupted, { severeCold: false });
+ok(workComplete.jobs.length === 0 && workComplete.stores.food === 8, 'completed work adds its output exactly once and leaves no active job');
+ok(workComplete.events.some(e => e.type === 'provisioning-completed'), 'completion is recorded with its outcome');
+
+const cancelStarted = Slice.beginProvisioning(initial, {
+  id: 'cut-fuel-1',
+  resource: 'fuel',
+  amount: 5,
+  durationDays: 3,
+  inputs: { food: 2, fuel: 1 }
+});
+const cancelled = Slice.cancelProvisioning(cancelStarted, 'cut-fuel-1');
+ok(cancelled.stores.food === initial.stores.food && cancelled.stores.fuel === initial.stores.fuel, 'cancelling work returns reserved inputs');
+ok(cancelled.jobs.length === 0 && cancelled.events[cancelled.events.length - 1].type === 'provisioning-cancelled', 'cancellation removes the job and records the return');
+assert.throws(() => Slice.beginProvisioning(initial, { id: 'bad', resource: 'food', amount: 1, durationDays: 1, inputs: { fuel: 99 } }), /insufficient fuel/); checks++;
+assert.throws(() => Slice.beginProvisioning(workStarted, { id: 'gather-food-1', resource: 'food', amount: 1, durationDays: 1 }), /duplicate work id/); checks++;
+assert.throws(() => Slice.beginProvisioning(initial, { id: 'bad-resource', resource: 'water', amount: 1, durationDays: 1 }), /food or fuel/); checks++;
+assert.throws(() => Slice.cancelProvisioning(initial, 'missing-work'), /not found/); checks++;
+
 const saved = Slice.snapshot(day2);
 const restored = Slice.restore(saved);
 ok(JSON.stringify(restored) === JSON.stringify(day2), 'household snapshot restores exact state and history');

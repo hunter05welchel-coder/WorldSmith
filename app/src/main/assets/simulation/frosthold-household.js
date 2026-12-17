@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
 
-  const VERSION = '0.1.0';
+  const VERSION = '0.2.0';
   const SCENARIO_CLASS = 'runtime-generated-test-scenario';
 
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
@@ -30,6 +30,17 @@
     integer(state.needs && state.needs.foodShortfallDays, 'food shortfall days');
     integer(state.needs && state.needs.coldExposureDays, 'cold exposure days');
     if (!Array.isArray(state.events)) throw new Error('events must be an array');
+    if (!Array.isArray(state.jobs)) throw new Error('jobs must be an array');
+    state.jobs.forEach(job => {
+      nonEmpty(job.id, 'work id');
+      if (!['food', 'fuel'].includes(job.resource)) throw new Error('work resource must be food or fuel');
+      integer(job.amount, 'work output amount', 1);
+      integer(job.durationDays, 'work duration', 1);
+      integer(job.elapsedDays, 'work elapsed days');
+      if (job.elapsedDays >= job.durationDays) throw new Error('active work cannot already be complete');
+      if (!job.reservedInputs || typeof job.reservedInputs !== 'object' || Array.isArray(job.reservedInputs)) throw new Error('reserved inputs must be an object');
+      ['food', 'fuel'].forEach(k => integer(job.reservedInputs[k], 'reserved ' + k));
+    });
     return state;
   }
 
@@ -60,6 +71,7 @@
         severeColdFuelMultiplier: integer(assumptions.severeColdFuelMultiplier == null ? 2 : assumptions.severeColdFuelMultiplier, 'severe cold multiplier', 1)
       },
       needs: { foodShortfallDays: 0, coldExposureDays: 0 },
+      jobs: [],
       events: [],
       eventSequence: 1
     };
@@ -75,6 +87,45 @@
       householdId: state.householdId,
       details: clone(details || {})
     });
+  }
+
+  function beginProvisioning(inputState, request) {
+    const state = clone(validateState(inputState));
+    const o = request || {};
+    const id = nonEmpty(o.id, 'work id');
+    if (state.jobs.some(job => job.id === id)) throw new Error('duplicate work id: ' + id);
+    if (!['food', 'fuel'].includes(o.resource)) throw new Error('work resource must be food or fuel');
+    const amount = integer(o.amount, 'work output amount', 1);
+    const durationDays = integer(o.durationDays, 'work duration', 1);
+    const inputs = o.inputs == null ? {} : o.inputs;
+    if (!inputs || typeof inputs !== 'object' || Array.isArray(inputs)) throw new Error('work inputs must be an object');
+    Object.keys(inputs).forEach(k => { if (!['food', 'fuel'].includes(k)) throw new Error('unsupported work input: ' + k); });
+    const reservedInputs = {
+      food: integer(inputs.food == null ? 0 : inputs.food, 'reserved food'),
+      fuel: integer(inputs.fuel == null ? 0 : inputs.fuel, 'reserved fuel')
+    };
+    ['food', 'fuel'].forEach(k => {
+      if (reservedInputs[k] > state.stores[k]) throw new Error('insufficient ' + k + ' to reserve for work');
+      state.stores[k] -= reservedInputs[k];
+    });
+    state.jobs.push({ id, resource: o.resource, amount, durationDays, elapsedDays: 0, reservedInputs });
+    append(state, 'provisioning-started', { workId: id, resource: o.resource, amount, durationDays, reservedInputs });
+    return clone(state);
+  }
+
+  function cancelProvisioning(inputState, workId) {
+    const state = clone(validateState(inputState));
+    const id = nonEmpty(workId, 'work id');
+    const index = state.jobs.findIndex(job => job.id === id);
+    if (index < 0) throw new Error('active work not found: ' + id);
+    const job = state.jobs[index];
+    ['food', 'fuel'].forEach(k => {
+      if (state.stores[k] > Number.MAX_SAFE_INTEGER - job.reservedInputs[k]) throw new Error(k + ' store overflow');
+      state.stores[k] += job.reservedInputs[k];
+    });
+    state.jobs.splice(index, 1);
+    append(state, 'provisioning-cancelled', { workId: id, returnedInputs: job.reservedInputs });
+    return clone(state);
   }
 
   function advanceDay(inputState, conditions) {
@@ -116,6 +167,37 @@
       foodRemaining: state.stores.food,
       fuelRemaining: state.stores.fuel
     });
+
+    const interruptedIds = c.interruptedWorkIds == null ? [] : c.interruptedWorkIds;
+    if (!Array.isArray(interruptedIds)) throw new Error('interrupted work ids must be an array');
+    const interrupted = new Set(interruptedIds.map(id => nonEmpty(id, 'interrupted work id')));
+    const remainingJobs = [];
+    state.jobs.forEach(job => {
+      if (interrupted.has(job.id)) {
+        append(state, 'provisioning-interrupted', { workId: job.id, elapsedDays: job.elapsedDays, durationDays: job.durationDays });
+        remainingJobs.push(job);
+        return;
+      }
+      const progressed = Object.assign({}, job, { elapsedDays: job.elapsedDays + 1 });
+      if (progressed.elapsedDays >= progressed.durationDays) {
+        if (state.stores[progressed.resource] > Number.MAX_SAFE_INTEGER - progressed.amount) throw new Error(progressed.resource + ' store overflow');
+        state.stores[progressed.resource] += progressed.amount;
+        append(state, 'provisioning-completed', {
+          workId: progressed.id,
+          resource: progressed.resource,
+          amount: progressed.amount,
+          reservedInputs: progressed.reservedInputs
+        });
+      } else {
+        append(state, 'provisioning-progress', {
+          workId: progressed.id,
+          elapsedDays: progressed.elapsedDays,
+          durationDays: progressed.durationDays
+        });
+        remainingJobs.push(progressed);
+      }
+    });
+    state.jobs = remainingJobs;
     return clone(state);
   }
 
@@ -142,7 +224,7 @@
 
   returnRoot();
   function returnRoot() {
-    const api = { VERSION, SCENARIO_CLASS, createHousehold, advanceDay, runDays, snapshot, restore, validateState };
+    const api = { VERSION, SCENARIO_CLASS, createHousehold, beginProvisioning, cancelProvisioning, advanceDay, runDays, snapshot, restore, validateState };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.FrostholdHouseholdSimulation = api;
   }

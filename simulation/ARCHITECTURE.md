@@ -461,11 +461,11 @@ Do not begin a planet-wide simulation before the first slice can prove correct c
 
 ## 18. First slice implementation record
 
-**Frosthold household slice — implemented in isolation, not active.** The module `app/src/main/assets/simulation/frosthold-household.js` provides a deterministic daily household update, configurable food and fuel stores and demand, a severe-cold input, separate unmet-need counters, and an append-only local event history. It supports exact snapshot/restore of its own state.
+**Frosthold household slice — implemented and tested in isolation, not active.** The module `app/src/main/assets/simulation/frosthold-household.js` provides a deterministic daily household update, configurable food and fuel stores and demand, a severe-cold input, separate unmet-need counters, and an append-only local event history. It now also supports bounded provisioning jobs: required inputs are reserved at start, work advances by whole days, interruption preserves progress, completion adds the declared output exactly once, and cancellation returns reserved inputs. Snapshot/restore preserves active jobs and event history.
 
 The initial household is unnamed and runtime-generated. Its member count, stores, consumption rates, and scenario conditions are explicit test inputs, not canon facts. The slice does not infer Frosthold's real household size, diet, fuel source, weather sequence, work, replenishment, or survival thresholds. It does not start the world clock, load into the app, persist to device storage, execute Deeds, or simulate the town. Its purpose is to prove deterministic state transitions and traceable consequences before adding those dependencies.
 
-**Next implementation boundary:** add a bounded, canon-grounded replenishment/work action and test resource reservation, interruption, and completion. Then introduce a real persistence adapter with atomic recovery. Only after those are reliable should the slice be connected to app lifecycle or world time.
+**Next implementation boundary:** connect the tested work state machine to the two-slot save store and verify recovery of active, interrupted, and completed jobs across process interruption. Then connect the slice to the app lifecycle behind the integrated world-and-visual activation gate. Scenario quantities remain test inputs, not canon.
 
 
 ## 16. Cinematic event sources and world-visible consequences

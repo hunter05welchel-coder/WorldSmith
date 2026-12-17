@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | simulation, tests, 15 | Extended the isolated Frosthold household slice with bounded provisioning work: input reservation, whole-day progress, interruption without lost progress, completion, cancellation with input return, and snapshot/restore of active jobs. Added resource-conservation and event-history tests. The slice remains scenario-generated and inactive in the app. |
+
 | 2026-12-16 | 20, simulation | Expanded the Deed catalogue from 101 to 106 actions with five distinct everyday and civic actions: washing and mending clothing, caring for an elder or dependent, hosting a guest, settling a dispute, and giving testimony. Added 30 culturally grounded Forms examples and updated the readiness audit to 434 examples. The catalogue remains extensible and is not yet an executable simulation contract. |
 
 | 2026-12-16 | 16 | Regenerated the glossary after adding named settlements and local inhabitants; added the new canon terms with their source-file references. |

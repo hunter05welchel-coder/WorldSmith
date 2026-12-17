@@ -33,11 +33,11 @@ A feature is not considered complete merely because its design is documented. Tr
 
 - Runtime module: `app/src/main/assets/simulation/frosthold-household.js`
 - Tests: `tests/frosthold-household.test.js`, invoked by `tests/simulation.test.js`
-- Scope: daily food/fuel consumption, configurable severe-cold demand, unmet-need counters, deterministic event records, snapshot and restore.
+- Scope: daily food/fuel consumption, configurable severe-cold demand, separate unmet-need counters, and bounded provisioning jobs with reserved inputs, duration, interruption, completion, cancellation/refund, deterministic events, and snapshot/restore.
 - Provenance: the household is unnamed and runtime-generated. All initial quantities and rates are scenario inputs, not canon.
 - Exclusions: no world clock integration, no app loading, no device persistence, no autonomous work, no replenishment, no Deed execution, no Frosthold population simulation.
 
-The module is deliberately pure and isolated. A successful unit test does not make the world active. The next step is to implement and test a bounded work/replenishment action, then atomic persistence, before any app integration.
+The module is deliberately pure and isolated. A successful unit test does not make the world active. The bounded work/replenishment action is implemented and tested. The next boundary is to connect this slice to durable save transactions and recovery, then validate it through app lifecycle boundaries before any world activation.
 
 
 ## Observer primitives

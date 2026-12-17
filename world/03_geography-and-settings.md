@@ -29,7 +29,7 @@ _Entry template:_
 - **Terrain:** Rolling farmland and river valleys along the Vell
 - **Climate:** Temperate, with wet springs and cold winters
 - **Weather through the year:** Winter 22–38°F, snow on and off that lies a few weeks at a time; the Vell rarely freezes. Spring 40–62°F and the wettest season, when the Spine's snowmelt floods the Vell [[03 > The Spring Floods]]. Summer 65–85°F with thunderstorms. Autumn 45–65°F, dry and clear for the harvest, turning wet by Ashfall.
-- **Notable landmarks:** Greyhallow, the Vell, the Coldhouse at Vellmouth
+- **Notable landmarks:** Greyhallow, the Vell, the Coldhouse at Vellmouth, Millcross
 - **Who lives here:** Mostly humans
 - **Population:** About 5.2 million, including Greyhallow
 - **Who controls it:** The Kingdom of Varrow
@@ -37,7 +37,7 @@ _Entry template:_
 - **Food and trade:** Grows about a tenth more food than it eats in a good year. Sells grain, wool, and engines; buys stillglass, salt, ashsteel, whale oil, and Greyroot timber. The fever moving up the Vell threatens the downriver farms.
 - **Dangers:** Greywater Fever moving upriver; Warm Hand cells; engine explosions
 - **Neighbors:** The Spine to the east, the Drownlands to the west, Greyroot to the north
-- **Connected entries:** [[04 > Greyhallow]], [[07 > Kingdom of Varrow]]
+- **Connected entries:** [[04 > Greyhallow]], [[04 > Millcross]], [[07 > Kingdom of Varrow]]
 - **Map pin:** 33.0, 60.0
 
 ### The Spine `[CANON]`
@@ -45,7 +45,7 @@ _Entry template:_
 - **Terrain:** High peaks, deep valleys, and cave systems that go down for miles
 - **Climate:** Bitter cold on the peaks; steady and cool underground
 - **Weather through the year:** On the peaks, winter −20 to 10°F and summer 30–50°F; storms close the high passes for days at a time in deep winter [[03 > The Pass Storms]]. The valleys are milder. Underground it is a steady, damp 50°F all year.
-- **Notable landmarks:** Karrow Deep, the Scorch Line, the Deep Roads
+- **Notable landmarks:** Karrow Deep, the Scorch Line, the Deep Roads, Third Bell
 - **Who lives here:** Deepfolk below, a few human herders above
 - **Population:** About 520,000 — about 450,000 Deepfolk below and a few tens of thousands of human herders above
 - **Who controls it:** The Deep Clans
@@ -53,7 +53,7 @@ _Entry template:_
 - **Food and trade:** Grows about two-fifths of its food (cave mushrooms, blindfish, goats). Sells iron, silver, coal, and stillglass crystal; buys grain through the Deep Roads.
 - **Dangers:** Cave-ins, Sink crawlers, earthquakes
 - **Neighbors:** The Heartlands to the west, the Sink to the east, the Pale to the north
-- **Connected entries:** [[04 > Karrow Deep]], [[08 > Strata]]
+- **Connected entries:** [[04 > Karrow Deep]], [[04 > Third Bell]], [[08 > Strata]]
 - **Map pin:** 53.0, 24.0
 
 ### The Sink `[CANON]`
@@ -77,7 +77,7 @@ _Entry template:_
 - **Terrain:** Tundra, ice fields, and frozen coast along the Rimewater
 - **Climate:** Frozen most of the year; brief cold summers
 - **Weather through the year:** Winter −30 to 0°F, with whiteouts on the high plateau that last days or weeks [[03 > The Pale Whiteouts]]. Spring 0–30°F. Summer 35–55°F, short, with fog rolling in off the Rimewater. Autumn 10–35°F; the first snows come in Rot.
-- **Notable landmarks:** Frosthold, the Rime Wall
+- **Notable landmarks:** Frosthold, the Rime Wall, Whale's Rest
 - **Who lives here:** Hardy human clans
 - **Population:** About 250,000
 - **Who controls it:** The Pale Holds
@@ -85,7 +85,7 @@ _Entry template:_
 - **Food and trade:** Feeds most of itself from elk, fish, whales, and Pale lichen; a hard winter means hunger. Sells furs and whale oil; buys grain and iron.
 - **Dangers:** Cold, hunger, Pale elk stampedes
 - **Neighbors:** Greyroot and the Spine to the south
-- **Connected entries:** [[07 > The Pale Holds]]
+- **Connected entries:** [[04 > Whale's Rest]], [[07 > The Pale Holds]]
 - **Map pin:** 40.0, 12.0
 
 ### Greyroot `[CANON]`
@@ -93,7 +93,7 @@ _Entry template:_
 - **Terrain:** An ancient forest of birch and wild cherry, thick with moss and fungus
 - **Climate:** Cool and wet
 - **Weather through the year:** Winter 10–30°F, with deep snow under the trees. Spring 35–55°F and wet. Summer 55–72°F, mild and damp. Autumn 35–55°F, the wettest season: rain most days and mist between the birches.
-- **Notable landmarks:** The Weeping Grove
+- **Notable landmarks:** The Weeping Grove, Mossbridge
 - **Who lives here:** Woodcutters, Blossom Sisters, and the Mycel beneath the floor
 - **Population:** About 300,000, mostly in villages along its southern edge
 - **Who controls it:** Varrow claims it; the Mycel actually holds it
@@ -101,7 +101,7 @@ _Entry template:_
 - **Food and trade:** Grows about seven-tenths of its food; the rest comes from the Heartlands. Sells timber for engine fuel, bloodbirch sap, and gravecaps; buys grain.
 - **Dangers:** Choir-walkers, getting lost, the faces in the birches
 - **Neighbors:** The Heartlands to the south, the Pale to the north
-- **Connected entries:** [[04 > The Weeping Grove]], [[05 > The Mycel]]
+- **Connected entries:** [[04 > The Weeping Grove]], [[04 > Mossbridge]], [[05 > The Mycel]]
 - **Map pin:** 30.0, 30.0
 
 ### The Drownlands `[CANON]`
@@ -109,7 +109,7 @@ _Entry template:_
 - **Terrain:** Marsh, mangrove, tidal flats, and drowned forests, sinking a little every year
 - **Climate:** Hot, humid, and stormy; huge tides from the two moons
 - **Weather through the year:** Winter 50–65°F, the dry season: clear and mild. Spring 68–85°F, growing heavy and humid. Summer 85–98°F and steaming. From Highsun to Rot comes the storm season [[03 > The Drownland Storm Season]].
-- **Notable landmarks:** Saltmere, the fever pits
+- **Notable landmarks:** Saltmere, the fever pits, Reedwake
 - **Who lives here:** Tidekin
 - **Population:** About 600,000, down from 660,000 before the fever
 - **Who controls it:** The Tide Courts
@@ -117,7 +117,7 @@ _Entry template:_
 - **Food and trade:** Feeds itself in a normal year from fish, shellfish, and saltreed; the fever has cut that to about three-quarters. Sells salt, fish, and pearls; buys grain, timber, and medicine.
 - **Dangers:** Greywater Fever, the Widow's Tides, wailers, the Warm Hand
 - **Neighbors:** The Heartlands to the east, the Western Deep beyond
-- **Connected entries:** [[04 > Saltmere]], [[08 > Undertow]], [[14 > The Greywater Fever]]
+- **Connected entries:** [[04 > Saltmere]], [[04 > Reedwake]], [[08 > Undertow]], [[14 > The Greywater Fever]]
 - **Map pin:** 18.0, 40.0
 
 ### The Ashward `[CANON]`
@@ -125,7 +125,7 @@ _Entry template:_
 - **Terrain:** Black rock, obsidian fields, hot springs, and active volcanoes; over the active vents, floatstone drifts up, cools, and falls back [[11 > Floatstone]]
 - **Climate:** Hot, dry, and smoky; ash falls like snow in the wet season
 - **Weather through the year:** Summer 90–110°F, dry, under a haze of smoke. Autumn 75–95°F. Winter 55–70°F and the only rainy time — the ash season, when the rain brings the volcanoes' ash down [[03 > The Ash Season]]. Spring 65–85°F. The ground near the vents is hot all year.
-- **Notable landmarks:** Cinderhaven, the Burning Coast
+- **Notable landmarks:** Cinderhaven, the Burning Coast, Blackstep
 - **Who lives here:** Ashkin
 - **Population:** About 700,000
 - **Who controls it:** The Ash Concord
@@ -133,7 +133,7 @@ _Entry template:_
 - **Food and trade:** Grows about three-fifths of its food on volcanic soil and from the sea, and buys the rest — mostly Varric grain, which neither side likes. Sells ashsteel, sulfur, obsidian, stillglass, and yoke.
 - **Dangers:** Eruptions, poison fumes, ashhounds
 - **Neighbors:** Ossland across the Hollow Sea
-- **Connected entries:** [[04 > Cinderhaven]], [[08 > Kiln]]
+- **Connected entries:** [[04 > Cinderhaven]], [[04 > Blackstep]], [[08 > Kiln]]
 - **Map pin:** 55.0, 95.0
 
 ### The Warm Barrens `[CANON]`
@@ -141,7 +141,7 @@ _Entry template:_
 - **Terrain:** Cracked badlands where the ground is warm to the touch and plants grow wrong or not at all
 - **Climate:** Dry; the ground stays warm even in winter
 - **Weather through the year:** Summer 95–115°F, with ground hot enough to burn bare feet. Winter 30–50°F in the air, but the ground stays warm, so snow melts as it lands. Almost no rain, except a few violent spring storms that flood the cracks [[03 > The Barrens Cloudbursts]].
-- **Notable landmarks:** The Hot Wells, the great Seam crossing
+- **Notable landmarks:** The Hot Wells, the great Seam crossing, Nine Carts
 - **Who lives here:** Hollowborn camps and exiles
 - **Population:** About 12,000 — Hollowborn camps and exiles
 - **Who controls it:** No one. It's where Varrow sends its exiles.
@@ -149,7 +149,7 @@ _Entry template:_
 - **Food and trade:** Grows almost nothing. Lives on smuggled food and on selling Seamstone and leavings to Lastlight.
 - **Dangers:** Seamrot, the Hot Wells, exiles
 - **Neighbors:** The Sink to the west; to the east, the sea beyond Ossland's edge, which no one has crossed
-- **Connected entries:** [[04 > The Hot Wells]], [[08 > Brood]]
+- **Connected entries:** [[04 > The Hot Wells]], [[04 > Nine Carts]], [[08 > Brood]]
 - **Map pin:** 81.0, 36.0
 
 ## Rivers, Mountains, Forests, Deserts, and Other Features

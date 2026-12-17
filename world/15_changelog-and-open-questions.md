@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | .github/workflows/pages.yml, 15 | Made GitHub Pages artifact names unique per workflow run and attempt so rerunning a failed deployment cannot leave duplicate `github-pages` artifacts for the deploy action to select ambiguously. |
+
 | 2026-12-16 | app, simulation, tests, 15 | Added a pre-start focus view for every indexed canon entity, reachable from its record or map pin. The view exposes source facts and linked identities only; live mind inspection and thought planting remain locked in Stillness. Made the initial Stillness snapshot deeply immutable. |
 
 | 2026-12-16 | app, simulation, tests, 15 | Added a frozen Stillness snapshot generated from the canonical identity index and changed map pins/routes to project from that same snapshot. The snapshot starts at zero elapsed time with no events, processes, inferred relationships, or AI minds. The map and simulation now share source entity identities without starting the world. |

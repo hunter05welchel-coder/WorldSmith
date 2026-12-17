@@ -129,6 +129,13 @@ ok(landBounds.count > 10000 && landBounds.minX >= 0 && landBounds.maxX < heightN
 ok(vellStartHeight > vellEndHeight, 'the Vell descends from its Spine source toward its coastal mouth');
 ok(sinkCenterHeight < Math.min(...sinkRimHeight), 'the Sink is a real elevation depression below its sampled rim');
 ok(hdTileCoverage.missingTilesWithLand.length === 0, 'every positive-elevation land tile has high-detail terrain coverage');
+const realmDelta = zlib.inflateSync(Buffer.from(terrain.realm, 'base64'));
+const realmPixels = new Uint8Array(realmSize * realmSize);
+for (let row = 0; row < realmSize; row++) for (let col = 0; col < realmSize; col++) {
+  const i = row * realmSize + col;
+  const predictor = row && col ? realmPixels[i - 1] + realmPixels[i - realmSize] - realmPixels[i - realmSize - 1] : col ? realmPixels[i - 1] : row ? realmPixels[i - realmSize] : 0;
+  realmPixels[i] = (realmDelta[i] + predictor) & 255;
+}
 const heightMeters = new Float32Array(heightPixels.length);
 for (let i = 0; i < heightPixels.length; i++) heightMeters[i] = heightPixels[i] * 0.2 - 6000;
 const repairedRealm = realmPixels.slice();
@@ -138,13 +145,6 @@ const repairedUnassignedLand = repairedRealm.reduce((count, value, index) => {
   const x = index % realmSize, y = Math.floor(index / realmSize);
   return count + (heightMeters[Math.floor(y * heightN / realmSize) * heightN + Math.floor(x * heightN / realmSize)] > 0 ? 1 : 0);
 }, 0);
-const realmDelta = zlib.inflateSync(Buffer.from(terrain.realm, 'base64'));
-const realmPixels = new Uint8Array(realmSize * realmSize);
-for (let row = 0; row < realmSize; row++) for (let col = 0; col < realmSize; col++) {
-  const i = row * realmSize + col;
-  const predictor = row && col ? realmPixels[i - 1] + realmPixels[i - realmSize] - realmPixels[i - realmSize - 1] : col ? realmPixels[i - 1] : row ? realmPixels[i - realmSize] : 0;
-  realmPixels[i] = (realmDelta[i] + predictor) & 255;
-}
 const expectedRealm = {
   'The Warm Barrens': 0,
   'The Heartlands of Varrow': 1,

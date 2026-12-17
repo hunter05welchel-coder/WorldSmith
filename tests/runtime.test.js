@@ -128,7 +128,7 @@ const skipParityStore = Persistence.createSaveStore({
   readFile: name => skipParityFiles[name] || '',
   writeFile: (name, value) => { skipParityFiles[name] = value; return true; }
 }, { prefix: 'skip-parity' });
-const skipParity = Runtime.createRuntime(Object.assign({}, testSeed, { saveStore: skipParityStore }));
+const skipParity = Runtime.createRuntime(testSeed, { saveStore: skipParityStore });
 Runtime.REQUIRED_READINESS.forEach(component => skipParity.markReady(component, Readiness.createTestEvidence(component)));
 skipParity.activate(true, 70);
 skipParity.enterMarrow(70);

@@ -22,6 +22,83 @@
     return Array.from(text(value).matchAll(/\[\[(\d\d)\s*>\s*([^\]]+)\]\]/g))
       .map(match => ({ fileNumber: match[1], name: match[2].trim() }));
   }
+  const NUMBER_ATOM = '(?:a\s+quarter|a\s+half|half\s+a|a\s+couple(?:\s+of)?|couple(?:\s+of)?|a\s+few|few|\d+(?:\.\d+)?|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|quarter|half)';
+  const NUMBER_PHRASE = '(?:' + NUMBER_ATOM + ')(?:[ -]+' + NUMBER_ATOM + ')*';
+  const UNIT_METRES = {
+    mile: 1609.344, miles: 1609.344, yard: 0.9144, yards: 0.9144,
+    foot: 0.3048, feet: 0.3048, metre: 1, metres: 1, meter: 1, meters: 1,
+    kilometre: 1000, kilometres: 1000, kilometer: 1000, kilometers: 1000, km: 1000
+  };
+  const NUMBER_VALUES = {
+    one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
+    ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16,
+    seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40,
+    fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90
+  };
+
+  function numberValue(raw) {
+    const phrase = text(raw).toLowerCase().replace(/-/g, ' ').replace(/\s+/g, ' ');
+    if (/^\d+(?:\.\d+)?$/.test(phrase)) return Number(phrase);
+    if (/^(?:a )?half(?: a)?$/.test(phrase)) return 0.5;
+    if (/^(?:a )?quarter$/.test(phrase)) return 0.25;
+    if (/^(?:a )?couple(?: of)?$/.test(phrase)) return 2;
+    if (/^(?:a )?few(?: hundred)?$/.test(phrase)) return null;
+    let total = 0, current = 0;
+    for (const token of phrase.split(' ')) {
+      if (token === 'a' || token === 'an') { current = Math.max(current, 1); continue; }
+      if (Object.prototype.hasOwnProperty.call(NUMBER_VALUES, token)) { current += NUMBER_VALUES[token]; continue; }
+      if (token === 'hundred') { current = (current || 1) * 100; continue; }
+      if (token === 'thousand') { total += (current || 1) * 1000; current = 0; continue; }
+      if (token === 'of') continue;
+      return null;
+    }
+    const value = total + current;
+    return Number.isFinite(value) && value > 0 ? value : null;
+  }
+
+  function measurementAxis(prefix, suffix, sentence) {
+    const after = text(suffix).toLowerCase();
+    if (/^across\b/.test(after)) return 'diameter-or-span';
+    if (/^wide\b/.test(after)) return 'width';
+    if (/^long\b/.test(after)) return 'length';
+    if (/^deep\b/.test(after)) return 'depth';
+    if (/^around\b/.test(after)) return 'circumference';
+    if (/^on a side\b/.test(after)) return 'side-length';
+    if (/^from\b/.test(after)) return 'span';
+    if (/^along\b/.test(after) || /strung along/i.test(sentence)) return 'length';
+    if (/^up\b/.test(after)) return 'slope-distance';
+    if (/\bwithin\s*$/i.test(prefix)) return 'proximity';
+    return 'unspecified';
+  }
+
+  function extractMeasurements(layout) {
+    const source = text(layout);
+    if (!source || source === '—') return [];
+    const pattern = new RegExp('\\b(about|roughly|approximately|nearly|no more than|never more than)?\\s*(' + NUMBER_PHRASE + ')\\s*(miles?|yards?|feet|foot|metres?|meters?|kilometres?|kilometers?|km)\\b', 'gi');
+    const output = [];
+    for (const match of source.matchAll(pattern)) {
+      const value = numberValue(match[2]), unit = match[3].toLowerCase();
+      if (value == null || !UNIT_METRES[unit]) continue;
+      const start = match.index, end = start + match[0].length;
+      const sentenceStart = Math.max(source.lastIndexOf('.', start), source.lastIndexOf(';', start), source.lastIndexOf('!', start), source.lastIndexOf('?', start)) + 1;
+      const nextStops = ['.', ';', '!', '?'].map(mark => source.indexOf(mark, end)).filter(index => index >= 0);
+      const sentenceEnd = nextStops.length ? Math.min(...nextStops) : source.length;
+      const sentence = source.slice(sentenceStart, sentenceEnd).trim();
+      const suffix = source.slice(end, Math.min(source.length, end + 48)).trim();
+      const prefix = source.slice(Math.max(sentenceStart, start - 28), start);
+      const qualifier = text(match[1]).toLowerCase();
+      const historical = /when it stood|formerly|before (?:the|its|town|city)/i.test(sentence);
+      output.push({
+        value, unit, metres: Number((value * UNIT_METRES[unit]).toFixed(3)),
+        axis: measurementAxis(prefix, suffix, sentence),
+        approximate: !!qualifier || /\babout\b/i.test(sentence),
+        temporalStatus: historical ? 'historical-or-changed' : 'current-or-unspecified',
+        sourceText: sentence, matchedText: match[0].trim()
+      });
+    }
+    return output;
+  }
+
   function sourceRecord(entry, doc, World) {
     const mapPin = validPin(field(entry, 'Map pin', World));
     return {
@@ -56,6 +133,16 @@
     const routes = all(geographyDoc, entry => /route/i.test(entry.section && entry.section.title || ''))
       .map(record => Object.assign(record, { path: parsePath(record.fields.Path), authoredLength: record.fields.Length || null }));
     const places = all(placesDoc);
+    const settlementScale = places.map(record => ({
+      id: record.id,
+      name: record.name,
+      mapPin: record.mapPin,
+      layoutText: record.fields.Layout || null,
+      notableBuildingsText: record.fields['Notable buildings / districts'] || null,
+      measurements: extractMeasurements(record.fields.Layout),
+      geometryStatus: record.mapPin ? 'point-anchor-only' : 'no-map-pin',
+      placementStatus: 'relative-description-only'
+    }));
     const politicalGroups = all(factionsDoc, entry => /kingdom|nation|empire|realm|clan|concord|court|hold/i.test(entry.section && entry.section.title || '') || /kingdom|concord|courts|holds|clans/i.test(entry.name))
       .map(record => ({ id: record.id, name: record.name, status: record.status, type: record.fields.Type || null, headquarters: record.fields.Headquarters || null, territoryText: record.fields['Territory / reach'] || null, currentState: record.fields['Current state'] || null, sourcePath: record.sourcePath, sourceNumber: record.sourceNumber }));
     const governments = all(governmentsDoc);
@@ -107,6 +194,7 @@
       regions,
       geographicFeatures,
       places,
+      settlementScale,
       routes,
       politicalGroups,
       governments,
@@ -117,7 +205,9 @@
         available: !!(terrain && terrain.realm && terrain.rn),
         resolution: terrain && terrain.rn || null,
         renderer: 'app/src/main/assets/map.bundle.js',
-        layerName: 'Realm borders',
+        layerName: 'Political regions (approx.)',
+        boundaryPrecision: 'procedural-approximation',
+        uncertaintyNote: 'Approximate regional control. Edges are not surveyed borders.',
         defaultVisible: true,
         classes: [
           { value: 0, label: "The Warm Barrens — no one's", meaning: 'unclaimed' },
@@ -134,6 +224,8 @@
       audit: {
         regionCount: regions.length,
         placeCount: places.length,
+        settlementScaleCount: settlementScale.length,
+        explicitSettlementMeasurementCount: settlementScale.reduce((count, record) => count + record.measurements.length, 0),
         featureCount: geographicFeatures.length,
         routeCount: routes.length,
         politicalGroupCount: politicalGroups.length,
@@ -148,7 +240,7 @@
     };
   }
 
-  const API = { validPin, parsePath, build };
+  const API = { validPin, parsePath, numberValue, extractMeasurements, build };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.WorldSimulationGeography = API;
 })(typeof window !== 'undefined' ? window : this);

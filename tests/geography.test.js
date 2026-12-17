@@ -36,6 +36,8 @@ ok(control('The Warm Barrens').controllerText.includes('No one'), 'the Warm Barr
 
 ok(atlas.coordinateSystem.pinsArePointsNotAreas, 'normalized pins are explicitly treated as points, never region geometry');
 ok(atlas.boundaries.polygons.length === 0 && !atlas.audit.boundaryGeometryAuthored, 'the compiler does not invent kingdom or biome polygons');
+ok(atlas.politicalRaster.available && atlas.politicalRaster.resolution === 1024, 'the existing 1024-square political raster is recognized');
+ok(atlas.politicalRaster.classes.length === 8 && atlas.politicalRaster.classes[6].meaning === 'contested-claim' && atlas.politicalRaster.classes[7].meaning === 'claim-versus-de-facto-control', 'the existing political raster distinguishes contested claims from de facto control');
 ok(atlas.physicalScale.canonKnownWorldWidthKm === 940, 'known-world width preserves the canon 940 km measurement');
 ok(atlas.physicalScale.terrainRasterFrameWidthKm === 1000, 'terrain frame retains its authored 1000 km size');
 ok(Math.abs(atlas.physicalScale.terrainSinkDiameterKm - 68) < 0.0001, 'terrain Sink diameter is measured from its actual terrain parameters');

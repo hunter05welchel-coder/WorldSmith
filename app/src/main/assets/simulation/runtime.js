@@ -106,6 +106,7 @@
     let lifecycle = input.activationState === 'paused' ? 'paused' : 'stillness';
     let lastMonotonicMs = null;
     let transactionSequence = 1;
+    let worldRevision = input.worldRevision == null ? 0 : integer(input.worldRevision, 'world revision');
     const saveStore = config.saveStore || null;
     let pendingSkip = input.pendingSkip == null ? null : clone(input.pendingSkip);
     let spatialState = input.spatialState == null
@@ -129,6 +130,7 @@
       spatialState.lastEventSequence = journal.lastSequence();
       const snapshot = Snapshots.createSnapshot({
         worldId,
+        worldRevision,
         canonRevision: input.canonRevision,
         engineVersion: input.engineVersion,
         clock: frozenClock,
@@ -153,6 +155,7 @@
       stagedSpatialState.lastEventSequence = stage.stagedJournal.lastSequence();
       const checkpoint = Snapshots.createSnapshot({
         worldId,
+        worldRevision: worldRevision + 1,
         canonRevision: input.canonRevision,
         engineVersion: input.engineVersion,
         clock: { elapsedMs: worldTimeMs, fractionalMs, running: false },
@@ -444,6 +447,7 @@
       if (saveStore) {
         const checkpoint = Snapshots.createSnapshot({
           worldId,
+          worldRevision: worldRevision + 1,
           canonRevision: input.canonRevision,
           engineVersion: input.engineVersion,
           clock: clock.snapshot(),
@@ -465,6 +469,7 @@
       journal = stagedJournal;
       minds = stagedMinds;
       spatialState = stagedSpatialState;
+      worldRevision += 1;
       return clone(stagedEvent);
     }
 
@@ -482,6 +487,7 @@
       minds = stage.stagedMinds;
       relationships = stage.stagedRelationships;
       spatialState = stage.stagedSpatialState;
+      if (newWorldTimeMs !== clock.elapsedMs() || stage.processed.length) worldRevision += 1;
     }
 
     return {
@@ -576,7 +582,9 @@
           throw new Error('cannot schedule a process without a registered production resolver: ' + (job && job.type));
         }
         if (job.dueAtMs < clock.elapsedMs()) throw new Error('new process cannot be scheduled in the past');
-        return scheduler.schedule(job);
+        const scheduled = scheduler.schedule(job);
+        worldRevision += 1;
+        return scheduled;
       },
       advance(monotonicMs, resolver, limit) {
         assertActive();
@@ -667,6 +675,7 @@
         const frozenClock = clock.snapshot();
         const checkpointSnapshot = Snapshots.createSnapshot({
           worldId,
+          worldRevision: worldRevision + 1,
           canonRevision: input.canonRevision,
           engineVersion: input.engineVersion,
           clock: { elapsedMs: newWorldTimeMs, fractionalMs: frozenClock.fractionalMs, running: false },
@@ -737,6 +746,27 @@
         if (!bible) throw new Error('entity has no Mind Bible');
         return Minds.buildContext(bible, situation);
       },
+      createDecisionEnvelope(entityId, situation, metadata) {
+        const actualEntityId = id(entityId, 'entity id');
+        const bible = minds.get(actualEntityId);
+        if (!bible) throw new Error('entity has no Mind Bible');
+        const details = record(metadata, 'decision envelope metadata');
+        return Decisions.createEnvelope(Object.assign({}, details, {
+          entityId: actualEntityId,
+          worldRevision,
+          mindRevision: bible.revision,
+          context: this.mindContext(actualEntityId, situation)
+        }));
+      },
+      acceptDecisionResponse(envelope, response) {
+        const actualEntityId = id(envelope && envelope.entityId, 'decision envelope entity id');
+        const bible = minds.get(actualEntityId);
+        if (!bible) return { ok: false, stale: true, reason: 'decision mind no longer exists' };
+        const freshness = Decisions.checkFreshness(envelope, { worldRevision, mindRevision: bible.revision });
+        if (!freshness.fresh) return { ok: false, stale: true, reason: freshness.reason };
+        const validation = Decisions.validateEnvelopeResponse(envelope, response);
+        return validation.ok ? { ok: true, stale: false, proposal: validation.proposal } : { ok: false, stale: false, errors: validation.errors };
+      },
       validateDecision(entityId, situation, proposal) {
         const result = Decisions.validateProposal(this.mindContext(entityId, situation), proposal);
         if (result.ok) {
@@ -794,6 +824,7 @@
         minds.clear();
         stagedMinds.forEach((value, key) => minds.set(key, value));
         spatialState = stagedSpatialState;
+        worldRevision += 1;
         return clone({
           event: stagedEvent,
           target: registry.get(targetEntityId),
@@ -831,6 +862,7 @@
           lifecycle,
           insideMarrow: lifecycle === 'active',
           worldTimeMs: clock.elapsedMs(),
+          worldRevision,
           entityCount: registry.list().length,
           relationshipCount: relationships.length,
           pendingProcessCount: scheduler.pending().length,

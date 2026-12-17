@@ -234,7 +234,7 @@ function ensureLifecycleController() {
       saveStore: WORLD_SAVE_STORE,
       expectedWorldId: 'marrow',
       expectedCanonRevision: S.stillnessSnapshot.canonRevision,
-      isMapActive: () => /^\\/map(?:\\/|$)/.test(NAV.cur),
+      isMapActive: () => /^\/map(?:\/|$)/.test(NAV.cur),
       monotonicNow: () => performance.now()
     });
     S.lifecycleRevision = S.stillnessSnapshot.canonRevision;
@@ -394,7 +394,7 @@ function toast(t, action, fn) {
 }
 function dot() { const d = $('#dot'); d.className = 'dot ' + (S.syncing ? 'busy' : S.error ? 'err' : !S.token ? 'off' : ''); d.title = S.error || ''; }
 const NAV = { cur: '/', stack: [] };
-const isMapRoute = route => /^\\/map(?:\\/|$)/.test(route);
+const isMapRoute = route => /^\/map(?:\/|$)/.test(route);
 function suspendMapIfLeaving(nextRoute) {
   if (isMapRoute(NAV.cur) && !isMapRoute(nextRoute) && S.lifecycleController) {
     try { S.lifecycleController.leaveMap(); }

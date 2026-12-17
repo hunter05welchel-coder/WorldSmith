@@ -78,14 +78,16 @@ const mortalContext = Minds.buildContext(mortal, {
   worldTimeMs: 25,
   location: 'Frosthold mill',
   immediateConditions: { wheelStatus: 'stopped' },
-  perceivedEntities: [{ id: 'neighbor-1', visibleAction: 'approaching' }],
-  eligibleActions: ['inspect wheel', 'ask neighbor'],
+  perceivedEntities: [{ id: 'neighbor-1', visibleAction: 'approaching' }, { id: 'person-frosthold-001', visibleAction: 'self' }],
+  eligibleActions: [{ id: 'inspect', targetIds: ['person-frosthold-001', 'neighbor-1'] }, { id: 'ask', targetIds: ['neighbor-1'] }],
   worldAwareness: ['secret global fact'],
   observerInspection: { target: 'king', privateThoughts: ['secret'] },
   globalWorldState: { hiddenWar: true },
   provider: { apiKey: 'never-copy' }
 });
 ok(mortalContext.entity.id === 'self', 'mind context uses a private self alias instead of the canonical entity ID');
+ok(!mortalContext.situation.perceivedEntities.some(item => item.id === 'self'), 'a mind does not perceive itself as an external entity');
+ok(mortalContext.situation.eligibleActions[0].targetIds[0] === 'self', 'self-target actions use the private self alias');
 const mortalJson = JSON.stringify(mortalContext);
 ok(!mortalJson.includes('secret global fact') && !mortalJson.includes('hiddenWar'), 'ordinary mind cannot receive global or privileged Observer knowledge');
 ok(!mortalJson.includes('apiKey') && !mortalJson.includes('provider') && !mortalJson.includes('developerNote'), 'provider, credential, and nested implementation metadata never enter context');
@@ -101,12 +103,13 @@ const being = Minds.createMindBible({
 });
 const beingContext = Minds.buildContext(being, {
   worldTimeMs: 30,
-  worldAwareness: [{ place: 'Frosthold', event: 'winter stores counted' }],
+  worldAwareness: [{ place: 'Frosthold', event: 'winter stores counted', entityId: 'being-001' }],
   observerInspection: { interface: 'hidden' },
   runtime: { simulation: true }
 });
 const beingJson = JSON.stringify(beingContext);
 ok(beingContext.worldAwareness.length === 1, 'being receives the explicit canon-defined world-awareness channel');
+ok(beingContext.worldAwareness[0].entityId === 'self', 'world-wide awareness cannot leak the being canonical self identifier');
 ok(!beingJson.includes('observerInspection') && !beingJson.includes('runtime'), 'being omniscience does not expose Observer or implementation metadata');
 
 const animal = Minds.createMindBible({

@@ -44,6 +44,7 @@
       content: 'A power greater than you places this understanding directly within your mind: ' +
         opening + ' The curse has mysteriously dissolved and lost its power. ' +
         'Its dissolution has wiped away your memories. You are awake, but your past is no longer available to you. ' +
+        'You may not know where you are, how you came to be here, or who those around you are; that uncertainty is a consequence of the lost memories. ' +
         'The identity of this power, and the origin and purpose of the curse, are not revealed.'
     };
   }

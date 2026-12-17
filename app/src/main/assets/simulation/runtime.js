@@ -127,6 +127,7 @@
     return {
       worldId,
       lifecycle() { return lifecycle; },
+      insideMarrow() { return lifecycle === 'active'; },
       readiness() {
         const missing = REQUIRED.filter(key => !readiness[key]);
         return { ready: missing.length === 0, missing, evidence: clone(readiness) };
@@ -145,33 +146,42 @@
         return this.readiness();
       },
       activate(approval, monotonicMs) {
-        if (lifecycle !== 'stillness') throw new Error('only a world in Stillness can be activated');
+        if (lifecycle !== 'stillness') throw new Error('only a world in Stillness can be approved for activation');
         if (approval !== true) throw new Error('explicit activation approval is required');
         const status = this.readiness();
         if (!status.ready) throw new Error('activation gate is closed: ' + status.missing.join(', '));
-        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < 0) throw new Error('activation requires a finite monotonic timestamp');
+        if (monotonicMs != null && (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < 0)) {
+          throw new Error('activation timestamp must be finite and non-negative');
+        }
+        // Approval opens the gate; it does not start time. The Observer must enter Marrow.
+        lifecycle = 'paused';
+        return { lifecycle, worldTimeMs: clock.elapsedMs(), insideMarrow: false };
+      },
+      enterMarrow(monotonicMs) {
+        if (lifecycle !== 'paused') throw new Error('Marrow can only be entered after activation approval or from a saved pause');
+        if (!this.readiness().ready) throw new Error('Marrow cannot be entered without complete activation evidence');
+        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < 0) {
+          throw new Error('map entry requires a finite non-negative monotonic timestamp');
+        }
         clock.resume(monotonicMs);
         lastMonotonicMs = monotonicMs;
         lifecycle = 'active';
-        return { lifecycle, worldTimeMs: clock.elapsedMs() };
+        return { lifecycle, worldTimeMs: clock.elapsedMs(), insideMarrow: true };
       },
-      pause(monotonicMs) {
+      leaveMarrow(monotonicMs) {
         assertActive();
-        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs)) throw new Error('pause requires a finite monotonic timestamp');
+        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < lastMonotonicMs) {
+          throw new Error('map exit requires a finite monotonic timestamp that does not move backwards');
+        }
         clock.suspend(monotonicMs);
         lastMonotonicMs = null;
         lifecycle = 'paused';
-        return { lifecycle, worldTimeMs: clock.elapsedMs() };
+        const checkpoint = saveStore ? Snapshots.saveSnapshot(saveStore, buildSnapshot()) : null;
+        return { lifecycle, worldTimeMs: clock.elapsedMs(), insideMarrow: false, checkpoint };
       },
-      resume(monotonicMs) {
-        if (lifecycle !== 'paused') throw new Error('only a paused world can resume');
-        if (!this.readiness().ready) throw new Error('restored world cannot resume without complete activation evidence');
-        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs)) throw new Error('resume requires a finite monotonic timestamp');
-        clock.resume(monotonicMs);
-        lastMonotonicMs = monotonicMs;
-        lifecycle = 'active';
-        return { lifecycle, worldTimeMs: clock.elapsedMs() };
-      },
+      // Compatibility aliases retain the map-presence semantics. Neither is a generic app pause.
+      pause(monotonicMs) { return this.leaveMarrow(monotonicMs); },
+      resume(monotonicMs) { return this.enterMarrow(monotonicMs); },
       schedule(job) {
         assertActive();
         if (job.dueAtMs < clock.elapsedMs()) throw new Error('new process cannot be scheduled in the past');
@@ -271,6 +281,7 @@
         return {
           worldId,
           lifecycle,
+          insideMarrow: lifecycle === 'active',
           worldTimeMs: clock.elapsedMs(),
           entities: registry.list(),
           events: journal.list(),
@@ -291,6 +302,7 @@
       diagnostics() {
         return {
           lifecycle,
+          insideMarrow: lifecycle === 'active',
           worldTimeMs: clock.elapsedMs(),
           entityCount: registry.list().length,
           relationshipCount: relationships.length,

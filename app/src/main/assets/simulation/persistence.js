@@ -110,10 +110,20 @@
         };
       },
       inspect() {
+        const manifestRaw = read(names.manifest);
+        const aRaw = read(names.a);
+        const bRaw = read(names.b);
+        const a = readSlot('a'), b = readSlot('b');
         return {
           manifest: readManifest(),
-          a: readSlot('a') ? { generation: readSlot('a').generation } : null,
-          b: readSlot('b') ? { generation: readSlot('b').generation } : null
+          a: a ? { generation: a.generation } : null,
+          b: b ? { generation: b.generation } : null,
+          hasData: Boolean(manifestRaw || aRaw || bRaw),
+          invalidFiles: [
+            !manifestRaw || readManifest() ? null : names.manifest,
+            !aRaw || a ? null : names.a,
+            !bRaw || b ? null : names.b
+          ].filter(Boolean)
         };
       },
       files() { return Object.assign({}, names); }

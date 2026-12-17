@@ -142,7 +142,7 @@
         if (approval !== true) throw new Error('explicit activation approval is required');
         const status = this.readiness();
         if (!status.ready) throw new Error('activation gate is closed: ' + status.missing.join(', '));
-        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs)) throw new Error('activation requires a finite monotonic timestamp');
+        if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < 0) throw new Error('activation requires a finite monotonic timestamp');
         clock.resume(monotonicMs);
         lastMonotonicMs = monotonicMs;
         lifecycle = 'active';

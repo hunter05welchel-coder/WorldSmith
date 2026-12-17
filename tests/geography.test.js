@@ -17,6 +17,26 @@ const ok = (value, message) => { assert.ok(value, message); checks++; };
 
 ok(atlas.regions.length === 8, 'all eight canon regions are indexed');
 ok(atlas.places.length >= 20, 'named places are indexed from the authoritative place catalogue');
+ok(atlas.settlementScale.length === atlas.places.length, 'every canon place receives a scale and geometry-readiness record');
+const settlementByName = name => atlas.settlementScale.find(record => record.name === name);
+const hasMeasure = (name, value, unit, axis) => {
+  const record = settlementByName(name);
+  return !!record && record.measurements.some(item => item.value === value && item.unit === unit && item.axis === axis);
+};
+ok(hasMeasure('Greyhallow', 3, 'miles', 'diameter-or-span'), 'Greyhallow's canon three-mile extent is converted to a scaled measurement');
+ok(hasMeasure('Greyhallow', 9, 'miles', 'circumference'), 'Greyhallow's nine-mile wall circumference is kept distinct from its diameter');
+ok(hasMeasure('Greyhallow', 300, 'yards', 'width'), 'Greyhallow's Vell width is retained as an explicit physical constraint');
+ok(hasMeasure('Cinderhaven', 2, 'miles', 'width') && hasMeasure('Cinderhaven', 2, 'miles', 'span'), 'Cinderhaven's terrace width and water-to-highest span are separately represented');
+ok(hasMeasure('Karrow Deep', 300, 'yards', 'width') && hasMeasure('Karrow Deep', 1000, 'yards', 'depth'), 'Karrow Deep's shaft diameter and depth remain separate dimensions');
+ok(hasMeasure('Lastlight', 1, 'mile', 'length'), 'Lastlight's linear rim settlement retains its authored length');
+ok(hasMeasure('Frosthold', 0.5, 'mile', 'diameter-or-span'), 'Frosthold's half-mile wall ring is converted without inventing a polygon');
+ok(hasMeasure('Rimegate', 400, 'yards', 'length'), 'Rimegate's four-hundred-yard wall length is retained');
+ok(settlementByName('Greyhallow').geometryStatus === 'point-anchor-only' && settlementByName('Greyhallow').placementStatus === 'relative-description-only', 'scale data does not promote a map pin into a fabricated city footprint');
+ok(atlas.settlementScale.every(record => record.placementStatus === 'relative-description-only'), 'all settlement structure descriptions remain non-spatial until local placements are authored');
+ok(Geography.numberValue('half a') === 0.5 && Geography.numberValue('a quarter') === 0.25 && Geography.numberValue('three hundred') === 300 && Geography.numberValue('a thousand') === 1000, 'written canon numbers convert consistently');
+ok(Geography.numberValue('a few hundred') === null, 'vague quantities are not converted into false exact dimensions');
+const sampleMeasures = Geography.extractMeasurements('About three miles across inside a wall nine miles around. A shaft about three hundred yards wide and a thousand yards deep.');
+ok(sampleMeasures.length === 4 && sampleMeasures[0].metres === 4828.032 && sampleMeasures[1].axis === 'circumference' && sampleMeasures[3].axis === 'depth', 'measurement extraction preserves units, axes, and exact metric conversions');
 const placeByName = name => atlas.places.find(place => place.name === name);
 for (const [name, x, y] of terrainContext.MARROW_TERRAIN.towns) {
   const place = placeByName(name);
@@ -49,6 +69,8 @@ ok(atlas.coordinateSystem.pinsArePointsNotAreas, 'normalized pins are explicitly
 ok(atlas.boundaries.polygons.length === 0 && !atlas.audit.boundaryGeometryAuthored, 'the compiler does not invent kingdom or biome polygons');
 ok(atlas.politicalRaster.available && atlas.politicalRaster.resolution === 1024, 'the existing 1024-square political raster is recognized');
 ok(atlas.politicalRaster.defaultVisible, 'political realm overlays are enabled by default on the map');
+ok(atlas.politicalRaster.layerName === 'Political regions (approx.)' && atlas.politicalRaster.boundaryPrecision === 'procedural-approximation', 'the political raster is identified as approximate rather than authoritative vector borders');
+ok(atlas.politicalRaster.uncertaintyNote.includes('not surveyed borders'), 'political map uncertainty is explicit in the compiled geography index');
 ok(atlas.politicalRaster.classes.length === 8 && atlas.politicalRaster.classes[6].meaning === 'contested-claim' && atlas.politicalRaster.classes[7].meaning === 'claim-versus-de-facto-control', 'the existing political raster distinguishes contested claims from de facto control');
 ok(atlas.physicalScale.canonKnownWorldWidthKm === 940, 'known-world width preserves the canon 940 km measurement');
 ok(atlas.physicalScale.terrainRasterFrameWidthKm === 1000, 'terrain frame retains its authored 1000 km size');

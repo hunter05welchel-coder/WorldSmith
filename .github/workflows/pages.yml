@@ -3,7 +3,7 @@ name: Web app
 on:
   push:
     branches: [main]
-    paths: ['app/src/main/assets/**', 'web/**', '.github/workflows/pages.yml']
+    paths: ['app/src/main/assets/**', 'app/src/map/**', 'package.json', 'package-lock.json', 'web/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +20,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install map build dependencies
+        run: npm ci
+      - name: Build the map from editable source
+        run: npm run map
       - name: Put the site together
         run: |
           mkdir -p _site

@@ -20,6 +20,15 @@
     });
     return result;
   }
+  function redactSelfReferences(value, selfId) {
+    if (value === selfId) return 'self';
+    if (Array.isArray(value)) return value.map(item => redactSelfReferences(item, selfId));
+    if (!value || typeof value !== 'object') return value;
+    const result = {};
+    Object.keys(value).forEach(key => { result[key] = redactSelfReferences(value[key], selfId); });
+    return result;
+  }
+
   function id(value, label) {
     if (typeof value !== 'string' || !value.trim()) throw new Error((label || 'id') + ' must be a non-empty string');
     return value;
@@ -228,15 +237,15 @@
   function buildContext(bibleInput, situationInput) {
     const bible = createMindBible(bibleInput);
     const situation = object(situationInput || {}, 'situation');
-    const ownPerception = clone(list(situation.perceivedEntities || [], 'perceived entities'))
-      .filter(entity => !entity || entity.id !== bible.entityId);
-    const eligibleActions = clone(list(situation.eligibleActions || [], 'eligible actions')).map(action => {
+    const ownPerception = redactSelfReferences(clone(list(situation.perceivedEntities || [], 'perceived entities')), bible.entityId)
+      .filter(entity => !entity || entity.id !== 'self');
+    const eligibleActions = redactSelfReferences(clone(list(situation.eligibleActions || [], 'eligible actions')), bible.entityId).map(action => {
       if (action && Array.isArray(action.targetIds)) {
         action.targetIds = action.targetIds.map(targetId => targetId === bible.entityId ? 'self' : targetId);
       }
       return action;
     });
-    const publicConditions = clone(object(situation.immediateConditions || {}, 'immediate conditions'));
+    const publicConditions = redactSelfReferences(clone(object(situation.immediateConditions || {}, 'immediate conditions')), bible.entityId);
 
     const visibleIdentity = safeContext(bible.identity);
     if (bible.identity.selfNameKnown === false) {
@@ -266,7 +275,7 @@
       },
       situation: {
         worldTimeMs: Number.isSafeInteger(situation.worldTimeMs) && situation.worldTimeMs >= 0 ? situation.worldTimeMs : null,
-        location: situation.location == null ? null : clone(situation.location),
+        location: situation.location == null ? null : redactSelfReferences(clone(situation.location), bible.entityId),
         immediateConditions: safeContext(publicConditions),
         perceivedEntities: safeContext(ownPerception),
         eligibleActions: safeContext(eligibleActions)
@@ -276,10 +285,10 @@
     if (bible.cognitionMode === 'being') {
       // This is the canon-defined exception: world-wide awareness of Marrow,
       // not access to Observer privileges or implementation metadata.
-      context.worldAwareness = safeContext(list(situation.worldAwareness || [], 'being world awareness'));
+      context.worldAwareness = safeContext(redactSelfReferences(list(situation.worldAwareness || [], 'being world awareness'), bible.entityId));
     }
     if (bible.cognitionMode === 'distributed-mind') {
-      context.networkPerception = safeContext(list(situation.networkPerception || ownPerception, 'network perception'));
+      context.networkPerception = safeContext(redactSelfReferences(list(situation.networkPerception || ownPerception, 'network perception'), bible.entityId));
     }
 
     // Observer interventions arrive as experienced thoughts, without exposing the

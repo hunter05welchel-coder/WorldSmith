@@ -29,7 +29,8 @@
       relationships: clone(input.relationships || []),
       processes: clone(input.processes || []),
       journal: clone(input.journal || []),
-      mindBibles: (input.mindBibles || []).map(mind => Minds.createMindBible(mind))
+      mindBibles: (input.mindBibles || []).map(mind => Minds.createMindBible(mind)),
+      pendingSkip: input.pendingSkip == null ? null : clone(input.pendingSkip)
     };
     const result = validateSnapshot(snapshot);
     if (!result.ok) throw new Error('invalid simulation snapshot: ' + result.errors.join('; '));
@@ -42,6 +43,16 @@
     if (!base.ok) errors.push.apply(errors, base.errors);
     if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) {
       return { ok: false, errors: errors.length ? errors : ['snapshot must be an object'] };
+    }
+    if (snapshot.pendingSkip != null) {
+      const skip = snapshot.pendingSkip;
+      if (!skip || typeof skip !== 'object' || Array.isArray(skip)) errors.push('pendingSkip must be an object or null');
+      else {
+        if (!Number.isSafeInteger(skip.targetWorldTimeMs) || skip.targetWorldTimeMs <= (snapshot.worldElapsedMs || 0)) errors.push('pending skip target must be later than the saved world time');
+        if (!Number.isSafeInteger(skip.startedAtMs) || skip.startedAtMs < 0 || skip.startedAtMs > (snapshot.worldElapsedMs || 0)) errors.push('pending skip start time is invalid');
+        if (!Number.isSafeInteger(skip.processedCount) || skip.processedCount < 0) errors.push('pending skip process count is invalid');
+        if (!Number.isSafeInteger(skip.batchCount) || skip.batchCount < 0) errors.push('pending skip batch count is invalid');
+      }
     }
     if (!Array.isArray(snapshot.mindBibles)) errors.push('mindBibles must be an array');
     else {

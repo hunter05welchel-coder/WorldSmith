@@ -175,6 +175,7 @@ _Entry template:_
 
 ### The Vell `[CANON]`
 - **Type:** River
+- **Spatial form:** Downstream river centerline with a variable-width channel and connected seasonal floodplain. The source and mouth are fixed canon anchors; the intervening course follows the authored terrain.
 - **Where:** From the Spine west through the Heartlands to the sea at Vellmouth
 - **Details:** Wide, slow, and brown; the kingdom's main road for barges
 - **Significance:** Greyhallow stands on it, and the Greywater Fever is traveling up it
@@ -182,6 +183,7 @@ _Entry template:_
 
 ### The Scorch Line `[CANON]`
 - **Type:** Landmark
+- **Spatial form:** A narrow, continuous geologic scar polygon following its canon line across the Spine; not a road or political border.
 - **Where:** Across the Spine
 - **Details:** A glassy black line burned straight through solid rock for two hundred miles
 - **Significance:** Where Luxna fled from Arc's light; the source of the "orange stripe" stories
@@ -189,6 +191,7 @@ _Entry template:_
 
 ### The Gullet `[CANON]`
 - **Type:** Ocean trench
+- **Spatial form:** Bathymetric trench area with a centerline; whirlpool hazard zones are separate time-varying sea-surface areas.
 - **Where:** The middle of the Hollow Sea
 - **Details:** So deep no line has touched the bottom; ships avoid the whirlpools above it
 - **Significance:** Where the drowned are said to go; Undertow and Maw both pull here
@@ -196,6 +199,7 @@ _Entry template:_
 
 ### The Seams `[CANON]`
 - **Type:** Lines of ichor
+- **Spatial form:** A subsurface network of connected lines and junctions. It is not a surface road or automatically visible on the ordinary terrain layer.
 - **Where:** Across all the lands, thickest in the Warm Barrens and under the Sink
 - **Details:** Invisible lines where the beings' leftover power runs, like veins under the world. Hollowborn can feel them; Seam moths follow them.
 - **Significance:** Leavings — and, rarely, true relics — are found where Seams cross
@@ -203,6 +207,7 @@ _Entry template:_
 
 ### The Widow's Tides `[CANON]`
 - **Type:** Tidal event
+- **Spatial form:** A time-varying coastal water-extent overlay driven by the two moons; never a permanent coastline or fixed border.
 - **Where:** The Drownlands coast
 - **Details:** When both moons line up, the tide rises far higher than normal
 - **Significance:** Flood whole villages; higher every year
@@ -210,30 +215,35 @@ _Entry template:_
 
 ### The Hollow Sea `[CANON]`
 - **Type:** Sea
+- **Spatial form:** A water-area polygon bounded by the established coastlines, with the Gullet and navigable lanes as separate bathymetric and route layers.
 - **Where:** Between Ossland and the Ashward
 - **Details:** Warm, busy, and storm-prone in summer, with the Gullet at its heart. The trade lanes curve around the Gullet's whirlpools.
 - **Significance:** Every war between Varrow and the Ashward has been fought on it [[12 > The War of Ash]].
 
 ### The Western Deep `[CANON]`
 - **Type:** Ocean
+- **Spatial form:** Open-ocean area extending to the western map edge. Do not draw a finite far shore; Reach keeps it stretched.
 - **Where:** West of the Drownlands
 - **Details:** Open ocean no ship has crossed. Ships that sailed west came back starving after months of empty water, or didn't come back. It never ends: Reach keeps it stretched, so however far a ship sails, the far shore stays exactly as far away as when it set out (Hunter, 2026-12-15) [[08 > Reach]]. The swells, the sky, and the empty horizon never change. Sailors say the west has no far shore; no one knows why. The same is true of every sea around the known lands.
 - **Significance:** The edge of the known world, for as long as Reach holds it.
 
 ### The Rimewater `[CANON]`
 - **Type:** Frozen sea
+- **Spatial form:** Sea-area polygon with a separate seasonal pack-ice extent that changes with the calendar and weather.
 - **Where:** North of the Pale
 - **Details:** Pack ice most of the year. Rimewhales feed along its edge in summer [[09 > Rimewhales]]. Past the ice, Reach keeps it stretched like every sea around the known lands; no one who has gone north across it has found the other side [[08 > Reach]].
 - **Significance:** Source of the Pale's whale oil.
 
 ### The Rime Wall `[CANON]`
 - **Type:** Ridge
+- **Spatial form:** A continuous ridge crest line with a terrain footprint strip and discrete pass locations; its historical border status is a separate political layer.
 - **Where:** Across northern Ossland, between Greyroot and the Pale
 - **Details:** A long ridge of ice-capped rock with only a few passes. Varrow fortified the easiest one at Rimegate [[04 > Rimegate]].
 - **Significance:** The old border between Varrow and the Pale Holds.
 
 ### The Deep Roads `[CANON]`
 - **Type:** Tunnel network
+- **Spatial form:** Connected underground tunnel polylines with explicit depth/elevation levels, junctions, entrances, and closures; never render them as surface roads.
 - **Where:** Under the Spine, from Karrow Deep to the walls of the Sink and down toward both coasts
 - **Details:** Cart-wide Deepfolk tunnels, lit only at the junctions — some cut by hand, some far older and natural.
 - **Significance:** The only road through the Spine in winter. The Deep Clans charge a toll [[07 > The Deep Clans]].
@@ -252,6 +262,7 @@ _Entry template:_
 ### The Spring Floods `[CANON]`
 - **When:** Thaw to Greening
 - **Where:** The Vell, from the Spine to Vellmouth
+- **Spatial form:** A time-varying flood-extent area derived from river level, snowmelt, rainfall, and the actual surrounding elevation.
 - **What happens:** Snowmelt off the Spine and spring rain raise the Vell six to twelve feet. It runs fast and brown and spills over the low fields.
 - **How often:** Every spring. About one year in four it breaks its banks badly and drowns the downriver farms.
 - **Effects:** Barges going upriver slow to a crawl, and flooded fields are planted late. Floodwater leaves standing pools in fields and cellars, which is how the Greywater Fever spreads [[09 > Greywater Fever]].
@@ -259,6 +270,7 @@ _Entry template:_
 ### The Pass Storms `[CANON]`
 - **When:** Longdark to Frostwake
 - **Where:** The high passes of the Spine, on the King's Road
+- **Spatial form:** Moving storm-cell areas constrained by the high passes and their local weather; closure intervals are separate route-state events.
 - **What happens:** Blizzards pile in from the north and close the passes for two to five days at a time.
 - **How often:** Several times each winter
 - **Effects:** Travelers wait them out in the pass huts or freeze on the road. In deep winter the Deep Roads are the only safe way through the Spine [[03 > The Deep Roads]].
@@ -266,6 +278,7 @@ _Entry template:_
 ### The Sink Fogs `[CANON]`
 - **When:** All year; thickest on autumn and winter mornings
 - **Where:** The bottom of the Sink, and Lastlight on bad days
+- **Spatial form:** A time-varying low fog volume constrained by the basin and its spill paths, with occasional extension into Lastlight.
 - **What happens:** Cold, damp air pools in the basin and fills the bottom with fog like milk in a bowl. It can sit for days without lifting.
 - **How often:** Most mornings
 - **Effects:** Diggers lose their way, and Sink crawlers hunt in it [[09 > Sink Crawlers]].
@@ -273,6 +286,7 @@ _Entry template:_
 ### The Pale Whiteouts `[CANON]`
 - **When:** Deepcold to Frostwake, sometimes into Thaw
 - **Where:** The high plateau of the Pale
+- **Spatial form:** A regional snow-and-wind visibility volume whose extent and intensity change with weather and season.
 - **What happens:** Wind off the frozen Rimewater lifts the snow until ground and sky are one white. The sun isn't seen for days or weeks.
 - **How often:** Every winter. The longest run of them lasts three to six weeks.
 - **Effects:** The clans stay in their halls and live on their stores, so a long whiteout means hunger. When the last one breaks, usually early in Thaw, they hold Sunreturn [[06 > Pale Culture]].
@@ -280,6 +294,7 @@ _Entry template:_
 ### The Rime Freeze `[CANON]`
 - **When:** Pack ice from Rot to Bloom. The pass at Rimegate is snowed shut from the middle of Longdark to the end of Greening.
 - **Where:** The Rimewater and the Rime Wall
+- **Spatial form:** A seasonal sea-ice extent polygon plus separate snow-closure states for Rimegate and the North Road.
 - **What happens:** The Rimewater freezes out from the shore until the pack ice runs past sight, and drifts close the Ice Gate at Rimegate [[04 > Rimegate]].
 - **How often:** Every year. In a hard year the gate shuts in Ashfall and opens in Bloom.
 - **Effects:** No road between Varrow and the Pale Holds for about half the year [[03 > The North Road]]. Whaling stops until the ice breaks up in Bloom; rimewhales feed along its edge in summer [[09 > Rimewhales]].
@@ -287,6 +302,7 @@ _Entry template:_
 ### The Drownland Storm Season `[CANON]`
 - **When:** Highsun to Rot
 - **Where:** The Drownlands coast and islands, and the Coast Road
+- **Spatial form:** Moving storm-cell areas over the coast and surrounding sea; landfall and flooding are calculated against current tides and elevation.
 - **What happens:** The warm current heats the sea, and great storms roll in off the Western Deep: a day of dead calm (the Tidekin say the sea is holding its breath), then two to four days of wind and rain that strip roofs and drive the sea inland.
 - **How often:** Four to eight great storms a season, with squalls between them
 - **Effects:** Boats are lost, the fishing stops, and the Coast Road turns to mud. A great storm that lands on a high tide is the worst thing the Drownlands know, and one that lands on a Widow's Tide can drown whole islands [[03 > The Widow's Tides]].
@@ -294,6 +310,7 @@ _Entry template:_
 ### The Ash Season `[CANON]`
 - **When:** Longdark to Thaw
 - **Where:** The Ashward
+- **Spatial form:** A wind-driven ashfall plume/area sourced from active volcanoes; deposition and accumulation vary with terrain, rain, and wind.
 - **What happens:** The winter winds bring the year's only rain. It drags the volcanoes' smoke down, so grey ash falls like snow and the streets run with grey slurry.
 - **How often:** Every winter
 - **Effects:** Wet ash is heavy enough to break roofs, so they're swept every day. Ships stay in harbor on the worst days. Turned into the fields, the ash makes the volcanic soil rich.
@@ -301,6 +318,7 @@ _Entry template:_
 ### The Hollow Sea Gales `[CANON]`
 - **When:** Bloom to Ember
 - **Where:** The Hollow Sea, worst near the Gullet
+- **Spatial form:** Moving sea-storm areas with separate wind, wave, and Gullet-whirlpool hazard fields.
 - **What happens:** Summer heat breeds squalls that blow up in an hour, and now and then a full gale that lasts two days.
 - **How often:** Squalls most weeks; a gale once or twice a month
 - **Effects:** Sailing ships wait in port for the weather. Engine ships go anyway, and some don't come back. The Gullet's whirlpools spread wider in a gale [[03 > The Gullet]].
@@ -308,6 +326,7 @@ _Entry template:_
 ### The Barrens Cloudbursts `[CANON]`
 - **When:** Seedfall and Greening
 - **Where:** The Warm Barrens
+- **Spatial form:** Short-lived convective storm cells and downstream flash-flood extents along the local terrain and Seams.
 - **What happens:** A black cloud builds out of a clear sky and drops a month's rain in an hour. The warm ground steams, and the cracks run like rivers.
 - **How often:** Three to five a year; some years none
 - **Effects:** Flash floods drown camps in the cracks. For a few days afterward, plants grow fast and wrong.
@@ -315,6 +334,7 @@ _Entry template:_
 ### Bad Years `[CANON]`
 - **When:** Any year
 - **Where:** Any region
+- **Spatial form:** A world-time modifier, not a permanent map overlay. Regional weather, harvest, disease, and scarcity anomalies are drawn only where and when they actually occur.
 - **What happens:** A year runs harder than its pattern: a long winter, a drought, a wet harvest, a storm season that won't end.
 - **How often:** About one year in five somewhere in the known world; about one in twenty everywhere at once
 - **Effects:** Hunger, high prices, sickness, and raids. Pale raiders cross the Rime Wall in hard winters.
@@ -322,6 +342,7 @@ _Entry template:_
 ### Arc's Storms `[CANON]`
 - **When:** Whenever Arc hunts
 - **Where:** Wherever someone Luxna has chosen goes
+- **Spatial form:** A moving storm volume tethered to the chosen target, with a changing local footprint; never a fixed storm zone.
 - **What happens:** Storms that keep no season. They build out of clear weather, circle one place, and follow one person [[08 > Arc]].
 - **How often:** Rare. Right now storm after storm circles Lastlight [[04 > Lastlight]].
 - **Effects:** Lightning and fires. No one in Lastlight knows why the storms keep coming back.

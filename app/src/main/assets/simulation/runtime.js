@@ -335,7 +335,7 @@
           const life = fields.find(field => field && field.label === 'Alive / dead / unknown');
           const isLivingMind = entity.active !== false &&
             ['person', 'being', 'creature', 'leviathan', 'distributed-mind'].includes(entity.type) &&
-            !(life && /\\b(dead|unknown)\\b/i.test(life.value));
+            !(life && /\b(dead|unknown)\b/i.test(life.value));
           if (isLivingMind && !stagedMinds.has(entityId)) {
             throw new Error('created living mind entity requires a Mind Bible in the same transaction: ' + entityId);
           }

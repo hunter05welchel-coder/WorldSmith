@@ -56,6 +56,30 @@ ok(registryAdvance.processed[0] === 'registry-job', 'runtime resolves registered
 ok(registryRuntime.journal().some(event => event.type === 'registry-fixture-resolved'), 'registered resolver output commits through the authoritative event journal');
 registryRuntime.leaveMarrow(11);
 
+const parityRuntime = Runtime.createRuntime(testSeed);
+Runtime.REQUIRED_READINESS.forEach(component => parityRuntime.markReady(component, Readiness.createTestEvidence(component)));
+parityRuntime.activate(true, 20);
+parityRuntime.enterMarrow(20);
+parityRuntime.schedule({ id: 'ordinary-parent', type: 'ordinary-parent', dueAtMs: 1 });
+parityRuntime.schedule({ id: 'ordinary-cancelled', type: 'ordinary-cancelled', dueAtMs: 2 });
+const parityAdvance = parityRuntime.advance(22, job => {
+  if (job.id === 'ordinary-parent') return {
+    updates: [{ id: target.id, changes: { ordinaryTransaction: 1 } }],
+    events: [{ type: 'ordinary-parent-resolved', worldTimeMs: 1, actorIds: [], targetIds: [], causeIds: [], payload: { jobId: job.id } }],
+    schedule: [{ id: 'ordinary-child', type: 'ordinary-child', dueAtMs: 2 }],
+    cancel: ['ordinary-cancelled']
+  };
+  return {
+    updates: [{ id: target.id, changes: { ordinaryTransaction: 2 } }],
+    events: [{ type: 'ordinary-child-resolved', worldTimeMs: 2, actorIds: [], targetIds: [], causeIds: [], payload: { jobId: job.id } }]
+  };
+});
+ok(parityAdvance.processed.join(',') === 'ordinary-parent,ordinary-child', 'ordinary advancement processes newly scheduled due work in deterministic order');
+ok(!parityRuntime.journal().some(event => event.type === 'ordinary-cancelled-resolved'), 'ordinary advancement applies process cancellation before the cancelled job executes');
+ok(parityRuntime.getEntity(target.id).ordinaryTransaction === 2, 'ordinary parent and child transactions commit their entity updates in sequence');
+ok(parityRuntime.journal().some(event => event.type === 'ordinary-child-resolved' && event.worldTimeMs === 2), 'ordinary child event retains its scheduled world timestamp');
+parityRuntime.leaveMarrow(22);
+
 assert.throws(() => Runtime.createRuntime(Object.assign({}, seed, {
   pendingSkip: { targetWorldTimeMs: 1, startedAtMs: 0, processedCount: 0, batchCount: 0 }
 })), /Stillness cannot contain a pending time skip/); checks++;

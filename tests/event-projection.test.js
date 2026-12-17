@@ -37,17 +37,15 @@ ok(!JSON.stringify(projected).includes('must not leak'), 'unrecognized runtime p
 projected.presentation.path[0].x = 999;
 ok(committed.payload.presentation.path[0].x === 10, 'presentation projection is detached from authoritative journal data');
 
-const dataOnly = Projection.projectEvent({
+const dataOnlyEvent = {
   id: 'marrow:5', sequence: 5, worldTimeMs: 26001, type: 'ordinary-event',
   actorIds: [], targetIds: [], causeIds: [], payload: { facts: 'committed only' }
-});
+};
+const dataOnly = Projection.projectEvent(dataOnlyEvent);
 ok(dataOnly.renderability === 'data-only' && dataOnly.presentation === null, 'events without authored visual data are not assigned invented scenes');
-ok(Projection.projectBatch([committed, {
-  id: 'marrow:5', sequence: 5, worldTimeMs: 26001, type: 'ordinary-event',
-  actorIds: [], targetIds: [], causeIds: [], payload: {}
-}], 3).length === 2, 'batch projection returns ordered events after a durable cursor');
+ok(Projection.projectBatch([committed, dataOnlyEvent], 3).length === 2, 'batch projection returns ordered events after a durable cursor');
 assert.throws(() => Projection.projectBatch([committed], 4), /strictly ordered/); checks++;
-assert.throws(() => Projection.projectBatch([dataOnly, committed], 0), /strictly ordered/); checks++;
+assert.throws(() => Projection.projectBatch([dataOnlyEvent, committed], 0), /strictly ordered/); checks++;
 assert.throws(() => Projection.projectEvent(Object.assign({}, committed, { sequence: 0 })), /positive integer/); checks++;
 assert.throws(() => Projection.projectEvent(Object.assign({}, committed, { actorIds: 'person:a' })), /must be an array/); checks++;
 assert.throws(() => Projection.projectEvent(Object.assign({}, committed, { payload: { presentation: { durationMs: -1 } } })), /duration/); checks++;

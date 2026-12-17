@@ -1,5 +1,5 @@
 /* Pure camera-rig math: convert an orbit-control result into in-place free look. */
-export function rebaseOrbitCamera(cameraBefore, targetBefore, cameraAfter, targetAfter) {
+function rebaseOrbitCamera(cameraBefore, targetBefore, cameraAfter, targetAfter) {
   const vectors = [cameraBefore, targetBefore, cameraAfter, targetAfter];
   if (!vectors.every(v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite))) {
     throw new Error('camera transforms require four finite 3D vectors');
@@ -20,3 +20,5 @@ export function rebaseOrbitCamera(cameraBefore, targetBefore, cameraAfter, targe
   const target = camera.map((value, i) => value - outward[i]);
   return { camera, target };
 }
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { rebaseOrbitCamera };

@@ -45,15 +45,36 @@
         return { x: point.x, y: point.y };
       });
     }
-    ['effects', 'dialogue'].forEach(key => {
-      if (raw[key] != null) {
-        if (!Array.isArray(raw[key])) throw new Error('presentation ' + key + ' must be an array');
-        result[key] = raw[key].map((item, index) => {
-          object(item, 'presentation ' + key + ' item ' + index);
-          return clone(item);
-        });
-      }
-    });
+    if (raw.effects != null) {
+      if (!Array.isArray(raw.effects)) throw new Error('presentation effects must be an array');
+      result.effects = raw.effects.map((item, index) => {
+        object(item, 'presentation effect ' + index);
+        const effect = { kind: text(item.kind, 'effect kind') };
+        if (item.intensity != null) {
+          if (typeof item.intensity !== 'number' || !Number.isFinite(item.intensity) || item.intensity < 0) throw new Error('effect intensity must be a finite non-negative number');
+          effect.intensity = item.intensity;
+        }
+        if (item.durationMs != null) {
+          if (!Number.isSafeInteger(item.durationMs) || item.durationMs < 0) throw new Error('effect duration must be a non-negative integer');
+          effect.durationMs = item.durationMs;
+        }
+        if (item.targetId != null) effect.targetId = text(item.targetId, 'effect target ID');
+        return effect;
+      });
+    }
+    if (raw.dialogue != null) {
+      if (!Array.isArray(raw.dialogue)) throw new Error('presentation dialogue must be an array');
+      result.dialogue = raw.dialogue.map((item, index) => {
+        object(item, 'presentation dialogue item ' + index);
+        const line = {
+          speakerId: text(item.speakerId, 'dialogue speaker ID'),
+          text: text(item.text, 'dialogue text')
+        };
+        if (item.language != null) line.language = text(item.language, 'dialogue language');
+        if (item.subtitle != null) line.subtitle = text(item.subtitle, 'dialogue subtitle');
+        return line;
+      });
+    }
     return result;
   }
 

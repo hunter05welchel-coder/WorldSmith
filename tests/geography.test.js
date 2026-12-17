@@ -126,6 +126,15 @@ for (const [name, expected] of Object.entries(expectedRealm)) {
 }
 const realmCounts = {};
 for (const value of realmPixels) realmCounts[value] = (realmCounts[value] || 0) + 1;
+const politicalLandCoverage = { landPixels: 0, assignedLandPixels: 0, unassignedLandPixels: 0, classLandPixels: {} };
+for (let y = 0; y < realmSize; y++) for (let x = 0; x < realmSize; x++) {
+  const value = realmPixels[y * realmSize + x];
+  if (heightAt((x + 0.5) / realmSize, (y + 0.5) / realmSize) <= 0) continue;
+  politicalLandCoverage.landPixels++;
+  politicalLandCoverage.classLandPixels[value] = (politicalLandCoverage.classLandPixels[value] || 0) + 1;
+  if (value === 255) politicalLandCoverage.unassignedLandPixels++;
+  else politicalLandCoverage.assignedLandPixels++;
+}
 function nearestRealmClass(pin, value) {
   const x = Math.floor(pin.xPercent / 100 * realmSize), y = Math.floor(pin.yPercent / 100 * realmSize);
   let best = { distance: Infinity, x: null, y: null };
@@ -141,7 +150,7 @@ const gapDiagnostics = rasterAnchorResults.filter(item => item.actual === 255).m
   expectedClass: item.expected,
   nearestExpectedClass: nearestRealmClass(item.pin, item.expected)
 }));
-console.log('Political raster anchor audit: ' + JSON.stringify({ anchors: rasterAnchorResults, classPixelCounts: realmCounts, gaps: gapDiagnostics }));
+console.log('Political raster anchor audit: ' + JSON.stringify({ anchors: rasterAnchorResults, classPixelCounts: realmCounts, politicalLandCoverage, gaps: gapDiagnostics }));
 const alignedAnchors = rasterAnchorResults.filter(item => item.actual === item.expected);
 const unassignedAnchors = rasterAnchorResults.filter(item => item.actual === 255);
 ok(alignedAnchors.length === 6, 'six canon region anchors currently align with their authored political raster classes');

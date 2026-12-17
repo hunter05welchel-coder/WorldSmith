@@ -354,3 +354,13 @@ The bridge exposes explicit publish/after-commit and guarded advance methods. It
 A dedicated regression suite covers Stillness rejection, active publication, duplicate suppression, detached state, map-inactive advancement rejection, exact clock delivery, stale-frame rejection, world identity locking, and disposal. The module is loaded after the runtime in the app entry point, but no runtime instance or bridge instance is created by the app. Therefore this change does not start the world or alter the activation gate.
 
 **Validation boundary:** GitHub Actions validation run #457 passed on commit `792de43214be8b178b9ff9b759b1c46644366de1`, including the new bridge regression suite and full project validation. Web-app build run #135 also passed. Android APK build run #395 completed source compilation and logic tests and was still in the signing/build stage at the time of this record. Passing tests establish bridge contract behavior, not end-to-end living simulation. Lifecycle wiring, save/restore UI, time-lapse orchestration, visual event playback, authored spatial geometry, and the multi-perspective visual/device audit remain separate work. Activation remains closed.
+
+## Review 18 — Game-style free-look camera
+
+- Reworked the mounted map camera's drag rotation so looking around rotates in place instead of orbiting around a distant fixed target. The previous OrbitControls pivot made the view feel like a spectator camera aimed ahead of the user.
+- Preserved damped rotation, existing touch and mouse bindings, panning, zoom, compass orientation, and scripted fly-to transitions.
+- Rotation is distinguished from pan and dolly by comparing camera/target movement and camera distance around the controls update. The camera position remains fixed during a pure look rotation; panning still translates the view and zoom still changes distance.
+- Removed the automatic vertical pull that continually dragged the look target toward terrain. Camera pitch now remains where the user points it; the camera itself is still constrained above terrain.
+- WASD movement remains ground-relative, while the view direction is independently controlled. No player avatar or first-person character controller is implied by this map-camera change.
+- This is a camera-control behavior change, not a full visual audit. Device testing and touch-feel tuning are still required; no claim of device-level validation is made here.
+- Activation gate remains closed.

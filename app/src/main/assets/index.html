@@ -234,7 +234,7 @@ function ensureLifecycleController() {
       saveStore: WORLD_SAVE_STORE,
       expectedWorldId: 'marrow',
       expectedCanonRevision: S.stillnessSnapshot.canonRevision,
-      isMapActive: () => /^\/map(?:\/|$)/.test(NAV.cur),
+      isMapActive: () => isMapRoute(NAV.cur) && !!MAP && !document.hidden,
       monotonicNow: () => performance.now()
     });
     S.lifecycleRevision = S.stillnessSnapshot.canonRevision;

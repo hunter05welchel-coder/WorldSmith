@@ -26,7 +26,10 @@ ok(mapSource.includes('webglcontextlost') && mapSource.includes('webglcontextres
 ok(mapSource.includes("resume() { if (api) api.resume(); else queued.push(() => api.resume()); }"), 'loading map handles preserve pause/resume requests until the renderer is ready');
 ok(mapSource.includes("if (spanTimer) clearTimeout(spanTimer)"), 'unmount cancels delayed map asset loading');
 ok(mapSource.includes("typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null"), 'editable renderer source has a resize fallback for older browsers');
-ok(mapSource.includes('dist < S * 0.24') && mapSource.includes('function requestHD()'), 'editable renderer source requests high-detail terrain only near the surface');
+ok(mapSource.includes('dist < S * 0.24') && mapSource.includes('function requestHD()') && mapSource.includes('land.requestMaterials()'), 'editable renderer source requests high-detail terrain and material textures only near the surface');
+ok(mapSource.includes('hdRetryAt = Date.now() + 5000') && mapSource.includes('Date.now() < hdRetryAt'), 'editable renderer source backs off failed high-detail loads');
+ok(landSource.includes('if (!lowPower) requestMaterials();') && landSource.includes('requestMaterials, get data'), 'editable land source defers material decoding on low-power devices');
+ok(landSource.includes('URL.revokeObjectURL(url)') && landSource.includes('if (!isAlive()) { t.dispose(); return; }'), 'editable land source releases temporary image URLs and late GPU textures');
 ok(!mapSource.includes('\n  loadHD();\n'), 'editable renderer source does not eagerly request high-detail terrain at startup');
 ok(mapSource.includes("script.onerror = () => { hdRequested = false; }") && mapSource.includes('catch(() => { hdRequested = false; })'), 'editable renderer source permits high-detail loading retries');
 ok(landSource.includes('texture2D(uNoise, uv*37.0).rg - 0.5') && !landSource.includes('texture2D(uNoise, uv*37.0 + 0.5).g'), 'editable land shader uses one noise texture sample for border wobble');
@@ -42,7 +45,7 @@ ok(bundle.includes('resume(){r&&r.resume()}'), 'the public map handle can resume
 ok(bundle.includes('visibilityObserver.disconnect()') && bundle.includes('removeEventListener("visibilitychange",onVisibility)'), 'visibility hooks are cleaned up on unmount');
 ok(bundle.includes('webglcontextlost') && bundle.includes('webglcontextrestored') && bundle.includes('onContextLost'), 'WebGL context loss is handled and rendering can recover');
 ok(bundle.includes('texture2D(uNoise, uv*37.0).rg - 0.5'), 'political border wobble uses one noise texture sample rather than two');
-ok(bundle.includes('let hdRequested=false;function requestHd()') && bundle.includes('dt<At*.24&&requestHd()'), 'high-detail terrain is requested only near the surface');
+ok(bundle.includes('let hdRequested=false,hdRetryAt=0;function requestHd()') && bundle.includes('dt<At*.24&&(requestHd(),requestMaterials())'), 'high-detail terrain and material textures are requested only near the surface');
 ok(bundle.includes('materialsRequested=false') && bundle.includes('!lowPower&&requestMaterials()') && bundle.includes('dt<At*.24&&(requestHd(),requestMaterials())'), 'low-power devices defer material texture decoding until close zoom');
 ok(bundle.includes('URL.revokeObjectURL(url)') && bundle.includes('if(!alive()){d.dispose();return}') && bundle.includes('eS(o,()=>!Fe)'), 'material image URLs and late textures are released safely on map teardown');
 ok(!bundle.includes('}}Ct();let wt=If.find'), 'high-detail terrain is not eagerly fetched at map startup');

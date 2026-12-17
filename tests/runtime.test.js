@@ -141,7 +141,7 @@ assert.throws(() => restored.skipTo(99, () => ({ updates: [], events: [] })), /b
 restored.enterMarrow(150000);
 assert.throws(() => restored.skipTo(110, () => ({ updates: [], events: [] })), /suspended/); checks++;
 restored.schedule({ id: 'skip-failure', type: 'failing-process', dueAtMs: 110 });
-restored.leaveMarrow(200000);
+restored.leaveMarrow(150000);
 const beforeFailedSkip = restored.diagnostics();
 assert.throws(() => restored.skipTo(200, (job, context) => { context.random(); throw new Error('skip resolver failure'); }), /skip resolver failure/); checks++;
 const afterFailedSkip = restored.diagnostics();

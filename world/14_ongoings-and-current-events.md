@@ -133,6 +133,8 @@ Stillglass prices have tripled. The Deep Clans' control of the Deep Roads and th
 
 The stolen Thace Engine drawings have reached the Glassworks. Copying the design does not provide the original maker's tacit knowledge, nor does it explain the unexplained surplus in Thace's best stillglass. Thace's expedition to the Warm Barrens is planned for Thaw, 1313 AV. It has not departed. Grey Plover's family is being considered for guiding work, but the Hot Wells remain dangerous and the Hollowborn's knowledge of the Seams is not a guarantee of safety.
 
+Kretmouth's harbor and Cave Gate are operating under tighter inspection than Cinderhaven. Iven Dorr sees more loads held for checking, but he cannot tell whether the delays are routine security or a response to the reserve problem Ama is hiding. Kara Dorr's pens remain active, and the ashhounds are still being maintained as working animals rather than treated as expendable equipment. Rovan's household feels the strain in lost time and repair costs, not in knowledge of the vaults. Ama alone knows the actual remaining yoke stock; the town's workers are not being given that count.
+
 ### Lastlight and the crowded edge of the Sink
 
 The relic rush has changed Lastlight's ordinary economy. Lodging, food, rope, lamps, guides, digging tools, cart hire, salvage rights, and medical care are all in greater demand. A digger's wages may be paid in advance and then swallowed by a failed descent. Broker Row earns money from every crew that enters, but the deaths of board members who touched leavings have made the board's own position less secure.

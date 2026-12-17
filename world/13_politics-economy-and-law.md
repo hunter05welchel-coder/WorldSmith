@@ -230,6 +230,14 @@ Nine Carts [[04 > Nine Carts]] has no permanent land claim and no fixed market. 
 
 The camp's refusal to sell certain crossings is not a claim that those routes are magical or perfectly safe. They are conditional knowledge: a route may be passable in one season and unsafe after a collapse or a change in heat. Neris Vale's record preserves who has travelled a line and under what conditions, not a promise that it will remain open.
 
+### Kretmouth and the guarded yoke chain
+
+Kretmouth's economy depends on the movement of goods through a narrow sequence of places: the harbor, the lower work yards, the guarded switchback, and the Cave Gate. Sulfur work and other local production keep labor employed, while the yoke trade gives the Gate-keepers unusual leverage over the Ash Concord's crowns and its rivals. These are not interchangeable sources of wealth. A harbor can be busy while the upper gate is closed; a shipment can be tallied at the quay without being admitted to the vaults.
+
+The stricter inspections have a cost below the gate as well as above it. Cargo waits, crews lose time, and harbor clerks must explain why a sealed load has not moved. Iven Dorr can record when a manifest enters and leaves the harbor system, but his records cannot reveal how much yoke remains in the caves. The distinction protects the Gate-keepers' secrecy and leaves ordinary workers to absorb delays they cannot explain.
+
+The sulfur works have their own limits. Heat and fumes make maintenance and ventilation part of production rather than optional upkeep. Rovan Dorr's repair work is small compared with the Gate-keepers' authority, but a blocked vent in a house or workroom still has immediate consequences for the people who use it. Kretmouth's wealth rests on many such tasks, most of them performed far below the rooms where the Concord makes its decisions.
+
 ### Frosthold and the winter store exchange
 
 Frosthold's stores are not one undivided pile. Household stores, clan stores, and the portions held for winter guest-right carry different obligations. Halla Varn's smokehouse tally keeps those categories visible, but a ledger cannot create food that was never caught or traded. When Hild Seventusk asks the Moot to exchange whale oil for grain, the question reaches repairers, smokehouse workers, and guest-house keepers before it reaches the chiefs' speeches.

@@ -135,7 +135,7 @@
 - **Look:** Black stone crusted yellow with sulfur, steam drifting from cracks, and the barking of ashhounds. Guards on every turn of the road.
 - **Population / who lives here:** About 6,000 Ashkin miners and guards
 - **Ruler / owner / faction in control:** The Ash Concord [[07 > The Ash Concord]], through the Gate-keepers, a guild sworn to guard the caves
-- **Important people here:** The Gate-keepers, led by Ama the Quiet Hand [[08 > Ama the Quiet Hand]]
+- **Important people here:** The Gate-keepers, led by Ama the Quiet Hand [[08 > Ama the Quiet Hand]], Kara Dorr, Iven Dorr, and Rovan Dorr [[08 > Kara Dorr]] [[08 > Iven Dorr]] [[08 > Rovan Dorr]]
 - **History:** Grew up around the cave mouth centuries ago. The yoke trade made it rich.
 - **Secrets / hidden things:** The vaults hold far less yoke than the Concord tells the crowns — maybe a season's worth — and the next bloom isn't until 1351 AV.
 - **Current state:** Guarded more tightly than Cinderhaven. Varrow's spies have been caught here twice this year.
@@ -403,6 +403,14 @@ The Burning Yard and the Coldhouse give the town an unusual relationship with de
 The Ironguard's river line is meant to stop infected traffic reaching Greyhallow, but a line of soldiers cannot feed every person it turns back. Refugees need dry shelter, clean water, and a way to earn food. Some unload at night downstream and pay intermediaries to look away. Others remain in the camps, where hunger and fear make them easy targets for anyone selling false cures or passage.
 
 Edric Pike's authority is consequently practical rather than grand. He must keep the gates functioning, negotiate with the soldiers, manage the town's stores, and prevent the refugee camps from becoming a second town beyond his control. Every decision has a visible cost: a closed dock means lost wages; an open dock may mean infection upriver.
+
+### Kretmouth: work beneath the guarded mouth
+
+Kretmouth is arranged vertically, and the climb is part of every ordinary job. Harbor workers unload at the foot of the slope; sulfur crews work lower down; the ashhound pens sit beneath the Cave Gate; and the Gate-keepers control access to the caves and yoke vaults above. A delay at the top can leave a load waiting below, where it occupies space needed by the next ship. A missed shift in the sulfur works can delay repairs that keep the upper road usable.
+
+The town's public wealth is visible in black-stone houses, guarded roads, and the traffic moving through its harbor. The most valuable thing in Kretmouth is also the least accessible: the yoke vaults. Most residents know that the Gate-keepers control the caves. They do not know the true reserve, and the guild does not share its private counts with the workforce. Harbor tallies record the loads that pass through the port, not the stock held behind the Cave Gate.
+
+Kara Dorr's work in the ashhound pens is a separate craft from the yoke trade. The animals are clever, social pack hunters; they tolerate the volcanic slopes and sulfur fumes but dislike cold water. A handler who ignores their condition can injure a hound and endanger everyone on the lead. Kara's brother Iven sees the harbor manifests, while their father Rovan remembers the sulfur works before the gate tightened its controls. Their knowledge overlaps at the foot of the same slope, but none of them sees the whole supply chain.
 
 ### Frosthold: a hearth is a legal promise
 

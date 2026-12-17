@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | 04, 08, 13, 14, 15 | Expanded Kretmouth's ordinary life with the Dorr household: Kara tends the ashhound pens, Iven records harbor cargo, and Rovan repairs household vents after sulfur-works labor. Their knowledge is deliberately local and does not expose Ama's hidden yoke reserve. Added Kretmouth's vertical supply chain and the everyday cost of tighter gate inspections. |
+
 | 2026-12-16 | 04, 08, 13, 14, 15 | Added the Varn household of Frosthold: Halla, Eirik, Suni, and Orsa. Their work, family bonds, knowledge boundaries, and disagreement over whale-oil trade connect guest-right stores and ordinary winter labor to the existing dispute between Asta, Hild, and Orm. No outcome to the Moot's decision was predetermined. |
 
 | 2026-12-16 | app, simulation, tests, 15 | Added the unified runtime coordinator. It owns lifecycle, clock, scheduler, staged event transactions, entity registry, Observer, mind context, decision validation, snapshot persistence, and the shared presentation read model. Activation requires evidence for every simulation and visual subsystem plus explicit approval; the app loads the module but does not instantiate or activate it. |

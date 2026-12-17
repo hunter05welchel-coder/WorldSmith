@@ -861,6 +861,46 @@
 - **Knows:** The stories her mother taught her, the names attached to old tally pieces, and how the shared stores have changed over her lifetime. She distinguishes what she witnessed from what she inherited as a story.
 - **Speaks:** Pale-speech; understands common Varric but rarely uses it.
 
+
+### Kara Dorr `[CANON]`
+- **Who they are:** An Ashkin woman, 36, who handles the tamed ashhounds kept in the pens below Kretmouth's Cave Gate. She is responsible for their feeding, harness fit, and safe handling; she does not train the Concord's yoked war mounts.
+- **Where:** The ashhound pens on Kretmouth's upper slope [[04 > Kretmouth]].
+- **Notable trait:** Can tell which hound has been near cold water by the way it holds its weight and refuses the next command.
+- **Drives:** Keep the penned animals healthy; prevent handlers from treating a clever animal as a machine; protect her younger brother from being drawn into the Gate-keepers' secrets; earn enough to repair the family roof before the Long Burn.
+- **Temper:** Bold 7 · Ambitious 3 · Honest 8 · Kind 7 · Devout 4 · Loyal 8 · Rash 3
+- **Bonds:** Iven Dorr: devoted (+3) · Rovan Dorr: close (+2) · Ama the Quiet Hand: friendly (+1), who respects her handling but keeps the pens under strict gate discipline.
+- **Magic:** None.
+- **Health:** Strong; old heat blisters across both forearms and a scarred shoulder from a frightened hound.
+- **Means:** A handler's wage, a set of leather leads, a feed chest, and the trust of the pen crews.
+- **Knows:** The temperaments and health of the animals in her care, which pens need repairs, and which handlers cut corners. She knows nothing of the yoke reserve or the Gate-keepers' private counts.
+- **Speaks:** Ashtongue; some Varric from harbor workers.
+
+### Iven Dorr `[CANON]`
+- **Who they are:** An Ashkin man, 22, who copies cargo tallies and checks harbor seals before loads begin the climb toward Kretmouth's upper gate. Kara's younger brother.
+- **Where:** The small harbor at the foot of Kretmouth's slope [[04 > Kretmouth]].
+- **Notable trait:** Rewrites any figure he cannot reconcile instead of adjusting it to make a supervisor happy.
+- **Drives:** Become a trusted harbor tally clerk; prove that a guild-born worker can rise by accurate work; earn enough to relieve his father's household; learn enough Varric to handle foreign captains without an interpreter.
+- **Temper:** Bold 4 · Ambitious 7 · Honest 9 · Kind 5 · Devout 3 · Loyal 7 · Rash 2
+- **Bonds:** Kara Dorr: devoted (+3) · Rovan Dorr: close (+2) · Ama the Quiet Hand: wary (−1), whose gate restrictions make his work slower but whose orders he does not question.
+- **Magic:** None.
+- **Health:** Healthy; a recurring cough from years of harbor ash and sulfur dust, not diagnosed as a supernatural illness.
+- **Means:** A clerk's wage, a stamped tally board, ink, and a rented room in his father's house.
+- **Knows:** Cargo descriptions, seal marks, harbor arrivals, and which loads have been delayed for inspection. He can compare manifests; he cannot see inside the yoke vaults or know their true reserves.
+- **Speaks:** Ashtongue; working Varric.
+
+### Rovan Dorr `[CANON]`
+- **Who they are:** An Ashkin man, 61, a former sulfur-works laborer who now repairs household vent grilles and stone flues when his hands allow. Father to Kara and Iven.
+- **Where:** A black-stone house on Kretmouth's lower east slope [[04 > Kretmouth]].
+- **Notable trait:** Can identify a blocked household vent by the sound a forge makes when the draft is wrong.
+- **Drives:** Keep his children independent; keep their house warm without wasting fuel; pass on the practical knowledge he gained in the sulfur works; avoid becoming a burden to either child.
+- **Temper:** Bold 3 · Ambitious 1 · Honest 8 · Kind 7 · Devout 5 · Loyal 9 · Rash 1
+- **Bonds:** Kara Dorr: close (+2) · Iven Dorr: close (+2) · Ama the Quiet Hand: wary (−1), because he distrusts how much of the town's life is now controlled by the gate.
+- **Magic:** None.
+- **Health:** Scarred lungs and reduced stamina after decades around sulfur works; he avoids the lower east slope on still-air days.
+- **Means:** A small repair bench, vent tools, a few saved crowns, and the work his children bring him.
+- **Knows:** The ordinary hazards of sulfur work, the difference between a maintained vent and a blocked one, and how quickly a household can lose heat when a fitting fails. He does not know the private yoke count.
+- **Speaks:** Ashtongue; understands harbor Varric but rarely speaks it.
+
 ## Interlocking Lives at the Stillness
 
 _These are the pressures already in motion at 9 Longdark, 1312 AV. They describe relationships, intentions, dependencies, and private knowledge at the frozen present; they do not advance the calendar or decide the outcome of any active situation._

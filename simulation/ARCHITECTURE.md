@@ -127,6 +127,10 @@ Keep the engine modular. A first implementation can live inside the existing app
 
 No module should keep a competing editable copy of another module's authoritative data. Use stable IDs and explicit interfaces.
 
+### Map rendering and device adaptation
+
+The map renderer uses a device-aware graphics profile. Low-power devices disable multisample antialiasing, use a default GPU power preference, and cap initial device pixel ratio at 1.0; other devices retain antialiasing and cap at 1.35. Existing adaptive resolution can lower toward 0.75 under sustained frame-time pressure. Rendering suspends when the page is hidden or the map is outside the viewport, resumes only when both are visible, and cleans up observers/listeners on unmount. WebGL context loss is prevented from silently leaving an active render loop; the renderer resumes on restoration. High-detail terrain is requested only when the camera approaches the surface, not during initial map load. This improves startup and lower-tier GPU cost without changing canonical geometry. A WebGL2/DecompressionStream fallback and measured older-device profiling are still required before universal compatibility can be claimed.
+
 ### Canonical geography and political map
 
 The full geographic contract is in `simulation/GEOGRAPHIC-REALIZATION.md`. The governing rule is that all map levels are projections of one metric spatial state, not independent illustrations.

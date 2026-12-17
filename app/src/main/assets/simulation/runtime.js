@@ -537,7 +537,9 @@
         return Minds.buildContext(bible, situation);
       },
       validateDecision(entityId, situation, proposal) {
-        return Decisions.validateProposal(this.mindContext(entityId, situation), proposal);
+        const result = Decisions.validateProposal(this.mindContext(entityId, situation), proposal);
+        if (result.ok) result.proposal.entityId = id(entityId, 'entity id');
+        return result;
       },
       inspect(entityId) {
         return Observer.inspect(registry, journal, entityId);

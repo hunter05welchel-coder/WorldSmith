@@ -262,7 +262,8 @@
       if (bible.revision === delivery.priorRevision) {
         nextBible = wipeBible(bible, event.id, event.worldTimeMs, delivery.messageId, delivery.nextRevision);
       } else {
-        if (bible.revision < delivery.nextRevision || !hasWipeMarkers(bible)) {
+        if (bible.revision !== delivery.nextRevision || !hasWipeMarkers(bible) ||
+            bible.memories.length || bible.knowledge.length || bible.relationships.length || bible.activeIntentions.length) {
           throw new Error('incomplete first-waking state cannot be safely resumed without risking a repeated memory wipe: ' + entityId);
         }
         const next = clone(bible);

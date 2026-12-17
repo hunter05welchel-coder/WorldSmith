@@ -293,8 +293,10 @@
       if (matching.length > 1) throw new Error('first-waking message was duplicated for recipient: ' + entityId);
       if (matching.length === 1) {
         const memory = matching[0];
-        if (memory.source !== 'communication' || memory.visibility !== 'recipient-only' ||
-            memory.messageVersion !== VERSION || memory.experienceType !== 'higher-power-communication') {
+        if (bible.revision < delivery.nextRevision || memory.source !== 'communication' ||
+            memory.visibility !== 'recipient-only' || memory.messageVersion !== VERSION ||
+            memory.experienceType !== 'higher-power-communication' ||
+            memory.worldTimeMs !== event.worldTimeMs || memory.content !== messageFor(bible).content) {
           throw new Error('first-waking recipient memory does not match its private delivery manifest: ' + entityId);
         }
         return;

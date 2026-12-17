@@ -86,7 +86,7 @@ assert.throws(() => runtime.save(), /source canon, not a live-world save/); chec
 ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.identity.name === target.name, 'mind context is built through the allowlisted mind module');
 const denied = runtime.validateDecision(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }, { intention: 'leave', action: { id: 'invented' } });
 ok(!denied.ok, 'AI decision proposals are rejected unless the action is eligible');
-assert.throws(() => runtime.markReady('mapProjection', 'ok'), /meaningful evidence/); checks++;
+assert.throws(() => runtime.markReady('mapProjection', 'ok'), /failed verification/); checks++;
 assert.throws(() => runtime.markReady('worldRules', 'verified-test-evidence:worldRules'), /failed verification/); checks++;
 Runtime.REQUIRED_READINESS.forEach(component => runtime.markReady(component, Readiness.createTestEvidence(component)));
 ok(runtime.readiness().ready, 'activation requires evidence for every simulation and visual subsystem');

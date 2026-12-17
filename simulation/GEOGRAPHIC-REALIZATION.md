@@ -326,3 +326,19 @@ The event journal now maintains an internal event-ID Set and exposes `has(eventI
 Regression tests compare batched spatial application against sequential application byte-for-byte, verify historical update/removal intervals, verify failed batches leave their input unchanged, and verify indexed journal membership. Validation workflow run #448 passed, including map build, JavaScript syntax checks, and the complete world/simulation test suite.
 
 This is an implementation-level efficiency improvement; no runtime benchmark or device-level performance certification is claimed. Activation remains closed.
+
+## Review 16 — mutable spatial geometry renderer
+
+The mounted 3D map now accepts versioned spatial-state replacements through its setSpatialState(state) API. The initial state is rendered at mount; later calls update the same scene without remounting the globe or rebuilding canon-authored pins.
+
+The renderer validates the spatial envelope against the shared spatial-state validator when available and rejects updates for a different world or canon revision. It filters features by their valid-time interval at the supplied world timestamp. Stable feature IDs are used to retain unchanged render objects, replace changed geometry, and dispose removed or superseded geometry. Canon point anchors remain represented by the existing canon pin layer and are not duplicated.
+
+Current geometry presentation:
+- Points render as small terrain-positioned markers.
+- LineStrings render as terrain-following line geometry, sampled along longer segments at a bounded interval.
+- Polygon rings render as terrain-following outlines. Polygon fills are deliberately not generated yet; fill triangulation, holes, and surface conformity need a separately validated implementation before they can represent political or physical areas.
+- Layer-specific restrained colors distinguish physical features, settlements, infrastructure, sovereignty, de facto control, claims, disputes, historical borders, and underground jurisdiction.
+
+The renderer does not infer geometry, add labels, convert claims into control, or generate borders. It only displays supplied versioned features. Its stats now report the number of active spatial render objects.
+
+**Integration boundary:** The app still does not instantiate the living runtime or automatically forward each runtime presentation frame to setSpatialState. The new API establishes the rendering side of that bridge; a lifecycle-safe runtime-to-map presentation adapter remains the next task. No map activation or simulation activation occurs. No device-level performance benchmark or full visual audit is claimed.

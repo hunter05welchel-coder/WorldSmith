@@ -247,7 +247,7 @@
     });
     const publicConditions = redactSelfReferences(clone(object(situation.immediateConditions || {}, 'immediate conditions')), bible.entityId);
 
-    const visibleIdentity = safeContext(bible.identity);
+    const visibleIdentity = safeContext(redactSelfReferences(bible.identity, bible.entityId));
     if (bible.identity.selfNameKnown === false) {
       delete visibleIdentity.name;
       delete visibleIdentity.selfNameKnown;
@@ -258,20 +258,20 @@
         id: 'self',
         cognitionMode: bible.cognitionMode,
         identity: visibleIdentity,
-        nature: safeContext(bible.nature),
-        perception: safeContext(bible.perception),
-        personality: safeContext(bible.personality),
-        drives: safeContext(bible.drives),
-        capabilities: safeContext(bible.capabilities),
-        voice: safeContext(bible.voice),
-        relationships: safeContext(bible.relationships),
-        memories: safeContext(bible.memories).map(memory => {
+        nature: safeContext(redactSelfReferences(bible.nature, bible.entityId)),
+        perception: safeContext(redactSelfReferences(bible.perception, bible.entityId)),
+        personality: safeContext(redactSelfReferences(bible.personality, bible.entityId)),
+        drives: safeContext(redactSelfReferences(bible.drives, bible.entityId)),
+        capabilities: safeContext(redactSelfReferences(bible.capabilities, bible.entityId)),
+        voice: safeContext(redactSelfReferences(bible.voice, bible.entityId)),
+        relationships: safeContext(redactSelfReferences(bible.relationships, bible.entityId)),
+        memories: safeContext(redactSelfReferences(bible.memories, bible.entityId)).map(memory => {
           if (memory.source === 'observer-intervention') memory.source = 'direct-experience';
           return memory;
         }),
-        knowledge: safeContext(bible.knowledge),
-        activeIntentions: safeContext(bible.activeIntentions),
-        conditions: safeContext(bible.conditions)
+        knowledge: safeContext(redactSelfReferences(bible.knowledge, bible.entityId)),
+        activeIntentions: safeContext(redactSelfReferences(bible.activeIntentions, bible.entityId)),
+        conditions: safeContext(redactSelfReferences(bible.conditions, bible.entityId))
       },
       situation: {
         worldTimeMs: Number.isSafeInteger(situation.worldTimeMs) && situation.worldTimeMs >= 0 ? situation.worldTimeMs : null,

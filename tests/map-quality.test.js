@@ -9,10 +9,22 @@ function ok(value, message) {
 }
 const root = path.join(__dirname, '..');
 const bundle = fs.readFileSync(path.join(root, 'app/src/main/assets/map.bundle.js'), 'utf8');
+const mapSource = fs.readFileSync(path.join(root, 'app/src/map/map.js'), 'utf8');
+const landSource = fs.readFileSync(path.join(root, 'app/src/map/land.js'), 'utf8');
 const terrainSource = fs.readFileSync(path.join(root, 'app/src/main/assets/map/terrain.js'), 'utf8');
 const terrainContext = { window: {} };
 vm.runInNewContext(terrainSource, terrainContext);
 const terrain = terrainContext.window.MARROW_TERRAIN;
+
+ok(mapSource.includes('const lowPower =') && mapSource.includes('const maxDpr = lowPower ? 1 : 1.35'), 'editable renderer source retains the device-aware pixel-ratio profile');
+ok(mapSource.includes('antialias: !lowPower') && mapSource.includes("powerPreference: lowPower ? 'default' : 'high-performance'"), 'editable renderer source avoids forcing expensive GPU settings on constrained devices');
+ok(mapSource.includes("document.addEventListener('visibilitychange', onVisibility)") && mapSource.includes('pageVisible = !document.hidden'), 'editable renderer source suspends hidden-tab rendering');
+ok(mapSource.includes('new IntersectionObserver(') && mapSource.includes('visibilityObserver.observe(root)'), 'editable renderer source suspends offscreen rendering');
+ok(mapSource.includes('webglcontextlost') && mapSource.includes('webglcontextrestored'), 'editable renderer source handles WebGL context recovery');
+ok(mapSource.includes('dist < S * 0.24') && mapSource.includes('function requestHD()'), 'editable renderer source requests high-detail terrain only near the surface');
+ok(!/\\bloadHD\\(\\);/.test(mapSource), 'editable renderer source does not eagerly request high-detail terrain at startup');
+ok(mapSource.includes("script.onerror = () => { hdRequested = false; }") && mapSource.includes('catch(() => { hdRequested = false; })'), 'editable renderer source permits high-detail loading retries');
+ok(landSource.includes('texture2D(uNoise, uv*37.0).rg - 0.5') && !landSource.includes('texture2D(uNoise, uv*37.0 + 0.5).g'), 'editable land shader uses one noise texture sample for border wobble');
 
 ok(bundle.includes('lowPower=') && bundle.includes('maxDpr=lowPower?1:1.35'), 'renderer selects a bounded device-aware pixel-ratio profile');
 ok(bundle.includes('antialias:!lowPower'), 'multisample antialiasing is disabled on the low-power profile');

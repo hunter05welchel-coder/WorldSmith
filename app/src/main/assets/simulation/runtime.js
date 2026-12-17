@@ -269,9 +269,9 @@
 
         const startTimeMs = clock.elapsedMs();
         const targetWorldTimeMs = pendingSkip.targetWorldTimeMs;
-        const batchTargetWorldTimeMs = arguments.length > 2 && arguments[2] != null
-          ? Math.min(targetWorldTimeMs, integer(arguments[2], 'skip batch target'))
-          : targetWorldTimeMs;
+        const batchTargetWorldTimeMs = throughWorldTimeMs == null
+          ? targetWorldTimeMs
+          : Math.min(targetWorldTimeMs, integer(throughWorldTimeMs, 'skip batch target'));
         if (batchTargetWorldTimeMs < startTimeMs) throw new Error('skip batch target cannot move world time backwards');
         const staged = stagedRegistry();
         const stagedJournal = makeJournal(worldId, journal.list());
@@ -282,7 +282,7 @@
         let lastProcessTimeMs = startTimeMs;
 
         while (processed.length < max) {
-          const next = stagedScheduler.pending().find(job => job.dueAtMs <= targetWorldTimeMs);
+          const next = stagedScheduler.pending().find(job => job.dueAtMs <= batchTargetWorldTimeMs);
           if (!next) break;
           const due = stagedScheduler.takeDue(next.dueAtMs, 1);
           if (!due.length) break;

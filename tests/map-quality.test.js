@@ -30,7 +30,8 @@ ok(mapSource.includes('dist < S * 0.24') && mapSource.includes('function request
 ok(mapSource.includes('hdRetryAt = Date.now() + 5000') && mapSource.includes('Date.now() < hdRetryAt'), 'editable renderer source backs off failed high-detail loads');
 ok(landSource.includes('if (!lowPower) requestMaterials();') && landSource.includes('requestMaterials, get data'), 'editable land source defers material decoding on low-power devices');
 ok(landSource.includes('URL.revokeObjectURL(url)') && landSource.includes('if (!isAlive()) { t.dispose(); return; }'), 'editable land source releases temporary image URLs and late GPU textures');
-ok(!mapSource.includes('\n  loadHD();\n'), 'editable renderer source does not eagerly request high-detail terrain at startup');
+const loadHDCalls = (mapSource.match(/loadHD\\(\\);/g) || []).length;
+ok(loadHDCalls === 1 && /function requestHD\\(\\)\\s*\\{[\\s\\S]*?loadHD\\(\\);/.test(mapSource), 'high-detail terrain is invoked only through the near-surface request gate');
 ok(mapSource.includes('hdRetryAt = Date.now() + 5000') && mapSource.includes('Date.now() < hdRetryAt'), 'editable renderer source backs off failed high-detail loading');
 ok(mapSource.includes('makeLand(renderer, L, T, U, lowPower)') && mapSource.includes('land.requestMaterials()'), 'the land renderer receives the device profile and requests close-up materials lazily');
 ok(landSource.includes('texture2D(uNoise, uv*37.0).rg - 0.5') && !landSource.includes('texture2D(uNoise, uv*37.0 + 0.5).g'), 'editable land shader uses one noise texture sample for border wobble');

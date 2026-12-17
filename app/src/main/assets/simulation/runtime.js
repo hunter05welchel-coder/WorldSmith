@@ -404,7 +404,7 @@
       const stagedMinds = new Map(Array.from(minds.entries()).map(([key, value]) => [key, clone(value)]));
       prepared.transitions.forEach(transition => {
         const current = stagedMinds.get(transition.entityId);
-        if (!current || current.revision !== transition.priorRevision) throw new Error('awakening mind revision changed during preparation or recovery');
+        if ((!current && !transition.reconstructed) || (current && current.revision !== transition.priorRevision)) throw new Error('awakening mind revision changed during preparation or recovery');
         transition.nextBible.memories.forEach(memory => {
           if (!stagedJournal.has(memory.eventId)) throw new Error('awakening memory does not reference its committed opening event');
         });

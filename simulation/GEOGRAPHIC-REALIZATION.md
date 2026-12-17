@@ -293,3 +293,12 @@ Do not add a second geography source or generate geometry from prose. The next i
 ### Validation status
 
 The latest repository validation run at this review point is GitHub Actions run **#422**, commit `db26f6f8ef000ae2cebac7edb3f898d56e2df590`. Its map-source build, JavaScript syntax checks, world tests, and simulation tests all completed successfully. This confirms the checked-in source/build/test pipeline, not visual camera correctness, runtime-to-renderer integration, or representative-device performance. Those remain open gates.
+
+
+### Review 13 — first spatial-state integration
+
+A versioned spatial-state module now exists at `app/src/main/assets/simulation/spatial-state.js` and is loaded by the app. The canon geography atlas seeds it with fixed-place point anchors only, converting authored normalized map pins into the 1,000 km terrain-frame coordinate system. The 3D map receives this state and uses those stable-ID anchors to place the matching canon settlement markers. The map validates the frame contract before rendering.
+
+The state schema records world/canon revision, coordinate frame, world time, event cursor, geometry type, layer, valid-time interval, provenance references, confidence, and status. It distinguishes sovereignty, de facto control, claims, disputes, historical borders, and underground jurisdiction as separate layers, but does not manufacture polygons for them. Committed spatial mutations are sequence-checked and cannot create, overwrite, or remove canon-owned geometry. Updates and removals close validity intervals instead of erasing prior geometry, preserving historical queries. Point, line, and explicitly closed polygon geometry are currently supported; volume geometry is deliberately rejected until a real 3D surface schema is defined.
+
+Tests are included in `npm test` and CI syntax validation. This is the first live app connection for canon place anchors, not yet a dynamic-world renderer: simulation runtime events are not currently wired to spatial-state reducers, mutable features are not yet persisted in the world save, and construction/destruction/settlement evolution is not yet animated or rendered. The activation gate remains closed.

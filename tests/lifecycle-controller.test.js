@@ -77,6 +77,16 @@ const wrongWorld = Runtime.loadRuntime(store, {
   requirePaused: true
 });
 assert.strictEqual(wrongWorld.ok, false, 'restore rejects a world identity mismatch');
+const corruptFiles = { 'corrupt-save-a.json': '{not-json' };
+const corruptStore = Persistence.createSaveStore({
+  readFile: name => corruptFiles[name] || '',
+  writeFile: (name, value) => { corruptFiles[name] = value; return true; }
+}, { prefix: 'corrupt' });
+assert.throws(() => Lifecycle.createLifecycleController({
+  initialSnapshot: seed, saveStore: corruptStore, expectedWorldId: seed.worldId,
+  expectedCanonRevision: seed.canonRevision, isMapActive: () => false,
+  monotonicNow: () => 0
+}), /refusing to replace potentially recoverable world history/);
 const stillnessSave = Persistence.createSaveStore({
   readFile: name => '',
   writeFile: () => true

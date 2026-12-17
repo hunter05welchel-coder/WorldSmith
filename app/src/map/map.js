@@ -4,6 +4,7 @@
    calendar, sun and moons come from canon in calendar.js.
    Map coordinates are 0..1 west→east (x) and north→south (y); entries store them ×100 as "Map pin: x, y". */
 import * as THREE from 'three';
+import { rebaseOrbitCamera } from './camera-motion.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM, MAP_KM, MAP_FRAME_KM } from './globe.js';
 import { BEASTS, placeOf, loadBeast, face, makeSea } from './beasts.js';
@@ -1047,10 +1048,14 @@ function build(root, T, L, opts) {
     if (!fly && turnTo === null) {
       const cameraAfterControlUpdate = camera.position.clone();
       const targetAfterControlUpdate = controls.target.clone();
-      const panDelta = targetAfterControlUpdate.clone().sub(targetBeforeControlUpdate);
-      const orbitDirection = cameraAfterControlUpdate.clone().sub(targetAfterControlUpdate);
-      camera.position.copy(cameraBeforeControlUpdate).add(panDelta);
-      controls.target.copy(camera.position).add(orbitDirection);
+      const rebased = rebaseOrbitCamera(
+        cameraBeforeControlUpdate.toArray(),
+        targetBeforeControlUpdate.toArray(),
+        cameraAfterControlUpdate.toArray(),
+        targetAfterControlUpdate.toArray()
+      );
+      camera.position.fromArray(rebased.camera);
+      controls.target.fromArray(rebased.target);
     }
     // keep the camera over the map and above the ground
     const lim = S * 0.56;

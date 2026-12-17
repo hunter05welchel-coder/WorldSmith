@@ -118,6 +118,8 @@ body.fullmap main{padding:0;max-width:none}
 <script src="lang.js"></script>
 <script src="translate.js"></script>
 <script src="portrait.js"></script>
+<script src="simulation/persistence.js"></script>
+<script src="simulation/native-adapter.js"></script>
 <script>
 'use strict';
 /* ---------- platform: the Android app gives us Native; a desktop browser falls back for previews ---------- */
@@ -145,6 +147,11 @@ function http(method, url, body, headers) {
   const id = 'r' + (++reqN);
   return new Promise(res => { waiting[id] = res; N.http(id, method, url, JSON.stringify(headers || {}), body ? JSON.stringify(body) : ''); });
 }
+
+const WORLD_SAVE_STORE = window.WorldSimulationPersistence.createSaveStore(
+  window.WorldSimulationNativeAdapter.createNativeFileAdapter(N),
+  { prefix: 'marrow-world' }
+); // Dormant until the integrated world-and-visual activation gate. No save is loaded here.
 
 /* ---------- state ---------- */
 const S = {

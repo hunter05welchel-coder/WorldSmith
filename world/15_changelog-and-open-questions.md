@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | app, simulation, tests, 15 | Added a native file adapter for the two-slot save store and loaded it dormant in the app. The app constructs a save-store handle without reading or writing a world save; no simulation state is loaded and the activation gate remains closed. Added adapter contract tests. Android process-kill/restart verification remains pending. |
+
 | 2026-12-16 | simulation, tests, 15 | Connected the Frosthold household slice to the two-slot persistence store through a test adapter. Verified alternating generations, restoration of active interrupted work, and recovery to the previous committed state when the newest slot is corrupted. Android lifecycle integration remains pending. |
 
 | 2026-12-16 | simulation, tests, 15 | Extended the isolated Frosthold household slice with bounded provisioning work: input reservation, whole-day progress, interruption without lost progress, completion, cancellation with input return, and snapshot/restore of active jobs. Added resource-conservation and event-history tests. The slice remains scenario-generated and inactive in the app. |

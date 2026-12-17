@@ -511,6 +511,9 @@ For each event type implemented, tests must verify:
 This requirement is documented and approved, but is not yet implemented in the app. The current Frosthold household slice still has no integrated event presentation, map consequence renderer, or active world clock.
 
 
+
+**Native adapter boundary — loaded, dormant, and not yet verified across process death.** The app loads `persistence.js` and `native-adapter.js` after its file bridge is available, then constructs a `marrow-world` save store. Store construction performs no reads or writes, loads no world snapshot, and advances no time. Unit tests cover the adapter contract. Android process-kill/restart recovery and full world-snapshot integration remain outstanding.
+
 ## 19. Observer-scale inspection, intervention, and cosmic presence
 
 **Product and canon direction approved by Hunter, 2026-12-16.** The Observer is not limited to a strategic camera or a map-level spectator. The Observer can focus on anything in Marrow at any point and at any scale, and can plant thoughts and ideas into any target. The beings must exist as actual cosmic entities in the Observer's spatial view and may wander the cosmos or descend to Marrow at any size they choose.

@@ -73,6 +73,11 @@ The next boundary is durable persistence for mind records and validated event/ac
 
 The next implementation step is to connect the isolated save store to a validated simulation snapshot and test restore across the actual Android and browser lifecycle boundaries.
 
+
+## Native save adapter
+
+**Status: loaded in the app but dormant; not an active world save.** `app/src/main/assets/simulation/native-adapter.js` adapts the existing synchronous `Native.readFile` and `Native.writeFile` bridge to the two-slot store contract. The app constructs a `marrow-world` save store after the bridge is available. Construction performs no file reads or writes, loads no world state, and does not start the clock. Tests cover successful reads and writes, explicit write failure, and invalid bridge contracts. Android process-kill/restart recovery and full snapshot integration remain unverified.
+
 ## Integrated save snapshots
 
 **Status: implemented and awaiting validation; not active in the app.**

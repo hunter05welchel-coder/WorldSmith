@@ -189,7 +189,7 @@ The Mycel requires a different agency model. Each network is one thinking choir 
 
 A Deed is a kind of action an actor may choose, not a script that forces the actor to act. The current file 20 contains 93 action entries and three supporting catalogues. The current entries are a useful first pass, not proof that every possible choice in Marrow has been covered.
 
-The existing Deed fields provide a narrative foundation: kind, eligible actors, needs, motive, cost, duration, forms, failure modes, consequences, and connected entries. These fields are not yet a complete machine-readable execution contract.
+The existing Deed fields provide a narrative foundation: kind, eligible actors, needs, motive, cost, duration, forms, failure modes, consequences, and connected entries. These fields are not yet a complete machine-readable execution contract. A conservative source compiler now indexes the 106 action entries, three supporting catalogues, and 434 Forms examples, assigns stable Deed IDs, and resolves connected references. It only normalizes explicit amounts and unambiguous exact durations; actor eligibility, prerequisites, motives, full cost models, failure conditions, and effects remain prose. This compiler is a validated source adapter, not an action resolver.
 
 ### Required runtime representation
 

@@ -342,3 +342,15 @@ Current geometry presentation:
 The renderer does not infer geometry, add labels, convert claims into control, or generate borders. It only displays supplied versioned features. Its stats now report the number of active spatial render objects.
 
 **Integration boundary:** The app still does not instantiate the living runtime or automatically forward each runtime presentation frame to setSpatialState. The new API establishes the rendering side of that bridge; a lifecycle-safe runtime-to-map presentation adapter remains the next task. No map activation or simulation activation occurs. No device-level performance benchmark or full visual audit is claimed.
+
+## Review 17 — guarded runtime-to-map presentation bridge
+
+A reusable presentation bridge now connects the runtime's committed presentation frame to the mounted map's setSpatialState interface. It is loaded by the app but is deliberately not instantiated by the current UI. This separates implementing and testing the bridge from approving activation or starting the living world.
+
+The bridge requires an explicit map-active predicate. It refuses publication unless both the runtime lifecycle and presentation frame report active presence in Marrow, and it refuses advancement when the map is not the active view. It validates the spatial state, verifies that frame and spatial clocks/world IDs agree, locks the mounted connection to one world and canon revision, and rejects backward world-time or event-cursor movement. Unchanged frames are not resent. Map updates receive detached copies rather than mutable runtime state.
+
+The bridge exposes explicit publish/after-commit and guarded advance methods. It does not poll, create a runtime, approve activation, enter Marrow, or perform background catch-up. A caller must publish after a successful committed operation while the living map is active. Disposal prevents later publication.
+
+A dedicated regression suite covers Stillness rejection, active publication, duplicate suppression, detached state, map-inactive advancement rejection, exact clock delivery, stale-frame rejection, world identity locking, and disposal. The module is loaded after the runtime in the app entry point, but no runtime instance or bridge instance is created by the app. Therefore this change does not start the world or alter the activation gate.
+
+**Validation boundary:** CI is running for the new bridge and app script integration. Passing tests establish bridge contract behavior, not end-to-end living simulation. Lifecycle wiring, save/restore UI, time-lapse orchestration, visual event playback, authored spatial geometry, and the multi-perspective visual/device audit remain separate work. Activation remains closed.

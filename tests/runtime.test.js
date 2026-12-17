@@ -351,6 +351,8 @@ const advanced = runtime.advance(105, job => ({
   updates: [{ id: target.id, changes: { testCounter: 1 } }],
   events: [{ type: 'test-process-completed', worldTimeMs: 5, actorIds: [target.id], targetIds: [], causeIds: [planted.event.id], payload: { jobId: job.id, spatialMutation: { operation: 'add', feature: { id: 'sim:fixture:yard', name: 'Test Yard', layer: 'settlement', geometry: { type: 'Point', coordinates: [420, 515] }, validTime: { fromWorldTimeMs: 5, toWorldTimeMs: null }, provenance: { sourceType: 'simulation', references: ['event:runtime-test:2'] }, confidence: 1, status: 'simulation-generated', attributes: { geometryMeaning: 'test center point only' } } } } } ]
 }));
+ok(advanced.checkpoint && advanced.checkpoint.generation === 2,
+  'active process transaction saves a durable recovery checkpoint before its staged state commits');
 ok(advanced.worldTimeMs === 5 && advanced.processed[0] === 'test-process', 'scheduler processes due work against the committed world time');
 ok(runtime.getEntity(target.id).testCounter === 1, 'validated process transaction updates authoritative entity state');
 ok(runtime.journal().some(event => event.type === 'test-process-completed'), 'process outcome is committed to the event journal');
@@ -368,16 +370,16 @@ ok(runtime.getEntity(target.id).id === target.id, 'rejected transaction cannot a
 const paused = runtime.leaveMarrow(110, () => ({ updates: [], events: [] }));
 ok(paused.lifecycle === 'paused' && !paused.insideMarrow && paused.worldTimeMs === 10, 'leaving the living map freezes elapsed world time');
 ok(runtime.snapshot().spatialState.worldTimeMs === 10, 'durable spatial state tracks elapsed time even when no geometry event occurs');
-ok(paused.checkpoint && paused.checkpoint.generation === 3, 'leaving Marrow commits a verified durable checkpoint');
+ok(paused.checkpoint && paused.checkpoint.generation === 4, 'leaving Marrow commits a verified durable checkpoint');
 const snapshot = runtime.snapshot();
 ok(snapshot.mindBibles.every(item => item.memories.some(memory => memory.id.startsWith('stillness-awakening:') && !memory.id.includes(item.entityId)) && item.knowledge.length === 0), 'every waking mind retains only its new opening message and no pre-awakening acquired knowledge');
 ok(snapshot.activationState === 'paused' && snapshot.worldElapsedMs === 10, 'paused runtime creates a frozen save snapshot');
 ok(Runtime.REQUIRED_READINESS.every(component => snapshot.activationEvidence[component]), 'paused save preserves the evidence that opened the integrated gate');
 ok(snapshot.journal.length === 3 && snapshot.mindBibles.length === seed.mindBibles.length + 1, 'snapshot preserves causal events and every canon-seeded Mind Bible');
 const saved = runtime.save();
-ok(saved.generation === 4, 'manual save advances the verified two-slot store after the exit checkpoint');
+ok(saved.generation === 5, 'manual save advances the verified two-slot store after the exit checkpoint');
 const loadedRuntime = Runtime.loadRuntime(store);
-ok(loadedRuntime.ok && loadedRuntime.generation === 4 && !loadedRuntime.recovered, 'runtime restores through the durable snapshot store');
+ok(loadedRuntime.ok && loadedRuntime.generation === 5 && !loadedRuntime.recovered, 'runtime restores through the durable snapshot store');
 let restored = loadedRuntime.runtime;
 assert.throws(() => restored.addMindBible({}), /only be created in Stillness/); checks++;
 ok(restored.lifecycle() === 'paused' && restored.diagnostics().worldTimeMs === 10, 'paused snapshot restores without auto-resuming');
@@ -405,7 +407,7 @@ const resolveSkipProcess = (job, context) => {
 };
 const firstSkipBatch = restored.skipTo(100, resolveSkipProcess, 1);
 ok(!firstSkipBatch.complete && firstSkipBatch.worldTimeMs === 30 && firstSkipBatch.processed[0] === 'skip-parent', 'time skip commits a bounded first batch without jumping past unfinished scheduled work');
-ok(firstSkipBatch.pendingSkip.targetWorldTimeMs === 100 && firstSkipBatch.checkpoint.generation === 7, 'partial skip target and cursor are durably checkpointed');
+ok(firstSkipBatch.pendingSkip.targetWorldTimeMs === 100 && firstSkipBatch.checkpoint.generation === 8, 'partial skip target and cursor are durably checkpointed');
 const resumedLoad = Runtime.loadRuntime(store);
 ok(resumedLoad.ok && resumedLoad.runtime.pendingSkip().targetWorldTimeMs === 100, 'pending skip restores from the durable snapshot after reload');
 restored = resumedLoad.runtime;
@@ -415,10 +417,10 @@ ok(restored.presentationFrame().spatialState.features.some(feature => feature.id
 const middleSkipBatch = restored.advanceSkipBatch(resolveSkipProcess, 1, 70);
 ok(!middleSkipBatch.complete && middleSkipBatch.worldTimeMs === 70 && middleSkipBatch.processed[0] === 'skip-child', 'time-lapse batch advances the authoritative world through an intermediate timestamp while resolving causal work');
 ok(middleSkipBatch.pendingSkip.targetWorldTimeMs === 100 && middleSkipBatch.progress === 0.625, 'intermediate visual progress retains the exact final target and reports fractional completion');
-ok(middleSkipBatch.checkpoint.generation === 8, 'intermediate time-lapse state is durably checkpointed');
+ok(middleSkipBatch.checkpoint.generation === 9, 'intermediate time-lapse state is durably checkpointed');
 const skipped = restored.advanceSkipBatch(resolveSkipProcess, 1, 100);
 ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed.length === 0, 'final time-lapse batch reaches the exact destination after the intermediate batch');
-ok(skipped.checkpoint.generation === 9 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
+ok(skipped.checkpoint.generation === 10 && restored.pendingSkip() === null, 'completed skip saves its final checkpoint and clears the pending target');
 ok(restored.presentationFrame().spatialState.worldTimeMs === 100 && restored.presentationFrame().spatialState.lastEventSequence === restored.journal().length, 'completed skip persists spatial time and event cursor at the exact destination');
 ok(restored.getEntity(target.id).testCounter === 3, 'time skip commits all process state changes to the authoritative entity registry');
 ok(restored.journal().some(event => event.type === 'seasonal-child-resolved' && event.worldTimeMs === 40), 'time skip preserves each event at its actual scheduled world time');

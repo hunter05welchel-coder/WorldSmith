@@ -117,3 +117,4 @@ require('./decisions.test.js');
 require('./persistence.test.js');
 require('./snapshot.test.js');
 require('./runtime.test.js');
+require('./landscape.test.js');

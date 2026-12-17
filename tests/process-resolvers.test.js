@@ -30,7 +30,8 @@ assert.deepStrictEqual(registry.descriptor('fixture-deterministic'), {
 const resolved = ProcessResolvers.resolve(registry,
   { id: 'fixture-1', type: 'fixture-deterministic' }, contextFactory(123));
 assert.ok(resolved.transaction.payload.roll >= 0 && resolved.transaction.payload.roll < 1);
-assert.strictEqual(resolved.state.randomState, Core.createDeterministicRandom(123).nextUint32() >>> 0 === 0 ? 0 : resolved.state.randomState);
+const expectedRandom = Core.createDeterministicRandom(123); expectedRandom.next();
+assert.strictEqual(resolved.state.randomState, expectedRandom.snapshot(), 'resolver replay captures deterministic random consumption exactly');
 assert.throws(() => ProcessResolvers.resolve(registry,
   { id: 'unknown', type: 'not-registered' }, contextFactory(1)), /no registered deterministic resolver/);
 assert.throws(() => ProcessResolvers.createRegistry([{

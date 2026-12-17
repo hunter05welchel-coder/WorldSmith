@@ -326,7 +326,7 @@
           })[createdEntity.type];
           const createdFields = Array.isArray(createdEntity.fields) ? createdEntity.fields : [];
           const createdLife = createdFields.find(field => field && field.label === 'Alive / dead / unknown');
-          const createdIsLiving = createdEntity.active !== false && !(createdLife && /\b(dead|unknown)\b/i.test(createdLife.value));
+          const createdIsLiving = createdEntity.active !== false && !(createdLife && /dead|unknown/i.test(createdLife.value));
           if (!expectedMode || !createdIsLiving || nextBible.cognitionMode !== expectedMode) {
             throw new Error('new Mind Bible cognition mode must match a canon-eligible living entity kind');
           }
@@ -346,7 +346,7 @@
           const life = fields.find(field => field && field.label === 'Alive / dead / unknown');
           const isLivingMind = entity.active !== false &&
             ['person', 'being', 'creature', 'leviathan', 'distributed-mind'].includes(entity.type) &&
-            !(life && /\b(dead|unknown)\b/i.test(life.value));
+            !(life && /dead|unknown/i.test(life.value));
           if (isLivingMind && !stagedMinds.has(entityId)) {
             throw new Error('created living mind entity requires a Mind Bible in the same transaction: ' + entityId);
           }
@@ -685,7 +685,7 @@
           })[entity.type];
           const fields = Array.isArray(entity.fields) ? entity.fields : [];
           const life = fields.find(field => field && field.label === 'Alive / dead / unknown');
-          const isLiving = entity.active !== false && !(life && /\b(dead|unknown)\b/i.test(life.value));
+          const isLiving = entity.active !== false && !(life && /dead|unknown/i.test(life.value));
           if (!expectedMode || bible.cognitionMode !== expectedMode || !isLiving) {
             throw new Error('Mind Bibles may only be assigned to canon-eligible living minds with matching cognition');
           }

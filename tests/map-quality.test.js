@@ -21,6 +21,9 @@ ok(mapSource.includes('antialias: !lowPower') && mapSource.includes("powerPrefer
 ok(mapSource.includes("document.addEventListener('visibilitychange', onVisibility)") && mapSource.includes('pageVisible = !document.hidden'), 'editable renderer source suspends hidden-tab rendering');
 ok(mapSource.includes('new IntersectionObserver(') && mapSource.includes('visibilityObserver.observe(root)'), 'editable renderer source suspends offscreen rendering');
 ok(mapSource.includes('webglcontextlost') && mapSource.includes('webglcontextrestored'), 'editable renderer source handles WebGL context recovery');
+ok(mapSource.includes("resume() { if (api) api.resume(); else queued.push(() => api.resume()); }"), 'loading map handles preserve pause/resume requests until the renderer is ready');
+ok(mapSource.includes("if (spanTimer) clearTimeout(spanTimer)"), 'unmount cancels delayed map asset loading');
+ok(mapSource.includes("typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null"), 'editable renderer source has a resize fallback for older browsers');
 ok(mapSource.includes('dist < S * 0.24') && mapSource.includes('function requestHD()'), 'editable renderer source requests high-detail terrain only near the surface');
 ok(!mapSource.includes('  loadHD();'), 'editable renderer source does not eagerly request high-detail terrain at startup');
 ok(mapSource.includes("script.onerror = () => { hdRequested = false; }") && mapSource.includes('catch(() => { hdRequested = false; })'), 'editable renderer source permits high-detail loading retries');

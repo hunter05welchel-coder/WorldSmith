@@ -487,7 +487,7 @@
       minds = stage.stagedMinds;
       relationships = stage.stagedRelationships;
       spatialState = stage.stagedSpatialState;
-      if (newWorldTimeMs !== clock.elapsedMs() || stage.processed.length) worldRevision += 1;
+      worldRevision += 1;
     }
 
     return {
@@ -747,6 +747,7 @@
         return Minds.buildContext(bible, situation);
       },
       createDecisionEnvelope(entityId, situation, metadata) {
+        assertActive();
         const actualEntityId = id(entityId, 'entity id');
         const bible = minds.get(actualEntityId);
         if (!bible) throw new Error('entity has no Mind Bible');
@@ -759,13 +760,17 @@
         }));
       },
       acceptDecisionResponse(envelope, response) {
+        if (lifecycle !== 'active') return { ok: false, stale: true, reason: 'world is not active' };
         const actualEntityId = id(envelope && envelope.entityId, 'decision envelope entity id');
         const bible = minds.get(actualEntityId);
         if (!bible) return { ok: false, stale: true, reason: 'decision mind no longer exists' };
         const freshness = Decisions.checkFreshness(envelope, { worldRevision, mindRevision: bible.revision });
         if (!freshness.fresh) return { ok: false, stale: true, reason: freshness.reason };
         const validation = Decisions.validateEnvelopeResponse(envelope, response);
-        return validation.ok ? { ok: true, stale: false, proposal: validation.proposal } : { ok: false, stale: false, errors: validation.errors };
+        if (!validation.ok) return { ok: false, stale: false, errors: validation.errors };
+        validation.proposal.entityId = actualEntityId;
+        if (validation.proposal.action.targetId === 'self') validation.proposal.action.targetId = actualEntityId;
+        return { ok: true, stale: false, proposal: validation.proposal };
       },
       validateDecision(entityId, situation, proposal) {
         const result = Decisions.validateProposal(this.mindContext(entityId, situation), proposal);

@@ -22,7 +22,7 @@ ok(mapSource.includes("document.addEventListener('visibilitychange', onVisibilit
 ok(mapSource.includes('new IntersectionObserver(') && mapSource.includes('visibilityObserver.observe(root)'), 'editable renderer source suspends offscreen rendering');
 ok(mapSource.includes('webglcontextlost') && mapSource.includes('webglcontextrestored'), 'editable renderer source handles WebGL context recovery');
 ok(mapSource.includes('dist < S * 0.24') && mapSource.includes('function requestHD()'), 'editable renderer source requests high-detail terrain only near the surface');
-ok(!/\\bloadHD\\(\\);/.test(mapSource), 'editable renderer source does not eagerly request high-detail terrain at startup');
+ok(!mapSource.includes('  loadHD();'), 'editable renderer source does not eagerly request high-detail terrain at startup');
 ok(mapSource.includes("script.onerror = () => { hdRequested = false; }") && mapSource.includes('catch(() => { hdRequested = false; })'), 'editable renderer source permits high-detail loading retries');
 ok(landSource.includes('texture2D(uNoise, uv*37.0).rg - 0.5') && !landSource.includes('texture2D(uNoise, uv*37.0 + 0.5).g'), 'editable land shader uses one noise texture sample for border wobble');
 

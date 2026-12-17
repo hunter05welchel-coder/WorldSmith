@@ -3,12 +3,12 @@ const Awakening = require('../app/src/main/assets/simulation/awakening.js');
 const EventProjection = require('../app/src/main/assets/simulation/event-projection.js');
 
 const entities = [
-  { id: 'mind:creature', type: 'creature' },
-  { id: 'mind:choir', type: 'distributed-mind' },
-  { id: 'mind:mortal', type: 'person' }
+  { id: 'mind:creature', type: 'creature', kind: 'creature', name: 'Ashwing', fields: [], links: [] },
+  { id: 'mind:choir', type: 'distributed-mind', kind: 'distributed-mind', name: 'The Choir', fields: [], links: [] },
+  { id: 'mind:mortal', type: 'person', kind: 'person', name: 'Ari', fields: [], links: [] }
 ];
 const base = {
-  schemaVersion: 1, sourceRevision: 'canon-test', revision: 4,
+  schemaVersion: 1, sourceRevision: 'canon-test', revision: 1,
   identity: { name: 'Ari', biography: 'A long remembered past.', canonConnections: [{ entityId: 'other' }], alsoKnownAs: 'The Miller' },
   nature: { kind: 'person', origin: 'Born in the valley', familyAndRelationships: 'Has a family', bondSummary: 'Close bonds', allies: 'Friends', enemies: 'Rivals' },
   perception: { home: 'The old mill', sensoryDescription: 'Sharp hearing' },
@@ -56,7 +56,7 @@ for (const transition of prepared.transitions) {
   assert.strictEqual(bible.capabilities.skills, '', 'memory-dependent learned skills are not restored as remembered knowledge');
   assert.strictEqual(bible.identity.selfNameKnown, false, 'a remembered name is not restored as self-knowledge');
   assert.ok(!bible.memories[0].content.includes(bible.identity.name), 'the higher power does not reveal the recipient name in the message');
-  assert.strictEqual(bible.revision, 5);
+  assert.strictEqual(bible.revision, 2);
 }
 assert.ok(prepared.transitions.find(item => item.entityId === 'mind:creature').nextBible.memories[0].content.includes('Your life and awareness'));
 assert.ok(prepared.transitions.find(item => item.entityId === 'mind:choir').nextBible.memories[0].content.includes('distributed awareness'));
@@ -76,6 +76,11 @@ const recoveredBibles = partialBibles.map(item => {
   return recovered ? recovered.nextBible : item;
 });
 assert.strictEqual(Awakening.isCompleted([committedEvent], recoveredBibles, entities), true, 'recovered delivery becomes complete without repeating other minds');
+const missingBibleRecovery = Awakening.recover([committedEvent],
+  transitionedBibles.filter(item => item.entityId !== 'mind:creature'), entities);
+assert.strictEqual(missingBibleRecovery.transitions.length, 1, 'a missing recipient Mind Bible is reconstructed from its canonical entity');
+assert.strictEqual(missingBibleRecovery.transitions[0].reconstructed, true);
+assert.strictEqual(missingBibleRecovery.transitions[0].nextBible.memories.length, 1);
 const newbornEntity = { id: 'mind:newborn', type: 'person', stateKind: 'simulation-generated' };
 const newbornBible = Object.assign({}, base, { entityId: newbornEntity.id, cognitionMode: 'mortal', revision: 1, memories: [], knowledge: [], relationships: [], activeIntentions: [] });
 assert.strictEqual(Awakening.isCompleted([committedEvent], recoveredBibles.concat([newbornBible]), entities.concat([newbornEntity])), true,

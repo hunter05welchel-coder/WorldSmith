@@ -29,7 +29,7 @@ assert.throws(() => Spatial.applyCommittedEvent(added, { sequence: 1, worldTimeM
 assert.throws(() => Spatial.applyCommittedEvent(added, { sequence: 2, worldTimeMs: 99 }), /cannot move backwards/); checks++;
 assert.throws(() => Spatial.applyCommittedEvent(added, { sequence: 2, worldTimeMs: 110, payload: { spatialMutation: { operation: 'remove', featureId: state.features[0].id } } }), /cannot remove canon/); checks++;
 const removed = Spatial.applyCommittedEvent(added, { sequence: 2, worldTimeMs: 120, payload: { spatialMutation: { operation: 'remove', featureId: 'sim:settlement:1' } } });
-ok(removed.features.length === 1 && Spatial.visibleAt(removed, 119).length === 2, 'removal changes current state without rewriting historical state');
+ok(removed.features.length === 2 && Spatial.visibleAt(removed, 119).length === 2 && Spatial.visibleAt(removed, 120).length === 1, 'removal closes the feature interval while preserving historical geometry');
 const polygon = {
   id: 'sim:district:1', name: 'District', layer: 'settlement',
   geometry: { type: 'Polygon', coordinates: [[[1,1],[2,1],[2,2],[1,2],[1,1]]] },

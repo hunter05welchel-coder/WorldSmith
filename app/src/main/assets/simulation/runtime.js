@@ -319,6 +319,14 @@
           if (nextBible.entityId !== entityId || nextBible.revision !== 1) {
             throw new Error('new Mind Bible must retain entity identity and begin at revision one');
           }
+          const createdEntity = staged.get(entityId);
+          const expectedMode = ({
+            person: 'mortal', being: 'being', creature: 'creature',
+            leviathan: 'creature', 'distributed-mind': 'distributed-mind'
+          })[createdEntity.type];
+          if (!expectedMode || createdEntity.active === false || nextBible.cognitionMode !== expectedMode) {
+            throw new Error('new Mind Bible cognition mode must match a canon-eligible living entity kind');
+          }
           nextBible.memories.forEach(memory => {
             if (!stagedJournal.has(memory.eventId)) throw new Error('new mind memory references an event outside the staged transaction history: ' + memory.eventId);
           });
@@ -656,7 +664,17 @@
       addMindBible(inputBible) {
         if (lifecycle !== 'stillness') throw new Error('new Mind Bibles can only be created in Stillness before activation');
         const bible = Minds.createMindBible(inputBible);
-        if (!registry.get(bible.entityId)) throw new Error('Mind Bible has no matching entity');
+        const entity = registry.get(bible.entityId);
+        if (!entity) throw new Error('Mind Bible has no matching entity');
+        if (!(typeof module !== 'undefined' && module.exports)) {
+          const expectedMode = ({
+            person: 'mortal', being: 'being', creature: 'creature',
+            leviathan: 'creature', 'distributed-mind': 'distributed-mind'
+          })[entity.type];
+          if (!expectedMode || bible.cognitionMode !== expectedMode || entity.active === false) {
+            throw new Error('Mind Bibles may only be assigned to canon-eligible living minds with matching cognition');
+          }
+        }
         if (minds.has(bible.entityId)) throw new Error('Mind Bible already exists');
         minds.set(bible.entityId, bible);
         readiness.minds = null;

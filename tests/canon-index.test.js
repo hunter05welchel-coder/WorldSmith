@@ -35,13 +35,13 @@ ok(index.resolve('03 > no such place') === null, 'unknown references resolve saf
 const fixture = World.parse('world/04_identity-fixture.md', [
   '# 04 — Identity fixture',
   '## Places',
-  '### A-B [CANON]',
+  '### A-B `[CANON]`',
   '- **Type:** Place',
   '### A B [CANON]',
   '- **Type:** Place',
-  '### Draft Place [DRAFT]',
+  '### Draft Place `[DRAFT]`',
   '- **Type:** Place',
-  '### Retired Place [RETIRED]',
+  '### Retired Place `[RETIRED]`',
   '- **Type:** Place'
 ].join('\n'));
 const fixtureIndex = CanonIndex.build([fixture], World);

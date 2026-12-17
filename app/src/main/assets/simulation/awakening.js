@@ -19,12 +19,10 @@
         : mode === 'being' || mode === 'ancient'
           ? 'Your existence was held motionless by a curse.'
           : 'Your existence was held motionless by a curse.';
-    const address = bible.identity && bible.identity.name ? bible.identity.name : 'you';
     return {
       version: VERSION,
       delivery: 'direct-mental-meaning',
       recipient: bible.entityId,
-      address,
       sourcePerceivedAs: 'a power greater than the recipient',
       meaning: {
         frozenByCurse: true,
@@ -34,7 +32,7 @@
         curseOriginRevealed: false,
         cursePurposeRevealed: false
       },
-      content: 'For ' + address + ', a power greater than you places this understanding directly within your mind: ' +
+      content: 'A power greater than you places this understanding directly within your mind: ' +
         opening + ' The curse has mysteriously dissolved and lost its power. ' +
         'Its dissolution has wiped away your memories. You are awake, but your past is no longer available to you. ' +
         'The identity of this power, and the origin and purpose of the curse, are not revealed.'
@@ -83,6 +81,11 @@
       next.relationships = [];
       next.activeIntentions = [];
       next.identity.biography = '';
+      next.identity.selfNameKnown = false;
+      next.identity.role = '';
+      next.identity.species = '';
+      next.identity.ageAndLifeStage = '';
+      next.identity.home = '';
       next.identity.canonConnections = [];
       next.identity.alsoKnownAs = '';
       next.nature.origin = '';
@@ -93,6 +96,7 @@
       next.perception.home = '';
       next.voice.languages = '';
       next.voice.speechHabits = '';
+      next.capabilities.skills = '';
       next.revision = bible.revision + 1;
       next.memories.push({
         id: 'stillness-awakening:' + bible.entityId,

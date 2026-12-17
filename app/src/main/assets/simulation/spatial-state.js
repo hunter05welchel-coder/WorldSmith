@@ -170,44 +170,62 @@
     });
     return state;
   }
-  function applyCommittedEvent(inputState, event) {
+  function applyCommittedEvents(inputState, events) {
     const state = clone(object(inputState, 'spatial state'));
     validateState(state);
-    object(event, 'committed journal event');
-    const sequence = time(event.sequence, 'event sequence');
-    const eventTime = time(event.worldTimeMs, 'event world time');
-    if (sequence !== state.lastEventSequence + 1) throw new Error('spatial events must be applied exactly once in journal order');
-    if (eventTime < state.worldTimeMs) throw new Error('spatial event time cannot move backwards');
-    const mutation = event.payload && event.payload.spatialMutation;
-    if (mutation != null) {
-      object(mutation, 'spatial mutation');
-      const operation = nonEmpty(mutation.operation, 'spatial mutation operation');
-      const featureId = nonEmpty(mutation.featureId || (mutation.feature && mutation.feature.id), 'spatial mutation feature ID');
-      const index = state.features.findIndex(feature => feature.id === featureId);
-      if (operation === 'add') {
-        if (state.features.some(feature => feature.id === featureId)) throw new Error('spatial feature ID has already been used: ' + featureId);
-        const feature = validateFeature(mutation.feature);
-        if (feature.provenance.sourceType !== 'simulation') throw new Error('committed events cannot create canon-authored geometry');
-        if (feature.validTime.fromWorldTimeMs !== eventTime) throw new Error('new simulation geometry must begin at its committed event time');
-        state.features.push(feature);
-      } else if (operation === 'update' || operation === 'remove') {
-        const index = state.features.findIndex(feature => feature.id === featureId && feature.validTime.toWorldTimeMs == null);
-        if (index === -1) throw new Error('cannot ' + operation + ' missing active spatial feature: ' + featureId);
-        const previous = state.features[index];
-        if (previous.provenance.sourceType === 'canon') throw new Error('simulation events cannot ' + operation + ' canon geometry');
-        if (eventTime <= previous.validTime.fromWorldTimeMs) throw new Error('spatial feature changes must advance its valid-time interval');
-        previous.validTime.toWorldTimeMs = eventTime;
-        if (operation === 'update') {
+    if (!Array.isArray(events)) throw new Error('committed events must be an array');
+
+    const versionsById = new Map();
+    const activeById = new Map();
+    state.features.forEach(feature => {
+      if (!versionsById.has(feature.id)) versionsById.set(feature.id, []);
+      versionsById.get(feature.id).push(feature);
+      if (feature.validTime.toWorldTimeMs == null) activeById.set(feature.id, feature);
+    });
+
+    events.forEach(event => {
+      object(event, 'committed journal event');
+      const sequence = time(event.sequence, 'event sequence');
+      const eventTime = time(event.worldTimeMs, 'event world time');
+      if (sequence !== state.lastEventSequence + 1) throw new Error('spatial events must be applied exactly once in journal order');
+      if (eventTime < state.worldTimeMs) throw new Error('spatial event time cannot move backwards');
+      const mutation = event.payload && event.payload.spatialMutation;
+      if (mutation != null) {
+        object(mutation, 'spatial mutation');
+        const operation = nonEmpty(mutation.operation, 'spatial mutation operation');
+        const featureId = nonEmpty(mutation.featureId || (mutation.feature && mutation.feature.id), 'spatial mutation feature ID');
+        if (operation === 'add') {
+          if (versionsById.has(featureId)) throw new Error('spatial feature ID has already been used: ' + featureId);
           const feature = validateFeature(mutation.feature);
-          if (feature.id !== featureId || feature.provenance.sourceType !== 'simulation') throw new Error('updated feature identity and provenance must remain simulation-owned');
-          if (feature.validTime.fromWorldTimeMs !== eventTime) throw new Error('updated geometry must begin at its committed event time');
+          if (feature.provenance.sourceType !== 'simulation') throw new Error('committed events cannot create canon-authored geometry');
+          if (feature.validTime.fromWorldTimeMs !== eventTime) throw new Error('new simulation geometry must begin at its committed event time');
           state.features.push(feature);
-        }
-      } else throw new Error('unsupported spatial mutation operation: ' + operation);
-    }
-    state.worldTimeMs = eventTime;
-    state.lastEventSequence = sequence;
+          versionsById.set(featureId, [feature]);
+          activeById.set(featureId, feature);
+        } else if (operation === 'update' || operation === 'remove') {
+          const previous = activeById.get(featureId);
+          if (!previous) throw new Error('cannot ' + operation + ' missing active spatial feature: ' + featureId);
+          if (previous.provenance.sourceType === 'canon') throw new Error('simulation events cannot ' + operation + ' canon geometry');
+          if (eventTime <= previous.validTime.fromWorldTimeMs) throw new Error('spatial feature changes must advance its valid-time interval');
+          previous.validTime.toWorldTimeMs = eventTime;
+          activeById.delete(featureId);
+          if (operation === 'update') {
+            const feature = validateFeature(mutation.feature);
+            if (feature.id !== featureId || feature.provenance.sourceType !== 'simulation') throw new Error('updated feature identity and provenance must remain simulation-owned');
+            if (feature.validTime.fromWorldTimeMs !== eventTime) throw new Error('updated geometry must begin at its committed event time');
+            state.features.push(feature);
+            versionsById.get(featureId).push(feature);
+            activeById.set(featureId, feature);
+          }
+        } else throw new Error('unsupported spatial mutation operation: ' + operation);
+      }
+      state.worldTimeMs = eventTime;
+      state.lastEventSequence = sequence;
+    });
     return state;
+  }
+  function applyCommittedEvent(inputState, event) {
+    return applyCommittedEvents(inputState, [event]);
   }
   function visibleAt(state, worldTimeMs, layers) {
     const at = time(worldTimeMs, 'query world time');
@@ -219,7 +237,7 @@
     ).map(clone);
   }
 
-  const API = { VERSION, FRAME_WIDTH_KM, validateFeature, validateState, createState, fromCanonAtlas, applyCommittedEvent, visibleAt };
+  const API = { VERSION, FRAME_WIDTH_KM, validateFeature, validateState, createState, fromCanonAtlas, applyCommittedEvent, applyCommittedEvents, visibleAt };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.WorldSimulationSpatialState = API;
 })(typeof window !== 'undefined' ? window : this);

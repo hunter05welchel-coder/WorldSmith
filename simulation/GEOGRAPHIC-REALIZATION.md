@@ -158,7 +158,7 @@ Implemented renderer protections:
 - Other devices retain antialiasing and a device pixel ratio cap of 1.35.
 - Existing adaptive resolution may lower render scale toward 0.75 when frame timing degrades and restore it gradually up to the device profile cap.
 - The render loop stops when the document is hidden or the map leaves the viewport, and resumes with a reset frame clock when visible again.
-- High-detail terrain is no longer fetched at map startup. It is requested when the camera approaches the surface; failed loading/decompression can be retried.
+- High-detail terrain is no longer fetched at map startup. It is requested when the camera approaches the surface; failed loading/decompression uses a five-second retry backoff instead of hammering the loader every frame. On low-power devices, the 2.3 MB material library is also deferred until close zoom. Its temporary image object URLs are revoked, and late texture uploads are discarded if the map has already unmounted.
 - Unmount disconnects the visibility observer, removes the document listener, cancels animation frames, and disposes map resources.
 
 These are foundational optimizations, not a completed cross-device performance certification. The renderer still requires a compatibility fallback for browsers without `DecompressionStream` and devices without WebGL2, plus measured profiling on representative older Android phones, low-memory devices, tablets, laptops, and high-end desktops. Never claim universal device support until those fallback and profiling gates pass.

@@ -143,7 +143,7 @@ assert.throws(() => restored.skipTo(110, () => ({ updates: [], events: [] })), /
 restored.schedule({ id: 'skip-failure', type: 'failing-process', dueAtMs: 110 });
 restored.leaveMarrow(200000);
 const beforeFailedSkip = restored.diagnostics();
-assert.throws(() => restored.skipTo(120, (job, context) => { context.random(); throw new Error('skip resolver failure'); }), /skip resolver failure/); checks++;
+assert.throws(() => restored.skipTo(200, (job, context) => { context.random(); throw new Error('skip resolver failure'); }), /skip resolver failure/); checks++;
 const afterFailedSkip = restored.diagnostics();
 ok(afterFailedSkip.worldTimeMs === beforeFailedSkip.worldTimeMs && afterFailedSkip.randomState === beforeFailedSkip.randomState, 'failed time skip preserves clock and deterministic random state');
 ok(afterFailedSkip.pendingProcessCount === beforeFailedSkip.pendingProcessCount && afterFailedSkip.eventCount === beforeFailedSkip.eventCount, 'failed time skip preserves pending processes and the event journal');

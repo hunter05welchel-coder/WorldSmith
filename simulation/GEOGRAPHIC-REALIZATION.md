@@ -102,6 +102,54 @@ Polygons and lines should use a robust standard representation such as GeoJSON f
 8. **Connect the live simulation.** Physical and political changes update geometry through causal events. The map renderer reads the same versioned state used by the simulation and time-lapse.
 9. **Validate every zoom level.** The planet view, known-world view, regional view, settlement view, and close-up view must share exact positions and scale. Level of detail changes representation density, not world geometry.
 
+## Map audit: perspectives and coverage
+
+Every map area must be checked from several independent perspectives. A pass at one zoom or in one lighting condition does not certify the area.
+
+| Perspective | What is checked | Required evidence |
+|---|---|---|
+| Physical geography | Coastline shape, islands, elevation, ridges, slopes, basins, Sink, volcanoes, caves, and bathymetry | Canon anchors, terrain measurements, contiguous geometry checks, and visual inspection at multiple zooms |
+| Hydrology | River source, downstream direction, gradient, confluences, floodplains, marshes, lakes, coast outlets, and seasonal water | Elevation-following flow checks and seasonal views |
+| Scale and projection | Planet diameter, known-world footprint, 940 km span, 1,000 km terrain frame, 65 km Sink, distances, and curvature | Metric calibration report at globe, regional, and local scales |
+| Political reality | Sovereignty, de facto control, claims, contested land, underground jurisdiction, historical borders, and mobile boundaries | Comparison against regions 03, factions 07, governments 13, history 12, and current events 14 |
+| Settlements | Pin location, built footprint, street layout, building scale, population, terrain fit, and water access | Canon location records and city-level inspection |
+| Routes and movement | Road and river continuity, bridges, passes, ports, sea lanes, tunnel entrances, obstacles, and travel-time plausibility | Route graph validation plus terrain-aware travel calculations |
+| Climate and ecology | Seasonal snow, ice, vegetation, wetlands, volcanic ash, flooding, weather, and biome transitions | Seasonal/weather combinations and ecological consistency checks |
+| Visual readability | Labels, icon collisions, border contrast, route legibility, water/land distinction, lighting, haze, shadows, clipping, z-fighting, texture seams, and flicker | Screenshots at standard camera distances and in all display modes |
+| Interaction and accessibility | Touch targets, drag/pinch, zoom limits, keyboard input, focus, controls, selection, label hit areas, and resize/orientation changes | Device interaction tests and keyboard/touch audits |
+| Runtime and lifecycle | Loading, errors, pause/resume, tab visibility, offscreen state, context loss, resize, cleanup, and repeated map entry | Automated lifecycle tests and memory/console inspection |
+| Performance | Startup time, frame time, memory, texture uploads, draw calls, tile churn, and thermal stability | Low-, mid-, and high-tier device profiles with recorded measurements |
+
+### Coverage matrix
+
+The audit must cover the entire known map, not a handful of attractive screenshots. Divide the terrain into a fixed grid and inspect every cell and every shared edge. Also inspect every named canon feature, region, settlement, route, river segment, political class, island, coastline segment, and transition between land/water/biome/control. For each cell, test:
+- planetary overview and globe orientation;
+- full known-world view;
+- regional view and every neighboring region edge;
+- close terrain and local elevation;
+- day, night, dawn/dusk, and each seasonal terrain state;
+- clear weather and each relevant regional weather condition;
+- political borders on and off, including contested claims;
+- route overlays on and off;
+- labels on and off, including dense-label collision cases;
+- entry, exit, resize, orientation change, hidden-tab pause, and return.
+
+Record defects with stable area ID, camera/zoom, display mode, reproduction steps, severity, source evidence, and before/after evidence. Fix the underlying data or renderer rule; do not patch individual screenshots with one-off offsets.
+
+### Performance and graceful degradation
+
+The current map assets have a meaningful cost: the base terrain data uses a 512×512 height grid and 512×512 material masks, political classes use a 1024×1024 raster, the high-detail terrain script is about 5.4 MB, and the material library is about 2.3 MB. Keep the same world geometry while changing only its presentation cost.
+
+Implemented renderer protections:
+- A low-power profile is selected for devices reporting four or fewer CPU cores, four or fewer GB of device memory, or a narrow/mobile viewport. It disables multisample antialiasing, uses the default GPU power preference, and caps initial device pixel ratio at 1.0.
+- Other devices retain antialiasing and a device pixel ratio cap of 1.35.
+- Existing adaptive resolution may lower render scale toward 0.75 when frame timing degrades and restore it gradually up to the device profile cap.
+- The render loop stops when the document is hidden or the map leaves the viewport, and resumes with a reset frame clock when visible again.
+- High-detail terrain is no longer fetched at map startup. It is requested when the camera approaches the surface; failed loading/decompression can be retried.
+- Unmount disconnects the visibility observer, removes the document listener, cancels animation frames, and disposes map resources.
+
+These are foundational optimizations, not a completed cross-device performance certification. The renderer still requires a compatibility fallback for browsers without `DecompressionStream` and devices without WebGL2, plus measured profiling on representative older Android phones, low-memory devices, tablets, laptops, and high-end desktops. Never claim universal device support until those fallback and profiling gates pass.
+
 ## Acceptance tests
 
 The geographic system is not ready to activate until:
@@ -119,8 +167,8 @@ The geographic system is not ready to activate until:
 
 ## Current implementation status
 
-The compiler is implemented at `app/src/main/assets/simulation/geography.js`. It indexes canon regions, named places, physical features, routes, political groups, government entries, explicit region-control text, and existing point pins. It reads the terrain frame and checks the terrain Sink diameter against the canon measurement. It also recognizes the existing 1024×1024 eight-class political raster in `terrain.js`, which the map renderer can display through its **Realm borders** layer, enabled by default and switchable under Layers. The raster distinguishes the Warm Barrens, Varrow, the Pale Holds, Deep Clans, Tide Courts, Ash Concord, the contested Sink, and Greyroot's Varrow-claim/Mycel-control distinction. This is a raster overlay, not editable vector boundary geometry. Initial anchor checks show six region pins aligned with their expected class; the Drownlands and Ashward pins currently sample unassigned raster cells (255). Those two gaps must be investigated and corrected before political coverage is certified. The compiler does not infer polygons from prose or point pins.
+The compiler is implemented at `app/src/main/assets/simulation/geography.js`. It indexes canon regions, named places, physical features, routes, political groups, government entries, explicit region-control text, and existing point pins. It reads the terrain frame and checks the terrain Sink diameter against the canon measurement. It also recognizes the existing 1024×1024 eight-class political raster in `terrain.js`, which the map renderer displays through its **Realm borders** layer, enabled by default and switchable under Layers. The raster distinguishes the Warm Barrens, Varrow, the Pale Holds, Deep Clans, Tide Courts, Ash Concord, the contested Sink, and Greyroot's Varrow-claim/Mycel-control distinction. This is a raster overlay, not editable vector boundary geometry. Six region pins sample their expected class directly; Drownlands and Ashward pins sample unassigned cells, but their nearest expected territory pixels are approximately 1.0 km and 22.8 km away, respectively. They may be offshore reference pins, so the coastline must be visually inspected before changing either anchor or mask. The compiler does not infer polygons from prose or point pins.
 
 The compiler is loaded and run during canon rebuild and map entry. Automated tests are included in the standard simulation test suite.
 
-**Not yet complete:** the existing terrain raster has not been proven to reproduce all canon landforms; the existing political raster has two known region-anchor coverage gaps (Drownlands and Ashward); region and kingdom vector polygons have not been authored; political raster boundaries have not been audited across their full extent against all claims and de facto control; settlement footprints, streets, and building geometry are not complete; the entire globe/known-world projection has not passed a metric calibration audit. The map must not be called physically or politically accurate until these checks pass.
+**Not yet complete:** the terrain raster has not been proven against every canon landform; the full political raster has not been audited cell-by-cell against all claims and de facto control; region and kingdom vector polygons have not been authored; settlement footprints, streets, and building geometry are incomplete; the globe/known-world projection has not passed a metric calibration audit; and no automated screenshot grid or representative-device performance matrix has yet certified all areas and zoom levels. The map must not be called physically or politically accurate or universally device-compatible until these checks pass.

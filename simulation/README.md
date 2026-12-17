@@ -59,6 +59,10 @@ The module is deliberately pure and isolated. A successful unit test does not ma
 
 **Status: implemented, tested, and connected to the dormant runtime coordinator; not active in the app.** The Observer module can focus any registered entity by stable ID, inspect its actual stored state and linked event history, and plant a thought into any target category once the world is active. Thought planting creates a journal event with explicit Observer provenance and a target-side record, and becomes a persistent memory input for an entity with a Mind Bible. It does not force the target's later behavior or advance world time by itself. The pre-start UI remains source-only. The cosmic entity renderer, app-wide live focus controls, and active mind-response service remain future work.
 
+## Deed source compiler
+
+**Status: implemented and tested as a conservative source compiler; not an action executor.** `app/src/main/assets/simulation/deeds.js` compiles the authoritative file 20 through the same Markdown parser used by Worldsmith. It currently indexes 106 action Deeds and three supporting catalogues, preserves all 434 authored Forms examples, validates the ten source fields, assigns stable Deed IDs, and resolves connected canon references. It extracts explicit currency mentions and only converts an unambiguous exact duration using Marrow's 26-hour day, 32-day month, and 388-day year. Ranges, approximate wording, eligibility, prerequisites, motives, costs, failure modes, and effects remain source text until their semantics can be validated. Every compiled Deed is explicitly marked non-executable. Tests run through the standard simulation suite.
+
 ## Mind and decision primitives
 
 **Status: implemented, canon-seeded, and connected to the dormant runtime coordinator; not active in the app.**

@@ -842,3 +842,51 @@ Snapshots are only produced while the clock is suspended. They include the regis
 ## 24. One world, one activation
 
 The world and its visual representation must be delivered as a single integrated release. Development may proceed in parallel across simulation and rendering, but neither may be activated as Marrow independently. Every authoritative event must have a visible representation appropriate to its scale, and every visible representation must derive from committed world state. The first live start is a deliberate one-time transition out of the Stillness, gated on integrated simulation, visual completeness, persistence/recovery, Observer access, and end-to-end causal presentation tests. No hidden background simulation, no premature clock, and no map-only launch as the living world.
+
+## Multi-agent orchestration: provider-neutral and perspective-isolated
+
+**Approved product requirement, 2026-12-17.** WorldSmith must be able to run multiple AI-backed minds concurrently, using owner-supplied provider keys and purchased credits, without disclosing to those minds that they are model agents or that Marrow is being simulated. The complete behavioral and security contract is in `simulation/MIND-BIBLES.md` §5A.
+
+This is a multi-agent orchestration layer over one authoritative world, not a multi-model world-state engine:
+- The world scheduler owns when a mind may decide. The AI gateway only transports bounded requests and responses.
+- Each agent request is isolated to one stable entity ID, one Mind Bible revision, one decision envelope, and one legitimate in-world perspective. No provider conversation or hidden memory is shared between entities.
+- Different providers/models may serve different minds. Provider selection is an owner-controlled operational assignment, not an in-world fact. The same model may serve many minds without merging them.
+- Dispatch independent decisions concurrently, but never let network completion order determine world outcomes. Every response is checked against the world and mind revisions on which it was based. Stale responses are re-evaluated or discarded.
+- Deterministic arbitration resolves conflicts. Accepted transactions commit serially through the world-state repository, event journal, spatial reducer, and mind persistence. The renderer sees only committed state and events.
+- AI is optional for every mind. Provider outages, missing keys, timeouts, rate limits, or exhausted credits fall back to deterministic decision rules without deleting, freezing, or rewriting the mind.
+
+### Provider gateway and spending controls
+
+The provider adapter must normalize request/response contracts without pretending that different providers have identical capabilities. Each adapter declares supported structured-output modes, context limits, usage reporting, cancellation behavior, and retry semantics. Provider/model configuration is versioned and replaceable without rewriting entity identity or memory.
+
+Credential and spending rules:
+- Keys are owner-managed secrets, stored only in platform-backed encrypted storage on Android or an explicitly secure credential/session mechanism on web. Never put keys in canon, source control, snapshots, event journals, Chronicle, logs, crash reports, prompts, analytics, or ordinary preferences/localStorage.
+- A shared budget ledger reserves estimated cost before dispatch, records provider-reported actual usage afterward, reconciles discrepancies, and blocks requests before the configured hard cap is exceeded. Per-provider and per-model usage is inspectable by the owner.
+- Parallel dispatch must reserve budget atomically. Retries and duplicate responses use idempotency keys so they cannot double-charge the world or double-commit an action. Unknown provider usage is treated conservatively until reconciled.
+- The gateway exposes no credentials or provider metadata to mind-context assembly. Mind requests are constructed from the allowlisted entity context, not from provider chat history.
+
+### Story and canon fidelity
+
+Canon is the immutable boundary of possibility and historical truth at Stillness. It is not a script for future events. The living story emerges from canon-grounded entities, geography, laws, capabilities, Deeds, needs, knowledge, resources, and deterministic processes. Unresolved canon remains unresolved; missing parameters cannot be filled with convenient model inventions.
+
+The event journal and authoritative state are the only sources of truth for what happened. A model can propose a decision or produce dialogue, but cannot declare an outcome. The same committed event must drive:
+- entity and relationship state;
+- location, movement, buildings, terrain, infrastructure, and political geometry where affected;
+- persistent memories and knowledge for actual witnesses/recipients;
+- Chronicle and historical records;
+- visible animation, scene staging, dialogue, map updates, and later inspection.
+
+The presentation layer must not invent a more dramatic version of events or omit a material consequence. If an event cannot yet be rendered faithfully, the world must not advance through that event until a verified presentation path exists. Visuals are a projection of the same causal history, not a second story generator.
+
+### Integration sequence and activation blockers
+
+This requirement is an architectural target, not a claim that multi-agent operation is already implemented. Required stages:
+1. Complete deterministic process contracts and production readiness verifiers; test replay, rollback, causal ordering, save/restore, and spatial consequences.
+2. Persist Mind Bibles and decision envelopes atomically with authoritative event transactions.
+3. Implement the provider-neutral gateway, encrypted key management, hard-budget ledger, per-provider adapters, concurrent dispatch, stale-response rejection, deterministic conflict arbitration, and deterministic fallback.
+4. Integrate AI proposals with Deed/action eligibility and canonical capability/cost/knowledge validation.
+5. Build event-to-world presentation coverage so every supported consequence is visibly and historically consistent.
+6. Run multi-agent stress, adversarial prompt isolation, provider failure, budget exhaustion, concurrency/replay, and full save/restore tests.
+
+Until these stages are implemented and verified, no production provider calls are dispatched and Marrow remains in Stillness. This section does not create readiness evidence or authorize activation.
+

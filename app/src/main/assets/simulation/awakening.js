@@ -54,6 +54,7 @@
       .sort((a, b) => a.entityId < b.entityId ? -1 : a.entityId > b.entityId ? 1 : 0);
     const seen = new Set();
     ordered.forEach(bible => {
+      if (!entityIds.has(bible.entityId)) throw new Error('awakening Mind Bible has no world entity: ' + bible.entityId);
       if (seen.has(bible.entityId)) throw new Error('duplicate awakening Mind Bible: ' + bible.entityId);
       seen.add(bible.entityId);
     });

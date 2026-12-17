@@ -1038,13 +1038,34 @@ function build(root, T, L, opts) {
       const st = diff * Math.min(1, dt * 6); const off = camera.position.clone().sub(controls.target); off.applyAxisAngle(new THREE.Vector3(0, 1, 0), st); camera.position.copy(controls.target).add(off);
       if (Math.abs(diff) < 0.002) turnTo = null;
     }
+    // OrbitControls normally rotates the camera around a fixed point far ahead.
+    // Convert its rotation into an in-place look: preserve camera position while
+    // moving the look target by the same rotational offset. Pan and dolly remain
+    // ordinary camera translations/zoom, and damping still supplies smooth motion.
+    const cameraBeforeControlUpdate = camera.position.clone();
+    const targetBeforeControlUpdate = controls.target.clone();
+    const distanceBeforeControlUpdate = cameraBeforeControlUpdate.distanceTo(targetBeforeControlUpdate);
     controls.update();
-    // keep the view over the map and above the ground
+    if (!fly && turnTo === null) {
+      const targetDelta = controls.target.clone().sub(targetBeforeControlUpdate);
+      const cameraDelta = camera.position.clone().sub(cameraBeforeControlUpdate);
+      const distanceAfterControlUpdate = camera.position.distanceTo(controls.target);
+      const distanceTolerance = Math.max(0.002, distanceBeforeControlUpdate * 0.0002);
+      if (Math.abs(distanceAfterControlUpdate - distanceBeforeControlUpdate) <= distanceTolerance) {
+        const rotationDelta = cameraDelta.sub(targetDelta);
+        if (rotationDelta.lengthSq() > 1e-12) {
+          camera.position.sub(rotationDelta);
+          controls.target.sub(rotationDelta);
+        }
+      }
+    }
+    // keep the camera over the map and above the ground
     const lim = S * 0.56;
     const cx = Math.max(-lim, Math.min(lim, controls.target.x)), cz = Math.max(-lim, Math.min(lim, controls.target.z));
     if (cx !== controls.target.x || cz !== controls.target.z) { tmp.set(cx - controls.target.x, 0, cz - controls.target.z); controls.target.add(tmp); camera.position.add(tmp); }
     const gt = groundAt(controls.target.x / S + 0.5, controls.target.z / S + 0.5);
-    controls.target.y += (gt - controls.target.y) * Math.min(1, dt * 3);
+    // Do not force the look target onto the terrain: free-look must retain its
+    // actual pitch rather than being pulled toward a distant ground point.
     const gc = groundAt(camera.position.x / S + 0.5, camera.position.z / S + 0.5) + 0.15;
     if (camera.position.y < gc) camera.position.y = gc;
     compass.querySelector('svg').style.transform = `rotate(${controls.getAzimuthalAngle()}rad)`;

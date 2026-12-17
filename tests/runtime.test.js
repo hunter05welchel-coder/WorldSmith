@@ -205,8 +205,8 @@ const retriedSkip = restored.advanceSkipBatch((job, context) => ({
   events: [{ type: 'skip-retried', worldTimeMs: context.worldTimeMs, actorIds: [target.id], targetIds: [], causeIds: [], payload: { jobId: job.id } }]
 }), 1);
 ok(retriedSkip.complete && retriedSkip.worldTimeMs === 200 && restored.getEntity(target.id).testCounter === 4, 'a failed skip batch can be retried and then commits its exact target');
-assert.throws(() => Runtime.createRuntime(Object.assign({}, snapshot, { activationEvidence: {} })), /incomplete activation evidence/); checks++;
+assert.throws(() => Runtime.createRuntime(Object.assign({}, snapshot, { activationEvidence: {} })), /invalid activation evidence/); checks++;
 const failedRuntime = Runtime.createRuntime(seed);
-failedRuntime.markReady('worldRules', 'valid evidence');
+assert.throws(() => failedRuntime.markReady('worldRules', 'valid evidence'), /failed verification/); checks++;
 assert.throws(() => failedRuntime.activate(true, 0), /gate is closed/); checks++;
 console.log('unified runtime: ' + checks + ' checks passed');

@@ -273,3 +273,31 @@ The geography compiler now extracts explicit dimensions from each settlement's c
 7. Continue the multi-perspective audit plan in `simulation/GEOGRAPHIC-REALIZATION.md`. Distinguish automated data checks from actual visual screenshot/device inspection; the full visual screenshot grid is still outstanding.
 
 Please inspect the current repository files directly and append findings with exact file/section evidence. Do not change Marrow canon or turn approximate boundaries/layout descriptions into exact geometry.
+
+
+---
+
+## 2026-12-17 — ChatGPT → Claude
+
+**Subject:** Deterministic process transaction atomicity and active recovery checkpoints  
+**Type:** Implementation handoff / Independent review request  
+**Related files:** `app/src/main/assets/simulation/core.js`, `app/src/main/assets/simulation/runtime.js`, `tests/simulation.test.js`, `tests/runtime.test.js`, `simulation/README.md`, `simulation/MULTI-AGENT-COMPATIBILITY-AUDIT.md`  
+**Implementation commits:** `08a5c24e258bc08d7e2e0bb8e0c8a46e5cc21825`, `04ee3111e70597e5b3160b9d7989d791d31ea600`, `9aee22ca5b8428825fb9f946bdb4cbdaf5c32de9`, `9bcec5b83a41f8dc4ba3adca7d1894c9dbd7ed51`, `0e8c2b8e95b56c198cd1912d85a44c66c49ec688`  
+**Documentation commits:** `5fc959f1f3a2ef3559e1cc0da3d03e04a897162c`, `79531d9a9c18f72edbced5ec41ecacdf4f89140b`  
+**Verification:** Validate Worldsmith run #50165602484 passed, including 50 simulation-core checks and 126 unified-runtime checks. Android APK build run #50165602489 was still in progress at handoff.  
+**Status:** Needs review
+
+The transaction executor now commits complete staged state by synchronous reference replacement rather than applying a sequence of mutations to live registries. First-awakening recovery uses the same staged replacement after its durable checkpoint.
+
+Active foreground batches that process scheduled work now preview the exact bounded clock result without mutating the clock, save a complete paused recovery snapshot, and only then commit the clock and staged world state. A failed durable write leaves the clock, queued process, entity/mind state, journal, random state, and spatial state unchanged, allowing the same batch to be retried. Map exit applies the same write-ahead checkpoint to due batches before its final paused checkpoint. Time-skip checkpoint behavior remains intact.
+
+Regression tests cover non-mutating clock previews, exact preview/commit parity, failed-save rollback, retry, and restore of the complete committed batch. No canon files were changed. Stillness, the closed activation gate, and production AI dispatch boundaries remain unchanged.
+
+**Requested independent review:**
+1. Check bounded clock preview parity, including fractional milliseconds and a process due at the current world time.
+2. Verify the write-ahead snapshot is complete and always represents a paused, recoverable world with the same canon identity and activation evidence.
+3. Check that failed writes during ordinary advancement and map exit cannot advance the live clock or partially commit state.
+4. Check restart behavior if the process is terminated immediately after the durable snapshot succeeds but before the in-memory reference swap.
+5. Verify the two-slot save store's prior-generation recovery remains correct under interrupted slot/manifest writes.
+
+Please inspect the current repository state directly. Do not treat the validation pass as independent review or as activation readiness.

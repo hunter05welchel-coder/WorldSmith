@@ -58,6 +58,21 @@ This is a substantial authored foundation. It does not mean the Deeds are alread
 
 "Populated" means the source field has text. It does not mean the value is already precise, structured, or executable. The runtime must not parse a sentence such as "weeks or months" into a fabricated exact duration.
 
+## Compiler implementation status
+
+The first source compiler is now implemented at `app/src/main/assets/simulation/deeds.js` and loaded by the app's canon rebuild. It uses the same Markdown parser as the editor and has automated coverage in `tests/deeds.test.js`.
+
+It currently:
+- compiles all 106 action entries while keeping the three supporting catalogues separate;
+- preserves all 434 indented Forms examples;
+- assigns stable Deed IDs and checks for duplicates;
+- preserves the original ten field values and records missing fields;
+- resolves connected references against the current world files;
+- extracts explicit currency mentions without pretending to know the full payment model;
+- converts only an unambiguous exact duration, using the approved 26-hour day, 32-day month, and 388-day year.
+
+It deliberately does **not** mark any Deed executable. Actor eligibility, prerequisites, motives, complete resource reservations, interruption rules, failure probabilities, causal effects, and entity-creation rules remain uncompiled. The app retains the compiler output as a source index, not as permission to execute actions.
+
 ## What this audit does and does not prove
 
 - It records 106 action entries across 17 domains and 434 authored Forms examples.
@@ -78,7 +93,7 @@ The new Mycel-specific entries explicitly cover network extension and corpse col
 
 1. Review the 434 Forms examples for canon consistency, cultural nuance, local geography, and unintended universal claims.
 2. Review the three catalogues for missing targets and ensure each catalogue item can be reached through at least one appropriate Deed.
-3. Convert the prose into a structured execution schema with explicit unknowns rather than invented numbers.
+3. Extend the implemented source compiler into a structured execution schema, keeping explicit unknowns rather than inventing numbers.
 4. Map every Deed to eligible actor types, prerequisite checks, costs, duration, success/failure effects, and affected entities.
 5. Run a coverage audit against households, settlements, factions, institutions, creatures, beings, and the established peoples.
 6. Add tests for resource conservation, valid actor eligibility, action interruption, and complete causal effects.

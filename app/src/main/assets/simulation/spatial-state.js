@@ -11,7 +11,7 @@
     'deFactoControl', 'claim', 'disputed', 'historicalBorder',
     'undergroundJurisdiction'
   ]);
-  const GEOMETRIES = new Set(['Point', 'LineString', 'Polygon', 'Volume']);
+  const GEOMETRIES = new Set(['Point', 'LineString', 'Polygon']);
   const SOURCES = new Set(['canon', 'simulation']);
 
   function clone(value) { return value == null ? value : JSON.parse(JSON.stringify(value)); }

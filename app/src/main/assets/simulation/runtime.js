@@ -9,6 +9,7 @@
   const Decisions = typeof module !== 'undefined' && module.exports ? require('./decisions.js') : root.WorldSimulationDecisions;
   const Observer = typeof module !== 'undefined' && module.exports ? require('./observer.js') : root.WorldSimulationObserver;
   const Snapshots = typeof module !== 'undefined' && module.exports ? require('./snapshot.js') : root.WorldSimulationSnapshots;
+  const Spatial = typeof module !== 'undefined' && module.exports ? require('./spatial-state.js') : root.WorldSimulationSpatialState;
 
   const REQUIRED = [
     'worldRules', 'deedResolvers', 'ecology', 'population', 'minds',
@@ -103,6 +104,19 @@
     let transactionSequence = 1;
     const saveStore = config.saveStore || null;
     let pendingSkip = input.pendingSkip == null ? null : clone(input.pendingSkip);
+    let spatialState = input.spatialState == null
+      ? Spatial.createState(worldId, input.canonRevision)
+      : clone(input.spatialState);
+    if (input.spatialState == null) {
+      spatialState.worldTimeMs = clock.elapsedMs();
+      spatialState.lastEventSequence = journal.lastSequence();
+    } else {
+      Spatial.validateState(spatialState);
+      if (spatialState.worldId !== worldId || spatialState.canonRevision !== input.canonRevision ||
+          spatialState.worldTimeMs !== clock.elapsedMs() || spatialState.lastEventSequence !== journal.lastSequence()) {
+        throw new Error('saved spatial state does not match the world clock, canon revision, or journal cursor');
+      }
+    }
 
     function assertActive() { if (lifecycle !== 'active') throw new Error('the integrated Marrow world is not active'); }
     function buildSnapshot() {
@@ -119,7 +133,8 @@
         processes: scheduler.pending(),
         journal: journal.list(),
         mindBibles: Array.from(minds.values()).map(clone),
-        pendingSkip: clone(pendingSkip)
+        pendingSkip: clone(pendingSkip),
+        spatialState: clone(spatialState)
       });
       snapshot.activationState = lifecycle === 'stillness' ? 'stillness' : 'paused';
       if (lifecycle === 'paused') snapshot.activationEvidence = clone(readiness);
@@ -200,6 +215,7 @@
         const due = scheduler.pending().filter(job => job.dueAtMs <= targetTime).slice(0, limit == null ? 1000 : integer(limit, 'process limit'));
         const staged = stagedRegistry();
         const stagedJournal = makeJournal(worldId, journal.list());
+        let stagedSpatialState = clone(spatialState);
         const stagedRandom = Core.createDeterministicRandom(random.snapshot());
         const transactions = [];
         due.forEach(job => {
@@ -223,7 +239,8 @@
           });
           events.forEach(event => {
             validateEvent(event, targetTime, staged, stagedJournal);
-            stagedJournal.append(event);
+            const committed = stagedJournal.append(event);
+            stagedSpatialState = Spatial.applyCommittedEvent(stagedSpatialState, committed);
           });
           transactions.push({ jobId: job.id, updates, events });
         });
@@ -234,6 +251,9 @@
           transaction.updates.forEach(update => registry.update(update.id, update.changes));
           transaction.events.forEach(event => journal.append(event));
         });
+        stagedSpatialState.worldTimeMs = newTime;
+        stagedSpatialState.lastEventSequence = journal.lastSequence();
+        spatialState = stagedSpatialState;
         lastMonotonicMs = monotonicMs;
         return { worldTimeMs: newTime, processed: due.map(job => job.id), events: transactions.reduce((all, item) => all.concat(item.events), []).map(clone), transactionCount: transactions.length };
       },
@@ -276,6 +296,7 @@
         if (batchTargetWorldTimeMs < startTimeMs) throw new Error('skip batch target cannot move world time backwards');
         const staged = stagedRegistry();
         const stagedJournal = makeJournal(worldId, journal.list());
+        let stagedSpatialState = clone(spatialState);
         const stagedRandom = Core.createDeterministicRandom(random.snapshot());
         const stagedScheduler = makeScheduler(scheduler.pending());
         const processed = [];
@@ -316,8 +337,9 @@
           });
           events.forEach(event => {
             validateEvent(event, processTimeMs, staged, stagedJournal);
-            stagedJournal.append(event);
-            emitted.push(clone(event));
+            const committed = stagedJournal.append(event);
+            stagedSpatialState = Spatial.applyCommittedEvent(stagedSpatialState, committed);
+            emitted.push(clone(committed));
           });
           cancellations.forEach(processId => {
             id(processId, 'cancelled process id');
@@ -346,6 +368,8 @@
         nextRegistry.forEach(entity => {
           if (!registry.get(entity.id)) throw new Error('skip cannot create entities until the entity-creation transaction is implemented');
         });
+        stagedSpatialState.worldTimeMs = newWorldTimeMs;
+        stagedSpatialState.lastEventSequence = stagedJournal.lastSequence();
         const frozenClock = clock.snapshot();
         const checkpointSnapshot = Snapshots.createSnapshot({
           worldId,
@@ -359,7 +383,8 @@
           processes: stagedScheduler.pending(),
           journal: stagedJournal.list(),
           mindBibles: Array.from(minds.values()).map(clone),
-          pendingSkip: nextPendingSkip
+          pendingSkip: nextPendingSkip,
+          spatialState: clone(stagedSpatialState)
         });
         checkpointSnapshot.activationState = 'paused';
         checkpointSnapshot.activationEvidence = clone(readiness);
@@ -374,6 +399,7 @@
         stagedJournal.list().slice(journal.list().length).forEach(event => journal.append(event));
         scheduler = stagedScheduler;
         random = stagedRandom;
+        spatialState = stagedSpatialState;
         clock.advanceSkip(newWorldTimeMs - startTimeMs);
         pendingSkip = nextPendingSkip;
         return {
@@ -427,6 +453,8 @@
           causeIds: causeIds || [],
           worldTimeMs: clock.elapsedMs()
         });
+        spatialState = Spatial.applyCommittedEvent(spatialState, result.event);
+        spatialState.worldTimeMs = clock.elapsedMs();
         const bible = minds.get(targetId);
         if (bible) {
           const memory = {
@@ -451,7 +479,8 @@
           worldTimeMs: clock.elapsedMs(),
           entities: registry.list(),
           events: journal.list(),
-          relationships: clone(relationships)
+          relationships: clone(relationships),
+          spatialState: clone(spatialState)
         };
       },
       snapshot() {
@@ -475,6 +504,7 @@
           pendingProcessCount: scheduler.pending().length,
           eventCount: journal.list().length,
           mindCount: minds.size,
+          spatialFeatureCount: spatialState.features.length,
           pendingSkip: clone(pendingSkip),
           randomState: random.snapshot(),
           activation: this.readiness()

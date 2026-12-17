@@ -38,6 +38,17 @@ ok(restoredFractionalClock.advanceTo(100.67) === 34, 'fractional clock remainder
 restoredFractionalClock.suspend(100.67);
 assert.throws(() => Core.createWorldClock(0, 1), /between zero and one/); checks++;
 
+const boundedClock = Core.createWorldClock();
+boundedClock.resume(1000);
+ok(boundedClock.projectedElapsedMs(1010) === 10, 'bounded clock exposes projected elapsed world time without committing it');
+const boundedFirst = boundedClock.advanceToBounded(1010, 4);
+ok(boundedFirst.elapsedMs === 4 && boundedFirst.monotonicMs === 1004 && boundedFirst.projectedElapsedMs === 10,
+  'bounded clock commits only the requested world-time prefix and retains elapsed monotonic backlog');
+ok(boundedClock.projectedElapsedMs(1010) === 10, 'uncommitted monotonic time remains available to the next process batch');
+const boundedSecond = boundedClock.advanceToBounded(1010, 10);
+ok(boundedSecond.elapsedMs === 10 && boundedSecond.monotonicMs === 1010, 'bounded clock catches up exactly when the backlog limit is removed');
+boundedClock.suspend(1010);
+
 const scheduler = Core.createScheduler();
 scheduler.schedule({ id: 'late', type: 'routine', dueAtMs: 20 });
 scheduler.schedule({ id: 'second', type: 'decision', dueAtMs: 10, priority: 2 });

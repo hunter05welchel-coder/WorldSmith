@@ -890,3 +890,22 @@ This requirement is an architectural target, not a claim that multi-agent operat
 
 Until these stages are implemented and verified, no production provider calls are dispatched and Marrow remains in Stillness. This section does not create readiness evidence or authorize activation.
 
+## Unified deterministic transaction path
+
+**Implementation checkpoint, 2026-12-17.** Ordinary foreground advancement and suspended time-skip batches now use the same staged due-process executor in `runtime.js`. Both paths apply the same transaction fields: entity updates, causal events, scheduled jobs, cancellations, and version-checked Mind Bible replacements. Work is resolved in scheduler order (due time, priority, insertion sequence), with a bounded process count. Newly scheduled work may run in the same batch only when its due time is strictly later than the cause process time. Cancellation is applied before the next due job is selected. Each resolver is replayed against cloned identical entity and random inputs; divergent transaction output or random consumption rejects the batch.
+
+All due work is staged against cloned entity, scheduler, journal, random, spatial, and mind state. Event validation and spatial reduction occur before authoritative state is replaced. Mind updates must advance the mind revision and every stored memory or event-sourced knowledge item must reference an event present in the staged causal journal. A failed resolver or invalid mind reference leaves the authoritative clock, entities, journal, scheduler, random state, spatial state, and minds unchanged. Ordinary advancement commits staged work in memory before moving the active clock; the existing lifecycle suspension checkpoint remains the durable save boundary. Time-skip batches write a complete validated snapshot before swapping staged state into the runtime, so failed persistence does not partially commit a batch.
+
+Observer thought planting now uses the same staging principle: the thought event, entity intervention record, recipient Mind Bible memory, and spatial event projection are prepared before any authoritative state is changed.
+
+### First-waking transaction
+
+`simulation/awakening.js` prepares the mandatory first-waking transition. Before the first world-clock resume, the runtime creates one causal `stillness-curse-dissolved` event and one private, cognition-tailored communication for every Mind Bible seeded from Stillness. The event records delivery identities and counts, not the private message text. Each message is stored only in its recipient's new communication memory. The Choir is handled as its single distributed Mind Bible.
+
+The transition clears pre-awakening memories, acquired knowledge, remembered relationships, prior intentions, and memory-dependent biographical/language fields while retaining the entity's present nature, body-level/sensory properties, temperament, drives, and authored capabilities. The communication conveys the frozen-by-curse, mysterious-dissolution, and resulting-memory-loss facts as direct mental meaning, so delivery does not assume the recipient remembers a language. The source's identity, curse origin, and purpose remain unrevealed. The complete staged event and all Mind Bible replacements are checkpointed together before the clock is allowed to resume. Existing awakening event detection makes retries idempotent.
+
+A new `worldOpening` readiness component is required. Its production verifier is intentionally absent, so this feature does not create readiness evidence or open the activation gate.
+
+### Remaining transaction work
+
+This is not yet the complete world transaction system. Canonically validated entity creation and mind creation, relationship-store mutations, full decision envelopes, durable transaction outbox/recovery for ordinary active intervals, production resolver catalogues, and provider-neutral multi-agent proposal arbitration remain unfinished. The current implementation also needs full automated CI validation and replay/rollback coverage across all persisted transaction partitions. Do not infer activation readiness from this checkpoint.

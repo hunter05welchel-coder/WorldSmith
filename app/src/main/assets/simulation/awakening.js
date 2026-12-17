@@ -209,8 +209,13 @@
 
   function recover(journal, mindBibles, entities) {
     if (!Array.isArray(journal) || !Array.isArray(mindBibles)) throw new Error('awakening recovery requires journal and Mind Bible arrays');
-    const event = journal.find(item => item && item.type === EVENT_TYPE && item.payload && item.payload.version === VERSION);
-    if (!event) return null;
+    const openingEvents = journal.filter(item => item && item.type === EVENT_TYPE);
+    if (!openingEvents.length) return null;
+    if (openingEvents.length !== 1) throw new Error('world history contains multiple first-waking events');
+    const event = openingEvents[0];
+    if (!event.payload || event.payload.version !== VERSION) {
+      throw new Error('first-waking event version is unsupported; refusing to repeat the memory wipe');
+    }
     const targetIds = Array.isArray(event.targetIds) ? event.targetIds : [];
     const deliveries = event.payload.deliveries;
     if (!Array.isArray(deliveries) || deliveries.length !== targetIds.length ||
@@ -228,10 +233,12 @@
       }
       deliveriesById.set(delivery.entityId, delivery);
     });
-    const biblesById = new Map(mindBibles.map(inputBible => {
+    const biblesById = new Map();
+    mindBibles.forEach(inputBible => {
       const bible = Minds.createMindBible(inputBible);
-      return [bible.entityId, bible];
-    }));
+      if (biblesById.has(bible.entityId)) throw new Error('duplicate Mind Bible during first-waking recovery: ' + bible.entityId);
+      biblesById.set(bible.entityId, bible);
+    });
     if (entities) {
       const entityIds = new Set(entities.map(entity => entity && entity.id));
       eligibleMindEntities(entities).forEach(entity => {

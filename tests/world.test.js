@@ -205,6 +205,6 @@ ok(formExampleCounts.reduce((sum, count) => sum + count, 0) >= 300, 'Deed catalo
 const allianceDeed = deedEntries.find(e => e.name === 'Make an Alliance');
 ok(allianceDeed && W.field(allianceDeed, 'Forms').includes('[[07 > The Choir]]'), 'Mycel alliance example links to its authoritative faction entry');
 const simArchitecture = fs.readFileSync(path.join(__dirname, '..', 'simulation/ARCHITECTURE.md'), 'utf8');
-ok(/No autonomous simulation runtime is implemented yet/i.test(simArchitecture), 'simulation documentation distinguishes design from implementation');
+ok(/no autonomous world processes are running/i.test(simArchitecture) && /activation gate is closed/i.test(simArchitecture), 'simulation documentation distinguishes implemented foundations from an inactive world');
 
 console.log('world logic: ' + n + ' checks passed');

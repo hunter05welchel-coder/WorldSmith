@@ -64,4 +64,8 @@ assert.throws(() => Awakening.prepare({
   worldId: 'awakening-test', worldTimeMs: 0, nextEventSequence: 1,
   entities, mindBibles: [Object.assign({}, minds[0], { entityId: 'missing' })]
 }), /no world entity/);
+assert.throws(() => Awakening.prepare({
+  worldId: 'awakening-test', worldTimeMs: 0, nextEventSequence: 1,
+  entities, mindBibles: minds.slice(1)
+}), /eligible living mind is missing/);
 console.log('Stillness awakening: all checks passed');

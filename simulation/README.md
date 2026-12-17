@@ -57,11 +57,11 @@ The module is deliberately pure and isolated. A successful unit test does not ma
 
 ## Observer primitives
 
-**Status: implemented and tested in isolation; not active in the app.** The `app/src/main/assets/simulation/observer.js` module can focus any registered entity by stable ID, inspect its actual stored state and linked event history, and plant a thought into any target category. Thought planting creates a journal event with explicit Observer provenance and a target-side record. It does not force the target's later behavior or advance world time. Tests are in `tests/observer.test.js`, included in the simulation test suite. The cosmic entity renderer, app-wide focus controls, full mind-response service, and persistent integration remain future work.
+**Status: implemented, tested, and connected to the dormant runtime coordinator; not active in the app.** The Observer module can focus any registered entity by stable ID, inspect its actual stored state and linked event history, and plant a thought into any target category once the world is active. Thought planting creates a journal event with explicit Observer provenance and a target-side record, and becomes a persistent memory input for an entity with a Mind Bible. It does not force the target's later behavior or advance world time by itself. The pre-start UI remains source-only. The cosmic entity renderer, app-wide live focus controls, and active mind-response service remain future work.
 
 ## Mind and decision primitives
 
-**Status: implemented and under CI verification; not active in the app.**
+**Status: implemented, canon-seeded, and connected to the dormant runtime coordinator; not active in the app.**
 
 - Mind records and context assembly: `app/src/main/assets/simulation/minds.js`
 - Strict intention/action proposal gate: `app/src/main/assets/simulation/decisions.js`
@@ -70,9 +70,9 @@ The module is deliberately pure and isolated. A successful unit test does not ma
 - Context assembly is allowlisted. Ordinary minds receive only their own mind state, supplied perceptions, eligible actions, and acquired knowledge. Beings receive a separate explicit world-awareness channel. Distributed minds receive their own network-perception channel.
 - The proposal gate accepts only currently eligible action IDs, approved targets, declared scalar parameters, and knowledge claims supported by the mind's own memory/knowledge IDs. It returns a proposal, never a state mutation.
 - Internal metadata keys are excluded from assembled context. Observer intervention provenance is concealed from the inhabitant.
-- Exclusions: no AI provider adapter, API-key handling, budget ledger, mind scheduler, runtime save integration, app loading, or live world execution.
+- Exclusions: no AI provider adapter, API-key handling, budget ledger, autonomous mind scheduler, active app runtime, or live world execution. The app loads the modules but does not instantiate or activate the runtime.
 
-The next boundary is durable persistence for mind records and validated event/action transactions. Provider integration comes after that boundary, not before it.
+Mind records, event history, process state, and world entities now share the same paused snapshot and two-slot save store. The next boundary is a complete event-to-visual projection path and a real end-to-end recovery test on Android. Provider integration comes after those boundaries, not before them.
 
 ## Canon-derived Mind Bible seeding
 
@@ -80,7 +80,7 @@ The next boundary is durable persistence for mind records and validated event/ac
 
 ## Durable save foundation
 
-**Status: implemented in isolation; native bridge hardened; not yet connected to a running world.**
+**Status: implemented and connected to the dormant runtime coordinator; native bridge hardened; no live world is running.**
 
 - Save store: `app/src/main/assets/simulation/persistence.js`
 - Tests: `tests/persistence.test.js`, invoked by `tests/simulation.test.js`

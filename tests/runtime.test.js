@@ -60,7 +60,7 @@ ok(!denied.ok, 'AI decision proposals are rejected unless the action is eligible
 assert.throws(() => runtime.markReady('mapProjection', 'ok'), /meaningful evidence/); checks++;
 Runtime.REQUIRED_READINESS.forEach(component => runtime.markReady(component, 'verified-test-evidence:' + component));
 ok(runtime.readiness().ready, 'activation requires evidence for every simulation and visual subsystem');
-const resetGate = Runtime.createRuntime(seed);
+const resetGate = Runtime.createRuntime(testSeed);
 Runtime.REQUIRED_READINESS.forEach(component => resetGate.markReady(component, 'verified-test-evidence:' + component));
 resetGate.addMindBible({
   entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,

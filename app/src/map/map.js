@@ -235,6 +235,9 @@ export function mount(el, opts) {
     try { api = build(root, T, L, opts); } catch (e) { console.error(e); root.innerHTML = '<div class="wm-msg">This device can\'t show the 3D map.</div>'; return; }
     for (const k in api) if (!(k in stub)) stub[k] = api[k];
     queued.forEach(f => f());
+    if (typeof opts.onReady === 'function') {
+      try { opts.onReady(stub); } catch (error) { console.error(error); }
+    }
   }).catch(e => { console.error(e); msg.textContent = 'The map data couldn\'t be read.'; });
   return stub;
 }

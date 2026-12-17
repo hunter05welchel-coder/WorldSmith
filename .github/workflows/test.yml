@@ -52,5 +52,6 @@ jobs:
           node --check app/src/main/assets/simulation/spatial-state.js
           node --check app/src/main/assets/simulation/snapshot.js
           node --check app/src/main/assets/simulation/runtime.js
+          node --check app/src/main/assets/simulation/lifecycle-controller.js
       - name: Run world and simulation tests
         run: npm test

@@ -398,7 +398,7 @@ A dedicated regression suite covers Stillness rejection, active publication, dup
 
 ## Review 21 — Native Android lifecycle handoff and app-shell validation
 
-- Android `MainActivity.onPause()` now invokes `window.__appBackground()` before pausing the WebView. `onResume()` resumes the WebView and invokes the existing page foreground hook. The foreground hook refreshes/syncs only; it never enters Marrow or catches up elapsed offline time.
+- Android `MainActivity.onPause()` now invokes `window.__appBackground()` and waits for its JavaScript evaluation callback before pausing WebView timers, allowing the synchronous native save bridge to finish first. `onResume()` resumes the WebView and invokes the existing page foreground hook. The foreground hook refreshes/syncs only; it never enters Marrow or catches up elapsed offline time.
 - Map-route navigation and Back navigation request a runtime suspension before leaving the mounted map route. Browser visibility and page-hide hooks remain as additional safeguards.
 - Added an app-shell syntax regression test that compiles every inline JavaScript block, catching errors that map/simulation module syntax checks cannot see.
 - Validation run #485 passed on source commit `5529445f5fbd5357d14a76a60fc43177b1588ddf`, including map bundle generation, JavaScript syntax checks, inline app-shell syntax, camera transform tests, lifecycle-controller tests, runtime/snapshot/persistence tests, and the full existing world/simulation suite.

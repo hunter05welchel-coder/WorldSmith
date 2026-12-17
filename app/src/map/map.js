@@ -221,6 +221,7 @@ export function mount(el, opts) {
     mode() { return api ? api.mode() : 'map'; },
     view() { return api ? api.view() : opts.view; },
     renderOnce(t) { if (api) api.renderOnce(t); },
+    setSpatialState(state) { if (api) api.setSpatialState(state); else queued.push(() => api.setSpatialState(state)); },
     pause() { if (api) api.pause(); else queued.push(() => api.pause()); },
     resume() { if (api) api.resume(); else queued.push(() => api.resume()); },
     ready() { return !!api; },
@@ -418,9 +419,7 @@ function build(root, T, L, opts) {
   }
   function spatialWorldPoint(coordinate) {
     const x = coordinate[0] / MAP_FRAME_KM, y = coordinate[1] / MAP_FRAME_KM;
-    const p = toWorld(x, y, land.heightAt(x, y));
-    if (coordinate.length > 2) p.y += Math.max(0, coordinate[2]) * UNIT;
-    return p;
+    return toWorld(x, y, coordinate.length > 2 ? coordinate[2] : land.heightAt(x, y));
   }
   function makeSpatialObject(feature) {
     const color = spatialStyles[feature.layer] || 0xc8c3ba;

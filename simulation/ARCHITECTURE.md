@@ -67,7 +67,7 @@ The current owner-approved rules are:
 - The world runs only while the living map/world view is actively open and being viewed. Leaving that view suspends the world even if Worldsmith remains open on another screen; closing or backgrounding the app also suspends it.
 - All places continue to advance while the living map is active. Camera position, zoom, focus, and scene selection must never determine which places exist or progress.
 - There is no ordinary pause control and no offline catch-up.
-- The approved skip choices are a day, week, month, or year. A skip runs the world through the requested interval, then freezes and presents a Chronicle log. Closing that log resumes ordinary real-time operation. A skip cannot be undone.
+- The approved skip choices are a day, week, month, or year, including multiple years. Their elapsed durations are exact: 1, 7, 32, and 388 Marrow days respectively. A month is a 32-day elapsed interval; a year is the complete 388-day calendar cycle, including the four Dead Days. Skip targets are computed on absolute world time, never by mutating date fields. A skip runs the world through the requested interval, then freezes and presents a Chronicle log. Closing that log resumes ordinary real-time operation. A skip cannot be undone.
 
 The calendar implementation in app/src/map/calendar.js is the current reference for the 26-hour day, 388-day year, and calendar conversion. Do not create a second incompatible calendar implementation.
 
@@ -100,7 +100,7 @@ The skip is a request to advance the authoritative world to a target timestamp. 
 - Preserve all consequential events in the journal. The visible log may summarize routine events, but it must not erase the underlying history.
 - Spend AI only on the highest-priority moments during a skip. Deterministic rules continue to process ordinary events.
 - Make skip execution idempotent: reopening or retrying a partially completed skip must not duplicate births, costs, journeys, attacks, or other effects.
-- A 32-day month is the natural calendar unit, but the exact behavior of a month skip across the four Dead Days should be confirmed before shipping the time-skip feature. A year skip is 388 days.
+- Month and year skip semantics are fixed elapsed-time units: 32 and 388 Marrow days. Dead Days are included in the 388-day year and remain ordinary elapsed world time; they are not a thirteenth month. Absolute-time arithmetic handles crossings cleanly without dropping or duplicating calendar days.
 
 ## 5. Runtime architecture
 

@@ -10,6 +10,15 @@
   const VERSION = 'stillness-awakening-v1';
   const clone = value => value == null ? value : JSON.parse(JSON.stringify(value));
 
+  function opaqueMindKey(entityId) {
+    let hash = 2166136261;
+    for (let i = 0; i < entityId.length; i++) {
+      hash ^= entityId.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(16).padStart(8, '0');
+  }
+
   function messageFor(bible) {
     const mode = bible.cognitionMode;
     const opening = mode === 'creature'
@@ -99,7 +108,7 @@
       next.capabilities.skills = '';
       next.revision = bible.revision + 1;
       next.memories.push({
-        id: 'stillness-awakening:' + bible.entityId,
+        id: 'stillness-awakening:' + opaqueMindKey(bible.entityId),
         eventId,
         content: message.content,
         source: 'communication',
@@ -112,7 +121,7 @@
         nextBible: validated,
         delivery: {
           entityId: bible.entityId,
-          messageId: 'stillness-awakening:' + bible.entityId,
+          messageId: 'stillness-awakening:' + opaqueMindKey(bible.entityId),
           messageVersion: VERSION,
           delivery: message.delivery,
           sourcePerceivedAs: message.sourcePerceivedAs

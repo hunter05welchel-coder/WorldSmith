@@ -4,7 +4,7 @@
    calendar, sun and moons come from canon in calendar.js.
    Map coordinates are 0..1 west→east (x) and north→south (y); entries store them ×100 as "Map pin: x, y". */
 import * as THREE from 'three';
-import { rebaseOrbitCamera } from './camera-motion.js';
+import { rebaseOrbitCamera, panScaleForDistance, keyboardPanSpeed } from './camera-motion.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM, MAP_KM, MAP_FRAME_KM } from './globe.js';
 import { BEASTS, placeOf, loadBeast, face, makeSea } from './beasts.js';
@@ -1017,7 +1017,7 @@ function build(root, T, L, opts) {
     }
 
     // keyboard: pan, turn, zoom
-    const az = controls.getAzimuthalAngle(), sp = camera.position.distanceTo(controls.target) * 0.9 * dt;
+    const az = controls.getAzimuthalAngle(), sp = keyboardPanSpeed(camera.position.distanceTo(controls.target)) * dt;
     const fwd = new THREE.Vector3(-Math.sin(az), 0, -Math.cos(az)), right = new THREE.Vector3(Math.cos(az), 0, -Math.sin(az));
     const mv = new THREE.Vector3();
     if (keys.w || keys.arrowup) mv.add(fwd); if (keys.s || keys.arrowdown) mv.sub(fwd);
@@ -1044,6 +1044,9 @@ function build(root, T, L, opts) {
     // position during rotation, while carrying actual pan translation with it.
     const cameraBeforeControlUpdate = camera.position.clone();
     const targetBeforeControlUpdate = controls.target.clone();
+    // OrbitControls scales pointer-pan distance with camera distance. A bounded
+    // square-root boost prevents close-up panning from becoming nearly immobile.
+    controls.panSpeed = 0.9 * panScaleForDistance(cameraBeforeControlUpdate.distanceTo(targetBeforeControlUpdate));
     controls.update();
     if (!fly && turnTo === null) {
       const cameraAfterControlUpdate = camera.position.clone();

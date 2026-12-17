@@ -489,7 +489,7 @@ const durableAdvance = durableRuntime.advance(510, () => ({
 ok(durableAdvance.checkpoint && durableAdvance.checkpoint.generation === 2,
   'successful active process transaction persists its complete paused recovery checkpoint before commit');
 ok(durableRuntime.diagnostics().worldRevision === durableInitialRevision + 1 &&
-  durableAdvance.checkpoint.snapshot.worldRevision === durableInitialRevision + 1,
+  durableStore.load().state.worldRevision === durableInitialRevision + 1,
   'successful active transaction persists and commits the same next world revision');
 const durableRestore = Runtime.loadRuntime(durableStore, { requirePaused: true });
 ok(durableRestore.ok && durableRestore.runtime.getEntity(target.id).durableWrite === 'committed' &&

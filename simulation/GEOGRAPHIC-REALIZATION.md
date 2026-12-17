@@ -404,3 +404,13 @@ A dedicated regression suite covers Stillness rejection, active publication, dup
 - Validation run #485 passed on source commit `5529445f5fbd5357d14a76a60fc43177b1588ddf`, including map bundle generation, JavaScript syntax checks, inline app-shell syntax, camera transform tests, lifecycle-controller tests, runtime/snapshot/persistence tests, and the full existing world/simulation suite.
 - Latest APK build for the Android lifecycle handoff was queued after the validation run. Device testing remains required to verify actual Activity/WebView lifecycle ordering and durable writes under process termination.
 - The living runtime is still not started by app initialization, map opening, foregrounding, or navigation. The app shell has no activation approval or readiness-mutation API.
+
+
+## Review 22 — Zoom-aware camera movement and mounted-map lifecycle guard
+
+- Fixed the close-zoom movement slowdown at its source. OrbitControls scales pointer panning in proportion to camera distance, while keyboard movement previously used the same linear distance multiplier. Both caused map navigation to become sluggish as the camera approached the terrain.
+- Pointer pan now uses a bounded square-root compensation relative to a 90-unit reference distance, capped at 10×. Keyboard movement uses the matching square-root distance curve below the reference zoom and preserves its existing linear speed at and beyond the reference distance. Rotation and zoom sensitivity are unchanged.
+- Added pure helper tests for baseline behavior, close-zoom compensation, far-zoom preservation, and invalid inputs.
+- Tightened the lifecycle controller's map-active predicate to require the map route, a successfully mounted map instance, and a visible document. Unmounting the map now requests a suspension/checkpoint before renderer teardown, including same-route remounts. Existing route-exit and app-background suspension remain in place.
+- No automatic entry, activation approval, readiness mutation, runtime advancement, or runtime-to-map bridge instantiation was added. Stillness remains unchanged and the activation gate remains closed. The deterministic process resolver and complete living simulation are not connected, so there is still no safe basis for a live advancement loop.
+- Automated CI and APK validation results for this review are recorded after the corresponding runs complete. No physical-device camera-feel test or full visual audit is claimed.

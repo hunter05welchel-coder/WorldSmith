@@ -120,7 +120,25 @@ restored.enterMarrow(100000);
 ok(restored.lifecycle() === 'active' && restored.insideMarrow(), 'restored world resumes only on explicit map entry after recovering complete activation evidence');
 const afterReentry = restored.advance(100010, () => ({ updates: [], events: [] }));
 ok(afterReentry.worldTimeMs === 20, 'time spent outside Marrow is excluded when the map is reopened');
+restored.schedule({ id: 'skip-parent', type: 'seasonal-parent', dueAtMs: 30 });
 restored.leaveMarrow(100010);
+const skipped = restored.skipTo(100, (job, context) => {
+  if (job.id === 'skip-parent') return {
+    updates: [{ id: target.id, changes: { testCounter: 2 } }],
+    events: [{ type: 'seasonal-parent-resolved', worldTimeMs: context.worldTimeMs, actorIds: [target.id], targetIds: [], causeIds: [planted.event.id], payload: { scheduledTimeMs: context.scheduledTimeMs } }],
+    schedule: [{ id: 'skip-child', type: 'seasonal-child', dueAtMs: 40, payload: { entityId: target.id } }]
+  };
+  return {
+    updates: [{ id: target.id, changes: { testCounter: 3 } }],
+    events: [{ type: 'seasonal-child-resolved', worldTimeMs: context.worldTimeMs, actorIds: [target.id], targetIds: [], causeIds: ['runtime-test:3'], payload: { jobId: job.id } }]
+  };
+});
+ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed.join(',') === 'skip-parent,skip-child', 'suspended time skip resolves scheduled processes and newly created causal work before reaching its exact target');
+ok(restored.getEntity(target.id).testCounter === 3, 'time skip commits all process state changes to the authoritative entity registry');
+ok(restored.journal().some(event => event.type === 'seasonal-child-resolved' && event.worldTimeMs === 40), 'time skip preserves each event at its actual scheduled world time');
+ok(restored.diagnostics().pendingProcessCount === 0, 'time skip drains all scheduled work due before the target');
+assert.throws(() => restored.skipTo(99, () => ({ updates: [], events: [] })), /backwards/); checks++;
+assert.throws(() => restored.skipTo(110, () => ({ updates: [], events: [] })), /suspended/); checks++;
 assert.throws(() => Runtime.createRuntime(Object.assign({}, snapshot, { activationEvidence: {} })), /incomplete activation evidence/); checks++;
 const failedRuntime = Runtime.createRuntime(seed);
 failedRuntime.markReady('worldRules', 'valid evidence');

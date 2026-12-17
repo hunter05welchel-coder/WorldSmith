@@ -85,6 +85,9 @@ console.log('Physical terrain audit: ' + JSON.stringify({
   vellStartHeightM: vellStartHeight, vellEndHeightM: vellEndHeight,
   sinkCenterHeightM: sinkCenterHeight, sinkRimHeightsM: sinkRimHeight
 }));
+ok(landBounds.count > 10000 && landBounds.minX >= 0 && landBounds.maxX < heightN, 'the physical land mask occupies a bounded, non-empty area of the terrain frame');
+ok(vellStartHeight > vellEndHeight, 'the Vell descends from its Spine source toward its coastal mouth');
+ok(sinkCenterHeight < Math.min(...sinkRimHeight), 'the Sink is a real elevation depression below its sampled rim');
 const realmDelta = zlib.inflateSync(Buffer.from(terrain.realm, 'base64'));
 const realmPixels = new Uint8Array(realmSize * realmSize);
 for (let row = 0; row < realmSize; row++) for (let col = 0; col < realmSize; col++) {

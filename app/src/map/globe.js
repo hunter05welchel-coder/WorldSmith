@@ -4,8 +4,11 @@
 import * as THREE from 'three';
 
 export const PLANET_KM = 69911;           // radius, km
-export const MAP_KM = 940;                 // width of the detailed map, km
-export const W = MAP_KM / PLANET_KM;       // the map's width as an angle on the globe (radians)
+export const MAP_KM = 940;                 // known-world patch width, km
+export const MAP_FRAME_KM = 1000;          // full detailed terrain frame, km
+export const FRAME_MARGIN_KM = (MAP_FRAME_KM - MAP_KM) / 2; // 30 km of uncharted frame beyond each patch edge
+export const W = MAP_KM / PLANET_KM;       // known-world patch angle on the globe (radians)
+export const FRAME_W = MAP_FRAME_KM / PLANET_KM; // coordinate scale for the full detailed terrain frame
 export const LAT0 = 40 * Math.PI / 180, LON0 = 0;  // canon: the known lands lie about 40° north (02 > The Size of Marrow)
 export const ALT_HAND = 0.0165;            // camera height (in planet radii) where globe and map meet
 export const ALT_MAX = 6.5;
@@ -15,8 +18,8 @@ export const northOf2 = (lat, lon) => new THREE.Vector3(-Math.sin(lat) * Math.si
 export const dirOf = (lat, lon, v = new THREE.Vector3()) => v.set(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon));
 const northOf = (lat, lon) => new THREE.Vector3(-Math.sin(lat) * Math.sin(lon), Math.cos(lat), -Math.sin(lat) * Math.cos(lon));
 const C = dirOf(LAT0, LON0), E = new THREE.Vector3(Math.cos(LON0), 0, -Math.sin(LON0)), N = northOf(LAT0, LON0);
-export const mapToDir = (x, y) => C.clone().addScaledVector(E, (x - 0.5) * W).addScaledVector(N, -(y - 0.5) * W).normalize();
-export function dirToMap(d) { const cd = d.dot(C); return { x: 0.5 + d.dot(E) / cd / W, y: 0.5 - d.dot(N) / cd / W, front: cd > 0 }; }
+export const mapToDir = (x, y) => C.clone().addScaledVector(E, (x - 0.5) * FRAME_W).addScaledVector(N, -(y - 0.5) * FRAME_W).normalize();
+export function dirToMap(d) { const cd = d.dot(C); return { x: 0.5 + d.dot(E) / cd / FRAME_W, y: 0.5 - d.dot(N) / cd / FRAME_W, front: cd > 0 }; }
 export const latLonOf = d => ({ lat: Math.asin(clamp(d.y, -1, 1)), lon: Math.atan2(d.x, d.z) });
 export const wrapAng = a => Math.atan2(Math.sin(a), Math.cos(a));
 

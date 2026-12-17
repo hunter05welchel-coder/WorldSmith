@@ -50,6 +50,7 @@ for (const transition of prepared.transitions) {
   assert.strictEqual(bible.memories[0].visibility, 'recipient-only', 'the new communication is private to its receiving mind');
   assert.ok(bible.memories[0].content.includes('mysteriously dissolved'));
   assert.ok(bible.memories[0].content.includes('wiped away your memories'));
+  assert.ok(bible.memories[0].content.includes('how you came to be here'), 'the message addresses confusion about location and circumstances');
   assert.strictEqual(bible.personality.temperament, 'Patient', 'present temperament remains');
   assert.strictEqual(bible.capabilities.skills, '', 'memory-dependent learned skills are not restored as remembered knowledge');
   assert.strictEqual(bible.identity.selfNameKnown, false, 'a remembered name is not restored as self-knowledge');

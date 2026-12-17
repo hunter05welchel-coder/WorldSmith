@@ -182,6 +182,25 @@ creationRuntime.advance(43, job => ({
   relationshipChanges: [{ operation: 'remove', id: 'relationship:newborn-parent' }]
 }), 1);
 ok(!creationRuntime.presentationFrame().relationships.some(item => item.id === 'relationship:newborn-parent'), 'relationship removal is applied transactionally after its causal event');
+
+creationRuntime.schedule({ id: 'invalid-relationship-create', type: 'invalid-relationship-create', dueAtMs: 4 });
+const beforeInvalidCreate = creationRuntime.diagnostics();
+assert.throws(() => creationRuntime.advance(44, job => ({
+  createEntities: [{
+    id: 'sim:invalid:fixture', type: 'test-fixture', name: 'Invalid',
+    stateKind: 'simulation-generated',
+    provenance: { processId: job.id, processType: job.type, resolverVersion: 'fixture-1', worldTimeMs: 4, sourceReferences: ['tests/runtime.test.js'] }
+  }],
+  events: [{ type: 'invalid-create-attempt', worldTimeMs: 4, actorIds: [], targetIds: ['sim:invalid:fixture'], causeIds: [], payload: {} }],
+  relationshipChanges: [{
+    operation: 'add',
+    relationship: { id: 'relationship:invalid', type: 'test', participantIds: ['sim:invalid:fixture', 'missing-entity'] }
+  }]
+})), /unknown participant/); checks++;
+ok(creationRuntime.diagnostics().worldTimeMs === beforeInvalidCreate.worldTimeMs &&
+  !creationRuntime.getEntity('sim:invalid:fixture') &&
+  !creationRuntime.journal().some(event => event.type === 'invalid-create-attempt'),
+  'invalid relationship participants roll back the staged entity, event, and clock together');
 creationRuntime.leaveMarrow(41);
 const creationSnapshot = creationRuntime.snapshot();
 ok(creationSnapshot.mindBibles.some(item => item.entityId === newbornId && item.memories.some(memory => memory.id === 'birth-memory')), 'entity creation and its new Mind Bible commit together');

@@ -718,6 +718,19 @@ Before this architecture is called active, tests must prove:
 
 The runtime coordinator is the single owner of the live world lifecycle. It hydrates the frozen canon snapshot into the entity registry and owns the clock, scheduler, journal, deterministic random stream, relationships, and Mind Bibles. Observer and AI decision modules are exposed through this coordinator rather than operating as independent authorities.
 
+### Map-presence lifecycle contract
+
+The runtime exposes two distinct operations because approval and presence are not the same thing:
+
+- `activate(true)` records explicit approval after every readiness requirement has evidence. It moves the approved runtime into a frozen, resumable state. It does **not** start the clock, scheduler, or world processes.
+- `enterMarrow(monotonicMs)` is the only operation that starts the world clock. The application may call it only while the living map is the active, visible world experience.
+- `leaveMarrow(monotonicMs)` commits the final monotonic interval, suspends the clock, transitions to the frozen state, and writes a verified durable checkpoint when a save store is configured.
+- `resume` and `pause` are compatibility aliases for map entry and map exit. They do not mean generic app foreground/background state.
+- A restored paused runtime never auto-resumes. It requires a new explicit map-entry transition and establishes a fresh monotonic baseline, so time spent outside Marrow is excluded.
+- While the runtime is frozen, scheduling, interventions, and advancement are rejected. Camera movement, zoom, focus, and scene selection must not call either lifecycle operation.
+
+This is an engine contract, not proof that the current application has completed its integration. The current map remains a canon-backed visual surface; it must not call `enterMarrow` until the full simulation and live visual world have passed the integrated activation gate. Android activity and web page lifecycle adapters still need to route map entry, map exit, and app suspension into this coordinator without treating app-open state as world presence.
+
 ### Activation readiness
 
 The coordinator begins in Stillness. No subsystem is considered ready merely because its module exists or its unit tests pass. Each readiness declaration requires a named evidence record. The gate requires all of the following:

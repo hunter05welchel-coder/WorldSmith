@@ -157,6 +157,16 @@ ok(Runtime.createRuntime(preStartSnapshot).lifecycle() === 'stillness', 'pre-sta
 assert.throws(() => runtime.save(), /source canon, not a live-world save/); checks++;
 
 ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.identity.name === target.name, 'mind context is built through the allowlisted mind module');
+const selfTargetSituation = {
+  perceivedEntities: [], immediateConditions: {},
+  eligibleActions: [{ id: 'self-action', type: 'self-action', targetIds: [target.id], requiresTarget: true, parameterRules: {} }]
+};
+const selfTargetDecision = runtime.validateDecision(target.id, selfTargetSituation, {
+  intention: 'act on myself', action: { id: 'self-action', targetId: 'self' }
+});
+ok(selfTargetDecision.ok && selfTargetDecision.proposal.entityId === target.id &&
+  selfTargetDecision.proposal.action.targetId === target.id,
+  'trusted runtime maps private self aliases back to canonical IDs only after validation');
 const denied = runtime.validateDecision(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }, { intention: 'leave', action: { id: 'invented' } });
 ok(!denied.ok, 'AI decision proposals are rejected unless the action is eligible');
 assert.throws(() => runtime.markReady('mapProjection', 'ok'), /failed verification/); checks++;
@@ -183,6 +193,7 @@ const openingEvents = runtime.journal().filter(event => event.type === 'stillnes
 ok(openingEvents.length === 1 && openingEvents[0].worldTimeMs === 0, 'the first-waking event commits exactly once before the world clock advances');
 ok(openingEvents[0].targetIds.length === runtime.diagnostics().mindCount, 'every seeded waking mind is included in the opening event');
 ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.identity.name === undefined, 'waking minds do not retain their own remembered names through hidden canonical identity fields');
+ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.id === 'self', 'waking minds do not receive canonical IDs that encode their names');
 assert.throws(() => runtime.snapshot(), /pause/); checks++;
 assert.throws(() => runtime.addMindBible({}), /only be created in Stillness/); checks++;
 const planted = runtime.plantThought(target.id, 'Check the north storehouse before the thaw.');

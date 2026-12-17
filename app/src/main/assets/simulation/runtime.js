@@ -219,6 +219,7 @@
         let stagedSpatialState = clone(spatialState);
         const stagedRandom = Core.createDeterministicRandom(random.snapshot());
         const transactions = [];
+        const committedSpatialEvents = [];
         due.forEach(job => {
           const transaction = record(resolver(clone(job), {
             worldTimeMs: targetTime,
@@ -243,11 +244,12 @@
             validateEvent(event, targetTime, staged, stagedJournal);
             committedEvents.push(stagedJournal.append(event));
           });
-          if (committedEvents.length) {
-            stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedEvents);
-          }
+          committedSpatialEvents.push.apply(committedSpatialEvents, committedEvents);
           transactions.push({ jobId: job.id, updates, events });
         });
+        if (committedSpatialEvents.length) {
+          stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedSpatialEvents);
+        }
         const newTime = clock.advanceTo(monotonicMs);
         random = stagedRandom;
         due.forEach(job => scheduler.cancel(job.id));
@@ -305,6 +307,7 @@
         const stagedScheduler = makeScheduler(scheduler.pending());
         const processed = [];
         const emitted = [];
+        const committedSpatialEvents = [];
         let lastProcessTimeMs = startTimeMs;
 
         while (processed.length < max) {
@@ -346,9 +349,7 @@
             committedEvents.push(committed);
             emitted.push(clone(committed));
           });
-          if (committedEvents.length) {
-            stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedEvents);
-          }
+          committedSpatialEvents.push.apply(committedSpatialEvents, committedEvents);
           cancellations.forEach(processId => {
             id(processId, 'cancelled process id');
             stagedScheduler.cancel(processId);
@@ -364,6 +365,9 @@
           lastProcessTimeMs = processTimeMs;
         }
 
+        if (committedSpatialEvents.length) {
+          stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedSpatialEvents);
+        }
         const dueRemaining = stagedScheduler.pending().some(job => job.dueAtMs <= targetWorldTimeMs);
         const blockedInsideBatch = stagedScheduler.pending().some(job => job.dueAtMs <= batchTargetWorldTimeMs);
         const newWorldTimeMs = blockedInsideBatch ? lastProcessTimeMs : batchTargetWorldTimeMs;

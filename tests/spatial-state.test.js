@@ -42,7 +42,7 @@ const sequentialResult = Spatial.applyCommittedEvent(
 ok(JSON.stringify(batchResult) === JSON.stringify(sequentialResult), 'batched spatial events produce byte-identical state to sequential application');
 ok(batchResult.features.length === 3 && Spatial.visibleAt(batchResult, 119).length === 2 && Spatial.visibleAt(batchResult, 120).length === 2 && Spatial.visibleAt(batchResult, 140).length === 1, 'batched updates and removals preserve every historical geometry interval');
 const beforeInvalidBatch = JSON.stringify(state);
-assert.throws(() => Spatial.applyCommittedEvents(state, [batchEvents[0], { sequence: 3, worldTimeMs: 90 }]), /cannot move backwards/); checks++;
+assert.throws(() => Spatial.applyCommittedEvents(state, [batchEvents[0], { sequence: 2, worldTimeMs: 90 }]), /cannot move backwards/); checks++;
 ok(JSON.stringify(state) === beforeInvalidBatch, 'failed batch leaves its input state unchanged');
 const polygon = {
   id: 'sim:district:1', name: 'District', layer: 'settlement',

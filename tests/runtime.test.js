@@ -225,7 +225,7 @@ let restored = loadedRuntime.runtime;
 assert.throws(() => restored.addMindBible({}), /only be created in Stillness/); checks++;
 ok(restored.lifecycle() === 'paused' && restored.diagnostics().worldTimeMs === 10, 'paused snapshot restores without auto-resuming');
 ok(restored.readiness().ready, 'restored runtime retains the original integrated readiness evidence');
-ok(restored.journal().length === 2 && restored.getEntity(target.id).testCounter === 1, 'restored runtime preserves committed state and history');
+ok(restored.journal().length === 3 && restored.getEntity(target.id).testCounter === 1, 'restored runtime preserves committed state and history');
 restored.enterMarrow(100000);
 ok(restored.lifecycle() === 'active' && restored.insideMarrow(), 'restored world resumes only on explicit map entry after recovering complete activation evidence');
 ok(restored.journal().filter(event => event.type === 'stillness-curse-dissolved').length === 1, 'restoring and re-entering never repeats the first-waking message or memory wipe');

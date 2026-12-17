@@ -111,6 +111,7 @@
     let sequence = requireTime(nextSequence == null ? 1 : nextSequence, 'event sequence');
     let lastWorldTime = 0;
     const events = [];
+    const eventIds = new Set();
     const classes = ['objective', 'report', 'rumor', 'interpretation'];
 
     return {
@@ -138,9 +139,11 @@
         };
         lastWorldTime = worldTimeMs;
         events.push(event);
+        eventIds.add(event.id);
         return clone(event);
       },
       list() { return clone(events); },
+      has(eventId) { return eventIds.has(requireId(eventId, 'event id')); },
       lastSequence() { return sequence - 1; },
       snapshot() { return { nextSequence: sequence, events: clone(events) }; }
     };

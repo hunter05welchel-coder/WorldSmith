@@ -24,7 +24,9 @@ on:
       - 'tests/**'
       - 'app/src/main/assets/world.js'
       - 'app/src/main/assets/simulation/**'
-      - 'app/src/map/calendar.js'
+      - 'app/src/map/**'
+      - 'app/src/main/assets/map.bundle.js'
+      - 'package-lock.json'
       - 'package.json'
       - '.github/workflows/test.yml'
 

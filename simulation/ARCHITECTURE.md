@@ -108,6 +108,9 @@ Keep the engine modular. A first implementation can live inside the existing app
 | Module | Responsibility |
 |---|---|
 | Canon loader | Read world files, validate required source fields, resolve links, and build a read-only canonical manifest |
+| Geography compiler | Build a source-grounded spatial atlas for canon regions, places, physical features, routes, political entities, and control claims; preserve provenance and uncertainty |
+| Spatial state | Own versioned physical geometry, settlement footprints, infrastructure, political control, claims, disputes, and historical boundaries |
+| Spatial renderer | Project the same spatial state onto the planet, known-world, regional, settlement, and close-up views without changing scale |
 | World clock | Maintain world time, foreground lifecycle, calendar conversion, and skip targets |
 | Scheduler | Queue due processes and decisions without updating every entity every frame |
 | World-state repository | Own durable world partitions, stable entity identities, aggregate populations, and authoritative current state; load records on demand |
@@ -123,6 +126,29 @@ Keep the engine modular. A first implementation can live inside the existing app
 | Presentation adapter | Render maps, places, people, movement, dialogue, alerts, and Chronicle views from state |
 
 No module should keep a competing editable copy of another module's authoritative data. Use stable IDs and explicit interfaces.
+
+### Canonical geography and political map
+
+The full geographic contract is in `simulation/GEOGRAPHIC-REALIZATION.md`. The governing rule is that all map levels are projections of one metric spatial state, not independent illustrations.
+
+The initial geography compiler at `app/src/main/assets/simulation/geography.js` indexes authored region, place, feature, route, political-group, and government records. It preserves explicit region-control statements and existing normalized point pins. It reads the terrain frame and checks the terrain Sink diameter against the canon scale. It does not infer polygons from point pins or faction prose.
+
+The Stillness political baseline must preserve these distinctions:
+- Varrow governs the Heartlands, claims Greyroot and the Sink, and claims parts of the Drownland coast.
+- The Mycel actually holds Greyroot despite Varrow's claim.
+- The Deep Clans control the Spine's underground realm and claim the Sink; neither claimant holds the Sink.
+- The Tide Courts govern the Drownlands while its coast sinks and its border changes.
+- The Pale Holds govern the Pale.
+- The Ash Concord governs the Ashward.
+- The Warm Barrens remain no-man's-land.
+
+Political geometry needs separate typed layers for sovereign control, de facto control, claim, dispute, occupation, autonomy, underground jurisdiction, and historical border. A faction's influence or reach is not automatically sovereign territory. The Rime Wall is an old Varrow–Pale border and must not be drawn as a current surveyed border without supporting canon.
+
+Physical and political geometry must be versioned by world time and changed through causal events. The Drownlands shoreline and its political boundary move with subsidence; erosion, sediment, rivers, ice, settlement growth, roads, war, treaties, and conquest update the same spatial database. The map is a read-only projection of this state.
+
+Scale anchors are fixed by current canon: Marrow is about eleven Earth diameters; the known-world span is about 940 km west-to-east; the Sink is about 65 km across. The terrain raster declares a 1,000 km frame and a Sink radius fraction of 0.034, yielding 68 km across, a close scale check. The 940 km span and 1,000 km frame are distinct values until the frame margins are explicitly calibrated. Existing map pins are normalized point positions, not geodetic coordinates or area boundaries.
+
+**Current gap:** the compiler is loaded by the app and included in automated tests, but the existing renderer does not yet draw political overlays from it. Canonical region and kingdom polygons, a fully calibrated planetary projection, surveyed settlement footprints, and a verified terrain-to-canon fit remain unfinished. Keep the world activation gate closed until the acceptance tests in the geographic realization specification pass.
 
 ## 6. Entity and relationship model
 

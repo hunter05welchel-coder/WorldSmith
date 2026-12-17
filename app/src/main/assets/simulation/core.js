@@ -36,15 +36,32 @@
       return requireTime(elapsedMs + Math.floor((monotonicMs - lastMonotonicMs) + fractionalMs), 'projected world elapsed time');
     }
 
-    function advanceToBounded(monotonicMs, maximumWorldTimeMs) {
+    function previewAdvanceToBounded(monotonicMs, maximumWorldTimeMs) {
       const projected = projectedElapsedMs(monotonicMs);
       const maximum = requireTime(maximumWorldTimeMs, 'maximum world time');
       if (maximum < elapsedMs || maximum > projected) throw new Error('bounded world time must be between current and projected time');
       const requestedDelta = maximum - elapsedMs;
       const effectiveDelta = requestedDelta > 0 ? requestedDelta - fractionalMs : 0;
       const effectiveMonotonicMs = lastMonotonicMs + effectiveDelta;
-      const advanced = advanceTo(effectiveMonotonicMs);
-      return { elapsedMs: advanced, monotonicMs: lastMonotonicMs, projectedElapsedMs: projected };
+      const accumulated = (effectiveMonotonicMs - lastMonotonicMs) + fractionalMs;
+      const wholeMs = Math.floor(accumulated);
+      return {
+        elapsedMs: requireTime(elapsedMs + wholeMs, 'bounded world elapsed time'),
+        fractionalMs: accumulated - wholeMs,
+        monotonicMs: effectiveMonotonicMs,
+        projectedElapsedMs: projected
+      };
+    }
+
+    function advanceToBounded(monotonicMs, maximumWorldTimeMs) {
+      const preview = previewAdvanceToBounded(monotonicMs, maximumWorldTimeMs);
+      const advanced = advanceTo(preview.monotonicMs);
+      return {
+        elapsedMs: advanced,
+        fractionalMs,
+        monotonicMs: lastMonotonicMs,
+        projectedElapsedMs: preview.projectedElapsedMs
+      };
     }
 
     function advanceTo(monotonicMs) {
@@ -69,6 +86,7 @@
       },
       advanceTo,
       projectedElapsedMs,
+      previewAdvanceToBounded,
       advanceToBounded,
       suspend(monotonicMs) {
         if (!active) return elapsedMs;

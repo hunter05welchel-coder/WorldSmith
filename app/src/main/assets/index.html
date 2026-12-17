@@ -876,7 +876,17 @@ function loadScript(src) {
     const s = document.createElement('script'); s.src = src; s.dataset.src = src;
     s.onload = () => { s.dataset.done = 1; res(); }; s.onerror = rej; document.head.appendChild(s);
   });}
-function unmountMap() { if (MAP) { try { MAPVIEW = MAP.view(); } catch (e) { } MAP.unmount(); MAP = null; } document.body.classList.remove('fullmap'); }
+function unmountMap() {
+  if (MAP) {
+    if (S.lifecycleController) {
+      try { S.lifecycleController.leaveMap(); }
+      catch (error) { S.lifecycleError = String(error && error.message || error); }
+    }
+    try { MAPVIEW = MAP.view(); } catch (e) { }
+    MAP.unmount(); MAP = null;
+  }
+  document.body.classList.remove('fullmap');
+}
 function mapPins() {
   const entities = S.stillnessSnapshot ? S.stillnessSnapshot.entities : [];
   return entities.filter(e => e.active && e.mapPin && !e.sourcePath.includes('reference/')).map(e => {

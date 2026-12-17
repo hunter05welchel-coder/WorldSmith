@@ -259,7 +259,7 @@
           throw error;
         }
       },
-      advanceSkipBatch(resolver, limit) {
+      advanceSkipBatch(resolver, limit, throughWorldTimeMs) {
         if (lifecycle !== 'paused') throw new Error('a time skip can only advance while Marrow is suspended');
         if (!pendingSkip) throw new Error('there is no pending time skip to advance');
         if (typeof resolver !== 'function') throw new Error('a deterministic process resolver is required');

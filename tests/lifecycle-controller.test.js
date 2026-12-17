@@ -7,6 +7,7 @@ const Seed = require('../app/src/main/assets/simulation/stillness-seed.js');
 const Runtime = require('../app/src/main/assets/simulation/runtime.js');
 const Persistence = require('../app/src/main/assets/simulation/persistence.js');
 const Lifecycle = require('../app/src/main/assets/simulation/lifecycle-controller.js');
+const Readiness = require('../app/src/main/assets/simulation/readiness-evidence.js');
 
 const docs = fs.readdirSync(path.join(__dirname, '..', 'world'))
   .filter(name => /^\d\d_.*\.md$/.test(name)).sort()
@@ -46,7 +47,7 @@ assert.strictEqual(controller.lifecycle(), 'stillness', 'foregrounding never act
 controller.dispose();
 
 const live = Runtime.createRuntime(seed, { saveStore: store });
-Runtime.REQUIRED_READINESS.forEach(key => live.markReady(key, 'verified-lifecycle-test:' + key));
+Runtime.REQUIRED_READINESS.forEach(key => live.markReady(key, Readiness.createTestEvidence(key)));
 live.activate(true, now);
 live.enterMarrow(now);
 now += 25;

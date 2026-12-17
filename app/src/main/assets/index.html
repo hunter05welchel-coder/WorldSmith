@@ -1107,7 +1107,16 @@ function render() {
   }
 }
 window.__back = back;
-window.__resume = () => { if (Date.now() - S.lastSync > 30000) sync(true); };
+window.__appBackground = () => {
+  if (S.lifecycleController) {
+    try { S.lifecycleController.onAppBackground(); }
+    catch (error) { S.lifecycleError = String(error && error.message || error); }
+  }
+};
+window.__resume = () => {
+  if (S.lifecycleController) S.lifecycleController.onAppForeground();
+  if (Date.now() - S.lastSync > 30000) sync(true);
+};
 $('#back').onclick = () => back();
 $('#gear').onclick = () => go('/settings');
 $('#dot').onclick = () => { if (!S.token) return go('/settings'); toast(S.error ? S.error : 'Syncing…'); sync(); };

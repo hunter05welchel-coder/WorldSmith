@@ -167,17 +167,20 @@
         cell.suspendedSedimentKg += eroded;
       }
       const totalWeight = cell.downstream.reduce((sum, edge) => sum + edge.weight, 0);
+      const availableWater = cell.surfaceWaterM3;
+      const availableSediment = cell.suspendedSedimentKg;
+      let routedWater = 0, routedSediment = 0;
       cell.downstream.forEach(edge => {
         if (edge.to !== null && cell.elevationM <= byId.get(edge.to).elevationM) return;
         const share = cell.runoffFraction * edge.weight;
-        const water = cell.surfaceWaterM3 * share;
+        const water = availableWater * share;
         if (water <= 0) return;
         const sediment = Math.min(
-          cell.suspendedSedimentKg * share,
+          availableSediment * share,
           water * cell.sedimentTransportCapacityKgPerM3Water
         );
-        cell.surfaceWaterM3 -= water;
-        cell.suspendedSedimentKg -= sediment;
+        routedWater += water;
+        routedSediment += sediment;
         if (edge.to === null) {
           outletWater += water;
           outletSediment += sediment;
@@ -187,6 +190,8 @@
           received.sediment += sediment;
         }
       });
+      cell.surfaceWaterM3 -= routedWater;
+      cell.suspendedSedimentKg -= routedSediment;
       // Unused edge weight and uphill links retain their water in the source cell.
       if (totalWeight < 0) throw new Error('invalid routing weights');
     });

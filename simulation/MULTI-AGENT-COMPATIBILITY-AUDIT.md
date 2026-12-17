@@ -1,0 +1,62 @@
+# Multi-agent compatibility audit and integration checkpoint
+
+**Date:** 2026-12-17  
+**Purpose:** Verify that existing WorldSmith work remains compatible with the approved multi-provider, perspective-isolated, canon-faithful multi-agent world. This is an engineering audit, not activation approval.
+
+## Governing contract
+
+Marrow remains one authoritative world. Each AI-backed mind receives only its own legitimate in-world perspective. Providers may differ per mind and run concurrently, but their outputs are proposals, never world truth. Deterministic rules validate and arbitrate proposals; committed transactions and events update the same world state that drives the visible map, scenes, memories, and Chronicle. Provider completion order must never decide world history. AI unavailability or exhausted credits must not stop the world.
+
+See `simulation/MIND-BIBLES.md` §5A, `simulation/ARCHITECTURE.md` “Multi-agent orchestration”, and the product decision in `LIVING-WORLD.md`.
+
+## Compatibility findings
+
+| Existing subsystem | Current state | Compatibility |
+|---|---|---|
+| Canon files and Stillness seed | Canon remains authoritative; initial world state is reconstructed from canon | Compatible. AI must never author or revise canon. |
+| Mind Bible model | Stable entity identity, cognition mode, identity/nature/personality/drives/capabilities, relationships, memories, knowledge, conditions, revision | Compatible foundation. Keep entity identity and mind history independent of provider/model assignment. |
+| Mind context assembly | Explicit entity/situation allowlist; Observer-only information excluded; canon-defined being and distributed-mind exceptions are explicit; provider/runtime/developer-style keys are filtered | Compatible in direction. Continue tightening field-level provenance and test every cognition mode. It does not guarantee what a model privately infers. |
+| Decision validation | Checks intention, currently eligible action, target, parameter rules, and cited memory/knowledge evidence; prose cannot mutate world state | Compatible proposal boundary. It is not yet a complete capability, resource-cost, time, or world-consequence validator. Those belong in authoritative Deed/process rules. |
+| Deterministic process registry | Versioned process types, source references, replay comparison of transaction and deterministic random-state consumption | Compatible execution layer beneath AI. No production resolver catalogue is registered yet. Do not place provider calls inside deterministic resolvers. |
+| Runtime and event journal | Serial transaction application, event validation, causal journal, spatial-event reduction | Compatible foundation. Ordinary advancement currently has a narrower transaction contract than time-skip processing; schedule/cancel/create and complete rollback semantics still require audit before broad process integration. |
+| Spatial state and map bridge | Committed spatial mutations can be projected through a lifecycle-guarded bridge to a ready map | Compatible. Map presentation must remain a projection of committed state, never an AI-authored parallel story. Geometry/render coverage remains incomplete. |
+| Snapshot and durable save | Snapshots carry Mind Bibles, event journal, scheduler, random state, and spatial state | Partially compatible. Atomic persistence of each mind's decision envelope, memory changes, accepted action, and event consequences as one transaction is still required. |
+| Lifecycle and activation gate | App controller reconstructs Stillness, restores only paused identity-matched saves, and does not expose activation approval/readiness mutation | Compatible and must remain intact. No provider request or world clock start is authorized by this audit. |
+| Readiness evidence | Production verifier registry is intentionally empty; arbitrary strings and hand-written success objects are rejected. Node-only test fixtures cannot validate the application build | Compatible safety boundary. Do not add a verifier until it performs real component-specific checks. |
+| AI providers, keys, budgets, concurrency | No production provider gateway, credential vault, budget ledger, concurrent dispatcher, stale-response arbitration, or provider adapters are integrated | Not implemented. Existing modules do not conflict with this plan, but they do not yet deliver it. |
+| Story-to-visual fidelity | Event/spatial primitives exist, but complete event-to-scene/Chronicle rendering and multi-scale visual consequence coverage are not finished | Not ready. No claim that every story event can currently be reproduced visibly. |
+
+## Explicit non-interference rules
+
+1. Provider/model IDs, API keys, token usage, credits, budgets, network status, and orchestration instructions remain outside Mind Bibles, in-world memories, knowledge, events, and prompts.
+2. Never store provider credentials in canon, source files, ordinary preferences, localStorage, snapshots, journals, Chronicle, analytics, or logs.
+3. Do not add provider calls to `process-resolvers.js`, `runtime.js` process callbacks, map rendering, or canon loading. Provider transport is a separate adapter layer.
+4. Never dispatch AI work from camera focus, map selection, entity inspection, or rendering frequency.
+5. Concurrent requests must be independent immutable envelopes tied to world and mind revisions. Sort/arbitrate accepted responses by stable world rules, not network completion time.
+6. Persist the accepted decision, mind-memory effects, world transaction, causal event, and resulting spatial changes atomically or through a recoverable transaction protocol.
+7. A provider failure, missing key, rate limit, timeout, or exhausted budget falls back to deterministic behavior without erasing or freezing a mind.
+8. No model-generated text, claim, or animation may bypass decision validation or create authoritative world history.
+9. Keep the test-only readiness bypass confined to Node tests. It is not an application capability and must never be repurposed as production readiness evidence.
+10. Keep Marrow in Stillness until real production verifiers pass every required gate and the owner explicitly approves first start.
+
+## Required integration sequence
+
+1. Finish deterministic process contracts and process catalogue, including ordinary advancement/time-skip parity, schedule/cancel semantics, entity creation, rollback, replay, and causal ordering.
+2. Implement atomic mind-state and decision persistence alongside world transactions.
+3. Build the provider-neutral gateway and provider adapters, with encrypted owner-managed credentials, capability declarations, hard shared spending limits, atomic budget reservations, and actual-usage reconciliation.
+4. Add bounded concurrent decision dispatch with immutable versioned envelopes, idempotency, timeout/cancellation, stale-response rejection, and deterministic conflict arbitration.
+5. Connect model proposals to Deeds and authoritative validation of canon, cognition, knowledge, capabilities, costs, targets, time, and consequences.
+6. Integrate every committed event with memory updates, Chronicle, spatial state, and faithful visual scenes. Unrenderable consequential changes must block advancement until a valid presentation path exists.
+7. Verify multiple providers/models, many simultaneous minds, prompt isolation, replay determinism, budget exhaustion, provider outages, restart recovery, and older-device performance.
+8. Only then implement and pass real readiness verifiers. Keep Stillness and the clock untouched until separate explicit approval.
+
+## Audit conclusion
+
+The existing architecture is compatible with the multi-agent direction when the boundaries above are preserved. The strongest reusable foundations are Mind Bibles/context allowlisting, proposal validation, deterministic process registration, causal event history, spatial projection, durable snapshots, and the lifecycle gate.
+
+There are important unfinished integrations. In particular, there is no provider gateway or live multi-agent scheduler, no complete production process catalogue, no atomic mind-decision transaction, and no complete story-to-visual pipeline. These are gaps, not reasons to discard the existing foundations. The next work must extend them behind their current boundaries rather than replace them with provider-specific shortcuts.
+
+**World state:** Stillness.  
+**World clock:** stopped.  
+**Activation evidence:** intentionally incomplete.  
+**Production AI dispatch:** not enabled.

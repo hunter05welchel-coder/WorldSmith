@@ -54,6 +54,18 @@
       .sort((a, b) => a.entityId < b.entityId ? -1 : a.entityId > b.entityId ? 1 : 0);
     const seen = new Set();
     const eventId = worldId + ':' + (input.nextEventSequence);
+    const eligibleKinds = ['person', 'being', 'creature', 'leviathan', 'distributed-mind'];
+    const expectedMinds = input.entities.filter(entity => {
+      if (!entity || entity.active === false || !eligibleKinds.includes(entity.type || entity.kind)) return false;
+      const fields = Array.isArray(entity.fields) ? entity.fields : [];
+      const life = fields.find(field => field && field.label === 'Alive / dead / unknown');
+      return !(life && /\\b(dead|unknown)\\b/i.test(life.value));
+    });
+    const seededIds = new Set(ordered.map(bible => bible.entityId));
+    expectedMinds.forEach(entity => {
+      if (!seededIds.has(entity.id)) throw new Error('eligible living mind is missing from the Stillness Mind Bible seed: ' + entity.id);
+    });
+
     const transitions = ordered.map(bible => {
       if (!entityIds.has(bible.entityId)) throw new Error('awakening Mind Bible has no world entity: ' + bible.entityId);
       if (seen.has(bible.entityId)) throw new Error('duplicate awakening Mind Bible: ' + bible.entityId);

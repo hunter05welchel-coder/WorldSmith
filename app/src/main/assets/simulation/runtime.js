@@ -101,6 +101,7 @@
     let lastMonotonicMs = null;
     let transactionSequence = 1;
     const saveStore = config.saveStore || null;
+    let pendingSkip = input.pendingSkip == null ? null : clone(input.pendingSkip);
 
     function assertActive() { if (lifecycle !== 'active') throw new Error('the integrated Marrow world is not active'); }
     function buildSnapshot() {
@@ -116,7 +117,8 @@
         relationships,
         processes: scheduler.pending(),
         journal: journal.list(),
-        mindBibles: Array.from(minds.values()).map(clone)
+        mindBibles: Array.from(minds.values()).map(clone),
+        pendingSkip: clone(pendingSkip)
       });
       snapshot.activationState = lifecycle === 'stillness' ? 'stillness' : 'paused';
       if (lifecycle === 'paused') snapshot.activationEvidence = clone(readiness);
@@ -159,6 +161,7 @@
       },
       enterMarrow(monotonicMs) {
         if (lifecycle !== 'paused') throw new Error('Marrow can only be entered after activation approval or from a saved pause');
+        if (pendingSkip) throw new Error('finish the pending time skip before entering Marrow');
         if (!this.readiness().ready) throw new Error('Marrow cannot be entered without complete activation evidence');
         if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < 0) {
           throw new Error('map entry requires a finite non-negative monotonic timestamp');
@@ -233,25 +236,46 @@
         lastMonotonicMs = monotonicMs;
         return { worldTimeMs: newTime, processed: due.map(job => job.id), events: transactions.reduce((all, item) => all.concat(item.events), []).map(clone), transactionCount: transactions.length };
       },
-      skipTo(targetWorldTimeMs, resolver) {
-        if (lifecycle !== 'paused') throw new Error('a time skip can only run while Marrow is suspended');
+      pendingSkip() { return clone(pendingSkip); },
+      beginSkip(targetWorldTimeMs) {
+        if (lifecycle !== 'paused') throw new Error('a time skip can only begin while Marrow is suspended');
+        if (!saveStore) throw new Error('a durable save store is required for time skips');
         targetWorldTimeMs = integer(targetWorldTimeMs, 'skip target');
         const startTimeMs = clock.elapsedMs();
         if (targetWorldTimeMs < startTimeMs) throw new Error('skip target cannot move world time backwards');
+        if (pendingSkip) {
+          if (pendingSkip.targetWorldTimeMs !== targetWorldTimeMs) throw new Error('a different time skip is already in progress');
+          return { complete: false, pendingSkip: clone(pendingSkip) };
+        }
+        if (targetWorldTimeMs === startTimeMs) return { complete: true, worldTimeMs: startTimeMs, pendingSkip: null };
+        pendingSkip = { targetWorldTimeMs, startedAtMs: startTimeMs, processedCount: 0, batchCount: 0 };
+        try {
+          const checkpoint = Snapshots.saveSnapshot(saveStore, buildSnapshot());
+          return { complete: false, pendingSkip: clone(pendingSkip), checkpoint };
+        } catch (error) {
+          pendingSkip = null;
+          throw error;
+        }
+      },
+      advanceSkipBatch(resolver, limit) {
+        if (lifecycle !== 'paused') throw new Error('a time skip can only advance while Marrow is suspended');
+        if (!pendingSkip) throw new Error('there is no pending time skip to advance');
         if (typeof resolver !== 'function') throw new Error('a deterministic process resolver is required');
-        if (targetWorldTimeMs === startTimeMs) return { worldTimeMs: startTimeMs, targetWorldTimeMs, complete: true, processed: [], events: [], transactionCount: 0 };
+        const max = limit == null ? 1000 : integer(limit, 'skip process limit');
+        if (max < 1) throw new Error('skip process limit must be a positive integer');
+        if (!saveStore) throw new Error('a durable save store is required for time skips');
 
-        // Work against isolated copies. A rejected process leaves the clock, registry,
-        // scheduler, journal, and random stream exactly as they were before the skip.
+        const startTimeMs = clock.elapsedMs();
+        const targetWorldTimeMs = pendingSkip.targetWorldTimeMs;
         const staged = stagedRegistry();
         const stagedJournal = makeJournal(worldId, journal.list());
         const stagedRandom = Core.createDeterministicRandom(random.snapshot());
         const stagedScheduler = makeScheduler(scheduler.pending());
         const processed = [];
         const emitted = [];
-        let safetyCount = 0;
+        let lastProcessTimeMs = startTimeMs;
 
-        while (true) {
+        while (processed.length < max) {
           const next = stagedScheduler.pending().find(job => job.dueAtMs <= targetWorldTimeMs);
           if (!next) break;
           const due = stagedScheduler.takeDue(next.dueAtMs, 1);
@@ -300,11 +324,15 @@
             stagedScheduler.schedule(process);
           });
           processed.push(job.id);
-          safetyCount++;
-          if (safetyCount > 1000000) throw new Error('skip exceeded the one-million-process safety ceiling; no changes were committed');
+          lastProcessTimeMs = processTimeMs;
         }
 
-        if (!saveStore) throw new Error('a durable save store is required for time skips');
+        const dueRemaining = stagedScheduler.pending().some(job => job.dueAtMs <= targetWorldTimeMs);
+        const newWorldTimeMs = dueRemaining ? lastProcessTimeMs : targetWorldTimeMs;
+        const nextPendingSkip = dueRemaining ? Object.assign({}, pendingSkip, {
+          processedCount: pendingSkip.processedCount + processed.length,
+          batchCount: pendingSkip.batchCount + 1
+        }) : null;
         const nextRegistry = staged.snapshot();
         nextRegistry.forEach(entity => {
           if (!registry.get(entity.id)) throw new Error('skip cannot create entities until the entity-creation transaction is implemented');
@@ -314,19 +342,18 @@
           worldId,
           canonRevision: input.canonRevision,
           engineVersion: input.engineVersion,
-          clock: { elapsedMs: targetWorldTimeMs, fractionalMs: frozenClock.fractionalMs, running: false },
+          clock: { elapsedMs: newWorldTimeMs, fractionalMs: frozenClock.fractionalMs, running: false },
           randomState: stagedRandom.snapshot(),
           lastEventSequence: stagedJournal.lastSequence(),
           entities: nextRegistry,
           relationships,
           processes: stagedScheduler.pending(),
           journal: stagedJournal.list(),
-          mindBibles: Array.from(minds.values()).map(clone)
+          mindBibles: Array.from(minds.values()).map(clone),
+          pendingSkip: nextPendingSkip
         });
         checkpointSnapshot.activationState = 'paused';
         checkpointSnapshot.activationEvidence = clone(readiness);
-        // Persist the fully validated result before mutating the live in-memory runtime.
-        // If the durable write fails, the old world remains intact and can be retried.
         const checkpoint = Snapshots.saveSnapshot(saveStore, checkpointSnapshot);
 
         nextRegistry.forEach(entity => {
@@ -335,20 +362,30 @@
           delete changes.type;
           registry.update(entity.id, changes);
         });
-        const stagedEvents = stagedJournal.list().slice(journal.list().length);
-        stagedEvents.forEach(event => journal.append(event));
+        stagedJournal.list().slice(journal.list().length).forEach(event => journal.append(event));
         scheduler = stagedScheduler;
         random = stagedRandom;
-        clock.advanceSkip(targetWorldTimeMs - startTimeMs);
+        clock.advanceSkip(newWorldTimeMs - startTimeMs);
+        pendingSkip = nextPendingSkip;
         return {
           worldTimeMs: clock.elapsedMs(),
           targetWorldTimeMs,
-          complete: true,
+          complete: !dueRemaining,
+          pendingSkip: clone(pendingSkip),
           processed,
           events: emitted,
           transactionCount: processed.length,
           checkpoint
         };
+      },
+      skipTo(targetWorldTimeMs, resolver, limit) {
+        if (!pendingSkip) {
+          const started = this.beginSkip(targetWorldTimeMs);
+          if (started.complete) return { worldTimeMs: started.worldTimeMs, targetWorldTimeMs, complete: true, pendingSkip: null, processed: [], events: [], transactionCount: 0 };
+        } else if (pendingSkip.targetWorldTimeMs !== targetWorldTimeMs) {
+          throw new Error('a different time skip is already in progress');
+        }
+        return this.advanceSkipBatch(resolver, limit);
       },
       addMindBible(inputBible) {
         if (lifecycle !== 'stillness') throw new Error('new Mind Bibles can only be created in Stillness before activation');
@@ -426,6 +463,7 @@
           pendingProcessCount: scheduler.pending().length,
           eventCount: journal.list().length,
           mindCount: minds.size,
+          pendingSkip: clone(pendingSkip),
           randomState: random.snapshot(),
           activation: this.readiness()
         };

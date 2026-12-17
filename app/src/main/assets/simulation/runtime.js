@@ -493,10 +493,25 @@
         lifecycle = 'active';
         return { lifecycle, worldTimeMs: clock.elapsedMs(), insideMarrow: true };
       },
-      leaveMarrow(monotonicMs) {
+      leaveMarrow(monotonicMs, resolver) {
         assertActive();
         if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < lastMonotonicMs) {
           throw new Error('map exit requires a finite monotonic timestamp that does not move backwards');
+        }
+        const selectedResolver = resolver || processResolverRegistry;
+        let targetTime = clock.projectedElapsedMs(monotonicMs);
+        while (scheduler.pending().some(job => job.dueAtMs <= targetTime)) {
+          if (!ProcessResolvers.canResolve(selectedResolver)) {
+            throw new Error('cannot suspend Marrow while due deterministic processes lack registered resolvers');
+          }
+          const stage = stageDueProcesses(clock.elapsedMs(), targetTime, 1000, selectedResolver, targetTime);
+          if (!stage.processed.length) throw new Error('map exit could not drain the due process queue');
+          const dueRemaining = stage.stagedScheduler.pending().some(job => job.dueAtMs <= targetTime);
+          const nextWorldTime = dueRemaining ? stage.lastProcessTimeMs : targetTime;
+          const bounded = clock.advanceToBounded(monotonicMs, nextWorldTime);
+          commitStagedProcesses(stage, bounded.elapsedMs);
+          lastMonotonicMs = bounded.monotonicMs;
+          targetTime = clock.projectedElapsedMs(monotonicMs);
         }
         clock.suspend(monotonicMs);
         lastMonotonicMs = null;
@@ -522,20 +537,22 @@
         if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < lastMonotonicMs) {
           throw new Error('monotonic time is invalid or moved backwards');
         }
-        const elapsed = clock.elapsedMs() + (monotonicMs - lastMonotonicMs);
-        const targetTime = integer(Math.floor(elapsed), 'target world time');
+        const targetTime = clock.projectedElapsedMs(monotonicMs);
         const max = limit == null ? 1000 : integer(limit, 'process limit');
         if (max < 1) throw new Error('process limit must be a positive integer');
         const stage = stageDueProcesses(clock.elapsedMs(), targetTime, max, selectedResolver, targetTime);
-        const newTime = clock.advanceTo(monotonicMs);
-        commitStagedProcesses(stage, newTime);
-        lastMonotonicMs = monotonicMs;
+        const dueRemaining = stage.stagedScheduler.pending().some(job => job.dueAtMs <= targetTime);
+        const newTime = dueRemaining ? stage.lastProcessTimeMs : targetTime;
+        const bounded = clock.advanceToBounded(monotonicMs, newTime);
+        commitStagedProcesses(stage, bounded.elapsedMs);
+        lastMonotonicMs = bounded.monotonicMs;
         return {
-          worldTimeMs: newTime,
+          worldTimeMs: bounded.elapsedMs,
+          targetWorldTimeMs: targetTime,
           processed: stage.processed,
           events: stage.emitted,
           transactionCount: stage.processed.length,
-          pendingDueCount: scheduler.pending().filter(job => job.dueAtMs <= newTime).length
+          pendingDueCount: scheduler.pending().filter(job => job.dueAtMs <= targetTime).length
         };
       },
       pendingSkip() { return clone(pendingSkip); },

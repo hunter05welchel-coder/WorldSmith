@@ -31,7 +31,7 @@ Sources:
 - The known mapped world spans about **940 km west to east**.
 - Canon says the Sink is about **65 km across**.
 - The existing terrain frame declares **1,000 km** and a Sink radius fraction of **0.034**, which implies a terrain Sink diameter of **68 km**. This is within 5% of the approximately 65 km canon measurement and is a useful calibration check, not a license to silently change canon.
-- Treat the 1,000 km raster frame as the terrain canvas and the 940 km value as the stated known-world span. The 60 km difference must be explained by actual frame margins/coverage when the raster bounds are inspected; do not simply stretch the terrain to force both values to match.
+- Treat the 1,000 km raster frame as the terrain canvas and the 940 km value as the stated known-world span. A height-mask audit currently finds positive-elevation land from x=80 to 466 and y=22 to 482 on the 512×512 base grid, or about 756×900 km of land-mask bounds. That land-only bounding box is not necessarily the full known-world span, which may include surrounding waters; the terrain data has no separate authoritative known-world footprint polygon to prove the 940 km extent or explain the 60 km frame difference. Keep both measurements intact and mark their spatial relationship unverified until the footprint is explicitly defined. Do not stretch the terrain to force a match.
 - Existing authored pins use normalized map-frame percentages. They are suitable for locating named points within the current frame but do not by themselves establish latitude/longitude, area, or boundary geometry.
 - The world is a planet, not a flat 940 km plane. The known-world regional projection must be georeferenced to the planetary coordinate system. The globe view must preserve planetary curvature and the true scale relationship between the known lands and the planet.
 - A local projection may be used for the known-world frame if its distortion is documented and bounded. Distances and areas must be computed geodesically or in a suitable local metric projection, not by treating screen pixels as kilometres.
@@ -49,6 +49,19 @@ Sources:
 - The Deep Roads pass beneath the Spine and connect Karrow Deep with the Sink walls and routes toward both coasts.
 - Existing travel speeds and authored route lengths are validation constraints. A route whose geometric length cannot support its stated travel time must be flagged for review, not “fixed” by changing the speed or moving a city without canon approval.
 - The world is much larger than the mapped corner. Reach keeps the surrounding seas without an attainable far shore; map bounds must not imply that the known region is the whole planet.
+
+## Initial terrain and map-source audit findings
+
+The first raster-level checks establish several useful facts, but do not certify the entire map:
+
+- The positive-elevation land mask occupies x=80..466 and y=22..482 on the 512×512 height grid, approximately 756×900 km of bounding-box extent within the 1,000 km frame. This is a land-only bounding box, not a measured 940 km known-world boundary.
+- The Vell's authored terrain sample falls from approximately 2,436 m at its Spine source to approximately −20 m at its coastal mouth. Its broad source-to-mouth gradient is downhill as canon requires.
+- The Sink center samples approximately 85 m, while four points just beyond its radius sample approximately 326–775 m. The base terrain therefore contains a real depressed basin rather than only a decorative ring.
+- The political raster has 462,764 land samples at its 1024×1024 resolution; 461,552 are assigned to a documented political class and 1,212 are unassigned. The largest unassigned land clusters found so far are small (20 pixels or fewer among the 20 largest reported clusters), mostly near coasts and region edges. Do not paint them over automatically: determine whether each is a legitimate unclaimed island/shore, an intentional neutral patch, or a mask defect using the actual coastline and canon.
+- Six region anchor pins directly sample their expected political class. The Drownlands pin is one raster pixel from the nearest Tide Courts cell; the Ashward pin is 22.8 pixels from the nearest Ash Concord cell. At the current 1024 grid over a 1,000 km frame, these are approximately 1 km and 22.3 km respectively, consistent with offshore reference pins but still requiring shoreline inspection.
+- The current source catalogue contains eight canon regions, eight authored routes with usable paths, and 24 pinned places out of 25. Nine Carts is intentionally mobile and has no fixed pin. Unpinned seas, weather patterns, and linear features require appropriate area/line geometry rather than forced point pins.
+
+These checks validate a few major anchors and reveal where the next audit should concentrate: coastline and political-mask edges, the missing high-detail tile coverage, the full known-world footprint, and region-by-region terrain fidelity.
 
 ## Political geography at the Stillness
 

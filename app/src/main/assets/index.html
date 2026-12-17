@@ -394,15 +394,23 @@ function toast(t, action, fn) {
 }
 function dot() { const d = $('#dot'); d.className = 'dot ' + (S.syncing ? 'busy' : S.error ? 'err' : !S.token ? 'off' : ''); d.title = S.error || ''; }
 const NAV = { cur: '/', stack: [] };
+const isMapRoute = route => /^\\/map(?:\\/|$)/.test(route);
+function suspendMapIfLeaving(nextRoute) {
+  if (isMapRoute(NAV.cur) && !isMapRoute(nextRoute) && S.lifecycleController) {
+    try { S.lifecycleController.leaveMap(); }
+    catch (error) { S.lifecycleError = String(error && error.message || error); }
+  }
+}
 function go(h, replace) {
   h = String(h).replace(/^#/, '') || '/';
+  suspendMapIfLeaving(h);
   if (!replace && h !== NAV.cur) NAV.stack.push({ r: NAV.cur, y: window.scrollY });
   NAV.cur = h; closeSheet(); render(); window.scrollTo(0, 0);
 }
 function back() {
   if ($('#sheet')) { closeSheet(); return true; }
-  if (NAV.stack.length) { const p = NAV.stack.pop(); NAV.cur = p.r; render(); window.scrollTo(0, p.y); return true; }
-  if (NAV.cur !== '/') { NAV.cur = '/'; render(); window.scrollTo(0, 0); return true; }
+  if (NAV.stack.length) { const p = NAV.stack.pop(); suspendMapIfLeaving(p.r); NAV.cur = p.r; render(); window.scrollTo(0, p.y); return true; }
+  if (NAV.cur !== '/') { suspendMapIfLeaving('/'); NAV.cur = '/'; render(); window.scrollTo(0, 0); return true; }
   return false;
 }
 const typing = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };

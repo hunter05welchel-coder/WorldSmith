@@ -75,17 +75,17 @@
     const config = options || {};
     const worldId = id(input.worldId, 'world id');
     const clock = Core.createWorldClock(input.worldElapsedMs, input.worldFractionalMs);
-    const registry = Core.createEntityRegistry(input.entities || []);
+    let registry = Core.createEntityRegistry(input.entities || []);
     let scheduler = makeScheduler(input.processes || []);
     const processResolverRegistry = config.processResolvers || ProcessResolvers.createRegistry([]);
     if (!ProcessResolvers.isRegistry(processResolverRegistry)) throw new Error('runtime processResolvers must be a registered deterministic resolver registry');
     if (!(typeof module !== 'undefined' && module.exports)) {
       scheduler.pending().forEach(job => { if (!processResolverRegistry.has(job.type)) throw new Error('saved process type has no registered resolver: ' + job.type); });
     }
-    const journal = makeJournal(worldId, input.journal || []);
+    let journal = makeJournal(worldId, input.journal || []);
     let random = Core.createDeterministicRandom(input.randomState);
     let relationships = clone(input.relationships || []);
-    const minds = new Map();
+    let minds = new Map();
     (input.mindBibles || []).forEach(bible => {
       const validBible = Minds.createMindBible(bible);
       if (!registry.get(validBible.entityId)) throw new Error('Mind Bible has no entity: ' + validBible.entityId);
@@ -437,30 +437,25 @@
         Snapshots.saveSnapshot(saveStore, checkpoint);
       }
 
-      if (!recovery) journal.append(prepared.event);
-      minds.clear();
-      stagedMinds.forEach((value, key) => minds.set(key, value));
+      journal = stagedJournal;
+      minds = stagedMinds;
       spatialState = stagedSpatialState;
       return clone(stagedEvent);
     }
 
     function commitStagedProcesses(stage, newWorldTimeMs) {
-      stage.createdEntityIds.forEach(entityId => registry.add(stage.staged.get(entityId)));
-      stage.staged.snapshot().forEach(entity => {
-        if (!registry.get(entity.id)) throw new Error('staged process entity disappeared before commit: ' + entity.id);
-        const changes = Object.assign({}, entity);
-        delete changes.id;
-        delete changes.type;
-        registry.update(entity.id, changes);
-      });
-      stage.stagedJournal.list().slice(journal.list().length).forEach(event => journal.append(event));
+      // Every mutation was validated against isolated staged copies. Commit by swapping
+      // complete state references, never by replaying individual mutations into live state.
+      // This makes the commit boundary all-or-nothing even if a future subsystem adds
+      // a mutation type whose application can fail.
+      stage.stagedSpatialState.worldTimeMs = newWorldTimeMs;
+      stage.stagedSpatialState.lastEventSequence = stage.stagedJournal.lastSequence();
+      registry = stage.staged;
+      journal = stage.stagedJournal;
       scheduler = stage.stagedScheduler;
       random = stage.stagedRandom;
-      minds.clear();
-      stage.stagedMinds.forEach((value, key) => minds.set(key, value));
+      minds = stage.stagedMinds;
       relationships = stage.stagedRelationships;
-      stage.stagedSpatialState.worldTimeMs = newWorldTimeMs;
-      stage.stagedSpatialState.lastEventSequence = journal.lastSequence();
       spatialState = stage.stagedSpatialState;
     }
 

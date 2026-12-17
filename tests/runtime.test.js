@@ -33,6 +33,29 @@ testSeed.entities.push({
 });
 const runtime = Runtime.createRuntime(testSeed, { saveStore: store });
 ok(runtime.lifecycle() === 'stillness', 'runtime hydrates without starting the world');
+const registryRuntime = Runtime.createRuntime(testSeed, {
+  processResolvers: ProcessResolvers.createRegistry([{
+    type: 'registry-fixture',
+    version: '1.0.0',
+    sourceReferences: ['tests/runtime.test.js'],
+    determinismContract: 'replay-verified-v1',
+    resolve(job, context) {
+      return {
+        updates: [{ id: target.id, changes: { registryFixture: context.random() } }],
+        events: [{ type: 'registry-fixture-resolved', worldTimeMs: context.worldTimeMs, actorIds: [], targetIds: [], causeIds: [], payload: { jobId: job.id } }]
+      };
+    }
+  }])
+});
+Runtime.REQUIRED_READINESS.forEach(component => registryRuntime.markReady(component, Readiness.createTestEvidence(component)));
+registryRuntime.activate(true, 10);
+registryRuntime.enterMarrow(10);
+registryRuntime.schedule({ id: 'registry-job', type: 'registry-fixture', dueAtMs: 1 });
+const registryAdvance = registryRuntime.advance(11);
+ok(registryAdvance.processed[0] === 'registry-job', 'runtime resolves registered process types without accepting a caller callback');
+ok(registryRuntime.journal().some(event => event.type === 'registry-fixture-resolved'), 'registered resolver output commits through the authoritative event journal');
+registryRuntime.leaveMarrow(11);
+
 assert.throws(() => Runtime.createRuntime(Object.assign({}, seed, {
   pendingSkip: { targetWorldTimeMs: 1, startedAtMs: 0, processedCount: 0, batchCount: 0 }
 })), /Stillness cannot contain a pending time skip/); checks++;

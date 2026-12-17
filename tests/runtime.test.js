@@ -5,6 +5,8 @@ const World = require('../app/src/main/assets/world.js');
 const CanonIndex = require('../app/src/main/assets/simulation/canon-index.js');
 const Seed = require('../app/src/main/assets/simulation/stillness-seed.js');
 const Runtime = require('../app/src/main/assets/simulation/runtime.js');
+const Readiness = require('../app/src/main/assets/simulation/readiness-evidence.js');
+const ProcessResolvers = require('../app/src/main/assets/simulation/process-resolvers.js');
 const Core = require('../app/src/main/assets/simulation/core.js');
 const Persistence = require('../app/src/main/assets/simulation/persistence.js');
 let checks = 0;
@@ -62,10 +64,11 @@ ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], 
 const denied = runtime.validateDecision(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }, { intention: 'leave', action: { id: 'invented' } });
 ok(!denied.ok, 'AI decision proposals are rejected unless the action is eligible');
 assert.throws(() => runtime.markReady('mapProjection', 'ok'), /meaningful evidence/); checks++;
-Runtime.REQUIRED_READINESS.forEach(component => runtime.markReady(component, 'verified-test-evidence:' + component));
+assert.throws(() => runtime.markReady('worldRules', 'verified-test-evidence:worldRules'), /failed verification/); checks++;
+Runtime.REQUIRED_READINESS.forEach(component => runtime.markReady(component, Readiness.createTestEvidence(component)));
 ok(runtime.readiness().ready, 'activation requires evidence for every simulation and visual subsystem');
 const resetGate = Runtime.createRuntime(testSeed);
-Runtime.REQUIRED_READINESS.forEach(component => resetGate.markReady(component, 'verified-test-evidence:' + component));
+Runtime.REQUIRED_READINESS.forEach(component => resetGate.markReady(component, Readiness.createTestEvidence(component)));
 resetGate.addMindBible({
   entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,
   identity: { name: 'Test Inhabitant' }, nature: {}, perception: {}, personality: {},

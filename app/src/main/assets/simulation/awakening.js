@@ -34,7 +34,7 @@
         curseOriginRevealed: false,
         cursePurposeRevealed: false
       },
-      content: 'A power greater than you places this understanding directly within your mind: ' +
+      content: 'For ' + address + ', a power greater than you places this understanding directly within your mind: ' +
         opening + ' The curse has mysteriously dissolved and lost its power. ' +
         'Its dissolution has wiped away your memories. You are awake, but your past is no longer available to you. ' +
         'The identity of this power, and the origin and purpose of the curse, are not revealed.'

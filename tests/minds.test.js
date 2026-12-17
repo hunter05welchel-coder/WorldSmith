@@ -85,6 +85,7 @@ const mortalContext = Minds.buildContext(mortal, {
   globalWorldState: { hiddenWar: true },
   provider: { apiKey: 'never-copy' }
 });
+ok(mortalContext.entity.id === 'self', 'mind context uses a private self alias instead of the canonical entity ID');
 const mortalJson = JSON.stringify(mortalContext);
 ok(!mortalJson.includes('secret global fact') && !mortalJson.includes('hiddenWar'), 'ordinary mind cannot receive global or privileged Observer knowledge');
 ok(!mortalJson.includes('apiKey') && !mortalJson.includes('provider') && !mortalJson.includes('developerNote'), 'provider, credential, and nested implementation metadata never enter context');

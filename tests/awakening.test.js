@@ -1,0 +1,63 @@
+const assert = require('assert');
+const Awakening = require('../app/src/main/assets/simulation/awakening.js');
+
+const entities = [
+  { id: 'mind:creature', type: 'creature' },
+  { id: 'mind:choir', type: 'distributed-mind' },
+  { id: 'mind:mortal', type: 'person' }
+];
+const base = {
+  schemaVersion: 1, sourceRevision: 'canon-test', revision: 4,
+  identity: { name: 'Ari', biography: 'A long remembered past.', canonConnections: [{ entityId: 'other' }], alsoKnownAs: 'The Miller' },
+  nature: { kind: 'person', origin: 'Born in the valley', familyAndRelationships: 'Has a family', bondSummary: 'Close bonds', allies: 'Friends', enemies: 'Rivals' },
+  perception: { home: 'The old mill', sensoryDescription: 'Sharp hearing' },
+  personality: { temperament: 'Patient' }, drives: { goals: 'Protect the valley' },
+  capabilities: { skills: 'Can weave and repair', magic: '' },
+  voice: { languages: 'Varric', speechHabits: 'Uses local idioms' },
+  relationships: [{ entityId: 'other', type: 'friend' }],
+  memories: [{ id: 'old-memory', eventId: 'old-world:1', content: 'I remember my family.', source: 'direct-experience', worldTimeMs: 0 }],
+  knowledge: [{ id: 'old-knowledge', content: 'The mill is north of the river.', basis: 'direct', acquiredAtMs: 0 }],
+  activeIntentions: [{ id: 'old-intention', goal: 'Return home' }],
+  conditions: { health: 'healthy', currentSituation: 'Standing by the river' }
+};
+const minds = [
+  Object.assign({}, base, { entityId: 'mind:mortal', cognitionMode: 'mortal' }),
+  Object.assign({}, base, { entityId: 'mind:creature', cognitionMode: 'creature', identity: { name: 'Ashwing' }, nature: { kind: 'creature' } }),
+  Object.assign({}, base, { entityId: 'mind:choir', cognitionMode: 'distributed-mind', identity: { name: 'The Choir' }, nature: { kind: 'distributed-mind' } })
+];
+const prepared = Awakening.prepare({
+  worldId: 'awakening-test', worldTimeMs: 0, nextEventSequence: 1,
+  entities, mindBibles: minds
+});
+assert.strictEqual(prepared.event.type, Awakening.EVENT_TYPE);
+assert.strictEqual(prepared.transitions.length, 3, 'every seeded mind receives an individual transition');
+assert.deepStrictEqual(prepared.event.targetIds, ['mind:choir', 'mind:creature', 'mind:mortal'], 'transition ordering is stable by mind identity');
+assert.strictEqual(prepared.event.payload.memoryTransitionCount, 3);
+assert.ok(!JSON.stringify(prepared.event).includes('A power greater than you'), 'private message content is not copied into the shared event journal');
+for (const transition of prepared.transitions) {
+  const bible = transition.nextBible;
+  assert.strictEqual(bible.memories.length, 1, 'all pre-awakening memories are erased and only the new message remains');
+  assert.strictEqual(bible.knowledge.length, 0, 'all pre-awakening acquired knowledge is erased');
+  assert.strictEqual(bible.relationships.length, 0, 'remembered relationship knowledge is cleared');
+  assert.strictEqual(bible.activeIntentions.length, 0, 'pre-awakening intentions do not survive memory loss');
+  assert.strictEqual(bible.memories[0].eventId, 'awakening-test:1');
+  assert.strictEqual(bible.memories[0].source, 'communication');
+  assert.ok(bible.memories[0].content.includes('mysteriously dissolved'));
+  assert.ok(bible.memories[0].content.includes('wiped away your memories'));
+  assert.strictEqual(bible.personality.temperament, 'Patient', 'present temperament remains');
+  assert.strictEqual(bible.capabilities.skills, 'Can weave and repair', 'present capabilities remain intact');
+  assert.strictEqual(bible.revision, 5);
+}
+assert.ok(prepared.transitions.find(item => item.entityId === 'mind:creature').nextBible.memories[0].content.includes('Your life and awareness'));
+assert.ok(prepared.transitions.find(item => item.entityId === 'mind:choir').nextBible.memories[0].content.includes('distributed awareness'));
+assert.strictEqual(Awakening.isCompleted([prepared.event]), true);
+assert.strictEqual(Awakening.isCompleted([]), false);
+assert.throws(() => Awakening.prepare({
+  worldId: 'awakening-test', worldTimeMs: 0, nextEventSequence: 1,
+  entities, mindBibles: [minds[0], minds[0]]
+}), /duplicate awakening Mind Bible/);
+assert.throws(() => Awakening.prepare({
+  worldId: 'awakening-test', worldTimeMs: 0, nextEventSequence: 1,
+  entities, mindBibles: [Object.assign({}, minds[0], { entityId: 'missing' })]
+}), /no world entity/);
+console.log('Stillness awakening: all checks passed');

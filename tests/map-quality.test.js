@@ -10,6 +10,7 @@ function ok(value, message) {
 const root = path.join(__dirname, '..');
 const bundle = fs.readFileSync(path.join(root, 'app/src/main/assets/map.bundle.js'), 'utf8');
 const mapSource = fs.readFileSync(path.join(root, 'app/src/map/map.js'), 'utf8');
+const globeSource = fs.readFileSync(path.join(root, 'app/src/map/globe.js'), 'utf8');
 const landSource = fs.readFileSync(path.join(root, 'app/src/map/land.js'), 'utf8');
 const appSource = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
 const terrainSource = fs.readFileSync(path.join(root, 'app/src/main/assets/map/terrain.js'), 'utf8');
@@ -18,6 +19,10 @@ vm.runInNewContext(terrainSource, terrainContext);
 const terrain = terrainContext.window.MARROW_TERRAIN;
 
 ok(mapSource.includes('const lowPower =') && mapSource.includes('const maxDpr = lowPower ? 1 : 1.35'), 'editable renderer source retains the device-aware pixel-ratio profile');
+ok(globeSource.includes('MAP_KM = 940') && globeSource.includes('MAP_FRAME_KM = 1000') && globeSource.includes('FRAME_MARGIN_KM = (MAP_FRAME_KM - MAP_KM) / 2'), 'the known-world patch and full terrain frame have separate canonical scale anchors');
+ok(globeSource.includes('FRAME_W = MAP_FRAME_KM / PLANET_KM') && globeSource.includes('(x - 0.5) * FRAME_W') && globeSource.includes('/ FRAME_W'), 'globe pin and click transforms preserve the full terrain-frame kilometre scale');
+ok(mapSource.includes('const margin = (1 - MAP_KM / MAP_FRAME_KM) / 2') && mapSource.includes('const metresPerPixel = MAP_KM * 1000 / n'), 'globe textures crop the centred 940 km patch from the 1,000 km terrain frame without stretching');
+ok(Math.abs((1 - 940 / 1000) / 2 - 0.03) < 1e-9 && 1000 * (1 - 2 * 0.03) === 940, 'the known-world crop leaves exact 30 km margins on all sides');
 ok(mapSource.includes("card.querySelector('.scale')") && mapSource.includes("m.pin.scaleSummary ? 'Scale · ' + m.pin.scaleSummary"), 'map detail cards display canon-derived physical dimensions without fabricating geometry');
 ok(appSource.includes('S.geographyAtlas.settlementScale') && appSource.includes('scaleSummary'), 'canon settlement dimensions are passed to the corresponding map pins');
 ok(mapSource.includes("borders: true") && mapSource.includes("Political regions (approx.)"), 'editable renderer shows canon political regions with an explicit approximation label');

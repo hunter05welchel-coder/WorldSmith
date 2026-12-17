@@ -10,7 +10,7 @@ function fixture(reverse) {
       id: 'upper', areaM2: 100, bedrockElevationM: 9, soilDepthM: 1,
       soilBulkDensityKgM3: 1000, surfaceWaterM3: 10, soilWaterM3: 0,
       soilWaterCapacityM3: 5, infiltrationCapacityM3PerStep: 0,
-      evaporationCapacityM3PerStep: 0, runoffFraction: 1,
+      evaporationCapacityM3PerStep: 2, runoffFraction: 1,
       erosionCoefficientKgPerM3PerSlope: 1,
       sedimentTransportCapacityKgPerM3Water: 100,
       suspendedSedimentKg: 0,
@@ -20,7 +20,7 @@ function fixture(reverse) {
       id: 'lower', areaM2: 100, bedrockElevationM: -1, soilDepthM: 1,
       soilBulkDensityKgM3: 1000, surfaceWaterM3: 0, soilWaterM3: 0,
       soilWaterCapacityM3: 5, infiltrationCapacityM3PerStep: 0,
-      evaporationCapacityM3PerStep: 0, runoffFraction: 0,
+      evaporationCapacityM3PerStep: 2, runoffFraction: 0,
       erosionCoefficientKgPerM3PerSlope: 0,
       sedimentTransportCapacityKgPerM3Water: 0,
       suspendedSedimentKg: 0, downstream: []

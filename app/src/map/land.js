@@ -134,7 +134,7 @@ void main(){
 
 const landFS = `
 uniform sampler2D uH, uM1, uM2, uM3, uCells;
-uniform vec2 uTexel; uniform float uUnit, uS;
+uniform vec2 uTexel; uniform float uUnit, uS, uShadowSteps;
 uniform vec3 uGrass, uLeaf, uField0, uField1, uField2;
 uniform float uSnowLine, uLowSnow, uPaleSnow, uFlood, uPackIce, uLava, uLights, uFields, uAsh;
 uniform vec4 uGrey; uniform float uDebug;
@@ -176,6 +176,7 @@ float sunShadow(vec2 uv, float y0){
   d2 /= l; float rise = uSunDir.y/l;
   float s = 1.0, dist = 0.6;
   for (int i = 0; i < 7; i++){
+    if (float(i) >= uShadowSteps) break;
     float hh = max(Hm(uv + d2*dist/uS), 0.0)*uUnit;
     float ray = y0 + rise*dist + 0.015*dist;
     s = min(s, clamp(1.0 - (hh - ray)/(0.04 + 0.05*dist), 0.0, 1.0));
@@ -478,28 +479,34 @@ function blobImage(b64) {
     URL.revokeObjectURL(url); throw error;
   });
 }
-function loadMaterials(uni, isAlive) {
+function loadMaterials(uni, isAlive, lowPower = false) {
   isAlive = typeof isAlive === 'function' ? isAlive : () => true;
-  const got = window.MARROW_MATERIALS ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'map/materials.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
-  got.then(() => Promise.all([blobImage(window.MARROW_MATERIALS.c), blobImage(window.MARROW_MATERIALS.h)])).then(([ci, hi]) => {
+  const got = window.MARROW_MATERIALS ? Promise.resolve() : new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = 'map/materials.js';
+    sc.onload = () => { sc.remove(); res(); }; sc.onerror = error => { sc.remove(); rej(error); };
+    document.head.appendChild(sc);
+  });
+  return got.then(() => Promise.all([blobImage(window.MARROW_MATERIALS.c), blobImage(window.MARROW_MATERIALS.h)])).then(([ci, hi]) => {
+    if (!isAlive()) return;
     const w = MAT_SIZE, hgt = MAT_SIZE * MAT_N, cv = document.createElement('canvas'); cv.width = w; cv.height = hgt;
     const g = cv.getContext('2d', { willReadFrequently: true });
-    g.drawImage(ci, 0, 0); const c = g.getImageData(0, 0, w, hgt).data;
-    g.drawImage(hi, 0, 0); const h = g.getImageData(0, 0, w, hgt).data;
+    g.drawImage(ci, 0, 0); const colour = g.getImageData(0, 0, w, hgt).data;
     const data = new Uint8Array(w * hgt * 4);
-    for (let i = 0; i < w * hgt; i++) { data[i * 4] = c[i * 4]; data[i * 4 + 1] = c[i * 4 + 1]; data[i * 4 + 2] = c[i * 4 + 2]; data[i * 4 + 3] = h[i * 4]; }
+    for (let i = 0; i < w * hgt; i++) { data[i * 4] = colour[i * 4]; data[i * 4 + 1] = colour[i * 4 + 1]; data[i * 4 + 2] = colour[i * 4 + 2]; }
+    g.clearRect(0, 0, w, hgt); g.drawImage(hi, 0, 0); const heights = g.getImageData(0, 0, w, hgt).data;
+    for (let i = 0; i < w * hgt; i++) data[i * 4 + 3] = heights[i * 4];
     const per = w * w;
-    uni.uMatAvg.value.forEach((col, l) => {           // each layer's average colour, so the season can tint it
+    uni.uMatAvg.value.forEach((col, l) => {
       let r = 0, gg = 0, b = 0;
       for (let i = l * per; i < (l + 1) * per; i += 7) { r += data[i * 4]; gg += data[i * 4 + 1]; b += data[i * 4 + 2]; }
       const k = Math.ceil(per / 7) * 255; col.setRGB(r / k, gg / k, b / k);
     });
     const t = new THREE.DataArrayTexture(data, w, w, MAT_N);
     t.format = THREE.RGBAFormat; t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
+    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = lowPower ? 2 : 8; t.needsUpdate = true;
     if (!isAlive()) { t.dispose(); return; }
     const old = uni.uMat.value; uni.uMat.value = t; uni.uMatOn.value = 1; old.dispose();
-  }).catch(() => {});
+  });
 }
 
 /* ---------------------------------------------------------------- streaming the full-resolution heights */
@@ -669,7 +676,7 @@ export function makeLand(renderer, land, meta, U, lowPower = false) {
   const noise = makeNoise(), cells = makeCells();
   const uni = Object.assign({
     uH: { value: null }, uM1: { value: null }, uM2: { value: null }, uM3: { value: null }, uNoise: { value: noise }, uCells: { value: cells },
-    uTexel: { value: new THREE.Vector2() }, uUnit: { value: UNIT }, uS: { value: S },
+    uTexel: { value: new THREE.Vector2() }, uUnit: { value: UNIT }, uS: { value: S }, uShadowSteps: { value: lowPower ? 4 : 7 },
     uGrass: { value: new THREE.Color() }, uLeaf: { value: new THREE.Color() },
     uField0: { value: new THREE.Color() }, uField1: { value: new THREE.Color() }, uField2: { value: new THREE.Color() },
     uSnowLine: { value: 3000 }, uAsh: { value: 0 }, uLowSnow: { value: 0 }, uPaleSnow: { value: 0 }, uFlood: { value: 0 }, uPackIce: { value: 0 }, uFields: { value: 2 },
@@ -681,16 +688,18 @@ export function makeLand(renderer, land, meta, U, lowPower = false) {
     uPages: { value: null }, uPageTab: { value: null }, uTileInfo: { value: new THREE.Vector4(1, 1, 0, 1) }, uFineOn: { value: 0 }, uFullN: { value: meta.fullN || 2048 },
   }, U);
   const stream = makeStream(renderer, meta, uni);
-  let disposed = false, materialsRequested = false;
+  let disposed = false, materialsRequested = false, materialsRetryAt = 0;
   function requestMaterials() {
-    if (materialsRequested || disposed) return;
+    if (materialsRequested || disposed || Date.now() < materialsRetryAt) return;
     materialsRequested = true;
-    loadMaterials(uni, () => !disposed);
+    loadMaterials(uni, () => !disposed, lowPower).catch(() => {
+      materialsRequested = false; materialsRetryAt = Date.now() + 5000;
+    });
   }
   if (!lowPower) requestMaterials();
   const mat = new THREE.ShaderMaterial({ vertexShader: landVS, fragmentShader: fill(landFS), uniforms: uni });
   const geo = tileGeometry();
-  const MAXT = 900, tiles = new Float32Array(MAXT * 3);
+  const MAXT = lowPower ? 420 : 900, tiles = new Float32Array(MAXT * 3);
   const tileAttr = new THREE.InstancedBufferAttribute(tiles, 3); tileAttr.setUsage(THREE.DynamicDrawUsage);
   geo.setAttribute('aTile', tileAttr); geo.instanceCount = 0;
   const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false;

@@ -103,7 +103,7 @@
         resolution: terrain && terrain.rn || null,
         renderer: 'app/src/main/assets/map.bundle.js',
         layerName: 'Realm borders',
-        defaultVisible: false,
+        defaultVisible: true,
         classes: [
           { value: 0, label: "The Warm Barrens — no one's", meaning: 'unclaimed' },
           { value: 1, label: 'Kingdom of Varrow', meaning: 'realm' },

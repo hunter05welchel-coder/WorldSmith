@@ -82,6 +82,16 @@ The calendar implementation in app/src/map/calendar.js is the current reference 
 
 A skip is a controlled fast-forward operation, not a change to the world's time scale.
 
+The skip is a request to advance the authoritative world to a target timestamp. It is not a separate simplified history generator. The target may be days, weeks, months, one year, or multiple years ahead. No arbitrary maximum duration is assumed by this product decision; practical execution limits are an engineering concern and must not silently shorten the requested interval.
+
+- Every causal system must cover the complete interval. Systems may use different temporal resolutions, but a coarse step must preserve effects that matter to finer systems and must not skip thresholds, births, deaths, migrations, resource exhaustion, political transitions, disasters, or other consequential state changes.
+- Use event-driven scheduling, analytical integration where a process has a validated model, and adaptive substeps where conditions change rapidly. A long interval may be partitioned into bounded deterministic batches. The same initial state, ruleset, and random stream must reproduce the same result.
+- A skip must not be implemented by multiplying the clock, jumping the date, asking an LLM to invent a history, or extrapolating a few headline events. The scheduler must resolve actual world processes and persist intermediate progress.
+- Maintain a durable target timestamp, batch cursor, deterministic random state, event-journal cursor, and checkpoint. Restarting a partial skip must resume idempotently without repeating effects.
+- The Chronicle is a projection of committed events and materialized state. It may compress routine records for readability, but the underlying history remains inspectable and causally linked. Narrative may explain evidence; it may not manufacture events.
+- AI is decision support, not a substitute for simulation. It may decide eligible high-impact choices and express consequential moments; deterministic models continue weather, erosion, hydrology, ecology, population, resource, and other processes when AI is unavailable or budget-limited.
+- At the target time, all state partitions and derived projections must agree before the skip is marked complete. Freeze at that exact target while the Chronicle is open. No ordinary world time elapses during the log.
+
 - Run the same causal systems used during ordinary play, but process scheduled work in bounded batches rather than attempting to render every moment.
 - Keep an explicit target world time and a durable progress cursor. If the app closes during a skip, no time passes while it is closed; the unfinished skip resumes from its last committed checkpoint when the app is opened again.
 - The world remains frozen at the skip endpoint while its summary is open.
@@ -237,6 +247,30 @@ Candidate process families already supported by canon include:
 Each Current needs a defined geographic scope, inputs, outputs, cadence, dependencies, limits, and event consequences. A process must not create resources from nowhere, move goods without a route, or spread a disease through a route contradicted by its established pathology.
 
 Use event scheduling and elapsed-time accumulation. Do not run every creature, household, market, and building on every animation frame. Fine detail can be local; distant regions can be aggregated as long as their causal effects remain consistent.
+
+### Physical geography, climate, and biome succession
+
+The rendered terrain is a projection of changing physical state, not a static painted backdrop. A biome label classifies current conditions; it is not a permanent region type or an instruction to paint a fixed texture. The model must explain why a location is cold, hot, wet, dry, windy, fertile, frozen, or otherwise distinctive, consistently with Marrow's established geography and cosmology.
+
+Represent the physical world as coupled fields and entities at appropriate spatial resolutions. Depending on source support, the model should account for:
+
+- planetary and regional drivers: latitude, elevation, landform, celestial and seasonal forcing, atmospheric circulation, prevailing winds, ocean currents, and canon-established supernatural influence;
+- hydrology: precipitation, snowpack, melt, infiltration, groundwater, runoff, watersheds, river discharge, sediment load, lake and wetland levels, coastal processes, and flooding;
+- geomorphology: bedrock and substrate, uplift and subsidence where supported, tectonic and volcanic activity, weathering, freeze-thaw, slope stability, mass wasting, erosion, transport, and deposition;
+- soils and surface cover: soil formation and loss, moisture, nutrients, vegetation succession, fire, grazing, cultivation, and human or creature disturbance;
+- climate and ecology: temperature and moisture regimes, seasonality, habitat suitability, species ranges, migration, reproduction, mortality, disturbance, and ecological succession.
+
+These systems are coupled. Climate influences water and vegetation; vegetation alters runoff, soil retention, and fire behavior; rivers transport sediment and reshape valleys and deltas; coasts respond to waves, currents, sediment supply, and sea level; elevation and landforms influence local climate; organisms and civilizations alter their surroundings. A changed biome must result from changed conditions and ecological succession, not a random biome swap. A stable biome remains stable when its drivers remain stable.
+
+Use process-appropriate timescales. Weather and flow can change hourly or daily; floods, fires, landslides, and storms can change terrain rapidly; soil and vegetation succession may take seasons to centuries; large-scale erosion, deposition, uplift, and coastline change may accumulate over decades to millennia. These are modelling categories, not hard-coded Earth rates. Rates, thresholds, and forcing must be derived from Marrow's canon, validated physical assumptions, or explicitly marked engineering approximations. Never invent precise geological parameters and present them as canon.
+
+Spatial resolution must be hierarchical. Planetary or regional fields carry broad conditions; watersheds, mountain systems, coastlines, and ecological regions refine them; local terrain tiles and entities resolve visible detail. Aggregation is permitted only when it preserves mass, water, energy, population, and other relevant quantities within declared tolerances. Refinement and coarsening must conserve state and preserve stable geographic identity. The viewport may request finer visual detail, but it must not decide whether underlying physical processes run.
+
+Terrain changes are authoritative world-state changes with provenance and timestamps. The renderer derives elevation, slope, water, sediment, surface cover, and biome appearance from committed state. It must not independently animate a river into a new path or repaint a forest without a corresponding world-state transition. Historical terrain can be reconstructed from snapshots and events where data supports it; missing history must be identified rather than fabricated.
+
+### Geological and ecological verification
+
+Tests must include long-horizon and boundary cases, not only single-step examples: cumulative river erosion and deposition; watershed and sediment continuity; slope failure; floodplain and delta changes; coastline retreat or accretion; vegetation succession after disturbance; biome transitions driven by changing climate or hydrology; and stable conditions that should not drift. Validate conservation, monotonicity where physically required, bounded rates, reproducibility, and cross-scale consistency. A one-year skip should not cause implausible mountain ranges to appear; a sufficiently long sequence should be able to produce substantial change when modeled causes support it.
 
 ## 9. Decisions, AI, and the spending cap
 

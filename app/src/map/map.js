@@ -31,7 +31,7 @@ const CSS = `
 .wm-time{position:absolute;left:62px;top:16px;max-width:calc(100% - 130px);font:12px system-ui;color:#cfc3b3;background:rgba(20,17,15,.75);padding:5px 9px;border-radius:10px;border:1px solid #3a302a;z-index:3}
 .wm-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;background:rgba(24,20,18,.96);border:1px solid #3a302a;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;max-width:560px;margin:0 auto}
 .wm-card img{width:64px;height:84px;object-fit:cover;border-radius:8px;flex:none;background:#000}
-.wm-card .t{font:400 18px Georgia,serif;color:#efe7da}.wm-card .s{font:12.5px system-ui;color:#9b8f82;margin-top:2px}
+.wm-card .t{font:400 18px Georgia,serif;color:#efe7da}.wm-card .s{font:12.5px system-ui;color:#9b8f82;margin-top:2px}.wm-card .scale{font:11px/1.35 system-ui;color:#c8b89f;margin-top:5px}
 .wm-card .b{flex:1;min-width:0}.wm-card .wm-row{display:flex;gap:8px;margin-top:8px}
 .wm-card button{background:#a3342b;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:600 13px system-ui}
 .wm-card button.g{background:#2a221e;color:#efe7da;border:1px solid #3a302a}
@@ -506,9 +506,12 @@ function build(root, T, L, opts) {
     if (!m) { card.style.display = 'none'; return; }
     if (m.el.classList) m.el.classList.add('sel');
     const ref = m.pin.ref;
-    card.innerHTML = `<img alt="" style="display:none"><div class="b"><div class="t"></div><div class="s"></div><div class="wm-row">${ref && opts.onOpen ? '<button data-o>Open</button>' : ''}<button class="g" data-c>Close</button></div></div>`;
+    card.innerHTML = `<img alt="" style="display:none"><div class="b"><div class="t"></div><div class="s"></div><div class="scale" style="display:none"></div><div class="wm-row">${ref && opts.onOpen ? '<button data-o>Open</button>' : ''}<button class="g" data-c>Close</button></div></div>`;
     card.querySelector('.t').textContent = m.pin.name;
     card.querySelector('.s').textContent = m.pin.sub || '';
+    const scale = card.querySelector('.scale');
+    scale.textContent = m.pin.scaleSummary ? 'Scale · ' + m.pin.scaleSummary : '';
+    scale.style.display = m.pin.scaleSummary ? '' : 'none';
     card.style.display = 'flex';
     const o = card.querySelector('[data-o]'); if (o) o.onclick = () => opts.onOpen(ref);
     card.querySelector('[data-c]').onclick = () => select(null);

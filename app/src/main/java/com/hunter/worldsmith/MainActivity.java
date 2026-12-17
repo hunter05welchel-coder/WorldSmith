@@ -106,8 +106,10 @@ public class MainActivity extends Activity {
     protected void onPause() {
         // Flush/suspend the living world before WebView timers are paused.
         if (web != null) {
-            web.evaluateJavascript("window.__appBackground&&window.__appBackground()", null);
-            web.onPause();
+            // Wait for the synchronous JS-to-native save call to finish before pausing WebView timers.
+            web.evaluateJavascript("window.__appBackground&&window.__appBackground()", value -> {
+                if (web != null) web.onPause();
+            });
         }
         super.onPause();
     }

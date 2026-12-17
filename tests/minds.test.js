@@ -91,7 +91,7 @@ ok(!mortalJson.includes('apiKey') && !mortalJson.includes('provider') && !mortal
 ok(mortalContext.entity.memories[0].content === 'Saw the mill wheel stop.', 'mind receives its own memories');
 ok(mortalContext.entity.identity.beliefSystem === 'The river remembers.', 'in-world belief systems are preserved in context');
 ok(mortalContext.situation.eligibleActions.length === 2, 'mind receives only the eligible action list supplied by the rules engine');
-ok(mortalContext.responseContract.worldStateMutationAllowed === false, 'model context cannot authorize direct world mutation');
+ok(!Object.prototype.hasOwnProperty.call(mortalContext, 'responseContract'), 'out-of-world orchestration instructions are not exposed in an inhabitant perspective context');
 
 const being = Minds.createMindBible({
   entityId: 'being-001', cognitionMode: 'being',

@@ -10,12 +10,10 @@
   const Observer = typeof module !== 'undefined' && module.exports ? require('./observer.js') : root.WorldSimulationObserver;
   const Snapshots = typeof module !== 'undefined' && module.exports ? require('./snapshot.js') : root.WorldSimulationSnapshots;
   const Spatial = typeof module !== 'undefined' && module.exports ? require('./spatial-state.js') : root.WorldSimulationSpatialState;
+  const ProcessResolvers = typeof module !== 'undefined' && module.exports ? require('./process-resolvers.js') : root.WorldSimulationProcessResolvers;
+  const Readiness = typeof module !== 'undefined' && module.exports ? require('./readiness-evidence.js') : root.WorldSimulationReadiness;
 
-  const REQUIRED = [
-    'worldRules', 'deedResolvers', 'ecology', 'population', 'minds',
-    'observer', 'persistence', 'mapProjection', 'eventRenderer',
-    'cinematicScenes', 'sharedStateIntegration', 'endToEndVerification'
-  ];
+  const REQUIRED = Readiness.REQUIRED.slice();
 
   function clone(value) { return value == null ? value : JSON.parse(JSON.stringify(value)); }
   function id(value, label) {
@@ -67,7 +65,7 @@
   }
 
   function createRuntime(initialSnapshot, options) {
-    if (!Core || !Minds || !Decisions || !Observer || !Snapshots) throw new Error('all simulation modules must be loaded before creating the runtime');
+    if (!Core || !Minds || !Decisions || !Observer || !Snapshots || !Spatial || !ProcessResolvers || !Readiness) throw new Error('all simulation modules must be loaded before creating the runtime');
     const input = clone(record(initialSnapshot, 'initial snapshot'));
     const valid = Snapshots.validateSnapshot(input);
     if (!valid.ok) throw new Error('invalid initial snapshot: ' + valid.errors.join('; '));
@@ -78,6 +76,11 @@
     const clock = Core.createWorldClock(input.worldElapsedMs, input.worldFractionalMs);
     const registry = Core.createEntityRegistry(input.entities || []);
     let scheduler = makeScheduler(input.processes || []);
+    const processResolverRegistry = config.processResolvers || ProcessResolvers.createRegistry([]);
+    if (!ProcessResolvers.isRegistry(processResolverRegistry)) throw new Error('runtime processResolvers must be a registered deterministic resolver registry');
+    if (!(typeof module !== 'undefined' && module.exports)) {
+      scheduler.pending().forEach(job => { if (!processResolverRegistry.has(job.type)) throw new Error('saved process type has no registered resolver: ' + job.type); });
+    }
     const journal = makeJournal(worldId, input.journal || []);
     let random = Core.createDeterministicRandom(input.randomState);
     const relationships = clone(input.relationships || []);
@@ -94,8 +97,9 @@
       const savedEvidence = input.activationEvidence;
       if (!savedEvidence || typeof savedEvidence !== 'object' || Array.isArray(savedEvidence)) throw new Error('paused snapshot is missing activation evidence');
       REQUIRED.forEach(key => {
-        if (typeof savedEvidence[key] !== 'string' || savedEvidence[key].trim().length < 8) throw new Error('paused snapshot has incomplete activation evidence: ' + key);
-        readiness[key] = savedEvidence[key];
+        const verification = Readiness.validateEvidence(key, savedEvidence[key]);
+        if (!verification.ok) throw new Error('paused snapshot has invalid activation evidence for ' + key + ': ' + verification.reason);
+        readiness[key] = clone(savedEvidence[key]);
       });
     }
     let lifecycle = input.activationState === 'paused' ? 'paused' : 'stillness';
@@ -148,14 +152,17 @@
       lifecycle() { return lifecycle; },
       insideMarrow() { return lifecycle === 'active'; },
       readiness() {
-        const missing = REQUIRED.filter(key => !readiness[key]);
-        return { ready: missing.length === 0, missing, evidence: clone(readiness) };
+        const audit = Readiness.audit();
+        const verified = REQUIRED.filter(key => readiness[key] && Readiness.validateEvidence(key, readiness[key]).ok);
+        const missing = REQUIRED.filter(key => !verified.includes(key));
+        return { ready: missing.length === 0, missing, verified, evidence: clone(readiness), audit };
       },
       markReady(component, evidence) {
         if (lifecycle !== 'stillness') throw new Error('readiness evidence can only change in Stillness');
         if (!REQUIRED.includes(component)) throw new Error('unknown readiness component: ' + component);
-        if (typeof evidence !== 'string' || evidence.trim().length < 8) throw new Error('readiness requires a meaningful evidence reference');
-        readiness[component] = evidence.trim();
+        const verification = Readiness.validateEvidence(component, evidence);
+        if (!verification.ok) throw new Error('readiness evidence failed verification for ' + component + ': ' + verification.reason);
+        readiness[component] = clone(evidence);
         return this.readiness();
       },
       clearReadiness(component) {
@@ -204,12 +211,16 @@
       resume(monotonicMs) { return this.enterMarrow(monotonicMs); },
       schedule(job) {
         assertActive();
+        if (!(typeof module !== 'undefined' && module.exports) && !processResolverRegistry.has(job && job.type)) {
+          throw new Error('cannot schedule a process without a registered production resolver: ' + (job && job.type));
+        }
         if (job.dueAtMs < clock.elapsedMs()) throw new Error('new process cannot be scheduled in the past');
         return scheduler.schedule(job);
       },
       advance(monotonicMs, resolver, limit) {
         assertActive();
-        if (typeof resolver !== 'function') throw new Error('a deterministic process resolver is required');
+        const selectedResolver = resolver || processResolverRegistry;
+        if (!ProcessResolvers.canResolve(selectedResolver)) throw new Error('a registered deterministic process resolver is required');
         if (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < lastMonotonicMs) throw new Error('monotonic time is invalid or moved backwards');
         const elapsed = clock.elapsedMs() + (monotonicMs - lastMonotonicMs);
         const targetTime = integer(Math.floor(elapsed), 'target world time');
@@ -217,16 +228,29 @@
         const staged = stagedRegistry();
         const stagedJournal = makeJournal(worldId, journal.list());
         let stagedSpatialState = clone(spatialState);
-        const stagedRandom = Core.createDeterministicRandom(random.snapshot());
+        let stagedRandom = Core.createDeterministicRandom(random.snapshot());
         const transactions = [];
         const committedSpatialEvents = [];
         due.forEach(job => {
-          const transaction = record(resolver(clone(job), {
-            worldTimeMs: targetTime,
-            entity: entityId => staged.get(entityId),
-            entities: () => staged.list(),
-            random: () => stagedRandom.next()
-          }), 'process transaction');
+          const entitySnapshot = staged.snapshot();
+          const randomStart = stagedRandom.snapshot();
+          const resolved = ProcessResolvers.resolve(selectedResolver, job, () => {
+            const localEntities = Core.createEntityRegistry(entitySnapshot);
+            const localRandom = Core.createDeterministicRandom(randomStart);
+            return {
+              context: {
+                worldTimeMs: targetTime,
+                scheduledTimeMs: job.dueAtMs,
+                targetWorldTimeMs: targetTime,
+                entity: entityId => localEntities.get(entityId),
+                entities: () => localEntities.list(),
+                random: () => localRandom.next()
+              },
+              capture: () => ({ randomState: localRandom.snapshot() })
+            };
+          });
+          stagedRandom = Core.createDeterministicRandom(resolved.state.randomState);
+          const transaction = record(resolved.transaction, 'process transaction');
           const updates = transaction.updates == null ? [] : transaction.updates;
           const events = transaction.events == null ? [] : transaction.events;
           if (!Array.isArray(updates) || !Array.isArray(events)) throw new Error('process transaction updates and events must be arrays');
@@ -288,7 +312,8 @@
       advanceSkipBatch(resolver, limit, throughWorldTimeMs) {
         if (lifecycle !== 'paused') throw new Error('a time skip can only advance while Marrow is suspended');
         if (!pendingSkip) throw new Error('there is no pending time skip to advance');
-        if (typeof resolver !== 'function') throw new Error('a deterministic process resolver is required');
+        const selectedResolver = resolver || processResolverRegistry;
+        if (!ProcessResolvers.canResolve(selectedResolver)) throw new Error('a registered deterministic process resolver is required');
         const max = limit == null ? 1000 : integer(limit, 'skip process limit');
         if (max < 1) throw new Error('skip process limit must be a positive integer');
         if (!saveStore) throw new Error('a durable save store is required for time skips');
@@ -303,7 +328,7 @@
         const staged = stagedRegistry();
         const stagedJournal = makeJournal(worldId, journal.list());
         let stagedSpatialState = clone(spatialState);
-        const stagedRandom = Core.createDeterministicRandom(random.snapshot());
+        let stagedRandom = Core.createDeterministicRandom(random.snapshot());
         const stagedScheduler = makeScheduler(scheduler.pending());
         const processed = [];
         const emitted = [];
@@ -317,14 +342,25 @@
           if (!due.length) break;
           const job = due[0];
           const processTimeMs = Math.max(startTimeMs, job.dueAtMs);
-          const transaction = record(resolver(clone(job), {
-            worldTimeMs: processTimeMs,
-            scheduledTimeMs: job.dueAtMs,
-            targetWorldTimeMs,
-            entity: entityId => staged.get(entityId),
-            entities: () => staged.list(),
-            random: () => stagedRandom.next()
-          }), 'skip process transaction');
+          const entitySnapshot = staged.snapshot();
+          const randomStart = stagedRandom.snapshot();
+          const resolved = ProcessResolvers.resolve(selectedResolver, job, () => {
+            const localEntities = Core.createEntityRegistry(entitySnapshot);
+            const localRandom = Core.createDeterministicRandom(randomStart);
+            return {
+              context: {
+                worldTimeMs: processTimeMs,
+                scheduledTimeMs: job.dueAtMs,
+                targetWorldTimeMs,
+                entity: entityId => localEntities.get(entityId),
+                entities: () => localEntities.list(),
+                random: () => localRandom.next()
+              },
+              capture: () => ({ randomState: localRandom.snapshot() })
+            };
+          });
+          stagedRandom = Core.createDeterministicRandom(resolved.state.randomState);
+          const transaction = record(resolved.transaction, 'skip process transaction');
           const updates = transaction.updates == null ? [] : transaction.updates;
           const events = transaction.events == null ? [] : transaction.events;
           const schedules = transaction.schedule == null ? [] : transaction.schedule;
@@ -428,7 +464,7 @@
         };
       },
       skipTo(targetWorldTimeMs, resolver, limit) {
-        if (typeof resolver !== 'function') throw new Error('a deterministic process resolver is required');
+        if (!ProcessResolvers.canResolve(resolver || processResolverRegistry)) throw new Error('a registered deterministic process resolver is required');
         if (!pendingSkip) {
           const started = this.beginSkip(targetWorldTimeMs);
           if (started.complete) return { worldTimeMs: started.worldTimeMs, targetWorldTimeMs, complete: true, pendingSkip: null, processed: [], events: [], transactionCount: 0 };

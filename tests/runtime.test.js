@@ -182,6 +182,7 @@ ok(entered.lifecycle === 'active' && entered.insideMarrow && runtime.insideMarro
 const openingEvents = runtime.journal().filter(event => event.type === 'stillness-curse-dissolved');
 ok(openingEvents.length === 1 && openingEvents[0].worldTimeMs === 0, 'the first-waking event commits exactly once before the world clock advances');
 ok(openingEvents[0].targetIds.length === runtime.diagnostics().mindCount, 'every seeded waking mind is included in the opening event');
+ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.identity.name === undefined, 'waking minds do not retain their own remembered names through hidden canonical identity fields');
 assert.throws(() => runtime.snapshot(), /pause/); checks++;
 assert.throws(() => runtime.addMindBible({}), /only be created in Stillness/); checks++;
 const planted = runtime.plantThought(target.id, 'Check the north storehouse before the thaw.');

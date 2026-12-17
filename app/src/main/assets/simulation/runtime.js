@@ -107,6 +107,8 @@
     let lastMonotonicMs = null;
     let transactionSequence = 1;
     let worldRevision = input.worldRevision == null ? 0 : integer(input.worldRevision, 'world revision');
+    const pendingDecisionEnvelopes = new Map();
+    const consumedDecisionIds = new Set();
     const saveStore = config.saveStore || null;
     let pendingSkip = input.pendingSkip == null ? null : clone(input.pendingSkip);
     let spatialState = input.spatialState == null
@@ -755,24 +757,39 @@
         const bible = minds.get(actualEntityId);
         if (!bible) throw new Error('entity has no Mind Bible');
         const details = record(metadata, 'decision envelope metadata');
-        return Decisions.createEnvelope(Object.assign({}, details, {
+        const decisionId = id(details.decisionId, 'decision id');
+        if (pendingDecisionEnvelopes.has(decisionId) || consumedDecisionIds.has(decisionId)) {
+          throw new Error('decision id has already been issued or consumed: ' + decisionId);
+        }
+        const envelope = Decisions.createEnvelope(Object.assign({}, details, {
           entityId: actualEntityId,
           worldRevision,
           mindRevision: bible.revision,
           context: this.mindContext(actualEntityId, situation)
         }));
+        pendingDecisionEnvelopes.set(decisionId, envelope);
+        return envelope;
       },
       acceptDecisionResponse(envelope, response) {
         if (lifecycle !== 'active') return { ok: false, stale: true, reason: 'world is not active' };
+        const decisionId = id(envelope && envelope.decisionId, 'decision envelope decision id');
+        const pendingEnvelope = pendingDecisionEnvelopes.get(decisionId);
+        if (!pendingEnvelope) return { ok: false, stale: true, reason: 'decision is unknown, expired, or already consumed' };
         const actualEntityId = id(envelope && envelope.entityId, 'decision envelope entity id');
         const bible = minds.get(actualEntityId);
         if (!bible) return { ok: false, stale: true, reason: 'decision mind no longer exists' };
         const freshness = Decisions.checkFreshness(envelope, { worldRevision, mindRevision: bible.revision });
-        if (!freshness.fresh) return { ok: false, stale: true, reason: freshness.reason };
+        if (!freshness.fresh) {
+          pendingDecisionEnvelopes.delete(decisionId);
+          return { ok: false, stale: true, reason: freshness.reason };
+        }
+        if (pendingEnvelope !== envelope) return { ok: false, stale: false, errors: ['response does not reference the exact issued decision envelope'] };
         const validation = Decisions.validateEnvelopeResponse(envelope, response);
         if (!validation.ok) return { ok: false, stale: false, errors: validation.errors };
         validation.proposal.entityId = actualEntityId;
         if (validation.proposal.action.targetId === 'self') validation.proposal.action.targetId = actualEntityId;
+        pendingDecisionEnvelopes.delete(decisionId);
+        consumedDecisionIds.add(decisionId);
         return { ok: true, stale: false, proposal: validation.proposal };
       },
       validateDecision(entityId, situation, proposal) {

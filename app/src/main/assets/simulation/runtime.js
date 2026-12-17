@@ -58,10 +58,9 @@
     });
     const causes = event.causeIds == null ? [] : event.causeIds;
     if (!Array.isArray(causes)) throw new Error('causeIds must be an array');
-    const knownEvents = new Set(journal.list().map(item => item.id));
     causes.forEach(eventId => {
       id(eventId, 'cause event id');
-      if (!knownEvents.has(eventId)) throw new Error('event references unknown cause: ' + eventId);
+      if (!journal.has(eventId)) throw new Error('event references unknown cause: ' + eventId);
     });
     if (event.location != null && typeof event.location !== 'object') throw new Error('event location must be structured');
     if (event.payload != null) record(event.payload, 'event payload');
@@ -239,11 +238,14 @@
             if (Object.prototype.hasOwnProperty.call(changes, 'id') || Object.prototype.hasOwnProperty.call(changes, 'type')) throw new Error('entity identity and type are immutable');
             staged.update(entityId, changes);
           });
+          const committedEvents = [];
           events.forEach(event => {
             validateEvent(event, targetTime, staged, stagedJournal);
-            const committed = stagedJournal.append(event);
-            stagedSpatialState = Spatial.applyCommittedEvent(stagedSpatialState, committed);
+            committedEvents.push(stagedJournal.append(event));
           });
+          if (committedEvents.length) {
+            stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedEvents);
+          }
           transactions.push({ jobId: job.id, updates, events });
         });
         const newTime = clock.advanceTo(monotonicMs);
@@ -337,12 +339,16 @@
             }
             staged.update(entityId, changes);
           });
+          const committedEvents = [];
           events.forEach(event => {
             validateEvent(event, processTimeMs, staged, stagedJournal);
             const committed = stagedJournal.append(event);
-            stagedSpatialState = Spatial.applyCommittedEvent(stagedSpatialState, committed);
+            committedEvents.push(committed);
             emitted.push(clone(committed));
           });
+          if (committedEvents.length) {
+            stagedSpatialState = Spatial.applyCommittedEvents(stagedSpatialState, committedEvents);
+          }
           cancellations.forEach(processId => {
             id(processId, 'cancelled process id');
             stagedScheduler.cancel(processId);

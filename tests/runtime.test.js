@@ -43,7 +43,7 @@ ok(bible.entityId === target.id, 'Mind Bible attaches to a stable entity identit
 ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.identity.name === target.name, 'mind context is built through the allowlisted mind module');
 const denied = runtime.validateDecision(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }, { intention: 'leave', action: { id: 'invented' } });
 ok(!denied.ok, 'AI decision proposals are rejected unless the action is eligible');
-assert.throws(() => runtime.markReady('mapProjection', 'looks fine'), /meaningful evidence/); checks++;
+assert.throws(() => runtime.markReady('mapProjection', 'ok'), /meaningful evidence/); checks++;
 Runtime.REQUIRED_READINESS.forEach(component => runtime.markReady(component, 'verified-test-evidence:' + component));
 ok(runtime.readiness().ready, 'activation requires evidence for every simulation and visual subsystem');
 assert.throws(() => runtime.activate(true, -1), /finite monotonic/); checks++;
@@ -65,10 +65,11 @@ ok(advanced.worldTimeMs === 5 && advanced.processed[0] === 'test-process', 'sche
 ok(runtime.getEntity(target.id).testCounter === 1, 'validated process transaction updates authoritative entity state');
 ok(runtime.journal().some(event => event.type === 'test-process-completed'), 'process outcome is committed to the event journal');
 assert.throws(() => runtime.advance(110, () => ({ updates: [{ id: target.id, changes: { id: 'changed' } }], events: [] })), /identity and type are immutable/); checks++;
-const randomBeforeRejected = runtime.snapshot; // snapshot remains unavailable while active
-const randomStateBeforeRejected = runtime.diagnostics().worldTimeMs;
+const randomStateBeforeRejected = runtime.diagnostics().randomState;
+const clockBeforeRejected = runtime.diagnostics().worldTimeMs;
 assert.throws(() => runtime.advance(110, (job, context) => { context.random(); throw new Error('resolver failure'); }), /resolver failure/); checks++;
-ok(runtime.diagnostics().worldTimeMs === randomStateBeforeRejected, 'failed resolver does not advance the world clock');
+ok(runtime.diagnostics().worldTimeMs === clockBeforeRejected, 'failed resolver does not advance the world clock');
+ok(runtime.diagnostics().randomState === randomStateBeforeRejected, 'failed resolver does not consume deterministic random state');
 ok(runtime.getEntity(target.id).id === target.id, 'rejected transaction cannot alter entity identity');
 const paused = runtime.pause(110);
 ok(paused.lifecycle === 'paused' && paused.worldTimeMs === 10, 'foreground pause freezes elapsed world time');

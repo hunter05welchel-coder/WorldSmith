@@ -288,6 +288,7 @@
           pendingProcessCount: scheduler.pending().length,
           eventCount: journal.list().length,
           mindCount: minds.size,
+          randomState: random.snapshot(),
           activation: this.readiness()
         };
       }

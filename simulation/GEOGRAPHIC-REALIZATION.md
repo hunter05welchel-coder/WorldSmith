@@ -364,3 +364,23 @@ A dedicated regression suite covers Stillness rejection, active publication, dup
 - WASD movement remains ground-relative, while the view direction is independently controlled. No player avatar or first-person character controller is implied by this map-camera change.
 - This is a camera-control behavior change, not a full visual audit. Device testing and touch-feel tuning are still required; no claim of device-level validation is made here.
 - Activation gate remains closed.
+
+## Review 18 — Corrected game-style free-look camera
+
+- Replaced the initial camera adjustment with a tested camera-rig transform. OrbitControls' orbit result is rebased into an in-place view: pure rotation preserves camera world position and changes the actual look direction.
+- Pan is retained as a translation of camera and target. Dolly/zoom moves the camera along the new viewing axis and preserves the target. These operations are treated independently rather than collapsing all camera movement into an orbit around a distant pivot.
+- The transform is isolated in `app/src/map/camera-motion.js` and covered by `tests/camera-motion.test.js` for pure rotation, pan, dolly, invalid vectors, and zero-length orbit protection.
+- Existing damped OrbitControls input, touch/mouse bindings, terrain floor constraint, and scripted fly-to transitions remain in place.
+- Automated validation for the intermediate camera transform commit passed, including map bundle build and complete tests. The follow-up commit that adds the dedicated camera transform tests is awaiting its own CI run at the time of this note.
+- No Android device feel/sensitivity test or multi-perspective visual audit is claimed.
+
+## Review 19 — Lifecycle-aware bootstrap and durable suspended restore
+
+- Added `lifecycle-controller.js` as a narrow app-shell boundary. It creates the runtime from a validated Stillness seed when no mutable save exists, and restores only a previously activated, suspended runtime.
+- Restore requires exact world ID and canon revision matches. A mismatch blocks restoration rather than mixing a saved world history with changed canon. Only paused snapshots are accepted from durable runtime storage.
+- The controller intentionally does not expose activation approval or readiness-evidence mutation. It never starts or advances time on app foreground. Explicit map entry is required to resume an already-approved paused runtime; background/page-hide suspends an active runtime and checkpoints it.
+- `index.html` loads and initializes the controller against the Android native file adapter and existing two-slot checksummed save store. App background and page-hide events request suspension; foreground does not resume or catch up.
+- Stillness is reconstructed from canon and is not written as mutable runtime state. The live save store remains dormant/empty while Marrow remains in Stillness. No current UI path can approve activation or enter the living world.
+- Added lifecycle tests for Stillness no-op behavior, no activation API exposure, paused save/restore, explicit map entry, background checkpoint, foreground non-resume, no offline catch-up, and world/canon mismatch rejection.
+- Existing two-slot generation/checksum/manifest recovery remains unchanged. Runtime restore now accepts expected world/canon identity constraints.
+- This is lifecycle and persistence integration, not proof that all simulation systems are ready. The activation gate remains closed. The runtime-to-map advancement/presentation loop is still not enabled.

@@ -36,5 +36,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Check map and simulation JavaScript syntax
+        run: |
+          node --check app/src/main/assets/map.bundle.js
+          node --check app/src/main/assets/simulation/geography.js
       - name: Run world and simulation tests
         run: npm test

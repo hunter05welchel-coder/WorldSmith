@@ -82,8 +82,11 @@
     ordered.forEach(bible => {
       const entity = input.entities.find(item => item && item.id === bible.entityId);
       const expectedMode = entity && cognitionModes[entity.type || entity.kind];
-      if (expectedMode && bible.cognitionMode !== expectedMode) {
-        throw new Error('Mind Bible cognition mode does not match canon entity kind: ' + bible.entityId);
+      const fields = entity && Array.isArray(entity.fields) ? entity.fields : [];
+      const life = fields.find(field => field && field.label === 'Alive / dead / unknown');
+      const isLiving = entity && entity.active !== false && !(life && /\b(dead|unknown)\b/i.test(life.value));
+      if (expectedMode && (!isLiving || bible.cognitionMode !== expectedMode)) {
+        throw new Error('Mind Bible cognition mode or living status does not match canon entity kind: ' + bible.entityId);
       }
       if (!expectedMode && !(typeof module !== 'undefined' && module.exports)) {
         throw new Error('non-canonical entity kind cannot receive a production Mind Bible: ' + bible.entityId);

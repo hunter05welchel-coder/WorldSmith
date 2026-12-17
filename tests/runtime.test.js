@@ -40,17 +40,32 @@ const bible = runtime.addMindBible({
   relationships: [], memories: [], knowledge: [], activeIntentions: [], conditions: {}
 });
 ok(bible.entityId === target.id, 'Mind Bible attaches to a stable entity identity before activation');
+const preStartSnapshot = runtime.snapshot();
+ok(preStartSnapshot.activationState === 'stillness' && !preStartSnapshot.activationEvidence, 'pre-start snapshot remains in Stillness without pretending the gate opened');
+ok(Runtime.createRuntime(preStartSnapshot).lifecycle() === 'stillness', 'pre-start snapshot restores without starting the world');
+assert.throws(() => runtime.save(), /source canon, not a live-world save/); checks++;
+
 ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.identity.name === target.name, 'mind context is built through the allowlisted mind module');
 const denied = runtime.validateDecision(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }, { intention: 'leave', action: { id: 'invented' } });
 ok(!denied.ok, 'AI decision proposals are rejected unless the action is eligible');
 assert.throws(() => runtime.markReady('mapProjection', 'ok'), /meaningful evidence/); checks++;
 Runtime.REQUIRED_READINESS.forEach(component => runtime.markReady(component, 'verified-test-evidence:' + component));
 ok(runtime.readiness().ready, 'activation requires evidence for every simulation and visual subsystem');
+const resetGate = Runtime.createRuntime(seed);
+Runtime.REQUIRED_READINESS.forEach(component => resetGate.markReady(component, 'verified-test-evidence:' + component));
+resetGate.addMindBible({
+  entityId: target.id, cognitionMode: 'mortal', sourceRevision: index.revision,
+  identity: { name: target.name }, nature: {}, perception: {}, personality: {},
+  drives: {}, capabilities: {}, voice: {}, relationships: [], memories: [],
+  knowledge: [], activeIntentions: [], conditions: {}
+});
+ok(resetGate.readiness().missing.includes('minds'), 'adding a new Mind Bible invalidates prior mind-system readiness evidence');
+
 assert.throws(() => runtime.activate(true, -1), /finite monotonic/); checks++;
 const started = runtime.activate(true, 100);
 ok(started.lifecycle === 'active' && started.worldTimeMs === 0, 'one explicit approval starts the integrated lifecycle');
 assert.throws(() => runtime.snapshot(), /pause/); checks++;
-assert.throws(() => runtime.addMindBible({}), /must be part of a validated/); checks++;
+assert.throws(() => runtime.addMindBible({}), /only be created in Stillness/); checks++;
 const planted = runtime.plantThought(target.id, 'Check the north storehouse before the thaw.');
 ok(planted.event.type === 'observer-thought-planted', 'Observer thought planting creates a world event');
 ok(runtime.inspect(target.id).history.some(event => event.id === planted.event.id), 'Observer history links the planted thought to its target');
@@ -81,7 +96,10 @@ ok(Runtime.REQUIRED_READINESS.every(component => snapshot.activationEvidence[com
 ok(snapshot.journal.length === 2 && snapshot.mindBibles.length === 1, 'snapshot preserves causal events and the target Mind Bible');
 const saved = runtime.save();
 ok(saved.generation === 1, 'runtime saves through the verified two-slot store');
-const restored = Runtime.createRuntime(snapshot, { saveStore: store });
+const loadedRuntime = Runtime.loadRuntime(store);
+ok(loadedRuntime.ok && loadedRuntime.generation === 1 && !loadedRuntime.recovered, 'runtime restores through the durable snapshot store');
+const restored = loadedRuntime.runtime;
+assert.throws(() => restored.addMindBible({}), /only be created in Stillness/); checks++;
 ok(restored.lifecycle() === 'paused' && restored.diagnostics().worldTimeMs === 10, 'paused snapshot restores without auto-resuming');
 ok(restored.readiness().ready, 'restored runtime retains the original integrated readiness evidence');
 ok(restored.journal().length === 2 && restored.getEntity(target.id).testCounter === 1, 'restored runtime preserves committed state and history');

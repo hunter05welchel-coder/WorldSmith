@@ -118,8 +118,8 @@
         journal: journal.list(),
         mindBibles: Array.from(minds.values()).map(clone)
       });
-      snapshot.activationState = 'paused';
-      snapshot.activationEvidence = clone(readiness);
+      snapshot.activationState = lifecycle === 'stillness' ? 'stillness' : 'paused';
+      if (lifecycle === 'paused') snapshot.activationEvidence = clone(readiness);
       return snapshot;
     }
     function stagedRegistry() { return Core.createEntityRegistry(registry.snapshot()); }
@@ -224,11 +224,12 @@
         return { worldTimeMs: newTime, processed: due.map(job => job.id), events: transactions.reduce((all, item) => all.concat(item.events), []).map(clone), transactionCount: transactions.length };
       },
       addMindBible(inputBible) {
-        if (lifecycle === 'active') throw new Error('Mind Bible creation must be part of a validated world transaction');
+        if (lifecycle !== 'stillness') throw new Error('new Mind Bibles can only be created in Stillness before activation');
         const bible = Minds.createMindBible(inputBible);
         if (!registry.get(bible.entityId)) throw new Error('Mind Bible has no matching entity');
         if (minds.has(bible.entityId)) throw new Error('Mind Bible already exists');
         minds.set(bible.entityId, bible);
+        readiness.minds = null;
         return clone(bible);
       },
       mindContext(entityId, situation) {
@@ -282,6 +283,7 @@
       },
       save() {
         if (!saveStore) throw new Error('no durable save store was supplied');
+        if (lifecycle === 'stillness') throw new Error('Stillness is source canon, not a live-world save');
         if (lifecycle === 'active') throw new Error('pause the integrated world before saving');
         const snapshot = buildSnapshot();
         return Snapshots.saveSnapshot(saveStore, snapshot);
@@ -302,7 +304,20 @@
     };
   }
 
-  const API = { REQUIRED_READINESS: REQUIRED.slice(), createRuntime };
+  function loadRuntime(saveStore, options) {
+    if (!saveStore || typeof saveStore.load !== 'function') throw new Error('a durable save store is required to restore the world');
+    const loaded = Snapshots.loadSnapshot(saveStore);
+    if (!loaded.ok) return { ok: false, runtime: null, generation: loaded.generation || 0, recovered: false, errors: loaded.errors || [] };
+    try {
+      const config = Object.assign({}, options || {}, { saveStore });
+      const runtime = createRuntime(loaded.state, config);
+      return { ok: true, runtime, generation: loaded.generation, recovered: loaded.recovered, slot: loaded.slot, errors: [] };
+    } catch (error) {
+      return { ok: false, runtime: null, generation: loaded.generation, recovered: loaded.recovered, errors: [error.message] };
+    }
+  }
+
+  const API = { REQUIRED_READINESS: REQUIRED.slice(), createRuntime, loadRuntime };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.WorldSimulationRuntime = API;
 })(typeof window !== 'undefined' ? window : this);

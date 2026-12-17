@@ -825,7 +825,7 @@ The coordinator begins in Stillness. No subsystem is considered ready merely bec
 - Shared-state integration between simulation and visual systems.
 - End-to-end tests proving that committed events appear visually and presentation cannot mutate outcomes.
 
-The coordinator refuses activation if any evidence is missing. It also requires an explicit approval input. The app currently loads the coordinator but does not instantiate it, mark any readiness item complete, or invoke activation.
+The coordinator refuses activation if any evidence is missing and also requires an explicit approval input. The app shell instantiates the lifecycle controller in Stillness but does not mark production readiness items complete, expose activation, or call map entry. The new worldOpening readiness component has no production verifier.
 
 ### Event transaction boundary
 

@@ -125,6 +125,54 @@ ok(atomicRuntime.diagnostics().worldTimeMs === beforeAtomicFailure.worldTimeMs, 
 ok(!atomicRuntime.getEntity(target.id).shouldNotCommit, 'invalid mind memory cannot leak staged entity updates');
 atomicRuntime.leaveMarrow(32);
 const atomicSnapshot = atomicRuntime.snapshot();
+
+const creationRuntime = Runtime.createRuntime(seed);
+Runtime.REQUIRED_READINESS.forEach(component => creationRuntime.markReady(component, Readiness.createTestEvidence(component)));
+creationRuntime.activate(true, 40);
+creationRuntime.enterMarrow(40);
+creationRuntime.schedule({ id: 'birth-process', type: 'birth-process', dueAtMs: 1 });
+const newbornId = 'sim:birth:fixture-001';
+creationRuntime.advance(41, (job, context) => ({
+  createEntities: [{
+    id: newbornId, type: 'person', name: 'Newborn', active: true,
+    stateKind: 'simulation-generated',
+    provenance: {
+      processId: job.id, processType: job.type, resolverVersion: 'fixture-1',
+      worldTimeMs: context.worldTimeMs, sourceReferences: ['tests/runtime.test.js']
+    },
+    fields: [], links: [], mapPin: null
+  }],
+  events: [{
+    type: 'birth-recorded', worldTimeMs: context.worldTimeMs,
+    actorIds: [], targetIds: [newbornId], causeIds: [], payload: { processId: job.id }
+  }],
+  createMinds: [{
+    entityId: newbornId,
+    bible: {
+      entityId: newbornId, cognitionMode: 'mortal', sourceRevision: index.revision,
+      identity: { name: 'Newborn' }, nature: {}, perception: {}, personality: {},
+      drives: {}, capabilities: {}, voice: {}, relationships: [],
+      memories: [{
+        id: 'birth-memory', eventId: 'runtime-test:2',
+        content: 'I have just entered the world.', source: 'direct-experience', worldTimeMs: 1
+      }],
+      knowledge: [], activeIntentions: [], conditions: {}
+    }
+  }],
+  relationshipChanges: [{
+    operation: 'add',
+    relationship: {
+      id: 'relationship:newborn-parent', type: 'parent-child',
+      participantIds: [newbornId, target.id], status: 'current'
+    }
+  }]
+}));
+ok(creationRuntime.getEntity(newbornId).name === 'Newborn', 'deterministic process transaction creates a provenance-bound entity');
+creationRuntime.leaveMarrow(41);
+const creationSnapshot = creationRuntime.snapshot();
+ok(creationSnapshot.mindBibles.some(item => item.entityId === newbornId && item.memories.some(memory => memory.id === 'birth-memory')), 'entity creation and its new Mind Bible commit together');
+ok(creationSnapshot.relationships.some(item => item.id === 'relationship:newborn-parent'), 'relationship creation commits in the same world transaction');
+ok(creationSnapshot.journal.some(event => event.type === 'birth-recorded' && event.targetIds.includes(newbornId)), 'created entity is immediately addressable by its causal event');
 const committedAtomicBible = atomicSnapshot.mindBibles.find(item => item.entityId === fixtureId);
 ok(committedAtomicBible.revision === 3 && committedAtomicBible.memories.some(memory => memory.id === 'atomic-memory'), 'mind memory and its causal event commit together');
 ok(!atomicSnapshot.journal.some(event => event.type === 'atomic-invalid-memory'), 'failed mind/world transaction leaves no journal event behind');

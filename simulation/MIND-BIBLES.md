@@ -233,5 +233,9 @@ A single model may serve many minds, and a single mind may be reassigned to anot
 
 **Continuity and cost behavior:** Every mind remains present when providers are unavailable, a request fails, the owner has not supplied a key, or the shared credit budget is exhausted. Deterministic behavior continues from persisted state. Credits improve decision depth and expression; they do not buy canon exceptions, extra world permissions, privileged knowledge, or guaranteed favorable outcomes. Provider usage must be reserved and reconciled against actual usage, with a hard cap and per-provider/per-model attribution.
 
+
+
+**Perspective-boundary implementation rule:** the entity context itself contains no orchestration response contract, provider routing, tool instructions, or statements about world-state mutation. The provider adapter may enforce a machine-readable output schema outside the in-world context, and the validator enforces it after the response. Do not add an out-of-world `responseContract` object back into `Minds.buildContext`.
+
 The technical fact remains that language models are not independently conscious inhabitants. WorldSmith can enforce perspective isolation and avoid disclosing simulation/provider metadata; it cannot guarantee a model's private inference or subjective belief. The product requirement concerns the information and behavior exposed at the in-world boundary, not a claim of machine consciousness.
 

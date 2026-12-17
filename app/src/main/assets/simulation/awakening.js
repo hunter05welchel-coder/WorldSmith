@@ -53,6 +53,11 @@
     const ordered = input.mindBibles.map(bible => Minds.createMindBible(bible))
       .sort((a, b) => a.entityId < b.entityId ? -1 : a.entityId > b.entityId ? 1 : 0);
     const seen = new Set();
+    ordered.forEach(bible => {
+      if (seen.has(bible.entityId)) throw new Error('duplicate awakening Mind Bible: ' + bible.entityId);
+      seen.add(bible.entityId);
+    });
+    seen.clear();
     const eventId = worldId + ':' + (input.nextEventSequence);
     const eligibleKinds = ['person', 'being', 'creature', 'leviathan', 'distributed-mind'];
     const expectedMinds = input.entities.filter(entity => {

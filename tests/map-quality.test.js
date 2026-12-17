@@ -30,6 +30,7 @@ ok(Math.abs(globeU(marginFraction)) < 1e-12 && Math.abs(globeU(1 - marginFractio
 ok(Math.abs(frameX(0) - marginFraction) < 1e-12 && Math.abs(frameX(1) - (1 - marginFraction)) < 1e-12, 'globe clicks return to the matching 30 km inset on the 1,000 km terrain frame');
 ok(Math.abs(frameX(globeU(0.42)) - 0.42) < 1e-12, 'globe-to-map handoff preserves interior coordinates without scale drift');
 ok(mapSource.includes("card.querySelector('.scale')") && mapSource.includes("m.pin.scaleSummary ? 'Scale · ' + m.pin.scaleSummary"), 'map detail cards display canon-derived physical dimensions without fabricating geometry');
+ok(mapSource.includes("structures.textContent = m.pin.structureSummary ? 'Canon structures · ' + m.pin.structureSummary") && appSource.includes('structureSummary'), 'map detail cards show named canon structures without inventing their positions');
 ok(mapSource.includes("legend.style.display = layers.borders && !selected ? '' : 'none'") && mapSource.includes("legend.style.display = layers.borders ? '' : 'none'; return;"), 'the political legend yields space to selected detail cards and returns when closed');
 ok(appSource.includes('S.geographyAtlas.settlementScale') && appSource.includes('scaleSummary'), 'canon settlement dimensions are passed to the corresponding map pins');
 ok(mapSource.includes("borders: true") && mapSource.includes("Political regions (approx.)"), 'editable renderer shows canon political regions with an explicit approximation label');

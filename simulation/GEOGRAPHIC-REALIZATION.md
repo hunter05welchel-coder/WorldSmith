@@ -379,7 +379,7 @@ A dedicated regression suite covers Stillness rejection, active publication, dup
 - Added `lifecycle-controller.js` as a narrow app-shell boundary. It creates the runtime from a validated Stillness seed when no mutable save exists, and restores only a previously activated, suspended runtime.
 - Restore requires exact world ID and canon revision matches. A mismatch blocks restoration rather than mixing a saved world history with changed canon. Only paused snapshots are accepted from durable runtime storage.
 - The controller intentionally does not expose activation approval or readiness-evidence mutation. It never starts or advances time on app foreground. Explicit map entry is required to resume an already-approved paused runtime; background/page-hide suspends an active runtime and checkpoints it.
-- `index.html` loads and initializes the controller against the Android native file adapter and existing two-slot checksummed save store. App background and page-hide events request suspension; foreground does not resume or catch up.
+- `index.html` loads and initializes the controller against the Android native file adapter and existing two-slot checksummed save store. Browser visibility/page-hide events request suspension. Android `MainActivity.onPause()` explicitly calls the page background hook before pausing the WebView; `onResume()` resumes the WebView and notifies the page without resuming Marrow. Leaving the map route also requests suspension.
 - Stillness is reconstructed from canon and is not written as mutable runtime state. The live save store remains dormant/empty while Marrow remains in Stillness. No current UI path can approve activation or enter the living world.
 - Added lifecycle tests for Stillness no-op behavior, no activation API exposure, paused save/restore, explicit map entry, background checkpoint, foreground non-resume, no offline catch-up, and world/canon mismatch rejection.
 - Existing two-slot generation/checksum/manifest recovery remains unchanged. Runtime restore now accepts expected world/canon identity constraints.
@@ -394,3 +394,13 @@ A dedicated regression suite covers Stillness rejection, active publication, dup
 - Validation run #480 passed on source commit `e5d1b4236b783cb073139a92e489b422a6cf6a7c`, including map bundle build, JavaScript syntax checks, camera transform tests, lifecycle tests, runtime tests, snapshot tests, persistence tests, and the full existing world/simulation suite.
 - Android APK build for the latest source and web deployment were queued at the time of this documentation update. Earlier APK run #396 passed for the camera-only source commit; it does not validate the later lifecycle changes.
 - No device-level camera benchmark, on-device lifecycle interruption test, or live-world activation is claimed.
+
+
+## Review 21 — Native Android lifecycle handoff and app-shell validation
+
+- Android `MainActivity.onPause()` now invokes `window.__appBackground()` before pausing the WebView. `onResume()` resumes the WebView and invokes the existing page foreground hook. The foreground hook refreshes/syncs only; it never enters Marrow or catches up elapsed offline time.
+- Map-route navigation and Back navigation request a runtime suspension before leaving the mounted map route. Browser visibility and page-hide hooks remain as additional safeguards.
+- Added an app-shell syntax regression test that compiles every inline JavaScript block, catching errors that map/simulation module syntax checks cannot see.
+- Validation run #485 passed on source commit `5529445f5fbd5357d14a76a60fc43177b1588ddf`, including map bundle generation, JavaScript syntax checks, inline app-shell syntax, camera transform tests, lifecycle-controller tests, runtime/snapshot/persistence tests, and the full existing world/simulation suite.
+- Latest APK build for the Android lifecycle handoff was queued after the validation run. Device testing remains required to verify actual Activity/WebView lifecycle ordering and durable writes under process termination.
+- The living runtime is still not started by app initialization, map opening, foregrounding, or navigation. The app shell has no activation approval or readiness-mutation API.

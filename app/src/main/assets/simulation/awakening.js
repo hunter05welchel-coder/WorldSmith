@@ -239,20 +239,32 @@
       if (biblesById.has(bible.entityId)) throw new Error('duplicate Mind Bible during first-waking recovery: ' + bible.entityId);
       biblesById.set(bible.entityId, bible);
     });
+    const entitiesById = entities ? new Map(entities.map(entity => [entity && entity.id, entity])) : new Map();
     if (entities) {
-      const entityIds = new Set(entities.map(entity => entity && entity.id));
       eligibleMindEntities(entities).forEach(entity => {
         if (!targetSet.has(entity.id)) throw new Error('first-waking event omitted an eligible living mind: ' + entity.id);
       });
       targetIds.forEach(entityId => {
-        if (!entityIds.has(entityId)) throw new Error('first-waking event references a missing world entity: ' + entityId);
+        if (!entitiesById.has(entityId)) throw new Error('first-waking event references a missing world entity: ' + entityId);
       });
     }
 
     const transitions = [];
     targetIds.forEach(entityId => {
-      const bible = biblesById.get(entityId);
+      let bible = biblesById.get(entityId);
       const delivery = deliveriesById.get(entityId);
+      let reconstructed = false;
+      if (!bible && entitiesById.has(entityId)) {
+        const entity = entitiesById.get(entityId);
+        if (entity.stateKind === 'simulation-generated') {
+          throw new Error('first-waking recovery cannot reconstruct a post-awakening entity: ' + entityId);
+        }
+        bible = Minds.createCanonMindBible(Object.assign({}, entity, { kind: entity.type || entity.kind }));
+        if (bible.revision !== delivery.priorRevision) {
+          throw new Error('missing first-waking Mind Bible cannot be reconstructed at its recorded prior revision: ' + entityId);
+        }
+        reconstructed = true;
+      }
       if (!bible || !delivery) throw new Error('first-waking recovery cannot find a recipient Mind Bible: ' + entityId);
       const matching = bible.memories.filter(memory => memory && memory.id === delivery.messageId && memory.eventId === event.id);
       if (matching.length > 1) throw new Error('first-waking message was duplicated for recipient: ' + entityId);
@@ -278,7 +290,7 @@
         next.revision = bible.revision + 1;
         nextBible = Minds.createMindBible(next);
       }
-      transitions.push({ entityId, priorRevision: bible.revision, nextBible, delivery });
+      transitions.push({ entityId, priorRevision: bible.revision, nextBible, delivery, reconstructed });
     });
     return { event, transitions, complete: transitions.length === 0 };
   }

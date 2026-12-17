@@ -57,6 +57,7 @@ const CSS = `
 .wm-menu .chips button.on,.wm-menu button.on{border-color:#a3342b;color:#ffd98a}
 .wm-legend{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(20,17,15,.85);border:1px solid #3a302a;border-radius:10px;padding:7px 9px;font:11.5px/1.5 system-ui;color:#e6dccd;max-width:62%;pointer-events:none}
 .wm-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.wm-legend .note{font:10.5px/1.3 system-ui;color:#b9ad9e;border-top:1px solid #3a302a;margin-top:5px;padding-top:5px}
 .wm-goods{position:absolute;left:0;top:0;pointer-events:none;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;width:200px;margin-left:-100px;transition:opacity .3s}
 .wm-goods span{font:600 10.5px/1 system-ui;color:#f3e6c8;background:rgba(40,30,18,.82);border:1px solid rgba(214,170,92,.55);border-radius:8px;padding:3px 6px;white-space:nowrap}
 .wm-menu .note{font:11.5px/1.35 system-ui;color:#9b8f82;padding:2px 10px 8px;max-width:230px}
@@ -372,8 +373,9 @@ function build(root, T, L, opts) {
   });
 
   // realm legend, shown with the borders
-  const legend = document.createElement('div'); legend.className = 'wm-legend'; legend.style.display = 'none';
-  legend.innerHTML = REALM_NAMES.map((n, i) => `<div><i style="background:rgb(${REALM_COLOURS[i].map(v => Math.round(Math.min(1, v) * 255)).join(',')})${i > 5 ? ';background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(0,0,0,.45) 3px 5px)' : ''}"></i>${n}</div>`).join('');
+  const legend = document.createElement('div'); legend.className = 'wm-legend'; legend.style.display = '';
+  legend.innerHTML = REALM_NAMES.map((n, i) => `<div><i style="background:rgb(${REALM_COLOURS[i].map(v => Math.round(Math.min(1, v) * 255)).join(',')})${i > 5 ? ';background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(0,0,0,.45) 3px 5px)' : ''}"></i>${n}</div>`).join('') +
+    '<div class="note">Approximate regional control. Edges are not surveyed borders.</div>';
   root.appendChild(legend);
   // goods: each region's resources, from its Resources field in world/03
   marks.forEach(m => {
@@ -424,7 +426,7 @@ function build(root, T, L, opts) {
   if (opts.placing) { const banner = document.createElement('div'); banner.className = 'wm-banner'; banner.textContent = 'Tap the map where ' + opts.placing + ' is.'; root.appendChild(banner); }
   let menu = null;
   const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
-  const layers = { clouds: true, labels: true, routes: true, borders: false, goods: false };
+  const layers = { clouds: true, labels: true, routes: true, borders: true, goods: false };
 
   // time: the world's own moment (the Stillness until time starts), or a preview of another hour and season
   const clock = { mode: 'live', hour: 'day', season: 'summer' };
@@ -480,7 +482,7 @@ function build(root, T, L, opts) {
       if (menu) return closeMenu();
       menu = document.createElement('div'); menu.className = 'wm-menu';
       const row = (k, t) => `<button data-l="${k}">${layers[k] ? '☑' : '☐'} ${t}</button>`;
-      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('borders', 'Realm borders') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and fog');
+      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('borders', 'Political regions (approx.)') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and fog');
       menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; legend.style.display = layers.borders ? '' : 'none'; closeMenu(); });
       root.appendChild(menu);
     }

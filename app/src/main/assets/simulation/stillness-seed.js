@@ -4,6 +4,14 @@
   const Snapshots = typeof module !== 'undefined' && module.exports
     ? require('./snapshot.js') : root.WorldSimulationSnapshots;
 
+  function deepFreeze(value) {
+    if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+      Object.keys(value).forEach(key => deepFreeze(value[key]));
+      Object.freeze(value);
+    }
+    return value;
+  }
+
   function createStillnessSnapshot(index, options) {
     if (!index || typeof index.all !== 'function' || typeof index.revision !== 'string') {
       throw new Error('canonical identity index is required');
@@ -40,7 +48,7 @@
       mindBibles: []
     });
     snapshot.activationState = 'stillness';
-    return snapshot;
+    return deepFreeze(snapshot);
   }
 
   const API = { createStillnessSnapshot };

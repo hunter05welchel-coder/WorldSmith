@@ -705,6 +705,9 @@ Before this architecture is called active, tests must prove:
 
 **Stillness seed — implemented and connected to the map.** The app builds a validated snapshot from the canonical identity index with `worldElapsedMs = 0`, an empty event journal, no active processes, no relationships inferred from mere cross-links, and no Mind Bibles until actual inhabitants exist. Map pins and routes are now projected from that same snapshot and preserve its entity IDs. This is a frozen source-state foundation only; it does not create dynamic populations, advance the clock, or open the activation gate.
 
+
+**Pre-start Observer focus — source-only UI implemented.** Canon entries can be focused from their record or map pin using the shared stable ID. The view exposes authored facts and linked source entries only. It must not be mistaken for live mind inspection or a running world; thought planting and live internal-state access remain locked until the integrated activation gate opens.
+
 ## 24. One world, one activation
 
 The world and its visual representation must be delivered as a single integrated release. Development may proceed in parallel across simulation and rendering, but neither may be activated as Marrow independently. Every authoritative event must have a visible representation appropriate to its scale, and every visible representation must derive from committed world state. The first live start is a deliberate one-time transition out of the Stillness, gated on integrated simulation, visual completeness, persistence/recovery, Observer access, and end-to-end causal presentation tests. No hidden background simulation, no premature clock, and no map-only launch as the living world.

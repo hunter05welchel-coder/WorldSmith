@@ -50,6 +50,11 @@ The module is deliberately pure and isolated. A successful unit test does not ma
 
 **Status: constructed in the app; permanently frozen at pre-start time.** `stillness-seed.js` converts the canonical identity index into a validated source-backed snapshot. Its clock is frozen at zero; the journal, processes, relationships, and Mind Bibles are empty. The map's pins and routes now derive from this same snapshot, carrying the same entity IDs. This joins the map and the simulation's initial source state without starting either one. It does not generate ordinary inhabitants, advance time, run AI, save a world, or activate the simulation.
 
+
+## Pre-start Observer focus
+
+**Status: source-record focus is implemented; live inspection and interventions remain locked.** Every indexed canon entry can be opened from its record or map pin in a dedicated focus view. The view shows the stable ID, source facts, map position where one exists, and links to other indexed entities. It explicitly does not claim access to a living mind, private memories, or mutable world state. Planting thoughts and inspecting live internal state remain unavailable until the integrated world and visual simulation are ready to activate.
+
 ## Observer primitives
 
 **Status: implemented and tested in isolation; not active in the app.** The `app/src/main/assets/simulation/observer.js` module can focus any registered entity by stable ID, inspect its actual stored state and linked event history, and plant a thought into any target category. Thought planting creates a journal event with explicit Observer provenance and a target-side record. It does not force the target's later behavior or advance world time. Tests are in `tests/observer.test.js`, included in the simulation test suite. The cosmic entity renderer, app-wide focus controls, full mind-response service, and persistent integration remain future work.

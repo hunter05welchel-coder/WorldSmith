@@ -460,7 +460,8 @@ function vEntry(path, name) {
   if (!e) { $('#view').innerHTML = '<p class="muted">That entry isn\'t here anymore.</p>'; return; }
   $('#title').textContent = e.name;
   const mentions = World.search(S.docs, e.name.replace(/\s*\(.*\)$/, '')).filter(r => r.entry !== e && r.field).slice(0, 12);
-  let h = `<div class="crumb">${esc(d.title)} › ${esc(e.section.title)}</div><div style="display:flex;align-items:center;gap:10px"><h1 style="flex:1">${esc(e.name)}</h1><span class="chip ${e.status}">${e.status}</span></div>`;
+  const focusId = S.canonIndex ? S.canonIndex.idFor(d.num, e.name) : null;
+  let h = `<div class="crumb">${esc(d.title)} › ${esc(e.section.title)}</div><div style="display:flex;align-items:center;gap:10px"><h1 style="flex:1">${esc(e.name)}</h1><span class="chip ${e.status}">${e.status}</span>${focusId ? `<a class="btn g s" href="#/focus/${enc(focusId)}">Focus</a>` : ''}</div>`;
   const pic = World.pictureOf(e), pinned = World.field(e, 'Map pin');
   h += `<div class="picwrap" id="picw"></div>`;
   if (pinned && pinned !== '—') h += `<p class="small"><a href="#/mapf/${enc(d.path)}/${enc(e.name)}">⌖ Show on the map</a></p>`;
@@ -857,7 +858,7 @@ function vMap(placePath, placeName, focusName) {
     el.innerHTML = '';
     MAP = WorldMap.mount(el, {
       pins: mapPins(), routes: mapRoutes(), view: MAPVIEW, placing: placeName || null,
-      onOpen: ref => { const d = doc(ref.path); if (d) { S.focusEntityId = ref.entityId || (S.canonIndex && S.canonIndex.idFor(d.num, ref.name)) || ''; go(entryHref(d, { name: ref.name })); } },
+      onOpen: ref => { const d = doc(ref.path); if (d) { const id = ref.entityId || (S.canonIndex && S.canonIndex.idFor(d.num, ref.name)); if (id) go('/focus/' + enc(id)); else go(entryHref(d, { name: ref.name })); } },
       portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
       beastRef: name => { const d = S.docs.find(x => x.num === '08'); return d && World.entries(d).some(e => e.name === name) ? { path: d.path, name } : null; },
       onPlace: (x, y) => {
@@ -993,12 +994,36 @@ function keepWords(fresh) {
   render(); toast(count + ' new word' + (count > 1 ? 's' : '') + ' kept', 'Undo', undo);
 }
 
+function vFocus(id) {
+  const entity = S.stillnessSnapshot && S.stillnessSnapshot.entities.find(item => item.id === id);
+  if (!entity) { $('#view').innerHTML = '<p class="muted">That entity is not in the current canon index.</p>'; return; }
+  S.focusEntityId = entity.id;
+  $('#title').textContent = 'Observer focus';
+  const d = doc(entity.sourcePath);
+  const fields = entity.fields.filter(field => !['Picture', 'Map pin'].includes(field.label));
+  const linked = entity.links.filter(link => link.targetId).map(link => S.canonIndex.get(link.targetId)).filter(Boolean);
+  let h = `<div class="crumb">Observer focus · pre-start source view</div>
+    <div style="display:flex;align-items:center;gap:10px"><h1 style="flex:1">${esc(entity.name)}</h1><span class="chip ${entity.status}">${esc(entity.status)}</span></div>
+    <p class="small muted">This is the authored canon record. The world clock is stopped; no live mind, private memory, or mutable simulation state is being inspected.</p>
+    <div class="bar">${d ? `<a class="btn g s" href="${entryHref(d, { name: entity.name })}">Open canon record</a>` : ''}${entity.mapPin && d ? `<a class="btn g s" href="#/mapf/${enc(d.path)}/${enc(entity.name)}">View on map</a>` : ''}</div>
+    <div class="field"><div class="l">Entity ID</div><div class="v">${esc(entity.id)}</div></div>
+    <div class="field"><div class="l">Kind</div><div class="v">${esc(entity.kind)}</div></div>
+    <div class="field"><div class="l">Source</div><div class="v">${esc(entity.sourcePath)}</div></div>
+    ${entity.mapPin ? `<div class="field"><div class="l">Map coordinates</div><div class="v">${entity.mapPin.x.toFixed(1)}, ${entity.mapPin.y.toFixed(1)}</div></div>` : ''}
+    <h3>Canon record</h3>`;
+  h += fields.map(field => `<div class="field"><div class="l">${esc(field.label)}</div><div class="v ${field.value === '—' || !field.value ? 'empty' : ''}">${field.value === '—' || !field.value ? 'Not filled in yet' : md(field.value)}</div></div>`).join('');
+  if (linked.length) h += '<h3>Linked entities</h3>' + linked.map(target => `<a class="row" href="#/focus/${enc(target.id)}"><div class="b"><div class="nm">${esc(target.name)}</div><div class="sum">${esc(target.kind)} · ${esc(target.sourcePath)}</div></div></a>`).join('');
+  h += `<h3>Live state and intervention</h3><div class="field"><div class="l">Current availability</div><div class="v">Locked until the integrated world and visual simulation are complete and activated. Thought planting, private-memory inspection, and live consequences are not available in Stillness.</div></div><button class="btn g s" disabled>Plant a thought · unavailable in Stillness</button>`;
+  $('#view').innerHTML = h;
+}
+
 function render() {
   unmountMap();
   const h = NAV.cur.replace(/^\//, '').split('/').map(dec);
   switch (h[0]) {
     case 'f': return vFile(h[1]);
     case 'e': return vEntry(h[1], h[2]);
+    case 'focus': return vFocus(h[1]);
     case 'add': return vForm(h[1], h[2]);
     case 'edit': return vForm(h[1], null, h[2]);
     case 'raw': return vRaw(h[1], h[2]);

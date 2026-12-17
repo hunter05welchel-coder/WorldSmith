@@ -16,6 +16,7 @@ const docs = fs.readdirSync(worldDir)
 const index = CanonIndex.build(docs, World);
 const snapshot = Seed.createStillnessSnapshot(index, { worldId: 'marrow-test', engineVersion: '0.1.0' });
 ok(snapshot.activationState === 'stillness', 'initial source snapshot remains in Stillness');
+ok(Object.isFrozen(snapshot) && Object.isFrozen(snapshot.entities) && Object.isFrozen(snapshot.entities[0]), 'Stillness snapshot and nested source records are immutable');
 ok(snapshot.worldElapsedMs === 0 && snapshot.worldFractionalMs === 0, 'initial world time is exactly zero');
 ok(snapshot.entities.length === index.count, 'every indexed canon entry shares one snapshot identity');
 ok(snapshot.canonRevision === index.revision, 'snapshot records the exact canonical source revision');

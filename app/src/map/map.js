@@ -371,7 +371,9 @@ function build(root, T, L, opts) {
     throw new Error('The supplied spatial state does not match the map coordinate contract.');
   }
   const spatialById = new Map((spatialState ? spatialState.features : [])
-    .filter(feature => feature.layer === 'settlement' && feature.geometry && feature.geometry.type === 'Point')
+    .filter(feature => feature.layer === 'settlement' && feature.geometry && feature.geometry.type === 'Point' &&
+      feature.validTime && feature.validTime.fromWorldTimeMs <= spatialState.worldTimeMs &&
+      (feature.validTime.toWorldTimeMs == null || spatialState.worldTimeMs < feature.validTime.toWorldTimeMs))
     .map(feature => [feature.id, feature]));
   const pins = (opts.pins || []).map(pin => {
     const feature = pin.entityId && spatialById.get(pin.entityId);

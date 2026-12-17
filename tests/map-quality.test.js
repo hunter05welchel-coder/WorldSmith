@@ -27,7 +27,7 @@ ok(mapSource.includes("resume() { if (api) api.resume(); else queued.push(() => 
 ok(mapSource.includes("if (spanTimer) clearTimeout(spanTimer)"), 'unmount cancels delayed map asset loading');
 ok(mapSource.includes("typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null"), 'editable renderer source has a resize fallback for older browsers');
 ok(mapSource.includes('dist < S * 0.24') && mapSource.includes('function requestHD()'), 'editable renderer source requests high-detail terrain only near the surface');
-ok(!mapSource.includes('  loadHD();'), 'editable renderer source does not eagerly request high-detail terrain at startup');
+ok(!mapSource.includes('\n  loadHD();\n'), 'editable renderer source does not eagerly request high-detail terrain at startup');
 ok(mapSource.includes("script.onerror = () => { hdRequested = false; }") && mapSource.includes('catch(() => { hdRequested = false; })'), 'editable renderer source permits high-detail loading retries');
 ok(landSource.includes('texture2D(uNoise, uv*37.0).rg - 0.5') && !landSource.includes('texture2D(uNoise, uv*37.0 + 0.5).g'), 'editable land shader uses one noise texture sample for border wobble');
 

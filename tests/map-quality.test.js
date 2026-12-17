@@ -1,0 +1,46 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+let checks = 0;
+function ok(value, message) {
+  checks++;
+  if (!value) throw new Error('Map quality audit: ' + message);
+}
+const root = path.join(__dirname, '..');
+const bundle = fs.readFileSync(path.join(root, 'app/src/main/assets/map.bundle.js'), 'utf8');
+const terrainSource = fs.readFileSync(path.join(root, 'app/src/main/assets/map/terrain.js'), 'utf8');
+const terrainContext = { window: {} };
+vm.runInNewContext(terrainSource, terrainContext);
+const terrain = terrainContext.window.MARROW_TERRAIN;
+
+ok(bundle.includes('lowPower=') && bundle.includes('maxDpr=lowPower?1:1.35'), 'renderer selects a bounded device-aware pixel-ratio profile');
+ok(bundle.includes('antialias:!lowPower'), 'multisample antialiasing is disabled on the low-power profile');
+ok(bundle.includes('powerPreference:lowPower?"default":"high-performance"'), 'low-power devices do not force a high-performance GPU preference');
+ok(bundle.includes('document.addEventListener("visibilitychange",onVisibility)'), 'hidden-tab rendering is suspended and restored');
+ok(bundle.includes('new IntersectionObserver(') && bundle.includes('visibilityObserver.observe(s)'), 'offscreen map rendering is suspended');
+ok(bundle.includes('resume(){r&&r.resume()}'), 'the public map handle can resume after pausing');
+ok(bundle.includes('visibilityObserver.disconnect()') && bundle.includes('removeEventListener("visibilitychange",onVisibility)'), 'visibility hooks are cleaned up on unmount');
+ok(bundle.includes('let hdRequested=false;function requestHd()') && bundle.includes('dt<At*.24&&requestHd()'), 'high-detail terrain is requested only near the surface');
+ok(!bundle.includes('}}Ct();let wt=If.find'), 'high-detail terrain is not eagerly fetched at map startup');
+ok(bundle.includes('I.onerror=()=>{hdRequested=false}') && bundle.includes('catch(()=>{hdRequested=false})'), 'failed high-detail loads can be retried');
+ok(bundle.includes('uRealm') && bundle.includes('Realm borders'), 'political raster remains part of the map renderer');
+
+ok(terrain.size_km === 1000, 'terrain frame declares its 1,000 km width');
+ok(terrain.n === 512 && terrain.sn === 512 && terrain.rn === 1024, 'base height, material, and political raster resolutions are explicit');
+ok(Math.abs(terrain.sink[2] * 2 * terrain.size_km - 65) / 65 <= 0.10, 'terrain Sink diameter remains within ten percent of canon');
+ok(Array.isArray(terrain.towns) && terrain.towns.length > 0, 'terrain metadata contains named settlement anchors');
+for (const [name, x, y] of terrain.towns) {
+  ok(typeof name === 'string' && x >= 0 && x <= 1 && y >= 0 && y <= 1, 'settlement anchor is inside the normalized map frame: ' + name);
+}
+ok(Array.isArray(terrain.rivers) && terrain.rivers.length > 0, 'terrain metadata contains river geometry');
+for (const [name, points] of terrain.rivers) {
+  ok(points.length >= 2, 'river has a connected path: ' + name);
+  for (const point of points) {
+    ok(point.length === 2 && point.every(v => Number.isFinite(v) && v >= 0 && v <= 1), 'river coordinates stay inside the normalized frame: ' + name);
+  }
+}
+for (const [x, y, height] of terrain.volcanoes) {
+  ok(x >= 0 && x <= 1 && y >= 0 && y <= 1 && height > 0, 'volcano anchor and elevation are valid');
+}
+console.log('Map quality audit: ' + checks + ' checks passed');

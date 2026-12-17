@@ -24,6 +24,7 @@ for (const [name, x, y] of terrainContext.MARROW_TERRAIN.towns) {
   ok(Math.abs(place.mapPin.xPercent / 100 - x) < 0.00001 && Math.abs(place.mapPin.yPercent / 100 - y) < 0.00001, 'terrain and canon settlement coordinates agree exactly: ' + name);
 }
 ok(atlas.routes.length > 0, 'authored travel routes are indexed');
+console.log('Canon map source coverage: ' + JSON.stringify({ regions: atlas.regions.map(item => ({ name: item.name, pin: item.mapPin })), missingMapPins: atlas.audit.missingMapPins, routesWithoutUsablePath: atlas.audit.routesWithoutUsablePath, routeCount: atlas.routes.length, placeCount: atlas.places.length, placePins: atlas.places.filter(item => item.mapPin).length }));
 ok(atlas.politicalGroups.some(group => group.name === 'Kingdom of Varrow'), 'Varrow is present as a canonical political entity');
 ok(atlas.politicalGroups.some(group => group.name === 'The Ash Concord'), 'the Ash Concord is present');
 ok(atlas.politicalGroups.some(group => group.name === 'The Tide Courts'), 'the Tide Courts are present');

@@ -364,7 +364,23 @@ function build(root, T, L, opts) {
   // --- markers and labels
   const overlay = document.createElement('div'); overlay.style.cssText = 'position:absolute;inset:0;pointer-events:none'; root.appendChild(overlay);
   const marks = [];
-  const pins = (opts.pins || []).slice();
+  const spatialState = opts.spatialState || null;
+  if (spatialState && (spatialState.schemaVersion !== 1 || !spatialState.coordinateSystem ||
+      spatialState.coordinateSystem.id !== 'marrow-frame-km-v1' ||
+      spatialState.coordinateSystem.frameWidthKm !== MAP_FRAME_KM || !Array.isArray(spatialState.features))) {
+    throw new Error('The supplied spatial state does not match the map coordinate contract.');
+  }
+  const spatialById = new Map((spatialState ? spatialState.features : [])
+    .filter(feature => feature.layer === 'settlement' && feature.geometry && feature.geometry.type === 'Point')
+    .map(feature => [feature.id, feature]));
+  const pins = (opts.pins || []).map(pin => {
+    const feature = pin.entityId && spatialById.get(pin.entityId);
+    if (!feature || feature.provenance.sourceType !== 'canon' || feature.status !== 'anchor-only') return pin;
+    return Object.assign({}, pin, {
+      x: feature.geometry.coordinates[0] / MAP_FRAME_KM,
+      y: feature.geometry.coordinates[1] / MAP_FRAME_KM
+    });
+  });
   (T.seas || []).forEach(([name, x, y]) => pins.push({ name, kind: 'sea', x, y }));
   (T.labels || []).forEach(([name, x, y]) => pins.push({ name, kind: 'feature', x, y }));
   const pinPos = (pin) => toWorld(pin.x, pin.y, land.heightAt(pin.x, pin.y)).add(new THREE.Vector3(0, pin.kind === 'region' ? 2.5 : 0.15, 0));

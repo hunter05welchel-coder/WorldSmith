@@ -3,6 +3,8 @@
   'use strict';
   const Snapshots = typeof module !== 'undefined' && module.exports
     ? require('./snapshot.js') : root.WorldSimulationSnapshots;
+  const Minds = typeof module !== 'undefined' && module.exports
+    ? require('./minds.js') : root.WorldSimulationMinds;
 
   function deepFreeze(value) {
     if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -17,6 +19,7 @@
       throw new Error('canonical identity index is required');
     }
     if (!Snapshots || typeof Snapshots.createSnapshot !== 'function') throw new Error('snapshot module is required');
+    if (!Minds || typeof Minds.createCanonMindBibles !== 'function') throw new Error('Mind Bible seeding module is required');
     const o = options || {};
     const worldId = typeof o.worldId === 'string' && o.worldId.trim() ? o.worldId.trim() : 'marrow';
     const engineVersion = typeof o.engineVersion === 'string' && o.engineVersion.trim() ? o.engineVersion.trim() : '0.1.0';
@@ -34,6 +37,7 @@
       mapPin: entity.mapPin,
       stateKind: 'canon-source'
     }));
+    const mindBibles = Minds.createCanonMindBibles(index.all(), { sourceRevision: index.revision });
     const snapshot = Snapshots.createSnapshot({
       worldId,
       canonRevision: index.revision,
@@ -45,7 +49,7 @@
       relationships: [],
       processes: [],
       journal: [],
-      mindBibles: []
+      mindBibles
     });
     snapshot.activationState = 'stillness';
     return deepFreeze(snapshot);

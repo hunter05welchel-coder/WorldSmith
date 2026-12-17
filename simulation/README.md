@@ -48,7 +48,7 @@ The module is deliberately pure and isolated. A successful unit test does not ma
 
 ## Stillness seed and shared map projection
 
-**Status: constructed in the app; permanently frozen at pre-start time.** `stillness-seed.js` converts the canonical identity index into a validated source-backed snapshot. Its clock is frozen at zero; the journal, processes, relationships, and Mind Bibles are empty. The map's pins and routes now derive from this same snapshot, carrying the same entity IDs. This joins the map and the simulation's initial source state without starting either one. It does not generate ordinary inhabitants, advance time, run AI, save a world, or activate the simulation.
+**Status: constructed in the app; permanently frozen at pre-start time.** `stillness-seed.js` converts the canonical identity index into a validated source-backed snapshot. Its clock is frozen at zero; the journal, processes, and inferred relationships are empty. Every eligible named living person, individual being, named creature, Leviathan, and the distributed Mycel Choir receives a canon-derived Mind Bible. Their pre-start memories remain empty. The map's pins and routes now derive from this same snapshot, carrying the same entity IDs. This joins the map and the simulation's initial source state without starting either one. It does not generate unnamed populations, advance time, run AI, save a live world, or activate the simulation.
 
 
 ## Pre-start Observer focus

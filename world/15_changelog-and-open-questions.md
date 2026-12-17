@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | app, simulation, tests, 15 | The frozen Stillness seed now includes canon-derived Mind Bibles for all eligible named living people, individual beings, named creatures, Leviathans, and the distributed Mycel Choir. It excludes the Observer, collective and historical references, and dead or unknown individuals; all pre-start memories remain empty. |
+
 | 2026-12-16 | app, simulation, tests, 15 | Refined canonical entity kinds for people, historical figures, beings, the Observer, Leviathans, named creatures, and the distributed Mycel Choir. Added canon-derived Mind Bible seeding for eligible living individuals, preserving mortal uncertainty, Luxna's unique hidden-mind awareness, and empty pre-start memories. |
 
 | 2026-12-16 | app, simulation, tests, 15 | Hardened the unified runtime lifecycle: Stillness snapshots stay pre-start, live-world saves are refused before activation, new pre-start Mind Bibles invalidate mind readiness, and paused saves can be restored through the validated store without auto-resuming. |

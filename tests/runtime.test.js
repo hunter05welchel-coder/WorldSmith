@@ -20,26 +20,35 @@ const store = Persistence.createSaveStore({
   readFile: name => files[name] || '',
   writeFile: (name, value) => { files[name] = value; return true; }
 }, { prefix: 'runtime-test' });
-const runtime = Runtime.createRuntime(seed, { saveStore: store });
+const runtime = Runtime.createRuntime(testSeed, { saveStore: store });
 ok(runtime.lifecycle() === 'stillness', 'runtime hydrates without starting the world');
 ok(runtime.diagnostics().worldTimeMs === 0, 'world clock remains at zero in Stillness');
-ok(runtime.diagnostics().entityCount === seed.entities.length, 'canonical source entities hydrate into one registry');
+ok(runtime.diagnostics().entityCount === testSeed.entities.length, 'canonical source entities hydrate into one registry');
 ok(runtime.readiness().missing.length === Runtime.REQUIRED_READINESS.length, 'no subsystem is assumed ready by existing module presence');
 assert.throws(() => runtime.activate(true, 0), /gate is closed/); checks++;
 assert.throws(() => runtime.activate(false, 0), /approval/); checks++;
 assert.throws(() => runtime.plantThought(seed.entities[0].id, 'A thought'), /not active/); checks++;
 const target = seed.entities.find(e => e.id === index.idFor('08', 'Mara Venn'));
+const fixtureId = 'test:unseeded-person';
+const testSeed = JSON.parse(JSON.stringify(seed));
+testSeed.entities.push({
+  id: fixtureId, type: 'person', name: 'Test Inhabitant',
+  sourcePath: 'tests/fixture.md', sourceNumber: '08', status: 'CANON',
+  active: true, section: 'Minor NPCs', fields: [], links: [], mapPin: null,
+  stateKind: 'test-fixture'
+});
 ok(runtime.inspect(target.id).readOnly, 'Observer can inspect any hydrated identity without advancing time');
 ok(runtime.inspect(target.id).access === 'observer-only', 'inspection is explicitly Observer-only');
 const bible = runtime.addMindBible({
-  entityId: target.id, cognitionMode: 'mortal', sourceRevision: index.revision,
-  identity: { name: target.name, people: 'Human' },
+  entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,
+  identity: { name: 'Test Inhabitant', people: 'Human' },
   nature: { mortal: true }, perception: { range: 'ordinary senses' },
   personality: { temperament: 'practical' }, drives: { primary: 'keep household safe' },
   capabilities: { actions: [] }, voice: { language: 'Varric' },
   relationships: [], memories: [], knowledge: [], activeIntentions: [], conditions: {}
 });
-ok(bible.entityId === target.id, 'Mind Bible attaches to a stable entity identity before activation');
+ok(bible.entityId === fixtureId, 'a newly seeded Mind Bible attaches to a stable entity identity before activation');
+ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.identity.name === target.name, 'canon-seeded inhabitants already have their own Mind Bible before activation');
 const preStartSnapshot = runtime.snapshot();
 ok(preStartSnapshot.activationState === 'stillness' && !preStartSnapshot.activationEvidence, 'pre-start snapshot remains in Stillness without pretending the gate opened');
 ok(Runtime.createRuntime(preStartSnapshot).lifecycle() === 'stillness', 'pre-start snapshot restores without starting the world');
@@ -54,8 +63,8 @@ ok(runtime.readiness().ready, 'activation requires evidence for every simulation
 const resetGate = Runtime.createRuntime(seed);
 Runtime.REQUIRED_READINESS.forEach(component => resetGate.markReady(component, 'verified-test-evidence:' + component));
 resetGate.addMindBible({
-  entityId: target.id, cognitionMode: 'mortal', sourceRevision: index.revision,
-  identity: { name: target.name }, nature: {}, perception: {}, personality: {},
+  entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,
+  identity: { name: 'Test Inhabitant' }, nature: {}, perception: {}, personality: {},
   drives: {}, capabilities: {}, voice: {}, relationships: [], memories: [],
   knowledge: [], activeIntentions: [], conditions: {}
 });
@@ -93,7 +102,7 @@ ok(paused.lifecycle === 'paused' && paused.worldTimeMs === 10, 'foreground pause
 const snapshot = runtime.snapshot();
 ok(snapshot.activationState === 'paused' && snapshot.worldElapsedMs === 10, 'paused runtime creates a frozen save snapshot');
 ok(Runtime.REQUIRED_READINESS.every(component => snapshot.activationEvidence[component]), 'paused save preserves the evidence that opened the integrated gate');
-ok(snapshot.journal.length === 2 && snapshot.mindBibles.length === 1, 'snapshot preserves causal events and the target Mind Bible');
+ok(snapshot.journal.length === 2 && snapshot.mindBibles.length === seed.mindBibles.length + 1, 'snapshot preserves causal events and every canon-seeded Mind Bible');
 const saved = runtime.save();
 ok(saved.generation === 1, 'runtime saves through the verified two-slot store');
 const loadedRuntime = Runtime.loadRuntime(store);

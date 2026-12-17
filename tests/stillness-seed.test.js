@@ -21,7 +21,13 @@ ok(snapshot.worldElapsedMs === 0 && snapshot.worldFractionalMs === 0, 'initial w
 ok(snapshot.entities.length === index.count, 'every indexed canon entry shares one snapshot identity');
 ok(snapshot.canonRevision === index.revision, 'snapshot records the exact canonical source revision');
 ok(snapshot.journal.length === 0 && snapshot.processes.length === 0 && snapshot.relationships.length === 0, 'no events, processes, or unsupported relationships are invented');
-ok(snapshot.mindBibles.length === 0, 'no AI minds are created before actual inhabitants are seeded');
+ok(snapshot.mindBibles.length > 50, 'every eligible named living individual, being, Leviathan, creature, and distributed choir receives a canon-derived Mind Bible');
+ok(snapshot.mindBibles.some(bible => bible.identity.name === 'Mara Venn'), 'named mortal inhabitants receive their own persistent mind');
+ok(snapshot.mindBibles.some(bible => bible.identity.name === 'Dread' && bible.cognitionMode === 'being'), 'each individual being receives the being cognition mode');
+ok(snapshot.mindBibles.some(bible => bible.identity.name === 'Yore' && bible.cognitionMode === 'creature'), 'Leviathans receive individual creature minds');
+ok(snapshot.mindBibles.some(bible => bible.identity.name === 'The Choir' && bible.cognitionMode === 'distributed-mind'), 'the connected Mycel choir receives one distributed mind');
+ok(!snapshot.mindBibles.some(bible => ['The Observer', 'The Ancients (group)', 'Rowan Lamplighter'].includes(bible.identity.name)), 'Observer, collective references, and historical dead do not receive inhabitant minds');
+ok(snapshot.mindBibles.every(bible => bible.memories.length === 0), 'no lived memories are invented before world time begins');
 ok(Snapshots.validateSnapshot(snapshot).ok, 'Stillness snapshot passes the save-envelope validator');
 const millcross = snapshot.entities.find(entity => entity.id === index.idFor('04', 'Millcross'));
 ok(millcross && millcross.mapPin.x === 30.2 && millcross.stateKind === 'canon-source', 'map place and source snapshot share the same entity record');

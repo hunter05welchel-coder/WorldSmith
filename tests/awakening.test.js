@@ -76,6 +76,10 @@ const recoveredBibles = partialBibles.map(item => {
   return recovered ? recovered.nextBible : item;
 });
 assert.strictEqual(Awakening.isCompleted([committedEvent], recoveredBibles, entities), true, 'recovered delivery becomes complete without repeating other minds');
+const newbornEntity = { id: 'mind:newborn', type: 'person', stateKind: 'simulation-generated' };
+const newbornBible = Object.assign({}, base, { entityId: newbornEntity.id, cognitionMode: 'mortal', revision: 1, memories: [], knowledge: [], relationships: [], activeIntentions: [] });
+assert.strictEqual(Awakening.isCompleted([committedEvent], recoveredBibles.concat([newbornBible]), entities.concat([newbornEntity])), true,
+  'minds born after the curse dissolves are not incorrectly treated as missing first-waking recipients');
 const unsafePartial = JSON.parse(JSON.stringify(partialRecipient));
 unsafePartial.revision += 1;
 unsafePartial.memories.push({ id: 'later-memory', eventId: 'awakening-test:2', content: 'Later experience', source: 'direct-experience', worldTimeMs: 1 });

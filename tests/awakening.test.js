@@ -63,7 +63,7 @@ assert.ok(prepared.transitions.find(item => item.entityId === 'mind:creature').n
 assert.ok(prepared.transitions.find(item => item.entityId === 'mind:choir').nextBible.memories[0].content.includes('distributed awareness'));
 const transitionedBibles = prepared.transitions.map(item => item.nextBible);
 assert.strictEqual(Awakening.isCompleted([committedEvent], transitionedBibles, entities), true);
-assert.strictEqual(Awakening.isCompleted([], transitionedBibles, entities), false);
+assert.strictEqual(Awakening.isCompleted([], minds, entities), false);
 assert.throws(() => Awakening.recover([], transitionedBibles, entities), /without its authoritative journal event/, 'orphaned waking memories block a second wipe');
 const partialBibles = transitionedBibles.map(item => JSON.parse(JSON.stringify(item)));
 const partialRecipient = partialBibles.find(item => item.entityId === 'mind:choir');

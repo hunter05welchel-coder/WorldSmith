@@ -169,6 +169,7 @@ _Entry template:_
 _Entry template:_
 ### [Name] `[status]`
 - **Type:** —
+- **Spatial form:** —
 - **Where:** —
 - **Details:** —
 - **Significance:** —
@@ -255,6 +256,7 @@ _Entry template:_
 ### [Weather Name] `[status]`
 - **When:** —
 - **Where:** —
+- **Spatial form:** —
 - **What happens:** —
 - **How often:** —
 - **Effects:** —

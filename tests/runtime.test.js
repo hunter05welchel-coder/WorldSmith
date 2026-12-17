@@ -20,14 +20,6 @@ const store = Persistence.createSaveStore({
   readFile: name => files[name] || '',
   writeFile: (name, value) => { files[name] = value; return true; }
 }, { prefix: 'runtime-test' });
-const runtime = Runtime.createRuntime(testSeed, { saveStore: store });
-ok(runtime.lifecycle() === 'stillness', 'runtime hydrates without starting the world');
-ok(runtime.diagnostics().worldTimeMs === 0, 'world clock remains at zero in Stillness');
-ok(runtime.diagnostics().entityCount === testSeed.entities.length, 'canonical source entities hydrate into one registry');
-ok(runtime.readiness().missing.length === Runtime.REQUIRED_READINESS.length, 'no subsystem is assumed ready by existing module presence');
-assert.throws(() => runtime.activate(true, 0), /gate is closed/); checks++;
-assert.throws(() => runtime.activate(false, 0), /approval/); checks++;
-assert.throws(() => runtime.plantThought(seed.entities[0].id, 'A thought'), /not active/); checks++;
 const target = seed.entities.find(e => e.id === index.idFor('08', 'Mara Venn'));
 const fixtureId = 'test:unseeded-person';
 const testSeed = JSON.parse(JSON.stringify(seed));
@@ -37,6 +29,14 @@ testSeed.entities.push({
   active: true, section: 'Minor NPCs', fields: [], links: [], mapPin: null,
   stateKind: 'test-fixture'
 });
+const runtime = Runtime.createRuntime(testSeed, { saveStore: store });
+ok(runtime.lifecycle() === 'stillness', 'runtime hydrates without starting the world');
+ok(runtime.diagnostics().worldTimeMs === 0, 'world clock remains at zero in Stillness');
+ok(runtime.diagnostics().entityCount === testSeed.entities.length, 'canonical source entities hydrate into one registry');
+ok(runtime.readiness().missing.length === Runtime.REQUIRED_READINESS.length, 'no subsystem is assumed ready by existing module presence');
+assert.throws(() => runtime.activate(true, 0), /gate is closed/); checks++;
+assert.throws(() => runtime.activate(false, 0), /approval/); checks++;
+assert.throws(() => runtime.plantThought(seed.entities[0].id, 'A thought'), /not active/); checks++;
 ok(runtime.inspect(target.id).readOnly, 'Observer can inspect any hydrated identity without advancing time');
 ok(runtime.inspect(target.id).access === 'observer-only', 'inspection is explicitly Observer-only');
 const bible = runtime.addMindBible({

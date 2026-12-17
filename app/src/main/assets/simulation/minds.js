@@ -232,11 +232,17 @@
     const eligibleActions = clone(list(situation.eligibleActions || [], 'eligible actions'));
     const publicConditions = clone(object(situation.immediateConditions || {}, 'immediate conditions'));
 
+    const visibleIdentity = safeContext(bible.identity);
+    if (bible.identity.selfNameKnown === false) {
+      delete visibleIdentity.name;
+      delete visibleIdentity.selfNameKnown;
+    }
+
     const context = {
       entity: {
         id: bible.entityId,
         cognitionMode: bible.cognitionMode,
-        identity: safeContext(bible.identity),
+        identity: visibleIdentity,
         nature: safeContext(bible.nature),
         perception: safeContext(bible.perception),
         personality: safeContext(bible.personality),

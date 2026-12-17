@@ -12,6 +12,7 @@ const bundle = fs.readFileSync(path.join(root, 'app/src/main/assets/map.bundle.j
 const mapSource = fs.readFileSync(path.join(root, 'app/src/map/map.js'), 'utf8');
 const globeSource = fs.readFileSync(path.join(root, 'app/src/map/globe.js'), 'utf8');
 const landSource = fs.readFileSync(path.join(root, 'app/src/map/land.js'), 'utf8');
+const dataSource = fs.readFileSync(path.join(root, 'app/src/map/data.js'), 'utf8');
 const appSource = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
 const terrainSource = fs.readFileSync(path.join(root, 'app/src/main/assets/map/terrain.js'), 'utf8');
 const terrainContext = { window: {} };
@@ -55,6 +56,7 @@ ok(landSource.includes('if (!lowPower) requestMaterials();') && landSource.inclu
 ok(landSource.includes('const MAXT = lowPower ? 420 : 900') && landSource.includes('uShadowSteps: { value: lowPower ? 4 : 7 }'), 'low-power devices use a smaller terrain tile budget and fewer shadow samples');
 ok(landSource.includes('materialsRetryAt = Date.now() + 5000') && landSource.includes('t.anisotropy = lowPower ? 2 : 8'), 'material loading backs off after errors and reduces anisotropy on low-power devices');
 ok(landSource.includes('URL.revokeObjectURL(url)') && landSource.includes('if (!isAlive()) { t.dispose(); return; }'), 'material image URLs and late GPU textures are cleaned up safely');
+ok(dataSource.includes("import { repairRealmMask } from './realm-repair.cjs'") && dataSource.includes('realmRepair = repairRealmMask(realm, T.rn, h, n)'), 'the live renderer applies the conservative political raster repair before drawing');
 
 ok(!bundle.includes('}}Ct();let wt=If.find'), 'high-detail terrain is not eagerly fetched at map startup');
 ok(bundle.includes('uRealm') && bundle.includes('Political regions (approx.)'), 'political raster remains visible through an explicitly approximate layer');

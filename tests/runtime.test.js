@@ -31,6 +31,9 @@ testSeed.entities.push({
 });
 const runtime = Runtime.createRuntime(testSeed, { saveStore: store });
 ok(runtime.lifecycle() === 'stillness', 'runtime hydrates without starting the world');
+assert.throws(() => Runtime.createRuntime(Object.assign({}, seed, {
+  pendingSkip: { targetWorldTimeMs: 1, startedAtMs: 0, processedCount: 0, batchCount: 0 }
+})), /Stillness cannot contain a pending time skip/); checks++;
 ok(runtime.diagnostics().worldTimeMs === 0, 'world clock remains at zero in Stillness');
 ok(runtime.diagnostics().entityCount === testSeed.entities.length, 'canonical source entities hydrate into one registry');
 ok(runtime.readiness().missing.length === Runtime.REQUIRED_READINESS.length, 'no subsystem is assumed ready by existing module presence');

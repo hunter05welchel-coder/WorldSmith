@@ -54,6 +54,7 @@ ok(bible.entityId === fixtureId, 'a newly seeded Mind Bible attaches to a stable
 ok(runtime.mindContext(target.id, { perceivedEntities: [], eligibleActions: [], immediateConditions: {} }).entity.identity.name === target.name, 'canon-seeded inhabitants already have their own Mind Bible before activation');
 const preStartSnapshot = runtime.snapshot();
 ok(preStartSnapshot.activationState === 'stillness' && !preStartSnapshot.activationEvidence, 'pre-start snapshot remains in Stillness without pretending the gate opened');
+ok(preStartSnapshot.spatialState && preStartSnapshot.spatialState.lastEventSequence === 0, 'Stillness snapshots include a validated empty spatial state');
 ok(Runtime.createRuntime(preStartSnapshot).lifecycle() === 'stillness', 'pre-start snapshot restores without starting the world');
 assert.throws(() => runtime.save(), /source canon, not a live-world save/); checks++;
 
@@ -89,12 +90,14 @@ const scheduled = runtime.schedule({ id: 'test-process', type: 'test-resolver', 
 ok(scheduled.id === 'test-process', 'active runtime accepts a future scheduled process');
 const advanced = runtime.advance(105, job => ({
   updates: [{ id: target.id, changes: { testCounter: 1 } }],
-  events: [{ type: 'test-process-completed', worldTimeMs: 5, actorIds: [target.id], targetIds: [], causeIds: [planted.event.id], payload: { jobId: job.id } }]
+  events: [{ type: 'test-process-completed', worldTimeMs: 5, actorIds: [target.id], targetIds: [], causeIds: [planted.event.id], payload: { jobId: job.id, spatialMutation: { operation: 'add', feature: { id: 'sim:fixture:yard', name: 'Test Yard', layer: 'settlement', geometry: { type: 'Point', coordinates: [420, 515] }, validTime: { fromWorldTimeMs: 5, toWorldTimeMs: null }, provenance: { sourceType: 'simulation', references: ['event:runtime-test:2'] }, confidence: 1, status: 'simulation-generated', attributes: { geometryMeaning: 'test center point only' } } } } } ]
 }));
 ok(advanced.worldTimeMs === 5 && advanced.processed[0] === 'test-process', 'scheduler processes due work against the committed world time');
 ok(runtime.getEntity(target.id).testCounter === 1, 'validated process transaction updates authoritative entity state');
 ok(runtime.journal().some(event => event.type === 'test-process-completed'), 'process outcome is committed to the event journal');
 ok(runtime.journal().find(event => event.type === 'test-process-completed').causeIds[0] === planted.event.id, 'process event retains its actual causal event reference');
+ok(runtime.presentationFrame().spatialState.features.some(feature => feature.id === 'sim:fixture:yard'), 'committed simulation event updates the spatial presentation state');
+ok(runtime.presentationFrame().spatialState.lastEventSequence === runtime.journal().length, 'spatial cursor remains aligned with the committed journal');
 runtime.schedule({ id: 'rejected-process', type: 'test-resolver', dueAtMs: 6 });
 assert.throws(() => runtime.advance(110, () => ({ updates: [{ id: target.id, changes: { id: 'changed' } }], events: [] })), /identity and type are immutable/); checks++;
 const randomStateBeforeRejected = runtime.diagnostics().randomState;
@@ -105,6 +108,7 @@ ok(runtime.diagnostics().randomState === randomStateBeforeRejected, 'failed reso
 ok(runtime.getEntity(target.id).id === target.id, 'rejected transaction cannot alter entity identity');
 const paused = runtime.leaveMarrow(110);
 ok(paused.lifecycle === 'paused' && !paused.insideMarrow && paused.worldTimeMs === 10, 'leaving the living map freezes elapsed world time');
+ok(runtime.snapshot().spatialState.worldTimeMs === 10, 'durable spatial state tracks elapsed time even when no geometry event occurs');
 ok(paused.checkpoint && paused.checkpoint.generation === 1, 'leaving Marrow commits a verified durable checkpoint');
 const snapshot = runtime.snapshot();
 ok(snapshot.activationState === 'paused' && snapshot.worldElapsedMs === 10, 'paused runtime creates a frozen save snapshot');

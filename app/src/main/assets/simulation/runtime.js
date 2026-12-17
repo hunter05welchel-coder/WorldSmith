@@ -151,7 +151,7 @@
         const status = this.readiness();
         if (!status.ready) throw new Error('activation gate is closed: ' + status.missing.join(', '));
         if (monotonicMs != null && (typeof monotonicMs !== 'number' || !Number.isFinite(monotonicMs) || monotonicMs < 0)) {
-          throw new Error('activation timestamp must be finite and non-negative');
+          throw new Error('activation timestamp must be finite monotonic and non-negative');
         }
         // Approval opens the gate; it does not start time. The Observer must enter Marrow.
         lifecycle = 'paused';

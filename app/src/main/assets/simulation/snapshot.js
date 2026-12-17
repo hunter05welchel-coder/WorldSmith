@@ -6,6 +6,8 @@
     ? require('./core.js') : root.WorldSimulationCore;
   const Minds = typeof module !== 'undefined' && module.exports
     ? require('./minds.js') : root.WorldSimulationMinds;
+  const Spatial = typeof module !== 'undefined' && module.exports
+    ? require('./spatial-state.js') : root.WorldSimulationSpatialState;
 
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
 
@@ -32,6 +34,7 @@
       mindBibles: (input.mindBibles || []).map(mind => Minds.createMindBible(mind)),
       pendingSkip: input.pendingSkip == null ? null : clone(input.pendingSkip)
     };
+    if (input.spatialState != null) snapshot.spatialState = clone(input.spatialState);
     const result = validateSnapshot(snapshot);
     if (!result.ok) throw new Error('invalid simulation snapshot: ' + result.errors.join('; '));
     return snapshot;
@@ -43,6 +46,15 @@
     if (!base.ok) errors.push.apply(errors, base.errors);
     if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) {
       return { ok: false, errors: errors.length ? errors : ['snapshot must be an object'] };
+    }
+    if (snapshot.spatialState != null) {
+      try {
+        Spatial.validateState(snapshot.spatialState);
+        if (snapshot.spatialState.worldId !== snapshot.worldId) errors.push('spatial state belongs to a different world');
+        if (snapshot.spatialState.canonRevision !== snapshot.canonRevision) errors.push('spatial state canon revision does not match the save');
+        if (snapshot.spatialState.worldTimeMs !== snapshot.worldElapsedMs) errors.push('spatial state world time does not match the saved clock');
+        if (snapshot.spatialState.lastEventSequence !== snapshot.lastEventSequence) errors.push('spatial state event cursor does not match the journal');
+      } catch (error) { errors.push('spatial state: ' + error.message); }
     }
     if (snapshot.pendingSkip != null) {
       const skip = snapshot.pendingSkip;

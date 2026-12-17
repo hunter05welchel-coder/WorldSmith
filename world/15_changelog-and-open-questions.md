@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | app, simulation, tests, 15 | Added a canonical identity index for named source entries and connected its deterministic entity IDs to map pins. The index resolves internal references and preserves the distinction between active canon and retired entries. It is a source identity layer only; no simulation state or world time is created. |
+
 | 2026-12-16 | app, simulation, tests, 15 | Added a native file adapter for the two-slot save store and loaded it dormant in the app. The app constructs a save-store handle without reading or writing a world save; no simulation state is loaded and the activation gate remains closed. Added adapter contract tests. Android process-kill/restart verification remains pending. |
 
 | 2026-12-16 | simulation, tests, 15 | Connected the Frosthold household slice to the two-slot persistence store through a test adapter. Verified alternating generations, restoration of active interrupted work, and recovery to the previous committed state when the newest slot is corrupted. Android lifecycle integration remains pending. |

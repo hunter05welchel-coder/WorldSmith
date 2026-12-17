@@ -40,6 +40,11 @@ A feature is not considered complete merely because its design is documented. Tr
 The module is deliberately pure and isolated. A successful unit test does not make the world active. The bounded work/replenishment action now saves and restores through the two-slot store using a test adapter. The next boundary is to connect the store to Android's Native file adapter and verify process-kill/restart recovery before any app integration or world activation.
 
 
+
+## Canonical identity index
+
+**Status: implemented and connected to map pins; not a live simulation.** `app/src/main/assets/simulation/canon-index.js` indexes canonical and retired named entries from the source world files, assigns deterministic IDs of the form `canon:<file-number>:<slug>`, resolves internal references, and preserves map-pin coordinates. WorldSmith rebuilds the index from its parsed source documents; map pins now carry the same entity ID used by the index. Retired entries remain inspectable but are not marked active. Draft entries and out-of-world catalogues/atlases are excluded. IDs are deterministic for the pre-start canon; canonical names are not to be renamed after the living world begins. This index stores source identity only, not mutable world state, AI minds, or an event journal.
+
 ## Observer primitives
 
 **Status: implemented and tested in isolation; not active in the app.** The `app/src/main/assets/simulation/observer.js` module can focus any registered entity by stable ID, inspect its actual stored state and linked event history, and plant a thought into any target category. Thought planting creates a journal event with explicit Observer provenance and a target-side record. It does not force the target's later behavior or advance world time. Tests are in `tests/observer.test.js`, included in the simulation test suite. The cosmic entity renderer, app-wide focus controls, full mind-response service, and persistent integration remain future work.

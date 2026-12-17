@@ -120,6 +120,7 @@ body.fullmap main{padding:0;max-width:none}
 <script src="portrait.js"></script>
 <script src="simulation/persistence.js"></script>
 <script src="simulation/native-adapter.js"></script>
+<script src="simulation/canon-index.js"></script>
 <script>
 'use strict';
 /* ---------- platform: the Android app gives us Native; a desktop browser falls back for previews ---------- */
@@ -159,6 +160,7 @@ const S = {
   base: {},      // path -> {text, sha}: the world as last seen on GitHub
   queue: [],     // changes made here that haven't reached GitHub yet
   docs: [],      // parsed world, base + queued changes
+  canonIndex: null, focusEntityId: '',
   syncing: false, lastSync: 0, error: '', unreviewed: [], update: null,
   images: {},    // path -> sha for pictures in the repo (downloaded only when shown)
   history: [],   // uploaded changes, newest last, for Undo
@@ -186,6 +188,7 @@ function rebuild() {
   });
   S.docs = Object.keys(local).filter(p => /\.md$/.test(p)).sort((a, b) => (a.includes('reference/') - b.includes('reference/')) || a.localeCompare(b))
     .map(p => World.parse(p, local[p]));
+  S.canonIndex = WorldSimulationCanonIndex.build(S.docs, World);
 }
 const doc = p => S.docs.find(d => d.path === p);
 const worldName = () => { const d = S.docs.find(x => x.num === '01'); const m = d && /World name:\*\*\s*([^`\n]+)/.exec(d.lines.join('\n')); return m ? m[1].trim() : 'Your world'; };
@@ -820,7 +823,8 @@ function mapPins() {
     const where = clean(World.field(e, 'Region') || World.field(e, 'Where'));
     const sub = [type, where].filter(v => v && v !== '—').join(' · ') || clean(summary(e));
     const res = kind === 'region' ? clean(World.field(e, 'Resources')) : '';
-    return { name: e.name, kind, type, x: p.x / 100, y: p.y / 100, ref: { path: d.path, name: e.name }, sub: sub.slice(0, 110), res };
+    const entityId = S.canonIndex ? S.canonIndex.idFor(d.num, e.name) : null;
+    return { name: e.name, kind, type, x: p.x / 100, y: p.y / 100, entityId, ref: { path: d.path, name: e.name, entityId }, sub: sub.slice(0, 110), res };
   });
 }
 function mapRoutes() {   // entries with a "Path" field (03 > Routes) drawn as roads and sea lanes
@@ -842,7 +846,7 @@ function vMap(placePath, placeName, focusName) {
     el.innerHTML = '';
     MAP = WorldMap.mount(el, {
       pins: mapPins(), routes: mapRoutes(), view: MAPVIEW, placing: placeName || null,
-      onOpen: ref => { const d = doc(ref.path); if (d) go(entryHref(d, { name: ref.name })); },
+      onOpen: ref => { const d = doc(ref.path); if (d) { S.focusEntityId = ref.entityId || (S.canonIndex && S.canonIndex.idFor(d.num, ref.name)) || ''; go(entryHref(d, { name: ref.name })); } },
       portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
       beastRef: name => { const d = S.docs.find(x => x.num === '08'); return d && World.entries(d).some(e => e.name === name) ? { path: d.path, name } : null; },
       onPlace: (x, y) => {

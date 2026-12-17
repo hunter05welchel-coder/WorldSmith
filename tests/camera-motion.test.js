@@ -1,5 +1,5 @@
 const assert = require('assert');
-const { rebaseOrbitCamera } = require('../app/src/map/camera-motion.js');
+const { rebaseOrbitCamera, panScaleForDistance, keyboardPanSpeed } = require('../app/src/map/camera-motion.js');
 let checks = 0;
 function check(condition, message) { assert.ok(condition, message); checks++; }
 function near(a, b) { return Math.abs(a - b) < 1e-9; }
@@ -17,4 +17,13 @@ check(vectorNear(zoom.target, [0, 0, 0]), 'dolly preserves the target point');
 assert.throws(() => rebaseOrbitCamera([0, 0], [0, 0, 0], [0, 0, 1], [0, 0, 0]), /finite 3D vectors/); checks++;
 assert.throws(() => rebaseOrbitCamera([0, 0, NaN], [0, 0, 0], [0, 0, 1], [0, 0, 0]), /finite 3D vectors/); checks++;
 assert.throws(() => rebaseOrbitCamera([0, 0, 0], [0, 0, 0], [0, 0, 1], [0, 0, 0]), /non-zero/); checks++;
+check(near(panScaleForDistance(90), 1), 'pointer pan keeps its baseline at the reference zoom');
+check(near(panScaleForDistance(10), 3), 'pointer pan gains smooth compensation when zoomed in');
+check(near(panScaleForDistance(0.01), 10), 'pointer pan compensation is capped at extreme close zoom');
+check(near(panScaleForDistance(900), 1), 'pointer pan is not boosted when zoomed out');
+check(near(keyboardPanSpeed(90), 81), 'keyboard pan preserves its reference-zoom speed');
+check(near(keyboardPanSpeed(10), 27), 'keyboard pan slows less aggressively at close zoom');
+check(near(keyboardPanSpeed(900), 810), 'keyboard pan preserves zoomed-out speed');
+assert.throws(() => panScaleForDistance(0), /positive finite/); checks++;
+assert.throws(() => keyboardPanSpeed(-1), /positive finite/); checks++;
 console.log('camera motion: ' + checks + ' checks passed');

@@ -93,7 +93,7 @@
     const value = (...labels) => {
       for (const label of labels) {
         const field = fields.find(item => item && item.label === label);
-        if (field && typeof field.value === 'string' && field.value.trim() && field.value.trim() !== '—') return field.value.trim();
+        if (field && typeof field.value === 'string' && field.value.trim() && field.value.trim() !== '—') return field.value.replace(/\[\[.*?\]\]/g, '').replace(/\s+/g, ' ').trim();
       }
       return '';
     };

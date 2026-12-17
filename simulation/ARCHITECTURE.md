@@ -833,7 +833,7 @@ Ordinary advancement and time skips use one staged due-process executor. A proce
 
 ### Observer and minds
 
-Observer inspection is read-only and can resolve any registered entity ID regardless of map position. Thought planting is only accepted in an active world, is recorded as an objective event with Observer provenance, and becomes a persistent memory input when the target has a Mind Bible. It does not force an action. Mind context is assembled through the allowlisted mind module, and model proposals pass the strict decision validator before any action resolver receives them.
+Observer inspection is read-only and can resolve any registered entity ID regardless of map position. Thought planting is only accepted in an active world and stages the Observer event, entity intervention record, recipient Mind Bible memory, and spatial projection before commit. It does not force an action. Mind context is assembled through the allowlisted mind module using an opaque self reference; canonical self IDs and erased self-names are not exposed after awakening. Model proposals pass the strict decision validator, and only the trusted runtime resolves accepted self-target aliases back to canonical IDs.
 
 ### Save and presentation
 

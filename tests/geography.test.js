@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const zlib = require('zlib');
+const { repairRealmMask } = require('../app/src/map/realm-repair.cjs');
 const World = require('../app/src/main/assets/world.js');
 const Geography = require('../app/src/main/assets/simulation/geography.js');
 const root = path.join(__dirname, '..', 'world');
@@ -128,6 +129,15 @@ ok(landBounds.count > 10000 && landBounds.minX >= 0 && landBounds.maxX < heightN
 ok(vellStartHeight > vellEndHeight, 'the Vell descends from its Spine source toward its coastal mouth');
 ok(sinkCenterHeight < Math.min(...sinkRimHeight), 'the Sink is a real elevation depression below its sampled rim');
 ok(hdTileCoverage.missingTilesWithLand.length === 0, 'every positive-elevation land tile has high-detail terrain coverage');
+const heightMeters = new Float32Array(heightPixels.length);
+for (let i = 0; i < heightPixels.length; i++) heightMeters[i] = heightPixels[i] * 0.2 - 6000;
+const repairedRealm = realmPixels.slice();
+const realmRepair = repairRealmMask(repairedRealm, realmSize, heightMeters, heightN);
+const repairedUnassignedLand = repairedRealm.reduce((count, value, index) => {
+  if (value !== 255) return count;
+  const x = index % realmSize, y = Math.floor(index / realmSize);
+  return count + (heightMeters[Math.floor(y * heightN / realmSize) * heightN + Math.floor(x * heightN / realmSize)] > 0 ? 1 : 0);
+}, 0);
 const realmDelta = zlib.inflateSync(Buffer.from(terrain.realm, 'base64'));
 const realmPixels = new Uint8Array(realmSize * realmSize);
 for (let row = 0; row < realmSize; row++) for (let col = 0; col < realmSize; col++) {
@@ -224,7 +234,7 @@ const gapDiagnostics = rasterAnchorResults.filter(item => item.actual === 255).m
   expectedClass: item.expected,
   nearestExpectedClass: nearestRealmClass(item.pin, item.expected)
 }));
-console.log('Political raster anchor audit: ' + JSON.stringify({ anchors: rasterAnchorResults, classPixelCounts: realmCounts, politicalLandCoverage, unassignedLandClusters: unassignedLandClusters.slice(0, 20), problemClusters: unassignedLandClusters.filter(cluster => !cluster.touchesWater || cluster.dominantNeighborClass === null), gaps: gapDiagnostics }));
+console.log('Political raster anchor audit: ' + JSON.stringify({ anchors: rasterAnchorResults, classPixelCounts: realmCounts, politicalLandCoverage, realmRepair, repairedUnassignedLand, unassignedLandClusters: unassignedLandClusters.slice(0, 20), problemClusters: unassignedLandClusters.filter(cluster => !cluster.touchesWater || cluster.dominantNeighborClass === null), gaps: gapDiagnostics }));
 const alignedAnchors = rasterAnchorResults.filter(item => item.actual === item.expected);
 const unassignedAnchors = rasterAnchorResults.filter(item => item.actual === 255);
 ok(alignedAnchors.length === 6, 'six canon region anchors currently align with their authored political raster classes');
@@ -232,6 +242,8 @@ ok(unassignedAnchors.map(item => item.name).sort().join('|') === 'The Ashward|Th
 ok(gapDiagnostics.every(item => item.nearestExpectedClass.distance <= 25), 'unassigned Drownlands and Ashward anchor points remain within 25 km of their expected political raster class');
 console.log('Unassigned political land summary: ' + JSON.stringify({ clusters: unassignedLandClusters.length, maxCells: Math.max(...unassignedLandClusters.map(cluster => cluster.cells)), notWaterAdjacent: unassignedLandClusters.filter(cluster => !cluster.touchesWater), withoutKnownNeighbour: unassignedLandClusters.filter(cluster => cluster.dominantNeighborClass === null) }));
 ok(unassignedLandClusters.every(cluster => cluster.cells <= 20), 'unassigned political land fragments remain small');
+ok(realmRepair.filledPixels > 0 && realmRepair.filledClusters > 0, 'the renderer repairs enclosed single-territory no-data holes');
+ok(realmRepair.filledPixels + realmRepair.remainingLandPixels === politicalLandCoverage.unassignedLandPixels && repairedUnassignedLand === realmRepair.remainingLandPixels, 'political raster repair accounts for every unassigned land cell exactly once');
 const nonWaterFragments = unassignedLandClusters.filter(cluster => !cluster.touchesWater);
 ok(unassignedLandClusters.every(cluster => cluster.dominantNeighborClass !== null), 'every unassigned raster fragment remains adjacent to a known realm class');
 ok(nonWaterFragments.every(cluster => cluster.cells <= 2), 'non-water unassigned fragments are limited to one- or two-cell raster seams, not inland neutral territories');

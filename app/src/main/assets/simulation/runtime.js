@@ -567,7 +567,9 @@
           lastMonotonicMs = bounded.monotonicMs;
           targetTime = clock.projectedElapsedMs(monotonicMs);
         }
+        const timeBeforeSuspend = clock.elapsedMs();
         clock.suspend(monotonicMs);
+        if (clock.elapsedMs() !== timeBeforeSuspend) worldRevision += 1;
         lastMonotonicMs = null;
         lifecycle = 'paused';
         const checkpoint = saveStore ? Snapshots.saveSnapshot(saveStore, buildSnapshot()) : null;

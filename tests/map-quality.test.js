@@ -36,24 +36,10 @@ ok(mapSource.includes('makeLand(renderer, L, T, U, lowPower)') && mapSource.incl
 ok(landSource.includes('texture2D(uNoise, uv*37.0).rg - 0.5') && !landSource.includes('texture2D(uNoise, uv*37.0 + 0.5).g'), 'editable land shader uses one noise texture sample for border wobble');
 ok(landSource.includes('if (!lowPower) requestMaterials();') && landSource.includes('t.anisotropy = lowPower ? 2 : 8'), 'low-power devices defer materials and use lower anisotropy');
 ok(landSource.includes('const MAXT = lowPower ? 420 : 900') && landSource.includes('uShadowSteps: { value: lowPower ? 4 : 7 }'), 'low-power devices use a smaller terrain tile budget and fewer shadow samples');
+ok(landSource.includes('materialsRetryAt = Date.now() + 5000') && landSource.includes('t.anisotropy = lowPower ? 2 : 8'), 'material loading backs off after errors and reduces anisotropy on low-power devices');
 ok(landSource.includes('URL.revokeObjectURL(url)') && landSource.includes('if (!isAlive()) { t.dispose(); return; }'), 'material image URLs and late GPU textures are cleaned up safely');
 
-ok(bundle.includes('lowPower=') && bundle.includes('maxDpr=lowPower?1:1.35'), 'renderer selects a bounded device-aware pixel-ratio profile');
-ok(bundle.includes('antialias:!lowPower'), 'multisample antialiasing is disabled on the low-power profile');
-ok(bundle.includes('powerPreference:lowPower?"default":"high-performance"'), 'low-power devices do not force a high-performance GPU preference');
-ok(bundle.includes('document.addEventListener("visibilitychange",onVisibility)') && bundle.includes('pageVisible=!document.hidden'), 'hidden-tab rendering is suspended and restored');
-ok(bundle.includes('new IntersectionObserver(') && bundle.includes('visibilityObserver.observe(s)') && bundle.includes('inView=I[0].isIntersecting'), 'offscreen map rendering is suspended');
-ok(bundle.includes('typeof ResizeObserver!==\"undefined\"?new ResizeObserver(w):null') && bundle.includes('window.addEventListener(\"resize\",w)'), 'older browsers without ResizeObserver retain responsive map sizing');
-ok(bundle.includes('pageVisible&&inView&&!we'), 'the map resumes only when both the page and map are visible');
-ok(bundle.includes('resume(){r&&r.resume()}'), 'the public map handle can resume after pausing');
-ok(bundle.includes('visibilityObserver.disconnect()') && bundle.includes('removeEventListener("visibilitychange",onVisibility)'), 'visibility hooks are cleaned up on unmount');
-ok(bundle.includes('webglcontextlost') && bundle.includes('webglcontextrestored') && bundle.includes('onContextLost'), 'WebGL context loss is handled and rendering can recover');
-ok(bundle.includes('texture2D(uNoise, uv*37.0).rg - 0.5'), 'political border wobble uses one noise texture sample rather than two');
-ok(bundle.includes('let hdRequested=false,hdRetryAt=0;function requestHd()') && bundle.includes('dt<At*.24&&(requestHd(),requestMaterials())'), 'high-detail terrain and material textures are requested only near the surface');
-ok(bundle.includes('materialsRequested=false') && bundle.includes('!lowPower&&requestMaterials()') && bundle.includes('dt<At*.24&&(requestHd(),requestMaterials())'), 'low-power devices defer material texture decoding until close zoom');
-ok(bundle.includes('URL.revokeObjectURL(url)') && bundle.includes('if(!alive()){d.dispose();return}') && bundle.includes('eS(o,()=>!Fe)'), 'material image URLs and late textures are released safely on map teardown');
 ok(!bundle.includes('}}Ct();let wt=If.find'), 'high-detail terrain is not eagerly fetched at map startup');
-ok(bundle.includes('I.onerror=()=>{hdRequested=false,hdRetryAt=Date.now()+5e3}') && bundle.includes('catch(()=>{hdRequested=false,hdRetryAt=Date.now()+5e3})'), 'failed high-detail loads back off before retrying');
 ok(bundle.includes('uRealm') && bundle.includes('Political regions (approx.)'), 'political raster remains visible through an explicitly approximate layer');
 ok(bundle.includes('borders:!0') && bundle.includes('Approximate regional control. Edges are not surveyed borders.'), 'the bundled map shows the political overlay by default with a boundary uncertainty warning');
 

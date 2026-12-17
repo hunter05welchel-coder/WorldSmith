@@ -169,7 +169,20 @@ for (let start = 0; start < realmSize * realmSize; start++) {
       unassignedLandSeen[next] = 1; queue.push(next);
     }
   }
-  unassignedLandClusters.push({ cells: queue.length, bounds: [minX, minY, maxX, maxY], centerPercent: [Number(((minX + maxX + 1) / 2 / realmSize * 100).toFixed(2)), Number(((minY + maxY + 1) / 2 / realmSize * 100).toFixed(2))] });
+  const neighborClasses = {}; let touchesWater = false;
+  for (const index of queue) {
+    const x = index % realmSize, y = Math.floor(index / realmSize);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || nx >= realmSize || ny < 0 || ny >= realmSize) continue;
+      const neighbor = ny * realmSize + nx, neighborClass = realmPixels[neighbor];
+      if (neighborClass !== 255) neighborClasses[neighborClass] = (neighborClasses[neighborClass] || 0) + 1;
+      if (heightAt((nx + 0.5) / realmSize, (ny + 0.5) / realmSize) <= 0) touchesWater = true;
+    }
+  }
+  const dominantNeighborClass = Object.entries(neighborClasses).sort((a, b) => b[1] - a[1])[0];
+  unassignedLandClusters.push({ cells: queue.length, bounds: [minX, minY, maxX, maxY], centerPercent: [Number(((minX + maxX + 1) / 2 / realmSize * 100).toFixed(2)), Number(((minY + maxY + 1) / 2 / realmSize * 100).toFixed(2))], touchesWater, neighborClasses, dominantNeighborClass: dominantNeighborClass ? Number(dominantNeighborClass[0]) : null });
 }
 unassignedLandClusters.sort((a, b) => b.cells - a.cells);
 function nearestRealmClass(pin, value) {

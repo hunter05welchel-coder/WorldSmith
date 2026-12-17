@@ -47,7 +47,8 @@ ok(bundle.includes('materialsRequested=false') && bundle.includes('!lowPower&&re
 ok(bundle.includes('URL.revokeObjectURL(url)') && bundle.includes('if(!alive()){d.dispose();return}') && bundle.includes('eS(o,()=>!Fe)'), 'material image URLs and late textures are released safely on map teardown');
 ok(!bundle.includes('}}Ct();let wt=If.find'), 'high-detail terrain is not eagerly fetched at map startup');
 ok(bundle.includes('I.onerror=()=>{hdRequested=false,hdRetryAt=Date.now()+5e3}') && bundle.includes('catch(()=>{hdRequested=false,hdRetryAt=Date.now()+5e3})'), 'failed high-detail loads back off before retrying');
-ok(bundle.includes('uRealm') && bundle.includes('Realm borders'), 'political raster remains part of the map renderer');
+ok(bundle.includes('uRealm') && bundle.includes('Political regions (approx.)'), 'political raster remains visible through an explicitly approximate layer');
+ok(bundle.includes('borders:!0') && bundle.includes('Approximate regional control. Edges are not surveyed borders.'), 'the bundled map shows the political overlay by default with a boundary uncertainty warning');
 
 ok(terrain.size_km === 1000, 'terrain frame declares its 1,000 km width');
 ok(terrain.n === 512 && terrain.sn === 512 && terrain.rn === 1024, 'base height, material, and political raster resolutions are explicit');

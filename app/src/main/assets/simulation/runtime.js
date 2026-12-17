@@ -336,7 +336,8 @@
         const dueRemaining = stagedScheduler.pending().some(job => job.dueAtMs <= targetWorldTimeMs);
         const blockedInsideBatch = stagedScheduler.pending().some(job => job.dueAtMs <= batchTargetWorldTimeMs);
         const newWorldTimeMs = blockedInsideBatch ? lastProcessTimeMs : batchTargetWorldTimeMs;
-        const nextPendingSkip = dueRemaining ? Object.assign({}, pendingSkip, {
+        const complete = !dueRemaining && batchTargetWorldTimeMs >= targetWorldTimeMs;
+        const nextPendingSkip = !complete ? Object.assign({}, pendingSkip, {
           processedCount: pendingSkip.processedCount + processed.length,
           batchCount: pendingSkip.batchCount + 1
         }) : null;
@@ -379,7 +380,7 @@
           targetWorldTimeMs,
           batchTargetWorldTimeMs,
           progress: targetWorldTimeMs === pendingSkip.startedAtMs ? 1 : Math.max(0, Math.min(1, (clock.elapsedMs() - pendingSkip.startedAtMs) / (targetWorldTimeMs - pendingSkip.startedAtMs))),
-          complete: !dueRemaining,
+          complete,
           pendingSkip: clone(pendingSkip),
           processed,
           events: emitted,

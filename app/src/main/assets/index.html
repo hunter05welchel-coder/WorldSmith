@@ -121,6 +121,7 @@ body.fullmap main{padding:0;max-width:none}
 <script src="simulation/persistence.js"></script>
 <script src="simulation/native-adapter.js"></script>
 <script src="simulation/canon-index.js"></script>
+<script src="simulation/geography.js"></script>
 <script src="simulation/deeds.js"></script>
 <script src="simulation/core.js"></script>
 <script src="simulation/minds.js"></script>
@@ -169,7 +170,7 @@ const S = {
   base: {},      // path -> {text, sha}: the world as last seen on GitHub
   queue: [],     // changes made here that haven't reached GitHub yet
   docs: [],      // parsed world, base + queued changes
-  canonIndex: null, stillnessSnapshot: null, deedCatalogue: null, deedCompileError: '', focusEntityId: '',
+  canonIndex: null, stillnessSnapshot: null, geographyAtlas: null, deedCatalogue: null, deedCompileError: '', focusEntityId: '',
   syncing: false, lastSync: 0, error: '', unreviewed: [], update: null,
   images: {},    // path -> sha for pictures in the repo (downloaded only when shown)
   history: [],   // uploaded changes, newest last, for Undo
@@ -199,6 +200,7 @@ function rebuild() {
     .map(p => World.parse(p, local[p]));
   S.canonIndex = WorldSimulationCanonIndex.build(S.docs, World);
   S.stillnessSnapshot = WorldSimulationStillnessSeed.createStillnessSnapshot(S.canonIndex, { worldId: 'marrow', engineVersion: '0.1.0' });
+  S.geographyAtlas = WorldSimulationGeography.build(S.docs, World, window.MARROW_TERRAIN || null);
   try {
     S.deedCatalogue = WorldSimulationDeeds.build(S.docs, World);
     S.deedCompileError = '';
@@ -866,6 +868,7 @@ function vMap(placePath, placeName, focusName) {
   $('#view').innerHTML = '<div id="map3d"><div class="wm-msg">Loading the map…</div></div>';
   const want = NAV.cur;
   loadScript('map/terrain.js').then(() => loadScript('map.bundle.js')).then(() => {
+    S.geographyAtlas = WorldSimulationGeography.build(S.docs, World, window.MARROW_TERRAIN || null);
     const el = $('#map3d'); if (!el || NAV.cur !== want) return;
     el.innerHTML = '';
     MAP = WorldMap.mount(el, {

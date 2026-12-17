@@ -54,6 +54,7 @@ for (const transition of prepared.transitions) {
   assert.ok(bible.memories[0].content.includes('wiped away your memories'));
   assert.ok(bible.memories[0].content.includes('how you came to be here'), 'the message addresses confusion about location and circumstances');
   assert.strictEqual(bible.personality.temperament, 'Patient', 'present temperament remains');
+  assert.strictEqual(bible.nature.description, '', 'biographical descriptions are not retained as remembered self-knowledge');
   assert.strictEqual(bible.capabilities.skills, '', 'memory-dependent learned skills are not restored as remembered knowledge');
   assert.strictEqual(bible.identity.selfNameKnown, false, 'a remembered name is not restored as self-knowledge');
   assert.ok(!bible.memories[0].content.includes(bible.identity.name), 'the higher power does not reveal the recipient name in the message');

@@ -21,7 +21,7 @@ const terrain = terrainContext.window.MARROW_TERRAIN;
 ok(mapSource.includes('const lowPower =') && mapSource.includes('const maxDpr = lowPower ? 1 : 1.35'), 'editable renderer source retains the device-aware pixel-ratio profile');
 ok(globeSource.includes('MAP_KM = 940') && globeSource.includes('MAP_FRAME_KM = 1000') && globeSource.includes('FRAME_MARGIN_KM = (MAP_FRAME_KM - MAP_KM) / 2'), 'the known-world patch and full terrain frame have separate canonical scale anchors');
 ok(globeSource.includes('FRAME_W = MAP_FRAME_KM / PLANET_KM') && globeSource.includes('(x - 0.5) * FRAME_W') && globeSource.includes('/ FRAME_W'), 'globe pin and click transforms preserve the full terrain-frame kilometre scale');
-ok(mapSource.includes('const margin = (1 - MAP_KM / MAP_FRAME_KM) / 2') && mapSource.includes('const metresPerPixel = MAP_KM * 1000 / n'), 'globe textures crop the centred 940 km patch from the 1,000 km terrain frame without stretching');
+ok(mapSource.includes('const margin = (1 - MAP_KM / MAP_FRAME_KM) / 2') && mapSource.includes('metresPerPixel = MAP_KM * 1000 / n'), 'globe textures crop the centred 940 km patch from the 1,000 km terrain frame without stretching');
 ok(Math.abs((1 - 940 / 1000) / 2 - 0.03) < 1e-9 && 1000 * (1 - 2 * 0.03) === 940, 'the known-world crop leaves exact 30 km margins on all sides');
 const frameKm = 1000, patchKm = 940, marginFraction = (frameKm - patchKm) / (2 * frameKm);
 const globeU = x => 0.5 + (x - 0.5) * frameKm / patchKm;

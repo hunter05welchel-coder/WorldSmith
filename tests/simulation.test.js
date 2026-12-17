@@ -54,6 +54,7 @@ const born = journal.append({ type: 'birth', worldTimeMs: 5, targetIds: ['person
 const learned = journal.append({ type: 'message-learned', worldTimeMs: 8, actorIds: ['person-2'], causeIds: [born.id], recordClass: 'report' });
 ok(born.id === 'marrow-test:1' && learned.sequence === 2, 'journal assigns stable ordered event identities');
 ok(learned.causeIds[0] === born.id && learned.recordClass === 'report', 'journal preserves causal and knowledge classification');
+ok(journal.has(born.id) && journal.has(learned.id) && !journal.has('marrow-test:missing'), 'journal exposes constant-time event identity membership');
 assert.throws(() => journal.append({ type: 'old', worldTimeMs: 4 }), /backwards/); checks++;
 assert.throws(() => journal.append({ type: 'bad-shape', worldTimeMs: 9, actorIds: 'not-an-array' }), /must be arrays/); checks++;
 const afterInvalid = journal.append({ type: 'after-invalid', worldTimeMs: 9 });

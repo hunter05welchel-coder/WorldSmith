@@ -139,6 +139,7 @@ ok(firstSkipBatch.pendingSkip.targetWorldTimeMs === 100 && firstSkipBatch.checkp
 const resumedLoad = Runtime.loadRuntime(store);
 ok(resumedLoad.ok && resumedLoad.runtime.pendingSkip().targetWorldTimeMs === 100, 'pending skip restores from the durable snapshot after reload');
 restored = resumedLoad.runtime;
+assert.throws(() => restored.enterMarrow(120000), /pending time skip/); checks++;
 ok(restored.getEntity(target.id).testCounter === 2 && restored.journal().some(event => event.type === 'seasonal-parent-resolved'), 'restored partial skip preserves its committed first batch');
 const skipped = restored.advanceSkipBatch(resolveSkipProcess, 1);
 ok(skipped.complete && skipped.worldTimeMs === 100 && skipped.processed[0] === 'skip-child', 'resumed skip resolves remaining causal work and reaches the exact target');

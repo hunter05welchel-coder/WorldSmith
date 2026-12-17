@@ -70,6 +70,17 @@ for (let y = 0; y < heightN; y++) for (let x = 0; x < heightN; x++) if (heightPi
   landBounds.minX = Math.min(landBounds.minX, x); landBounds.maxX = Math.max(landBounds.maxX, x);
   landBounds.minY = Math.min(landBounds.minY, y); landBounds.maxY = Math.max(landBounds.maxY, y); landBounds.count++;
 }
+const hdTileCoverage = { totalTiles: terrain.tileHave.length, availableTiles: 0, missingTilesWithLand: [], availablePercent: 0 };
+for (let ty = 0; ty < 16; ty++) for (let tx = 0; tx < 16; tx++) {
+  const tileIndex = ty * 16 + tx, hasTile = terrain.tileHave[tileIndex] === '1';
+  if (hasTile) hdTileCoverage.availableTiles++;
+  let landSamples = 0;
+  for (let y = ty * 32; y < (ty + 1) * 32; y++) for (let x = tx * 32; x < (tx + 1) * 32; x++) {
+    if (heightPixels[y * heightN + x] * 0.2 - 6000 > 0) landSamples++;
+  }
+  if (!hasTile && landSamples) hdTileCoverage.missingTilesWithLand.push({ tile: [tx, ty], landSamples });
+}
+hdTileCoverage.availablePercent = Number((hdTileCoverage.availableTiles / hdTileCoverage.totalTiles * 100).toFixed(1));
 const vell = terrain.rivers.find(river => river[0] === 'The Vell');
 const vellStartHeight = heightAt(vell[1][0][0], vell[1][0][1]);
 const vellEndHeight = heightAt(vell[1][vell[1].length - 1][0], vell[1][vell[1].length - 1][1]);
@@ -83,7 +94,7 @@ const sinkRimHeight = [
 console.log('Physical terrain audit: ' + JSON.stringify({
   landBounds, landWidthKm: (landBounds.maxX - landBounds.minX + 1) / heightN * terrain.size_km,
   landHeightKm: (landBounds.maxY - landBounds.minY + 1) / heightN * terrain.size_km,
-  vellStartHeightM: vellStartHeight, vellEndHeightM: vellEndHeight,
+  hdTileCoverage, vellStartHeightM: vellStartHeight, vellEndHeightM: vellEndHeight,
   sinkCenterHeightM: sinkCenterHeight, sinkRimHeightsM: sinkRimHeight
 }));
 ok(landBounds.count > 10000 && landBounds.minX >= 0 && landBounds.maxX < heightN, 'the physical land mask occupies a bounded, non-empty area of the terrain frame');

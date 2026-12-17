@@ -529,8 +529,18 @@
     if (!saveStore || typeof saveStore.load !== 'function') throw new Error('a durable save store is required to restore the world');
     const loaded = Snapshots.loadSnapshot(saveStore);
     if (!loaded.ok) return { ok: false, runtime: null, generation: loaded.generation || 0, recovered: false, errors: loaded.errors || [] };
+    const expected = options || {};
+    if (expected.expectedWorldId && loaded.state.worldId !== expected.expectedWorldId) {
+      return { ok: false, runtime: null, generation: loaded.generation, recovered: loaded.recovered, errors: ['saved world ID does not match the current world'] };
+    }
+    if (expected.expectedCanonRevision && loaded.state.canonRevision !== expected.expectedCanonRevision) {
+      return { ok: false, runtime: null, generation: loaded.generation, recovered: loaded.recovered, errors: ['saved canon revision does not match current canon; restore is blocked to prevent mixing world histories'] };
+    }
+    if (expected.requirePaused === true && loaded.state.activationState !== 'paused') {
+      return { ok: false, runtime: null, generation: loaded.generation, recovered: loaded.recovered, errors: ['only a previously activated, suspended world can be restored from durable runtime storage'] };
+    }
     try {
-      const config = Object.assign({}, options || {}, { saveStore });
+      const config = Object.assign({}, expected, { saveStore });
       const runtime = createRuntime(loaded.state, config);
       return { ok: true, runtime, generation: loaded.generation, recovered: loaded.recovered, slot: loaded.slot, errors: [] };
     } catch (error) {

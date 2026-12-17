@@ -73,7 +73,7 @@ ok(atlas.politicalRaster.defaultVisible, 'political realm overlays are enabled b
 ok(atlas.politicalRaster.layerName === 'Political regions (approx.)' && atlas.politicalRaster.boundaryPrecision === 'procedural-approximation', 'the political raster is identified as approximate rather than authoritative vector borders');
 ok(atlas.politicalRaster.uncertaintyNote.includes('not surveyed borders'), 'political map uncertainty is explicit in the compiled geography index');
 ok(atlas.politicalRaster.classes.length === 8 && atlas.politicalRaster.classes[6].meaning === 'contested-claim' && atlas.politicalRaster.classes[7].meaning === 'claim-versus-de-facto-control', 'the existing political raster distinguishes contested claims from de facto control');
-ok(atlas.politicalRaster.unassigned.value === 255 && atlas.politicalRaster.unassigned.meaning === 'neutral-until-canon-establishes-control' && atlas.politicalRaster.unassigned.label === 'Unassigned / unverified raster cells', 'unassigned raster cells remain visibly unclaimed without being misrepresented as confirmed neutral territory');
+ok(atlas.politicalRaster.unassigned.value === 255 && atlas.politicalRaster.unassigned.meaning === 'neutral-after-conservative-interior-hole-repair' && atlas.politicalRaster.unassigned.label === 'Unassigned / unverified raster cells', 'unassigned raster cells remain visibly unclaimed without being misrepresented as confirmed neutral territory');
 ok(atlas.physicalScale.canonKnownWorldWidthKm === 940, 'known-world width preserves the canon 940 km measurement');
 ok(atlas.physicalScale.terrainRasterFrameWidthKm === 1000, 'terrain frame retains its authored 1000 km size');
 ok(Math.abs(atlas.physicalScale.terrainSinkDiameterKm - 68) < 0.0001, 'terrain Sink diameter is measured from its actual terrain parameters');
@@ -242,7 +242,7 @@ ok(unassignedAnchors.map(item => item.name).sort().join('|') === 'The Ashward|Th
 ok(gapDiagnostics.every(item => item.nearestExpectedClass.distance <= 25), 'unassigned Drownlands and Ashward anchor points remain within 25 km of their expected political raster class');
 console.log('Unassigned political land summary: ' + JSON.stringify({ clusters: unassignedLandClusters.length, maxCells: Math.max(...unassignedLandClusters.map(cluster => cluster.cells)), notWaterAdjacent: unassignedLandClusters.filter(cluster => !cluster.touchesWater), withoutKnownNeighbour: unassignedLandClusters.filter(cluster => cluster.dominantNeighborClass === null) }));
 ok(unassignedLandClusters.every(cluster => cluster.cells <= 20), 'unassigned political land fragments remain small');
-ok(realmRepair.filledPixels > 0 && realmRepair.filledClusters > 0, 'the renderer repairs enclosed single-territory no-data holes');
+ok(realmRepair.filledPixels === 14 && realmRepair.filledClusters === 13 && realmRepair.remainingLandPixels === 1198, 'the renderer repairs enclosed single-territory no-data holes');
 ok(realmRepair.filledPixels + realmRepair.remainingLandPixels === politicalLandCoverage.unassignedLandPixels && repairedUnassignedLand === realmRepair.remainingLandPixels, 'political raster repair accounts for every unassigned land cell exactly once');
 const nonWaterFragments = unassignedLandClusters.filter(cluster => !cluster.touchesWater);
 ok(unassignedLandClusters.every(cluster => cluster.dominantNeighborClass !== null), 'every unassigned raster fragment remains adjacent to a known realm class');

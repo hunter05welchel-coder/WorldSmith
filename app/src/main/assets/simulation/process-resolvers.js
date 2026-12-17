@@ -34,12 +34,18 @@
     if (!first || typeof first !== 'object' || Array.isArray(first)) throw new Error('process resolver must return a transaction object');
     const allowedFields = new Set([
       'updates', 'events', 'schedule', 'cancel', 'mindUpdates',
-      'createEntities', 'createMinds', 'relationshipChanges'
+      'createEntities', 'createMinds', 'relationshipChanges', 'payload'
     ]);
     Object.keys(first).forEach(key => {
       if (!allowedFields.has(key)) throw new Error('process transaction contains unsupported field: ' + key);
     });
     allowedFields.forEach(key => {
+      if (key === 'payload') {
+        if (first[key] != null && (!first[key] || typeof first[key] !== 'object' || Array.isArray(first[key]))) {
+          throw new Error('process transaction payload must be an object');
+        }
+        return;
+      }
       if (first[key] != null && !Array.isArray(first[key])) {
         throw new Error('process transaction field must be an array: ' + key);
       }

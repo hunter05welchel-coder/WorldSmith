@@ -33,6 +33,10 @@
       runtime = result.runtime;
       restore = { restored: true, recovered: result.recovered, generation: result.generation };
     } else {
+      const inspection = typeof config.saveStore.inspect === 'function' ? config.saveStore.inspect() : null;
+      if (inspection && inspection.hasData) {
+        throw new Error('durable runtime files exist but no valid save can be restored; refusing to replace potentially recoverable world history');
+      }
       runtime = Runtime.createRuntime(seed, { saveStore: config.saveStore });
     }
 

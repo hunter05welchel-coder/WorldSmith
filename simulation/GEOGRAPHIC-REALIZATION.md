@@ -200,9 +200,14 @@ The current audit distinguishes automated spatial/data checks from visual inspec
 - The political raster currently has 1,212 unassigned positive-elevation land pixels. They are reported and clustered by the geography audit rather than silently assigned to a kingdom.
 - The political raster generator uses broad procedural terrain/coordinate masks and ordered precedence rules. It is not a canon-authored boundary survey. The overlay therefore remains an approximate regional-control visualization, not a legal or surveyed border map. The visible legend and layer label now disclose that limitation.
 
+The geography compiler also emits a `settlementScale` record for every canon place. Each extracted measurement retains its source sentence, original unit/value, metric conversion, axis interpretation, approximation flag, and historical/current-unspecified status. Greyhallow's across-distance, wall circumference, and river width remain separate measurements; Karrow Deep's shaft width and depth are not conflated; Frosthold's ring extent and Rimegate's wall length are preserved. Vague phrases such as "a few hundred yards" are deliberately not converted into a false exact number. Map detail cards display the first explicit dimensions and the canon's notable-building/district text, while making no claim that those names have exact map coordinates.
+
+The selected-place card now hides the political legend while open and restores it when closed, avoiding a known bottom-edge overlap on mobile screens. Layer toggles respect the selected-card state.
+
+
 ### Canon structure and scale findings
 
-The current map has named settlement anchors, an urban terrain mask, labels, routes, and political-region shading. It does **not** yet contain complete settlement footprints, street networks, building footprints, or canon-scale 3D architecture. A named point is not a city boundary, and a regional raster class is not a building or a kingdom polygon.
+The current map has named settlement anchors, an urban terrain mask, labels, routes, and political-region shading. The geography compiler now extracts explicit settlement dimensions from canon Layout fields, converts them to metres, preserves axis/approximation/temporal status, and passes scale summaries plus canon-named notable buildings/districts into the settlement detail cards. This is descriptive scale data, not generated geometry. The map still does **not** contain complete settlement footprints, street networks, building footprints, or canon-scale 3D architecture. A named point is not a city boundary, and a regional raster class is not a building or a kingdom polygon.
 
 The canon location entries already contain useful explicit dimensional constraints, including:
 - Greyhallow: about three miles across within a wall nine miles around; the Vell is about 300 yards wide; four old stone bridges and the iron Engine Bridge; about 24,000 buildings, forty bell towers, and 300 foundry chimneys.
@@ -248,3 +253,8 @@ The data tests now inspect the complete base terrain and political rasters, all 
 8. Narrow mobile portrait, mobile landscape, low-memory/low-core devices, tablets, and desktop: frame time, memory, load time, input latency, and recovery after backgrounding or context loss.
 
 No visual screenshot grid or representative-device certification has been completed in this pass. Do not report those checks as passed until the images and device measurements have actually been inspected.
+
+
+### Source-to-bundle build integrity
+
+The Android build workflow now runs the editable map source through `npm run map`, tests the generated bundle, and commits the regenerated `map.bundle.js` when it changes. Its path filter excludes bundle-only commits so that the generated artifact does not trigger an endless rebuild loop. The validation workflow also builds the map before running map-quality tests. This closes the previous gap where source changes could leave the checked-in renderer stale. The next successful workflow run must still verify this automation end to end.

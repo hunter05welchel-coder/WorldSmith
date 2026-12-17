@@ -5,7 +5,7 @@
    Map coordinates are 0..1 west→east (x) and north→south (y); entries store them ×100 as "Map pin: x, y". */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM } from './globe.js';
+import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM, MAP_KM, MAP_FRAME_KM } from './globe.js';
 import { BEASTS, placeOf, loadBeast, face, makeSea } from './beasts.js';
 import { readLand, MASKS } from './data.js';
 import { makeLand, seasonColours, S, UNIT, REALM_COLOURS, REALM_NAMES } from './land.js';
@@ -164,11 +164,22 @@ void main(){ vec2 p = gl_PointCoord*2.0-1.0; float r = dot(p,p); if(r>1.0) disca
 function globeTextures(L) {
   const n = L.sn, P = L.planes, cv = document.createElement('canvas'); cv.width = cv.height = n;
   const g = cv.getContext('2d'), id = g.createImageData(n, n), px = id.data;
-  const at = (k, i) => P[k][i] / 255;
+  const margin = (1 - MAP_KM / MAP_FRAME_KM) / 2;
+  const sample = (data, size, x, y) => {
+    const u = Math.max(0, Math.min(1, x / (n - 1))), v = Math.max(0, Math.min(1, y / (n - 1)));
+    const sx = margin * (size - 1) + u * (size - 1) * (1 - 2 * margin);
+    const sy = margin * (size - 1) + v * (size - 1) * (1 - 2 * margin);
+    const x0 = Math.floor(sx), y0 = Math.floor(sy), x1 = Math.min(size - 1, x0 + 1), y1 = Math.min(size - 1, y0 + 1);
+    const fx = sx - x0, fy = sy - y0;
+    const a = data[y0 * size + x0] * (1 - fx) + data[y0 * size + x1] * fx;
+    const b = data[y1 * size + x0] * (1 - fx) + data[y1 * size + x1] * fx;
+    return a * (1 - fy) + b * fy;
+  };
+  const at = (k, x, y) => sample(P[k], n, x, y) / 255;
   const C = { grass: [0.40, 0.48, 0.24], forest: [0.15, 0.25, 0.14], farm: [0.56, 0.52, 0.30], rock: [0.45, 0.42, 0.38], marsh: [0.30, 0.34, 0.20],
     sand: [0.78, 0.70, 0.52], volcanic: [0.13, 0.11, 0.10], barrens: [0.72, 0.45, 0.22], tundra: [0.60, 0.61, 0.55], ice: [0.90, 0.93, 0.97], urban: [0.50, 0.36, 0.30] };
   const depth = new Uint8Array(n * n), glow = new Uint8Array(n * n);
-  const hn = L.n, hs = hn / n, H = (x, y) => L.h[Math.min(hn - 1, Math.max(0, Math.round(y * hs))) * hn + Math.min(hn - 1, Math.max(0, Math.round(x * hs)))];
+  const hn = L.n, H = (x, y) => sample(L.h, hn, x, y), metresPerPixel = MAP_KM * 1000 / n;
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const i = y * n + x, h = H(x, y);
     let c;
@@ -178,15 +189,15 @@ function globeTextures(L) {
     } else {
       c = C.grass.slice();
       for (const name of ['farm', 'forest', 'marsh', 'sand', 'barrens', 'tundra', 'volcanic', 'rock', 'urban', 'ice']) {
-        const w = at(MASKS.indexOf(name), i); if (w > 0) c = c.map((v, j) => v + (C[name][j] - v) * w);
+        const w = at(MASKS.indexOf(name), x, y); if (w > 0) c = c.map((v, j) => v + (C[name][j] - v) * w);
       }
       if (h > 3000) c = c.map((v, j) => v + (0.92 - v) * Math.min(1, (h - 3000) / 800));
-      const sh = Math.max(0.6, Math.min(1.3, 1 + (H(x - 1, y) - H(x + 1, y) + H(x, y - 1) - H(x, y + 1)) / (hs * 1000 / hn * 1000) * 1.2));
+      const sh = Math.max(0.6, Math.min(1.3, 1 + (H(x - 1, y) - H(x + 1, y) + H(x, y - 1) - H(x, y + 1)) / metresPerPixel * 1.2));
       c = c.map(v => v * sh);
     }
     px[i * 4] = Math.min(255, c[0] * 255); px[i * 4 + 1] = Math.min(255, c[1] * 255); px[i * 4 + 2] = Math.min(255, c[2] * 255); px[i * 4 + 3] = 255;
     depth[i] = Math.max(0, Math.min(255, Math.round(-h / 2000 * 255)));
-    glow[i] = P[MASKS.indexOf('glow')][i];
+    glow[i] = Math.round(sample(P[MASKS.indexOf('glow')], n, x, y));
   }
   g.putImageData(id, 0, 0);
   const albedo = new THREE.CanvasTexture(cv); albedo.colorSpace = THREE.NoColorSpace; albedo.flipY = false; albedo.anisotropy = 4;

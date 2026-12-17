@@ -240,7 +240,7 @@
 
     const context = {
       entity: {
-        id: bible.entityId,
+        id: 'self',
         cognitionMode: bible.cognitionMode,
         identity: visibleIdentity,
         nature: safeContext(bible.nature),

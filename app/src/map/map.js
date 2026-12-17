@@ -225,8 +225,13 @@ export function mount(el, opts) {
 }
 
 function build(root, T, L, opts) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+    (window.matchMedia && window.matchMedia('(max-width: 700px)').matches &&
+      ((navigator.hardwareConcurrency || 4) <= 6 || (navigator.deviceMemory || 4) <= 6));
+  const maxDpr = lowPower ? 1 : 1.35;
+  const renderer = new THREE.WebGLRenderer({ antialias: !lowPower, powerPreference: lowPower ? 'default' : 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   root.appendChild(renderer.domElement);
 
@@ -530,7 +535,8 @@ function build(root, T, L, opts) {
   // --- sizing
   let globe = null;
   function resize() { const w = root.clientWidth || 1, h = root.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (globe) globe.resize(w, h); if (seaCam) { seaCam.aspect = w / h; seaCam.updateProjectionMatrix(); } }
-  const ro = new ResizeObserver(resize); ro.observe(root);
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+  if (ro) ro.observe(root); else window.addEventListener('resize', resize);
 
   // --- the globe: zoom out past the map and Marrow turns into a planet the known lands are a speck on
   globe = makeGlobe(renderer, globeTextures(L), pins);
@@ -778,12 +784,47 @@ function build(root, T, L, opts) {
   // --- the frame loop
   const tmp = new THREE.Vector3();
   let last = performance.now(), raf = 0, alive = true, gone = false, timeTick = 0, bakeTick = 0;
-  const perf = { t: 0, n: 0, max: Math.min(window.devicePixelRatio || 1, 1.5) };
+  let manuallyPaused = false, contextLost = false, pageVisible = !document.hidden, inView = true;
+  const perf = { t: 0, n: 0, max: maxDpr };
   function frame(now) {
-    if (!alive) return;
+    raf = 0;
+    if (!alive || manuallyPaused || contextLost || !pageVisible || !inView) return;
     raf = requestAnimationFrame(frame);
     step(now);
   }
+  function stopRender() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+  function startRender() {
+    if (!alive || manuallyPaused || contextLost || !pageVisible || !inView || raf) return;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  function onVisibility() {
+    pageVisible = !document.hidden;
+    if (pageVisible) startRender(); else stopRender();
+  }
+  function onContextLost(event) {
+    event.preventDefault();
+    contextLost = true;
+    stopRender();
+  }
+  function onContextRestored() {
+    contextLost = false;
+    startRender();
+  }
+  document.addEventListener('visibilitychange', onVisibility);
+  const visibilityObserver = typeof IntersectionObserver !== 'undefined'
+    ? new IntersectionObserver(entries => {
+      const entry = entries[0];
+      if (!entry) return;
+      inView = entry.isIntersecting;
+      if (inView) startRender(); else stopRender();
+    }) : null;
+  if (visibilityObserver) visibilityObserver.observe(root);
+  renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+  renderer.domElement.addEventListener('webglcontextrestored', onContextRestored, false);
   function step(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     U.uTime.value += dt;
@@ -870,6 +911,7 @@ function build(root, T, L, opts) {
     compass.querySelector('svg').style.transform = `rotate(${controls.getAzimuthalAngle()}rad)`;
 
     const dist = camera.position.distanceTo(controls.target);
+    if (dist < S * 0.24) requestHD();
     const above = Math.max(0.06, camera.position.y - gc + 0.15);
     // depth range that fits the view: a close near plane when low, and a far plane only as far as the haze lets you see
     camera.near = Math.min(20, Math.max(0.02, above * 0.3)); camera.far = Math.min(90000, Math.max(3000, dist * 45)); camera.updateProjectionMatrix();
@@ -944,11 +986,21 @@ function build(root, T, L, opts) {
   }
   applyTime();
   if (opts.view && opts.view.globe && !opts.placing) { toGlobe(); Object.assign(G, opts.view.globe); flash.style.opacity = 0; fadeCv.style.opacity = 0; }
-  raf = requestAnimationFrame(frame);
-  // --- the finer land, loaded after the first view
+  startRender();
+  // --- the finer land is requested only when the camera approaches the surface
+  let hdRequested = false;
+  function requestHD() {
+    if (hdRequested) return;
+    hdRequested = true;
+    loadHD();
+  }
   function loadHD() {
     if (window.MARROW_TERRAIN_HD) return useHD();
-    const s = document.createElement('script'); s.src = 'map/terrain-hd.js'; s.onload = useHD; s.onerror = () => {}; document.head.appendChild(s);
+    const script = document.createElement('script');
+    script.src = 'map/terrain-hd.js';
+    script.onload = useHD;
+    script.onerror = () => { hdRequested = false; };
+    document.head.appendChild(script);
     function useHD() {
       if (!alive || !window.MARROW_TERRAIN_HD) return;
       readLand(window.MARROW_TERRAIN_HD).then(H => {
@@ -957,11 +1009,9 @@ function build(root, T, L, opts) {
         if (mode === 'globe') bakeGlobe();
         marks.forEach(m => { m.w = pinPos(m.pin); });
         buildRoutes();
-      }).catch(() => {});
+      }).catch(() => { hdRequested = false; });
     }
   }
-
-  loadHD();
   // Span, wading the edge of the Western Deep — on the far western horizon from the known lands, at its true size
   const spanDef = BEASTS.find(d => d.mapX != null);
   if (spanDef) setTimeout(() => loadBeast(spanDef, U).then(g => {
@@ -983,9 +1033,15 @@ function build(root, T, L, opts) {
     _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     stats() { return { routes: routes.children.length, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
-    pause() { alive = false; cancelAnimationFrame(raf); },
+    pause() { manuallyPaused = true; stopRender(); },
+    resume() { manuallyPaused = false; startRender(); },
     unmount() {
-      alive = false; gone = true; cancelAnimationFrame(raf); ro.disconnect();
+      alive = false; gone = true; stopRender();
+      if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
+      if (visibilityObserver) visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+      renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored, false);
       window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
       controls.dispose(); globe.dispose(); land.dispose(); if (seaW) { seaCtl.dispose(); seaW.dispose(); } if (bakeRT) bakeRT.dispose();
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { Object.values(o.material.uniforms || {}).forEach(u => u && u.value && u.value.isTexture && u.value.dispose()); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });

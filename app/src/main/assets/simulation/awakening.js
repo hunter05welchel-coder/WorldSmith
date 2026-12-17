@@ -209,6 +209,7 @@
           cause: 'curse-dissolution',
           scope: 'all-established-living-minds',
           memoryTransitionCount: transitions.length,
+          recipientManifestHash: fingerprint(transitions.map(item => item.entityId).sort()),
           deliveries: transitions.map(item => item.delivery),
           presentation: {
             action: 'mental-communication',
@@ -261,10 +262,10 @@
       biblesById.set(bible.entityId, bible);
     });
     const entitiesById = entities ? new Map(entities.map(entity => [entity && entity.id, entity])) : new Map();
+    if (event.payload.recipientManifestHash !== fingerprint(targetIds.slice().sort())) {
+      throw new Error('first-waking recipient manifest does not match its recorded integrity fingerprint');
+    }
     if (entities) {
-      eligibleMindEntities(entities).forEach(entity => {
-        if (!targetSet.has(entity.id)) throw new Error('first-waking event omitted an eligible living mind: ' + entity.id);
-      });
       targetIds.forEach(entityId => {
         if (!entitiesById.has(entityId)) throw new Error('first-waking event references a missing world entity: ' + entityId);
       });

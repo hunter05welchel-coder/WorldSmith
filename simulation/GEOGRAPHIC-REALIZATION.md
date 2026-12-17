@@ -265,3 +265,31 @@ The globe's known-world patch and full terrain frame now have separate scale con
 ### Source-to-bundle build integrity
 
 The Android build workflow now runs the editable map source through `npm run map`, tests the generated bundle, and commits the regenerated `map.bundle.js` when it changes. Its path filter excludes bundle-only commits so that the generated artifact does not trigger an endless rebuild loop. The validation workflow also builds the map before running map-quality tests. This closes the previous gap where source changes could leave the checked-in renderer stale. The next successful workflow run must still verify this automation end to end.
+
+
+## Review 12 — renderer integration boundary
+
+This pass inspected the live app entry point, map mount contract, simulation runtime, event projection, and the latest validation workflow. It records an integration boundary so future work does not mistake isolated modules for a connected world.
+
+### Verified connection state
+
+- The canon rebuild creates `S.geographyAtlas` with `WorldSimulationGeography.build(...)`. The living map view rebuilds that atlas after loading the terrain source.
+- The current `WorldMap.mount` call receives authored `pins`, `routes`, saved camera view, and UI callbacks. It does not receive the geography atlas, a versioned spatial-state snapshot, or a committed-event stream.
+- `simulation/runtime.js` is an isolated coordinator. Its required readiness list names map projection and event rendering, but the app entry point does not load or instantiate that runtime.
+- `simulation/event-projection.js` validates and projects committed journal records into presentation-safe data. It is not loaded by the app and does not itself update Three.js objects.
+- The current renderer therefore displays canon-backed terrain, authored map pins/routes, labels, and the approximate political raster. It does not yet animate committed world events or derive current settlement, infrastructure, or political geometry from mutable world state.
+
+### Consequence for the next implementation pass
+
+Do not add a second geography source or generate geometry from prose. The next integration must introduce one explicit, versioned spatial-state contract between the simulation runtime and map renderer. It must:
+
+1. Carry stable feature IDs, geometry type, metric coordinates, elevation datum, valid-time interval, source/provenance, confidence, and whether geometry is canon-authored or simulation-generated.
+2. Keep sovereign control, de facto control, claims, disputes, historical borders, and underground jurisdiction as separate typed layers.
+3. Accept only committed events and update spatial state through validated reducers; presentation may animate those committed changes but may not invent them.
+4. Preserve authored point pins as anchors only. Settlement envelopes may use explicit canon dimensions, but streets, building locations, wall paths, and exact footprints require sourced geometry or clearly marked non-canon generated state.
+5. Project the same spatial state at globe, regional, settlement, and close-up scales, with LOD affecting rendering cost only and never geographic truth.
+6. Keep the current Stillness/activation gate closed until the runtime, persistence, renderer projection, event playback, and end-to-end tests are connected.
+
+### Validation status
+
+The latest repository validation run at this review point is GitHub Actions run **#422**, commit `db26f6f8ef000ae2cebac7edb3f898d56e2df590`. Its map-source build, JavaScript syntax checks, world tests, and simulation tests all completed successfully. This confirms the checked-in source/build/test pipeline, not visual camera correctness, runtime-to-renderer integration, or representative-device performance. Those remain open gates.

@@ -75,7 +75,7 @@ Observer thought planting has also been converted to staged event/entity/memory/
 
 Regression coverage was added for ordinary advancement scheduling/cancellation parity, first-waking memory/knowledge removal and retained present nature, and atomic mind/event rollback when a memory cites a nonexistent event. CI is still required to establish that the current commit passes.
 
-**Known gaps remain:** no production resolver catalogue, no canonical entity/mind creation transaction, no relationship-store mutation transaction, no provider gateway/concurrent dispatcher/budget ledger, no complete decision envelope persistence, and no full event-to-scene/Chronicle projection. Ordinary active transactions remain in-memory until lifecycle checkpoint; time-skip batches are durably checkpointed before commit. None of this changes Stillness, authorizes production AI, or opens activation.
+**Known gaps remain:** no production resolver catalogue, no complete type-specific canon schemas for generated entities and relationships, no provider gateway/concurrent dispatcher/budget ledger, no complete decision-envelope persistence, and no full event-to-scene/Chronicle projection. Versioned-provenance entity creation, same-transaction Mind Bible creation, and relationship add/update/remove now run through the shared staged transaction path. Ordinary active transactions remain in-memory until lifecycle checkpoint; time-skip batches are durably checkpointed before commit. None of this changes Stillness, authorizes production AI, or opens activation.
 
 ## Private self-reference and identity redaction
 

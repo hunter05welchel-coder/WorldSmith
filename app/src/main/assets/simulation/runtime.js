@@ -537,26 +537,54 @@
       },
       plantThought(targetId, thought, causeIds) {
         assertActive();
-        const result = Observer.plantThought(registry, journal, {
-          targetId,
-          thought,
-          causeIds: causeIds || [],
+        const targetEntityId = id(targetId, 'target id');
+        const content = id(thought, 'thought');
+        const causes = causeIds == null ? [] : causeIds;
+        if (!Array.isArray(causes)) throw new Error('thought causeIds must be an array');
+        const staged = stagedRegistry();
+        const stagedJournal = makeJournal(worldId, journal.list());
+        causes.forEach(eventId => {
+          id(eventId, 'thought cause event id');
+          if (!stagedJournal.has(eventId)) throw new Error('thought references unknown cause event: ' + eventId);
+        });
+        const result = Observer.plantThought(staged, stagedJournal, {
+          targetId: targetEntityId,
+          thought: content,
+          causeIds: causes,
           worldTimeMs: clock.elapsedMs()
         });
-        spatialState = Spatial.applyCommittedEvent(spatialState, result.event);
-        spatialState.worldTimeMs = clock.elapsedMs();
-        const bible = minds.get(targetId);
+        const stagedEvent = stagedJournal.list()[stagedJournal.list().length - 1];
+        const stagedMinds = new Map(Array.from(minds.entries()).map(([key, value]) => [key, clone(value)]));
+        const bible = stagedMinds.get(targetEntityId);
         if (bible) {
           const memory = {
-            id: 'observer-thought:' + result.event.id,
-            eventId: result.event.id,
-            content: thought,
+            id: 'observer-thought:' + stagedEvent.id,
+            eventId: stagedEvent.id,
+            content,
             source: 'observer-intervention',
             worldTimeMs: clock.elapsedMs()
           };
-          minds.set(targetId, Minds.addMemory(bible, memory));
+          stagedMinds.set(targetEntityId, Minds.addMemory(bible, memory));
         }
-        return result;
+        const stagedSpatialState = Spatial.applyCommittedEvent(clone(spatialState), stagedEvent);
+        stagedSpatialState.worldTimeMs = clock.elapsedMs();
+        stagedSpatialState.lastEventSequence = stagedJournal.lastSequence();
+
+        staged.snapshot().forEach(entity => {
+          const changes = Object.assign({}, entity);
+          delete changes.id;
+          delete changes.type;
+          registry.update(entity.id, changes);
+        });
+        journal.append(stagedEvent);
+        minds.clear();
+        stagedMinds.forEach((value, key) => minds.set(key, value));
+        spatialState = stagedSpatialState;
+        return clone({
+          event: stagedEvent,
+          target: registry.get(targetEntityId),
+          note: 'The thought is an input to later simulation, not a forced action.'
+        });
       },
       getEntity(entityId) { return registry.get(entityId); },
       listEntities() { return registry.list(); },

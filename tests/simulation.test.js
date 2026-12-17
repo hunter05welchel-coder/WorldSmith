@@ -49,6 +49,19 @@ const boundedSecond = boundedClock.advanceToBounded(1010, 10);
 ok(boundedSecond.elapsedMs === 10 && boundedSecond.monotonicMs === 1010, 'bounded clock catches up exactly when the backlog limit is removed');
 boundedClock.suspend(1010);
 
+const previewClock = Core.createWorldClock();
+previewClock.resume(500);
+const preview = previewClock.previewAdvanceToBounded(510, 4);
+ok(preview.elapsedMs === 4 && preview.monotonicMs === 504 && preview.fractionalMs === 0,
+  'bounded clock preview calculates the exact commit point without mutating the clock');
+ok(previewClock.elapsedMs() === 0 && previewClock.projectedElapsedMs(510) === 10,
+  'preview leaves elapsed time and the outstanding monotonic backlog untouched');
+const previewCommit = previewClock.advanceToBounded(510, 4);
+ok(previewCommit.elapsedMs === preview.elapsedMs && previewCommit.monotonicMs === preview.monotonicMs &&
+  previewCommit.fractionalMs === preview.fractionalMs,
+  'bounded clock commit exactly matches its prior non-mutating preview');
+previewClock.suspend(510);
+
 const scheduler = Core.createScheduler();
 scheduler.schedule({ id: 'late', type: 'routine', dueAtMs: 20 });
 scheduler.schedule({ id: 'second', type: 'decision', dueAtMs: 10, priority: 2 });

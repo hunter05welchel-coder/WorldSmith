@@ -1,8 +1,19 @@
 const assert = require('assert');
 const fs = require('fs');
 const html = fs.readFileSync(require('path').join(__dirname, '../app/src/main/assets/index.html'), 'utf8');
-const scripts = Array.from(html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/g))
-  .map(match => match[1]).filter(source => source.trim());
+const scripts = [];
+let cursor = 0;
+while (true) {
+  const open = html.indexOf('<script', cursor);
+  if (open < 0) break;
+  const tagEnd = html.indexOf('>', open);
+  const close = html.indexOf('</script>', tagEnd + 1);
+  if (tagEnd < 0 || close < 0) throw new Error('unterminated script element in app shell');
+  const tag = html.slice(open, tagEnd + 1);
+  const source = html.slice(tagEnd + 1, close);
+  if (!tag.includes(' src=') && source.trim()) scripts.push(source);
+  cursor = close + 9;
+}
 assert.ok(scripts.length > 0, 'app shell contains inline JavaScript');
 scripts.forEach((source, index) => {
   try { new Function(source); }
@@ -10,5 +21,5 @@ scripts.forEach((source, index) => {
 });
 assert.ok(html.includes('simulation/lifecycle-controller.js'), 'app shell loads lifecycle controller');
 assert.ok(html.includes('onAppBackground()'), 'app shell checkpoints on background');
-assert.ok(html.includes('onAppForeground()'), 'app shell does not omit foreground lifecycle handling');
+assert.ok(html.includes('onAppForeground()'), 'app shell handles foreground without resuming');
 console.log('app shell syntax: ' + scripts.length + ' inline scripts passed');

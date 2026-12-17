@@ -49,7 +49,9 @@ for (const transition of prepared.transitions) {
   assert.ok(bible.memories[0].content.includes('mysteriously dissolved'));
   assert.ok(bible.memories[0].content.includes('wiped away your memories'));
   assert.strictEqual(bible.personality.temperament, 'Patient', 'present temperament remains');
-  assert.strictEqual(bible.capabilities.skills, 'Can weave and repair', 'present capabilities remain intact');
+  assert.strictEqual(bible.capabilities.skills, '', 'memory-dependent learned skills are not restored as remembered knowledge');
+  assert.strictEqual(bible.identity.selfNameKnown, false, 'a remembered name is not restored as self-knowledge');
+  assert.ok(!bible.memories[0].content.includes(bible.identity.name), 'the higher power does not reveal the recipient name in the message');
   assert.strictEqual(bible.revision, 5);
 }
 assert.ok(prepared.transitions.find(item => item.entityId === 'mind:creature').nextBible.memories[0].content.includes('Your life and awareness'));

@@ -234,7 +234,7 @@ function ensureLifecycleController() {
       saveStore: WORLD_SAVE_STORE,
       expectedWorldId: 'marrow',
       expectedCanonRevision: S.stillnessSnapshot.canonRevision,
-      isMapActive: () => isMapRoute(NAV.cur) && !!MAP && !document.hidden,
+      isMapActive: () => isMapRoute(NAV.cur) && !!MAP && typeof MAP.ready === 'function' && MAP.ready() && !document.hidden,
       monotonicNow: () => performance.now()
     });
     S.lifecycleRevision = S.stillnessSnapshot.canonRevision;
@@ -868,7 +868,7 @@ function vWeb() {
 }
 
 /* ---------- the 3D map ---------- */
-let MAP = null, MAPVIEW = null;
+let MAP = null, MAPVIEW = null, MAP_PRESENTATION = null;
 function loadScript(src) {
   return new Promise((res, rej) => {
     const had = document.querySelector(`script[data-src="${src}"]`);
@@ -878,6 +878,10 @@ function loadScript(src) {
   });}
 function unmountMap() {
   if (MAP) {
+    if (MAP_PRESENTATION) {
+      try { MAP_PRESENTATION.dispose(); } catch (error) { S.lifecycleError = String(error && error.message || error); }
+      MAP_PRESENTATION = null;
+    }
     if (S.lifecycleController) {
       try { S.lifecycleController.leaveMap(); }
       catch (error) { S.lifecycleError = String(error && error.message || error); }
@@ -933,6 +937,14 @@ function vMap(placePath, placeName, focusName) {
     el.innerHTML = '';
     MAP = WorldMap.mount(el, {
       pins: mapPins(), routes: mapRoutes(), spatialState: S.spatialState, view: MAPVIEW, placing: placeName || null,
+      onReady: mapApi => {
+        if (MAP !== mapApi || !S.lifecycleController) return;
+        try {
+          if (MAP_PRESENTATION) MAP_PRESENTATION.dispose();
+          MAP_PRESENTATION = S.lifecycleController.connectMap(mapApi);
+          MAP_PRESENTATION.publish(); // Stillness and paused saves are intentionally rejected by the bridge.
+        } catch (error) { S.lifecycleError = String(error && error.message || error); }
+      },
       onOpen: ref => { const d = doc(ref.path); if (d) { const id = ref.entityId || (S.canonIndex && S.canonIndex.idFor(d.num, ref.name)); if (id) go('/focus/' + enc(id)); else go(entryHref(d, { name: ref.name })); } },
       portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
       beastRef: name => { const d = S.docs.find(x => x.num === '08'); return d && World.entries(d).some(e => e.name === name) ? { path: d.path, name } : null; },

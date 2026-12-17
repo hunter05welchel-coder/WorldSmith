@@ -199,7 +199,7 @@
     eligible.slice().sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0).forEach(entity => {
       const fields = Array.isArray(entity.fields) ? entity.fields : [];
       const life = fields.find(field => field.label === 'Alive / dead / unknown');
-      if (life && /\\b(dead|unknown)\\b/i.test(life.value)) return;
+      if (life && /\b(dead|unknown)\b/i.test(life.value)) return;
       result.push(createCanonMindBible(entity, o));
     });
     return result;

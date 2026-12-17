@@ -33,7 +33,7 @@
         if (entry.name === 'The Ancients (group)') return 'ancient-group';
         return 'being';
       }
-      if (section === 'Named Beasts') return /^leviathan\\b/i.test(value('Kind')) ? 'leviathan' : 'creature';
+      if (section === 'Named Beasts') return /^leviathan\b/i.test(value('Kind')) ? 'leviathan' : 'creature';
       if (section === 'Historical Figures (dead or legendary)') return 'historical-person';
       return 'person';
     }

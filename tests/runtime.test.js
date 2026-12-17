@@ -526,7 +526,7 @@ const responseIdentity = {
   idempotencyKey: decisionEnvelope.idempotencyKey
 };
 const acceptedDecision = revisionSeedRuntime.acceptDecisionResponse(decisionEnvelope, Object.assign({}, responseIdentity, {
-  proposal: { intention: 'perform the eligible action', action: { id: 'revision-action', targetId: fixtureId } }
+  proposal: { intention: 'perform the eligible action', action: { id: 'revision-action', targetId: 'self' } }
 }));
 ok(acceptedDecision.ok && acceptedDecision.proposal.entityId === fixtureId,
   'runtime accepts a matching response only after envelope identity and current revisions validate');

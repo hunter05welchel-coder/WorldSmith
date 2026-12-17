@@ -27,6 +27,7 @@ ok(atlas.routes.length > 0, 'authored travel routes are indexed');
 ok(atlas.audit.missingMapPins.length === 0, 'every fixed canon region and settlement has a map pin');
 ok(atlas.audit.mobilePlacesWithoutFixedPins.length === 1 && atlas.audit.mobilePlacesWithoutFixedPins[0].includes('nine-carts'), 'the mobile Nine Carts camp is correctly exempt from a fixed map pin');
 ok(atlas.audit.routesWithoutUsablePath.length === 0 && atlas.routes.length === 8, 'all eight canon routes have usable spatial paths');
+ok(atlas.audit.featuresWithoutSpatialForm.length === 0, 'every canon physical feature and weather pattern declares its spatial form');
 console.log('Canon map source coverage: ' + JSON.stringify({ regions: atlas.regions.map(item => ({ name: item.name, pin: item.mapPin })), missingMapPins: atlas.audit.missingMapPins, routesWithoutUsablePath: atlas.audit.routesWithoutUsablePath, featuresWithoutSpatialForm: atlas.audit.featuresWithoutSpatialForm, routeCount: atlas.routes.length, placeCount: atlas.places.length, placePins: atlas.places.filter(item => item.mapPin).length }));
 ok(atlas.politicalGroups.some(group => group.name === 'Kingdom of Varrow'), 'Varrow is present as a canonical political entity');
 ok(atlas.politicalGroups.some(group => group.name === 'The Ash Concord'), 'the Ash Concord is present');

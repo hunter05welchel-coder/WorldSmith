@@ -150,3 +150,12 @@ The full model is specified in section 23 of `ARCHITECTURE.md`.
 Marrow's durable world data is authoritative, and its map, globe, event cards, Chronicle, and close-up scenes are the visual expression of that same world. The runtime keeps a bounded working set, loads entities by stable ID when needed, and uses aggregates for distant or inactive populations where individual detail is unnecessary. Simulation and rendering share the same identities, clock, committed events, and state. A renderer cannot cause world outcomes, and the simulation cannot be activated as an invisible world behind an unfinished visual system.
 
 **Activation gate (Hunter, 2026-12-16):** neither the world nor its live visual representation starts until both are complete and integrated. Isolated modules, tests, and visual previews may be developed while Marrow remains in the Stillness, but they do not constitute a running world. The initial clock starts only after end-to-end verification proves that simulation events are visibly represented and all visual views faithfully derive from committed state. The approved active-foreground clock policy applies after that single integrated start.
+
+
+## Committed-event presentation projection
+
+**Status: isolated adapter implemented and test suite wired; not connected to the app renderer.** `app/src/main/assets/simulation/event-projection.js` converts committed journal entries into presentation-safe records carrying stable event/actor/target/cause IDs, authoritative world timestamps, structured location, and explicitly supplied presentation data. It copies only the declared presentation fields; unrelated payload metadata is not exposed to the renderer. Events without authored presentation data remain `data-only` rather than receiving invented actions or scenes. Ordered batch projection supports a durable sequence cursor so a view can catch up after being rebuilt.
+
+Tests: `tests/event-projection.test.js`, invoked by `tests/simulation.test.js`. Coverage includes identity and causal preservation, explicit movement/effect/dialogue data, payload isolation, detached projection data, data-only events, cursor ordering, and malformed presentation rejection.
+
+This is the first event-to-view boundary, not the finished event pipeline. The app does not yet publish committed runtime events to this adapter, resolve entity/geometry details for presentation, maintain a renderer subscription cursor, or depict the resulting records in the live map and close-up scenes. It does not open the activation gate or alter the Stillness.

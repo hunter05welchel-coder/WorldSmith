@@ -119,3 +119,4 @@ require('./snapshot.test.js');
 require('./runtime.test.js');
 require('./landscape.test.js');
 require('./deeds.test.js');
+require('./time-lapse.test.js');

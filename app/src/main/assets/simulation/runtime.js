@@ -269,6 +269,7 @@
 
         const startTimeMs = clock.elapsedMs();
         const targetWorldTimeMs = pendingSkip.targetWorldTimeMs;
+        const skipStartedAtMs = pendingSkip.startedAtMs;
         const batchTargetWorldTimeMs = throughWorldTimeMs == null
           ? targetWorldTimeMs
           : Math.min(targetWorldTimeMs, integer(throughWorldTimeMs, 'skip batch target'));
@@ -379,7 +380,7 @@
           worldTimeMs: clock.elapsedMs(),
           targetWorldTimeMs,
           batchTargetWorldTimeMs,
-          progress: targetWorldTimeMs === pendingSkip.startedAtMs ? 1 : Math.max(0, Math.min(1, (clock.elapsedMs() - pendingSkip.startedAtMs) / (targetWorldTimeMs - pendingSkip.startedAtMs))),
+          progress: complete || targetWorldTimeMs === skipStartedAtMs ? 1 : Math.max(0, Math.min(1, (clock.elapsedMs() - skipStartedAtMs) / (targetWorldTimeMs - skipStartedAtMs))),
           complete,
           pendingSkip: clone(pendingSkip),
           processed,

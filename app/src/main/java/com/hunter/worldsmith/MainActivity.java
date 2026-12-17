@@ -103,9 +103,23 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        // Flush/suspend the living world before WebView timers are paused.
+        if (web != null) {
+            web.evaluateJavascript("window.__appBackground&&window.__appBackground()", null);
+            web.onPause();
+        }
+        super.onPause();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
-        if (web != null) web.evaluateJavascript("window.__resume&&window.__resume()", null);
+        if (web != null) {
+            web.onResume();
+            // Foreground notification never resumes Marrow; the page only refreshes UI/sync.
+            web.evaluateJavascript("window.__resume&&window.__resume()", null);
+        }
     }
 
     private void openUrl(String url) {

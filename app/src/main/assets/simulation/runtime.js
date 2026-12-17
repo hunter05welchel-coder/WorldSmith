@@ -272,7 +272,14 @@
       validateEvent(prepared.event, clock.elapsedMs(), registry, stagedJournal);
       const stagedEvent = stagedJournal.append(prepared.event);
       const stagedMinds = new Map(Array.from(minds.entries()).map(([key, value]) => [key, clone(value)]));
-      prepared.transitions.forEach(transition => stagedMinds.set(transition.entityId, transition.nextBible));
+      prepared.transitions.forEach(transition => {
+        const current = stagedMinds.get(transition.entityId);
+        if (!current || current.revision !== transition.priorRevision) throw new Error('awakening mind revision changed during preparation');
+        transition.nextBible.memories.forEach(memory => {
+          if (!stagedJournal.has(memory.eventId)) throw new Error('awakening memory does not reference its committed opening event');
+        });
+        stagedMinds.set(transition.entityId, transition.nextBible);
+      });
       const stagedSpatialState = Spatial.applyCommittedEvent(clone(spatialState), stagedEvent);
       stagedSpatialState.worldTimeMs = clock.elapsedMs();
       stagedSpatialState.lastEventSequence = stagedJournal.lastSequence();

@@ -47,6 +47,7 @@ for (const transition of prepared.transitions) {
   assert.strictEqual(bible.memories[0].eventId, 'awakening-test:1');
   assert.ok(!bible.memories[0].id.includes(bible.entityId), 'memory identifiers do not leak the canonical entity name');
   assert.strictEqual(bible.memories[0].source, 'communication');
+  assert.strictEqual(bible.memories[0].visibility, 'recipient-only', 'the new communication is private to its receiving mind');
   assert.ok(bible.memories[0].content.includes('mysteriously dissolved'));
   assert.ok(bible.memories[0].content.includes('wiped away your memories'));
   assert.strictEqual(bible.personality.temperament, 'Patient', 'present temperament remains');

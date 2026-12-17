@@ -36,7 +36,7 @@ ok(mapSource.includes("legend.style.display = layers.borders && !selected ? '' :
 ok(appSource.includes('S.geographyAtlas.settlementScale') && appSource.includes('scaleSummary'), 'canon settlement dimensions are passed to the corresponding map pins');
 ok(mapSource.includes("borders: true") && mapSource.includes("Political regions (approx.)"), 'editable renderer shows canon political regions with an explicit approximation label');
 ok(mapSource.includes('Approximate regional control. Edges are not surveyed borders.'), 'political legend discloses that raster edges are not surveyed borders');
-ok(mapSource.includes('Unassigned coastal cells remain neutral.'), 'political legend explains why tiny unassigned coastline fragments are not auto-claimed');
+ok(mapSource.includes('Unassigned edge and mixed-control cells remain neutral.'), 'political legend explains why tiny unassigned coastline fragments are not auto-claimed');
 ok(mapSource.includes('antialias: !lowPower') && mapSource.includes("powerPreference: lowPower ? 'default' : 'high-performance'"), 'editable renderer source avoids forcing expensive GPU settings on constrained devices');
 ok(mapSource.includes("document.addEventListener('visibilitychange', onVisibility)") && mapSource.includes('pageVisible = !document.hidden'), 'editable renderer source suspends hidden-tab rendering');
 ok(mapSource.includes('new IntersectionObserver(') && mapSource.includes('visibilityObserver.observe(root)'), 'editable renderer source suspends offscreen rendering');

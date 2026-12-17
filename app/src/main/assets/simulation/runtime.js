@@ -738,6 +738,7 @@
         }
         if (minds.has(bible.entityId)) throw new Error('Mind Bible already exists');
         minds.set(bible.entityId, bible);
+        worldRevision += 1;
         readiness.minds = null;
         return clone(bible);
       },

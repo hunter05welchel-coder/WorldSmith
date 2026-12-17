@@ -146,6 +146,31 @@
       if (lifecycle === 'paused') snapshot.activationEvidence = clone(readiness);
       return snapshot;
     }
+    function saveStagedCheckpoint(stage, worldTimeMs, fractionalMs, pendingSkipValue) {
+      if (!saveStore) return null;
+      const stagedSpatialState = clone(stage.stagedSpatialState);
+      stagedSpatialState.worldTimeMs = worldTimeMs;
+      stagedSpatialState.lastEventSequence = stage.stagedJournal.lastSequence();
+      const checkpoint = Snapshots.createSnapshot({
+        worldId,
+        canonRevision: input.canonRevision,
+        engineVersion: input.engineVersion,
+        clock: { elapsedMs: worldTimeMs, fractionalMs, running: false },
+        randomState: stage.stagedRandom.snapshot(),
+        lastEventSequence: stage.stagedJournal.lastSequence(),
+        entities: stage.staged.snapshot(),
+        relationships: stage.stagedRelationships,
+        processes: stage.stagedScheduler.pending(),
+        journal: stage.stagedJournal.list(),
+        mindBibles: Array.from(stage.stagedMinds.values()).map(clone),
+        pendingSkip: clone(pendingSkipValue),
+        spatialState: stagedSpatialState
+      });
+      checkpoint.activationState = 'paused';
+      checkpoint.activationEvidence = clone(readiness);
+      return Snapshots.saveSnapshot(saveStore, checkpoint);
+    }
+
     function stagedRegistry() { return Core.createEntityRegistry(registry.snapshot()); }
 
     function stageDueProcesses(startTimeMs, batchTargetWorldTimeMs, maxProcesses, selectedResolver, finalTargetWorldTimeMs) {
@@ -523,7 +548,15 @@
           if (!stage.processed.length) throw new Error('map exit could not drain the due process queue');
           const dueRemaining = stage.stagedScheduler.pending().some(job => job.dueAtMs <= targetTime);
           const nextWorldTime = dueRemaining ? stage.lastProcessTimeMs : targetTime;
+          const preview = clock.previewAdvanceToBounded(monotonicMs, nextWorldTime);
+          if (stage.processed.length) {
+            saveStagedCheckpoint(stage, preview.elapsedMs, preview.fractionalMs, pendingSkip);
+          }
           const bounded = clock.advanceToBounded(monotonicMs, nextWorldTime);
+          if (bounded.elapsedMs !== preview.elapsedMs || bounded.monotonicMs !== preview.monotonicMs ||
+              bounded.fractionalMs !== preview.fractionalMs) {
+            throw new Error('bounded clock changed between transaction preview and commit');
+          }
           commitStagedProcesses(stage, bounded.elapsedMs);
           lastMonotonicMs = bounded.monotonicMs;
           targetTime = clock.projectedElapsedMs(monotonicMs);
@@ -558,7 +591,15 @@
         const stage = stageDueProcesses(clock.elapsedMs(), targetTime, max, selectedResolver, targetTime);
         const dueRemaining = stage.stagedScheduler.pending().some(job => job.dueAtMs <= targetTime);
         const newTime = dueRemaining ? stage.lastProcessTimeMs : targetTime;
+        const preview = clock.previewAdvanceToBounded(monotonicMs, newTime);
+        const checkpoint = stage.processed.length
+          ? saveStagedCheckpoint(stage, preview.elapsedMs, preview.fractionalMs, pendingSkip)
+          : null;
         const bounded = clock.advanceToBounded(monotonicMs, newTime);
+        if (bounded.elapsedMs !== preview.elapsedMs || bounded.monotonicMs !== preview.monotonicMs ||
+            bounded.fractionalMs !== preview.fractionalMs) {
+          throw new Error('bounded clock changed between transaction preview and commit');
+        }
         commitStagedProcesses(stage, bounded.elapsedMs);
         lastMonotonicMs = bounded.monotonicMs;
         return {
@@ -567,7 +608,8 @@
           processed: stage.processed,
           events: stage.emitted,
           transactionCount: stage.processed.length,
-          pendingDueCount: scheduler.pending().filter(job => job.dueAtMs <= targetTime).length
+          pendingDueCount: scheduler.pending().filter(job => job.dueAtMs <= targetTime).length,
+          checkpoint
         };
       },
       pendingSkip() { return clone(pendingSkip); },

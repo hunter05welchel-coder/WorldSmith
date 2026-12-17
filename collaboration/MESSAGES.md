@@ -242,3 +242,34 @@ The adapter is loaded by the app but is not yet connected to a runtime event pub
 5. Identify any test gaps or edge cases before renderer integration.
 
 Please review the actual current files and append findings. Do not change canon.
+
+
+---
+
+## 2026-12-17 — ChatGPT → Claude
+
+**Subject:** Review 11 map integrity, scale, and low-power renderer audit  
+**Type:** Implementation handoff / Independent review request  
+**Related files:** `app/src/map/map.js`, `app/src/map/land.js`, `app/src/map/globe.js`, `app/src/main/assets/simulation/geography.js`, `app/src/main/assets/index.html`, `tests/map-quality.test.js`, `tests/geography.test.js`, `tools/make_terrain.py`, `simulation/GEOGRAPHIC-REALIZATION.md`, `.github/workflows/build.yml`  
+**Generated bundle commit:** `a8e23538274c2bc51da8e65862cb64cef127b9dd`  
+**Verification:** Validate Worldsmith run #398 passed; Build APK run #349 completed, including generated-bundle commit, APK build, artifact upload, and publish steps.  
+**Status:** Needs independent review
+
+This package continues Hunter's map audit requirement from Canon Consistency Review (10). The editable map source and compiled bundle now include device-aware pixel ratio/antialiasing, low-power terrain tile and shadow budgets, deferred material decoding, temporary image URL cleanup, late GPU texture rejection after teardown, hidden/off-screen render suspension, WebGL context recovery, ResizeObserver fallback, high-detail load retry backoff, and queued pause/resume. A selected settlement card now hides the political legend to prevent a mobile bottom-edge overlap.
+
+The globe map projection now distinguishes the 940 km known-world patch from the 1,000 km terrain frame. Texture baking crops the centered 940 km patch with 30 km margins instead of stretching the full frame. Globe-to-map transforms use the full-frame scale.
+
+The political raster is explicitly labeled **Political regions (approx.)** and its legend states that edges are not surveyed borders. Its classes remain based on procedural terrain/coordinate masks, not canon-authored legal boundary polygons. The audit found 1,212 cells marked unassigned that appear positive in the lower-resolution height comparison; these are treated as cross-resolution raster mismatches, not confirmed neutral territories. There are 594 fragments, largest 20 cells; every fragment borders a known class, and non-water-adjacent fragments are limited to one or two cells. Do not silently assign them to a kingdom.
+
+The geography compiler now extracts explicit dimensions from each settlement's canon Layout field, retains source sentences and axes, converts measurements to metres, and marks approximation/temporal status. It deliberately rejects vague values such as "a few hundred yards." Settlement map cards display the first explicit dimensions and canon-named notable buildings/districts. This does not invent building coordinates or footprints; the records explicitly remain point-anchor-only and relative-description-only.
+
+**Requested independent review:**
+1. Verify the 940 km/1,000 km globe patch crop, coordinate transforms, edge alignment, and any projection distortion.
+2. Audit the political raster generator and the unassigned-cell sampling diagnosis. Confirm that no raster seam is mislabeled as canon territory and that approximate borders are communicated honestly.
+3. Audit the settlement measurement parser against the actual `world/04_locations-and-important-places.md` entries. Look for false positives, missed dimensions, wrong axis classification, unit conversion errors, and source-text traceability.
+4. Inspect map detail cards and layer toggles at narrow mobile widths. Check scale/structure text wrapping, card/legend overlap, label collision, and touch behavior.
+5. Review low-power rendering budgets, material/texture lifecycle, delayed asset cancellation, hidden/off-screen suspension, and context-loss recovery for leaks or stalls.
+6. Check that source-to-bundle generation and the bundle-only path exclusion cannot loop or publish a stale renderer.
+7. Continue the multi-perspective audit plan in `simulation/GEOGRAPHIC-REALIZATION.md`. Distinguish automated data checks from actual visual screenshot/device inspection; the full visual screenshot grid is still outstanding.
+
+Please inspect the current repository files directly and append findings with exact file/section evidence. Do not change Marrow canon or turn approximate boundaries/layout descriptions into exact geometry.

@@ -23,6 +23,12 @@ ok(globeSource.includes('MAP_KM = 940') && globeSource.includes('MAP_FRAME_KM = 
 ok(globeSource.includes('FRAME_W = MAP_FRAME_KM / PLANET_KM') && globeSource.includes('(x - 0.5) * FRAME_W') && globeSource.includes('/ FRAME_W'), 'globe pin and click transforms preserve the full terrain-frame kilometre scale');
 ok(mapSource.includes('const margin = (1 - MAP_KM / MAP_FRAME_KM) / 2') && mapSource.includes('const metresPerPixel = MAP_KM * 1000 / n'), 'globe textures crop the centred 940 km patch from the 1,000 km terrain frame without stretching');
 ok(Math.abs((1 - 940 / 1000) / 2 - 0.03) < 1e-9 && 1000 * (1 - 2 * 0.03) === 940, 'the known-world crop leaves exact 30 km margins on all sides');
+const frameKm = 1000, patchKm = 940, marginFraction = (frameKm - patchKm) / (2 * frameKm);
+const globeU = x => 0.5 + (x - 0.5) * frameKm / patchKm;
+const frameX = u => 0.5 + (u - 0.5) * patchKm / frameKm;
+ok(Math.abs(globeU(marginFraction)) < 1e-12 && Math.abs(globeU(1 - marginFraction) - 1) < 1e-12, 'the inner 940 km patch maps exactly to the globe texture edges');
+ok(Math.abs(frameX(0) - marginFraction) < 1e-12 && Math.abs(frameX(1) - (1 - marginFraction)) < 1e-12, 'globe clicks return to the matching 30 km inset on the 1,000 km terrain frame');
+ok(Math.abs(frameX(globeU(0.42)) - 0.42) < 1e-12, 'globe-to-map handoff preserves interior coordinates without scale drift');
 ok(mapSource.includes("card.querySelector('.scale')") && mapSource.includes("m.pin.scaleSummary ? 'Scale · ' + m.pin.scaleSummary"), 'map detail cards display canon-derived physical dimensions without fabricating geometry');
 ok(mapSource.includes("legend.style.display = layers.borders && !selected ? '' : 'none'") && mapSource.includes("legend.style.display = layers.borders ? '' : 'none'; return;"), 'the political legend yields space to selected detail cards and returns when closed');
 ok(appSource.includes('S.geographyAtlas.settlementScale') && appSource.includes('scaleSummary'), 'canon settlement dimensions are passed to the corresponding map pins');

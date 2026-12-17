@@ -244,7 +244,7 @@ function build(root, T, L, opts) {
     uAmbGround: { value: new THREE.Color() }, uMoonDir: { value: new THREE.Vector3(0, 1, 0) }, uMoonCol: { value: new THREE.Color(0, 0, 0) },
     uFogCol: { value: new THREE.Color() }, uHazeCol: { value: new THREE.Color() }, uFogDensity: { value: 0.0008 }, uTime: { value: 0 }, uNight: { value: 0 },
   };
-  const land = makeLand(renderer, L, T, U);
+  const land = makeLand(renderer, L, T, U, lowPower);
   scene.add(land.ocean); scene.add(land.mesh);
   const toWorld = (x, y, metres) => new THREE.Vector3((x - 0.5) * S, Math.max(0, metres) * UNIT, (y - 0.5) * S);
   const groundAt = (x, y) => land.groundY(x, y);
@@ -914,7 +914,7 @@ function build(root, T, L, opts) {
     compass.querySelector('svg').style.transform = `rotate(${controls.getAzimuthalAngle()}rad)`;
 
     const dist = camera.position.distanceTo(controls.target);
-    if (dist < S * 0.24) requestHD();
+    if (dist < S * 0.24) { requestHD(); land.requestMaterials(); }
     const above = Math.max(0.06, camera.position.y - gc + 0.15);
     // depth range that fits the view: a close near plane when low, and a far plane only as far as the haze lets you see
     camera.near = Math.min(20, Math.max(0.02, above * 0.3)); camera.far = Math.min(90000, Math.max(3000, dist * 45)); camera.updateProjectionMatrix();
@@ -991,9 +991,9 @@ function build(root, T, L, opts) {
   if (opts.view && opts.view.globe && !opts.placing) { toGlobe(); Object.assign(G, opts.view.globe); flash.style.opacity = 0; fadeCv.style.opacity = 0; }
   startRender();
   // --- the finer land is requested only when the camera approaches the surface
-  let hdRequested = false;
+  let hdRequested = false, hdRetryAt = 0;
   function requestHD() {
-    if (hdRequested) return;
+    if (hdRequested || Date.now() < hdRetryAt) return;
     hdRequested = true;
     loadHD();
   }
@@ -1002,7 +1002,7 @@ function build(root, T, L, opts) {
     const script = document.createElement('script');
     script.src = 'map/terrain-hd.js';
     script.onload = useHD;
-    script.onerror = () => { hdRequested = false; };
+    script.onerror = () => { hdRequested = false; hdRetryAt = Date.now() + 5000; };
     document.head.appendChild(script);
     function useHD() {
       if (!alive || !window.MARROW_TERRAIN_HD) return;
@@ -1012,7 +1012,7 @@ function build(root, T, L, opts) {
         if (mode === 'globe') bakeGlobe();
         marks.forEach(m => { m.w = pinPos(m.pin); });
         buildRoutes();
-      }).catch(() => { hdRequested = false; });
+      }).catch(() => { hdRequested = false; hdRetryAt = Date.now() + 5000; });
     }
   }
   // Span, wading the edge of the Western Deep — on the far western horizon from the known lands, at its true size

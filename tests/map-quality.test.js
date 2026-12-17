@@ -44,7 +44,7 @@ ok(bundle.includes('let hdRequested=false;function requestHd()') && bundle.inclu
 ok(bundle.includes('materialsRequested=false') && bundle.includes('!lowPower&&requestMaterials()') && bundle.includes('dt<At*.24&&(requestHd(),requestMaterials())'), 'low-power devices defer material texture decoding until close zoom');
 ok(bundle.includes('URL.revokeObjectURL(url)') && bundle.includes('if(!alive()){d.dispose();return}') && bundle.includes('eS(o,()=>!Fe)'), 'material image URLs and late textures are released safely on map teardown');
 ok(!bundle.includes('}}Ct();let wt=If.find'), 'high-detail terrain is not eagerly fetched at map startup');
-ok(bundle.includes('I.onerror=()=>{hdRequested=false}') && bundle.includes('catch(()=>{hdRequested=false})'), 'failed high-detail loads can be retried');
+ok(bundle.includes('I.onerror=()=>{hdRequested=false,hdRetryAt=Date.now()+5e3}') && bundle.includes('catch(()=>{hdRequested=false,hdRetryAt=Date.now()+5e3})'), 'failed high-detail loads back off before retrying');
 ok(bundle.includes('uRealm') && bundle.includes('Realm borders'), 'political raster remains part of the map renderer');
 
 ok(terrain.size_km === 1000, 'terrain frame declares its 1,000 km width');

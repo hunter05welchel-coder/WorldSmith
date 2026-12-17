@@ -1,6 +1,6 @@
 /* Worldsmith simulation primitives.
    Pure JavaScript: no DOM, network, storage, timers, or provider dependencies.
-   These primitives are deliberately isolated until the first world slice is approved and integrated. */
+   The Stillness-seeded runtime uses these foundations, but they do not approve activation or start the world clock. */
 (function (root) {
   'use strict';
 

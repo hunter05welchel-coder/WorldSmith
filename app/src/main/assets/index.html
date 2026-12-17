@@ -203,6 +203,7 @@ function rebuild() {
   S.canonIndex = WorldSimulationCanonIndex.build(S.docs, World);
   S.stillnessSnapshot = WorldSimulationStillnessSeed.createStillnessSnapshot(S.canonIndex, { worldId: 'marrow', engineVersion: '0.1.0' });
   S.geographyAtlas = WorldSimulationGeography.build(S.docs, World, window.MARROW_TERRAIN || null);
+    S.spatialState = WorldSimulationSpatialState.fromCanonAtlas(S.geographyAtlas, 'marrow', S.stillnessSnapshot.canonRevision);
   S.spatialState = WorldSimulationSpatialState.fromCanonAtlas(S.geographyAtlas, 'marrow', S.stillnessSnapshot.canonRevision);
   try {
     S.deedCatalogue = WorldSimulationDeeds.build(S.docs, World);
@@ -882,7 +883,7 @@ function vMap(placePath, placeName, focusName) {
     const el = $('#map3d'); if (!el || NAV.cur !== want) return;
     el.innerHTML = '';
     MAP = WorldMap.mount(el, {
-      pins: mapPins(), routes: mapRoutes(), view: MAPVIEW, placing: placeName || null,
+      pins: mapPins(), routes: mapRoutes(), spatialState: S.spatialState, view: MAPVIEW, placing: placeName || null,
       onOpen: ref => { const d = doc(ref.path); if (d) { const id = ref.entityId || (S.canonIndex && S.canonIndex.idFor(d.num, ref.name)); if (id) go('/focus/' + enc(id)); else go(entryHref(d, { name: ref.name })); } },
       portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
       beastRef: name => { const d = S.docs.find(x => x.num === '08'); return d && World.entries(d).some(e => e.name === name) ? { path: d.path, name } : null; },

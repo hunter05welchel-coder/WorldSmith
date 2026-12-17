@@ -81,4 +81,55 @@ const extraKeys = Decisions.validateProposal(context, {
 });
 ok(extraKeys.ok && !JSON.stringify(extraKeys.proposal).includes('hiddenRuntime'), 'unrecognized model output fields are discarded');
 
+const envelope = Decisions.createEnvelope({
+  decisionId: 'decision-0001',
+  entityId: 'miller-001',
+  worldRevision: 12,
+  mindRevision: mind.revision,
+  contextSchemaVersion: 'mind-context-v1',
+  providerConfigVersion: 'provider-config-3',
+  idempotencyKey: 'idem-decision-0001',
+  context
+});
+ok(Object.isFrozen(envelope) && Object.isFrozen(envelope.context.entity), 'decision envelope and nested context are immutable');
+ok(envelope.entityId === 'miller-001' && envelope.context.entity.id === 'self', 'envelope binds an out-of-world entity identity while keeping in-world self identity private');
+ok(!JSON.stringify(envelope).includes('apiKey') && !Object.prototype.hasOwnProperty.call(envelope, 'providerKey'),
+  'decision envelope carries configuration version but no provider credentials');
+const response = {
+  decisionId: envelope.decisionId,
+  entityId: envelope.entityId,
+  worldRevision: envelope.worldRevision,
+  mindRevision: envelope.mindRevision,
+  contextSchemaVersion: envelope.contextSchemaVersion,
+  providerConfigVersion: envelope.providerConfigVersion,
+  idempotencyKey: envelope.idempotencyKey,
+  proposal: {
+    intention: 'Find out whether the axle can be repaired.',
+    action: { id: 'ask-smith', targetId: 'smith-001', parameters: { subject: 'axle repair', urgency: 1 } },
+    knowledgeClaims: [{ statement: 'The smith can repair axles.', evidenceIds: ['know-1'] }]
+  }
+};
+ok(Decisions.validateEnvelopeResponse(envelope, response).ok, 'response matching the complete envelope identity reaches ordinary proposal validation');
+const replay = Object.assign({}, response, { idempotencyKey: 'different-request' });
+ok(!Decisions.validateEnvelopeResponse(envelope, replay).ok, 'response from another idempotency key is rejected');
+ok(Decisions.checkFreshness(envelope, { worldRevision: 12, mindRevision: mind.revision }).fresh,
+  'proposal remains fresh while both authoritative revisions match');
+ok(!Decisions.checkFreshness(envelope, { worldRevision: 13, mindRevision: mind.revision }).fresh,
+  'proposal is stale after any intervening world commit');
+ok(!Decisions.checkFreshness(envelope, { worldRevision: 12, mindRevision: mind.revision + 1 }).fresh,
+  'proposal is stale after the mind changes even if the world revision is unchanged');
+const arbitration = [
+  { decisionId: 'z-decision', entityId: 'zeta', worldRevision: 12 },
+  { decisionId: 'b-decision', entityId: 'beta', worldRevision: 12 },
+  { decisionId: 'a-decision', entityId: 'alpha', worldRevision: 11 }
+];
+const orderedA = Decisions.orderForArbitration(arbitration);
+const orderedB = Decisions.orderForArbitration(arbitration.slice().reverse());
+ok(orderedA.map(item => item.decisionId).join(',') === 'a-decision,b-decision,z-decision',
+  'arbitration order uses committed revision then stable entity and decision IDs');
+ok(JSON.stringify(orderedA) === JSON.stringify(orderedB),
+  'arbitration order is independent of provider response completion order');
+assert.throws(() => Decisions.orderForArbitration([arbitration[0], arbitration[0]]), /duplicate decision id/);
+checks++;
+
 console.log('AI decision gate: ' + checks + ' checks passed');

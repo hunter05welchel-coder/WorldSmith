@@ -98,7 +98,24 @@
       politicalGroups,
       governments,
       regionControl,
-      boundaries: { polygons: [], status: 'not-yet-authored', rule: 'Never infer a political or physical boundary from a point pin, a label, or prose territory claim.' },
+      politicalRaster: {
+        available: !!(terrain && terrain.realm && terrain.rn),
+        resolution: terrain && terrain.rn || null,
+        renderer: 'app/src/main/assets/map.bundle.js',
+        layerName: 'Realm borders',
+        defaultVisible: false,
+        classes: [
+          { value: 0, label: "The Warm Barrens — no one's", meaning: 'unclaimed' },
+          { value: 1, label: 'Kingdom of Varrow', meaning: 'realm' },
+          { value: 2, label: 'The Pale Holds', meaning: 'realm' },
+          { value: 3, label: 'The Deep Clans', meaning: 'realm' },
+          { value: 4, label: 'The Tide Courts', meaning: 'realm' },
+          { value: 5, label: 'The Ash Concord', meaning: 'realm' },
+          { value: 6, label: 'The Sink — claimed by Varrow and the Deep Clans', meaning: 'contested-claim' },
+          { value: 7, label: 'Greyroot — claimed by Varrow, held by the Mycel', meaning: 'claim-versus-de-facto-control' }
+        ]
+      },
+      boundaries: { polygons: [], status: 'no-vector-boundaries-yet', rule: 'Never infer a political or physical boundary from a point pin, a label, or prose territory claim. The existing political raster is a display layer, not editable authoritative vector geometry.' },
       audit: {
         regionCount: regions.length,
         placeCount: places.length,
@@ -108,7 +125,8 @@
         missingMapPins: missingPins,
         routesWithoutUsablePath: routeIssues,
         mapFrameScaleVerified: !!(terrainInfo && scaleChecks.sinkDiameterWithinTenPercent),
-        boundaryGeometryAuthored: false
+        boundaryGeometryAuthored: false,
+        politicalRasterAvailable: !!(terrain && terrain.realm && terrain.rn)
       }
     };
   }

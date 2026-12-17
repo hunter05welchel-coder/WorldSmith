@@ -171,7 +171,7 @@
 - **Look:** Green-brown turf roofs under snow, white whalebone arches, and smoke rising from roof holes. In winter only the arches and smoke show above the drifts.
 - **Population / who lives here:** About 3,000
 - **Ruler / owner / faction in control:** The Pale Holds [[07 > The Pale Holds]]
-- **Important people here:** The clan-chiefs of the Pale, among them Asta Ninewinters, Orm Blackwater [[08 > Orm Blackwater]], and Hild Seventusk [[08 > Hild Seventusk]]
+- **Important people here:** The clan-chiefs of the Pale, among them Asta Ninewinters, Orm Blackwater [[08 > Orm Blackwater]], and Hild Seventusk [[08 > Hild Seventusk]], Halla Varn, Eirik Varn, Suni Varn, and Orsa Varn [[08 > Halla Varn]] [[08 > Eirik Varn]] [[08 > Suni Varn]] [[08 > Orsa Varn]]
 - **History:** Never taken in war; too cold to siege.
 - **Secrets / hidden things:** The Ice Barrows hold every chief who ever ruled the Pale, perfectly preserved.
 - **Current state:** Quiet; refusing Varrow's offers to buy its whale oil for engines.
@@ -410,7 +410,7 @@ Frosthold is not a capital in the southern sense. It is where the clans gather w
 
 Most households spend more effort keeping stores dry and fires fed than acquiring coin. Meat and fish are smoked, frozen, or dried; fat is kept for lamps and cooking; hides are repaired until they cannot be repaired again. A household's stores are not entirely private. Guest-right requires a clan to shelter a traveler in winter, and wasting food is a serious offense because it endangers more than the person who wasted it.
 
-The Ice Barrows make the cost of leadership visible. The chiefs are kept frozen rather than buried, and their preserved bodies remain a record of who held authority. The living Moot can disagree with a dead chief's choices, but it cannot pretend that the choices were never made. Asta Ninewinters leads among people who remember previous winters through stories, scars, and the preserved bodies beyond the wall.
+The Ice Barrows make the cost of leadership visible. The chiefs are kept frozen rather than buried, and their preserved bodies remain a record of who held authority. The living Moot can disagree with a dead chief's choices, but it cannot pretend that the choices were never made. Asta Ninewinters leads among people who remember previous winters through stories, scars, and the preserved bodies beyond the wall. The Varn household works close to the common store yards: Halla keeps the guest-right portion of one smokehouse's stores separate from clan accounts, Eirik repairs the sled runners and whalebone fittings that keep those stores moving, Suni is learning both trades, and Orsa preserves the songs and tally histories that give old obligations their names. Their household is ordinary by Frosthold standards, which is precisely why its work matters. The guest stores are not a hidden reserve for the chiefs to spend; each withdrawal is visible to the people who must replace it.
 
 The refusal to sell whale oil to Varrow is felt in ordinary homes as well as in diplomacy. It protects the Pale from helping power southern engines, but it also removes a source of trade income. Chiefs must decide which imported goods can be done without and which households will bear the shortage. In a hard winter, the difference between a political principle and an empty storehouse becomes very small.
 

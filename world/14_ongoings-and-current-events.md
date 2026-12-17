@@ -157,6 +157,12 @@ Frosthold's stores are a political fact. Hild Seventusk has whale oil and not en
 
 The Pale's winter decisions are not made in a vacuum. A raid can bring food and prestige to one clan while drawing retaliation against another. A trade agreement can save lives now and create leverage for a foreign crown later. The Moot has not met at Sunreturn, and Orm has not yet made his challenge.
 
+### Frosthold: oil, grain, and the guest stores
+
+The whale-oil refusal is no longer only a question between chiefs. Halla Varn's separate smokehouse tallies show how much of Frosthold's food is already committed to household use and winter guest-right. Eirik Varn believes a limited sale could secure grain before the passes close. Halla will not count promised grain as food until it reaches the store yard. Their daughter Suni is preparing for her first winter night alone, while the adults disagree over whether the household can afford to treat the coming season as ordinary.
+
+Asta has not changed her refusal. Hild has not abandoned her demand for trade. Orm still intends to challenge Asta at Sunreturn. The Varn household has no vote that can decide the Moot, but its work makes the consequences of the chiefs' decision visible in every ration, repair, and guest bed. No agreement has been reached, and no outcome is assumed.
+
 ### What remains unknown at the Stillness
 
 - The fever travels in standing water, but the people managing the quarantine do not know this.

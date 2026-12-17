@@ -230,6 +230,12 @@ Nine Carts [[04 > Nine Carts]] has no permanent land claim and no fixed market. 
 
 The camp's refusal to sell certain crossings is not a claim that those routes are magical or perfectly safe. They are conditional knowledge: a route may be passable in one season and unsafe after a collapse or a change in heat. Neris Vale's record preserves who has travelled a line and under what conditions, not a promise that it will remain open.
 
+### Frosthold and the winter store exchange
+
+Frosthold's stores are not one undivided pile. Household stores, clan stores, and the portions held for winter guest-right carry different obligations. Halla Varn's smokehouse tally keeps those categories visible, but a ledger cannot create food that was never caught or traded. When Hild Seventusk asks the Moot to exchange whale oil for grain, the question reaches repairers, smokehouse workers, and guest-house keepers before it reaches the chiefs' speeches.
+
+Eirik Varn sees a limited sale as a way to bring grain north without surrendering the Pale's right to set its own terms. Halla fears that once the oil leaves, the promise of replacement grain may be worth less than the lamps, heat, and trade leverage the oil would have provided. Neither has the authority to settle the dispute. Their disagreement is a household version of the Moot's larger problem: how to preserve independence without making the poorest stores pay for it first.
+
 ## Law as People Encounter It
 
 _Law is experienced at a dock, a workshop, a family table, a gate, or a court. The following examples describe how established laws and institutions meet the present pressures. They do not decide pending cases or invent verdicts._

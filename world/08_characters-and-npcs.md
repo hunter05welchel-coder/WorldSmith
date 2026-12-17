@@ -808,6 +808,59 @@
 - **Knows:** Several safer crossings and resting places. Knowledge is local and conditional; Neris cannot predict every Seam shift or make the Barrens safe.
 - **Speaks:** Varric.
 
+
+### Halla Varn `[CANON]`
+- **Who they are:** A Seventusk woman, 39, who keeps one of Frosthold's shared smokehouses and records the portion of its stores reserved for winter guests. Her authority is practical, not political: she keeps the tally and the key, but the Moot decides what may be taken.
+- **Where:** Frosthold, beside the inner store yards [[04 > Frosthold]].
+- **Notable trait:** Keeps guest-right stores in a separate ledger and refuses to let a clan debt be entered against them.
+- **Drives:** Keep the shared stores honest; protect the winter guest portion; keep her family fed without making their hearth dependent on a southern buyer; see Suni through her first winter trial.
+- **Temper:** Bold 4 · Ambitious 2 · Honest 9 · Kind 8 · Devout 5 · Loyal 8 · Rash 2
+- **Bonds:** Eirik Varn: devoted (+3) · Suni Varn: devoted (+3) · Orsa Varn: close (+2) · Hild Seventusk: friendly (+1), but uneasy over the whale-oil question · Asta Ninewinters: friendly (+1), though she thinks Asta underestimates how hungry some households already are.
+- **Magic:** None.
+- **Health:** Strong, with smoke irritation in winter and an old crack in one finger from a frozen store latch.
+- **Means:** The smokehouse key, a slate tally board, two drying racks, and her household's share of stores. She does not own the food she records.
+- **Knows:** Which households have contributed fish and meat to the common stores, which guest portions have been drawn, and how quickly the Seventusk shortage is tightening. She knows no secret agreement between the chiefs.
+- **Speaks:** Pale-speech; practical Varric for trade and record-keeping.
+
+### Eirik Varn `[CANON]`
+- **Who they are:** A Seventusk man, 42, who repairs sled runners, whalebone roof arches, and the wooden fittings used around Frosthold's store yards. Halla's husband.
+- **Where:** Frosthold; usually at the repair shed between the south gate and the smokehouses [[04 > Frosthold]].
+- **Notable trait:** Tests a repaired runner on packed snow before he lets anyone load it. He has refused payment for a repair that failed its first test.
+- **Drives:** Keep useful equipment working through the Rime Freeze; secure enough grain for his clan before Thaw; keep Suni safe without making her afraid of the winter; persuade Halla that a limited oil sale need not surrender the Pale's independence.
+- **Temper:** Bold 5 · Ambitious 3 · Honest 8 · Kind 7 · Devout 4 · Loyal 8 · Rash 4
+- **Bonds:** Halla Varn: devoted (+3) · Suni Varn: devoted (+3) · Orsa Varn: close (+2) · Hild Seventusk: friendly (+1), whose concern for the clan he shares · Asta Ninewinters: wary (−1), because he thinks her refusal leaves too little room for negotiation.
+- **Magic:** None.
+- **Health:** Broad-shouldered and sound; an old knee injury stiffens after long work in deep snow.
+- **Means:** A repair shed, bone-working tools, a small store of spare runners and fittings, and the work owed to him by several households.
+- **Knows:** Which sleds can still carry a full winter load, which roofs need another brace, and how much work the first snows have brought. He does not know whether Varrow would honor a grain-for-oil agreement.
+- **Speaks:** Pale-speech; some Varric, learned from traders.
+
+### Suni Varn `[CANON]`
+- **Who they are:** Halla and Eirik's daughter, 15, learning smokehouse work and the repair of small bone fittings. She has not yet completed the Pale coming-of-age night alone in winter.
+- **Where:** Frosthold, between her family's house, the smokehouse, and Eirik's repair shed [[04 > Frosthold]].
+- **Notable trait:** Remembers the order of every storehouse tally she has been allowed to copy, but will not admit when she is frightened of the open tundra.
+- **Drives:** Choose the place and conditions of her coming-of-age trial; prove she can contribute to the household; learn to read a trade tally in Varric; see the whale stations beyond Frosthold.
+- **Temper:** Bold 6 · Ambitious 5 · Honest 8 · Kind 7 · Devout 5 · Loyal 8 · Rash 5
+- **Bonds:** Halla Varn: devoted (+3), though she resents being protected · Eirik Varn: close (+2), and trusts his practical judgment · Orsa Varn: close (+2), who teaches her the old winter songs · Asta Ninewinters: friendly (+1), whom she admires from a distance.
+- **Magic:** None.
+- **Health:** Healthy; still growing and prone to cold hands when she works outside too long.
+- **Means:** A small bone knife, a work apron, a slate scrap for sums, and the skills her parents are teaching her.
+- **Knows:** The smokehouse routines, the difference between household and guest stores, and that the chiefs disagree over whale oil. She does not know the private terms of any offer to Varrow.
+- **Speaks:** Pale-speech; a little Varric, still hesitant.
+
+### Orsa Varn `[CANON]`
+- **Who they are:** Halla's mother, 66, a former smokehouse worker who now keeps the household's bone tallies and teaches winter sagas to children who sit near her hearth.
+- **Where:** Frosthold, in the Varn household's turf house [[04 > Frosthold]].
+- **Notable trait:** Can identify a clan's old winter song from its opening breath, even when the singer has forgotten the words.
+- **Drives:** Keep the household's stories intact; teach Suni the difference between a remembered event and a song's embellishment; remain useful to the family; see the next Sunreturn.
+- **Temper:** Bold 3 · Ambitious 1 · Honest 9 · Kind 8 · Devout 7 · Loyal 9 · Rash 1
+- **Bonds:** Halla Varn: devoted (+3) · Eirik Varn: close (+2) · Suni Varn: devoted (+3) · Asta Ninewinters: friendly (+1), whom she has known since Asta was young.
+- **Magic:** None.
+- **Health:** Stiff joints and poor hearing in wind; still independent indoors.
+- **Means:** Her memory of songs and household histories, bone tally pieces, and a place by the family hearth.
+- **Knows:** The stories her mother taught her, the names attached to old tally pieces, and how the shared stores have changed over her lifetime. She distinguishes what she witnessed from what she inherited as a story.
+- **Speaks:** Pale-speech; understands common Varric but rarely uses it.
+
 ## Interlocking Lives at the Stillness
 
 _These are the pressures already in motion at 9 Longdark, 1312 AV. They describe relationships, intentions, dependencies, and private knowledge at the frozen present; they do not advance the calendar or decide the outcome of any active situation._

@@ -4,6 +4,8 @@
 
 ## Changelog
 
+| 2026-12-16 | 04, 08, 13, 14, 15 | Added the Varn household of Frosthold: Halla, Eirik, Suni, and Orsa. Their work, family bonds, knowledge boundaries, and disagreement over whale-oil trade connect guest-right stores and ordinary winter labor to the existing dispute between Asta, Hild, and Orm. No outcome to the Moot's decision was predetermined. |
+
 | 2026-12-16 | app, simulation, tests, 15 | Added the unified runtime coordinator. It owns lifecycle, clock, scheduler, staged event transactions, entity registry, Observer, mind context, decision validation, snapshot persistence, and the shared presentation read model. Activation requires evidence for every simulation and visual subsystem plus explicit approval; the app loads the module but does not instantiate or activate it. |
 
 | 2026-12-16 | .github/workflows/pages.yml, 15 | Made GitHub Pages artifact names unique per workflow run and attempt so rerunning a failed deployment cannot leave duplicate `github-pages` artifacts for the deploy action to select ambiguously. |

@@ -154,7 +154,7 @@ Record defects with stable area ID, camera/zoom, display mode, reproduction step
 The current map assets have a meaningful cost: the base terrain data uses a 512×512 height grid and 512×512 material masks, political classes use a 1024×1024 raster, the high-detail terrain script is about 5.4 MB, and the material library is about 2.3 MB. Keep the same world geometry while changing only its presentation cost.
 
 Implemented renderer protections:
-- A low-power profile is selected for devices reporting four or fewer CPU cores, four or fewer GB of device memory, or a narrow/mobile viewport. It disables multisample antialiasing, uses the default GPU power preference, and caps initial device pixel ratio at 1.0.
+- A low-power profile is selected for devices reporting four or fewer CPU cores or four or fewer GB of device memory; a narrow/mobile viewport also selects it when reported hardware is six or fewer CPU cores or six or fewer GB of memory (unknown values use a conservative low-power default). It disables multisample antialiasing, uses the default GPU power preference, and caps initial device pixel ratio at 1.0.
 - Other devices retain antialiasing and a device pixel ratio cap of 1.35.
 - Existing adaptive resolution may lower render scale toward 0.75 when frame timing degrades and restore it gradually up to the device profile cap.
 - The render loop stops when the document is hidden or the map leaves the viewport, and resumes with a reset frame clock when visible again.

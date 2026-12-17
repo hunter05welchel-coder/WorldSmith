@@ -5,6 +5,8 @@
   'use strict';
   const Runtime = typeof module !== 'undefined' && module.exports
     ? require('./runtime.js') : root.WorldSimulationRuntime;
+  const PresentationBridge = typeof module !== 'undefined' && module.exports
+    ? require('./map-presentation-bridge.js') : root.WorldSimulationMapPresentationBridge;
 
   function createLifecycleController(options) {
     const config = options || {};
@@ -48,10 +50,33 @@
       const result = runtime.leaveMarrow(config.monotonicNow());
       return { suspended: true, result };
     }
+    function connectMap(map) {
+      assertLive();
+      if (!config.isMapActive()) throw new Error('a successfully mounted, visible map is required');
+      if (!PresentationBridge) throw new Error('map presentation bridge is unavailable');
+      const bridge = PresentationBridge.createMapPresentationBridge(runtime, map, {
+        isMapActive: () => !disposed && config.isMapActive()
+      });
+      let connectionDisposed = false;
+      return {
+        publish() {
+          assertLive();
+          if (connectionDisposed) throw new Error('map presentation connection has been disposed');
+          return bridge.publish();
+        },
+        dispose() {
+          if (connectionDisposed) return { disposed: true };
+          bridge.dispose();
+          connectionDisposed = true;
+          return { disposed: true };
+        }
+      };
+    }
 
     return {
       lifecycle() { return runtime.lifecycle(); },
       restoreInfo() { return Object.assign({}, restore); },
+      connectMap,
       enterMap() {
         assertLive();
         if (!config.isMapActive()) return { entered: false, reason: 'map-not-active' };

@@ -19,6 +19,7 @@ ok(bundle.includes('antialias:!lowPower'), 'multisample antialiasing is disabled
 ok(bundle.includes('powerPreference:lowPower?"default":"high-performance"'), 'low-power devices do not force a high-performance GPU preference');
 ok(bundle.includes('document.addEventListener("visibilitychange",onVisibility)') && bundle.includes('pageVisible=!document.hidden'), 'hidden-tab rendering is suspended and restored');
 ok(bundle.includes('new IntersectionObserver(') && bundle.includes('visibilityObserver.observe(s)') && bundle.includes('inView=I[0].isIntersecting'), 'offscreen map rendering is suspended');
+ok(bundle.includes('typeof ResizeObserver!==\"undefined\"?new ResizeObserver(w):null') && bundle.includes('window.addEventListener(\"resize\",w)'), 'older browsers without ResizeObserver retain responsive map sizing');
 ok(bundle.includes('pageVisible&&inView&&!we'), 'the map resumes only when both the page and map are visible');
 ok(bundle.includes('resume(){r&&r.resume()}'), 'the public map handle can resume after pausing');
 ok(bundle.includes('visibilityObserver.disconnect()') && bundle.includes('removeEventListener("visibilitychange",onVisibility)'), 'visibility hooks are cleaned up on unmount');

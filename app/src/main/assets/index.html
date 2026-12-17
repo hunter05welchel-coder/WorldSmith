@@ -132,6 +132,7 @@ body.fullmap main{padding:0;max-width:none}
 <script src="simulation/decisions.js"></script>
 <script src="simulation/runtime.js"></script>
 <script src="simulation/map-presentation-bridge.js"></script>
+<script src="simulation/lifecycle-controller.js"></script>
 <script src="simulation/event-projection.js"></script>
  <!-- Presentation adapter only; Marrow remains in Stillness. -->
 <script src="simulation/time-lapse.js"></script>
@@ -176,6 +177,7 @@ const S = {
   docs: [],      // parsed world, base + queued changes
   canonIndex: null, stillnessSnapshot: null, geographyAtlas: null, deedCatalogue: null, deedCompileError: '', focusEntityId: '',
   syncing: false, lastSync: 0, error: '', unreviewed: [], update: null,
+  lifecycleController: null, lifecycleRevision: '', lifecycleError: '',
   images: {},    // path -> sha for pictures in the repo (downloaded only when shown)
   history: [],   // uploaded changes, newest last, for Undo
   pendingLog: [],// changelog lines still to be written into file 15
@@ -213,6 +215,33 @@ function rebuild() {
   } catch (error) {
     S.deedCatalogue = null;
     S.deedCompileError = String(error && error.message || error);
+  }
+  ensureLifecycleController();
+}
+function ensureLifecycleController() {
+  if (S.lifecycleController && S.lifecycleRevision === S.stillnessSnapshot.canonRevision) return;
+  if (S.lifecycleController) {
+    if (S.lifecycleController.lifecycle() !== 'stillness') {
+      S.lifecycleError = 'Canon changed while a suspended runtime save exists. Restore is blocked until the save is explicitly reconciled.';
+      return;
+    }
+    S.lifecycleController.dispose();
+    S.lifecycleController = null;
+  }
+  try {
+    S.lifecycleController = WorldSimulationLifecycleController.createLifecycleController({
+      initialSnapshot: S.stillnessSnapshot,
+      saveStore: WORLD_SAVE_STORE,
+      expectedWorldId: 'marrow',
+      expectedCanonRevision: S.stillnessSnapshot.canonRevision,
+      isMapActive: () => /^\\/map(?:\\/|$)/.test(NAV.cur),
+      monotonicNow: () => performance.now()
+    });
+    S.lifecycleRevision = S.stillnessSnapshot.canonRevision;
+    S.lifecycleError = '';
+  } catch (error) {
+    S.lifecycleError = String(error && error.message || error);
+    S.lifecycleController = null;
   }
 }
 const doc = p => S.docs.find(d => d.path === p);
@@ -1083,7 +1112,21 @@ document.addEventListener('click', ev => {
 const grow = t => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; };
 document.addEventListener('input', ev => { if (ev.target.classList && ev.target.classList.contains('grow')) grow(ev.target); });
 new MutationObserver(() => document.querySelectorAll('textarea.grow').forEach(grow)).observe(document.body, { childList: true, subtree: true });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - S.lastSync > 60000) sync(true); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (S.lifecycleController) {
+      try { S.lifecycleController.onAppBackground(); } catch (error) { S.lifecycleError = String(error && error.message || error); }
+    }
+    return;
+  }
+  if (S.lifecycleController) S.lifecycleController.onAppForeground();
+  if (Date.now() - S.lastSync > 60000) sync(true);
+});
+window.addEventListener('pagehide', () => {
+  if (S.lifecycleController) {
+    try { S.lifecycleController.onAppBackground(); } catch (error) { S.lifecycleError = String(error && error.message || error); }
+  }
+});
 
 rebuild(); dot(); render(); sync(true);
 </script>

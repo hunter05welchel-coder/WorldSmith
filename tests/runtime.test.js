@@ -123,7 +123,11 @@ const parityResolver = (job, context) => job.id === 'parity-parent' ? ({
 ordinaryParity.advance(72, parityResolver);
 ordinaryParity.leaveMarrow(72);
 
-const skipParityStore = Persistence.createMemorySaveStore();
+const skipParityFiles = {};
+const skipParityStore = Persistence.createSaveStore({
+  readFile: name => skipParityFiles[name] || '',
+  writeFile: (name, value) => { skipParityFiles[name] = value; return true; }
+}, { prefix: 'skip-parity' });
 const skipParity = Runtime.createRuntime(Object.assign({}, testSeed, { saveStore: skipParityStore }));
 Runtime.REQUIRED_READINESS.forEach(component => skipParity.markReady(component, Readiness.createTestEvidence(component)));
 skipParity.activate(true, 70);

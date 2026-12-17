@@ -32,6 +32,18 @@
     const secondState = clone(secondContext.capture());
     compareRuns(first, second, firstState, secondState);
     if (!first || typeof first !== 'object' || Array.isArray(first)) throw new Error('process resolver must return a transaction object');
+    const allowedFields = new Set([
+      'updates', 'events', 'schedule', 'cancel', 'mindUpdates',
+      'createEntities', 'createMinds', 'relationshipChanges'
+    ]);
+    Object.keys(first).forEach(key => {
+      if (!allowedFields.has(key)) throw new Error('process transaction contains unsupported field: ' + key);
+    });
+    allowedFields.forEach(key => {
+      if (first[key] != null && !Array.isArray(first[key])) {
+        throw new Error('process transaction field must be an array: ' + key);
+      }
+    });
     return { transaction: first, state: firstState };
   }
   function createRegistry(definitions) {

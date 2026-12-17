@@ -72,7 +72,8 @@ ok(JSON.stringify(next) === JSON.stringify(reversed), 'cell input order cannot c
 assert.throws(() => Landscape.advanceLandscape(initial, { cells: [{ id: 'upper', precipitationM3: 1, evaporationDemandM3: 0 }] }), /exactly one entry/); checks++;
 assert.throws(() => Landscape.createLandscape({ cells: [] }), /non-empty/); checks++;
 assert.throws(() => Landscape.createLandscape({ cells: [Object.assign({}, initial.cells[0], { downstream: [{ to: 'missing', weight: 1, distanceM: 1 }] })] }), /unknown cell/); checks++;
-assert.throws(() => Landscape.createLandscape({ cells: [Object.assign({}, initial.cells[0], { downstream: [{ to: 'lower', weight: 1.1, distanceM: 1 }] }), initial.cells[1]] }), /sum to at most one/); checks++;
+const excessiveRoute = fixture(false).cells.map(cell => cell.id === 'upper' ? Object.assign({}, cell, { downstream: [{ to: 'lower', weight: 1.1, distanceM: 1 }] }) : cell);
+assert.throws(() => Landscape.createLandscape({ cells: excessiveRoute }), /sum to at most one/); checks++;
 assert.throws(() => Landscape.advanceLandscape(initial, { cells: [
   { id: 'upper', precipitationM3: -1, evaporationDemandM3: 0 },
   { id: 'lower', precipitationM3: 0, evaporationDemandM3: 0 }

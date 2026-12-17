@@ -7,7 +7,7 @@
   const Minds = typeof module !== 'undefined' && module.exports
     ? require('./minds.js') : root.WorldSimulationMinds;
   const EVENT_TYPE = 'stillness-curse-dissolved';
-  const VERSION = 'stillness-awakening-v1';
+  const VERSION = 'stillness-awakening-v2';
   const clone = value => value == null ? value : JSON.parse(JSON.stringify(value));
 
   function opaqueMindKey(entityId) {

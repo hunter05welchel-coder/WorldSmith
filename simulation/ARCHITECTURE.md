@@ -62,8 +62,8 @@ The current owner-approved rules are:
 - One Marrow year contains 388 days: twelve 32-day months plus four Dead Days.
 - A Marrow year therefore lasts about 420.33 real days at the approved 1:1 rate.
 - The initial world time is midday, hour 13, on 9 Longdark, 1312 AV.
-- The world runs only while Worldsmith is open and active. It freezes when the app is closed or leaves the active foreground.
-- All places continue to advance while the app is active. Camera position and zoom must never determine which places exist or progress.
+- The world runs only while the living map/world view is actively open and being viewed. Leaving that view suspends the world even if Worldsmith remains open on another screen; closing or backgrounding the app also suspends it.
+- All places continue to advance while the living map is active. Camera position, zoom, focus, and scene selection must never determine which places exist or progress.
 - There is no ordinary pause control and no offline catch-up.
 - The approved skip choices are a day, week, month, or year. A skip runs the world through the requested interval, then freezes and presents a Chronicle log. Closing that log resumes ordinary real-time operation. A skip cannot be undone.
 
@@ -72,7 +72,7 @@ The calendar implementation in app/src/map/calendar.js is the current reference 
 ### Clock implementation contract
 
 - Store world time as integer milliseconds plus a persisted fractional-millisecond remainder from a fixed world epoch. Avoid floating-point accumulation as the authoritative clock, but do not discard the fractional part of each monotonic sample: repeated flooring at frame cadence would systematically slow the world. The remainder must survive save and restore.
-- While the app is active, advance world time from a monotonic elapsed-time source. Device wall-clock changes must not add, remove, or reverse world time.
+- While the living map/world view is active, advance world time from a monotonic elapsed-time source. Leaving that view ends the active interval and commits a suspension checkpoint. On re-entry, establish a new monotonic baseline from the saved world time. Device wall-clock changes must not add, remove, or reverse world time.
 - On Android, the runtime must receive explicit activity lifecycle transitions. On web, it must respond to page visibility and lifecycle events.
 - Before suspension, commit the current world time and every completed state transaction. On resume, establish a new monotonic baseline from the saved world time. Do not count time spent in the background.
 - The world clock is independent of render frames. A dropped frame, camera movement, paused animation, or failed scene must not alter elapsed world time.

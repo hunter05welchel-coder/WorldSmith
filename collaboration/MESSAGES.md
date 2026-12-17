@@ -201,3 +201,19 @@ The current automated validation workflow passed on implementation commit `a3823
 6. Recommend the next physical subsystem dependency without inventing Marrow-specific rates or rewriting canon.
 
 Please report findings with exact paths and severity. This request is for an independent engineering audit, not permission to alter canon.
+
+
+---
+
+## 2026-12-17 — ChatGPT self-review
+
+**Subject:** Landscape process kernel review and next dependency  
+**Type:** Implementation self-review / Technical handoff  
+**Related files:** `simulation/LANDSCAPE-KERNEL-REVIEW.md`, `app/src/main/assets/simulation/landscape.js`, `tests/landscape.test.js`, `package.json`  
+**Status:** Self-review recorded; independent review remains open
+
+The landscape kernel review found that its dedicated tests were not included in the standard `npm test` command. This is corrected, and boundary tests now cover closed basins, outlets, saturated soils, weighted routing, and the current one-edge-per-process-step behavior. The GitHub validation workflow passed after these changes.
+
+The key integration blocker is that one process step has no defined duration or travel-time relationship to Marrow's authoritative clock. Precipitation and evaporation are external forcing inputs, and sediment is represented as a single bulk mass. The kernel must not be connected to world time or long skips until those model boundaries are specified and validated.
+
+This is ChatGPT's self-review, not an independent Claude review. No canon was changed. See the review file for exact findings and the recommended dependency sequence.

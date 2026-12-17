@@ -59,11 +59,12 @@ const scheduled = runtime.schedule({ id: 'test-process', type: 'test-resolver', 
 ok(scheduled.id === 'test-process', 'active runtime accepts a future scheduled process');
 const advanced = runtime.advance(105, job => ({
   updates: [{ id: target.id, changes: { testCounter: 1 } }],
-  events: [{ type: 'test-process-completed', worldTimeMs: 5, actorIds: [target.id], targetIds: [], causeIds: [], payload: { jobId: job.id } }]
+  events: [{ type: 'test-process-completed', worldTimeMs: 5, actorIds: [target.id], targetIds: [], causeIds: [planted.event.id], payload: { jobId: job.id } }]
 }));
 ok(advanced.worldTimeMs === 5 && advanced.processed[0] === 'test-process', 'scheduler processes due work against the committed world time');
 ok(runtime.getEntity(target.id).testCounter === 1, 'validated process transaction updates authoritative entity state');
 ok(runtime.journal().some(event => event.type === 'test-process-completed'), 'process outcome is committed to the event journal');
+ok(runtime.journal().find(event => event.type === 'test-process-completed').causeIds[0] === planted.event.id, 'process event retains its actual causal event reference');
 assert.throws(() => runtime.advance(110, () => ({ updates: [{ id: target.id, changes: { id: 'changed' } }], events: [] })), /identity and type are immutable/); checks++;
 const randomStateBeforeRejected = runtime.diagnostics().randomState;
 const clockBeforeRejected = runtime.diagnostics().worldTimeMs;

@@ -47,13 +47,20 @@
     record(event, 'event');
     id(event.type, 'event type');
     if (event.worldTimeMs !== worldTimeMs) throw new Error('transaction event must use the committed world time');
-    ['actorIds', 'targetIds', 'causeIds'].forEach(key => {
+    ['actorIds', 'targetIds'].forEach(key => {
       const values = event[key] == null ? [] : event[key];
       if (!Array.isArray(values)) throw new Error(key + ' must be an array');
       values.forEach(entityId => {
         id(entityId, key + ' entity id');
         if (entityId !== Observer.OBSERVER_ID && !registry.get(entityId)) throw new Error('event references unknown entity: ' + entityId);
       });
+    });
+    const causes = event.causeIds == null ? [] : event.causeIds;
+    if (!Array.isArray(causes)) throw new Error('causeIds must be an array');
+    const knownEvents = new Set(journal.list().map(item => item.id));
+    causes.forEach(eventId => {
+      id(eventId, 'cause event id');
+      if (!knownEvents.has(eventId)) throw new Error('event references unknown cause: ' + eventId);
     });
     if (event.location != null && typeof event.location !== 'object') throw new Error('event location must be structured');
     if (event.payload != null) record(event.payload, 'event payload');

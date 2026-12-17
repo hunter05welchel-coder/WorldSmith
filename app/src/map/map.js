@@ -373,6 +373,9 @@ function build(root, T, L, opts) {
         !Number.isSafeInteger(state.lastEventSequence) || state.lastEventSequence < 0) {
       throw new Error('The supplied spatial state does not match the map coordinate contract.');
     }
+    if (window.WorldSimulationSpatialState && typeof window.WorldSimulationSpatialState.validateState === 'function') {
+      window.WorldSimulationSpatialState.validateState(state);
+    }
     if (spatialState && (state.worldId !== spatialState.worldId || state.canonRevision !== spatialState.canonRevision)) {
       throw new Error('Spatial updates must belong to the mounted world and canon revision.');
     }
@@ -435,8 +438,8 @@ function build(root, T, L, opts) {
       const rings = geometry.type === 'LineString' ? [geometry.coordinates] : geometry.coordinates;
       rings.forEach((ring, ringIndex) => {
         const points = [];
-        for (let i = 0; i < ring.length; i++) {
-          const a = ring[i], b = ring[(i + 1) % ring.length];
+        for (let i = 0; i < ring.length - 1; i++) {
+          const a = ring[i], b = ring[i + 1];
           const steps = geometry.type === 'LineString' ? Math.max(1, Math.min(512, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3))) : 1;
           for (let step = 0; step < steps; step++) {
             const t = step / steps;
@@ -447,7 +450,7 @@ function build(root, T, L, opts) {
             ]));
           }
         }
-        if (geometry.type === 'Polygon' && ringIndex > 0 && points.length) points.push(points[0].clone());
+        if (ring.length) points.push(spatialWorldPoint(ring[ring.length - 1]));
         const line = new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(points),
           new THREE.LineBasicMaterial({ color, transparent: true, opacity: feature.layer === 'historicalBorder' ? 0.55 : 0.88, depthTest: true })
@@ -1174,7 +1177,7 @@ function build(root, T, L, opts) {
     _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders && !selected ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     setSpatialState(nextState) { syncSpatialState(nextState); },
-    stats() { return { routes: routes.children.length, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
+    stats() { return { routes: routes.children.length, spatialFeatures: spatialObjects.size, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     pause() { manuallyPaused = true; stopRender(); },
     resume() { manuallyPaused = false; startRender(); },
     unmount() {

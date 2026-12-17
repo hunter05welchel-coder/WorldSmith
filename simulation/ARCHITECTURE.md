@@ -44,7 +44,8 @@ Repository inspection and the first isolated core implementation establish:
 - The map and globe render canon-backed geography, map pins, terrain, named creatures, and calendar/sky presentation.
 - The calendar module defines a 26-hour day, a 388-day year, and the Stillness date.
 - The app does not yet have an integrated autonomous world-state engine, a Deed execution engine, a scheduler for independent minds, or an active causal event journal. The isolated core primitives are building blocks only; they are not loaded by the app and do not change world state.
-- The runtime currently has no causal skip executor, multi-year integration pipeline, coupled climate/hydrology/geomorphology model, or evolving biome system. The clock and scheduler primitives alone cannot produce a historically or physically valid skipped world. These capabilities remain unimplemented and must not be implied by the time-skip interface or Chronicle UI.
+- A first isolated physical-process kernel now exists at `app/src/main/assets/simulation/landscape.js`: explicit per-cell precipitation, infiltration, soil-water storage, evaporation, downhill runoff, hillslope soil erosion, sediment transport, deposition, and cumulative water/sediment conservation. It is deterministic, order-independent across cells, validates saved-state conservation, and has automated tests. It is not loaded by the app, is not yet connected to terrain tiles or world time, and does not constitute a complete climate, hydrology, geomorphology, or ecology model.
+- The runtime still has no causal skip executor or multi-year integration pipeline. Climate circulation, ocean currents, snow and ice, groundwater, basin-scale river evolution, coastal processes, tectonics, volcanism, weathering, soil formation, vegetation succession, species dynamics, and evolving biome classification remain unimplemented as integrated systems. The clock and scheduler primitives alone cannot produce a historically or physically valid skipped world. Do not imply otherwise.
 - The Android file bridge now writes through a same-directory temporary file, flushes it to disk, and renames it into place while retaining a recoverable backup. Write success is reported to JavaScript, and reads can fall back to the backup after an interrupted replacement.
 - An isolated two-slot simulation save store now verifies each serialized payload and checksum before committing its manifest pointer. It can recover the previous committed generation after a corrupt slot or interrupted manifest write. It is not yet connected to the app's native bridge or runtime save envelope.
 - The browser fallback stores app files in localStorage. Large world saves should not use localStorage as their primary database.
@@ -268,6 +269,21 @@ Use process-appropriate timescales. Weather and flow can change hourly or daily;
 Spatial resolution must be hierarchical. Planetary or regional fields carry broad conditions; watersheds, mountain systems, coastlines, and ecological regions refine them; local terrain tiles and entities resolve visible detail. Aggregation is permitted only when it preserves mass, water, energy, population, and other relevant quantities within declared tolerances. Refinement and coarsening must conserve state and preserve stable geographic identity. The viewport may request finer visual detail, but it must not decide whether underlying physical processes run.
 
 Terrain changes are authoritative world-state changes with provenance and timestamps. The renderer derives elevation, slope, water, sediment, surface cover, and biome appearance from committed state. It must not independently animate a river into a new path or repaint a forest without a corresponding world-state transition. Historical terrain can be reconstructed from snapshots and events where data supports it; missing history must be identified rather than fabricated.
+
+### Implemented physical-process foundation and its boundary
+
+`simulation/landscape.js` is the first executable landscape process kernel, not a claim that the planetary model is complete.
+
+Its state is a set of stable spatial cells with explicit area, bedrock elevation, soil depth and bulk density, surface and soil water, storage capacities, runoff fraction, erosion coefficient, sediment transport capacity, suspended sediment, and directed downstream links. Each step receives one explicit precipitation and evaporation forcing record per cell. It then applies local infiltration and evaporation, computes downhill erosion and water/sediment transfers from a shared pre-routing state, applies deposition, and validates both per-step and cumulative budgets.
+
+The kernel deliberately has no guessed default rates, climate generator, random biome transitions, or hidden Earth-derived constants. Physical coefficients and forcing must be supplied by a separately validated Marrow-specific model. Its current limits are equally important:
+
+- It models surface and soil water storage, not a complete hydrological cycle. There is no groundwater exchange, snowpack, melt, evapotranspiration partitioning, channel hydraulics, lake storage, floodplain, or ocean model.
+- It models soil-layer erosion and sediment transport/deposition over a supplied cell graph. It does not yet model bedrock weathering, tectonics, volcanic deposition, landslides, glacial action, coastal erosion, or evolving river networks.
+- It does not calculate climate, temperature, precipitation, winds, currents, habitat suitability, vegetation, species populations, or biome transitions.
+- It is not yet part of the runtime save schema, scheduler, skip executor, terrain generator, map projection, or activation gate.
+
+The module's tests prove only the implemented contract: deterministic repeatability, input immutability, cell-order independence, explicit forcing validation, checkpoint budget validation, and conservation of water and sediment through the tested process. They do not prove global physical realism or long-horizon accuracy. Integration requires calibrated Marrow-specific inputs, cross-scale aggregation rules, journal provenance, checkpoint migration, and comparison against controlled physical test cases before this module can contribute to activation readiness.
 
 ### Geological and ecological verification
 

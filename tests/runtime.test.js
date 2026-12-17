@@ -232,12 +232,14 @@ ok(restored.journal().filter(event => event.type === 'stillness-curse-dissolved'
 const afterReentry = restored.advance(100010, () => ({ updates: [], events: [] }));
 ok(afterReentry.worldTimeMs === 20, 'time spent outside Marrow is excluded when the map is reopened');
 restored.schedule({ id: 'skip-parent', type: 'seasonal-parent', dueAtMs: 30 });
+restored.schedule({ id: 'skip-cancelled', type: 'seasonal-cancelled', dueAtMs: 35 });
 restored.leaveMarrow(100010);
 const resolveSkipProcess = (job, context) => {
   if (job.id === 'skip-parent') return {
     updates: [{ id: target.id, changes: { testCounter: 2 } }],
     events: [{ type: 'seasonal-parent-resolved', worldTimeMs: context.worldTimeMs, actorIds: [target.id], targetIds: [], causeIds: [planted.event.id], payload: { scheduledTimeMs: context.scheduledTimeMs, spatialMutation: { operation: 'add', feature: { id: 'sim:skip:site', name: 'Skip Site', layer: 'infrastructure', geometry: { type: 'Point', coordinates: [430, 525] }, validTime: { fromWorldTimeMs: context.worldTimeMs, toWorldTimeMs: null }, provenance: { sourceType: 'simulation', references: ['event:skip-parent'] }, confidence: 1, status: 'simulation-generated' } } } }],
-    schedule: [{ id: 'skip-child', type: 'seasonal-child', dueAtMs: 40, payload: { entityId: target.id } }]
+    schedule: [{ id: 'skip-child', type: 'seasonal-child', dueAtMs: 40, payload: { entityId: target.id } }],
+    cancel: ['skip-cancelled']
   };
   return {
     updates: [{ id: target.id, changes: { testCounter: 3 } }],
@@ -264,6 +266,7 @@ ok(restored.presentationFrame().spatialState.worldTimeMs === 100 && restored.pre
 ok(restored.getEntity(target.id).testCounter === 3, 'time skip commits all process state changes to the authoritative entity registry');
 ok(restored.journal().some(event => event.type === 'seasonal-child-resolved' && event.worldTimeMs === 40), 'time skip preserves each event at its actual scheduled world time');
 ok(restored.diagnostics().pendingProcessCount === 0, 'time skip drains all scheduled work due before the target');
+ok(!restored.journal().some(event => event.type === 'seasonal-cancelled-resolved'), 'time-skip transactions apply cancellation before the cancelled process becomes due');
 assert.throws(() => restored.skipTo(99, () => ({ updates: [], events: [] })), /backwards/); checks++;
 restored.enterMarrow(150000);
 assert.throws(() => restored.skipTo(110, () => ({ updates: [], events: [] })), /suspended/); checks++;

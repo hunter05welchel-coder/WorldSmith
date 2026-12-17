@@ -65,6 +65,7 @@ ok(advanced.worldTimeMs === 5 && advanced.processed[0] === 'test-process', 'sche
 ok(runtime.getEntity(target.id).testCounter === 1, 'validated process transaction updates authoritative entity state');
 ok(runtime.journal().some(event => event.type === 'test-process-completed'), 'process outcome is committed to the event journal');
 ok(runtime.journal().find(event => event.type === 'test-process-completed').causeIds[0] === planted.event.id, 'process event retains its actual causal event reference');
+runtime.schedule({ id: 'rejected-process', type: 'test-resolver', dueAtMs: 6 });
 assert.throws(() => runtime.advance(110, () => ({ updates: [{ id: target.id, changes: { id: 'changed' } }], events: [] })), /identity and type are immutable/); checks++;
 const randomStateBeforeRejected = runtime.diagnostics().randomState;
 const clockBeforeRejected = runtime.diagnostics().worldTimeMs;

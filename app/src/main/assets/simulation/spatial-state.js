@@ -152,21 +152,24 @@
       const featureId = nonEmpty(mutation.featureId || (mutation.feature && mutation.feature.id), 'spatial mutation feature ID');
       const index = state.features.findIndex(feature => feature.id === featureId);
       if (operation === 'add') {
-        if (index !== -1) throw new Error('spatial feature already exists: ' + featureId);
+        if (state.features.some(feature => feature.id === featureId)) throw new Error('spatial feature ID has already been used: ' + featureId);
         const feature = validateFeature(mutation.feature);
         if (feature.provenance.sourceType !== 'simulation') throw new Error('committed events cannot create canon-authored geometry');
         if (feature.validTime.fromWorldTimeMs !== eventTime) throw new Error('new simulation geometry must begin at its committed event time');
         state.features.push(feature);
-      } else if (operation === 'update') {
-        if (index === -1) throw new Error('cannot update missing spatial feature: ' + featureId);
-        if (state.features[index].provenance.sourceType === 'canon') throw new Error('simulation events cannot overwrite canon geometry');
-        const feature = validateFeature(mutation.feature);
-        if (feature.id !== featureId || feature.provenance.sourceType !== 'simulation') throw new Error('updated feature identity and provenance must remain simulation-owned');
-        state.features[index] = feature;
-      } else if (operation === 'remove') {
-        if (index === -1) throw new Error('cannot remove missing spatial feature: ' + featureId);
-        if (state.features[index].provenance.sourceType === 'canon') throw new Error('simulation events cannot remove canon geometry');
-        state.features.splice(index, 1);
+      } else if (operation === 'update' || operation === 'remove') {
+        const index = state.features.findIndex(feature => feature.id === featureId && feature.validTime.toWorldTimeMs == null);
+        if (index === -1) throw new Error('cannot ' + operation + ' missing active spatial feature: ' + featureId);
+        const previous = state.features[index];
+        if (previous.provenance.sourceType === 'canon') throw new Error('simulation events cannot ' + operation + ' canon geometry');
+        if (eventTime <= previous.validTime.fromWorldTimeMs) throw new Error('spatial feature changes must advance its valid-time interval');
+        previous.validTime.toWorldTimeMs = eventTime;
+        if (operation === 'update') {
+          const feature = validateFeature(mutation.feature);
+          if (feature.id !== featureId || feature.provenance.sourceType !== 'simulation') throw new Error('updated feature identity and provenance must remain simulation-owned');
+          if (feature.validTime.fromWorldTimeMs !== eventTime) throw new Error('updated geometry must begin at its committed event time');
+          state.features.push(feature);
+        }
       } else throw new Error('unsupported spatial mutation operation: ' + operation);
     }
     state.worldTimeMs = eventTime;

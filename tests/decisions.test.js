@@ -36,7 +36,7 @@ const valid = Decisions.validateProposal(context, {
   dialogue: 'Can you repair this axle?'
 });
 ok(valid.ok, 'eligible action with permitted target, parameters, and evidence is accepted');
-ok(valid.proposal.entityId === 'miller-001', 'accepted proposal is bound to the requesting mind identity');
+ok(valid.proposal.entityId === 'self', 'low-level proposal validation uses a private self alias rather than exposing the canonical mind ID');
 ok(valid.proposal.action.parameters.urgency === 1, 'only validated scalar parameters are retained');
 ok(!Object.prototype.hasOwnProperty.call(valid.proposal, 'worldState'), 'proposal contains no direct world-state mutation channel');
 

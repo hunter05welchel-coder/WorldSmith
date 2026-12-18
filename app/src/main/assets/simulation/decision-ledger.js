@@ -5,7 +5,7 @@
   'use strict';
 
   const SCHEMA_VERSION = 1;
-  const STATUSES = new Set(['pending', 'accepted', 'rejected', 'expired']);
+  const STATUSES = new Set(['pending', 'accepted', 'rejected', 'expired', 'committed']);
   const clone = value => value == null ? value : JSON.parse(JSON.stringify(value));
 
   function object(value, label) {
@@ -64,6 +64,8 @@
           errors.push('completed decision requires its response record: ' + id);
         }
         if (entry.status === 'expired' && entry.response != null) errors.push('expired decision cannot contain a response: ' + id);
+        if (entry.status === 'committed' && (!entry.commit || typeof entry.commit !== 'object' || Array.isArray(entry.commit))) errors.push('committed decision requires a commit record: ' + id);
+        if (entry.status !== 'committed' && entry.commit != null) errors.push('only committed decisions may contain a commit record: ' + id);
         if (entry.createdAtWorldRevision != null) revision(entry.createdAtWorldRevision, 'created world revision');
       } catch (error) { errors.push(error.message); }
     });
@@ -94,6 +96,20 @@
     entry.response = clone(response);
     return ledger;
   }
+  function commit(input, decisionId, commitRecord) {
+    const ledger = createLedger(input);
+    const entry = ledger.entries.find(item => item.envelope.decisionId === text(decisionId, 'decision ID'));
+    if (!entry) throw new Error('unknown decision ID: ' + decisionId);
+    if (entry.status !== 'accepted') throw new Error('only accepted decisions can be committed: ' + decisionId);
+    object(commitRecord, 'decision commit record');
+    text(commitRecord.eventId, 'decision commit event ID');
+    revision(commitRecord.worldRevision, 'committed world revision');
+    revision(commitRecord.mindRevision, 'committed mind revision');
+    entry.status = 'committed';
+    entry.commit = clone(commitRecord);
+    return ledger;
+  }
+
   function expire(input, decisionId) {
     const ledger = createLedger(input);
     const entry = ledger.entries.find(item => item.envelope.decisionId === text(decisionId, 'decision ID'));
@@ -107,7 +123,7 @@
     return ledger.entries.filter(entry => entry.status === 'pending').map(entry => clone(entry));
   }
 
-  const API = { SCHEMA_VERSION, createLedger, validateLedger, validateEnvelope, issue, settle, expire, pending };
+  const API = { SCHEMA_VERSION, createLedger, validateLedger, validateEnvelope, issue, settle, commit, expire, pending };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.WorldSimulationDecisionLedger = API;
 })(typeof window !== 'undefined' ? window : this);

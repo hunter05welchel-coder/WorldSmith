@@ -16,6 +16,74 @@ Every established living entry in this file must receive an individual visual sp
 
 **Coverage:** maintain an auditable catalog register so every existing organism is accounted for. Track each entry as Not started, In development, Image pending, Needs canon review, or Complete. “Complete” requires a canon-grounded written entry, a matching image, a successful image-to-description audit, and cross-reference checks. New proposals remain Proposed until the owner approves the complete entry; visual approval alone does not establish canon.
 
+## Species Catalog Coverage Register
+
+This register tracks every organism currently named in the established creatures, flora, and fauna inventory. It is an audit ledger, not a claim that catalog images already exist. Existing `Picture` paths are references to check; their presence in text does not prove that an image file exists or matches canon.
+
+**Status definitions**
+- **Not started:** Entry has not yet passed the full catalog workflow.
+- **In development:** Written catalog entry is being checked or completed.
+- **Image pending:** Canon-grounded entry is ready, but an acceptable image is not.
+- **Needs canon review:** A proposed or revised entry awaits owner approval.
+- **Complete:** Entry, image, image-to-description audit, and cross-references have all passed.
+
+| Organism | Source status | Catalog status | Audit note |
+|---|---|---|---|
+| Ashdrakes | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Ashhounds | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Barrens Basilisks | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Blindfish | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Bloodbirch | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Cherry Drakes | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Choir-walkers | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Cliff Wyverns | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Coldcrows | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Dark Drakes | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Deepwyrms | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Dragons | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Ember Moss | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Gravecap | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Greybacks | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Husks | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Icewyrms | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Leviathans | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Lullweed | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Mirewyrms | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Pale Elk | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Pale Lichen | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Rimewhales | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Saltreed | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Seam Moths | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Sink Crawlers | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Sink Hydras | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Sootwings | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Stormdrakes | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Titans | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Vent Lizards | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Wailers | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Widow's Lace | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+
+### Related peoples and species
+
+These are documented in [[05 > Peoples and Species]] and [[22 > Biological Atlas]], rather than being duplicated as ordinary fauna entries. Their visual catalog treatment can follow the same presentation standard where useful.
+
+| People / species | Source status | Catalog status |
+|---|---|---|
+| Humans | Existing canon | Not started |
+| Hollowborn | Existing canon | Not started |
+| Deepfolk | Existing canon | Not started |
+| Tidekin | Existing canon | Not started |
+| Ashkin | Existing canon | Not started |
+| The Mycel | Existing canon | Not started |
+
+### Coverage rules
+
+- Do not mark an entry Complete until its actual image asset has been located or created, checked against the written canon, and reviewed for visual realism.
+- The owner-approved reference image controls page presentation only. It is not an image of every species and must not be repurposed as one.
+- The rejected generated Glassback image is excluded from the catalog and must not be reused.
+- Preserve existing image paths until each asset has been verified. Do not silently replace, rename, or claim to have audited files that have not been inspected.
+- Track newly discovered organisms in this register only after confirming that they are distinct entries in the canon source.
+
 ## Entry Template
 ### [Name] `[status]`
 - **Type:** — (what it is, and whether it can be domesticated or ridden)

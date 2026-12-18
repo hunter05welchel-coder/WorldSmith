@@ -127,7 +127,7 @@
     function dispatch(envelope, route) {
       if (options.enabled !== true) return Promise.reject(new Error('provider dispatch is disabled'));
       const key = text(envelope && envelope.idempotencyKey, 'decision idempotency key');
-      const signature = JSON.stringify({ decisionId: envelope.decisionId, route });
+      const signature = JSON.stringify({ envelope, route });
       if (signatures.has(key) && signatures.get(key) !== signature) return Promise.reject(new Error('idempotency key was reused with a different decision or route'));
       if (completed.has(key)) return Promise.resolve(clone(completed.get(key)));
       if (inFlight.has(key)) return inFlight.get(key);

@@ -1,0 +1,1125 @@
+# 28 — Evolution, Reproduction, and Life-History Atlas
+
+**Purpose:** Development, inheritance, genetics, reproduction, behaviour, lineage formation, and evolutionary change across Marrow's life. This file documents general mechanisms and evidence standards; it does not invent species-specific traits or replace established character and species records.
+
+**Authority and evidence:** Species identities and recorded species-specific facts remain in [[23 > Dragon Family Reference]] and the corresponding entries in [[09 > Creatures, Flora, and Fauna]]. This atlas supplies comparative methods and biological interpretation; it does not overwrite those records. Preserve the distinctions between Recorded, Derived, Estimate, and Unknown. Direct creation by higher powers and subsequent natural evolution are both real processes in Marrow. Neither invalidates the other. Magic and Ichor retain their established, distinct rules and costs.
+
+## Reproductive Cycles and Population Renewal Audit
+
+This section consolidates the life-history rules already recorded across the atlas. It is an audit of how populations renew, not permission to assign convenient breeding rates. A species can be abundant and still reproduce slowly; a short-lived species can remain common only when recruitment is high enough to replace losses. Neither condition should be inferred from appearance or population adjectives.
+
+### Dragon life-history ledger
+
+| Species | Established reproductive information | Working model already in the atlas | Population interpretation |
+|---|---|---|---|
+| Ashdrakes | Mate every few years during ash season. | 1–2 eggs; 5–7 month incubation; 15–20 year maturation; century-scale lifespan are estimates. | Low recruitment is consistent with a population of about 40, but breeding success and adult survival are unmeasured. |
+| Cliff Wyverns | Pair for life; eggs are taken by hunters; live in cliff rookeries. | 1–2 eggs in a breeding season. | Rookery capacity, egg removal, fledging success, and pair replacement determine renewal; none has a measured rate. |
+| Stormdrakes | Land to lay eggs on bare high peaks. | Clutch size and all later stages remain unknown. | A few hundred observed individuals and storm gatherings do not establish breeding population size or annual recruitment. |
+| Barrens Basilisks | No complete breeding cycle is recorded. | Egg-laying in warm cracks; clutch size unmeasured. | About 2,000 is a standing estimate, not evidence of rapid replacement after hunting. |
+| Cherry Drakes | Small clutches in hollow birches during blossom season are recorded in the atlas. | 20–50 g adult mass; clutch size, incubation, and fledging schedule remain unmeasured. | Tens of thousands may reflect small body size and many nesting sites, but annual survival and recruitment remain unknown. |
+| Sootwings | Small clutches in warm chimneys are recorded in the atlas. | Exact clutch size and breeding interval are unknown. | Thousands in Cinderhaven and hundreds in Greyhallow are local counts, not a global census or growth rate. |
+| Mirewyrms | No direct nesting observation is recorded. | Eggs in warm, sheltered banks; incubation and clutch size unknown. | About 300 adults or observed animals cannot be projected forward without juvenile survival and hard-winter mortality. |
+| Deepwyrms | Breeding grounds and eggs are unobserved. | Deep-water spawning is a hypothesis only. | A few dozen known individuals may reflect rarity, deep habitat, or detection limits; none can yet be separated. |
+| Icewyrms | No complete breeding cycle is recorded. | Eggs in sheltered ice-edge dens; clutch size and incubation unknown. | About 800 is not a harvest allowance. Calf/juvenile survival and access to cold-water prey are important unknowns. |
+| Dark Drakes | No direct nest or egg record is established in the source. | Small clutches in deep cave chambers are a working model. | A few hundred is an approximate count; cave connectivity and survey coverage affect confidence. |
+| Sink Hydras | Head number can increase through Ichor-associated budding after injury near Seams; Seamrot eventually kills them. | Ordinary egg-laying is a working model; clutch size unknown. | Head budding is not population reproduction. It increases heads on an individual and must not be counted as births or asexual multiplication. |
+
+The dragon family table and individual species records remain authoritative for anatomy, diet, and behavior. The ledger above does not convert any working model into a recorded observation.
+
+### Other animal life-history records
+
+- **Mammals:** Pale Elk, Rimewhales, Ashhounds, Greyhorns, Marsh Seals, Marsh Tusks, Greyfin Seals, and other mammalian forms require separate age, breeding, nursing, and juvenile-survival records. A mammalian body plan can support a provisional live-bearing and nursing model where explicitly labelled, but it does not establish litter size, breeding interval, maturity, or lifespan for a particular Marrow species.
+- **Fish and other aquatic vertebrates:** Blindfish, Drownfish, Rime Shoalfish, and the named marine fish categories need species-specific spawning season, egg or live-bearing mode, fecundity, juvenile habitat, and survival evidence. Shoaling does not prove synchronized spawning, and a fish's habitat does not establish whether it migrates to breed.
+- **Birds and flying animals:** Seam Kestrels, Highroost Bats, Drownland Mudglass Stilts, and other aerial organisms need nest or roost observations, clutch or litter size, incubation or gestation, fledging or weaning, and juvenile dispersal. A roosting colony is not automatically a breeding colony.
+- **Invertebrates:** Moths, midges, gnats, mites, shrimp, clams, squid, and other small organisms can have very different reproductive strategies despite similar size. Metamorphosis, egg masses, brooding, larval drift, and adult lifespan must be recorded per organism rather than copied across an entire group.
+- **Plants and fungi:** Seed, spore, vegetative spread, fruiting, and network expansion are distinct processes. A visible fruiting body does not establish the full extent or age of the underlying organism. Mycel growth and Gravecap appearance must not be treated as interchangeable reproductive events.
+
+### Population renewal and age structure
+
+Every future population estimate should distinguish at least four classes where the species' biology permits it:
+
+1. **New recruits:** eggs, embryos, larvae, hatchlings, or newborns, with the relevant stage named rather than grouped into a generic “young” category.
+2. **Immature individuals:** alive but not yet contributing to reproduction. Their survival and time to maturity determine how quickly a population can recover.
+3. **Breeding adults:** individuals capable of reproduction. The number of breeding adults may be much smaller than the total population.
+4. **Older or nonbreeding adults:** individuals that remain part of the population but may reproduce less often or not at all.
+
+For species with metamorphosis, complex migration, or multiple juvenile habitats, record each stage separately. For long-lived species such as Rimewhales, a stable adult count can conceal poor calf recruitment for many years. For short-lived insects, a large seasonal swarm can coexist with high mortality and a small overwintering population.
+
+### Reproductive timing and environmental constraints
+
+- **Temperature:** Ashdrake nests, warm-crack basilisk refuges, and proposed warm-bank Mirewyrm nests are distinct thermal settings. A warm nest is not evidence that embryos tolerate unlimited heat. Incubation temperature and safe range must be measured per species.
+- **Cold and seasonal access:** Pale whiteouts, Rimewater ice, and hard Drownland winters can affect adults, young, food access, and nest survival differently. Do not apply adult cold tolerance to eggs or juveniles without evidence.
+- **Habitat availability:** Cliff ledges, hollow birches, warm chimneys, high bare peaks, sheltered banks, and deep cave chambers are finite or specialized nesting sites. Their availability can limit breeding even when food is abundant.
+- **Food and parental investment:** Egg number alone does not determine recruitment. Egg size, incubation, feeding of young, guarding, and the ability of adults to forage while caring for offspring all affect survival.
+- **Human removal:** Egg collection, hunting of breeding adults, removal of nesting trees, disturbance of rookeries, and harvesting of long-lived marine animals can reduce future recruitment before a decline is visible in total counts.
+- **Magic and Ichor:** Magical effects may alter growth, injury, or physiology only where canon establishes them and their energy costs. Ichor-driven head budding in Sink Hydras is a distinct pathological process, not a normal reproductive strategy. Seamrot is a lethal exposure, not a breeding adaptation.
+
+### Minimum life-history record for each species
+
+Future species entries should capture the following fields, using **Unknown** rather than invented values when evidence is absent:
+
+- Reproductive mode: egg-laying, live-bearing, budding, spores, seeds, vegetative spread, or unknown.
+- Breeding trigger and season, including whether timing varies by region.
+- Mating system and social arrangement during breeding.
+- Nest, den, spawning ground, roost, fruiting site, or other reproductive habitat.
+- Number of eggs, young, seeds, or reproductive units per event, with range and sample size where known.
+- Incubation, gestation, germination, or development time.
+- Parental care, guarding, nursing, feeding, or dispersal behavior.
+- Stage-specific growth and age or size at maturity.
+- Juvenile survival and major causes of mortality.
+- Adult lifespan, breeding frequency, and reproductive senescence where observable.
+- Population estimate by life stage, survey area, season, method, and uncertainty.
+- Human harvest or habitat disturbance affecting reproductive success.
+
+### Recovery and harvest interpretation
+
+A population should not be called sustainable solely because the annual harvest is a small fraction of the standing count. The relevant comparison is between removals and the number of individuals that reach the population's reproductive stages, after natural mortality and environmental losses. This is especially important for long-lived dragons and whales, species with few eggs or slow maturation, and animals whose nesting sites are limited.
+
+Until those measurements exist, the atlas may describe observed abundance, known harvest, and plausible constraints, but it must not invent a maximum sustainable yield, replacement rate, or recovery time. The same standard applies to managed herds: births, deaths, slaughter, breeding-stock retention, forage availability, and losses to predators belong in one account.
+
+---
+
+## Developmental Biology, Life Stages, and Ageing Audit
+
+This audit standardizes how an organism changes from its earliest known stage through maturity and senescence. It supplements the reproductive-cycle records; it does not replace species-specific observations or turn a plausible developmental pattern into established canon.
+
+### Life-stage terminology
+
+Use stage names only where they fit the organism's known biology. A useful general sequence is:
+
+- **Embryonic or pre-emergent stage:** development before independent emergence, birth, hatching, germination, or equivalent release.
+- **Newborn, hatchling, or emerging stage:** newly independent or newly emerged organism, with dependence and mobility recorded separately.
+- **Juvenile:** immature organism not yet capable of ordinary adult reproduction.
+- **Subadult:** approaching adult form or reproductive maturity, where this distinction is observable and useful.
+- **Mature adult:** organism capable of reproduction; reproductive capability does not prove that it is currently breeding.
+- **Older adult:** mature organism showing age-related changes, if these can be distinguished from injury, disease, malnutrition, or seasonal condition.
+- **Senescent individual:** organism showing progressive age-related decline supported by evidence, not merely an unusually large or slow individual.
+
+Plants, fungi, colonial organisms, and organisms with metamorphosis or modular growth may require different stage descriptions. Do not force them into a mammalian age sequence.
+
+### Developmental transitions
+
+For each species, record what changes between stages: body proportions, mass, coverings, limbs, wings, teeth, sensory structures, diet, habitat, mobility, social behaviour, and vulnerability. Separate a true developmental transformation from seasonal colour change, injury, regrowth, moulting, or environmentally induced variation.
+
+Where a juvenile resembles a smaller adult, do not assume that its physiology is simply scaled down. Growth can change surface-area-to-volume relationships, heat loss, oxygen demand, locomotor ability, prey size, and exposure to predators. These are functional considerations to test, not permission to invent exact values.
+
+Metamorphosis should be recorded only when a distinct developmental transition is observed or established. A larval form, pupa, nymph, or other stage must not be assigned merely because a species is an insect, amphibian-like, or otherwise resembles an Earth group. Likewise, a dragon's unusual growth or Ichor-associated change must not be labelled ordinary metamorphosis without evidence.
+
+### Dependence and parental investment
+
+Record whether young are protected, fed, carried, guarded, taught, left in nests, or independent from emergence. These are separate traits. A nest does not prove parental care; repeated adult presence does not prove feeding; and the absence of observed care does not prove that care never occurs.
+
+Where dependence is known, record its duration and the resource cost to adults if measurable. Consider the consequences for breeding frequency, clutch or litter size, juvenile survival, and population recovery. Keep unknown parental behaviour explicitly unknown.
+
+### Juvenile ecology and survival
+
+Juveniles may use different food, microhabitats, shelter, and seasonal ranges from adults. Record these differences independently rather than assuming the adult range represents the entire species. A species may be common as adults while recruitment is poor, or may have abundant young but few surviving adults.
+
+Population records should distinguish eggs or seeds produced, young successfully emerged, juveniles surviving to later stages, individuals reaching maturity, and adults surviving to another breeding period. These quantities are not interchangeable. A large clutch is not evidence of population growth unless survival through later stages is known.
+
+For species exposed to harvest, predation, cold, drought, flooding, ashfall, or habitat disturbance, identify which life stage is most affected only when observations support that conclusion. Do not assume eggs are always the most vulnerable stage or adults always the safest.
+
+### Growth and body condition
+
+Growth records should identify the measured stage, sample size, age-estimation method, sex where reliably known, season, and body condition. Distinguish structural size from mass: an animal may gain fat, lose condition, swell with food, carry eggs, or become dehydrated without changing its skeletal or structural dimensions.
+
+Where age is unknown, record size class or developmental appearance rather than assigning an exact age. Growth curves require repeated observations or defensible age estimates across multiple individuals. A single specimen cannot establish the normal growth rate, adult size, or maximum lifespan.
+
+### Ageing, senescence, and lifespan
+
+Keep the following terms distinct:
+
+- **Observed age:** age supported by a known birth, hatch, germination, or emergence record.
+- **Estimated age:** age inferred by a stated method, with uncertainty.
+- **Observed lifespan:** time an individual is known to have survived from a known starting point.
+- **Maximum documented age:** oldest reliable individual record, not necessarily the species' biological maximum.
+- **Working lifespan estimate:** provisional range based on incomplete evidence.
+- **Senescence:** age-associated decline supported by repeated or comparative evidence.
+
+Do not infer immortality from an old individual, or a short lifespan from a small sample. Predation, disease, accident, starvation, harvest, and environmental catastrophe can end life before intrinsic ageing becomes visible. Conversely, survival in captivity does not automatically represent wild lifespan.
+
+Where ageing signs are known, distinguish them from damage and chronic stress. Tooth wear, shell growth marks, bone changes, tissue decline, reduced fertility, or slower movement may be useful only for species where the relationship has been validated.
+
+### Plant, fungal, and modular development
+
+For plants and fungi, distinguish the visible individual from the full organism where the boundary is uncertain. A fruiting body is not necessarily the whole fungus; a shoot or trunk may not represent the full extent of a clonal plant; and visible growth does not establish the age of an underground network.
+
+Record germination or emergence, juvenile growth, mature reproductive structures, dormancy, seasonal dieback, branching, colony expansion, and death separately where observed. Do not assign annual rings, seed production, spores, runners, or clonal reproduction without species-specific evidence.
+
+### Special developmental mechanisms
+
+Unusual mechanisms must remain species-specific. The Sink Hydra's Ichor-associated head formation after certain injuries is not a general developmental rule for dragons or other organisms. Ashdrake floatstone acquisition during youth is a recorded life-history feature; it does not establish that all dragons acquire floatstone or develop the same way. Any magical developmental effect must identify its trigger, energy source, limits, and observed consequences where known.
+
+### Required developmental record
+
+Each species entry should include, where evidence permits:
+
+1. Known developmental stages and the basis for identifying them.
+2. Size or morphology at each documented stage.
+3. Diet, habitat, and movement by stage.
+4. Dependence, parental care, or independence.
+5. Age or size at reproductive maturity, with uncertainty.
+6. Major developmental transitions, moults, metamorphoses, or growth events.
+7. Stage-specific mortality pressures and recruitment evidence.
+8. Ageing signs, documented lifespan, and estimated lifespan.
+9. Any unusual magical or Ichor-associated developmental process and its limits.
+10. Explicit unknowns where the record does not support a conclusion.
+
+The atlas must preserve a distinction between a species' observed life history and the model used to explain it. When later evidence changes the model, retain the original observations and update only the interpretation that the evidence actually changes.
+
+---
+
+## Reproduction, Genetics, Inheritance, Variation, and Speciation Audit
+
+This audit governs how reproduction, inherited traits, population variation, lineage identity, and the formation of new species are documented and represented. It preserves established origins and species facts while preventing unsupported genetic mechanisms from being added to individual entries.
+
+### Reproductive biology
+
+Record the actual reproductive mode of each species only where established. Relevant categories may include egg-laying, live-bearing, spore production, seed production, budding, fragmentation, clonal growth, or other forms, but these must not be assigned by analogy alone.
+
+For each documented reproductive process, distinguish:
+
+- Mating or other reproductive interaction.
+- Fertilisation or the equivalent initiating process, where known.
+- Embryonic, seed, spore, or juvenile development.
+- Gestation, incubation, germination, or emergence.
+- Number of offspring, eggs, seeds, spores, or propagules produced.
+- Parental investment and protection.
+- Survival to independence and reproductive maturity.
+- Frequency, seasonality, and environmental requirements.
+- Reproductive lifespan and changes with age.
+
+A clutch size is not the same as the number of surviving offspring. A breeding event is not proof of annual reproduction. An observed pair is not proof of exclusive pairing, and the absence of observed mating does not establish asexual reproduction.
+
+Where reproductive anatomy or process is unknown, retain that unknown. Do not invent sexes, mating rituals, gestation periods, reproductive organs, or compatibility rules to make a species entry appear complete.
+
+### Heredity and inherited traits
+
+A trait should be described as inherited only when there is evidence that it passes from parent to offspring or when the lineage's canon explicitly establishes inheritance. Separate inherited characteristics from learned behaviour, temporary condition, injury, environmental influence, acquired symbiosis, and magical alteration.
+
+Record inheritance at the level supported by evidence. A trait may be:
+- Consistently present in the documented lineage.
+- Variable among individuals.
+- Associated with a particular family or breeding line.
+- Influenced by developmental conditions or environment.
+- Known to change following a specific magical process.
+- Of uncertain inheritance.
+
+Do not invent gene names, chromosomes, dominant or recessive alleles, sex-linked traits, mutation rates, or molecular pathways. Those details require actual canon or future biological evidence. Mendelian patterns may be used as a comparative model only when the observed inheritance supports them.
+
+A parent and offspring sharing a feature is not sufficient by itself to prove genetic inheritance. Repeated family records, controlled breeding observations, or other reliable evidence are needed to separate heredity from shared environment and coincidence.
+
+### Individual and population variation
+
+Species are populations of individuals, not collections of perfectly identical copies. Record variation in size, coloration, body proportions, temperament, fertility, resistance, sensory performance, and other traits only where observed or supported.
+
+Distinguish:
+- **Individual variation:** differences among members of one population.
+- **Age-related variation:** changes caused by development or ageing.
+- **Sex-associated variation:** differences correlated with sex, where sex is known.
+- **Seasonal or condition-related variation:** changes caused by environment, nutrition, health, or reproductive state.
+- **Geographic variation:** differences among populations in separate locations.
+- **Inherited population variation:** differences shown to pass between generations.
+- **Unresolved variation:** differences whose cause is not established.
+
+A rare appearance does not automatically represent a new subspecies or species. A difference caused by injury, malnutrition, disease, age, or seasonal change must not be recorded as a heritable lineage trait.
+
+### Mutation, adaptation, and natural selection
+
+Mutation and other sources of heritable variation may contribute to evolution, but their occurrence and consequences must not be invented as specific facts for a species. Adaptation is a population-level outcome across generations, not an intentional response by an individual organism.
+
+Natural selection requires heritable variation associated with differences in survival or reproduction. A trait becoming common does not, by itself, establish why it became common. Drift, migration, population bottlenecks, founder effects, selection, and other processes must be distinguished where the evidence permits.
+
+Do not describe an organism as evolving a trait because it needed it, wanted it, or encountered a challenge. Individuals may acclimatise, learn, heal, or change condition during life; those changes are not automatically inherited adaptations.
+
+### Population structure, migration, and gene flow
+
+Record population boundaries, migration, breeding contact, and geographic separation independently. Two groups occupying different habitats are not necessarily separate species. Conversely, similar appearance does not prove that two populations freely interbreed.
+
+Where evidence exists, document:
+- Population range and geographic distribution.
+- Seasonal movement and dispersal.
+- Breeding contact between neighbouring populations.
+- Interbreeding and viable offspring.
+- Barriers to reproduction or gene flow.
+- Population bottlenecks, founder events, or isolation.
+- Changes in inherited traits across generations.
+
+Do not assume that a physical barrier completely prevents gene flow, or that two populations exchange genes simply because their ranges touch. The ability to interbreed, the frequency of interbreeding, and the long-term genetic consequences are separate questions.
+
+### Species identity and speciation
+
+Species boundaries should be based on the best available combination of lineage history, reproductive compatibility, inherited differences, anatomy, ecology, and any established magical origin. No single visual difference or habitat preference automatically creates a new species.
+
+Speciation is a lineage-level process. Where ordinary biological divergence is proposed, document the population separation, inherited changes, reproductive consequences, and timescale that support the interpretation. Do not compress generations of divergence into an instantaneous change without a canon mechanism.
+
+**Ancient-created organisms and settlement-derived lineages:** an animal created by an Ancient and gifted to a kingdom begins at the place where it is created or placed, according to the established creation rule. If it is later sold, given away, escapes, or otherwise moves and establishes itself breeding in the wild, the resulting wild lineage may become a distinct species wherever it settles, as established by Marrow's creation canon. Record the original created stock, each settlement event, the descendants, and the resulting lineage separately. Do not rewrite the original stock's entry to erase its origin or merge every later wild lineage into one universal population. The precise biological or magical mechanism and timescale of each divergence must remain tied to evidence; do not invent a mechanism merely to fill that explanatory space.
+
+This exceptional lineage rule does not grant ordinary organisms the ability to create new species by choosing a habitat. It also does not override the separate canon that Ancients can create new things of every kind.
+
+### Hybridisation and reproductive compatibility
+
+Do not invent hybrids because two species are related in appearance, share a habitat, or are both described with familiar animal terms. A hybrid entry requires evidence of parentage and the offspring's viability, fertility, and stable characteristics.
+
+Where hybridisation is established, record the exact parent lineages, circumstances, observed offspring, fertility, and whether the event is repeatable. Distinguish a one-off developmental anomaly from a viable hybrid lineage. Do not assume hybrids are sterile, fertile, stronger, weaker, or magically unusual without evidence.
+
+Magical creation, transformation, or intervention may produce organisms that do not follow ordinary reproductive compatibility. Such cases must be documented as specific canon mechanisms, not treated as proof that all species can interbreed.
+
+### Clonal organisms, plants, and fungi
+
+For plants and fungi, distinguish genetic individual, visible structure, colony, and reproductive propagule where these boundaries are known. A spreading colony may consist of one genetic individual, multiple individuals, or a mixture. Do not infer clonality from physical connection alone.
+
+Record seed, spore, fragment, runner, budding, or other propagation only when established. Distinguish sexual reproduction from asexual propagation where the organism's biology supports that distinction. Do not assume that spores are equivalent to seeds or that every fungus reproduces through visible fruiting bodies.
+
+For organisms capable of fragmentation or regrowth, distinguish propagation from regeneration after injury. A fragment becoming a new individual is a reproductive process; replacement of damaged tissue within the same individual is repair or regeneration.
+
+### Magical inheritance and lineage alteration
+
+Magical traits require the same evidentiary discipline as physical traits. Record whether a magical capability is:
+- Inherent to the created being.
+- Acquired through a documented exposure or event.
+- Granted by another being.
+- Passed through a known lineage.
+- Dependent on a continuing bond, resource, or external source.
+- Temporary, revocable, or permanently incorporated.
+- Unknown in origin or inheritance.
+
+A magical gift is not automatically inherited by offspring. A parent's ability does not prove that its descendants possess the same ability. A change after Ichor exposure does not prove that the change is genetic, and a multigenerational pattern must not be confused with direct inheritance unless the mechanism is established.
+
+Leviathan gifts to mortals retain their established constraints: they consume capacity, may be revoked, and multiple gifts require the Leviathan's existing permission. These rules do not imply hereditary transmission. Do not create Leviathan reproduction or transfer of capacity between Leviathans; both remain prohibited by established canon.
+
+### Required lineage and reproduction record
+
+Each species entry should include, where evidence permits:
+
+1. Reproductive mode and the evidence supporting it.
+2. Mating, fertilisation, gestation, incubation, germination, or equivalent processes.
+3. Offspring or propagule numbers, survival, and reproductive frequency.
+4. Parental care, juvenile dependence, and age at maturity.
+5. Inherited traits and the evidence for their inheritance.
+6. Individual, age-related, seasonal, and geographic variation.
+7. Population structure, migration, isolation, and breeding contact.
+8. Confirmed hybrids or reproductive barriers.
+9. Known lineage origins, including Ancient creation or later settlement-derived populations.
+10. Documented evolutionary or magical changes across generations.
+11. Explicit unknowns concerning genetics, compatibility, inheritance, and speciation.
+
+The atlas must distinguish an individual's acquired change from an inherited trait, a local population from a separate species, and an observed lineage from a proposed evolutionary explanation. Preserve original species entries and lineage histories. New species entries must be added as distinct records with traceable origins rather than silently replacing or overwriting their source lineage.
+
+---
+
+## Population Genetics, Genetic Diversity, Inbreeding, Adaptation, and Evolutionary Pressures Audit
+
+This section extends the existing inheritance, variation, reproduction, and speciation standards. It does not replace established species facts or imply that every organism has been genetically studied. The governing distinction is that individual variation, population-level genetic structure, and evolutionary change are separate phenomena.
+
+### Evidence and certainty
+
+Every genetic claim must be classified as directly recorded, strongly supported, derived from established biology, a working hypothesis, unrecorded, or unknown by nature. Do not invent chromosome counts, gene names, allele frequencies, genome sizes, mutation rates, or inheritance mechanisms to make an entry look complete. Comparative Earth genetics may guide questions but is not proof that Marrow organisms share particular molecular details.
+
+A phenotype is an observed characteristic, not an explanation of its cause. Differences may be genetic, developmental, environmental, behavioural, magical, or mixed. Do not call a trait hereditary without evidence of transmission across generations.
+
+### Individual variation and population diversity
+
+Record variation among individuals, differences between populations, recognised regional forms, and life-stage or seasonal changes separately. A visible difference between two individuals does not establish a subspecies or genetic divergence. Age, diet, season, disease, lighting, and local conditions may produce differences without a heritable population split.
+
+A small sample cannot describe the full diversity of a species. Where known, record sample size, location, season, life stage, and sampling bias. A rare colour or unusual body form observed once must not become a population-wide trait.
+
+### Inheritance and heritability
+
+For each documented inherited trait, record the trait, method of observation, evidence of transmission, known parent-offspring patterns, environmental influences, life-stage or sex differences, and confidence. Family resemblance alone does not establish a simple dominant/recessive mechanism. Polygenic inheritance, gene interactions, maternal effects, developmental conditions, and environmental influences are possible models, not facts to assign without evidence.
+
+Do not infer parentage from resemblance alone. Breeding observed without following offspring to maturity does not establish successful multigenerational transmission.
+
+### Population size, effective size, and genetic drift
+
+Census population size is not effective population size. A large population may have few successful breeders, uneven sex ratios, or highly unequal reproductive contribution. Distinguish total individuals, mature individuals, known breeders, breeding groups, and effective population size. Estimate the latter only when reproductive structure and data support a defensible model.
+
+Genetic drift is random change in inherited variation across generations and may be influential in small or isolated populations. Do not describe every population change as natural selection. Drift, migration, mutation, selection, and demographic chance may operate together.
+
+### Inbreeding and genetic health
+
+Inbreeding increases the chance that some harmful recessive variants are expressed, but does not guarantee defects in every offspring. Possible outcomes include reduced fertility, lower embryo survival, developmental abnormalities, reduced disease resistance, and lower reproductive success. These are possible effects, not symptoms to assign automatically.
+
+Record evidence of related mating, isolation history, fertility and survival outcomes, alternative explanations, and confidence. Do not label a population genetically defective or doomed because it is small. Do not assume a large population has high effective diversity. Do not introduce unrelated breeding stock as an assumed natural recovery mechanism; gene flow requires actual movement and successful reproduction.
+
+### Gene flow, isolation, and connectivity
+
+Gene flow requires successful reproduction that transfers heritable material between populations. Physical movement, shared territory, seasonal contact, courtship, mating, viable offspring, and demonstrated genetic exchange are distinct evidence stages. Crossing a geographic barrier does not prove gene flow.
+
+Use established migration and range records. Do not create undocumented routes or genetic connections to make isolated populations appear connected. Geographic barriers, breeding seasons, behaviour, and habitat specialisation may reduce exchange without necessarily making it impossible.
+
+### Mutation and inherited novelty
+
+Mutation can introduce heritable variation, but its rate and effects must not be fabricated. Mutations are not purposeful responses to need. A population does not produce the exact trait it requires because conditions change. A new trait may be neutral, harmful, or beneficial depending on context, and may impose trade-offs.
+
+For a proposed novel inherited trait, record its first known occurrence, evidence of inheritance, whether its cause is genetic, developmental, environmental, or magical, its effects under observed conditions, and whether it spreads or remains rare. Do not assign precise mutation rates or dates without evidence.
+
+### Natural selection and evolutionary pressures
+
+Natural selection is differential reproductive success associated with heritable variation. Survival alone is insufficient: an individual may survive without reproducing, while another may reproduce successfully despite a shorter lifespan.
+
+Potential pressures include predation, disease, competition, food availability, climate, habitat structure, parasites, mating access, and disturbance. Identify the evidence for each pressure or label it a hypothesis. Avoid teleology: species do not evolve because they want, need, or decide to improve. Evolution has no guaranteed direction or endpoint.
+
+Traits can involve trade-offs. Greater size may demand more food; stronger armour may reduce mobility; conspicuous displays may improve mating access while increasing detection risk. These are possible patterns, not traits to assign without species-specific support.
+
+### Acclimation, behaviour, and adaptation
+
+Keep three processes distinct:
+- **Acclimation:** a reversible physiological adjustment within an individual's lifetime.
+- **Behavioural flexibility:** an individual changes actions in response to conditions.
+- **Evolutionary adaptation:** inherited variation changes in frequency across generations through differential reproductive success.
+
+Seasonal colour change, shelter-seeking, or altered activity does not by itself establish genetic adaptation. Population change across generations may reflect selection, drift, migration, or a combination. Not every useful trait is necessarily an adaptation; it may be neutral, ancestral, constrained, or useful only under past conditions.
+
+### Bottlenecks, founder effects, and speciation
+
+A bottleneck is a sharp population reduction that may remove variation by chance. A founder effect occurs when a new population is established by a limited subset of a source population. Record the event, timing, source, founders where known, and subsequent trajectory. Do not infer a bottleneck solely from present rarity.
+
+A new colony does not automatically become a new species. Isolation, inherited divergence, reproductive compatibility, and sufficient generations must be evaluated. Do not invent a deep pre-creation lineage for an organism created by an Ancient. After creation, its descendants may disperse, reproduce, vary, and evolve through ordinary biological processes unless a specific canon mechanism establishes otherwise.
+
+### Hybridisation and reproductive compatibility
+
+Hybridisation requires evidence of cross-population or cross-species reproduction, not similar appearance, shared habitat, or related names. Record parent taxa, confidence of identification, observed mating and viable offspring, survival to maturity, fertility, backcrossing, and whether the event was natural, managed, deliberate, or magical.
+
+Do not assume hybrids are always sterile, fertile, vigorous, or unstable. Outcomes must be observed. Magical changes to compatibility or inheritance require a distinct canon mechanism and explicit energy accounting; magic is not a generic explanation for unexplained offspring.
+
+### Generation time and evolutionary history
+
+Evolutionary timelines depend on generation length, inheritance, population structure, and selection or drift. Do not infer evolutionary rate from lifespan alone. Use Marrow's 26-hour day and 388-day year when recording ages and generational histories. Do not silently substitute Earth's calendar. Where generation length is unknown, avoid precise evolutionary timelines.
+
+### Ancient-created organisms and Ichor
+
+Preserve the distinction between an Ancient's original act of creation or alteration, inherited traits present at creation, later biological variation, and subsequent population-level evolution. Creation does not automatically prevent ordinary inheritance, mutation, drift, adaptation, or speciation.
+
+Ichor-associated changes and Seamrot remain governed by their established canon. Do not automatically classify Ichor-induced changes as ordinary mutation or assume they are inherited through the same mechanisms as genetic traits. Do not infer that proximity to a Seam makes an organism an Ichor consumer, detector, or metaboliser.
+
+### Conservation genetics and population management
+
+Genetic diversity can contribute to long-term resilience but is not the sole determinant of survival. Habitat, food, disease, demography, disturbance, and connectivity also matter. Do not declare a population secure solely because it appears diverse, or doomed solely because it appears isolated.
+
+Captive breeding, translocation, deliberate introduction, and managed gene flow are interventions. Record purpose, source individuals, destination, known risks, and outcomes. Do not present managed populations as untouched wild populations.
+
+### Required population-genetics record
+
+For each species or population, record only supported information:
+1. Observed individual variation and sample coverage.
+2. Heritable traits and evidence of inheritance.
+3. Population structure and geographic isolation.
+4. Reproductive participation and demographic structure.
+5. Genetic diversity, only where measured or defensibly inferred.
+6. Evidence of inbreeding or relatedness.
+7. Gene flow and successful reproductive connectivity.
+8. Bottlenecks, founder events, or population expansions.
+9. Novel inherited traits and their evidence.
+10. Selection pressures and documented trade-offs.
+11. Acclimation and behavioural flexibility, distinguished from evolution.
+12. Hybridisation and reproductive compatibility.
+13. Ancient creation or alteration history, where applicable.
+14. Ichor-related changes, kept distinct from ordinary genetics.
+15. Evidence source, sampling limits, confidence, and date.
+
+### Atlas-wide safeguards
+
+Do not alter established species descriptions, measurements, origins, or relationships while adding genetic context. Do not turn one unusual individual into a population trait, a population difference into a new taxon, survival into reproductive success, movement into gene flow, or usefulness into proof of adaptation. Do not treat rarity as proof of inbreeding or imminent extinction. Do not treat Ancient creation, Ichor effects, or magic as ordinary genetic mechanisms. Preserve unknown and unrecorded facts as such.
+
+The atlas should describe what is known, derive only what follows, and leave the rest open for future observation.
+
+---
+
+---
+
+## Reproductive Ecology, Mating Systems, Courtship, and Parental Investment Audit
+
+This section extends the existing reproductive biology and population-genetics standards without replacing established species facts. It addresses mate finding, mating systems, breeding sites, reproductive competition, parental investment, and offspring recruitment. A strategy must be grounded in observed behaviour and outcomes, not inferred from appearance or familiar Earth-animal analogies.
+
+### Mating systems and social relationships
+
+Use precise terms only where evidence supports them: monogamy (distinguishing seasonal, repeated, and lifelong bonds), polygyny, polyandry, polygynandry, display-site or lek mating, and asexual reproductive mechanisms. Do not infer parthenogenesis or cloning from the absence of observed males. A species may vary between populations, seasons, or ecological conditions.
+
+Keep mating, pair bonding, social association, shared territory, cooperative care, and genetic parentage distinct. Two individuals travelling together are not necessarily a breeding pair. A social pair does not prove exclusive mating. Shared care does not prove parentage.
+
+### Mate finding and reproductive signals
+
+Signals may be visual, acoustic, chemical, tactile, movement-based, or otherwise specialised. Record the signal, its producer, receiver, context, range if measured, and observed response. Do not invent pheromones, mating calls, bioluminescence, or supernatural attraction because they seem plausible. A sound heard in breeding season is not automatically a courtship call; a scent trail may serve navigation or territorial marking instead.
+
+Do not assume a signal communicates species identity, sex, reproductive condition, readiness, or individual identity without evidence. Avoid assuming that signals are detectable by humans or by every other species.
+
+### Mate choice and reproductive competition
+
+Sexual selection involves differential mating access or reproductive success associated with heritable traits or behaviour. It is not synonymous with beauty, strength, dominance, or aggression. Possible influences include display, health, territory quality, resources, compatibility, familiarity, or courtship behaviour. Record observed preferences and outcomes rather than deciding which traits must be attractive.
+
+Distinguish preference from availability: mating with the only available partner does not establish preference. Competition may involve display, endurance, resource defence, alliances, ritualised contests, or avoidance. Do not insert physical combat or assume the largest or strongest individual always wins.
+
+### Breeding timing and environmental cues
+
+Breeding may be seasonal, continuous, opportunistic, or irregular. Candidate cues include temperature, rainfall, food availability, water levels, day length, migration, and prey abundance, but none should be assigned without evidence. Use Marrow's 26-hour day and 388-day year.
+
+Record reproductive condition, courtship, mating or fertilisation, egg laying or birth, incubation or gestation, hatching or birth, dependency, dispersal, and the interval before another breeding attempt separately. One observed breeding event does not establish a precise annual cycle or prove that all populations share the same timing.
+
+### Breeding territories and sites
+
+Distinguish defended breeding territories from home ranges, feeding areas, migration stops, communal roosts, and temporary aggregations. Record the defended resource, territory size if measured, duration, holders, boundary evidence, and response to intruders.
+
+Breeding sites may be associated with microclimate, substrate, concealment, ventilation, water, or food access. Record conditions actually observed. Do not attribute deliberate site selection to a particular advantage without behavioural or repeated site evidence. Territorial defence may cost energy, feeding time, and expose individuals to injury; quantify these costs only when measured.
+
+### Pair bonds and group breeding
+
+Record pair-bond duration, seasonal persistence, partner fidelity, and whether partners remain associated outside breeding. Group breeding, colonies, communal nests, leks, and cooperative family units must be described without assuming that all group members reproduce or that helpers are sterile or related.
+
+Distinguish mating individuals, egg-layers or birth-givers, genetic parents where known, incubators, feeders, guards, carriers, teachers, helpers, and individuals merely sharing a site. Do not assign care roles to a sex based on familiar mammalian or avian patterns.
+
+### Parental investment and offspring care
+
+Parental investment includes energy, time, protection, feeding, incubation, gestation, transport, teaching, and other contributions that improve offspring survival while imposing a cost. Record care by life stage and caregiver: nest or egg guarding, incubation, brooding, provisioning, carrying, sheltering, defence, social learning, or extended association.
+
+No observed care is not proof that care never occurs; young may be concealed or care may occur in inaccessible habitats. Conversely, do not assume every parent recognises or tends offspring. Where care is shared, identify the individuals and tasks actually observed.
+
+### Reproductive output and recruitment
+
+Eggs laid, embryos conceived, live births, hatchlings, weaned young, juveniles reaching maturity, and individuals that later reproduce are different measures. Reproductive output is not population growth. A large clutch does not establish high recruitment; a small litter does not establish poor reproductive success.
+
+Record survival denominators and observation periods. Potential mortality causes include predation, starvation, disease, exposure, flooding, nest failure, competition, developmental failure, and parental loss. Assign causes only when evidence supports them.
+
+Separate fertilisation or conception success, embryonic survival, hatching or birth success, early juvenile survival, survival to independence, maturity, and successful reproduction by the next generation.
+
+### Reproductive costs and condition
+
+Courtship, gamete or egg production, gestation, lactation, incubation, migration, nest defence, and parental care may impose energetic or survival costs. Record observed costs and recovery periods. Do not assume reproduction shortens lifespan, causes permanent damage, or requires a fixed recovery interval without evidence.
+
+Condition-dependent reproduction may occur when food, body reserves, health, or environmental conditions constrain breeding, but this remains a hypothesis until documented. A lack of sightings does not prove reproductive suppression.
+
+### Dispersal and reproductive connectivity
+
+Record natal dispersal separately from seasonal migration and foraging movement. Site fidelity may apply to nesting sites, territories, roosts, or spawning grounds; one return does not establish fidelity. Successful dispersal connects populations genetically only when individuals survive and reproduce. Movement alone is not gene flow.
+
+### Reproductive failure and population consequences
+
+One failed season does not establish population collapse. Assess repeated breeding outcomes alongside age structure, sex ratio where known, adult and juvenile survival, breeding participation, habitat, disease, food availability, and dispersal. Possible constraints include mate shortage, nesting habitat loss, migration disruption, skewed sex ratios, and low juvenile survival. Record causal chains and confidence; do not assume a population compensates by producing more offspring.
+
+### Ancient-created organisms and special cases
+
+An organism created by an Ancient begins where it is placed. Its later mating behaviour and population expansion follow its established biology and explicit canon rules. Do not assume creation either guarantees or prevents reproduction. Distinguish the original created individual from descendants and later evolutionary history.
+
+Leviathans do not reproduce. This established rule overrides generic biological assumptions. Named creatures with person-like minds must not automatically be assigned human reproductive behaviour, social expectations, or family structures. Their species biology and individual character canon both matter.
+
+### Required reproductive ecology record
+
+For each species or population, record supported information only:
+1. Mating system and variation by population or season.
+2. Mate-finding signals and demonstrated functions.
+3. Mate choice and competition evidence.
+4. Breeding timing and environmental cues.
+5. Breeding territory and site requirements.
+6. Courtship and contest behaviour.
+7. Pair bonds and group-breeding structure.
+8. Parental roles and care by life stage.
+9. Eggs, births, clutches, litters, and reproductive intervals.
+10. Offspring survival at each documented stage.
+11. Reproductive costs and recovery.
+12. Juvenile dispersal and site fidelity.
+13. Population-level reproductive success or failure.
+14. Evidence type, sample size, uncertainty, and observation period.
+
+### Atlas-wide safeguards
+
+Do not change established reproductive measurements, life stages, relationships, or species descriptions. Do not infer mating systems from appearance, pair bonds from proximity, parentage from care, mate preference from one mating, or reproductive success from eggs or births alone. Do not assume sex roles, parental care, aggression, or hybridisation from Earth analogies. Preserve unknown and unrecorded behaviour. Reproductive ecology must emerge from observed organisms and their environments, not a universal template.
+
+
+---
+
+---
+
+## Behaviour, Social Structure, Intelligence, Learning, and Culture Audit
+
+This section extends the existing sensory, communication, cognition, and behaviour material without replacing established species descriptions or named-character canon. Its governing distinction is that observable behaviour, inferred mental ability, and claims about subjective experience are not interchangeable. A behaviour can be recorded without knowing why it occurs; a successful task does not by itself prove human-like reasoning; and a repeated group behaviour is not automatically a cultural tradition.
+
+### Behavioural evidence and interpretation
+
+Separate direct observation from interpretation. Record the action, context, conditions, observation method, repetition, and confidence. Classify claims as observed, repeated pattern, derived, working hypothesis, unrecorded, or unknown by nature.
+
+Do not assign motives such as spite, loyalty, curiosity, grief, affection, deception, or revenge from a single action. Describe the observable act first. Interpretations require repeated, contextual evidence and must remain distinguishable from the act itself.
+
+### Instinct, development, and flexible behaviour
+
+Instinctive behaviour is not necessarily simple or unchangeable. Learned behaviour is not necessarily conscious or deliberate. Behaviour may combine inherited tendencies, development, immediate conditions, and experience.
+
+Distinguish innate or strongly developmentally canalised behaviour, individual learning, social learning, behavioural flexibility, habit, and conditioning where evidence supports those categories. Do not label a behaviour instinctive merely because it is common, or learned merely because it is complex. Record developmental stage and experience where known.
+
+### Intelligence and cognitive claims
+
+Intelligence is not a single ladder on which all species can be ranked. Different organisms may specialise in navigation, memory, social coordination, manipulation, sensory discrimination, problem solving, communication, or other domains. Describe demonstrated abilities by task and context rather than assigning unsupported global intelligence scores.
+
+Keep sensory discrimination, learning and retention, spatial memory, individual recognition, causal reasoning, planning, flexible problem solving, tool use, social inference, communication complexity, self-recognition, and metacognition separate. A successful task may result from instinct, trial and error, conditioning, social learning, or specialised sensory and motor abilities. Test alternatives before claiming abstract reasoning or insight.
+
+### Memory, recognition, and time
+
+Memory may concern places, routes, individuals, threats, food sources, events, or learned procedures. Do not infer autobiographical memory or a human-like sense of time from route fidelity or repeated recognition. Record retention interval, cue, task, and whether behaviour was spontaneous or trained. Distinguish recognition from recall where possible. Do not invent memory spans or forgetting rates without evidence.
+
+### Communication and information transfer
+
+Record signal production, detection, range, environmental limits, receiver response, and context. Signals may be acoustic, visual, chemical, tactile, electrical, movement-based, or otherwise specialised. Distinguish evolved communication signals from incidental cues such as tracks, odour, heat, or disturbed vegetation that another organism may exploit.
+
+Do not assume communication is language. Language-like structure requires evidence for learned or conventional signals, meaningful combinations, flexible use, and receiver comprehension. Repeated calls or complex displays alone are insufficient. Do not assume signals are detectable by humans or every other species.
+
+### Social structure and group organisation
+
+Describe social organisation from repeated interaction. Potential forms include solitary activity, temporary aggregations, stable pairs, family groups, colonies, herds, flocks, schools, cooperative groups, dominance relationships, and fluid fission-fusion associations. Distinguish co-location, coordinated activity, persistent partners, kin groups, reproductive groups, cooperative groups, and temporary resource aggregations.
+
+Do not infer friendship, kinship, hierarchy, or cooperation from proximity alone. A group may assemble around food or shelter without lasting social bonds.
+
+### Cooperation, competition, and conflict
+
+Record coordinated behaviour and outcomes before assigning a mechanism such as reciprocity, kin cooperation, mutualism, or incidental benefit. Competition may concern food, mates, shelter, territory, light, nesting sites, or other resources. It may involve avoidance, displacement, display, interference, or physical conflict. Do not assume all competition is violent or that one aggressive encounter defines a species' temperament.
+
+### Dominance, leadership, and group decisions
+
+Dominance describes a repeated relationship affecting access or interaction; it is not synonymous with leadership, intelligence, or moral authority. Leadership requires evidence that an individual's behaviour influences group movement or decisions. A group following an individual once may simply respond to the same food cue, threat, or route. Distinguish initiators, followers, coordinators, and individuals that merely move first.
+
+Group decisions may arise through consensus, threshold responses, following, competition, or shared environmental cues. Do not assume a central leader.
+
+### Social learning and cultural transmission
+
+Social learning occurs when an individual acquires behaviour through observing or interacting with another. Cultural transmission requires a behaviour or information pattern to spread socially and persist beyond what independent rediscovery or shared environmental pressure would explain.
+
+Evidence should identify a recognisable behavioural variant, acquisition through social exposure, persistence or spread, and evidence against purely genetic or environmental explanations. Do not call every local behavioural difference a culture. Different populations may behave differently because their habitats differ. Independent rediscovery is not necessarily social transmission.
+
+Where traditions are supported, record their content, distribution, stability, variation, and transmission route. Do not infer symbolic meaning, ritual, religion, art, or language from repetition alone.
+
+### Play, exploration, and innovation
+
+Play may be repetitive, flexible, and apparently non-functional in the immediate moment, but its function must not be assumed. Exploration may gather information or locate resources. Innovation requires evidence that a new behaviour or technique emerged and was adopted or repeated. Describe actions before assigning curiosity, amusement, boredom, or creativity.
+
+### Emotion, attachment, and welfare
+
+Emotional states are difficult to infer from outward behaviour. Record behavioural indicators and physiological context separately from interpretation. Where evidence supports persistent attachment, distress, fear responses, play, or affiliative behaviour, describe the pattern and limits. Avoid both anthropomorphic certainty and the opposite mistake of dismissing demonstrated social or emotional capacities because they are nonhuman.
+
+For captive, injured, transported, or constrained organisms, distinguish natural behaviour from responses to confinement, pain, stress, deprivation, or unfamiliar conditions. Artificial-condition behaviour is not automatically the natural baseline.
+
+### Tool use and environmental modification
+
+Tool use requires evidence that an organism manipulates an external object to achieve a task. Record the object, action, task, context, and whether the behaviour repeats or is socially learned. Not every object interaction is tool use.
+
+Environmental modification may include nest construction, burrowing, damming, vegetation cutting, sediment movement, or other changes. Distinguish incidental physical effects from repeated habitat-modifying behaviour. Record ecological consequences without assuming deliberate ecosystem engineering.
+
+### Individual personality and named creatures
+
+Stable individual behavioural differences require repeated observations across contexts and time. Record distinguishing behaviours without converting one individual's traits into species-wide characteristics. Named creatures with person-like minds retain their established individual canon. Do not overwrite their decisions, memories, loyalties, or relationships with generic species tendencies, and do not generalise one named individual's behaviour to its entire species.
+
+Ancients and Leviathans are not ordinary animal cognition cases. Their established awareness, abilities, bonds, and individual variation remain governed by their own canon. Do not reduce them to instinctive beasts or assign unestablished omniscience. Leviathans' telepathic bond and absolute obedience to their own Ancient remain specific rules, not templates for other organisms.
+
+### Nonhuman intelligence boundaries
+
+A species may be intelligent without being human-like. Do not assume intelligence entails speech, technology, moral reasoning, self-awareness, long-term planning, or human institutions. Absence of human-style tools or speech does not prove absence of complex cognition.
+
+For organisms interacting with peoples, distinguish demonstrated comprehension, trained responses, learned associations, and independent flexible understanding. Obedience is not proof of understanding; mimicry is not proof of comprehension.
+
+### Magic and Ichor
+
+If magic affects behaviour or cognition, record its mechanism, energy cost, limits, duration, and evidence. Do not use magic as a vague explanation for unusual intelligence, obedience, instinct, telepathy, or social organisation.
+
+Ichor exposure and Seamrot remain distinct from ordinary learning, genetics, disease, and behaviour. Do not infer mind alteration, memory changes, or enhanced perception from proximity to Ichor unless established for that organism and exposure.
+
+### Required behaviour and cognition record
+
+For each species or individual, record supported information only:
+1. Repeated activity patterns and behavioural context.
+2. Innate, developmental, and learned components where distinguished.
+3. Demonstrated learning tasks and retention evidence.
+4. Sensory and cognitive abilities by domain.
+5. Memory and recognition evidence.
+6. Communication signals and receiver responses.
+7. Social organisation and relationship stability.
+8. Cooperation, competition, conflict, and resource context.
+9. Dominance, leadership, and group decision processes.
+10. Social learning and evidence for cultural transmission.
+11. Play, exploration, innovation, and tool use.
+12. Environmental modification and ecological effects.
+13. Individual variation and named-character canon.
+14. Effects of captivity, injury, stress, magic, or Ichor where documented.
+15. Evidence type, observation duration, sample size, and uncertainty.
+
+### Atlas-wide safeguards
+
+Do not infer motives from isolated actions, intelligence from body size, language from calls, culture from local variation, leadership from moving first, cooperation from proximity, or parentage from social care. Do not project human emotional meanings without evidence or dismiss demonstrated nonhuman cognition because it differs from ours. Preserve named-character canon and the special rules for Ancients and Leviathans. Record actions first, interpretations second, and uncertainty explicitly.
+
+---
+
+## Reproductive Compatibility, Hybridisation, and Lineage Formation Audit
+
+**Purpose:** Establish how organisms reproduce, how reproductive compatibility is determined, how hybrid lineages may form, and how new species arise in a world where higher powers can create life directly and evolution also occurs. Creation and evolution remain distinct, compatible realities. This audit supplies biological standards; it does not declare any existing Marrow species compatible, fertile, hybridisable, or related unless that is already established.
+
+### 1. Reproduction is not one universal system
+
+Record the reproductive process of each organism from evidence rather than assuming familiar animal patterns. Possible modes include:
+- Sexual reproduction involving gametes.
+- Asexual reproduction by fission, budding, fragmentation, or other mechanisms.
+- Spore formation and dispersal.
+- Seed or propagule production.
+- Alternation between reproductive forms or life stages.
+- Colony growth or modular propagation.
+- Parthenogenesis or other development without fertilisation.
+- Reproduction through specialised biological or magical processes, where explicitly established.
+- No known reproduction, including genuinely sterile individuals or lineages.
+
+These are categories for investigation, not a declaration that every mode exists in Marrow. Similar-looking reproductive structures do not prove the same mechanism. A structure called an egg, spore, seed, or bud must be defined by its actual developmental role.
+
+Distinguish reproduction of an individual from propagation of a colony, regeneration of a damaged body, and replacement of an Ancient's body under its established reforming rules. Regeneration is not automatically reproduction. An Ancient reforming is not ordinary reproduction and must not be used as a model for mortal species.
+
+### 2. Reproductive anatomy and life history
+
+For every known reproductive system, document:
+- Reproductive tissues and structures.
+- Gamete or propagule production.
+- Fertilisation or initiation of development.
+- Embryonic, larval, juvenile, or equivalent stages.
+- Gestation, incubation, brooding, or development time.
+- Parental investment and provisioning.
+- Maturity, reproductive lifespan, and senescence.
+- Seasonal or environmental triggers.
+- Frequency and success of reproduction.
+- Known causes of reproductive failure.
+
+Do not infer fertility from anatomy alone. A mature-looking individual may be infertile, reproductively inactive, or in a non-breeding life stage. Do not infer sex, mating system, or parental role from size, colour, behaviour, or social position without evidence.
+
+Where a species has unknown reproductive biology, retain that uncertainty. Do not fill it with a familiar mammalian, reptilian, avian, fungal, or plant model merely to complete an entry.
+
+### 3. Gametes, fertilisation, and compatibility barriers
+
+Where sexual reproduction occurs, compatibility may depend on multiple biological layers:
+- Recognition between gametes.
+- Gamete size, structure, motility, and viability.
+- Timing and location of release.
+- Chemical or molecular recognition.
+- Chromosome number and organisation, where relevant.
+- Genetic and developmental compatibility.
+- Embryonic viability.
+- Maternal or parental physiological compatibility.
+- Behavioural, ecological, and temporal barriers.
+
+Compatibility at one stage does not guarantee success at later stages. Gametes may fuse but fail to produce a viable embryo. An embryo may develop but fail to reach maturity. A mature hybrid may be sterile or unable to find a compatible mate.
+
+Record the exact stage reached and the observed outcome. Do not reduce all reproductive failure to genetic incompatibility when timing, behaviour, anatomy, environment, or physiology may be responsible.
+
+### 4. Species boundaries and reproductive isolation
+
+Species boundaries can be maintained by one or several barriers:
+- Geographic separation.
+- Habitat or ecological specialisation.
+- Different breeding seasons or timing.
+- Behavioural or signal differences.
+- Mechanical or anatomical incompatibility.
+- Gametic recognition barriers.
+- Genetic or chromosomal incompatibility.
+- Hybrid inviability or sterility.
+- Differences in development or parental physiology.
+
+No single species concept is universally sufficient for every organism. Asexual, microbial, modular, created, and unusually reproducing lineages may not fit a simple interbreeding definition.
+
+Do not infer that two organisms are the same species because they look alike, occupy the same habitat, or can produce one viable offspring. Do not infer separate species solely from visible variation. Use reproductive evidence alongside ancestry, morphology, ecology, genetics, and lineage history.
+
+### 5. Hybridisation: stages and outcomes
+
+Hybridisation is reproduction between individuals from distinct populations or lineages. Whether it occurs, and what it produces, must be established rather than assumed.
+
+Record hybridisation outcomes at each stage:
+1. Courtship or reproductive interaction occurs.
+2. Gametes are transferred or meet.
+3. Fertilisation or developmental initiation succeeds.
+4. Embryonic development proceeds.
+5. Offspring survive to birth, hatching, or emergence.
+6. Offspring survive to reproductive maturity.
+7. Offspring are fertile or sterile.
+8. Offspring can reproduce with either parent lineage or with other hybrids.
+9. A persistent hybrid population becomes established, if it does.
+
+Use precise descriptions:
+- **Attempted mating:** Behaviour occurred, but fertilisation was not established.
+- **Gametic compatibility:** Gametes successfully interacted or fused.
+- **Hybrid embryo:** Development began from a cross between the lineages.
+- **Viable hybrid:** Offspring survived to the defined life stage.
+- **Fertile hybrid:** The hybrid produced viable offspring.
+- **Backcross:** A hybrid reproduced with an individual from one parental lineage.
+- **Hybrid population:** Multiple hybrids reproduce within a persistent population.
+- **Hybrid lineage:** A heritable lineage persists across generations with a distinguishable history.
+
+A single hybrid does not automatically establish a new species. A fertile hybrid does not automatically establish a stable hybrid population. A stable hybrid population does not automatically become reproductively isolated from both parental lineages.
+
+### 6. Hybrid fitness and trade-offs
+
+Hybrid fitness is context-dependent. Assess:
+- Survival at each developmental stage.
+- Growth and age at maturity.
+- Fertility and reproductive success.
+- Disease and parasite susceptibility.
+- Locomotor and sensory performance.
+- Environmental tolerance.
+- Ability to acquire food and habitat.
+- Social acceptance or exclusion where relevant.
+- Performance relative to both parental populations.
+
+Hybrids may show reduced fitness, similar fitness, or increased fitness in particular environments. Do not assume hybrid weakness or superiority as a rule.
+
+Hybrid traits may combine parental features, show intermediate values, express one parental trait more strongly, or produce novel outcomes. Developmental interactions can create traits not obvious from either parent. Record actual inheritance and phenotype rather than assuming a simple blend.
+
+### 7. Genetic and chromosomal considerations
+
+Where genetic systems are known, assess:
+- Ploidy and chromosome number.
+- Chromosome structure and pairing.
+- Gene sequence and regulatory differences.
+- Recombination and inheritance patterns.
+- Gene expression and developmental compatibility.
+- Mitochondrial or other cytoplasmic inheritance, where present.
+- Sex determination and reproductive system differences.
+- Hybrid fertility and segregation patterns.
+
+Chromosome differences can reduce fertility but do not automatically make hybridisation impossible. Similar chromosome counts do not guarantee compatibility. Genetic similarity alone does not prove that two lineages can produce viable offspring.
+
+Do not assume all Marrow life uses DNA, chromosomes, meiosis, or the same inheritance system. Apply these analyses only where the organism's biology supports them. For unfamiliar systems, record the observed reproductive outcomes without forcing them into a familiar genetic model.
+
+### 8. Lineage formation through evolution
+
+New species can arise through evolutionary processes when populations diverge and become distinct lineages. Potential mechanisms include:
+- Geographic isolation and independent evolution.
+- Ecological specialisation and divergent selection.
+- Behavioural or temporal isolation.
+- Genetic incompatibility accumulating over generations.
+- Polyploidy or other genome changes where relevant.
+- Hybridisation followed by stable lineage formation.
+- Symbiotic or other biological transitions, if demonstrated.
+- Changes in reproductive systems or developmental pathways.
+
+Speciation is a population and lineage process, not simply an individual acquiring a new trait. A new species claim requires evidence of persistent divergence and a defensible boundary from related populations. The exact criteria may differ among sexual, asexual, microbial, and modular organisms.
+
+Do not invent a gradual ancestral chain where evidence establishes a direct creation event. Do not deny subsequent evolutionary divergence because the founding organism was created. Record the lineage's origin separately from the processes that later shaped it.
+
+### 9. Direct creation of new organisms and lineages
+
+Higher powers can create life directly. This may establish:
+- A unique individual with no reproducing population.
+- Multiple individuals of a new organism.
+- A new species placed into an existing ecosystem.
+- A new lineage with a designed reproductive system.
+- An organism that resembles an existing species without sharing its ancestry.
+- An organism capable of reproducing and evolving after creation.
+
+A direct creation event is not a hybridisation event or ordinary speciation unless the canon specifically establishes those processes as part of the creation. Do not retrofit an evolutionary ancestor to explain a deliberately created organism.
+
+Creation does not automatically establish:
+- Fertility.
+- Compatibility with existing species.
+- Viable hybrid offspring.
+- Genetic similarity to an organism it resembles.
+- Ecological success.
+- Self-sustaining population status.
+- Immunity to disease or environmental limits.
+
+Those properties must be established by the organism's entry, explicit creator-established facts, or later observation.
+
+### 10. Created organisms entering existing populations
+
+When a created organism is placed in a kingdom or other location, record its introduction as a historical event and preserve its original placement. Its later fate follows the established rules of the world.
+
+It may remain under care, be transferred, sold, given away, escape, disperse, reproduce, or fail to establish. If descendants reproduce in the wild, record:
+- The original created individual or founding group.
+- The date and location of placement, if known.
+- Transfers and escape or release history.
+- First confirmed wild reproduction.
+- First self-sustaining population.
+- Subsequent range expansion.
+- Genetic or phenotypic variation in descendants.
+- Interactions with native organisms.
+- Any divergence that eventually produces a distinct lineage.
+
+Do not describe descendants as direct creations unless a later creation event is documented. Do not treat every population descended from a created founder as biologically static. Evolution may act on that population over generations.
+
+### 11. Deliberate modification and selective breeding
+
+Higher powers or mortal societies may deliberately alter organisms, but such actions must be distinguished from ordinary evolutionary change.
+
+Use separate records for:
+- Direct creation.
+- Deliberate modification of an existing individual.
+- Selective breeding across generations.
+- Hybridisation.
+- Natural selection.
+- Genetic drift and other population-level change.
+- Environmental effects that do not alter inherited traits.
+
+Selective breeding changes population traits through differential reproduction, but does not prove that the breeder understands the underlying biology. Deliberate modification may alter one individual without establishing a heritable lineage.
+
+Do not infer a creator's intention from an organism's anatomy. Record intention only where established by reliable canon or testimony. The actual biological outcome may differ from the intended result.
+
+### 12. Asexual reproduction, cloning, and genetic continuity
+
+Asexual reproduction can generate descendants without the usual fusion of gametes, but offspring need not be perfectly identical in every respect.
+
+Record the actual mechanism and sources of variation:
+- Mutation.
+- Developmental variation.
+- Environmental effects.
+- Genetic exchange or recombination where established.
+- Epigenetic or other inherited states.
+- Somatic variation within modular or colonial organisms.
+
+Do not call a naturally produced asexual offspring a clone unless the relevant genetic identity is established. Do not assume that fragmentation or budding creates a new individual in every organism; the biological unit may be a colony or connected modular body.
+
+A created duplicate is not automatically a biological clone. The method and resulting hereditary relationship must be established.
+
+### 13. Reproductive barriers, rare crosses, and exceptional cases
+
+Rare successful crosses do not erase species boundaries. A relationship may be possible only under unusual conditions, through specialised assistance, or in a narrow subset of individuals.
+
+Record whether success depends on:
+- Unusual timing or environmental conditions.
+- Artificial or magical intervention.
+- A specific individual or genotype.
+- Specialised care during development.
+- A rare compatible population.
+- A temporary physiological state.
+- A creator's direct action.
+
+Do not generalise an exceptional event to the entire species. Do not assume that a higher power can make any two organisms biologically compatible unless that capability and event are established. Even where creation or intervention is possible, document what actually occurred rather than treating possibility as fact.
+
+### 14. Hybrid zones and gene flow
+
+Where related populations meet and interbreed, record the geographic and temporal extent of the contact zone. Assess:
+- Frequency of hybridisation.
+- Direction and amount of gene flow.
+- Fitness of hybrids in different habitats.
+- Selection against or in favour of particular traits.
+- Backcrossing into parental populations.
+- Persistence of distinct parental lineages.
+- Environmental changes affecting the zone.
+
+A hybrid zone may remain stable, expand, contract, or disappear. Gene flow can blur lineage boundaries without eliminating all distinctiveness. Do not assume that any gene flow means two populations are one species.
+
+For a created lineage, a hybrid zone with an existing species requires direct evidence of reproductive compatibility. Appearance or shared habitat is not sufficient.
+
+### 15. Reproductive ecology and demographic consequences
+
+Compatibility does not guarantee that two lineages will meet or reproduce in nature. Ecological conditions affect opportunity:
+- Range overlap.
+- Breeding season.
+- Population density.
+- Courtship and mate choice.
+- Nesting or spawning site availability.
+- Relative abundance.
+- Behavioural recognition.
+- Predation and disturbance.
+- Access to reproductive resources.
+
+A cross may be biologically possible but never occur in the wild. Conversely, repeated contact may occur without successful reproduction. Record observed contact separately from mating and offspring outcomes.
+
+Do not add a hybrid to a food web or species catalogue until its existence and relevant life history are established. If an approved creation project deliberately introduces a new hybrid organism, give it a full species entry and atlas coverage, and record its origin accurately.
+
+### 16. Species concepts for unusual and created life
+
+Some Marrow organisms may not fit a standard biological species concept. Use the concept best suited to the organism and state its limitations.
+
+Possible approaches include:
+- Reproductive compatibility for interbreeding populations.
+- Evolutionary lineage continuity through time.
+- Ecological role and niche distinction.
+- Morphological and developmental discontinuity.
+- Genetic or molecular clustering where hereditary systems permit.
+- Asexual lineage boundaries based on descent and stable variation.
+- Created identity where a higher power directly establishes a distinct organism or lineage.
+
+No single criterion should be applied mechanically to all life. A created species may be a valid distinct lineage from its origin even before reproductive isolation is testable. Asexual microbes may be distinct evolutionary lineages without mating barriers. A morphologically distinctive individual may still belong to a broader variable species.
+
+### 17. Evidence and documentation protocol
+
+For every claimed reproductive relationship or lineage transition, record:
+1. Parent or founding organism identities.
+2. Origin status of each lineage.
+3. Location, date, and environmental conditions.
+4. Observed reproductive behaviour.
+5. Evidence of gamete transfer or developmental initiation.
+6. Fertilisation and developmental success.
+7. Offspring survival and maturity.
+8. Fertility and subsequent generations.
+9. Genetic, anatomical, or other inheritance evidence.
+10. Ecological context and population frequency.
+11. Alternative explanations and limits.
+12. Evidence state and provenance.
+
+Use evidence states consistently: confirmed, strongly supported, derived, working hypothesis, unrecorded, or unknown. Preserve failed crosses and unsuccessful development as evidence. Do not record a hybrid species merely because a cross was attempted.
+
+### 18. Species catalogue and atlas integration
+
+When a new lineage is established, its documentation should include:
+- Origin and founding history.
+- Parent lineages, if applicable.
+- Reproductive system and compatibility evidence.
+- Developmental stages and life history.
+- Inherited traits and variation.
+- Hybrid fertility and backcrossing, if relevant.
+- Ecological niche and interactions.
+- Population distribution and establishment status.
+- Distinction from similar species.
+- Known unknowns and evidence provenance.
+
+Any newly authorised supporting organism must receive the same full catalogue treatment as existing organisms, a corresponding atlas entry, and inclusion in the species coverage register. Do not create an abbreviated entry merely because the organism is small, microscopic, or ecologically supporting another species.
+
+### 19. Atlas-wide safeguards
+
+Do not assume universal reproductive compatibility, infer hybridisation from resemblance, or call a single hybrid a new species. Do not equate regeneration with reproduction, creation with selective breeding, or direct creation with ordinary speciation. Do not assume created organisms are sterile, fertile, immutable, or evolutionarily exempt.
+
+Record the original origin event accurately. Then record reproduction, inheritance, population establishment, and evolutionary change as they occur. A lineage may begin through direct creation and later have a long natural evolutionary history. A lineage may also arise through ordinary evolution without any known creation event. Both histories belong in Marrow's canon.
+
+Preserve all established reproductive facts and unknowns. Do not invent compatibility or ancestry to make a catalogue feel complete.
+
+**Governing principle:** A lineage's origin, its ability to reproduce, its compatibility with other life, and its later evolutionary history are four separate questions. Answer each from its own evidence.
+
+---
+
+## Embryology, Birth, Hatching, and Early-Life Survival Audit
+
+**Purpose:** Document development from the earliest stage of a new organism through emergence and the transition to independent or mature life. This audit focuses on developmental mechanisms and early-life survival, not on assuming that all organisms share animal embryology.
+
+### 1. Define the starting point correctly
+
+The beginning of development depends on the organism's reproductive system. It may be fertilisation, activation of an unfertilised egg, spore germination, seed germination, budding, fission, fragmentation, or another documented process. Record the actual initiating event.
+
+Do not use embryo, fetus, larva, seedling, sporeling, hatchling, or juvenile interchangeably. Each term describes a particular developmental state and should be used only where appropriate. A newly divided microbial cell, a germinating fungal spore, and an animal embryo are not equivalent stages simply because each begins a new period of growth.
+
+### 2. Developmental sequence and stage definitions
+
+For each organism, document the observable stages in order:
+- Reproductive cell, propagule, or founding body.
+- Activation, fertilisation, or initiation of development.
+- Early cell divisions or equivalent growth.
+- Tissue, organ, or structural differentiation.
+- Formation of specialised systems.
+- Late embryonic or pre-emergence development.
+- Birth, hatching, germination, release, or separation.
+- Neonatal, seedling, larval, or other early free-living stage.
+- Juvenile growth and transition to maturity.
+
+Not every organism will use all stages. Some have direct development, some undergo metamorphosis, some alternate between forms, and others grow by repeated division or modular expansion. Preserve the organism's actual sequence rather than forcing it into a standard template.
+
+### 3. Developmental architecture
+
+Where relevant, record:
+- Cleavage or early division patterns.
+- Germ layers or equivalent tissue origins.
+- Body-axis establishment and symmetry.
+- Segmentation and repeated structures.
+- Organ formation and functional maturation.
+- Skeletal, shell, cuticle, or other support-system formation.
+- Nervous, sensory, circulatory, respiratory, and digestive development.
+- Growth zones, meristems, or modular construction.
+- Developmental timing and variation among individuals.
+
+Comparative developmental similarities can suggest shared mechanisms, but they do not independently prove common ancestry. In Marrow, similar structures may arise through shared descent, convergent adaptation, or direct creation. Record the evidence that distinguishes these explanations where possible.
+
+### 4. Maternal, parental, and environmental provisioning
+
+Development may depend on stored resources or ongoing provisioning. Record the source and route of nourishment:
+- Yolk or other stored reserves.
+- Placental or equivalent exchange structures.
+- Brooding, feeding, or regurgitation by parents.
+- Nest or burrow resources.
+- Seed reserves and surrounding soil conditions.
+- Fungal or microbial partnerships.
+- External nutrient uptake.
+- Specialised magical support, only where established.
+
+Do not assume that an egg is self-sufficient, that a parent feeds offspring, or that a developing organism receives nutrients through a familiar organ. Identify the actual exchange mechanism and its limits.
+
+### 5. Developmental environment
+
+Record the conditions required at each stage, including temperature, moisture, oxygen or other respiratory requirements, pressure, salinity, pH, light, substrate, nutrient availability, and exposure to toxins or Ichor. Conditions may differ sharply between the protected developmental stage and the later free-living organism.
+
+A species adapted to cold adulthood may still require a warmer incubation environment. A deep-water adult may have a surface-dispersed larva, or may not. Adult habitat alone cannot establish juvenile habitat.
+
+Where developmental conditions are unknown, preserve the unknown. Do not manufacture an incubation temperature or habitat from adult tolerance estimates.
+
+### 6. Birth, hatching, emergence, and release
+
+Document the physical process by which a developing organism becomes exposed to its surroundings:
+- Live birth or release from a parent.
+- Hatching from an egg or protective capsule.
+- Emergence from a nest, burrow, or brood chamber.
+- Germination or emergence from a seed or spore.
+- Separation from a parent or colony.
+- Fragment release or dispersal.
+- Other documented mechanisms.
+
+Record the structure or behaviour used, energetic cost, vulnerability during emergence, and any assistance required. Do not infer live birth from a soft-bodied juvenile or egg-laying from the presence of an external shell-like structure.
+
+### 7. Metamorphosis and developmental transitions
+
+Where an organism changes form, distinguish gradual growth from metamorphosis and from environmentally induced variation. Record:
+- Which structures are retained, transformed, or lost.
+- Changes in diet and habitat.
+- Changes in locomotion and sensory systems.
+- Changes in respiratory or circulatory function.
+- Hormonal, chemical, or other regulatory mechanisms where known.
+- Timing, duration, and environmental triggers.
+- Mortality and failure rates during transition.
+
+Metamorphosis may involve profound reorganisation, but it is not a second birth or a new species. A juvenile and adult with radically different appearances may remain life stages of one organism.
+
+### 8. Early-life vulnerability and survival
+
+Assess stage-specific risks rather than assigning one survival rate to an entire species:
+- Predation and parasitism.
+- Desiccation, drowning, or respiratory failure.
+- Temperature and pressure extremes.
+- Food scarcity and competition.
+- Disease and developmental defects.
+- Nest or habitat disturbance.
+- Dispersal failure.
+- Parental abandonment or provisioning failure.
+- Exposure to Ichor or other hazardous substances.
+
+Early-life mortality may be high, but do not assume it is high for every organism. Species with protected development, large propagules, parental care, or unusual defensive systems may have different survival profiles. Record measured rates separately from working estimates.
+
+### 9. Parental care and developmental learning
+
+Where care occurs, document who provides it, for how long, and what offspring receive. Care may include protection, feeding, transport, cleaning, teaching, environmental preparation, or social integration. It may be provided by one parent, multiple adults, a colony, or another species.
+
+Distinguish inherited behaviour, innate developmental responses, individual learning, and social transmission. Do not assume that a young organism understands, recognises, or bonds with a caregiver merely because it follows or responds to it.
+
+For intelligent species, record developmental cognition and social learning only where evidence supports it. Do not reduce person-like young beings to instinctive animal behaviour.
+
+### 10. Developmental defects and variation
+
+Record congenital or developmental variation without treating every unusual individual as a separate species. Potential causes include genetic variation, developmental noise, nutrition, infection, injury, environmental stress, and deliberate modification. Do not assign a cause without evidence.
+
+Distinguish:
+- Temporary developmental delay.
+- Permanent anatomical variation.
+- Functional impairment.
+- Viable polymorphism.
+- Pathological defect.
+- Heritable developmental trait.
+- Deliberately created difference.
+
+A rare defect should not be turned into a standard species trait. Conversely, a consistent inherited trait should not be dismissed as a defect simply because it is unusual.
+
+### 11. Direct creation and early development
+
+A higher power may create an organism at an early developmental stage, as a mature individual, or through another established act. Record the actual starting condition and any known developmental history. Do not invent an unseen embryonic phase for an organism created as an adult.
+
+Direct creation can establish novel developmental architecture. If that organism later reproduces, its offspring follow the reproductive and developmental biology actually established for the lineage. Creation does not imply that descendants require repeated supernatural intervention.
+
+Where a creator's act directly establishes a developmental state, distinguish that event from ordinary embryonic growth. Do not claim that a created organism bypasses every biological constraint unless the canon specifically establishes that property.
+
+### 12. Ichor and magical developmental effects
+
+Ichor exposure may have biological consequences under established Seamrot and Hollowborn canon. Do not assume that all exposure causes the same response, that every embryo is affected, or that exposure is inherited. Record dose, duration, developmental stage, and observed outcome where known.
+
+A magical influence on development must have an established mechanism and energy accounting. It cannot silently provide unlimited nutrients, heat, or work. If an effect changes an organism's form, distinguish temporary transformation, developmental alteration, injury, and heritable change.
+
+### 13. Evidence and catalogue requirements
+
+For each species, record known developmental stages, emergence method, juvenile habitat, provisioning, parental care, growth milestones, and stage-specific survival evidence. Label unobserved stages and unknown mechanisms honestly.
+
+Measurements should include sample size, age or stage, environmental conditions, method, and uncertainty. Preserve individual variation. Do not extrapolate a single captive observation to an entire wild population without justification.
+
+Newly added organisms require complete catalogue and atlas entries. Their early-life biology may remain unknown until observed; a complete entry does not require fabricated certainty.
+
+**Governing principle:** Development is a sequence of distinct biological states. Describe what is observed, distinguish it from inference, and never assume an organism's earliest life resembles its adult form.

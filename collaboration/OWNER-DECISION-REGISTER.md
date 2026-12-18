@@ -75,3 +75,19 @@ The new chat must read this register and current repository state before asking 
 The 13 decisions above are confirmed. This does **not** mean the full historical canon interview and all earlier mandatory question batches have been completely reconciled. Continue auditing historical decision sources before introducing any additional numbered interview batch. Do not invent questions 14 onward merely to keep numbering moving.
 
 The register itself is not readiness evidence. It does not authorize provider dispatch, world activation, or world-clock start.
+
+## Canon interview cross-reference: do not confuse with AI integration IDs
+
+The existing canon log in `world/15_changelog-and-open-questions.md` is a separate interview and numbering system. Its answered Q1–Q25 are not new AI-integration questions. Its currently listed open canon items include:
+
+- **Q26:** Map/world-view representation and exact placements of the seven unplaced Leviathans.
+- **Q27:** Reconcile the relationship between Leviathan-granted magic and the existing canon rule that only the Ancients grant gifts. Preserve the already approved Cosmology Q39–Q40 decisions; do not reopen or overwrite them.
+- **Q28:** Complete power-by-power energy/entropy accounting for the Measure of Magic.
+- **Q29:** Physical quantities supporting Marrow's established 140,000 km diameter and slightly stronger-than-Earth gravity, including mass/density implications.
+- **Q30:** Complete Seams lifecycle and interaction with geology and living systems.
+- **Q31:** Physical mechanism and map/navigation implications of Reach and the endless seas.
+- **Q32:** Biological measurements still requiring in-world research.
+
+These are genuine open canon/research topics, but they are **not** a numbered continuation of AI-01–AI-13 and are not automatically mandatory blockers for the current provider-gateway engineering work. Before presenting any of them as owner questions, inspect their source entries and prior conversation decisions. Some may be answerable through research or implementation without another interview.
+
+Other previously established canon guardrails in the same log include the one-way Quiet (no returning souls), human lineages remaining one species, and biological atlases supplementing rather than replacing established species canon. These must be preserved without re-asking.

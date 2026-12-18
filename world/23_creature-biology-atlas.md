@@ -123,7 +123,9 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 | Entry | Recorded population / range | Estimated size and mass | Estimated lifespan and reproduction | Biological role |
 |---|---|---|---|---|
 | Ashhounds | A few thousand; packs of 6–12 on Ashward slopes | Wolf-sized; roughly 30–45 kg (working estimate) | Roughly 8–14 years (working estimate); litter size and breeding interval unrecorded | Heat- and sulfur-tolerant scavenger/predator; follows herds and carrion |
-| Blindfish | Common in every underground river beneath the Spine | Forearm-length; roughly 25–35 cm is a working estimate; mass unmeasured | Lifespan and reproduction unrecorded | Cave food-web consumer and prey; Deepfolk staple |\n| Cave Shrimp | Recorded in the underground river food web; range and abundance unmeasured | Unmeasured; no reliable specimen record | Lifespan and reproduction unrecorded | Small aquatic prey of Blindfish and Dark Drakes |\n| Greyhorns | Domesticated by Hollowborn; wild range and population unrecorded | Unmeasured; compact herd mammal | Lifespan and reproduction unrecorded | Native livestock and prey for several large predators |
+| Blindfish | Common in every underground river beneath the Spine | Forearm-length; roughly 25–35 cm is a working estimate; mass unmeasured | Lifespan and reproduction unrecorded | Cave food-web consumer and prey; Deepfolk staple |
+| Cave Shrimp | Recorded in the underground river food web; range and abundance unmeasured | Unmeasured; no reliable specimen record | Lifespan and reproduction unrecorded | Small aquatic prey of Blindfish and Dark Drakes |
+| Greyhorns | Domesticated by Hollowborn; wild range and population unrecorded | Unmeasured; compact herd mammal | Lifespan and reproduction unrecorded | Native livestock and prey for several large predators |
 | Coldcrows | Flocks of hundreds near mass death | Large crow; about 1–2 kg | 10–20 years; 3–5 eggs in a clutch is the working model | Carrion removal and indicator of warm uncooled bodies |
 | Greybacks | About 600,000 across the Heartlands | Heavy ox; roughly 600–1,000 kg | 15–25 years; usually one calf after a long gestation | Domesticated draft animal for plowing and carts |
 | Pale Elk | About 200,000 across the Pale | Large elk; roughly 350–650 kg | 15–25 years; usually one calf per year | Grazing herd animal, transport, meat, milk, antler |
@@ -200,7 +202,7 @@ Wailers are fish predators with a lure that mimics a drowning person's arm and a
 
 | Entry | Recorded habitat and abundance | Estimated size / lifespan | Growth and reproduction model | Ecological and practical role |
 |---|---|---|---|---|
-| Bloodbirch | Common in Greyroot; rare elsewhere | Up to about 15–20 m; 100–250 years is a working estimate | Seed-bearing catkins; likely wind-pollinated; roots associated with Mycel threads | Sap helps clot wounds; wood takes Temper well and burns fast |
+| Bloodbirch | Common in Greyroot; rare elsewhere | Some reach five-house height; roughly 15–20 m is a working estimate | Lifespan and reproduction unrecorded; roots associated with Mycel threads | Sap helps clot wounds; wood takes Temper well and burns fast |
 | Ember Moss | Common across Ashward volcanic rock | Mats about 2–3 cm thick; lifespan of a mat varies | Spore and fragment spread; grows on warm wet rock near vents | Slow-burning fuel and ground cover |
 | Gravecap | Common wherever Mycel reaches dead bodies | Cap about 2–10 cm across | Fruiting body of the Mycel; releases spores; exact spore role in founding new networks unknown | Poisonous; visible sign of Mycel activity |
 | Lullweed | Common along the Vell and streams | About 40–60 cm tall; life span not measured | Seasonal flowering; seed spread by water is the working model | Root brewed for sleep; excessive dose can prevent waking |

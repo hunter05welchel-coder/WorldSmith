@@ -438,6 +438,109 @@ For Ashdrakes and other large flying creatures, injury assessment must account f
 
 A species' ability to survive harsh conditions does not imply resistance to pathogens, parasites, wounds, starvation, or every other hazard. Adaptation to one pressure is not universal invulnerability.
 
+### Species-specific disease susceptibility, clinical signs, and recovery records
+
+These entries connect confirmed conditions to their recorded hosts without inventing a pathogen, transmission route, immune mechanism, or cure. A condition being canon means the condition exists in Marrow; it does not mean every individual is affected or that an outbreak is underway. Where a cause remains unresolved, clinical observation must remain separate from causal diagnosis.
+
+#### Greyhorns — Hoof Rot
+
+- **Confirmed condition:** Hoof Rot affects Greyhorns, particularly in the recorded context of persistently wet, fouled ground.
+- **Primary clinical concern:** Damage to hoof and lower-foot tissue can cause odour, lameness, reduced grazing, and declining herd condition. Reduced mobility can then worsen access to forage and water.
+- **Susceptibility limits:** No evidence establishes that all Greyhorns are equally susceptible, that wild herds are affected at the same rate as kept or travelling animals, or that other hoofed organisms share the condition.
+- **Cause and spread:** A microbial infection and repeated moisture or mechanical damage remain possible contributors. The responsible organism, contagiousness, environmental persistence, and entry route are unknown.
+- **Care and recovery:** Moving affected animals away from persistently wet fouled ground is a sensible exposure-reduction measure, not a proven cure. Hoof cleaning, trimming, medicines, and recovery times have not been established as effective treatments in Marrow. Record whether sound weight-bearing and normal grazing return; apparent improvement does not prove the damaged hoof has fully recovered.
+
+#### Ashhounds — Mange
+
+- **Confirmed condition:** Mange affects Ashhounds and is expressed as persistent skin irritation and coat damage or loss.
+- **Primary clinical concern:** Scratching, patchy coat loss, thickened skin, and reduced condition in severe cases. Damaged skin may create additional injury, but secondary infection is not yet established for this condition.
+- **Susceptibility limits:** The condition is recorded for Ashhounds. Spread to handlers, people, or other animal species is not established. Their tolerance of sulfurous fumes and hot volcanic terrain does not imply skin-disease resistance.
+- **Cause and spread:** A host-specific mite, fungal infection, and non-infectious skin disorder remain competing explanations. No parasite or fungal agent has been selected.
+- **Care and recovery:** Avoid treating all hairless or cracked skin as Mange; the Ashhound's ordinary appearance is itself hairless and cracked. Diagnosis requires a change from the individual's normal skin condition. No specific treatment, acquired immunity, or recovery interval is established.
+
+#### Greyfin Seals — Skin Parasites
+
+- **Confirmed condition:** Skin Parasites is an external parasitic condition recorded for Greyfin Seals.
+- **Primary clinical concern:** Irritated patches, repeated rubbing, local wounds, and possible secondary infection where tissue is damaged.
+- **Susceptibility limits:** No other seal, marine mammal, or fish is confirmed as a host. A parasite burden may vary between individuals; visible irritation alone does not identify the parasite or prove a severe infestation.
+- **Cause and spread:** The parasite's species, life stages, host specificity, and route of transmission remain unknown. Crowded haul-outs and shared resting sites are possible exposure settings, not confirmed transmission routes.
+- **Care and recovery:** Record attachment sites, lesion extent, rubbing behaviour, body condition, and whether lesions resolve. No removal method, medicine, or immunity is established. Do not introduce a parasite life cycle or additional host species until the agent has its own complete catalogue and biological record.
+
+#### Rimewater fish lineage — Gill Pox
+
+- **Confirmed condition:** Gill Pox affects a Rimewater fish lineage, but the exact host species has not been identified.
+- **Primary clinical concern:** Impaired function of gills or equivalent water-exchange tissues, abnormal swimming, reduced feeding, and greater vulnerability when dissolved oxygen is low.
+- **Susceptibility limits:** Blindfish, Drownfish, and Rime Shoalfish are not interchangeable hosts. None is individually confirmed as susceptible. The eventual host identity must be resolved before species-specific population effects are assigned.
+- **Cause and spread:** A waterborne pathogen or parasite is possible but unidentified. No reservoir, infectious stage, or transmission route is confirmed.
+- **Care and recovery:** Water quality and dissolved oxygen should be recorded alongside clinical signs because environmental stress can worsen respiratory impairment without being the cause of the disease. No treatment, resistance, carrier state, or recovery period is established.
+
+#### One dragon lineage — Membrane Mycosis
+
+- **Confirmed condition:** Membrane Mycosis affects one particular dragon lineage. The lineage has not yet been named.
+- **Primary clinical concern:** Localised membrane lesions, reduced flexibility, pain during flight, and impaired healing. Loss of membrane function can compromise lift, manoeuvrability, safe landing, and the ability to escape danger.
+- **Susceptibility limits:** Similar wing structures do not establish shared susceptibility across dragon kinds. Do not apply this diagnosis to all Dragons, Ashdrakes, or other fliers.
+- **Cause and spread:** A fungal cause is part of the condition's confirmed clinical concept, but the specific fungus, host lineage, ability to invade intact tissue, and transmission route remain unresolved. No fungal species may be added as an established agent until it receives a complete organism entry.
+- **Care and recovery:** Reduced flight performance must be treated as a functional injury, not merely a skin complaint. No antifungal remedy, isolation protocol, spontaneous clearance rate, or membrane-regeneration ability is established. Track lesion closure separately from restored membrane strength and flight performance.
+
+#### Pale Elk — Herd Wasting
+
+- **Confirmed condition:** Herd Wasting is a chronic condition recorded for Pale Elk.
+- **Primary clinical concern:** Progressive loss of body condition despite continued feeding, reduced movement, poor reproductive condition, and potentially increased winter mortality.
+- **Susceptibility limits:** No age class, sex, herd, or region is established as uniquely susceptible. A thin animal is not automatically a case; seasonal forage scarcity and the very slow growth of Pale Lichen must be considered as separate possible pressures.
+- **Cause and spread:** Parasite, nutritional imbalance involving Pale Lichen, and chronic organ disorder remain distinct hypotheses. Contagiousness is not established.
+- **Care and recovery:** Record actual forage access, body-condition change, movement, reproductive status, and seasonal conditions. Do not label an entire herd infected from several thin individuals. No specific treatment, immunity, or recovery timeline is established.
+
+#### Bloodbirch — Heart-Canker
+
+- **Confirmed condition:** Heart-Canker affects living Bloodbirch tissue and may disrupt sap flow or structural integrity.
+- **Primary clinical concern:** Discoloured bark, dead branches, weakened sections, abnormal sap release, or progressive trunk damage.
+- **Susceptibility limits:** The condition is recorded for Bloodbirch. It is not established in other trees, and the relative susceptibility of seedlings, mature trees, or damaged specimens is unknown.
+- **Cause and spread:** A plant pathogen, parasitic growth, and environmental injury remain competing explanations. Spread between trees is unresolved.
+- **Care and recovery:** Record the location and progression of affected tissue, crown condition, sap flow, and structural stability. Localised visible damage does not prove that the whole tree is dead; conversely, continued leaf or branch growth does not prove the damaged trunk is structurally sound. Bloodbirch sap's established wound-clotting use is not a treatment for Heart-Canker.
+
+#### Pale Lichen — Lichen Decline
+
+- **Confirmed condition:** Lichen Decline is a slow-growing decline syndrome recorded for Pale Lichen.
+- **Primary clinical concern:** Loss of living growth margins, brittle thallus, discolouration, and reduced growth. Because Pale Lichen grows only a few fingers per century, even a small persistent loss of living margin may take an exceptionally long time to replace.
+- **Susceptibility limits:** The condition is specific to Pale Lichen in current canon. No other lichen or surface-growing organism is confirmed to share it.
+- **Cause and spread:** Freeze-thaw stress, salt contamination, and competing surface organisms remain possible contributors. Infection has not been established.
+- **Care and recovery:** Compare marked growth margins over long periods and record local temperature, moisture, salt exposure, and substrate condition. Short observations cannot reliably distinguish slow recovery from permanent loss. No cure or normal recovery rate is known.
+
+#### Ember Moss — Moss Blackening
+
+- **Confirmed condition:** Moss Blackening describes patches of Ember Moss that darken and lose their normal living structure.
+- **Primary clinical concern:** Darkened tissue and apparent loss of normal growth. Colour alone cannot distinguish illness, dormancy, chemical injury, overheating, or death.
+- **Susceptibility limits:** The condition is recorded for Ember Moss only. Its warm volcanic habitat does not establish immunity to all heat levels or chemical exposures.
+- **Cause and spread:** Excess heat, chemical contamination, nutrient limitation, and a specialised pathogen remain possible causes. No pathogen or contagious process is confirmed.
+- **Care and recovery:** Record whether darkened patches remain attached, retain living growth, resume activity under changed conditions, or continue to deteriorate. Do not count every blackened patch as dead biomass or as an infectious focus without further evidence.
+
+#### Gravecap — Gravecap Fruiting Failure
+
+- **Confirmed condition:** Gravecap Fruiting Failure affects visible Gravecap fruiting.
+- **Primary clinical concern:** Fruiting bodies fail to emerge or are reduced when conditions would ordinarily support visible emergence. This is a reproductive or ecological failure, not proof that the underlying organism has died.
+- **Susceptibility limits:** The visible Gravecap structure and its associated underlying Mycel must be assessed separately. A failed fruiting season does not establish network-wide illness.
+- **Cause and spread:** Substrate depletion, environmental stress, physical damage to the underlying network, and competition remain possible causes. No infectious agent is confirmed.
+- **Care and recovery:** Record substrate condition, moisture, disturbance, timing, and the state of nearby Mycel threads. Recovery of fruiting and survival of the underlying network are separate outcomes. Do not infer loss of the Mycel mind from absent Gravecap fruiting.
+
+#### The Mycel — Mycel Thread Necrosis
+
+- **Confirmed condition:** Mycel Thread Necrosis is localised death or loss of function in sections of a Mycel network.
+- **Primary clinical concern:** Affected sections may lose local function. The precise visible signs and which network functions fail first remain unknown.
+- **Network continuity:** The established rule remains one mind per continuous connected Mycel network. Local thread damage does not create a second mind, split memories, or resurrect a soul. A disconnected remnant's status must be described by its actual connectivity and activity, not by inventing a new mind.
+- **Cause and spread:** Chemical contamination, physical severing, unsuitable substrate, and antagonistic organisms remain possible causes. No causative organism or transmissible agent is confirmed.
+- **Care and recovery:** Distinguish dead thread from temporarily inactive or physically disconnected thread through repeated observation. Whether the Mycel can repair connections, isolate damaged regions, or permanently lose local function remains unresolved. No healing rate or immune mechanism is established.
+
+#### Special lifeforms — health boundaries that must not be conflated
+
+- **Leviathans:** Their Ichor sustenance, bond to their own Ancient, and eventual reformation after Ancient death are exceptional canon. Reformation is not ordinary wound healing, and no general immunity to disease, poison, or injury follows from their longevity. Their exact susceptibility to ordinary pathogens remains unknown.
+- **Titans:** Each Titan kind is a distinct altered wild-animal lineage. Ichor exposure explains their alteration, not universal resistance to disease or injury. Health, reproduction, and recovery must be recorded by kind; a shared Titan diagnosis cannot be assumed.
+- **Choir-walkers:** These are corpses colonised and moved by Mycel threads, not resurrected people. Tissue decay, thread condition, and network control are separate observations. They do not regain the former person's immune system or return the Quiet-bound soul.
+- **Husks:** Pall animates dead bodies; Husks do not eat, feel, or tire and decay over days to weeks. Ordinary animal infection, immune response, and biological recovery do not apply to the animated corpse as though it were a living host. Damage and decay must be recorded through the established Pall and body-decay rules.
+- **Ashdrakes:** Cold can remove the lift that allows flight, and old drakes may become grounded as their floatstone wears down. These are established physiological constraints, not diseases or immune failures. Fire use also scorches their own mouths over time; do not invent a regenerative mechanism for the resulting damage.
+- **Sink Hydras:** Ichor-associated head budding after injury near Seams is a distinct process. It does not establish general regeneration, resistance to infection, or immunity to ordinary injury; Seamrot remains lethal to them.
+
+These records are clinical anchors, not outbreak events. They do not change current population counts, create new agents, or advance the world timeline.
+
 ### Disease ecology and population effects
 
 Population-level records should distinguish prevalence, incidence, mortality, recovery, chronic impairment, and reproductive effects. A cluster of sick individuals may reflect shared exposure rather than contagious spread. A decline in sightings may reflect movement, seasonal behaviour, predation, or observer access rather than disease mortality.

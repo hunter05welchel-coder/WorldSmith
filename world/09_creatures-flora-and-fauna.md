@@ -267,6 +267,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The cliffs and high valleys of the Spine and the Rime Wall [[03 > The Spine]], [[03 > The Rime Wall]]
 - **Numbers and range:** About six hundred, in rookeries on sheer cliffs. They soar the length of the Spine on the mountain winds and move south for the winter.
 - **Diet and behavior:** Mountain goats, Pale elk calves, and carrion. They knock prey off ledges and eat it where it falls, and crack bones by dropping them on rock, as bearded vultures do. They pair for life.
+- **Waste and excretion:** Their diet of mountain prey and carrion produces feces containing incompletely digested animal tissue and, where bones are swallowed or fragments are ingested, mineral-rich residue. Their bone-dropping behavior establishes bone processing but not how much bone they actually swallow. As a two-legged flying dragon, their nitrogen-waste chemistry and urinary route are not recorded; a bird-like urate pathway is a possible flight-adapted comparison, not confirmed anatomy. The foul, burning stomach oil released under threat is a defensive regurgitated secretion, not ordinary feces or urine. Its storage, replenishment, and chemical composition remain unknown.
 - **Abilities / weaknesses:** They ate no floatstone: they're small enough to fly the old way, soaring for hours on updrafts without a wingbeat. They can barely take off from flat ground, so they live where they can drop off a ledge. When threatened they spray a foul, burning stomach oil, as real fulmars do. Grounded and slow on level land.
 - **Danger level:** High near a rookery; low elsewhere
 - **Intelligence:** Clever animal
@@ -281,6 +282,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Anywhere people die — cities, battlefields, the Drownlands
 - **Numbers and range:** Flocks of hundreds wherever people die in numbers. They're thickest now over the Drownlands and the lower Vell.
 - **Diet and behavior:** Carrion. They flock to the newly dead and lose interest once a body is cooled and the smell stops rising.
+- **Waste and excretion:** Their carrion diet produces droppings containing digested animal material and whatever hair, feather, connective tissue, or mineral fragments pass through the gut. As true birds, the best-supported comparative model is nitrogen excretion mainly as uric acid/urates in a semi-solid component of the droppings, rather than a separate large volume of dilute urine. Their exact gut processing, water recovery, and droppings composition have not been measured. Their ability to smell warm corpses is a sensory trait, not evidence that they chemically detoxify decay products or consume every part of a carcass.
 - **Abilities / weaknesses:** Smell a warm corpse from miles away
 - **Danger level:** Low
 - **Intelligence:** Very clever
@@ -295,6 +297,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The deepest caves under the Spine and the unlit branches of the Deep Roads [[03 > The Deep Roads]]
 - **Numbers and range:** A few hundred, in the deep dark.
 - **Diet and behavior:** Blindfish, cave shrimp, Sink crawlers, and Deepfolk who stray.
+- **Waste and excretion:** Their cave diet of fish, crustaceans, and other animal prey produces feces from undigested tissue and prey structures; shell fragments may occur when Cave Shrimp are swallowed whole, but this has not been observed directly. Their nitrogenous waste form and route are unknown. A urate-based pathway is a plausible comparison for a reptile-like dragon living in a cave environment where water conservation may matter, but neither the chemistry nor kidney anatomy is established. Their clicking echolocation and sensitivity to light have no demonstrated connection to excretion. No evidence establishes that they store, neutralise, or expel cave toxins.
 - **Abilities / weaknesses:** They hunt by clicking and listening to the echoes, as bats do. They can't stand light.
 - **Danger level:** High in the dark; they flee lamplight
 - **Intelligence:** Clever animal

@@ -143,3 +143,8 @@ First-party references:
 - Google Gemini structured output: https://ai.google.dev/gemini-api/docs/get-started
 
 No provider has been selected. The next provider step is to run a small, source-grounded evaluation of the leading candidates using the same Mind Bible context, proposal schema, and canon boundary tests before any live dispatch is enabled.
+
+
+## Implementation progress checkpoint: durable provider response recovery
+
+A normalized provider response journal now persists the validated proposal and exact envelope before budget settlement. If the app stops between receiving a response and settling the reservation, a restarted gateway can reconcile the reservation and replay the same response without making another billable request. Only normalized proposal data and allowlisted token usage are retained; raw provider output and credentials are excluded. This remains disconnected from runtime/world commits and uses mock adapters only.

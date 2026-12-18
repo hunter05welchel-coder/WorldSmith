@@ -20,9 +20,13 @@
     if (maxConcurrency > 16) throw new Error('maximum concurrency cannot exceed 16');
     const timeoutMs = options.timeoutMs == null ? 30000 : integer(options.timeoutMs, 'provider timeout');
     const budgetStore = options.budgetStore;
+    const responseStore = options.responseStore;
     if (!budgetStore || typeof budgetStore.reserve !== 'function' ||
-        typeof budgetStore.markUncertain !== 'function' || typeof budgetStore.settle !== 'function') {
+        typeof budgetStore.markUncertain !== 'function' || typeof budgetStore.settle !== 'function' || typeof budgetStore.load !== 'function') {
       throw new Error('a durable provider budget store is required before dispatch');
+    }
+    if (!responseStore || typeof responseStore.get !== 'function' || typeof responseStore.put !== 'function') {
+      throw new Error('a durable normalized response journal is required before dispatch');
     }
     const adapters = new Map();
     const inFlight = new Map();
@@ -69,6 +73,20 @@
       const required = route.requiredCapabilities || [];
       if (required.some(capability => typeof capability !== 'string' || !capability.trim())) throw new Error('required capability names must be non-empty strings');
       const failures = [];
+      const cached = responseStore.get(envelope.idempotencyKey);
+      if (cached) {
+        if (JSON.stringify(cached.envelope) !== JSON.stringify(envelope)) throw new Error('durable response journal envelope does not match this decision');
+        const currentBudget = budgetStore.load();
+        if (!currentBudget.ok) throw new Error('provider budget store cannot be recovered');
+        const reservation = currentBudget.budget.reservations.find(item => item.reservationId === cached.reservationId);
+        if (!reservation) throw new Error('durable response has no matching budget reservation');
+        if (reservation.status === 'reserved' || reservation.status === 'uncertain') {
+          budgetStore.settle(cached.reservationId, cached.actualCostMicros, cached.usage);
+        } else if (reservation.status !== 'settled' || reservation.actualCostMicros !== cached.actualCostMicros) {
+          throw new Error('durable response and provider budget settlement disagree');
+        }
+        return { ok: true, providerId: cached.providerId, modelId: cached.modelId, response: clone(cached.response), failures, recovered: true };
+      }
       for (const candidate of route.providers) {
         const providerId = text(candidate && candidate.providerId, 'route provider ID');
         const maxCostMicros = integer(candidate.maxCostMicros, 'provider maximum request cost');
@@ -100,25 +118,28 @@
           if (!result.response) throw new Error('provider adapter omitted its response');
           const actualCostMicros = result.actualCostMicros;
           if (!Number.isSafeInteger(actualCostMicros) || actualCostMicros < 0) throw new Error('provider usage cost is unavailable');
-          budgetStore.settle(reservationId, actualCostMicros, result.usage || null);
           const checked = Decisions.validateEnvelopeResponse(envelope, result.response);
           if (!checked.ok) {
+            budgetStore.settle(reservationId, actualCostMicros, result.usage || null);
             failures.push('provider response failed proposal validation');
             continue;
           }
-          const response = {
-            decisionId: envelope.decisionId,
-            entityId: envelope.entityId,
-            worldRevision: envelope.worldRevision,
-            mindRevision: envelope.mindRevision,
-            contextSchemaVersion: envelope.contextSchemaVersion,
-            providerConfigVersion: envelope.providerConfigVersion,
-            idempotencyKey: envelope.idempotencyKey,
-            proposal: checked.proposal
-          };
-          return { ok: true, providerId, modelId: adapter.modelId, response, failures };
+          let journaled;
+          try {
+            journaled = responseStore.put({
+              envelope, response: result.response, providerId, modelId: adapter.modelId,
+              reservationId, actualCostMicros, usage: result.usage || null
+            });
+          } catch (error) {
+            error.code = 'durable_journal';
+            throw error;
+          }
+          try { budgetStore.settle(reservationId, actualCostMicros, result.usage || null); }
+          catch (error) { error.code = 'budget_reconcile'; throw error; }
+          return { ok: true, providerId, modelId: adapter.modelId, response: clone(journaled.record.response), failures };
         } catch (error) {
           failures.push(error && error.code === 'timeout' ? 'provider timeout; reservation held for reconciliation' : 'provider attempt failed; reservation held for reconciliation');
+          if (error && (error.code === 'durable_journal' || error.code === 'budget_reconcile')) break;
         }
       }
       return { ok: false, decisionId: envelope.decisionId, failures };

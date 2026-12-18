@@ -1220,3 +1220,112 @@ Field records should note substrate, moisture, temperature, oxygen conditions, s
 **Governing principle:** Every ecosystem depends on material inputs, transformations, storage, and losses. Nutrient cycling must explain where matter goes without implying that energy is recycled, that all waste is edible, or that every dead organism is rapidly returned to the food web.
 
 ---
+
+---
+
+## Species-Specific Ecology Records — Canon-Grounded Field Ledger
+
+These records translate established catalogue facts into ecological relationships and constraints. They do not expand a species' range beyond recorded locations, turn plausible encounters into confirmed interactions, or supply missing population figures. The catalogue and organism profiles remain the source of identity and anatomy.
+
+### Ashdrakes — volcanic apex consumers
+- **Confirmed habitat and range:** Calderas and upper volcanic slopes of the Ashward; individuals range along the island chain and over the Hollow Sea to hunt, then return to heat.
+- **Confirmed resources:** Goats, Ashhounds, Vent Lizards, seals, and carrion. Adult intake is recorded as roughly one goat every day or two; this is a feeding-rate observation, not a fixed prey identity or kill quota.
+- **Ecological pressure:** Their small recorded population (about forty) can still impose substantial local prey demand because of body size and high heat requirements. Pressure will be concentrated around accessible hunting grounds and warm return refuges.
+- **Constraints:** Cold can remove flight capability; suitable warm refuges are therefore part of their effective habitat, not merely resting places.
+- **Unresolved:** Prey proportions, hunting territories, juvenile diet, wild prey abundance, and the fraction of intake taken from managed herds. Do not model all goat-equivalent demand as Greyhorn kills.
+
+### Ashhounds — pack predators and carrion consumers
+- **Confirmed habitat and range:** Volcanic slopes of the Ashward; a few thousand are recorded in packs of six to twelve.
+- **Confirmed resources and behavior:** They scavenge carrion cooked by lava and hot springs, hunt weak animals in packs, and follow herds and the dead.
+- **Ecological role:** They are both consumers of carcasses and active predators. Carrion availability can concentrate packs temporarily, but does not establish permanent pack growth.
+- **Human relationship:** Ashkin keep some as guards; the Concord's war-queens ride specifically yoked individuals. This managed use does not imply domestication of the entire wild population.
+- **Unresolved:** Exact prey species, kill rate, home-range size, seasonal pack stability, and whether sulfur tolerance changes their feeding opportunities. Sulfur tolerance is not evidence of detoxification or a particular waste pathway.
+
+### Greyhorns — upland browsers and prey
+- **Confirmed habitat:** Wild populations occupy rocky uplands, broken hills, and mountain margins. Domesticated Hollowborn herds are kept in the Warm Barrens and nearby settled country.
+- **Confirmed resources and behavior:** Mixed browsing on tough leaves, shoots, scrub, and low plants; herd living and use of steep ground to escape predators.
+- **Confirmed interactions:** Wild Greyhorns are recorded prey for Ashdrakes, Barrens Basilisks, and Cliff Wyverns where ranges overlap. Hollowborn livestock may also be taken by predators, but wild and managed losses must be counted separately.
+- **Ecological role:** Browsing can affect low vegetation and seedling recruitment, but the magnitude and plant species affected have not been measured.
+- **Unresolved:** Wild population, managed herd totals, regional diet, seasonal movement, browse impact, and predator-specific kill rates.
+
+### Vent Lizards — heat-bound insect consumers
+- **Confirmed habitat and range:** Common on hot vents throughout the Ashward and on the warmest ground of the Warm Barrens. They die within hours in cold conditions.
+- **Confirmed resources:** Insects drawn to warmth. Ashdrakes are recorded to eat Vent Lizards.
+- **Ecological role:** They transfer insect biomass from hot vent surfaces to larger predators. Their local abundance is constrained by the small area of suitable thermal ground and the availability of insects.
+- **Human relationship:** Ashkin children keep them as pets; this does not establish breeding or release practices.
+- **Unresolved:** Insect species consumed, feeding rate, territory, breeding sites, clutch size, juvenile survival, and whether populations recolonise vents after eruptions.
+
+### Sootwings — commensal predators of warm industrial habitats
+- **Confirmed habitat and distribution:** Forge chimneys, foundry stacks, and volcano vents at Cinderhaven, Kretmouth, and Greyhallow's Foundry Ward. Thousands are recorded in Cinderhaven and hundreds in Greyhallow; their numbers there have risen since foundries arrived, and they spread north on coal barges.
+- **Confirmed resources:** Forge Roaches, Soot Rats, and Cinder Beetles living in warm soot.
+- **Ecological relationship:** Buildings and industrial heat create habitat and prey concentrations. Coal barges provide a documented transport route for range expansion; this is human-assisted dispersal, not proof of natural migration.
+- **Human conflict:** Their oil spark-flash can start fires; foundry masters' poisoning is a direct mortality pressure. The scale of poisoning and its population effect are unmeasured.
+- **Unresolved:** Breeding rate, source populations, survival during transport, diet proportions, and whether newly occupied foundries sustain populations without repeated introductions.
+
+### Blindfish — underground-river consumers
+- **Confirmed habitat and range:** Common in every recorded underground river beneath the Spine; eyeless, pale, forearm-length fish.
+- **Confirmed resources:** Cave Shrimp and organic material washed down from above.
+- **Confirmed interactions:** Blindfish are eaten by Dark Drakes and form a staple of Deepfolk food. Cave Shrimp are a direct prey resource.
+- **Ecological role:** They connect surface-derived organic inputs and aquatic invertebrate production to larger cave consumers and people.
+- **Unresolved:** River-by-river density, seasonal food input, reproduction sites, movement between connected rivers, and the proportion of diet supplied by shrimp versus washed-in material.
+
+### Dark Drakes — deep-cave predators
+- **Confirmed habitat:** Deep caves beneath the Spine and unlit branches of the Deep Roads; a few hundred are recorded.
+- **Confirmed resources:** Blindfish, Cave Shrimp, Sink Crawlers, and Deepfolk who stray into their range.
+- **Foraging constraint:** They hunt by echolocation and flee lamplight. Light exposure therefore changes where they can hunt and persist; it does not establish blindness-related dependence on any one prey species.
+- **Ecological role:** Large cave predators depend on multiple aquatic and terrestrial prey categories. A local decline in one prey cannot be assumed to cause collapse if alternative prey remain, but no substitution rates are known.
+- **Unresolved:** Individual territory, prey proportions, hunting success, breeding chambers, and connectivity between cave populations.
+
+### Cherry Drakes — seasonal canopy omnivores
+- **Confirmed habitat and range:** Greyroot birch and cherry stands; tens of thousands are recorded. Visible swarming coincides with spring cherry bloom.
+- **Confirmed resources:** Nectar, insects, and Bloodbirch sap. They nest in hollow birches and are eaten by no specifically established predator in this record.
+- **Seasonal interpretation:** Spring swarming is a seasonal concentration of activity, not proof of a sudden population increase. Nectar availability, insect abundance, and sap feeding vary in relative importance, but no proportions are known.
+- **Ecological boundary:** Flower visits and nectar feeding do not prove effective pollination. Do not assign pollination or seed-dispersal services without observed pollen transfer and plant reproductive success.
+- **Unresolved:** Insect species consumed, nesting success, annual recruitment, adult survival, and whether colour change or voice mimicry affects predator avoidance or social behaviour.
+
+### Blossom Moths — flower visitors and leaf-feeding larvae
+- **Confirmed habitat and seasonal pattern:** Cherry groves and flowering Bloodbirch stands in Greyroot; seasonally abundant during spring flowering, with local swarms following bloom timing.
+- **Confirmed feeding:** Adults drink nectar; caterpillars feed on selected leaves and buds. Cherry Drakes eat adults.
+- **Ecological role:** Larvae can damage blossoms and leaves when unusually numerous. Adults visit open flowers, but the degree of pollen transfer and effect on plant reproduction are not quantified.
+- **Unresolved:** Complete larval host list, overwintering stage, number of generations per year, clutch size, pupation sites, and the contribution of adult visits to pollination. Do not assume that every flower visit results in pollination.
+
+### Marsh Seals — aquatic consumers and Mirewyrm prey
+- **Confirmed habitat:** Drownlands outer channels, mud banks, drowned-forest margins, and nearby coastal waters; haul-out sites include isolated banks and fallen trunks.
+- **Confirmed resources:** Fish, crustaceans, and other accessible aquatic prey. They forage alone or in small groups.
+- **Confirmed interaction:** Mirewyrms are recorded to take seals; Marsh Seals are the named native Drownlands seal form. Narrow channels create an ambush risk, not a claim that all seal mortality is predator-caused.
+- **Population pattern:** Small, scattered breeding groups; locally common where undisturbed haul-outs and fish are available. No reliable total population is recorded.
+- **Unresolved:** Exact prey species, breeding-site fidelity, seasonal movement, pup survival, and the fraction of mortality caused by hunting, disease, or predation.
+
+### Marsh Tusks — marsh omnivores and habitat modifiers
+- **Confirmed habitat:** Reed margins, raised hummocks, drowned-woodland edges, and settled marsh farms; widespread in suitable mosaics but patchy where deep water or intensive hunting removes cover.
+- **Confirmed resources:** Roots, fallen fruit, reeds, shellfish, larvae, carrion, and other accessible food. Rooting disturbs soft ground and exposes buried food.
+- **Ecological role:** Foraging physically turns over wet sediment and can expose invertebrates or plant structures. The scale of this disturbance and any benefit or harm to other species remain unmeasured.
+- **Predator relationship:** Mirewyrms are recorded to take pigs; Marsh Tusks are the native Drownlands omnivore catalogued as filling that ecological role. Do not infer that every Mirewyrm eats them or assign a kill rate.
+- **Unresolved:** Diet proportions, rooting depth, effects on reed regeneration, breeding rate, and juvenile survival.
+
+### Rimewhales — long-lived filter feeders
+- **Confirmed habitat and movement:** Rimewater; come to the ice edge in summer and disappear beneath it in winter. They surface through ice and sing beneath it.
+- **Confirmed resources:** Tiny marine life strained through baleen. Rimewater Glassfloat is a candidate contributor only; direct diet evidence is not established.
+- **Population and harvest:** About 3,000 are recorded, with Pale clans taking about 60 annually. They live more than two hundred years.
+- **Ecological constraint:** Long life and slow replacement make adult removals potentially consequential, but current age structure, calf recruitment, natural mortality, and actual food production are unknown. The 2% catch-to-standing-population ratio is not a sustainability determination.
+- **Unresolved:** Diet composition, annual intake, breeding interval, calving grounds, calf survival, winter feeding, and migration routes beneath ice.
+
+### Wailers — tidal-channel ambush predators
+- **Confirmed habitat and abundance:** A few hundred occupy Drownlands tidal channels.
+- **Confirmed feeding behavior:** They display a fleshy lure shaped and moving like a drowning person's arm and produce a gurgling cry; they swallow swimmers drawn close. This is predation on people, not evidence of soul detection, supernatural lure effects, or a relationship with the Quiet.
+- **Seasonal human exposure:** A few swimmers are taken monthly, with more incidents when floods or Widow's Tides push people into the water. This records human risk, not an increase in Wailer population or feeding rate.
+- **Ecological limits:** They are slow on land and helpless when stranded. Stranding is a documented vulnerability, but its contribution to natural mortality is unmeasured.
+- **Unresolved:** Natural prey beyond recorded human victims, breeding habitat, seasonal movement, and the cause of local abundance differences.
+
+### Pale Elk — lichen-dependent managed herds
+- **Confirmed habitat and population:** About 200,000 across the Pale in clan-owned herds.
+- **Confirmed resources:** Graze Pale Lichen. Long whiteouts starve weaker animals; heat makes them ineffective.
+- **Ecological constraint:** Lichen grows only a few fingers in a century. Its total occupied area, edible biomass, regrowth after grazing, and seasonal accessibility are unknown, so the recorded herd size cannot be validated or rejected by growth rate alone.
+- **Human relationship:** Herds are a major measure of clan wealth and supply riding, milk, meat, and antler tools.
+- **Unresolved:** Supplementary forage, seasonal rationing, herd age structure, annual births and deaths, and the share of lichen production consumed by elk versus other organisms.
+
+### Greybacks — agricultural draft consumers
+- **Confirmed habitat and population:** Domesticated throughout the Heartlands; about 600,000 are recorded, roughly one per nine people.
+- **Confirmed resources and use:** Grass and grain; pull ploughs and carts and are not ridden. Engines are replacing some of their work.
+- **Ecological pressure:** Their food demand links farmed grain and pasture to transport and cultivation. Mechanisation may reduce demand for working animals, but no decline in the recorded population is established.
+- **Unresolved:** Feed quantities, pasture share versus stored grain, manure management, breeding stock, working lifespan, and the rate at which engines replace draft animals.

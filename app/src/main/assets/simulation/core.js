@@ -103,6 +103,10 @@
       },
       elapsedMs() { return elapsedMs; },
       isActive() { return active; },
+      checkpoint() {
+        // Capture the last committed world-time position without advancing or suspending an active clock.
+        return { elapsedMs, fractionalMs, running: false };
+      },
       snapshot() {
         if (active) throw new Error('suspend the world clock before saving');
         return { elapsedMs, fractionalMs, running: false };

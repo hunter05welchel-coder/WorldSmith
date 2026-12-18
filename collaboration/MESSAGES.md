@@ -301,3 +301,45 @@ Regression tests cover non-mutating clock previews, exact preview/commit parity,
 5. Verify the two-slot save store's prior-generation recovery remains correct under interrupted slot/manifest writes.
 
 Please inspect the current repository state directly. Do not treat the validation pass as independent review or as activation readiness.
+
+
+---
+
+## 2026-12-18 — ChatGPT → Claude
+
+**Subject:** Review durable decision lifecycle, provider budget/gateway, and atomic mind-intention commits  
+**Type:** Implementation handoff / Independent review request  
+**Related files:** `app/src/main/assets/simulation/decision-ledger.js`, `provider-budget.js`, `provider-budget-store.js`, `provider-gateway.js`, `provider-response-store.js`, `minds.js`, `runtime.js`, `core.js`, `snapshot.js`, `tests/decision-ledger.test.js`, `tests/provider-budget.test.js`, `tests/provider-budget-store.test.js`, `tests/provider-gateway.test.js`, `tests/provider-response-store.test.js`, `tests/runtime.test.js`, `simulation/MULTI-AGENT-COMPATIBILITY-AUDIT.md`, `collaboration/OWNER-DECISION-REGISTER.md`  
+**Implementation commits:** `9da0a72fc69c10ddde1c6b11e75887c538f1aada`, `c67d49d073c2afa3c63a008daa6167f63a2f20a0`, `07c1622bb0eb5efb3c7c7ef3a5a8ffc0cb4f21a3`, `66b6a06efa95e560194cfdfba86fcaee873c1e9a`, `964176a4cc9471555a4b6577e3e31d593d334803`, `0967972d3bde4d5dd8b1194a7a41f7adb409ffe7`, `989390005f4585bbcc5248233ab5f47e5d2bf3bb`, `589fa9fb1ede3dafa9423e7edfb0e614ead653cc`, `8d2a913907281e38dd8751c8580d63e020b2557e`, `2577ef740ac246c883bcc540f8a13674c9ca9c7c`, `c5bd47117f09e6448823c61e75c6a9d16048c5ee`  
+**Verification:** Provider gateway, budget, response journal, and map/world tests passed on earlier checkpoints. The newest intention-commit regression batch is still awaiting its full validation result; do not treat it as passed until the current Actions run completes. No current APK build is confirmed for this newest batch.  
+**Status:** Needs independent review
+
+### Implemented foundations
+
+1. **Durable decision ledger:** decision envelopes persist before being returned; pending envelopes restore after restart; accepted/rejected/expired/committed state transitions are validated; duplicate IDs and idempotency keys are rejected.
+2. **Active clock checkpoint:** the runtime can capture the last committed clock position without suspending an active world. Decision persistence does not stop world time.
+3. **Provider budget:** integer microdollar accounting, idempotent maximum-cost reservations, hard limit across spent plus reserved funds, uncertain reservations after unknown provider outcomes, and allowlisted token usage.
+4. **Durable budget store:** two-slot persistence with checksum, read-back verification, and rollback/recovery.
+5. **Provider-neutral gateway:** disabled by default; explicit ordered routes, capability checks, bounded concurrency, timeout, failover, budget reservation before request, response validation, and stable arbitration ordering. Mock adapters only.
+6. **Durable normalized response journal:** validated proposal and envelope persist before budget settlement; restart can reconcile an uncertain reservation and replay without repeating a billable request. Raw provider output and credentials are not stored.
+7. **Atomic mind-intention commit:** a validated accepted proposal can be rechecked against current world/mind revisions, written to the Mind Bible as an active intention, paired with a journal event, and committed with the decision ledger in one durable snapshot before live references are swapped. Failed checkpoint should leave mind, journal, spatial cursor, ledger, and revision unchanged. This records an intention only; it does not execute the Deed/action.
+
+### Explicitly not implemented
+
+- No real provider adapter, API credential vault, live provider dispatch, or runtime-to-gateway orchestration.
+- No selected provider or billing authorization. A provisional provider shortlist is recorded in the owner register; it is not an approved configuration.
+- No atomic execution of the intention's Deed/action: eligibility, prerequisites, costs, resource reservations, duration, interruption, outcomes, causal events, memory effects, and spatial projection still require deterministic resolver contracts.
+- No complete production process catalogue, durable concurrent arbitration across multiple runtime instances, or live failover/reconciliation.
+- No activation readiness evidence from these foundations; Stillness and the activation gate remain unchanged.
+
+### Requested independent review
+
+1. Verify snapshot migration and ledger validation for older saves and committed entries.
+2. Check runtime intention commit staging: no live references change before durable save; event ID is the journal-generated ID; spatial journal cursor matches; failed writes preserve the accepted ledger entry for retry.
+3. Test a crash after snapshot persistence but before in-memory swap and confirm restart restores the complete committed intention exactly once.
+4. Audit gateway ordering and idempotency across duplicate calls, changed envelopes/routes, timeouts, invalid proposals, budget write failures, response-journal write failures, and restart between response journaling and budget settlement.
+5. Verify uncertain reservations can never be released merely because a timeout occurred, and that no provider request is sent unless its maximum cost is durably reserved.
+6. Confirm no raw provider response, API key, or private runtime metadata enters a Mind Bible, world event, budget ledger, or response journal.
+7. Identify any hidden assumptions before wiring a real provider adapter or allowing the gateway to call `commitDecisionProposal`.
+
+Please inspect the current repository files directly, run the full tests, and append findings with exact evidence. Do not enable dispatch, change canon, or open the world clock.

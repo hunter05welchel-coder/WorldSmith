@@ -621,29 +621,57 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 ### Vent Midges — Biological Notes
 
-- **Classification and body plan:** Slender flying insect, 4–7 mm long, with narrow wings.
-- **Habitat:** Warm, damp cracks and mineral films around Ashward vents. Larvae develop in wet mineral sediment; adults gather in clouds near warm surfaces.
-- **Diet and development:** Larvae consume microbial films and fine organic matter. Adults are prey for Vent Lizards. Exact larval diet and emergence cycle require observation.
-- **Physiology:** Their range depends on moisture as well as warmth; dry or excessively hot vent margins are unsuitable.
-- **Measurements needed:** Heat and moisture limits, larval development, emergence season, adult lifespan, and local abundance.
+**Evidence key:** Vent Midges are an established native Ashward insect. Their small size, dark body, habitat, larval feeding, adult swarming, dispersal in warm rising air, and role as Vent Lizard prey are recorded. Their species-level life history and environmental tolerances remain unmeasured.
+
+- **Classification and body plan — canon:** Slender dark-bodied flying midge, 4–7 mm long, with narrow wings and short legs. Fine anatomy, mouthpart structure, wing venation, sensory organs, and sexual dimorphism are unrecorded. The name “midge” describes its small fly-like form; a more exact taxonomic placement has not been established.
+- **Habitat and distribution — canon:** Warm cracks, vent margins, and damp mineral films around Ashward volcanic vents. Dense local emergences occur where warmth and moisture coincide. The total population is unknown, and no evidence establishes that every vent supports a colony.
+- **Larval ecology — canon / unresolved:** Larvae develop in wet mineral sediment and feed on microbial films and fine organic matter. The specific microbes, organic materials, sediment chemistry, larval depth, and tolerance of mineral concentrations are unknown. Their habitat requires moisture; dry deposits are unsuitable. “Vent sediment” does not mean larvae live in boiling water or directly inside active magma channels.
+- **Adult feeding — unknown:** Adult clouds gather near warm surfaces, but their food source is not recorded. They may feed on liquids or fine organic material, as many small flies do, but nectar feeding, blood feeding, and a non-feeding adult stage are all unconfirmed. No human-biting behavior or disease transmission is established.
+- **Flight and dispersal — canon / derived:** Small size allows rapid dispersal in rising warm air. This can carry adults away from their emergence site, but the distance, ability to fly against wind, and degree of active navigation are unknown. Warm updrafts can aid dispersal without implying that adults can survive indefinitely in extreme heat.
+- **Thermal and moisture physiology — canon / unresolved:** Larvae require damp conditions and are vulnerable to drying and sudden heat. Adults are associated with warm surfaces, but neither stage has a measured temperature range. Their presence near vents does not establish immunity to flame, scalding steam, toxic gas, or every volcanic condition. Exact heat tolerance and the mechanism of moisture retention are unknown.
+- **Life cycle — unknown:** Egg placement, egg number, larval stages, pupation, generation time, emergence cues, adult lifespan, and breeding season are unrecorded. Complete metamorphosis is a reasonable working model for a midge-like insect, not a directly documented fact for this species. Dense emergences do not by themselves reveal how many generations occur each year.
+- **Predators and ecological role — canon:** Adult Vent Midges are regular prey for Vent Lizards. Larvae recycle fine organic matter and microbial growth in vent sediment. The importance of this nutrient cycling, other predators, and the species' role in supporting additional Ashward life are not quantified.
+- **Human interaction and danger — canon:** No danger to people is recorded. No biting, venom, disease transmission, useful harvest, or domestication is established. Ashkin children call a cloud of them a volcano's breath made visible; this is folklore, not evidence that the insects are produced by the volcano itself.
+- **Ecological limits — derived:** Their distribution should be patchy, following the intersection of suitable warmth, moisture, microbial films, and fine organic matter. A hot but dry vent edge and a wet but excessively hot crack need not support them. Their local abundance can fluctuate sharply without implying a planet-wide population trend.
+
+**Measurements and observations still needed:** larval and adult anatomy; adult food source; egg and pupal stages; larval host sediment and microbial diet; heat and moisture limits; emergence timing and generation length; adult lifespan and flight range; density per suitable vent; and the proportion of Vent Lizard diet supplied by midges.
+
 
 ### Greyfin Seals — Biological Notes
 
-- **Classification and body plan:** Cold-water marine mammal with a streamlined body, slate-grey back, pale mottled underside, broad foreflippers, and thick blubber; adults 1.8–2.4 m and 120–220 kg.
-- **Habitat:** Cold coastal waters and ice margins of the Hollow Sea and Rimewater. They haul out on remote rock shelves and floes.
-- **Diet and behavior:** Feed mainly on schooling fish and squid; forage alone or in small groups and rest in colonies.
-- **Physiology:** Blubber insulates in cold water and oxygen storage supports diving. They are vulnerable while hauled out and to large aquatic predators.
-- **Ecological links:** Icewyrms hunt them in the Rimewater. Ashdrakes sometimes take seals while hunting over the Hollow Sea. Rime Shoalfish is a major prey item.
-- **Measurements needed:** Dive depth and duration, breeding season, pup survival, lifespan, colony size, migration, and predation rates.
+**Evidence key:** Greyfin Seals are an established native cold-water marine mammal. Their adult dimensions, appearance, habitat, colony behavior, diet categories, diving adaptations, and predator relationships are recorded. Reproduction, lifespan, migration, and population size remain poorly surveyed.
+
+- **Classification and body plan — canon:** Streamlined seal with slate-grey back, pale mottled underside, broad foreflippers, and thick blubber. Adults measure 1.8–2.4 m and weigh 120–220 kg. The exact skull shape, tooth count, hind-flipper structure, whisker arrangement, and degree of sexual size difference are unrecorded.
+- **Habitat and range — canon:** Cold coastal waters and ice margins of the Hollow Sea and Rimewater. Seals haul out on remote rock shelves and floes. Colonies are scattered; their locations and sizes shift with prey and ice conditions. The full seasonal range, open-water migration routes, and whether distinct regional populations exist are unknown.
+- **Swimming and diving — canon / derived:** Broad foreflippers provide propulsion and steering in water. Oxygen storage supports diving, but dive depth, duration, recovery interval, and oxygen-management physiology have not been measured. No exact depth limit should be assigned. The seals are not assumed to tolerate unlimited underwater submersion.
+- **Cold adaptation — canon:** Thick blubber insulates the body in cold water. The pale mottled underside and slate-grey back are recorded coloration; camouflage function is plausible but not proven. Heat exchange through the flippers, seasonal changes in blubber, and tolerance of prolonged exposure on ice are unmeasured.
+- **Diet and feeding — canon:** Feed mainly on schooling fish and squid. Rime Shoalfish is a major prey item. Exact prey proportions, hunting depth, prey-capture technique, daily food requirement, seasonal fasting, and whether they scavenge are unknown. Their diet should not be narrowed to Rime Shoalfish alone.
+- **Social behavior — canon:** Forage alone or in small groups and rest in colonies. Colony size, social hierarchy, mating behavior, vocal repertoire, maternal grouping, and cooperation during hunts are unrecorded. Social mammalian intelligence is established, but this does not imply human-like planning or language.
+- **Reproduction and development — unknown:** As marine mammals, live birth and nursing are the expected biological model, but Greyfin Seal gestation, breeding season, pup number, nursing duration, weaning age, maturity, and pup survival have not been documented in the field. Do not assign annual birth rates or assume every female breeds each year. Lifespan is unknown.
+- **Predators and ecological role — canon:** Icewyrms hunt Greyfin Seals in Rimewater. Ashdrakes occasionally take seals while hunting over the Hollow Sea. Large aquatic predators are a broader recorded threat. Seals transfer energy from schooling fish and squid to larger predators; their total effect on prey populations is not quantified.
+- **Vulnerability and human interaction — canon:** Vulnerable while hauled out and to large aquatic predators. Low danger to people unless cornered; large adults can bite defensively. No established seal fishery, domestication, or material use is recorded. Human disturbance at haul-out sites could plausibly displace colonies, but the scale of this effect in Marrow is unmeasured.
+- **Folklore — canon:** Rimewater hunters say a seal that abandons a familiar floe has heard the ice groan below. The behavior may reflect changes in ice, prey, or disturbance; no supernatural hearing or predictive ability is established.
+
+**Measurements and observations still needed:** colony census and seasonal range; prey proportions and daily intake; dive depth, duration, and recovery; flipper and whisker anatomy; breeding season and gestation; pup number, nursing, and survival; age at maturity and lifespan; migration; haul-out disturbance; and predation rates by Icewyrms and Ashdrakes.
+
 
 ### Rime Shoalfish — Biological Notes
 
-- **Classification and body plan:** Cold-water schooling fish with silver-blue body, dark dorsal bars, blunt head, and forked tail; adults 35–60 cm and 0.7–2.5 kg.
-- **Habitat:** Rimewater and cold shelf waters near the ice edge, beneath seasonal ice and in open leads.
-- **Diet:** Feeds on small drifting animals and crustaceans. Dense schools attract Greyfin Seals and Icewyrms.
-- **Physiology and behavior:** Cold-adapted and strongly schooling. Ice and shoreline can trap or compress schools, increasing predation risk.
-- **Reproduction:** Spawning site, egg type, breeding season, and lifespan remain unrecorded.
-- **Measurements needed:** Diet composition, seasonal movement, spawning, age structure, school density, and harvest sustainability.
+**Evidence key:** Rime Shoalfish are an established native cold-water schooling fish. Their appearance, adult size and mass, habitat beneath seasonal ice and in open leads, diet categories, schooling behavior, and role as prey for Greyfin Seals and Icewyrms are recorded. Their population structure and life history remain unmeasured.
+
+- **Classification and body plan — canon:** Compact silver-blue fish with dark dorsal bars, blunt head, and forked tail. Adults measure 35–60 cm and weigh 0.7–2.5 kg. Fin placement, scale structure, gill anatomy, lateral-line arrangement, swim bladder presence, and sexual dimorphism are not recorded.
+- **Habitat and distribution — canon:** Rimewater and cold shelf waters near the ice edge, moving beneath seasonal ice and into open leads. Schools are large and shifting; abundance varies with season and ice cover. Exact depth range, water temperature, salinity tolerance, and migration routes are unknown.
+- **Cold physiology — canon / unresolved:** The species is cold-adapted. The mechanism may involve membrane composition, blood chemistry, seasonal acclimation, or other physiological traits, but none has been measured. Do not assign an antifreeze protein or a precise freezing point without evidence. Its habitat indicates tolerance of cold water, not immunity to freezing or sudden environmental change.
+- **Swimming and schooling — canon:** Forms dense schools. The silver-blue body, dark dorsal bars, and compact form are recorded, but whether the pattern disrupts predator vision is untested. School coordination, turning speed, response to shadows, school size, age composition, and whether schools remain together year-round are unknown.
+- **Diet and feeding — canon:** Feeds on small drifting animals and crustaceans. The exact prey species, size range, feeding depth, capture method, and seasonal diet proportions are unknown. It may feed on planktonic animals and small crustaceans, but no particular prey taxon should be treated as confirmed until recorded.
+- **Predators and ecological role — canon:** Dense schools attract Greyfin Seals and Icewyrms. Rime Shoalfish is a major prey item for Greyfin Seals and a food source for Icewyrms. This makes it an important transfer point between small drifting life and large predators. Predation rates, alternative predators, and its contribution to predator diets are unmeasured.
+- **Ice-edge risk — canon / derived:** Ice and shoreline can trap or compress schools, increasing predation risk. Open leads provide water access beneath seasonal ice, but the fish's use of leads may also concentrate it where predators can hunt. Whether schools actively seek leads or are displaced there by currents is unknown.
+- **Reproduction and development — unknown:** Spawning location, egg type, fertilization, clutch size, breeding season, larval form, nursery habitat, growth rate, age at maturity, and lifespan are unrecorded. Ordinary fish reproduction is not enough to infer whether this species scatters eggs, guards nests, or gives birth to live young. No annual recruitment figure should be assumed.
+- **Human interaction and fishery — unknown:** No specific harvest, culinary use, or fishing practice is established in the current entry. The fish may be accessible to Rimewater communities, but availability beneath ice does not prove that it is routinely caught or commercially important. Harvest sustainability cannot be calculated without population and recruitment data.
+- **Folklore — canon:** Pale fishers say a school turning all at once is a warning that something enormous has passed below. A sudden coordinated turn can be a predator response, but the saying does not establish that the fish sense every large creature at long range.
+
+**Measurements and observations still needed:** body and fin anatomy; temperature, salinity, oxygen, and depth limits; cold-adaptation mechanism; prey identification and feeding rates; school size and seasonal movement; spawning grounds and reproductive strategy; egg and larval development; age structure and lifespan; predator diet contribution; and any local harvest rate.
+
 
 ### Seam Kestrels — Biological Notes
 

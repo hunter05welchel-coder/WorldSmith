@@ -223,6 +223,26 @@
     return bible;
   }
 
+  function addIntention(bibleInput, intentionInput) {
+    const bible = createMindBible(bibleInput);
+    const input = object(intentionInput, 'active intention');
+    const intentionId = id(input.id, 'intention id');
+    const decisionId = id(input.decisionId, 'intention decision id');
+    const content = id(input.content, 'intention content');
+    if (!Number.isSafeInteger(input.createdAtMs) || input.createdAtMs < 0) throw new Error('intention creation time is invalid');
+    const action = clone(object(input.action, 'intention action'));
+    if (action.targetId != null) id(action.targetId, 'intention target id');
+    if (bible.activeIntentions.some(item => item && (item.id === intentionId || item.decisionId === decisionId))) {
+      throw new Error('intention or decision is already present on this mind');
+    }
+    bible.activeIntentions.push({
+      id: intentionId, decisionId, content, action,
+      createdAtMs: input.createdAtMs, status: 'active'
+    });
+    bible.revision++;
+    return bible;
+  }
+
   function addKnowledge(bibleInput, knowledgeInput) {
     const bible = createMindBible(bibleInput);
     const item = clone(validateKnowledge(clone(knowledgeInput)));
@@ -304,7 +324,7 @@
 
   const API = {
     MIND_SCHEMA_VERSION, MEMORY_SOURCES, KNOWLEDGE_BASES, MODES,
-    createMindBible, createCanonMindBible, createCanonMindBibles, addMemory, addKnowledge, buildContext
+    createMindBible, createCanonMindBible, createCanonMindBibles, addMemory, addKnowledge, addIntention, buildContext
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.WorldSimulationMinds = API;

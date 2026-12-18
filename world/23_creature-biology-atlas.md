@@ -1878,3 +1878,92 @@ Long-term monitoring should track survival, recruitment, breeding success, body 
 ### Atlas update rule
 
 When new evidence arrives, add its provenance and evidence class. Correct a demonstrable transcription or calculation error without altering unrelated canon. If new evidence conflicts with an established entry, preserve the original statement and document the conflict for adjudication rather than silently overwriting it. New supporting organisms authorized for ecological completeness must receive a full catalogue entry, a biological atlas entry, and a coverage-register entry; their measurements and uncertain relationships remain explicitly labelled.
+
+
+## Developmental Biology, Life Stages, and Ageing Audit
+
+This audit standardizes how an organism changes from its earliest known stage through maturity and senescence. It supplements the reproductive-cycle records; it does not replace species-specific observations or turn a plausible developmental pattern into established canon.
+
+### Life-stage terminology
+
+Use stage names only where they fit the organism's known biology. A useful general sequence is:
+
+- **Embryonic or pre-emergent stage:** development before independent emergence, birth, hatching, germination, or equivalent release.
+- **Newborn, hatchling, or emerging stage:** newly independent or newly emerged organism, with dependence and mobility recorded separately.
+- **Juvenile:** immature organism not yet capable of ordinary adult reproduction.
+- **Subadult:** approaching adult form or reproductive maturity, where this distinction is observable and useful.
+- **Mature adult:** organism capable of reproduction; reproductive capability does not prove that it is currently breeding.
+- **Older adult:** mature organism showing age-related changes, if these can be distinguished from injury, disease, malnutrition, or seasonal condition.
+- **Senescent individual:** organism showing progressive age-related decline supported by evidence, not merely an unusually large or slow individual.
+
+Plants, fungi, colonial organisms, and organisms with metamorphosis or modular growth may require different stage descriptions. Do not force them into a mammalian age sequence.
+
+### Developmental transitions
+
+For each species, record what changes between stages: body proportions, mass, coverings, limbs, wings, teeth, sensory structures, diet, habitat, mobility, social behaviour, and vulnerability. Separate a true developmental transformation from seasonal colour change, injury, regrowth, moulting, or environmentally induced variation.
+
+Where a juvenile resembles a smaller adult, do not assume that its physiology is simply scaled down. Growth can change surface-area-to-volume relationships, heat loss, oxygen demand, locomotor ability, prey size, and exposure to predators. These are functional considerations to test, not permission to invent exact values.
+
+Metamorphosis should be recorded only when a distinct developmental transition is observed or established. A larval form, pupa, nymph, or other stage must not be assigned merely because a species is an insect, amphibian-like, or otherwise resembles an Earth group. Likewise, a dragon's unusual growth or Ichor-associated change must not be labelled ordinary metamorphosis without evidence.
+
+### Dependence and parental investment
+
+Record whether young are protected, fed, carried, guarded, taught, left in nests, or independent from emergence. These are separate traits. A nest does not prove parental care; repeated adult presence does not prove feeding; and the absence of observed care does not prove that care never occurs.
+
+Where dependence is known, record its duration and the resource cost to adults if measurable. Consider the consequences for breeding frequency, clutch or litter size, juvenile survival, and population recovery. Keep unknown parental behaviour explicitly unknown.
+
+### Juvenile ecology and survival
+
+Juveniles may use different food, microhabitats, shelter, and seasonal ranges from adults. Record these differences independently rather than assuming the adult range represents the entire species. A species may be common as adults while recruitment is poor, or may have abundant young but few surviving adults.
+
+Population records should distinguish eggs or seeds produced, young successfully emerged, juveniles surviving to later stages, individuals reaching maturity, and adults surviving to another breeding period. These quantities are not interchangeable. A large clutch is not evidence of population growth unless survival through later stages is known.
+
+For species exposed to harvest, predation, cold, drought, flooding, ashfall, or habitat disturbance, identify which life stage is most affected only when observations support that conclusion. Do not assume eggs are always the most vulnerable stage or adults always the safest.
+
+### Growth and body condition
+
+Growth records should identify the measured stage, sample size, age-estimation method, sex where reliably known, season, and body condition. Distinguish structural size from mass: an animal may gain fat, lose condition, swell with food, carry eggs, or become dehydrated without changing its skeletal or structural dimensions.
+
+Where age is unknown, record size class or developmental appearance rather than assigning an exact age. Growth curves require repeated observations or defensible age estimates across multiple individuals. A single specimen cannot establish the normal growth rate, adult size, or maximum lifespan.
+
+### Ageing, senescence, and lifespan
+
+Keep the following terms distinct:
+
+- **Observed age:** age supported by a known birth, hatch, germination, or emergence record.
+- **Estimated age:** age inferred by a stated method, with uncertainty.
+- **Observed lifespan:** time an individual is known to have survived from a known starting point.
+- **Maximum documented age:** oldest reliable individual record, not necessarily the species' biological maximum.
+- **Working lifespan estimate:** provisional range based on incomplete evidence.
+- **Senescence:** age-associated decline supported by repeated or comparative evidence.
+
+Do not infer immortality from an old individual, or a short lifespan from a small sample. Predation, disease, accident, starvation, harvest, and environmental catastrophe can end life before intrinsic ageing becomes visible. Conversely, survival in captivity does not automatically represent wild lifespan.
+
+Where ageing signs are known, distinguish them from damage and chronic stress. Tooth wear, shell growth marks, bone changes, tissue decline, reduced fertility, or slower movement may be useful only for species where the relationship has been validated.
+
+### Plant, fungal, and modular development
+
+For plants and fungi, distinguish the visible individual from the full organism where the boundary is uncertain. A fruiting body is not necessarily the whole fungus; a shoot or trunk may not represent the full extent of a clonal plant; and visible growth does not establish the age of an underground network.
+
+Record germination or emergence, juvenile growth, mature reproductive structures, dormancy, seasonal dieback, branching, colony expansion, and death separately where observed. Do not assign annual rings, seed production, spores, runners, or clonal reproduction without species-specific evidence.
+
+### Special developmental mechanisms
+
+Unusual mechanisms must remain species-specific. The Sink Hydra's Ichor-associated head formation after certain injuries is not a general developmental rule for dragons or other organisms. Ashdrake floatstone acquisition during youth is a recorded life-history feature; it does not establish that all dragons acquire floatstone or develop the same way. Any magical developmental effect must identify its trigger, energy source, limits, and observed consequences where known.
+
+### Required developmental record
+
+Each species entry should include, where evidence permits:
+
+1. Known developmental stages and the basis for identifying them.
+2. Size or morphology at each documented stage.
+3. Diet, habitat, and movement by stage.
+4. Dependence, parental care, or independence.
+5. Age or size at reproductive maturity, with uncertainty.
+6. Major developmental transitions, moults, metamorphoses, or growth events.
+7. Stage-specific mortality pressures and recruitment evidence.
+8. Ageing signs, documented lifespan, and estimated lifespan.
+9. Any unusual magical or Ichor-associated developmental process and its limits.
+10. Explicit unknowns where the record does not support a conclusion.
+
+The atlas must preserve a distinction between a species' observed life history and the model used to explain it. When later evidence changes the model, retain the original observations and update only the interpretation that the evidence actually changes.

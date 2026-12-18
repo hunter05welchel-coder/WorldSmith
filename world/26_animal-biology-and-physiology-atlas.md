@@ -530,6 +530,286 @@ These entries connect confirmed conditions to their recorded hosts without inven
 - **Cause and spread:** Chemical contamination, physical severing, unsuitable substrate, and antagonistic organisms remain possible causes. No causative organism or transmissible agent is confirmed.
 - **Care and recovery:** Distinguish dead thread from temporarily inactive or physically disconnected thread through repeated observation. Whether the Mycel can repair connections, isolate damaged regions, or permanently lose local function remains unresolved. No healing rate or immune mechanism is established.
 
+### Remaining organism-specific health and injury baselines
+
+The following entries cover the other named catalogue organisms. They are baseline health records, not new disease diagnoses. They distinguish documented vulnerabilities from reasonable assessment priorities and from unknown healing biology. No pathogen, parasite, immunity, cure, or recovery rate is added by this pass.
+
+#### Ashdrakes
+
+- **Documented vulnerabilities:** Cold removes their lift and can leave them unable to fly; a fall into the sea may prevent recovery to flight. Floatstone wears down with age, eventually grounding old individuals. Their own fire scorches the mouth, and old drakes may have blackened, ruined jaws.
+- **Injury assessment:** Mouth damage can affect fire use and feeding; wing or limb injury can affect launch, landing, and hunting. Loss of lift from cold or worn stone is not itself a wound.
+- **Recovery limits:** No regrowth of jaw plates, replacement of worn floatstone, or restoration of lost lift is established. A grounded elder is not automatically sick or injured.
+
+#### Barrens Basilisks
+
+- **Documented vulnerabilities:** Cold nights make them sluggish. Their venom causes a prolonged, severe injury in victims; it is not evidence that the basilisk itself is venom-proof or immune to injury.
+- **Injury assessment:** Assess mobility and ability to ambush separately from venom delivery. The effects of wounds, starvation, dehydration, and prolonged cold on the basilisk itself are not recorded.
+- **Recovery limits:** No regeneration, venom replenishment rate, immunity, or treatment is established. Do not assume that a venomous bite protects the animal from infection or other illness.
+
+#### Blindfish
+
+- **Documented vulnerabilities:** They depend on underground river habitat and detect faint water movement despite having no eyes. Their known diet includes cave shrimp and material washed from above.
+- **Injury assessment:** Physical damage, changes in water flow, contamination, and loss of prey are relevant observations. Do not diagnose visual impairment as an injury; eyelessness is normal anatomy.
+- **Recovery limits:** Healing rate, disease susceptibility, salt and oxygen tolerances, and response to pollution remain unmeasured.
+
+#### Cherry Drakes
+
+- **Documented vulnerabilities:** Their small size makes them vulnerable to larger predators and accidental crushing. They are kept as caged pets; confinement creates a husbandry context distinct from wild life.
+- **Injury assessment:** Wing damage threatens hovering and escape; a bite is ordinarily only a pinch and is not evidence of venom. Colour change is normal camouflage, not necessarily a sign of illness.
+- **Recovery limits:** No special regeneration or unusually rapid healing is established. Flight recovery after wing injury and safe captive-care requirements remain unknown.
+
+#### Cliff Wyverns
+
+- **Documented vulnerabilities:** They rely on ledges and updrafts because they can barely take off from flat ground. Grounding removes much of their mobility. Their foul, burning stomach oil is a defensive secretion, not evidence of immunity to burns.
+- **Injury assessment:** Wing damage, talon injury, and loss of access to a launch ledge can each impair survival. A grounded individual may be unable to escape even if its legs are uninjured.
+- **Recovery limits:** No membrane regeneration, bone repair rate, or return-to-flight timeline is established.
+
+#### Coldcrows
+
+- **Documented vulnerabilities:** They feed on carrion and gather around newly dead bodies. No special disease resistance is established by this scavenging behaviour.
+- **Injury assessment:** Distinguish ordinary feeding at a carcass from illness or abnormal behaviour. Potential exposure to decaying tissue is a research question, not proof that Coldcrows transmit Greywater Fever or any other disease.
+- **Recovery limits:** Their disease susceptibility, parasite burden, injury healing, and lifespan are not established.
+
+#### Dark Drakes
+
+- **Documented vulnerabilities:** They are adapted to deep, unlit caves and cannot stand light. Bright illumination can drive them away; it should not automatically be recorded as tissue injury.
+- **Injury assessment:** Their echo-based hunting and climbing claws are central to movement and feeding. Damage to sensory frills, claws, or limbs could impair function, but the severity and repair process are unknown.
+- **Recovery limits:** No immunity to cave pathogens, healing rate, or regeneration is established. Eyelessness is normal anatomy, not blindness acquired through disease.
+
+#### Deepwyrms
+
+- **Documented vulnerabilities:** They are adapted to crushing depths; at the surface they become dazed by light and pressure change. Rapid movement between depth zones is therefore a significant physiological stressor.
+- **Injury assessment:** Separate pressure-related distress from mechanical injury and from ordinary surface disorientation. Their long, ribbon-flat body and crest-based swimming make locomotor impairment consequential.
+- **Recovery limits:** Safe ascent rates, pressure recovery, injury healing, and tolerance thresholds are unmeasured. Do not assign human diving physiology directly to them.
+
+#### Ember Moss
+
+- **Documented vulnerabilities:** It grows on warm volcanic rock and burns slowly as a gathered fuel. Dry mats can catch fire easily.
+- **Injury assessment:** Distinguish ordinary drying, combustion, heat damage, and the confirmed syndrome Moss Blackening. A dark patch alone does not prove death or infection.
+- **Recovery limits:** Regrowth after burning, patch repair, and recovery from blackening are not established. Do not assume that every surviving edge can recolonise a burned mat.
+
+#### Greybacks
+
+- **Documented vulnerabilities:** They are heavy domesticated draft oxen used for ploughing and carts. Their work exposes them to sustained pulling loads; no special supernatural protection is recorded.
+- **Injury assessment:** Monitor load-related lameness, harness abrasion, hoof condition, and body condition as husbandry observations, not as additional named diseases. Their replacement by engines is a social and economic change, not a biological health condition.
+- **Recovery limits:** Safe working loads, rest requirements, common illnesses, and healing rates remain unrecorded. No disease resistance is established.
+
+#### Icewyrms
+
+- **Documented vulnerabilities:** They hunt beneath ice and haul out on floes; they are clumsy on land. Their dependence on breathing holes and access to water makes ice conditions relevant to survival.
+- **Injury assessment:** Distinguish ordinary terrestrial clumsiness from injury. Damage to paddle-feet, jaw, or body condition could compromise swimming and hunting, but no specific clinical syndrome is established.
+- **Recovery limits:** Healing rates, disease susceptibility, cold-injury thresholds, and response to loss of breathing access remain unknown.
+
+#### Lullweed
+
+- **Documented vulnerabilities:** Its brewed tea induces deep sleep, and excessive intake can prevent waking. This is a confirmed dose-related danger to consumers, not evidence that the living plant itself is diseased.
+- **Injury assessment:** Plant damage should be recorded by affected tissue and growth response. Do not infer that the plant suffers the same sedating effect as a consumer.
+- **Recovery limits:** Regrowth after cutting, resistance to pests, and response to drought or flooding are not established. No antidote or safe human dose is defined here.
+
+#### Mirewyrms
+
+- **Documented vulnerabilities:** They are powerful aquatic ambush predators but slow and clumsy on land. Hard winters kill young individuals, establishing a juvenile cold vulnerability.
+- **Injury assessment:** Water access, body condition, and ability to submerge and ambush are relevant functional measures. A stranded Mirewyrm is at a severe disadvantage, but the exact duration it can survive out of water is unknown.
+- **Recovery limits:** No healing rate, disease resistance, or regenerative ability is established. Their crushing coils and death roll are hunting abilities, not evidence of unusually strong tissue repair.
+
+#### Rimewhales
+
+- **Documented vulnerabilities:** They are long-lived, ice-associated filter feeders. Their ability to break ice by surfacing is a behaviour, not proof that every individual can withstand every ice thickness or collision.
+- **Injury assessment:** Harpoon wounds, calf separation, feeding impairment, and damage affecting surfacing should be recorded separately. A whale near its calf may be dangerous to people, but protective behaviour is not illness.
+- **Recovery limits:** Their lifespan exceeds two centuries, but this does not establish rapid healing or immunity. Wound closure, infection risk, and recovery after entanglement or harpoon injury remain unmeasured.
+
+#### Saltreed
+
+- **Documented vulnerabilities:** It grows in brackish marshes, spreads by roots, and returns after storms. Storm survival does not establish resistance to every salinity shift, contaminant, or prolonged submergence.
+- **Injury assessment:** Record root-bed disturbance, stem breakage, sediment loss, and whether new growth follows damage. Harvested stems are a human use, not evidence of plant disease.
+- **Recovery limits:** The speed and extent of regrowth after cutting, root damage, or prolonged flooding are unknown. Do not assign the recovery behaviour of other reeds to Saltreed.
+
+#### Seam Moths
+
+- **Documented vulnerabilities:** They follow Ichor and die within days when away from the Seams. Their dust causes Seamrot over time. This is a specific exposure hazard and dependence, not evidence that the moths themselves suffer Seamrot.
+- **Injury assessment:** Loss of access to a Seam is a lethal environmental separation for them. Record distance from Ichor-bearing habitat and survival time; do not treat their orientation as proof of general Ichor immunity.
+- **Recovery limits:** No recovery after separation, breeding response, or resistance to physical injury is established. Their dust hazard must not be generalised to other organisms.
+
+#### Sink Crawlers
+
+- **Documented vulnerabilities:** They are blind, avoid bright light, rely on vibration detection, and inhabit the Sink and deep caves. Their tough shell provides protection but does not establish invulnerability.
+- **Injury assessment:** Shell cracks, limb damage, and loss of vibration sensing may compromise movement and predator detection. Bright-light avoidance is normal behaviour, not a disease.
+- **Recovery limits:** Molting, shell repair, disease susceptibility, and healing after limb loss are not sufficiently established. Do not infer regeneration from their arthropod-like form.
+
+#### Sink Hydras
+
+- **Documented vulnerabilities:** Ichor near Seams causes new heads to bud from old wounds; the process is location-dependent. They also develop Seamrot, which eventually kills them.
+- **Injury assessment:** Distinguish ordinary injury from Ichor-mediated head budding. A wound away from a Seam is not confirmed to produce a new head. Seamrot is a progressive Ichor injury, not an infection.
+- **Recovery limits:** Head budding does not prove whole-body regeneration or immunity. No recovery rate, limit on head number, or treatment for Seamrot is established.
+
+#### Sootwings
+
+- **Documented vulnerabilities:** They tolerate extreme heat but can still start or suffer foundry fires. Their spark-flash is an oil-based ability, not proof of immunity to flame or smoke.
+- **Injury assessment:** Record heat exposure separately from direct flame injury, smoke exposure, and physical trauma. Their presence in chimneys and vents creates risks from structural collapse and sudden changes in heat.
+- **Recovery limits:** No burn resistance threshold, oil replenishment rate, or healing mechanism is established.
+
+#### Stormdrakes
+
+- **Documented vulnerabilities:** They remain aloft for weeks and are nearly helpless when grounded. Lightning strikes some individuals; survivors may glow faintly for months. The glow is a recorded post-strike effect, not a general disease sign.
+- **Injury assessment:** Distinguish surviving a lightning strike from escaping without injury. Grounding, wing damage, and inability to regain altitude can become life-threatening.
+- **Recovery limits:** The cause and physiological cost of the prolonged glow are not fully described. No lightning immunity, healing rate, or safe recovery interval is established.
+
+#### Titans
+
+- **Documented vulnerabilities:** Every Titan is an altered wild animal of a distinct kind. Ichor exposure changes and sustains them but also causes Seamrot, which kills them slowly over centuries.
+- **Injury assessment:** Health records must identify the Titan kind and distinguish ordinary animal injury from Ichor alteration and Seamrot progression. Do not treat all Titans as one anatomical species.
+- **Recovery limits:** Their great size and Ichor-supported mass do not establish universal regeneration or pathogen resistance. Kind-specific healing, disease susceptibility, and injury consequences remain unknown unless separately recorded.
+
+#### Vent Lizards
+
+- **Documented vulnerabilities:** They bask on rock too hot for people to touch but die within hours in cold. Their heat tolerance is therefore narrow and habitat-linked, not universal environmental resistance.
+- **Injury assessment:** Cold exposure is a documented lethal hazard. Thermal injury thresholds, dehydration risk, and damage from sudden vent changes have not been measured.
+- **Recovery limits:** No cold recovery, burn healing, disease resistance, or regeneration is established.
+
+#### Wailers
+
+- **Documented vulnerabilities:** They are ambush fish with strong jaws and are helpless when stranded. Their danger to people comes from luring and swallowing rescuers, not from a confirmed toxin or infectious agent.
+- **Injury assessment:** Stranding is a severe functional crisis. Assess gill or equivalent water-exchange function only if observed; exact respiratory anatomy and out-of-water survival are not established.
+- **Recovery limits:** No disease profile, wound healing rate, or tolerance of prolonged exposure is recorded.
+
+#### Widow's Lace
+
+- **Documented vulnerabilities:** It flowers only when the Widow's Tide floods the tidal flats at night and closes by morning. Its narrow flowering window is part of its life history, not a symptom of illness.
+- **Injury assessment:** Record loss of suitable tidal flooding, substrate disturbance, and damage to the root or flower separately. Its bitter root's effect on human focus does not establish a defence against herbivores or disease.
+- **Recovery limits:** Cultivation is not possible under established canon. Regrowth after damage, seed production, and recovery from disrupted tides remain unknown.
+
+#### Glassback
+
+- **Documented vulnerabilities:** It sheds its external shell as it grows and uses antennae to detect vibrations. The shell is protective but not indestructible; molting is a normal growth stage, not an injury.
+- **Injury assessment:** Distinguish a normal shed shell from a damaged or incomplete molt. Damage during the soft-shelled interval may be consequential, but the duration and exact vulnerability have not been measured.
+- **Recovery limits:** Limb regeneration, shell replacement after injury, disease susceptibility, and post-molt hardening time remain unknown.
+
+#### Forge Roaches
+
+- **Documented vulnerabilities:** They tolerate brief contact with hot surfaces but not direct flame, prolonged dry heat, or immersion. They shelter in narrow cracks and may contaminate stored food.
+- **Injury assessment:** Separate ordinary heat tolerance from lethal overheating, desiccation, and drowning. Food contamination is a storage and public-health concern; it does not establish that the roaches transmit a named disease.
+- **Recovery limits:** Molting, injury healing, parasite burden, and disease susceptibility are not established.
+
+#### Soot Rats
+
+- **Documented vulnerabilities:** They are vulnerable to cold exposure, traps, predators, and food shortage. They can carry parasites, but no specific parasite or human disease transmission route is identified.
+- **Injury assessment:** Record wounds from traps, gnawing damage, body condition, and ectoparasites separately. A parasite carrier is not automatically a disease vector.
+- **Recovery limits:** No species-specific immunity, reproductive cost of injury, or healing rate is established. Their commensal habitat does not prove adaptation to every urban toxin.
+
+#### Cinder Beetles
+
+- **Documented vulnerabilities:** They survive warm substrate and intermittent heat but not direct flame or sustained extreme temperatures. Their dark shell absorbs heat quickly.
+- **Injury assessment:** Distinguish normal warmth-associated activity from overheating and desiccation. Larval and adult exposure may differ, but stage-specific thresholds are unknown.
+- **Recovery limits:** Molting and metamorphic details, disease susceptibility, and repair after shell damage are not recorded.
+
+#### Drownfish
+
+- **Documented vulnerabilities:** They tolerate changing salinity and turbid water but require dissolved oxygen and cannot survive indefinitely in stagnant, oxygen-poor pools.
+- **Injury assessment:** Record dissolved oxygen, salinity, temperature, and visible respiratory distress together. Gill Pox is not assigned to Drownfish; its confirmed host remains unidentified within a Rimewater lineage.
+- **Recovery limits:** No disease resistance, parasite burden, wound healing rate, or safe oxygen threshold is established.
+
+#### Marsh Seals
+
+- **Documented vulnerabilities:** Their blubber and oxygen storage support cold-water diving, but they are less agile on land and vulnerable to Mirewyrm ambushes in narrow channels.
+- **Injury assessment:** Distinguish normal haul-out inactivity from illness. Wounds affecting flippers, blubber, or diving ability may impair feeding and escape, but internal anatomy and healing rates remain unmeasured.
+- **Recovery limits:** No specific immunity, parasite profile, or recovery time is established. Greyfin Seal Skin Parasites must not be assigned to Marsh Seals without evidence.
+
+#### Marsh Tusks
+
+- **Documented vulnerabilities:** They are strong, short-distance swimmers but vulnerable in deep channels and to large ambush predators. Their tusks can cause serious wounds when startled or protecting young.
+- **Injury assessment:** Record tusk damage, foot injury, and drowning risk separately. Their omnivorous diet does not establish resistance to contaminated food or water.
+- **Recovery limits:** No species-specific disease list, immunity, or wound-healing rate is established.
+
+#### Gullet Squid
+
+- **Documented vulnerabilities:** Their soft bodies are vulnerable to larger predators. Jet propulsion supports short pursuits and retreats; injury affecting mantle movement, arms, or tentacles could compromise escape and feeding.
+- **Injury assessment:** Ink release is a defensive response, not a symptom. Beak and arm injuries in large specimens may impair prey handling; no internal injury signs are established.
+- **Recovery limits:** Regrowth of arms, ink replenishment, disease susceptibility, and healing rate remain unknown.
+
+#### Gullet Silverfish
+
+- **Documented vulnerabilities:** They are adapted to deep-water pressure and suffer stress during rapid ascent. Reflective flanks are camouflage, not a protective barrier against injury.
+- **Injury assessment:** Record depth change and ascent speed alongside disorientation or loss of coordination. Do not apply Deep Pressure Sickness to this species as a confirmed diagnosis; its exact mechanism and host susceptibility remain unresolved.
+- **Recovery limits:** Safe ascent rates, pressure acclimation, and recovery from pressure stress are unmeasured.
+
+#### Blossom Moths
+
+- **Documented vulnerabilities:** Adults are vulnerable to birds, bats, and small dragons. Larvae feed on selected leaves and buds, with host range not fully mapped.
+- **Injury assessment:** Distinguish ordinary larval feeding damage from a plant disease or unusual outbreak. Adult wing damage compromises flight; the effect of larval injury on later development is unknown.
+- **Recovery limits:** No parasite list, disease resistance, metamorphic injury recovery, or lifespan-specific health profile is established.
+
+#### Vent Midges
+
+- **Documented vulnerabilities:** Larvae require moisture and are vulnerable to drying and sudden heat. Adults disperse in warm rising air.
+- **Injury assessment:** Record larval substrate moisture and temperature separately from adult flight conditions. A decline in adults may reflect failed emergence or dispersal rather than disease.
+- **Recovery limits:** No pathogen, parasite, immune mechanism, or recovery rate is established.
+
+#### Rime Shoalfish
+
+- **Documented vulnerabilities:** They are cold-adapted schooling fish and are vulnerable when schools are trapped against ice or shore. Schooling reduces individual predation risk but does not guarantee survival.
+- **Injury assessment:** Record crowding, entrapment, oxygen availability, and abnormal swimming. Gill Pox is not assigned to this species; the affected Rimewater fish lineage remains unidentified.
+- **Recovery limits:** No disease resistance, wound healing rate, or tolerance of prolonged entrapment is established.
+
+#### Seam Kestrels
+
+- **Documented vulnerabilities:** They rely on cliff ledges and gliding flight and are vulnerable to larger flying predators and loss of nesting ledges.
+- **Injury assessment:** Wing or tail damage may impair gliding and landing; nest-site loss is an ecological threat rather than a disease. Defensive dives near nests are normal behaviour.
+- **Recovery limits:** No species-specific disease profile, immunity, or flight recovery interval is established.
+
+#### Highroost Bats
+
+- **Documented vulnerabilities:** They are vulnerable during daylight roosting, cold snaps, and cave disturbance. Their echolocation supports hunting but does not establish resistance to hearing damage or respiratory disease.
+- **Injury assessment:** Distinguish ordinary daytime torpor or roosting from abnormal inactivity. Wing membrane injury can compromise flight; bites from handled bats can injure people, but no pathogen is identified by this fact.
+- **Recovery limits:** No parasite identity, disease transmission route, or wing repair rate is established.
+
+#### Stoneveil Fungus
+
+- **Documented vulnerabilities:** It requires persistent moisture and suitable substrate and is vulnerable to drying, disturbance, and prolonged heat.
+- **Injury assessment:** Record patch boundaries, substrate moisture, and whether growth resumes after conditions change. A damaged or absent fruiting cup does not prove the entire fungal mat is dead.
+- **Recovery limits:** Regrowth from surviving tissue, spore dispersal, and recovery after desiccation are unknown. Do not assume Gravecap or Mycel behaviour applies to this separate fungus.
+
+#### Understone Mites
+
+- **Documented vulnerabilities:** They depend on humid stone seams, fungal mats, and organic debris and avoid light and drying. Their minute size makes direct injury assessment difficult.
+- **Injury assessment:** Distinguish a decline in visible mites from changes in moisture, fungal food, or sampling conditions. No parasitic relationship to larger cave animals is established.
+- **Recovery limits:** Molting, reproduction, pathogen susceptibility, and recovery after desiccation remain unmeasured.
+
+#### Drownland Mudclams
+
+- **Documented vulnerabilities:** They require submerged or regularly flooded sediment and may die after prolonged exposure to unsuitable salinity, heat, or stagnant polluted water.
+- **Injury assessment:** Record bed exposure, sediment condition, salinity, temperature, and valve response. Do not attribute Greywater Fever to mudclams; no animal transmission route is established.
+- **Recovery limits:** Valve closure is a response to exposure, not proof of survival. Reburial, recovery after pollution, and tissue repair rates remain unknown.
+
+#### Sink Siltwings
+
+- **Documented vulnerabilities:** They occupy damp lower-Sink ledges and avoid exposed dry stone. Their association with Ichor-rich ground does not make them immune to Ichor effects.
+- **Injury assessment:** Record moisture, substrate, and local food availability before diagnosing a population decline. Reduced vision is part of their known description, not an acquired disorder.
+- **Recovery limits:** No life-stage-specific disease profile, healing, or resistance is established.
+
+#### Greyroot Bark Gnats
+
+- **Documented vulnerabilities:** They are small and short-lived, using bark, hollows, and leaf litter as habitat. Their diet and larval development remain unresolved.
+- **Injury assessment:** Changes in abundance may reflect season, weather, or unrecorded life stages; they do not establish disease. No pollination or tree-parasitism role is confirmed.
+- **Recovery limits:** No pathogen, parasite, host damage, or population recovery rate is established.
+
+#### Rimewater Glassfloat
+
+- **Documented vulnerabilities:** This microscopic photosynthetic organism depends on light, suitable water chemistry, and liquid water. Dense persistent ice may limit its habitat, but its response has not been measured.
+- **Injury assessment:** Record light, ice cover, water chemistry, and bloom density. A reduction in visible abundance is not automatically disease; seasonal production and physical dispersal may explain it.
+- **Recovery limits:** Cell repair, resting stages, bloom recovery, and susceptibility to pathogens are unknown. Do not invent a microbial pathogen or treat all plankton as one organism.
+
+#### Drownland Mudglass Stilt
+
+- **Documented vulnerabilities:** It feeds on open mudflats and shallow channels, where soft ground and aquatic predators expose it to danger.
+- **Injury assessment:** Leg or foot damage may impair wading and feeding; disturbance or loss of exposed feeding ground may cause displacement without illness. Flight distance and escape behaviour remain unmeasured.
+- **Recovery limits:** No species-specific disease, parasite, immunity, or healing profile is established.
+
+#### Warmcrack Skink
+
+- **Documented vulnerabilities:** It uses warm stone and narrow fissures in the Warm Barrens. Cold tolerance and upper thermal limits are unknown; direct Ichor exposure does not protect it from Seamrot.
+- **Injury assessment:** Record substrate temperature, access to refuge, and hydration conditions before assigning a cause to inactivity. Its small size and use of cracks may make injuries difficult to observe.
+- **Recovery limits:** No healing rate, disease susceptibility, or regeneration is established.
+
 #### Special lifeforms — health boundaries that must not be conflated
 
 - **Leviathans:** Their Ichor sustenance, bond to their own Ancient, and eventual reformation after Ancient death are exceptional canon. Reformation is not ordinary wound healing, and no general immunity to disease, poison, or injury follows from their longevity. Their exact susceptibility to ordinary pathogens remains unknown.

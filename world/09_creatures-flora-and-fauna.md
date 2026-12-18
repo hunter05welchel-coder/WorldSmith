@@ -66,21 +66,20 @@ This register tracks every organism currently named in the established creatures
 
 ### Related peoples and species
 
-These are documented in [[05 > Peoples and Species]] and [[22 > Biological Atlas]], rather than being duplicated as ordinary fauna entries. Their visual catalog treatment can follow the same presentation standard where useful.
+These are documented in [[05 > Peoples and Species]] and [[22 > Biological Atlas]], rather than being duplicated as ordinary fauna entries. **No new species biocharts are required for these peoples.** Their existing documentation and imagery remain as they are.
 
-| People / species | Source status | Existing image/catalog status | Separate biochart status |
-|---|---|---|
-| Humans | Existing canon | Not started | Not started |
-| Hollowborn | Existing canon | Not started | Not started |
-| Deepfolk | Existing canon | Not started | Not started |
-| Tidekin | Existing canon | Not started | Not started |
-| Ashkin | Existing canon | Not started | Not started |
-| The Mycel | Existing canon | Not started | Not started |
+| People / species | Source status | Existing documentation / imagery | New biochart requirement |
+|---|---|---|---|
+| Humans | Existing canon | Preserve existing material | Not required |
+| Hollowborn | Existing canon | Preserve existing material | Not required |
+| Deepfolk | Existing canon | Preserve existing material | Not required |
+| Tidekin | Existing canon | Preserve existing material | Not required |
+| Ashkin | Existing canon | Preserve existing material | Not required |
+| The Mycel | Existing canon | Preserve existing material | Not required |
 
 ### Scientific biochart register rules
 
 - Every organism in the inventory above requires one separate scientific biochart image; all are currently **Not started**. This is a separate deliverable from, and must not overwrite, its existing single-species image.
-- The same separate biochart requirement is tracked for the six peoples / species listed above.
 - Biocharts use the owner-approved Glassback reference strictly as a layout standard. It is not biological evidence or a species illustration.
 - Biochart sections are selected according to organism type and established evidence: classification, anatomy, physiology, measurements, habitat and range, diet, senses, movement, behavior, life history, reproduction, ecological relationships, and magical adaptations where canon supports them. Irrelevant sections are omitted.
 - Every statement and visual callout must be traceable to established canon or clearly marked as an estimate / unknown. No invented scientific names, taxonomy ranks, measurements, organs, lifespans, or reproductive details.

@@ -1258,7 +1258,9 @@ This ledger records what is actually established for selected non-dragon organis
 - **Eggs and early development — unknown:** Egg form, number, attachment, incubation, larval stage, juvenile habitat, parental care, and juvenile diet are unrecorded. Human-sized adults do not establish egg size or fecundity.
 - **Maturity and lifespan — provisional / unknown:** The atlas's 15–25-year lifespan is a working estimate only. Age at maturity, growth rate, breeding interval, and age-specific survival have not been measured.
 - **Population and human encounter data:** The count of a few hundred and the report of a few swimmers taken each month are recorded descriptions, not a standardized census or mortality survey. Increased attacks during floods may reflect more people entering channels, altered visibility, or animal movement; it is not evidence of a breeding pulse or population growth.
-- **Life-history boundary:** Keep channel spawning and the 15–25-year lifespan explicitly provisional. Do not infer fecundity from human attack frequency, or treat flood-associated encounters as reproductive seasonality.### Drownfish
+- **Life-history boundary:** Keep channel spawning and the 15–25-year lifespan explicitly provisional. Do not infer fecundity from human attack frequency, or treat flood-associated encounters as reproductive seasonality.
+
+### Drownfish
 - **Recorded movement and ecology:** Common in connected Drownlands tidal channels, drowned-forest pools, and brackish estuaries. Abundance shifts with salinity, floodwater, and seasonal movement between estuary and coast. They form loose shoals when food is abundant and disperse into flooded woodland at high water.
 - **Reproductive mode — unknown:** No egg, spawning, live-bearing, or fertilisation observation is recorded. Fish classification does not establish a particular reproductive strategy.
 - **Breeding habitat and timing — unknown:** Estuary, coast, channel, and flooded woodland are feeding and movement habitats; none is confirmed as a spawning ground. Breeding season, salinity at spawning, substrate, current, and whether adults migrate specifically to reproduce are unrecorded.

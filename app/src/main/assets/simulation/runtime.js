@@ -154,7 +154,7 @@
         spatialState: clone(spatialState)
       });
       snapshot.activationState = lifecycle === 'stillness' ? 'stillness' : 'paused';
-      if (lifecycle === 'paused') snapshot.activationEvidence = clone(readiness);
+      if (lifecycle !== 'stillness') snapshot.activationEvidence = clone(readiness);
       return snapshot;
     }
     function saveStagedCheckpoint(stage, worldTimeMs, fractionalMs, pendingSkipValue) {

@@ -34,6 +34,7 @@
       ids.add(account.id);
     });
     const reservationIds = new Set();
+    const pendingByAccount = new Map();
     ledger.reservations.forEach(item => {
       text(item.id, 'reservation ID'); text(item.accountId, 'reservation account ID');
       text(item.deedId, 'reservation Deed ID'); text(item.sourceReference, 'reservation source reference');
@@ -42,6 +43,10 @@
       if (reservationIds.has(item.id)) throw new Error('duplicate reservation ID: ' + item.id);
       reservationIds.add(item.id);
       if (!ids.has(item.accountId)) throw new Error('reservation references unknown account: ' + item.accountId);
+      if (item.status === 'reserved') pendingByAccount.set(item.accountId, (pendingByAccount.get(item.accountId) || 0) + item.amount);
+    });
+    ledger.accounts.forEach(account => {
+      if ((pendingByAccount.get(account.id) || 0) !== account.reserved) throw new Error('pending reservations do not reconcile to reserved balance: ' + account.id);
     });
     const txIds = new Set();
     ledger.transactions.forEach(tx => {

@@ -902,6 +902,8 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Human interaction and uses — unknown:** Domestication, riding, handling safety, harvest, shell use, and danger to people are not established. The catalog explicitly does not confirm that Glassbacks can be domesticated or ridden. No practical use or cultural practice should be added without evidence.
 - **Canon and image guardrail:** The owner rejected a generated Glassback image. Do not reuse it or treat the owner-approved catalog reference as a depiction of the species. The image reference governs catalog presentation only. Physical description must continue to follow written canon, and unknown anatomy must remain unknown.
 
+- **Water balance and excretion — unresolved:** The association with underground water systems does not establish whether Glassbacks drink, absorb water through a body surface, remain submerged, or obtain sufficient moisture from food. Their water requirements, drying tolerance, and waste-removal anatomy are all unknown. Arthropod-like excretory organs cannot safely be assigned because even their finer taxonomic placement and internal anatomy are unrecorded. Nitrogen-waste chemistry, waste form, output, and any role of the layered shell in limiting water loss remain open research questions.
+
 **Measurements and observations still needed:** body length and mass; appendage count and anatomy; shell structure and chemistry; moulting stages and timing; antenna structure and vibration sensitivity; exact habitat and water relationship; respiration and water balance; prey and feeding method; locomotion; predators; reproductive mode and juvenile development; population and range; and any verified human use.
 
 
@@ -919,6 +921,8 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Reproduction and development — unknown:** Eggs, larvae, pupae, breeding season, mating, colony structure, lifespan while near a Seam, and population renewal are unrecorded. Their countless numbers do not establish high fecundity, and their short survival away from Seams does not establish how long they live within Seam habitats.
 - **Ecological and human relationships — canon:** Their swarms draw diggers toward leavings. They are not intelligent and have no established domestication or useful harvest. Their dust creates a health hazard through its association with Seamrot. The full ecological role of their feeding and whether they have predators are unknown.
 - **Folklore — canon:** A Seam Moth landing on someone means a being is watching. This is folklore and does not establish that a being is actually observing the person or that the moth acts as a messenger.
+
+- **Water balance and waste handling — unresolved:** Drinking from ichor-soaked ground is recorded, but the exact material taken up and its role in hydration or nutrition are unknown. This behavior does not establish that Ichor is metabolized as ordinary food, nor that Ichor is a waste product. The moths' ordinary water requirements, water-loss rate, and use of non-Seam water have not been measured. Their excretory anatomy and nitrogen-waste chemistry are undocumented; no specific insect excretory organ or waste compound should be added as fact. The hazardous dust associated with Seamrot is a separate recorded phenomenon and must not be casually labelled excrement or ordinary metabolic waste.
 
 **Measurements and observations still needed:** body and wing dimensions; glow spectrum and energy source; feeding anatomy and intake; mechanism and range of Ichor tracking; exact survival away from Seams; dust composition and exposure pathway; Seamrot dose and latency relationship; flight and swarm behavior; reproduction and development; lifespan near Seams; predators; and population density along different Seam sections.
 
@@ -974,6 +978,8 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Food-web role — recorded / unresolved:** They provide insect prey for Cherry Drakes. Their predators, larval food sources, and effect on bloodbirch or cherry trees are unrecorded. Do not infer pollination from adult presence near flowers.
 - **Reproduction and population — unknown:** Egg placement, larval form, metamorphosis, generation time, and abundance are not recorded.
 - **Human interaction — unknown:** No established use, pest status, or economic impact is recorded.
+
+- **Water balance and excretion — unknown:** Moist Greyroot habitats are a provisional habitat model, not proof of a specific moisture requirement. Drinking behavior, larval water source, water-loss rate, drying tolerance, and any dependence on bark or hollow-trunk humidity have not been observed. Their taxonomic placement and internal anatomy are too poorly described to assign a specific excretory system. Nitrogen-waste chemistry, waste form, and output are unrecorded. Do not assume sap feeding, nectar feeding, or fungal feeding to explain hydration; the gnat's diet at every life stage remains unknown.
 
 **Measurements and observations still needed:** adult and larval anatomy; mouthparts; diet at each life stage; breeding sites; seasonal emergence; pollination tests; predator list; lifespan; and abundance across Greyroot.
 

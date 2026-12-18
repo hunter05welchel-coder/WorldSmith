@@ -594,6 +594,54 @@ const recoveredAcceptance = recoveredDecisionRuntime.acceptDecisionResponse(dura
   proposal: { intention: 'resume the eligible action', action: { id: 'revision-action', targetId: 'self' } }
 }));
 ok(recoveredAcceptance.ok, 'a pending decision can be accepted after runtime restart using its persisted envelope');
+const decisionFailureFiles = {};
+const decisionFailureBase = Persistence.createSaveStore({
+  readFile: name => decisionFailureFiles[name] || '',
+  writeFile: (name, value) => { decisionFailureFiles[name] = value; return true; }
+}, { prefix: 'decision-ledger-failure' });
+let rejectDecisionWrite = false;
+const decisionFailureStore = {
+  save(snapshot) { if (rejectDecisionWrite) throw new Error('simulated decision ledger write failure'); return decisionFailureBase.save(snapshot); },
+  load() { return decisionFailureBase.load(); },
+  inspect() { return decisionFailureBase.inspect(); }
+};
+const decisionFailureRuntime = Runtime.createRuntime(testSeed, { saveStore: decisionFailureStore });
+decisionFailureRuntime.addMindBible({
+  entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,
+  identity: { name: 'Failure Recovery Witness' }, nature: {}, perception: {}, personality: {},
+  drives: {}, capabilities: {}, voice: {}, relationships: [], memories: [],
+  knowledge: [], activeIntentions: [], conditions: {}
+});
+Runtime.REQUIRED_READINESS.forEach(component => decisionFailureRuntime.markReady(component, Readiness.createTestEvidence(component)));
+decisionFailureRuntime.activate(true, 950);
+decisionFailureRuntime.enterMarrow(950);
+rejectDecisionWrite = true;
+assert.throws(() => decisionFailureRuntime.createDecisionEnvelope(fixtureId, envelopeSituation, {
+  decisionId: 'decision:failure:1', contextSchemaVersion: 'mind-context-v1',
+  providerConfigVersion: 'provider-config:1', idempotencyKey: 'idempotency:failure:1'
+}), /simulated decision ledger write failure/); checks++;
+rejectDecisionWrite = false;
+const retryEnvelope = decisionFailureRuntime.createDecisionEnvelope(fixtureId, envelopeSituation, {
+  decisionId: 'decision:failure:1', contextSchemaVersion: 'mind-context-v1',
+  providerConfigVersion: 'provider-config:1', idempotencyKey: 'idempotency:failure:1'
+});
+ok(retryEnvelope.decisionId === 'decision:failure:1', 'failed envelope persistence leaves the ID available for a safe retry');
+rejectDecisionWrite = true;
+const retryResponseIdentity = {
+  decisionId: retryEnvelope.decisionId, entityId: retryEnvelope.entityId,
+  worldRevision: retryEnvelope.worldRevision, mindRevision: retryEnvelope.mindRevision,
+  contextSchemaVersion: retryEnvelope.contextSchemaVersion,
+  providerConfigVersion: retryEnvelope.providerConfigVersion,
+  idempotencyKey: retryEnvelope.idempotencyKey
+};
+assert.throws(() => decisionFailureRuntime.acceptDecisionResponse(retryEnvelope, Object.assign({}, retryResponseIdentity, {
+  proposal: { intention: 'retry after storage recovers', action: { id: 'revision-action', targetId: 'self' } }
+})), /simulated decision ledger write failure/); checks++;
+rejectDecisionWrite = false;
+const retriedAcceptance = decisionFailureRuntime.acceptDecisionResponse(retryEnvelope, Object.assign({}, retryResponseIdentity, {
+  proposal: { intention: 'retry after storage recovers', action: { id: 'revision-action', targetId: 'self' } }
+}));
+ok(retriedAcceptance.ok, 'failed acceptance persistence leaves the pending envelope intact for retry');
 const acceptedSaved = decisionBaseStore.load();
 ok(acceptedSaved.ok && acceptedSaved.state.decisionLedger.entries.some(entry => entry.envelope.decisionId === durableEnvelope.decisionId && entry.status === 'accepted'),
   'runtime persists the accepted proposal before consuming its in-memory decision');

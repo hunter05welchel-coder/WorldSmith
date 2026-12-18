@@ -91,3 +91,10 @@ The existing canon log in `world/15_changelog-and-open-questions.md` is a separa
 These are genuine open canon/research topics, but they are **not** a numbered continuation of AI-01–AI-13 and are not automatically mandatory blockers for the current provider-gateway engineering work. Before presenting any of them as owner questions, inspect their source entries and prior conversation decisions. Some may be answerable through research or implementation without another interview.
 
 Other previously established canon guardrails in the same log include the one-way Quiet (no returning souls), human lineages remaining one species, and biological atlases supplementing rather than replacing established species canon. These must be preserved without re-asking.
+
+
+## Implementation progress checkpoint: durable decision persistence
+
+As of 2026-12-18, the decision-ledger foundation is connected to runtime snapshot creation, staged process checkpoints, and runtime decision issuance/acceptance. Issuance persists before an envelope is exposed; pending envelopes restore after restart; accepted normalized proposals and stale expirations persist before in-memory consumption; duplicate replay is rejected. The runtime restart/replay regression is included in CI.
+
+This closes only the durable-envelope lifecycle portion. The accepted-proposal-to-world transaction remains open: proposal acceptance must still be staged with memory effects, Deed/process execution, resources, clock changes, causal events, and spatial projection as one recoverable commit. Provider gateway, provider adapters, credential vault, budget reservations, concurrent dispatch, production process catalogue, complete visual projection, and real production readiness verifiers remain unimplemented. Stillness, activation gate, and world clock remain unchanged.

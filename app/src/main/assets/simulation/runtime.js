@@ -132,26 +132,29 @@
     }
 
     function assertActive() { if (lifecycle !== 'active') throw new Error('the integrated Marrow world is not active'); }
-    function buildSnapshot() {
+    function buildSnapshot(overrides) {
+      const staged = overrides || {};
       const frozenClock = clock.isActive() ? clock.checkpoint() : clock.snapshot();
-      spatialState.worldTimeMs = frozenClock.elapsedMs;
-      spatialState.lastEventSequence = journal.lastSequence();
+      const snapshotJournal = staged.journal || journal;
+      const snapshotSpatialState = clone(staged.spatialState || spatialState);
+      snapshotSpatialState.worldTimeMs = frozenClock.elapsedMs;
+      snapshotSpatialState.lastEventSequence = snapshotJournal.lastSequence();
       const snapshot = Snapshots.createSnapshot({
         worldId,
-        worldRevision,
+        worldRevision: staged.worldRevision == null ? worldRevision : staged.worldRevision,
         canonRevision: input.canonRevision,
         engineVersion: input.engineVersion,
         clock: frozenClock,
         randomState: random.snapshot(),
-        lastEventSequence: journal.lastSequence(),
-        entities: registry.snapshot(),
-        relationships,
-        processes: scheduler.pending(),
-        journal: journal.list(),
-        mindBibles: Array.from(minds.values()).map(clone),
+        lastEventSequence: snapshotJournal.lastSequence(),
+        entities: staged.entities || registry.snapshot(),
+        relationships: staged.relationships || relationships,
+        processes: staged.processes || scheduler.pending(),
+        journal: snapshotJournal.list(),
+        mindBibles: staged.mindBibles || Array.from(minds.values()).map(clone),
         pendingSkip: clone(pendingSkip),
-        decisionLedger: clone(decisionLedger),
-        spatialState: clone(spatialState)
+        decisionLedger: staged.decisionLedger || clone(decisionLedger),
+        spatialState: snapshotSpatialState
       });
       snapshot.activationState = lifecycle === 'stillness' ? 'stillness' : 'paused';
       if (lifecycle !== 'stillness') snapshot.activationEvidence = clone(readiness);
@@ -809,15 +812,77 @@
         if (JSON.stringify(pendingEnvelope) !== JSON.stringify(envelope)) return { ok: false, stale: false, errors: ['response envelope does not match the durably issued decision'] };
         const validation = Decisions.validateEnvelopeResponse(envelope, response);
         if (!validation.ok) return { ok: false, stale: false, errors: validation.errors };
+        const contextProposal = clone(validation.proposal);
         validation.proposal.entityId = actualEntityId;
         if (validation.proposal.action.targetId === 'self') validation.proposal.action.targetId = actualEntityId;
         const settledLedger = DecisionLedger.settle(decisionLedger, decisionId, 'accepted', {
-          decisionId, entityId: actualEntityId, proposal: clone(validation.proposal)
+          decisionId, entityId: actualEntityId,
+          worldRevision: envelope.worldRevision, mindRevision: envelope.mindRevision,
+          contextSchemaVersion: envelope.contextSchemaVersion,
+          providerConfigVersion: envelope.providerConfigVersion,
+          idempotencyKey: envelope.idempotencyKey,
+          proposal: contextProposal
         });
         persistDecisionLedger(settledLedger);
         pendingDecisionEnvelopes.delete(decisionId);
         consumedDecisionIds.add(decisionId);
         return { ok: true, stale: false, proposal: validation.proposal };
+      },
+      commitDecisionProposal(decisionId) {
+        assertActive();
+        if (!saveStore) throw new Error('a durable save store is required before committing an accepted intention');
+        const actualDecisionId = id(decisionId, 'decision ID');
+        const entry = decisionLedger.entries.find(item => item.envelope.decisionId === actualDecisionId);
+        if (!entry) throw new Error('unknown decision ID: ' + actualDecisionId);
+        if (entry.status !== 'accepted') throw new Error('only accepted decisions can become active intentions');
+        const actualEntityId = entry.envelope.entityId;
+        const bible = minds.get(actualEntityId);
+        if (!bible) throw new Error('decision mind no longer exists');
+        const freshness = Decisions.checkFreshness(entry.envelope, { worldRevision, mindRevision: bible.revision });
+        if (!freshness.fresh) return { ok: false, stale: true, reason: freshness.reason };
+        const checked = Decisions.validateEnvelopeResponse(entry.envelope, entry.response);
+        if (!checked.ok) throw new Error('stored accepted proposal no longer validates: ' + checked.errors.join('; '));
+        const proposal = clone(checked.proposal);
+        proposal.entityId = actualEntityId;
+        if (proposal.action.targetId === 'self') proposal.action.targetId = actualEntityId;
+        const intentionId = 'intention:' + actualDecisionId;
+        const now = clock.elapsedMs();
+        const stagedBible = Minds.addIntention(bible, {
+          id: intentionId, decisionId: actualDecisionId,
+          content: proposal.intention, action: clone(proposal.action), createdAtMs: now
+        });
+        const stagedMinds = new Map(minds);
+        stagedMinds.set(actualEntityId, stagedBible);
+        const eventId = 'decision-intention:' + actualDecisionId;
+        const stagedJournal = makeJournal(worldId, journal.list());
+        const event = {
+          id: eventId,
+          type: 'mind-intention-formed',
+          worldTimeMs: now,
+          actorIds: [actualEntityId],
+          targetIds: proposal.action.targetId && proposal.action.targetId !== actualEntityId ? [proposal.action.targetId] : [],
+          payload: { decisionId: actualDecisionId, intentionId, intention: proposal.intention, actionId: proposal.action.id }
+        };
+        validateEvent(event, now, registry, stagedJournal);
+        stagedJournal.append(event);
+        const nextWorldRevision = worldRevision + 1;
+        const nextLedger = DecisionLedger.commit(decisionLedger, actualDecisionId, {
+          eventId, worldRevision: nextWorldRevision, mindRevision: stagedBible.revision
+        });
+        const stagedSnapshot = buildSnapshot({
+          worldRevision: nextWorldRevision,
+          journal: stagedJournal,
+          mindBibles: Array.from(stagedMinds.values()).map(clone),
+          decisionLedger: nextLedger,
+          spatialState: clone(spatialState)
+        });
+        Snapshots.saveSnapshot(saveStore, stagedSnapshot);
+        minds = stagedMinds;
+        journal = stagedJournal;
+        decisionLedger = nextLedger;
+        worldRevision = nextWorldRevision;
+        consumedDecisionIds.add(actualDecisionId);
+        return { ok: true, intention: clone(stagedBible.activeIntentions[stagedBible.activeIntentions.length - 1]), event: clone(event) };
       },
       validateDecision(entityId, situation, proposal) {
         const result = Decisions.validateProposal(this.mindContext(entityId, situation), proposal);

@@ -345,9 +345,16 @@
             throw new Error('unknown relationship operation: ' + operation);
           }
         });
+        const cancelledProcessIds = new Set();
         cancellations.forEach(processId => {
           id(processId, 'cancelled process id');
-          stagedScheduler.cancel(processId);
+          if (cancelledProcessIds.has(processId)) {
+            throw new Error('process transaction cannot cancel the same process more than once: ' + processId);
+          }
+          cancelledProcessIds.add(processId);
+          if (!stagedScheduler.cancel(processId)) {
+            throw new Error('process transaction cannot cancel a process that is not pending: ' + processId);
+          }
         });
         schedules.forEach(process => {
           record(process, 'scheduled process');

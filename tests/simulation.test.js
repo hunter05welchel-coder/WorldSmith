@@ -19,7 +19,9 @@ ok(clock.suspend(100010) === 1510, 'suspending without elapsed time is stable');
 ok(clock.advanceSkip(Core.DAY_MS) === 1510 + Core.DAY_MS, 'skip advances a full 26-hour day while suspended');
 ok(clock.snapshot().running === false, 'suspended clock can be saved');
 clock.resume(200000);
-assert.throws(() => clock.snapshot(), /suspend/); // active clocks must be frozen before saving
+const liveCheckpoint = clock.checkpoint();
+ok(liveCheckpoint.running === false && liveCheckpoint.elapsedMs === clock.elapsedMs() && clock.isActive(), 'active clock checkpoint captures the last committed position without pausing or advancing time');
+assert.throws(() => clock.snapshot(), /suspend/); // ordinary snapshots still require an explicitly suspended clock
 assert.throws(() => clock.advanceSkip(1000), /suspended clock/); checks++;
 assert.throws(() => clock.advanceTo(199999), /backwards/); checks++;
 clock.suspend(200000);

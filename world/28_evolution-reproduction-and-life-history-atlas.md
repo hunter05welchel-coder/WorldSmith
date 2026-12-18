@@ -1295,5 +1295,88 @@ This ledger records what is actually established for selected non-dragon organis
 - A breeding pair's presence does not establish successful hatching or recruitment. Nest survival, hatchling survival, juvenile feeding success, and adult mortality remain necessary for a defensible population model.
 - The recorded population of about forty must not be used to reverse-engineer an assumed clutch size or survival rate.
 
+### Sink Crawlers
+- **Recorded lifespan and ecology:** A few thousand inhabit the Sink and deep caves of the Spine. They hunt alone in fog and darkness, detect footsteps through vibration, and move toward the rim in hard winters. They live sixty years or more. Deepfolk eat their legs; their shells are used for light armor.
+- **Reproductive mode — unresolved:** The source classifies them as giant cave arthropods but does not record eggs, live-bearing, mating, or any reproductive structure. The woodlouse comparison is visual and does not establish a precise arthropod group or reproductive mode.
+- **Breeding habitat and timing — unknown:** No mating season, courtship, burrow, nursery chamber, egg-laying site, or seasonal reproductive movement is recorded. Winter movement toward the rim is not evidence of breeding migration.
+- **Early development — unknown:** Offspring number, egg or juvenile form, parental care, growth stages, shell development, and age at maturity are unrecorded. The adult shell and many-legged body plan do not establish a particular moulting schedule.
+- **Longevity and recruitment:** The recorded lifespan of sixty years or more indicates that individuals can persist for decades, but it does not establish slow reproduction or a particular breeding interval. No age structure, juvenile survival, or recruitment rate is available for the few-thousand population.
+- **Human pressure:** Shell and leg harvesting are established uses; the scale and effect of removal on local populations are unknown. Yoking one individual beneath the Ashen Keep does not establish captive breeding.
+- **Life-history boundary:** Preserve the sixty-year minimum lifespan and winter movement. Do not infer egg-laying, clutch size, or reproductive timing from the visual woodlouse comparison.
+
+### Mirewyrms
+- **Recorded population and movement:** About three hundred inhabit Drownlands tidal channels and drowned forests. They are spreading inland as the coast sinks. Tidekin hunt them; hard winters kill the young.
+- **Reproductive mode — working model:** Egg-laying in warm, sheltered banks is the existing atlas model, not a directly documented nest or egg observation. Keep it provisional.
+- **Breeding habitat and season — unresolved:** Sheltered banks are a plausible nesting location, but nest structure, bank material, flooding risk, incubation temperature, breeding season, and whether adults return to the same site are unknown. Inland expansion tracks changing wet habitat; it is not proof of a breeding migration.
+- **Clutch and development — unknown:** Clutch size, egg dimensions, incubation, hatchling size, early aquatic ability, parental care, and time to independent hunting are unrecorded. Hard winters kill young, but the vulnerable age stages and mechanism of mortality have not been measured.
+- **Maturity and lifespan — unknown:** Age at first breeding, adult lifespan, breeding interval, and adult mortality are not established. The adult population estimate cannot be used to reverse-engineer a clutch size.
+- **Life-history boundary:** Retain egg-laying in warm sheltered banks only as a working model and hard-winter mortality of young as recorded. Do not assign clutch size, incubation, or parental care without evidence.
+
+### Deepwyrms
+- **Recorded ecology and abundance:** A few dozen at most inhabit the Gullet and deep Hollow Sea. They remain in deep water and surface only during storms or to die. They eat squid and deep fish and sometimes drowned bodies; the dorsal crest provides swimming propulsion.
+- **Reproductive mode — unknown:** No mating, egg, embryo, juvenile, or breeding-ground observation is recorded. The oarfish comparison describes body form, not taxonomy or reproductive biology.
+- **Breeding habitat and timing — unknown:** Deep habitat is recorded, but no depth, temperature, pressure, current, or season is identified as a breeding condition. Their rare surfacing is not evidence of spawning.
+- **Early development — unknown:** Offspring form, egg or live-bearing mode, juvenile depth range, parental care, growth, age at maturity, and juvenile survival are all unrecorded. Adult tolerance of crushing pressure cannot be assumed for embryos or young.
+- **Population renewal:** “A few dozen at most” is an approximate known count, not a complete census. Their deep habitat and infrequent surfacing create severe detection bias. No recruitment, adult survival, or harvest rate is available; stranded oil collection is salvage, not a regular fishery.
+- **Life-history boundary:** Do not infer deep-water spawning or a particular reproductive mode from the sea-serpent/oarfish comparison. Keep all life stages beyond the known adult form unresolved.
+
+### Icewyrms
+- **Recorded movement and ecology:** About eight hundred follow the ice edge north and south with the seasons. They hunt beneath ice, scrape breathing-holes open, haul out on floes to bask, and hunt seals, fish, and Rimewhale calves in packs. Pale hunters take a few each year.
+- **Reproductive mode — working model:** Egg-laying in sheltered ice-edge dens is the current atlas model, but no nest or egg has been directly documented in the source entry. Retain it as provisional.
+- **Breeding habitat and season — unknown:** The migration route is recorded broadly, but breeding grounds, den locations, laying season, den fidelity, and whether adults separate from hunting packs to reproduce are unknown. Floe haul-outs are not automatically nesting sites.
+- **Clutch and incubation — unknown:** Clutch size, egg dimensions, shell, incubation duration, temperature requirements, and parental guarding are unrecorded. The thick adult fat layer does not establish how embryos tolerate cold.
+- **Hatchlings and juvenile survival — unresolved:** Hatchling size, swimming ability, first access to breathing holes, prey size, parental care, and age at independent hunting are unknown. Hard ice, cold, food access, and predation may affect young, but no juvenile mortality rate is recorded.
+- **Maturity and lifespan — unknown:** Age at first breeding, adult lifespan, breeding interval, and reproductive senescence are not established.
+- **Population and harvest:** The recorded annual take is “a few” from a population of about eight hundred. Without age and sex composition, recruitment, and adult survival, this cannot be declared sustainable.
+- **Life-history boundary:** Keep ice-edge den egg-laying as a working model. Do not assign clutch size, incubation, or breeding timing from seal-like body form or seasonal migration.
+
+### Dark Drakes
+- **Recorded ecology and abundance:** A few hundred inhabit the deepest caves under the Spine and unlit branches of the Deep Roads. They are eyeless, hunt by clicking and listening to echoes, flee lamplight, and eat Blindfish, Cave Shrimp, Sink Crawlers, and Deepfolk who stray.
+- **Reproductive mode — working model:** Small clutches in deep cave chambers are the existing atlas hypothesis. No egg, nest, hatchling, or breeding observation is recorded; keep the model provisional.
+- **Breeding habitat and timing — unknown:** Deep caves are the recorded habitat, but no particular chamber, substrate, temperature, humidity, or season is identified as a breeding site. Their light intolerance does not establish that eggs require total darkness.
+- **Clutch and development — unknown:** Egg number, dimensions, incubation, hatchling sensory development, juvenile diet, growth, and age at maturity are unrecorded. Adult echolocation cannot be assumed to function at full range in newly hatched young.
+- **Parental care and social structure — unknown:** The source describes clever animal intelligence and solitary or hunting behavior only where recorded; it does not establish mating pairs, communal nests, guarding, or feeding of young.
+- **Population renewal:** The few-hundred estimate has no age structure or survey method. Dependence on cave prey and limited deep habitat may constrain recruitment, but no breeding rate or juvenile survival is known.
+- **Life-history boundary:** Preserve small clutches in deep chambers as a working model only. Do not assume a fixed reptilian incubation period, nest defense, or a particular juvenile echolocation timetable.
+
+### Sink Hydras
+- **Recorded development and supernatural alteration:** A Sink Hydra hatches with one head. Ichor in the Seams can cause new heads to bud from old wounds when an animal is cut near a Seam. This effect occurs only there. Seamrot eventually kills the animal.
+- **Reproductive mode — working model:** Ordinary egg-laying is the current atlas model, but the source does not describe eggs, nests, or mating. Keep egg-laying provisional until observed.
+- **Head budding is not population reproduction:** Ichor-linked budding adds heads to an existing individual; it does not create a new hydra, a new embryo, or an independent offspring. Head count must not be entered as birth count or asexual population growth.
+- **Breeding habitat and timing — unknown:** The lower shelves and fog of the Sink near Seams are the recorded adult habitat. No nest site, laying season, mating behavior, or incubation condition is known. Seam proximity explains the abnormal head response, not necessarily normal reproduction.
+- **Offspring and development — partly recorded / unknown:** One head at hatching is established. Hatchling size, egg number, incubation, growth rate, timing of ordinary head branching, parental care, and age at maturity are not recorded. Do not assume young acquire extra heads simply by aging.
+- **Population and mortality:** Perhaps thirty are known. Seamrot is eventually fatal, but the time course and age-specific mortality are not measured. The small population cannot be explained by head budding; recruitment and adult survival remain unknown.
+- **Life-history boundary:** Preserve one head at hatching, localized Ichor-linked wound budding, and eventual Seamrot mortality. Keep normal reproductive mode provisional and do not count additional heads as offspring.
+
+### Barrens Basilisks
+- **Recorded ecology and thermal constraint:** About two thousand are spread thinly through the Warm Barrens, thickest around the Hot Wells. They ambush lizards, carrion, and Hollowborn livestock, waiting in warm cracks for days. Cold nights make them sluggish.
+- **Reproductive mode — working model:** Egg-laying in warm cracks is the current atlas model. No egg, nest, gravid individual, or hatchling is recorded; retain the model as provisional.
+- **Breeding habitat and season — unknown:** Warm cracks are established adult refuges and ambush sites, but are not confirmed nests. Egg-safe temperature, moisture, depth, flood exposure, laying season, and whether adults guard a site are unrecorded.
+- **Clutch and incubation — unknown:** Clutch size, egg dimensions, incubation period, hatchling size, and temperature range for embryonic development are not established. Adult sluggishness during cold nights does not define embryo tolerance.
+- **Juvenile development — unknown:** Hatchling diet, venom development, age at effective venom use, growth rate, juvenile dispersal, and age at maturity are unrecorded. Adult venom effects cannot be assumed to be present at full potency at hatching.
+- **Maturity and lifespan — unknown:** No breeding interval, adult lifespan, or age-specific survival is recorded.
+- **Population and human pressure:** About two thousand is a standing estimate, not a renewal rate. Hunting for venom and hides, removal of livestock, and the unique yoked individual Grask do not establish captive breeding or a sustainable harvest.
+- **Life-history boundary:** Keep warm-crack egg-laying as a working model only. Do not assign clutch size, incubation, venom onset, or lifespan from generic reptile assumptions.
+
+### Cliff Wyverns
+- **Recorded social and reproductive evidence:** They pair for life, live in cliff rookeries, and hunters take their eggs. They nest on sheer cliff systems and high valleys of the Spine and Rime Wall. About six hundred are recorded; they move south for winter.
+- **Reproductive mode — recorded by egg collection:** Egg collection by hunters establishes that the species lays eggs. Egg structure, fertilisation, laying frequency, and the number of breeding attempts per pair are not recorded.
+- **Pairing and breeding timing — partly recorded / unknown:** Lifelong pair bonds are canon. Courtship, pair formation age, timing of breeding relative to migration, mate replacement after death, and whether pairs breed every year are unknown.
+- **Clutch size — provisional estimate:** One or two eggs per breeding season is the current atlas working estimate, not a measured clutch range. Keep it provisional and do not use it as confirmed fecundity.
+- **Nest and incubation — unresolved:** Cliff nesting is established, but exact ledge structure, nest material, egg incubation duration, parental attendance, and division of care are not recorded. The high, inaccessible ledges may reduce some ground threats but do not establish nest success.
+- **Chick development — unknown:** Hatchling size, down or feather condition, feeding, time to first flight, fledging age, juvenile dispersal, and survival are unrecorded. Their adult dependence on ledges for take-off does not establish the first-flight behavior of young.
+- **Population and human pressure:** Egg harvesting is a recorded human use. The number of eggs removed, proportion of occupied nests affected, fledging success, and adult survival are unknown. A population of about six hundred cannot establish sustainable egg collection.
+- **Life-history boundary:** Preserve lifelong pair bonds and egg harvesting as recorded. Keep the one-to-two-egg clutch provisional and all incubation, chick care, and breeding frequency unknown.
+
+### Stormdrakes
+- **Recorded reproduction and movement:** They land only to lay eggs on bare high peaks. They remain aloft for weeks, sleep on the wing, ride storm updrafts, and gather around major storms. A few hundred are known.
+- **Reproductive mode — recorded:** Egg-laying is explicit in the canon. Bare high peaks are the recorded laying location; the source does not specify nest construction or whether eggs are laid directly on bare rock.
+- **Breeding timing and site selection — partly recorded / unknown:** Stormdrakes lay eggs on bare high peaks, but laying season, weather conditions, site fidelity, altitude, substrate, and whether storm activity triggers breeding are unrecorded. Gathering around storms is not itself evidence of courtship.
+- **Clutch and incubation — unknown:** Egg number, egg size, shell properties, incubation duration, thermal requirements, and whether parents remain near the eggs are not established. The adults' ability to sleep while airborne does not explain how eggs are incubated.
+- **Hatchlings and early flight — unknown:** Hatchling size, wing development, ability to fly, feeding, parental provisioning, and age at independent flight are unrecorded. Adults are nearly helpless when grounded, but this does not establish that hatchlings are helpless or that parents carry them.
+- **Maturity and lifespan — unknown:** Age at first breeding, adult lifespan, breeding interval, and juvenile survival are not recorded.
+- **Population and human pressure:** A few hundred are known. Scales from lightning-struck individuals can retain a charge and are valuable to the Lantern College; collection pressure and its effect on breeding adults are unmeasured.
+- **Life-history boundary:** Preserve egg-laying on bare high peaks as recorded. Do not invent clutch size, nest structure, incubation, or a breeding link to storm gatherings.
+
 ### Atlas integration rule
 When new observations become available, update the relevant organism's life-history entry and preserve its prior evidence state. Do not copy this ledger's unknowns into every species as generic text. Each organism's reproductive record must remain individual, and any working estimate must identify its evidence and uncertainty.

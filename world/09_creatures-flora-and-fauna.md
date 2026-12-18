@@ -31,61 +31,64 @@ This register tracks every organism currently named in the established creatures
 
 | Organism | Source status | Existing image/catalog status | Separate biochart status | Asset / audit note |
 |---|---|---|---|
-| Greyhorns | Approved supporting organism | Not started | Not started | Hoofed herd mammal; separate biochart pending. |
 | Ashdrakes | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Ashhounds | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Barrens Basilisks | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Blindfish | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Bloodbirch | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Blossom Moths | New canon addition | Not started | Not started | Insect prey for Cherry Drakes; pollination role unresolved. |
+| Cave Shrimp | Proposed addition | Not started | Not started | Supporting cave-river organism; separate biochart pending. |
 | Cherry Drakes | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Choir-walkers | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Cinder Beetles | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
 | Cliff Wyverns | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Coldcrows | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Dark Drakes | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Deepwyrms | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Dragons | Existing canon | Not started | Not started | No matching image file found under the expected filename. |
+| Drownfish | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
+| Drownland Mudclams | New canon addition | Not started | Not started | Supporting brackish-water filter-feeding bivalve; separate biochart pending. |
+| Drownland Mudglass Stilt | New canon addition | Not started | Not started | Native wading bird; part of the Drownlands marsh-bird category. |
 | Ember Moss | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Forge Roaches | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
+| Glassback | Existing canon | Image pending | Not started | Rejected generated image excluded; owner-approved catalog reference is layout-only. |
 | Gravecap | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Greybacks | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Greyfin Seals | New canon addition | Not started | Not started | Cold-water prey for Ashdrakes and Icewyrms. |
+| Greyhorns | Approved supporting organism | Not started | Not started | Hoofed herd mammal; separate biochart pending. |
+| Greyroot Bark Gnats | New canon addition | Not started | Not started | Greyroot bark-associated insect; separate biochart pending. |
+| Gullet Silverfish | New canon addition | Not started | Not started | Supporting prey species for Deepwyrms. |
+| Gullet Squid | New canon addition | Not started | Not started | Supporting prey species for Deepwyrms. |
+| Highroost Bats | New canon addition | Not started | Not started | Flying prey for Stormdrakes and Sink Hydras. |
 | Husks | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Icewyrms | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Leviathans | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Lullweed | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Marsh Seals | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
+| Marsh Tusks | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
 | Mirewyrms | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Pale Elk | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Pale Lichen | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Rime Shoalfish | New canon addition | Not started | Not started | Prey for Greyfin Seals and Icewyrms. |
+| Rimewater Glassfloat | New canon addition | Not started | Not started | Planktonic producer candidate in the Rimewater food web. |
 | Rimewhales | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Saltreed | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Seam Kestrels | New canon addition | Not started | Not started | Cliff-country bird prey for Sink Hydras and Stormdrakes. |
 | Seam Moths | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Sink Crawlers | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Sink Hydras | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Sink Siltwings | New canon addition | Not started | Not started | Small cave insect; separate biochart pending. |
+| Soot Rats | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
 | Sootwings | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Stoneveil Fungus | New canon addition | Not started | Not started | Cave decomposer and food source for cave invertebrates. |
 | Stormdrakes | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Titans | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
-| Vent Lizards | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
-| Wailers | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
-| Widow's Lace | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
-| Glassback | Existing canon | Image pending | Not started | Rejected generated image excluded; owner-approved catalog reference is layout-only. |
-| Cinder Beetles | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
-| Drownfish | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
-| Drownland Mudglass Stilt | New canon addition | Not started | Not started | Native wading bird; part of the Drownlands marsh-bird category. |
-| Rimewater Glassfloat | New canon addition | Not started | Not started | Planktonic producer candidate in the Rimewater food web. |
-| Warmcrack Skink | New canon addition | Not started | Not started | Native lizard representing part of the Barrens Basilisk prey category. |
-| Forge Roaches | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
-| Gullet Silverfish | New canon addition | Not started | Not started | Supporting prey species for Deepwyrms. |
-| Gullet Squid | New canon addition | Not started | Not started | Supporting prey species for Deepwyrms. |
-| Marsh Seals | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
-| Marsh Tusks | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
-| Soot Rats | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
-| Blossom Moths | New canon addition | Not started | Not started | Insect prey for Cherry Drakes; pollination role unresolved. |
-| Greyfin Seals | New canon addition | Not started | Not started | Cold-water prey for Ashdrakes and Icewyrms. |
-| Highroost Bats | New canon addition | Not started | Not started | Flying prey for Stormdrakes and Sink Hydras. |
-| Rime Shoalfish | New canon addition | Not started | Not started | Prey for Greyfin Seals and Icewyrms. |
-| Seam Kestrels | New canon addition | Not started | Not started | Cliff-country bird prey for Sink Hydras and Stormdrakes. |
-| Stoneveil Fungus | New canon addition | Not started | Not started | Cave decomposer and food source for cave invertebrates. |
 | Understone Mites | New canon addition | Not started | Not started | Small cave prey for Sink Crawlers. |
+| Vent Lizards | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Vent Midges | New canon addition | Not started | Not started | Flying insect prey for Vent Lizards. |
-| Cave Shrimp | Proposed addition | Not started | Not started | Supporting cave-river organism; separate biochart pending. |
+| Wailers | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Warmcrack Skink | New canon addition | Not started | Not started | Native lizard representing part of the Barrens Basilisk prey category. |
+| Widow's Lace | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 
 ### Related peoples and species
 

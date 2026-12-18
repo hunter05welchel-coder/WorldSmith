@@ -361,6 +361,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Graves, battlefields, and fever pits [[03 > Greyroot]]
 - **Numbers and range:** Common wherever the dead are left
 - **Diet and behavior:** Grows only on the dead, where the Mycel's threads have reached a body; it is the Mycel fruiting [[05 > The Mycel]]
+- **Waste and material release:** Gravecap is a fungal fruiting body of the Mycel growing where its threads have reached a corpse. It does not produce animal feces or urine. Its recorded outward material is the mushroom fruiting structure; whether it releases spores, how many remain viable, and what dissolved metabolic products leave the underlying network are not documented. Nutrients are absorbed from the colonized dead material through Mycel threads; fluid loss and decomposition products from the corpse must not be mistaken for fungal excretion.
 - **Abilities / weaknesses:** Poisonous to eat
 - **Danger level:** Poisonous
 - **Intelligence:** None
@@ -375,6 +376,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The Heartlands
 - **Numbers and range:** About 600,000 across the Heartlands, roughly one for every nine people — the plow and the cart of every farm.
 - **Diet and behavior:** Grass and grain; slow and steady.
+- **Waste and excretion:** As large domesticated herbivorous oxen eating grass and grain, Greybacks are expected to produce substantial fibrous dung and urine. Their dung may contain incompletely digested plant fibres and can return nutrients to Heartlands pasture and fields, but its exact composition, daily volume, and seasonal variation are unmeasured. Methane or other fermentation gases are physiologically plausible for a ruminant-like grazer, but the digestive chamber structure and gas-release route are not specified in canon.
 - **Abilities / weaknesses:** Pull anything. Being replaced by engines.
 - **Danger level:** None
 - **Intelligence:** Animal
@@ -389,6 +391,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Wherever the Warm Hand works — fever pits, back alleys
 - **Numbers and range:** About 700 walking now, nearly all the Warm Hand's, in the Drownlands' fever pits and a few cellars in Greyhallow. Each rots apart within days to weeks, so the number only holds while the fever keeps making bodies [[07 > The Warm Hand]].
 - **Diet and behavior:** Don't eat. Follow simple commands from whoever raised them and stand still otherwise.
+- **Waste and excretion:** Husks do not eat and are animated corpses rather than living animals. They produce no food-derived feces or ordinary metabolic urine in the recorded state. Their bodies continue to rot and fall apart over days to weeks; leaking fluids, gases, and tissue breakdown are post-mortem decomposition, not a functioning excretory system. Pall animation does not establish a supernatural waste stream.
 - **Abilities / weaknesses:** Feel nothing and never tire. Fall apart within weeks. Every blow they take is felt by their raiser. Cold stops nothing once they're up — only destroying the body does.
 - **Danger level:** Moderate alone, deadly in numbers
 - **Intelligence:** None
@@ -403,6 +406,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The Rimewater and the frozen coast of the Pale [[03 > The Rimewater]], [[03 > The Pale]]
 - **Numbers and range:** About eight hundred. They follow the edge of the ice north and south with the seasons.
 - **Diet and behavior:** Seals, fish, rimewhale calves (hunted in packs), and sometimes a Pale hunter on the ice.
+- **Waste and excretion:** Icewyrms eat seals, fish, and Rimewhale calves, so digestion must leave solid residue and nitrogenous waste. Fecal composition, whether nitrogen is excreted mainly as urates, urea, or another compound, kidney structure, urine route, and daily output are unknown. Their thick blubber and cold-water life do not prove that they conserve water by a particular mechanism. Waste release during underwater hunting or haul-out has not been observed.
 - **Abilities / weaknesses:** They hunt under the ice and keep breathing-holes open by scraping them; they haul out on floes to bask. Clumsy on land.
 - **Danger level:** High on the ice
 - **Intelligence:** Clever animal
@@ -417,6 +421,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The uncharted seas, skies, and deep rock of Marrow, far beyond the known lands [[02 > The Size of Marrow]]
 - **Numbers and range:** Seventeen, roaming the whole planet. None has come into the known lands within memory; Reach's endless seas lie between [[03 > The Western Deep]], and only Span walks their edges.
 - **Diet and behavior:** They need no food — ichor sustains them — though some eat what their nature asks: Gulf swallows, Fester eats the dead. Each goes where its being wills and otherwise follows its own nature.
+- **Waste and material release:** Leviathans are individually created Ichor-saturated companions and do not require ordinary food; Ichor sustains them. Some nevertheless consume food according to their individual nature, such as Gulf swallows and Fester eating the dead. No shared digestive or excretory system is established across their radically different forms. For food-consuming individuals, residue and waste pathways remain individual unknowns; Ichor saturation, healing, or supernatural effects must not be labelled urine, feces, or ordinary metabolic waste without evidence.
 - **Abilities / weaknesses:** Each being made its leviathan from its own ichor at the Creation. Their bodies are soaked through with it, and ichor, which sits outside physics, carries a weight no living body could [[10 > Magic]]. They never age. They can be hurt, and heal slowly; no mortal weapon has ever been tried on one. Each carries a little of its being's nature: Mute silences, Drowse sends sleep, Flicker ages what it touches, Brand raises land.
 - **Danger level:** Beyond measure
 - **Intelligence:** As old as the world, and clever; each knows its being's will
@@ -431,6 +436,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Riverbanks in the Heartlands [[03 > The Heartlands of Varrow]]
 - **Numbers and range:** Common along the Vell and its streams
 - **Diet and behavior:** Grows in damp riverbank soil and flowers through summer
+- **Waste and material release:** Lullweed is a flowering riverbank herb, not an animal, and produces no animal feces or urine. Its expected plant outputs include water vapour, shed or senescent leaves and flowers, and below-ground root turnover; the species-specific rates are unmeasured. The active sleep-inducing substance is recorded as a property of the plant, but its route of synthesis, storage, release, and concentration in discarded tissues are unknown. Do not assume the toxin is excreted through flowers or roots.
 - **Abilities / weaknesses:** Brewed as a tea for deep sleep; too much and you don't wake
 - **Danger level:** Deadly in a strong dose
 - **Intelligence:** None
@@ -445,6 +451,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The tidal channels and drowned forests of the Drownlands [[03 > The Drownlands]]
 - **Numbers and range:** About three hundred. The Tidekin hunt them down, but they're spreading inland as the coast sinks.
 - **Diet and behavior:** Fish, seals, pigs, and anything that wades, Tidekin divers included. They can wait under the water for an hour.
+- **Waste and excretion:** Mirewyrms consume fish, seals, pigs, and other animals, so their digestion produces solid remains and nitrogenous waste. The exact fecal form, digestive efficiency, nitrogen compound, kidney anatomy, urine route, and output are unrecorded. Their ability to remain submerged for an hour does not establish that they excrete through the skin or conserve water in a specific way. No observed waste deposit has been distinguished from ordinary marsh sediment or prey remains.
 - **Abilities / weaknesses:** Crushing coils, a death roll, and a sense for the slightest ripple. Slow and clumsy on land; hard winters kill the young.
 - **Danger level:** Extreme in the water
 - **Intelligence:** Animal, and cunning
@@ -459,6 +466,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The Pale [[03 > The Pale]]
 - **Numbers and range:** About 200,000 across the Pale, in herds that each belong to a clan. A clan's wealth is counted in elk. Long whiteouts starve the weak ones.
 - **Diet and behavior:** Graze lichen; stampede when panicked.
+- **Waste and excretion:** Pale Elk are large domesticated grazers whose recorded diet is lichen. They are expected to produce fibrous dung and urine; exact dung structure, fermentation anatomy, nitrogen form, daily output, and seasonal changes are not documented. Their slow-growing lichen food may limit intake during deep snow and whiteouts, changing waste volume with condition, but no measured relationship exists. Dung returns nutrients to the Pale's sparse ground vegetation and may be locally important around wintering herds.
 - **Abilities / weaknesses:** Strong in cold, useless in heat.
 - **Danger level:** Low, unless stampeding
 - **Intelligence:** Animal
@@ -473,6 +481,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The Pale [[03 > The Pale]]
 - **Numbers and range:** Common across the Pale
 - **Diet and behavior:** Grows a few fingers a century on bare rock, through every winter
+- **Waste and material release:** Pale Lichen is a crust-forming lichen, not an animal, and has no animal feces or urine. Its slow growth and persistence on bare rock are recorded, but its exact photosynthetic partners, gas exchange, water balance, mineral uptake, and metabolic by-products are not characterized. Detached crust fragments and material released during weathering or grazing are physical losses, not confirmed reproductive or excretory products. Its exceptionally slow replacement makes removal a long-lived nutrient and surface-cover loss.
 - **Abilities / weaknesses:** Survives cold that kills everything else
 - **Danger level:** None
 - **Intelligence:** None
@@ -487,6 +496,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The Rimewater [[03 > The Rimewater]]
 - **Numbers and range:** About 3,000 in the Rimewater. The Pale clans take about 60 a year. They come to the edge of the ice in summer and vanish under it in winter.
 - **Diet and behavior:** Strain tiny sea life through baleen. Sing through the ice all winter.
+- **Waste and excretion:** Rimewhales filter tiny sea life through baleen and are very large, long-lived marine mammals. They are expected to release fecal material containing undigested prey and concentrated organic matter, as well as nitrogenous waste through a urinary system; exact composition, frequency, and output are unmeasured. Their breathing releases carbon dioxide and water vapour at the surface, while most feeding and swimming occur underwater. No claim is made about a specific nitrogen compound or the fertilizing effect of their waste without local measurements.
 - **Abilities / weaknesses:** Break ice a hand thick by surfacing under it. Live more than two hundred years, as real bowhead whales do.
 - **Danger level:** Low — unless you harpoon one near its calf
 - **Intelligence:** Clever animal
@@ -501,6 +511,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The Drownlands' marshes [[03 > The Drownlands]]
 - **Numbers and range:** Common through every marsh of the Drownlands
 - **Diet and behavior:** Grows in brackish water and spreads by its roots; it comes back after every storm
+- **Waste and material release:** Saltreed is a marsh reed and produces no animal feces or urine. Expected plant material outputs include dead leaves and stems, root and rhizome turnover, and water vapour; their rates and seasonal pattern are unknown. Salt accumulation in the salty stems is recorded, but the plant's mechanism for handling excess salt and whether it sheds salt through leaves or other tissues are not documented. Harvested stems and uprooted rhizomes are human removal, not natural excretion.
 - **Abilities / weaknesses:** Salty stems that can be ground into flour
 - **Danger level:** None
 - **Intelligence:** None
@@ -515,6 +526,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Anywhere along the Seams [[03 > The Seams]]
 - **Numbers and range:** Countless along every Seam. They swarm toward freshly opened leavings, and diggers follow them [[03 > The Seams]].
 - **Diet and behavior:** Drink from ichor-soaked ground; swarm where Seams cross.
+- **Waste and excretion:** Seam Moths drink from Ichor-soaked ground, but the exact ingested material and digestive process are unknown. No feces, urine, or specific nitrogenous waste has been documented. Their dust is associated with Seamrot and must be recorded as a hazardous dust release, not automatically classified as feces, urine, or reproductive material. The dust's origin, composition, production rate, and whether it is shed from wings or body surfaces remain unresolved.
 - **Abilities / weaknesses:** Follow ichor perfectly. Die within days away from the Seams.
 - **Danger level:** None, though their dust causes Seamrot over time
 - **Intelligence:** None
@@ -529,6 +541,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The Sink and the deep caves of the Spine [[03 > The Sink]]
 - **Numbers and range:** A few thousand in the Sink and the deep caves of the Spine. They hunt alone in the fog and the dark, and come up toward the rim in hard winters. They live sixty years or more. Varrow keeps one yoked beneath the Ashen Keep [[08 > Tallow]].
 - **Diet and behavior:** Scavengers that will happily eat the living. Hunt by vibration.
+- **Waste and excretion:** Sink Crawlers are giant cave arthropod scavengers that eat carrion and can attack living prey. Digestion is expected to leave solid residue and nitrogenous waste, but the exact fecal form, excretory organs, nitrogen compound, and water balance are unknown because their arthropod group is not established. Shed shell material is a growth-related exuvia, not feces. No cave deposit has been confirmed as Sink Crawler waste rather than prey remains or general detritus.
 - **Abilities / weaknesses:** Tough shell; feel footsteps from far away. Blind, and hate bright light.
 - **Danger level:** High
 - **Intelligence:** Animal
@@ -543,6 +556,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The lower shelves and fog of the Sink, near the Seams [[03 > The Sink]]
 - **Numbers and range:** Perhaps thirty.
 - **Diet and behavior:** Sink crawlers, birds, and relic hunters. Every head has its own appetite, and they quarrel over food.
+- **Waste and excretion:** Sink Hydras eat Sink Crawlers, birds, and relic hunters. Each head has its own appetite, but the canon does not establish whether each head has separate digestive passages or whether all food enters a shared gut. Solid digestive residue and nitrogenous waste are expected, yet fecal form, urine route, kidney structure, and output remain unknown. Ichor-driven head budding from wounds is a supernatural growth response, not waste release or reproduction.
 - **Abilities / weaknesses:** A hydra hatches with one head. The ichor in the Seams makes new heads bud from old wounds, so a hydra cut near a Seam grows back more, as the stories say, but only there. They get Seamrot like anything else, and it kills them in the end.
 - **Danger level:** Extreme
 - **Intelligence:** Animal — each head on its own
@@ -557,6 +571,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Forge chimneys, foundry stacks, and volcano vents: Cinderhaven, Kretmouth, and now Greyhallow's Foundry Ward [[04 > Cinderhaven]], [[04 > Greyhallow]]
 - **Numbers and range:** Thousands in Cinderhaven; a few hundred in Greyhallow, more every year since the foundries came, spreading north on the coal barges.
 - **Diet and behavior:** Roaches, rats, and the beetles that live in warm soot. They roost in chimneys for the heat.
+- **Waste and excretion:** Sootwings eat Forge Roaches, Soot Rats, and Cinder Beetles and therefore produce solid digestive residue and nitrogenous waste. Their small body size suggests low absolute output, but no measured quantity, fecal appearance, nitrogen compound, or urine route is recorded. They roost in chimneys, so droppings may accumulate in warm soot, but this is a plausible observation target rather than a confirmed guano deposit. Their spark-flash oil is a specialized defensive or offensive secretion, not excrement.
 - **Abilities / weaknesses:** They bear heat that would cook a rat, and spit a little spark-flash of oil the way ashdrakes do. They have started more than one foundry fire.
 - **Danger level:** Low — but a fire risk
 - **Intelligence:** Clever animal
@@ -571,6 +586,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The high air over the Heartlands, the Sink, and the Warm Barrens, wherever storms build [[03 > Arc's Storms]]
 - **Numbers and range:** A few hundred. They gather by the dozen around big storms, most of all the storms that circle Lastlight.
 - **Diet and behavior:** Snatch birds, bats, and Seam moths out of the air and drink from the rain. They land only to lay eggs on bare high peaks.
+- **Waste and excretion:** Stormdrakes eat birds, bats, and Seam Moths and drink rain. Digestion must leave prey residue and nitrogenous waste, but their legless, four-winged body plan does not establish whether they excrete urates, liquid urine, or another form. No fecal deposit, cloacal anatomy, kidney structure, or output rate is documented. Their ability to remain airborne for weeks does not prove that they store waste or release it only while flying.
 - **Abilities / weaknesses:** Like real frigatebirds, they stay aloft for weeks, sleeping on the wing and riding storm updrafts. Lightning sometimes strikes them; the ones that live glow faintly at night for months. Grounded, they're nearly helpless.
 - **Danger level:** Low
 - **Intelligence:** Animal
@@ -585,6 +601,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The uncharted continents of Marrow, around the vast fields where Seams cross [[03 > The Seams]]
 - **Numbers and range:** Unknown to mortals. In truth a few thousand across the whole planet, of dozens of kinds, each wandering slow circuits between the ichor fields that made it.
 - **Diet and behavior:** They eat what their smaller kin eat, in staggering amounts — whole forests, whole herds. Most graze; a few hunt other titans. They live for centuries and move slowly.
+- **Waste and excretion:** Titans comprise dozens of kinds derived from ordinary wild animals altered by Ichor, so there is no single Titan waste profile. Each kind should retain the digestive and excretory pattern of its underlying animal lineage unless an observed Ichor effect changes it. Grazing kinds consume enormous quantities of vegetation and are expected to leave correspondingly large dung deposits; predatory kinds leave prey residue and lineage-specific nitrogenous waste. Actual volumes, composition, and any Ichor-related alteration are unmeasured. Seamrot is a fatal Ichor-associated condition, not excrement.
 - **Abilities / weaknesses:** No being made them. They're ordinary animals that grew up where Seams cross in the uncharted lands, soaked in ichor until it changed them, the way leavings are changed [[11 > Leavings]]. The ichor carries their weight, which no bone or muscle could bear. It also gives them Seamrot, which kills them in the end, slowly, over centuries [[09 > Seamrot]].
 - **Danger level:** Extreme
 - **Intelligence:** Animal
@@ -599,6 +616,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The hot vents of the Ashward [[03 > The Ashward]]
 - **Numbers and range:** Common on every hot vent in the Ashward, and on the warmest ground of the Warm Barrens.
 - **Diet and behavior:** Insects drawn to the warmth
+- **Waste and excretion:** Vent Lizards eat insects drawn to warm vents. They are expected to produce small solid digestive residues and nitrogenous waste, but fecal appearance, nitrogen compound, urine route, and output are unrecorded. Their ability to bask on extremely hot rock does not establish that they excrete through the skin or tolerate dehydration. No observed deposit has been confirmed as Vent Lizard waste.
 - **Abilities / weaknesses:** Bask on rock too hot to touch. Die within hours in the cold.
 - **Danger level:** None
 - **Intelligence:** Animal
@@ -613,6 +631,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The tidal channels of the Drownlands [[03 > The Drownlands]]
 - **Numbers and range:** A few hundred in the Drownlands' tidal channels. They take a few swimmers a month, more when floods or Widow's Tides push people into the water.
 - **Diet and behavior:** Waves its lure near the surface and makes a gurgling cry; swallows whoever swims out to help.
+- **Waste and excretion:** Wailers are ambush fish that swallow swimmers and other prey. Digestion is expected to leave compacted solid residue and dissolved nitrogenous waste released into surrounding water, but the species' gut anatomy, fecal form, nitrogen compound, and release rate are unknown. Their fleshy lure and gurgling cry are hunting structures and behavior, not waste-release organs. Oil harvested from the animal is a material use; its role as a metabolic secretion has not been established.
 - **Abilities / weaknesses:** Patient, strong jaws. Slow on land, helpless when stranded.
 - **Danger level:** High for the kind-hearted
 - **Intelligence:** Animal
@@ -627,6 +646,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The tidal flats of the Drownlands [[03 > The Drownlands]]
 - **Numbers and range:** Rare
 - **Diet and behavior:** Opens only when the Widow's Tide floods the flats at night, and closes by morning [[03 > The Widow's Tides]]
+- **Waste and material release:** Widow's Lace is a small flowering marsh plant and produces no animal feces or urine. Expected plant outputs include water vapour, senescent floral and leaf material, and root turnover, but no species-specific rates are measured. Its focus-sharpening bitter root is a recorded active material, not evidence that the compound is an excretory waste. The plant's inability to be cultivated and its tide-locked flowering remain separate from its unknown waste and nutrient-release pathways.
 - **Abilities / weaknesses:** Its bitter root sharpens focus
 - **Danger level:** None
 - **Intelligence:** None
@@ -641,6 +661,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Deep cave networks and underground water systems. Exact range and preferred conditions are not yet established.
 - **Numbers and range:** Unknown; no population estimate or confirmed distribution is established.
 - **Diet and behavior:** Feeds on fungi, smaller cave organisms, and organic matter. Uses sensitive antennae to detect vibrations through stone and soil. Avoids larger predators.
+- **Waste and excretion:** Glassbacks feed on fungi, smaller cave organisms, and organic matter. Digestion is expected to leave solid residue and nitrogenous waste, but the exact fecal form, excretory organs, nitrogen compound, and water balance are unknown because the arthropod group is unresolved. The translucent layered outer shell is shed as the animal grows; discarded shell is an exuvia, not feces or urine. No confirmed waste deposit or release behavior is recorded.
 - **Abilities / weaknesses:** No supernatural abilities are established. The species sheds its outer shell as it grows. Details of molting, respiration, reproduction, and other physiological systems remain undocumented.
 - **Danger level:** Not established.
 - **Intelligence:** Not established.
@@ -655,6 +676,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Warm soot beds, furnace cracks, ash heaps, and sheltered masonry around foundries and forge chimneys in Cinderhaven and Greyhallow.
 - **Numbers and range:** Locally abundant wherever warm organic waste and shelter persist; transported accidentally in coal, scrap, and stored materials. No global population count exists.
 - **Diet and behavior:** Eats crumbs, grease, dead insects, scraps, and decomposing organic matter trapped in soot. Mostly active in darkness and hides in narrow cracks when disturbed.
+- **Waste and excretion:** Forge Roaches eat grease, crumbs, dead insects, scraps, and decomposing organic matter in warm soot. They are expected to leave small dry or semi-solid fecal pellets containing undigested scraps and microbial material, plus nitrogenous waste, but the exact form and chemistry have not been observed. Their narrow crack-dwelling behavior may cause waste to accumulate in hidden crevices; this is not a measured sanitation pattern. Shed outer coverings, if observed, must be distinguished from feces.
 - **Abilities / weaknesses:** Tolerates brief contact with hot surfaces but not direct flame, prolonged dry heat, or immersion. Its flattened body allows it to shelter in tiny gaps.
 - **Danger level:** Negligible to people; can contaminate stored food and contribute to foundry vermin.
 - **Intelligence:** Insect-level behavior.
@@ -669,6 +691,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Foundry districts, coal yards, warehouses, drains, and warm cavities in Cinderhaven and Greyhallow; travels north in cargo and coal barges.
 - **Numbers and range:** Common around dense settlements and industrial stores; local numbers rise rapidly where food waste and nesting gaps are plentiful.
 - **Diet and behavior:** Omnivorous scavenger eating grain, scraps, eggs, insects, and stored provisions. Nests communally in insulated cavities; individuals forage alone or in loose groups.
+- **Waste and excretion:** Soot Rats are omnivorous mammals eating grain, scraps, eggs, insects, and stored provisions. They are expected to produce small mammalian fecal pellets and urine, with composition shifting between grain-heavy and protein-rich diets. Exact pellet size, daily output, nitrogen concentration, and urine-marking behavior are unrecorded. Communal nesting cavities may accumulate droppings and urine, creating a plausible contamination route for stored food, but disease transmission has not been assigned to this species without evidence.
 - **Abilities / weaknesses:** Excellent climber and gnawer; can squeeze through narrow gaps. Vulnerable to cold exposure, traps, predators, and food shortage.
 - **Danger level:** Low directly; damages stores, wiring, sacks, and food supplies, and can carry parasites.
 - **Intelligence:** Cautious, adaptable mammalian animal intelligence.
@@ -683,6 +706,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Warm deposits of soot, coal dust, furnace debris, and decomposing material around foundries, chimneys, and volcanic vents.
 - **Numbers and range:** Dense local colonies occur where heat and organic debris are continuous; absent from clean, cold, or frequently flooded sites.
 - **Diet and behavior:** Larvae consume decomposing organic matter and fine plant or animal scraps; adults feed on small scraps, fungal growth, and other soft material. They shelter beneath soot and debris by day.
+- **Waste and excretion:** Cinder Beetle larvae consume decomposing organic matter and plant or animal scraps; adults eat scraps, fungal growth, and soft material. Both stages are expected to return small solid frass to soot and debris, but the texture, nutrient content, and whether larval and adult frass differ are unknown. No specific nitrogenous excretion pathway has been recorded. Frass is an expected digestive output, not the same as shed wing covers or other molted material.
 - **Abilities / weaknesses:** Can survive warm substrate and intermittent heat, but cannot withstand direct flame or sustained extreme temperatures. Their dark shell absorbs heat quickly.
 - **Danger level:** None to people; may damage stored organic materials in large colonies.
 - **Intelligence:** Insect-level behavior.
@@ -697,6 +721,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Tidal channels, drowned forest pools, and brackish estuaries of the Drownlands.
 - **Numbers and range:** Common in connected channels and sheltered pools; abundance shifts with salinity, floodwater, and seasonal movement between estuary and coast.
 - **Diet and behavior:** Eats smaller fish, aquatic invertebrates, worms, and drifting organic matter. Moves in loose shoals where food is abundant and disperses into flooded woodland during high water.
+- **Waste and excretion:** Drownfish eat smaller fish, aquatic invertebrates, worms, and drifting organic matter. They are expected to release fecal particles into the water and nitrogenous waste across gill and/or urinary pathways, but the relative routes, nitrogen compound, fecal form, and daily output are unknown. Their salinity tolerance does not establish a particular kidney adaptation or salt-excretion mechanism. No species-specific measurements of nutrient release or waste accumulation in estuary pools exist.
 - **Abilities / weaknesses:** Tolerates changing salinity and turbid water. Requires dissolved oxygen and cannot survive indefinitely in stagnant, oxygen-poor pools.
 - **Danger level:** None to people; an important food fish.
 - **Intelligence:** Ordinary fish behavior.
@@ -711,6 +736,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Drownlands outer channels, mud banks, drowned forest margins, and nearby coastal waters; haul out on isolated banks and fallen trunks.
 - **Numbers and range:** Small, scattered breeding groups; locally common where undisturbed haul-out sites and fish are available. No reliable total population count.
 - **Diet and behavior:** Eats fish, crustaceans, and other accessible aquatic prey. Forages alone or in small groups and rests in sheltered haul-out sites.
+- **Waste and excretion:** Marsh Seals eat fish, crustaceans, and other aquatic prey. As marine mammals they are expected to produce feces containing indigestible prey remains and concentrated urine, but their renal concentration ability, nitrogen compound, output, and haul-out defecation behavior have not been measured. Their oxygen storage and insulating blubber are diving adaptations, not evidence of a particular excretory mechanism. Waste deposits at haul-outs have not been quantified.
 - **Abilities / weaknesses:** Insulating blubber and efficient oxygen storage support cold-water diving. On land it can move but is far less agile than in water; vulnerable to Mirewyrm ambushes in narrow channels.
 - **Danger level:** Low to people unless cornered; adults can bite hard.
 - **Intelligence:** Social mammalian animal intelligence; individual learning and vocal communication are present.
@@ -725,6 +751,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Drownlands reed margins, raised hummocks, drowned woodland edges, and settled marsh farms.
 - **Numbers and range:** Widespread in suitable marsh mosaics but patchy where deep water or intensive hunting removes cover. Managed groups are kept near some Tidekin settlements.
 - **Diet and behavior:** Omnivorous forager eating roots, fallen fruit, reeds, shellfish, larvae, carrion, and other accessible food. Roots through soft ground and shelters in dense vegetation.
+- **Waste and excretion:** Marsh Tusks are omnivorous hoofed mammals eating roots, fruit, reeds, shellfish, larvae, carrion, and other accessible food. They are expected to produce solid dung containing plant fibres and variable animal-derived residue, plus urine. Exact digestive chamber structure, dung consistency, nitrogen compound, output, and seasonal variation are unknown. Their rooting disturbs mud and may mix dung into marsh sediment, but no measured nutrient effect or latrine behavior is established.
 - **Abilities / weaknesses:** Strong snout and neck allow it to disturb mud and uncover buried food. It swims short distances but is vulnerable in deep channels and to large ambush predators.
 - **Danger level:** Moderate when startled or protecting young; tusks can cause serious wounds.
 - **Intelligence:** Adaptable herd-animal intelligence; learns feeding routes and recognizes familiar handlers.
@@ -739,6 +766,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Deep Hollow Sea and the steep waters of the Gullet, below the bright surface layer.
 - **Numbers and range:** Scattered schools and seasonal concentrations around deep-water prey; population size and breeding distribution are unknown.
 - **Diet and behavior:** Predatory hunter of smaller fish and crustaceans. Uses rapid jet movement for short pursuits and retreats into darker water when threatened.
+- **Waste and excretion:** Gullet Squid prey on smaller fish and crustaceans. They are expected to release digestive residue and nitrogenous waste into deep seawater, but fecal form, gut structure, excretory organs, nitrogen compound, and output are unrecorded. Their ink cloud is a defensive secretion used to disrupt sight, not feces or a known metabolic waste. No species-specific waste plume or role in deep-sea nutrient cycling has been measured.
 - **Abilities / weaknesses:** Large eyes detect faint light and movement. Soft body is vulnerable to larger predators; its ink cloud disrupts sight but does not guarantee escape.
 - **Danger level:** Low to people; a large specimen can injure a diver with its beak and arms.
 - **Intelligence:** Flexible cephalopod animal intelligence; problem-solving ability varies by individual.
@@ -753,6 +781,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Deep Hollow Sea, especially the Gullet's sloping water column and dark open water above the seabed.
 - **Numbers and range:** Schools are dispersed and difficult to survey; seasonal concentrations follow plankton and smaller prey. No population estimate is available.
 - **Diet and behavior:** Feeds on small drifting animals and juvenile fish, rising and sinking through the water column as food shifts. Larger individuals may take smaller squid.
+- **Waste and excretion:** Gullet Silverfish feed on small drifting animals, juvenile fish, and sometimes smaller squid. They are expected to release fecal particles and dissolved nitrogenous waste into the water column, but gut anatomy, fecal composition, excretory route, and output are unknown. Their pressure adaptation and stress during rapid ascent do not establish a special waste mechanism. No depth-specific waste-release pattern is documented.
 - **Abilities / weaknesses:** Reflective flanks break up its outline in dim water. It is adapted to deep-water pressure and suffers stress during rapid ascent.
 - **Danger level:** None to people.
 - **Intelligence:** Ordinary schooling-fish behavior.
@@ -768,6 +797,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Cherry groves and flowering Bloodbirch stands of Greyroot; adults shelter beneath bark and leaves.
 - **Numbers and range:** Seasonally abundant during spring flowering; local swarms follow bloom timing.
 - **Diet and behavior:** Adults drink nectar and visit open flowers; caterpillars feed on selected leaves and buds. Cherry Drakes eat the adults.
+- **Waste and excretion:** Adult Blossom Moths drink nectar; caterpillars feed on selected leaves and buds. Adults are expected to release small liquid or semi-solid digestive waste, while caterpillars produce frass containing processed leaf material. Exact adult and larval waste forms, frequency, and composition are unrecorded. Their long feeding tube is a nectar-feeding structure, not an excretory organ; no pollination or nutrient contribution should be quantified from waste without field evidence.
 - **Abilities / weaknesses:** Adults fly at dusk and night; vulnerable to birds, bats, and small dragons. Larval host range is limited and not fully mapped.
 - **Danger level:** Low; larvae can damage blossoms and leaves when unusually numerous.
 - **Intelligence:** Insect-level behavior.
@@ -781,6 +811,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Warm cracks, vent margins, and damp mineral films around Ashward volcanic vents.
 - **Numbers and range:** Dense local emergences occur around suitable warm, damp vents; no total population estimate.
 - **Diet and behavior:** Adults gather in clouds near warm surfaces; larvae develop in wet mineral sediment and feed on microbial films and fine organic matter. Vent Lizards eat the adults.
+- **Waste and excretion:** Vent Midge larvae feed on microbial films and fine organic matter in wet mineral sediment; adults gather near warm surfaces, but adult feeding is unknown. Larvae are expected to produce fine organic frass within or on the sediment. Adult fecal output, nitrogenous waste route, and whether larvae and adults share the same excretory mechanism are unrecorded. Their clouds are swarming behavior, not a waste plume.
 - **Abilities / weaknesses:** Small size allows rapid dispersal in rising warm air; larvae require moisture and are vulnerable to drying and sudden heat.
 - **Danger level:** None to people.
 - **Intelligence:** Insect-level behavior.
@@ -794,6 +825,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Cold coastal waters and ice margins of the Hollow Sea and Rimewater, hauling out on remote rock shelves and floes.
 - **Numbers and range:** Scattered colonies; numbers are not reliably counted and shift with prey and ice conditions.
 - **Diet and behavior:** Feeds mainly on schooling fish and squid. Forages alone or in small groups and rests in colonies.
+- **Waste and excretion:** Greyfin Seals feed mainly on schooling fish and squid. As marine mammals they are expected to produce feces containing indigestible prey remains and concentrated urine, but renal concentration, nitrogen compound, output, and whether they preferentially defecate at haul-outs or in water are unknown. Their cold-water diving adaptations do not establish a unique excretory pathway. No colony-level waste accumulation has been measured.
 - **Abilities / weaknesses:** Insulation and oxygen storage support cold-water dives; vulnerable when hauled out and to large aquatic predators.
 - **Danger level:** Low to people unless cornered; large adults can bite defensively.
 - **Intelligence:** Social mammalian animal intelligence.
@@ -807,6 +839,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Rimewater and cold shelf waters near the ice edge, moving beneath seasonal ice and into open leads.
 - **Numbers and range:** Large, shifting schools; abundance varies with season and ice cover.
 - **Diet and behavior:** Feeds on small drifting animals and crustaceans; forms dense schools that attract larger predators.
+- **Waste and excretion:** Rime Shoalfish feed on small drifting animals and crustaceans. They are expected to release fine fecal particles and dissolved nitrogenous waste into cold water, but the fecal form, nitrogen compound, gill-versus-kidney contribution, and output are unmeasured. Their schooling and seasonal movement beneath ice do not establish a communal waste site or spawning-related nutrient release.
 - **Abilities / weaknesses:** Cold-adapted physiology and schooling reduce individual predation risk; vulnerable when schools are trapped against ice or shore.
 - **Danger level:** None to people.
 - **Intelligence:** Ordinary schooling-fish behavior.
@@ -820,6 +853,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Rock rims, high ledges, and broken cliffs around the Sink and nearby high country; nests on inaccessible shelves.
 - **Numbers and range:** Common in suitable cliff systems, with local abundance varying by nesting ledges and prey.
 - **Diet and behavior:** Hunts insects and small cave-edge animals; glides over sinkholes and cliff faces, nesting in pairs.
+- **Waste and excretion:** Seam Kestrels hunt insects and small cave-edge animals. As birds they are expected to release compact urate-rich droppings, often mixed with fecal material, but the exact composition, frequency, and nesting-site accumulation have not been measured. No specific cloacal anatomy or water-conservation rate is documented. Droppings beneath ledges may indicate roosting or nesting, but cannot alone prove a successful breeding site.
 - **Abilities / weaknesses:** Excellent gliding and rapid turns; vulnerable to larger flying predators and loss of nesting ledges.
 - **Danger level:** Low; may defend a nest with dives and pecks.
 - **Intelligence:** Bird-level learning and pair behavior.
@@ -833,6 +867,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Deep crevices and high caves in the Spine, Sink escarpments, and exposed mountain ridges.
 - **Numbers and range:** Large seasonal roosts; colonies split and regroup as insects and shelter change.
 - **Diet and behavior:** Eats flying insects, locating prey by high-frequency calls and hearing returning echoes.
+- **Waste and excretion:** Highroost Bats eat flying insects and are expected to produce small insect-rich fecal pellets and concentrated nitrogenous waste. The precise composition, urine route, and daily output are unmeasured. Large seasonal roosts may accumulate guano beneath crevices and caves, but the quantity, nutrient profile, and any agricultural or ecological use are not established. Guano accumulation is a likely consequence of roosting, not a measured species-specific rate.
 - **Abilities / weaknesses:** Powered flight and echolocation support night hunting; vulnerable during daylight roosting, cold snaps, and cave disturbance.
 - **Danger level:** None under ordinary conditions; bites can injure if handled.
 - **Intelligence:** Social mammalian animal intelligence.
@@ -846,6 +881,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Cool, humid cave walls, sheltered cracks, and organic deposits in the Spine and Sink.
 - **Numbers and range:** Locally common where moisture and dead organic material persist; growth is slow in nutrient-poor chambers.
 - **Diet and behavior:** Absorbs nutrients from dead organic matter and mineral-associated films; does not photosynthesize.
+- **Waste and material release:** Stoneveil Fungus absorbs nutrients from dead organic matter and mineral-associated films and does not photosynthesize. It produces no animal feces or urine. Fungal metabolism is expected to release carbon dioxide and dissolved metabolic by-products, while the visible fruiting cups and any spores are reproductive or dispersal structures rather than excrement; however, spore production and release are not yet confirmed for this species. The exact nutrient uptake, decomposition products, and material-release rates are unmeasured.
 - **Abilities / weaknesses:** Requires persistent moisture and suitable substrate; vulnerable to drying, disturbance, and prolonged heat.
 - **Danger level:** No direct danger established; ingestion safety unknown.
 - **Intelligence:** No animal intelligence.
@@ -859,6 +895,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Moist stone seams, fungal mats, and organic debris in deep caves and Sink fissures.
 - **Numbers and range:** Numerous in suitable microhabitats but rarely counted individually.
 - **Diet and behavior:** Grazes fungal threads, spores, and decomposing particles; shelters in cracks and avoids light and drying.
+- **Waste and excretion:** Understone Mites graze fungal threads, spores, and decomposing particles. They are expected to leave minute fecal particles within fungal mats and stone seams, but the form, composition, and rate are too small to have been characterized. Their exact arthropod life cycle and nitrogenous waste route are unknown. Any shed cuticle would be a growth-related exuvia, not feces.
 - **Abilities / weaknesses:** Small size allows it to occupy narrow spaces; highly dependent on humidity and stable microclimate.
 - **Danger level:** None to people.
 - **Intelligence:** Simple arthropod behavior.
@@ -872,6 +909,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Sheltered tidal creeks, mudflats, and slow channels in the Drownlands. They require submerged or regularly flooded sediment; they are not established in open sea water.
 - **Numbers and range:** Beds are known in productive marsh channels, but total abundance and full range are unrecorded.
 - **Diet and behavior:** Filter-feeds on suspended organic particles and microscopic food in moving water. It does not eat mud itself. It partially buries in sediment and can close its valves when exposed.
+- **Waste and excretion:** Drownland Mudclams filter suspended organic particles and microscopic food from moving brackish water. They are expected to produce compacted pseudofeces from rejected particles and true feces after digestion, depositing both near their beds; the distinction and actual rates have not been measured in this species. Dissolved nitrogenous waste is expected to enter surrounding water, but the compound and release rate are unknown. Pseudofeces must not be confused with undigested mud or reproductive material.
 - **Abilities / weaknesses:** The shell protects soft tissue from some predators and drying, but prolonged exposure to unsuitable salinity, heat, or stagnant polluted water may kill it. Exact tolerances are unmeasured.
 - **Danger level:** None known. Raw shellfish safety is not established; Greywater Fever transmission must not be attributed to the animal without evidence.
 - **Intelligence:** None.
@@ -886,6 +924,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Damp ledges, cracks, and sheltered surfaces in the Sink's lower fog zones. They avoid exposed dry stone; exact vertical range is unknown.
 - **Numbers and range:** Locally numerous where damp organic films and detritus accumulate; no reliable population estimate or complete range.
 - **Diet and behavior:** Feeds on fine organic detritus and surface growth. Its association with ichor-rich ground is a habitat observation, not proof that it consumes Ichor. Adults may disperse between damp patches; movement has not been studied.
+- **Waste and excretion:** Sink Siltwings feed on fine organic detritus and surface growth. They are expected to leave minute solid frass on damp ledges and within sheltered cracks, but its appearance, composition, and production rate are unrecorded. Their association with Ichor-rich ground does not establish that Ichor is consumed or excreted. Shed cuticle, if present, would be a growth product rather than digestive waste.
 - **Abilities / weaknesses:** Reduced vision is recorded in the local description of blind insects; antennae are the leading candidate for close-range sensing, but their exact function is unmeasured. Drying and loss of suitable surface food are likely constraints, not quantified tolerances.
 - **Danger level:** None known. No venom, disease transmission, or Seamrot effect is established.
 - **Intelligence:** Insect-level behavior; no evidence of higher cognition.
@@ -900,6 +939,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Damp Greyroot woodland, especially around bloodbirch bark, hollow trunks, fallen fruit, and shaded leaf litter.
 - **Numbers and range:** Seasonal concentrations are reported in suitable woodland, but abundance and distribution are unmeasured.
 - **Diet and behavior:** The adult stage is eaten by Cherry Drakes. What the adults and larvae feed on is not established; sap, nectar, fungi, and decaying plant matter are possible research targets, not confirmed diet. No pollination role is established.
+- **Waste and excretion:** The diets of adult Greyroot Bark Gnats and their larvae are not established, so their fecal material cannot be assigned a plant-sap, nectar, fungal, or detrital composition. As small insects they are expected to produce minute digestive residues and nitrogenous waste, but the form, route, and rate are unobserved. No evidence supports describing their droppings as a pollination product or a cause of tree damage.
 - **Abilities / weaknesses:** Small size permits use of narrow bark and litter refuges. Flight range, seasonal emergence, and tolerance of drying or cold are unknown.
 - **Danger level:** None known.
 - **Intelligence:** Insect-level behavior; no evidence of higher cognition.
@@ -914,6 +954,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Sunlit upper waters of the Rimewater and the seasonal ice edge. Its presence beneath dense, persistent ice has not been established.
 - **Numbers and range:** Seasonal blooms are expected where light and nutrients permit, but distribution and biomass have not been measured.
 - **Diet and behavior:** Uses light and dissolved nutrients to build organic matter. It is a primary-production candidate in the cold-water food web; exact species composition and nutrient requirements remain under study.
+- **Waste and material release:** Rimewater Glassfloat is a microscopic single-celled photosynthetic organism, not an animal, and produces no animal feces or urine. Photosynthetic activity is expected to exchange gases and build organic matter from light and dissolved nutrients, but its exact carbon uptake, oxygen release, nutrient uptake, and metabolic by-products are unmeasured. Cell division or lysis would release cellular material into the water, but neither process is described in sufficient detail to quantify. Its glass-clear outer structure is not established as a waste product.
 - **Abilities / weaknesses:** Depends on light, suitable water chemistry, and liquid water. Bloom response to ice cover, meltwater, and seasonal mixing is unknown.
 - **Danger level:** None known.
 - **Intelligence:** None.
@@ -928,6 +969,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Tidal mudflats, reed margins, shallow channels, and flooded fields in the Drownlands.
 - **Numbers and range:** Seasonal groups occur around productive mudflats; population and migration range are unrecorded.
 - **Diet and behavior:** Probes shallow mud and water for small aquatic animals and organic food. Specific prey proportions are unrecorded. Feeds in small loose groups and moves with exposed feeding ground.
+- **Waste and excretion:** Drownland Mudglass Stilts probe mud and shallow water for small aquatic animals and organic food. As birds they are expected to release compact urate-containing droppings mixed with fecal material, but the prey-dependent composition, frequency, and output are unknown. No particular shoreline latrine or nesting-site deposition pattern is recorded. Their broad toes and feeding in mud do not imply that they bury or conceal their waste.
 - **Abilities / weaknesses:** Long legs allow feeding in shallow water; soft mud and open flats expose it to aquatic predators. Flight distance and escape behavior are unmeasured.
 - **Danger level:** None known.
 - **Intelligence:** Animal.
@@ -942,6 +984,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Warm cracks, stone margins, and sun-heated ground of the Warm Barrens, especially around but not necessarily inside the Hot Wells.
 - **Numbers and range:** Locally common in suitable warm ground; total range and abundance unrecorded.
 - **Diet and behavior:** Hunts small invertebrates among stones and cracks. Specific prey species and seasonal diet are unrecorded. Uses narrow fissures as refuge.
+- **Waste and excretion:** Warmcrack Skinks hunt small invertebrates among warm stones and cracks. As lizards they are expected to release compact fecal material and nitrogenous waste, plausibly including urates, but the actual nitrogen compound, droppings, urine route, and water-conservation ability are unrecorded. Their heat-associated habitat does not establish that they excrete through the skin or tolerate dehydration. No species-specific waste deposits have been documented.
 - **Abilities / weaknesses:** Can exploit warm ground and narrow shelters. Cold tolerance, thermal limits, and ability to survive direct Ichor exposure are unknown; it is not immune to Seamrot.
 - **Danger level:** None known.
 - **Intelligence:** Animal.

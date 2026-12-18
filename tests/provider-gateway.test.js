@@ -18,7 +18,7 @@ function envelope(decisionId, entityId, worldRevision, key) {
     idempotencyKey: key,
     context: {
       entity: { id: 'self', memories: [], knowledge: [] },
-      situation: { eligibleActions: [{ id: 'work', type: 'work', targetIds: [entityId], requiresTarget: true, parameterRules: {} }] }
+      situation: { eligibleActions: [{ id: 'work', type: 'work', targetIds: ['self'], requiresTarget: true, parameterRules: {} }] }
     }
   });
 }

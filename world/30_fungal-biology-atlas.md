@@ -4,7 +4,7 @@
 
 **Authority and evidence:** Species identities and recorded species-specific facts remain in [[23 > Dragon Family Reference]] and the corresponding entries in [[09 > Creatures, Flora, and Fauna]]. This atlas supplies comparative methods and biological interpretation; it does not overwrite those records. Preserve the distinctions between Recorded, Derived, Estimate, and Unknown. Direct creation by higher powers and subsequent natural evolution are both real processes in Marrow. Neither invalidates the other. Magic and Ichor retain their established, distinct rules and costs.
 
-# Fungal Biology, Mycelial Networks, and Ecological Roles Audit
+## Fungal Biology, Mycelial Networks, and Ecological Roles Audit
 
 **Scope:** Establish a framework for fungi and fungus-like organisms in Marrow, including nutrition, hyphal growth, reproduction, symbiosis, decomposition, physiology, and ecosystem effects. This audit does not resolve species-specific mysteries or assign unrecorded toxins, spores, networks, or relationships.
 
@@ -145,12 +145,12 @@ Distinguish visible fruiting bodies from underlying organisms where appropriate.
 
 ## Species-specific records and authority
 
-Individual fungal organism records are maintained in [[23 > Creature Biology Atlas]]. This atlas provides comparative fungal biology and research methods; it does not overwrite those organism-specific entries.
+Individual fungal organism records are maintained in [[23 > Creature and Flora Biological Atlas]]. This atlas provides comparative fungal biology and research methods; it does not overwrite those organism-specific entries.
 
 - **The Mycel:** connected-network identity, memory transfer between touching networks, dead-material growth, corpse colonization, and Choir-walker extensions.
 - **Stoneveil Fungus:** cave substrate and decomposer record, including its documented relationship to cave invertebrates.
 - **Gravecap:** Mycel fruiting body, poisonous status, appearance around colonized dead bodies, and unresolved role of its spores.
 
-**Related animated form:** Choir-walkers are colonized corpses moved by Mycel threads, not a separate fungal species and not returned people. Their body condition, movement, voice, limits, and one-way Quiet distinction are recorded separately in [[23 > Creature Biology Atlas]].
+**Related animated form:** Choir-walkers are colonized corpses moved by Mycel threads, not a separate fungal species and not returned people. Their body condition, movement, voice, limits, and one-way Quiet distinction are recorded separately in [[23 > Creature and Flora Biological Atlas]].
 
 **Evidence boundary:** Do not generalize one fungus's substrate, enzymes, spores, toxicity, reproductive system, or network behaviour to another. In particular, Gravecap's unresolved role must remain unresolved; no toxin mechanism, spore infection route into living hosts, or corpse-control function is established beyond the Mycel's documented colonization of suitable dead bodies.

@@ -23,7 +23,7 @@ ok(W.templatesFor(f10, f10.sections.find(s => /Ten Powers/.test(s.title)))[0].na
 ok(W.templateLabels(W.templatesFor(f10, f10.sections.find(s => /Ten Powers/.test(s.title)))[0]).includes('Fuel'), 'power fields include Fuel');
 const f06 = files.find(f => f.num === '06');
 const langCulture = f06.sections.find(s => s.title === 'Languages');
-ok(langCulture && !langCulture.templates.length && /language mechanics are not duplicated here/i.test(W.sectionBody(f06, langCulture)), 'culture file keeps language context without grammar templates');
+ok(langCulture && W.templatesFor(f06, langCulture)[0].name === '[Language Name]' && W.entries(f06).some(e => e.name === 'Tidespeak' && e.section.title === 'Languages'), 'culture file keeps each language\'s speakers, script, sound and naming (never deleted)');
 const f21 = files.find(f => f.num === '21');
 ok(f21 && f21.sections.some(s => s.title === 'Tidespeak'), 'language mechanics live in the authoritative language file');
 const f09 = files.find(f => f.num === '09');
@@ -143,7 +143,7 @@ const nf = W.parse('world/20_ships.md', nfText);
 ok(nf.title === 'Ships' && W.templatesFor(nf, nf.sections.find(x => x.title === 'Ships'))[0].fields.length === 3, 'new category has its template');
 const nf2 = W.parse('world/20_ships.md', W.addEntry(nfText, 'world/20_ships.md', 'Ships', 'The Gull', 'CANON', [{ label: 'Type', value: 'Sloop' }]));
 ok(W.entries(nf2).length === 1 && !/## Ships\n- —/.test(nf2.lines.join('\n')), 'first entry in a new category');
-ok(W.nextFileNum(files) === '26', 'new categories start after the highest numbered world file (25, the living systems atlas)');
+ok(W.nextFileNum(files) === String(Math.max(...files.map(f => +f.num)) + 1).padStart(2, '0'), 'new categories start after the highest numbered world file');
 
 // Changelog lines land at the top of the table.
 const t15 = files.find(f => f.num === '15').lines.join('\n');

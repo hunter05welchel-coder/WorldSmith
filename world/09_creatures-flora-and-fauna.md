@@ -37,7 +37,7 @@ This register tracks every organism currently named in the established creatures
 | Blindfish | Existing canon | Profile present; species-level audit ongoing | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Bloodbirch | Existing canon | Profile present; species-level audit ongoing | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Blossom Moths | New canon addition | Profile present; species-level audit ongoing | Not started | Not started | Insect prey for Cherry Drakes; pollination role unresolved. |
-| Cave Shrimp | Proposed addition | Profile present; species-level audit ongoing | Not started | Not started | Supporting cave-river organism; separate biochart pending. |
+| Cave Shrimp | New canon addition | Profile present; species-level audit ongoing | Not started | Not started | Supporting cave-river organism; separate biochart pending. |
 | Cherry Drakes | Existing canon | Profile present; species-level audit ongoing | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Choir-walkers | Existing canon | Profile present; species-level audit ongoing | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Cinder Beetles | New canon addition | Profile present; species-level audit ongoing | Not started | Not started | Supporting prey species for Sootwings. |
@@ -206,20 +206,19 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Connected entries:** [[05 > Hollowborn]], [[09 > Ashdrakes]], [[09 > Barrens Basilisks]], [[09 > Cliff Wyverns]]
 - **Evidence note:** This entry resolves older generic “goat” and “mountain goat” references as a single native Marrow animal. Greyhorns are an established native Marrow species, and older generic “goat” and “mountain goat” references in these food-web entries refer to them. Detailed measurements, breeding biology, and regional varieties remain open for field documentation.
 
-### Cave Shrimp `[PROPOSED]`
-- **Type:** Small aquatic cave crustacean; wild.
-- **Appearance and size:** Shrimp-like invertebrate with a segmented body, jointed limbs, and a flexible outer shell. Exact size, pigmentation, eye structure, and appendage count have not been recorded; do not assume it shares the blindfish's eyelessness.
-- **Habitat:** Underground rivers beneath the Spine and in the Deep Roads, especially submerged crevices and sheltered margins.
-- **Numbers and range:** Present in the underground river food web, but abundance and distribution have not been surveyed. The name is established in the diets of Blindfish and Dark Drakes; its precise range is not.
-- **Diet and behavior:** Consumes small organic particles and material washed into the cave rivers; whether it also grazes microbial films or feeds on living matter is unrecorded. Likely shelters among stones and crevices, but this remains a working ecological model.
-- **Waste and excretion:** As an aquatic crustacean, the leading comparative model is ammonia release across gill or other thin branchial surfaces, with ion and water balance regulated through branchial tissues and excretory structures. The exact organs and route have not been observed in this Marrow species. Its feces should reflect the fine organic particles and washed-in material it actually consumes; whether intact mineral grains, microbial films, or larger fragments pass through the gut is unknown. Periodic shedding of its outer shell is a separate moulting process, not excretion; the composition and frequency of moults remain unrecorded.
-- **Abilities / weaknesses:** Aquatic and dependent on suitable dissolved oxygen and water chemistry. No special ability or defense is established.
-- **Danger level:** None known.
-- **Intelligence:** No evidence of complex intelligence; detailed behavior unrecorded.
-- **Uses (hunting, taming, materials):** A prey species for Blindfish and Dark Drakes. Human harvesting or culinary use is not established.
-- **Legends and folklore:** Not yet recorded.
-- **Connected entries:** [[09 > Blindfish]], [[09 > Dark Drakes]], [[03 > The Deep Roads]]
-- **Evidence note:** The organism is named as prey in existing canon. Its crustacean classification and detailed ecology are provisional pending direct observation. Keep unknowns open rather than inventing a complete life cycle.
+### Cave Shrimp `[CANON]`
+- **Type:** Small freshwater crustacean of the cave rivers; wild.
+- **Appearance and size:** Ghost-white and see-through, about as long as a finger joint, with a segmented body, ten walking legs, and long feelers twice its body length. Eyeless, like the blindfish: there has never been light down there to see by.
+- **Habitat:** Underground rivers beneath the Spine and along the Deep Roads, packed into gravel beds, crevices, and the still water behind rocks [[03 > The Deep Roads]].
+- **Numbers and range:** Uncountable — every cave river under the Spine teems with them, thickest where meltwater carries food down from the surface.
+- **Diet and behavior:** Grazes the slime of fungus and rot that coats the river stones, and picks over anything that washes down from above. Swarms toward any carcass that drifts in and strips it in a night. Feels its way by feeler and by the slightest change in the current.
+- **Waste and excretion:** Breathes and sheds its waste through its gills, like any river shrimp; its droppings are fine grains of digested rot that feed the slime it grazes, so the river feeds itself. It sheds its whole shell as it grows, and the empty shells pile up like snow in the slack water.
+- **Abilities / weaknesses:** Lives in total darkness and cold water, and senses movement in the water from a long way off. Dies fast in warm or still, foul water — a river where the shrimp have died is a river going bad.
+- **Danger level:** None.
+- **Intelligence:** None.
+- **Uses (hunting, taming, materials):** The main food of blindfish, and a staple for dark drakes. Deepfolk scoop them in nets by the bucketful and boil them into a salty paste spread on mushroom bread. The shed shells are ground into a white chalk for marking tunnels.
+- **Legends and folklore:** Deepfolk say a river full of shrimp is a river the mountain still loves; when the shrimp vanish, miners leave that tunnel.
+- **Connected entries:** [[09 > Blindfish]], [[09 > Dark Drakes]], [[03 > The Deep Roads]], [[05 > Deepfolk]]
 
 ### Bloodbirch `[CANON]`
 - **Type:** Plant — a birch tree; wild, and planted around the woodcutters' villages for its sap

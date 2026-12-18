@@ -506,7 +506,7 @@ function build(root, T, L, opts) {
   });
 
   // realm legend, shown with the borders
-  const legend = document.createElement('div'); legend.className = 'wm-legend'; legend.style.display = '';
+  const legend = document.createElement('div'); legend.className = 'wm-legend'; legend.style.display = 'none';
   legend.innerHTML = REALM_NAMES.map((n, i) => `<div><i style="background:rgb(${REALM_COLOURS[i].map(v => Math.round(Math.min(1, v) * 255)).join(',')})${i > 5 ? ';background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(0,0,0,.45) 3px 5px)' : ''}"></i>${n}</div>`).join('') +
     '<div class="note">Approximate regional control. Edges are not surveyed borders. Unassigned edge and mixed-control cells remain unassigned and unverified.</div>';
   root.appendChild(legend);
@@ -559,7 +559,7 @@ function build(root, T, L, opts) {
   if (opts.placing) { const banner = document.createElement('div'); banner.className = 'wm-banner'; banner.textContent = 'Tap the map where ' + opts.placing + ' is.'; root.appendChild(banner); }
   let menu = null;
   const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
-  const layers = { clouds: true, labels: true, routes: true, borders: true, goods: false };
+  const layers = { clouds: true, labels: true, routes: true, borders: false, goods: false };
 
   // time: the world's own moment (the Stillness until time starts), or a preview of another hour and season
   const clock = { mode: 'live', hour: 'day', season: 'summer' };
@@ -754,6 +754,7 @@ function build(root, T, L, opts) {
   function showGlobeUI(on) {
     overlay.style.display = on ? 'none' : ''; compass.style.display = on ? 'none' : ''; cap.style.display = on ? '' : 'none';
     glEl.style.display = on ? '' : 'none'; if (on) { select(null); closeMenu(); } else levs.forEach(b => { if (b.el) b.el.style.display = 'none'; });
+    legend.style.display = !on && layers.borders && !selected ? '' : 'none';   // the realm key belongs to the land, not the globe
     controls.enabled = !on;
   }
   function toGlobe(alt) {

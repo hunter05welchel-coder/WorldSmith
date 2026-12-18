@@ -1111,7 +1111,7 @@ The governing rule is simple: assess the population that was actually measured, 
 
 ---
 
-# Ecological Nutrient Cycling, Decomposition, and Material Turnover Audit
+## Ecological Nutrient Cycling, Decomposition, and Material Turnover Audit
 
 **Scope:** Describe how matter moves through Marrow's ecosystems, from primary production and consumption through waste, death, decomposition, mineral return, and long-term storage. This audit establishes ecosystem accounting without inventing new species interactions or assuming that all matter is rapidly recycled.
 

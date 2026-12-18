@@ -215,11 +215,25 @@ function rebuild() {
   });
   S.docs = Object.keys(local).filter(p => /\.md$/.test(p)).sort((a, b) => (a.includes('reference/') - b.includes('reference/')) || a.localeCompare(b))
     .map(p => World.parse(p, local[p]));
-  S.canonIndex = WorldSimulationCanonIndex.build(S.docs, World);
-  S.stillnessSnapshot = WorldSimulationStillnessSeed.createStillnessSnapshot(S.canonIndex, { worldId: 'marrow', engineVersion: '0.1.0' });
-  S.geographyAtlas = WorldSimulationGeography.build(S.docs, World, window.MARROW_TERRAIN || null);
-    S.spatialState = WorldSimulationSpatialState.fromCanonAtlas(S.geographyAtlas, 'marrow', S.stillnessSnapshot.canonRevision);
-  S.spatialState = WorldSimulationSpatialState.fromCanonAtlas(S.geographyAtlas, 'marrow', S.stillnessSnapshot.canonRevision);
+  buildSimulation();
+}
+// The simulation layer is built from the world files, but it must never stop the app itself from opening:
+// on a fresh install there are no files yet, and a half-finished file must not blank the whole app.
+function buildSimulation() {
+  S.simulationError = '';
+  if (!S.docs.length) { S.canonIndex = null; S.stillnessSnapshot = null; S.geographyAtlas = null; S.spatialState = null; S.deedCatalogue = null; return; }
+  try {
+    S.canonIndex = WorldSimulationCanonIndex.build(S.docs, World);
+    S.stillnessSnapshot = WorldSimulationStillnessSeed.createStillnessSnapshot(S.canonIndex, { worldId: 'marrow', engineVersion: '0.1.0' });
+  } catch (error) {
+    S.canonIndex = null; S.stillnessSnapshot = null; S.simulationError = String(error && error.message || error);
+  }
+  try {
+    S.geographyAtlas = WorldSimulationGeography.build(S.docs, World, window.MARROW_TERRAIN || null);
+    S.spatialState = S.stillnessSnapshot ? WorldSimulationSpatialState.fromCanonAtlas(S.geographyAtlas, 'marrow', S.stillnessSnapshot.canonRevision) : null;
+  } catch (error) {
+    S.geographyAtlas = null; S.spatialState = null; S.simulationError = S.simulationError || String(error && error.message || error);
+  }
   try {
     S.deedCatalogue = WorldSimulationDeeds.build(S.docs, World);
     S.deedCompileError = '';
@@ -227,7 +241,7 @@ function rebuild() {
     S.deedCatalogue = null;
     S.deedCompileError = String(error && error.message || error);
   }
-  ensureLifecycleController();
+  if (S.stillnessSnapshot) ensureLifecycleController();
 }
 function ensureLifecycleController() {
   if (S.lifecycleController && S.lifecycleRevision === S.stillnessSnapshot.canonRevision) return;
@@ -943,7 +957,7 @@ function vMap(placePath, placeName, focusName) {
   $('#view').innerHTML = '<div id="map3d"><div class="wm-msg">Loading the map…</div></div>';
   const want = NAV.cur;
   loadScript('map/terrain.js').then(() => loadScript('map.bundle.js')).then(() => {
-    S.geographyAtlas = WorldSimulationGeography.build(S.docs, World, window.MARROW_TERRAIN || null);
+    try { S.geographyAtlas = WorldSimulationGeography.build(S.docs, World, window.MARROW_TERRAIN || null); } catch (e) { S.simulationError = String(e && e.message || e); }
     const el = $('#map3d'); if (!el || NAV.cur !== want) return;
     el.innerHTML = '';
     MAP = WorldMap.mount(el, {
@@ -956,7 +970,7 @@ function vMap(placePath, placeName, focusName) {
           MAP_PRESENTATION.publish(); // Stillness and paused saves are intentionally rejected by the bridge.
         } catch (error) { S.lifecycleError = String(error && error.message || error); }
       },
-      onOpen: ref => { const d = doc(ref.path); if (d) { const id = ref.entityId || (S.canonIndex && S.canonIndex.idFor(d.num, ref.name)); if (id) go('/focus/' + enc(id)); else go(entryHref(d, { name: ref.name })); } },
+      onOpen: ref => { const d = doc(ref.path); if (d) go(entryHref(d, { name: ref.name })); },
       portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
       beastRef: name => { const d = S.docs.find(x => x.num === '08'); return d && World.entries(d).some(e => e.name === name) ? { path: d.path, name } : null; },
       onPlace: (x, y) => {

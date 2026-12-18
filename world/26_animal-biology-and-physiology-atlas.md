@@ -2689,7 +2689,7 @@ Supporting organisms require the same level of care as large or prominent specie
 
 ---
 
-# Biological Immunity, Host–Microbiome Relationships, and Disease Ecology Audit
+## Biological Immunity, Host–Microbiome Relationships, and Disease Ecology Audit
 
 **Scope:** Establish consistent standards for immune defence, microbial communities, host-associated organisms, infection, and disease ecology across Marrow's animals, plants, fungi, and other life. This audit supplies general biological rules; it does not assign unrecorded diseases, pathogens, vectors, cures, or immunity to individual catalogue species.
 
@@ -2783,7 +2783,7 @@ To establish causation, distinguish correlation from evidence that an agent prod
 
 ---
 
-# Organismal Growth, Scaling, and Lifespan Limits Audit
+## Organismal Growth, Scaling, and Lifespan Limits Audit
 
 **Scope:** Establish consistent standards for growth, body size, structural scaling, maintenance, ageing, and lifespan across Marrow's organisms. This audit does not replace species-specific measurements or assign unsupported ages, weights, or maximum sizes.
 
@@ -2916,7 +2916,7 @@ Where the evidence is absent, retain the uncertainty. Do not fill an unknown lif
 
 ---
 
-# Biological Waste, Excretion, and Detoxification Audit
+## Biological Waste, Excretion, and Detoxification Audit
 
 **Scope:** Distinguish metabolic waste removal, digestive egestion, secretion, detoxification, and storage across Marrow's organisms. This is a general framework, not an assignment of unrecorded organs or compounds to individual species.
 
@@ -3006,7 +3006,7 @@ A chemical detected in tissue does not by itself establish its source, purpose, 
 
 ---
 
-# Aquatic Organism Physiology and Hydrodynamic Adaptation Audit
+## Aquatic Organism Physiology and Hydrodynamic Adaptation Audit
 
 **Scope:** Establish how aquatic and amphibious organisms function in Marrow's freshwater, brackish, coastal, open-ocean, and deep-water environments. This audit does not assign unrecorded gills, lungs, buoyancy organs, pressure tolerances, or migrations to individual species.
 
@@ -3092,7 +3092,7 @@ Record habitat depth, salinity, temperature, oxygen, body density, buoyancy, swi
 
 ---
 
-# Respiratory Systems and Biological Gas Exchange Audit
+## Respiratory Systems and Biological Gas Exchange Audit
 
 **Scope:** Compare gas exchange across animals, plants, fungi, microbes, and unusual created organisms. This audit does not assume lungs, gills, blood pigments, or oxygen-based metabolism are universal.
 
@@ -3176,7 +3176,7 @@ Record respiratory medium, exchange surface, ventilation, internal gas transport
 
 ---
 
-# Biological Movement, Muscles, and Locomotor Control Audit
+## Biological Movement, Muscles, and Locomotor Control Audit
 
 **Scope:** Establish how organisms generate, control, and sustain movement across land, water, air, and substrate. This audit includes muscular, hydraulic, ciliary, amoeboid, growth-driven, and other mechanisms without assuming every organism has animal muscles or a nervous system.
 

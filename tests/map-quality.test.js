@@ -34,7 +34,7 @@ ok(mapSource.includes("card.querySelector('.scale')") && mapSource.includes("m.p
 ok(mapSource.includes("structures.textContent = m.pin.structureSummary ? 'Canon structures · ' + m.pin.structureSummary") && appSource.includes('structureSummary'), 'map detail cards show named canon structures without inventing their positions');
 ok(mapSource.includes("legend.style.display = layers.borders && !selected ? '' : 'none'") && mapSource.includes("legend.style.display = layers.borders ? '' : 'none'; return;"), 'the political legend yields space to selected detail cards and returns when closed');
 ok(appSource.includes('S.geographyAtlas.settlementScale') && appSource.includes('scaleSummary'), 'canon settlement dimensions are passed to the corresponding map pins');
-ok(mapSource.includes("borders: true") && mapSource.includes("Political regions (approx.)"), 'editable renderer shows canon political regions with an explicit approximation label');
+ok(mapSource.includes("borders: false") && mapSource.includes("Political regions (approx.)"), 'realm borders start hidden (Hunter has not chosen to show them by default) and the layer is labelled as approximate');
 ok(mapSource.includes('Approximate regional control. Edges are not surveyed borders.'), 'political legend discloses that raster edges are not surveyed borders');
 ok(mapSource.includes('Unassigned edge and mixed-control cells remain unassigned and unverified.'), 'political legend explains why tiny unassigned coastline fragments are not auto-claimed');
 ok(mapSource.includes('antialias: !lowPower') && mapSource.includes("powerPreference: lowPower ? 'default' : 'high-performance'"), 'editable renderer source avoids forcing expensive GPU settings on constrained devices');
@@ -60,7 +60,7 @@ ok(dataSource.includes("import { repairRealmMask } from './realm-repair.cjs'") &
 
 ok(!bundle.includes('}}Ct();let wt=If.find'), 'high-detail terrain is not eagerly fetched at map startup');
 ok(bundle.includes('uRealm') && bundle.includes('Political regions (approx.)'), 'political raster remains visible through an explicitly approximate layer');
-ok(bundle.includes('borders:!0') && bundle.includes('Approximate regional control. Edges are not surveyed borders.'), 'the bundled map shows the political overlay by default with a boundary uncertainty warning');
+ok(bundle.includes('borders:!1') && bundle.includes('Approximate regional control. Edges are not surveyed borders.'), 'the bundled map keeps the political overlay off until turned on, with its boundary uncertainty warning');
 
 ok(terrain.size_km === 1000, 'terrain frame declares its 1,000 km width');
 ok(terrain.n === 512 && terrain.sn === 512 && terrain.rn === 1024, 'base height, material, and political raster resolutions are explicit');

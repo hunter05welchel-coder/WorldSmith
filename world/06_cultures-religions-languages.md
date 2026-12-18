@@ -425,16 +425,64 @@ A rite can be meaningful without producing a supernatural response. A written re
 
 The beings' actual choices remain independent of mortal worship. No rite purchases attention, grants a gift, or guarantees protection. A person may be devout and never be noticed; another may be chosen without having asked. This uncertainty is part of the lived religion of Marrow, not a flaw that a priesthood can solve.
 
+## Language Entry Template
+### [Language Name] `[status]`
+- **Speakers:** —
+- **Written form / script:** —
+- **Sound and feel:** —
+- **Sample words and phrases:** —
+- **Naming conventions:** —
+- **Related languages:** —
+- **Grammar and dictionary:** —
+
 ## Languages
 
-**Language source of truth:** Detailed grammar, dictionaries, phonology, writing systems, sample sentences, and translation rules are maintained in [[21 > Languages]]. This file records cultural context only; language mechanics are not duplicated here.
+**Language source of truth:** Detailed grammar, dictionaries, phonology, writing systems, sample sentences, and translation rules are maintained in [[21 > Languages]]. This file records who speaks each language, how it is written, how it sounds and how names are made; language mechanics are not duplicated here.
 
-- **Varric:** Common trade tongue; also spoken by Humans and Hollowborn. [[21 > Reading This File]]
-- **Tidespeak (Lomara):** Tidekin language. [[21 > Tidespeak]]
-- **Ashtongue (Ushdak):** Ashkin language. [[21 > Ashtongue]]
-- **Deepcant (Nǀumbra):** Deepfolk language. [[21 > Deepcant]]
-- **Spore-speech:** Mycel language, not understood by mortals. [[21 > Spore-speech]]
-- **Pale-speech:** An old dialect of Varric. Its cultural and linguistic distinctions remain documented with the Pale.
+### Varric `[CANON]`
+- **Speakers:** Most of Ossland; the common trade tongue everywhere
+- **Written form / script:** A simple alphabet of 26 letters, printed in broadsheets
+- **Sound and feel:** Plain and blunt, like English — and shown as English [[21 > Reading This File]]
+- **Sample words and phrases:** "Stand well" (hello) · "cool your dead" (be careful) · "warm" (necromancer)
+- **Naming conventions:** Given name plus family or trade name — Hesper Coldwell, Tomas Reed
+- **Related languages:** Pale-speech is an old dialect of it
+- **Grammar and dictionary:** None needed — it is shown as English [[21 > Reading This File]]
+
+### Tidespeak `[CANON]`
+- **Speakers:** The Tidekin
+- **Written form / script:** Knotted cords, read by touch; Varric letters for trade
+- **Sound and feel:** Soft and flowing, full of long vowels that carry over water
+- **Sample words and phrases:** "imara" (high water) · "sal" (salt) · "na Toa" (the Pull, the drowning current) · "Imarē!" (hello — "high water!") · "Umarē!" (goodbye — "low water")
+- **Naming conventions:** A given name plus a sea-word for the family — Imara Salt
+- **Related languages:** None
+- **Grammar and dictionary:** Native name Lomara, "water-speech" [[21 > Tidespeak Grammar]], [[21 > Tidespeak Dictionary]]
+
+### Ashtongue `[CANON]`
+- **Speakers:** The Ashkin
+- **Written form / script:** Angular marks burned into wood or skin
+- **Sound and feel:** Hard and clipped, with many stops
+- **Sample words and phrases:** "kret" (fire) · "orr" (iron) · "Darkreto!" (hello — "burn bright!")
+- **Naming conventions:** One name, plus a scar-name earned in adulthood — Oriel the Burned
+- **Related languages:** None
+- **Grammar and dictionary:** Native name Ushdak, "ash-tongue" [[21 > Ashtongue Grammar]], [[21 > Ashtongue Dictionary]]
+
+### Deepcant `[CANON]`
+- **Speakers:** The Deepfolk
+- **Written form / script:** Raised dots carved into stone, read by fingertip
+- **Sound and feel:** Low hums and clicks that carry through tunnels; mostly spoken in near-darkness
+- **Sample words and phrases:** "bra nn" (old stone — Brann) · "ǃǃ", a double click, means "danger" · "mmǃa" (hello)
+- **Naming conventions:** One name, usually a stone or tunnel word
+- **Related languages:** Borrowed many words from Varric
+- **Grammar and dictionary:** Native name Nǀumbra, "stone-speech" [[21 > Deepcant Grammar]], [[21 > Deepcant Dictionary]]
+
+### Spore-speech `[CANON]`
+- **Speakers:** The Mycel
+- **Written form / script:** None
+- **Sound and feel:** Rustling, puffing spores, or a dead mouth working slowly
+- **Sample words and phrases:** Untranslated by any mortal
+- **Naming conventions:** Networks are named by the places they grow — the Greyroot Choir
+- **Related languages:** None
+- **Grammar and dictionary:** No native name. What it says is recorded for Hunter, not known in the world [[21 > Spore-speech Grammar]], [[21 > Spore-speech Dictionary]]
 
 ## Common Sayings, Proverbs, and Curses
 - "Every spell leaves a husk." — magic always costs something.

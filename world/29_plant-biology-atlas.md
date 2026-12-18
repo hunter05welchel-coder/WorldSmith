@@ -4,7 +4,7 @@
 
 **Authority and evidence:** Species identities and recorded species-specific facts remain in [[23 > Dragon Family Reference]] and the corresponding entries in [[09 > Creatures, Flora, and Fauna]]. This atlas supplies comparative methods and biological interpretation; it does not overwrite those records. Preserve the distinctions between Recorded, Derived, Estimate, and Unknown. Direct creation by higher powers and subsequent natural evolution are both real processes in Marrow. Neither invalidates the other. Magic and Ichor retain their established, distinct rules and costs.
 
-# Plant Physiology, Resource Acquisition, and Whole-Organism Function Audit
+## Plant Physiology, Resource Acquisition, and Whole-Organism Function Audit
 
 **Scope:** Establish a comparative framework for plant-like organisms in Marrow. This audit does not assume all plants share Earth plant anatomy, photosynthesis, vascular tissues, roots, or a single body plan.
 
@@ -129,7 +129,7 @@ Useful measurements include growth rate, surface area, water use, gas exchange, 
 
 ## Species-specific records and authority
 
-The following species records are maintained in [[23 > Creature Biology Atlas]]. This discipline atlas defines comparative plant mechanisms and research methods; it does not replace the organism-specific evidence.
+The following species records are maintained in [[23 > Creature and Flora Biological Atlas]]. This discipline atlas defines comparative plant mechanisms and research methods; it does not replace the organism-specific evidence.
 
 - **Bloodbirch:** tree structure, red wound-clotting sap, Temper-holding wood, combustion, Mycel-root association, and unresolved reproduction.
 - **Ember Moss:** warm volcanic-rock mats, steam relationship, persistent warmth of uncertain origin, and slow-burning fuel use.

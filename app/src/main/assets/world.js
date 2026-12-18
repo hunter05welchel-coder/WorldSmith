@@ -534,8 +534,16 @@
       if (doc.title === b) return { doc };
       const e = entries(doc).find(x => x.name === b || bare(x.name) === bare(b));
       if (e) return { doc, entry: e };
-      const s = doc.sections.find(x => x.title === b);
+      const s = doc.sections.find(x => x.title === b || bare(x.title) === bare(b));
       if (s) return { doc, section: s };
+      const headingLine = doc.lines.findIndex(line => {
+        const match = /^\\s*(#{3,6})\\s+(.+?)\\s*$/.exec(line);
+        return !!match && bare(match[2]) === bare(b);
+      });
+      if (headingLine >= 0) {
+        const match = /^\\s*(#{3,6})\\s+(.+?)\\s*$/.exec(doc.lines[headingLine]);
+        return { doc, heading: { title: match[2].trim(), level: match[1].length, line: headingLine + 1 } };
+      }
     }
     for (const doc of files) { const e = entries(doc).find(x => bare(x.name) === bare(b)); if (e) return { doc, entry: e }; }
     return null;

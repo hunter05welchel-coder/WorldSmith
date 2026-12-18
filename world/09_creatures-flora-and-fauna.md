@@ -177,6 +177,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The underground rivers of the Spine and the Deep Roads [[03 > The Deep Roads]]
 - **Numbers and range:** Common in every underground river under the Spine. A staple of Deepfolk tables.
 - **Diet and behavior:** Cave shrimp and whatever washes down from above
+- **Waste and excretion:** As a freshwater fish, the most defensible working model is that Blindfish release much of their nitrogenous waste as ammonia across the gills, while the kidneys help remove excess water and regulate salts. This is a comparative fish-physiology model, not a directly recorded observation of Blindfish anatomy. Their feces derive from Cave Shrimp and washed-in organic material; the amount of indigestible shell, plant matter, or sediment depends on what they swallow and has not been measured. Their eyelessness does not imply any unusual excretory ability.
 - **Abilities / weaknesses:** Feel the faintest movement in the water. No eyes at all, like real cave fish.
 - **Danger level:** None
 - **Intelligence:** None
@@ -191,6 +192,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Open rocky uplands, broken hills, and mountain margins; domesticated herds are kept by the Hollowborn in the Warm Barrens and nearby settled country.
 - **Numbers and range:** Wild population size and full range are unrecorded. Hollowborn ownership of domesticated herds is established; herd counts are not.
 - **Diet and behavior:** Browsers and mixed feeders, taking tough leaves, shoots, scrub, and low-growing plants. They form herds and use steep ground to escape predators. The exact diet varies by region and has not been surveyed.
+- **Waste and excretion:** Their browse-heavy diet produces fibrous dung containing plant cell-wall material and other components that pass through digestion; its texture and composition will change with forage, season, hydration, and domestication. As a hoofed mammal, a urea-based nitrogen-waste pathway with urinary excretion is the sound comparative model, but Greyhorn kidney anatomy, urine concentration, defecation frequency, and measured dung chemistry are not yet recorded. Dung deposited on upland grazing grounds can return plant nutrients to the soil, but its actual fertilising effect depends on decomposition, moisture, and local soil chemistry. Do not assume a particular multi-chambered stomach or cud-chewing pattern until observed.
 - **Abilities / weaknesses:** Sure-footed on broken slopes. They remain vulnerable to large predators, disease, drought, and loss of forage. No special supernatural ability is established.
 - **Danger level:** Low under ordinary conditions; defensive adults may injure handlers.
 - **Intelligence:** Herd mammal; individual learning and temperament vary. No evidence of human-like intelligence.
@@ -205,6 +207,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Underground rivers beneath the Spine and in the Deep Roads, especially submerged crevices and sheltered margins.
 - **Numbers and range:** Present in the underground river food web, but abundance and distribution have not been surveyed. The name is established in the diets of Blindfish and Dark Drakes; its precise range is not.
 - **Diet and behavior:** Consumes small organic particles and material washed into the cave rivers; whether it also grazes microbial films or feeds on living matter is unrecorded. Likely shelters among stones and crevices, but this remains a working ecological model.
+- **Waste and excretion:** As an aquatic crustacean, the leading comparative model is ammonia release across gill or other thin branchial surfaces, with ion and water balance regulated through branchial tissues and excretory structures. The exact organs and route have not been observed in this Marrow species. Its feces should reflect the fine organic particles and washed-in material it actually consumes; whether intact mineral grains, microbial films, or larger fragments pass through the gut is unknown. Periodic shedding of its outer shell is a separate moulting process, not excretion; the composition and frequency of moults remain unrecorded.
 - **Abilities / weaknesses:** Aquatic and dependent on suitable dissolved oxygen and water chemistry. No special ability or defense is established.
 - **Danger level:** None known.
 - **Intelligence:** No evidence of complex intelligence; detailed behavior unrecorded.

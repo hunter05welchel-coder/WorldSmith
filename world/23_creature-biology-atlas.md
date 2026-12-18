@@ -1967,3 +1967,118 @@ Each species entry should include, where evidence permits:
 10. Explicit unknowns where the record does not support a conclusion.
 
 The atlas must preserve a distinction between a species' observed life history and the model used to explain it. When later evidence changes the model, retain the original observations and update only the interpretation that the evidence actually changes.
+
+
+## Disease, Parasites, Immunity, Injury, and Biological Recovery Audit
+
+This audit establishes a consistent method for recording illness, parasites, injury, resistance, healing, and recovery across Marrow's organisms. It does not create a universal disease list or assign unrecorded infections to individual species. Species-specific observations remain authoritative; absent evidence remains absent evidence.
+
+### Separate causes before assigning a diagnosis
+
+Every health record should distinguish among:
+
+- **Infectious disease:** illness caused by a transmissible biological agent. Record the agent only when it has been identified or otherwise established by reliable evidence.
+- **Parasitism:** an organism living on or in a host and obtaining resources from it. Record the parasite, host relationship, affected tissue or function, and demonstrated route of exposure separately.
+- **Environmental illness:** harm associated with temperature, water quality, ash, dust, pressure, salinity, toxins, or other environmental conditions.
+- **Nutritional disorder:** illness or impaired function caused by insufficient, excessive, or imbalanced intake.
+- **Physical injury:** damage caused by impact, tearing, crushing, puncture, fracture, burns, or other mechanical or thermal events.
+- **Poisoning or envenomation:** harmful exposure to a substance or venom. Do not infer a toxin, dose, target organ, or effect from an organism's appearance or reputation.
+- **Stress-related impairment:** physiological or behavioural disruption associated with sustained threat, crowding, disturbance, or other stressors, where the connection is observed.
+- **Magical or Ichor-associated harm:** effects that arise from a documented supernatural mechanism. These must not be relabelled as ordinary infection merely because they produce fever, wasting, tissue change, or altered behaviour.
+
+More than one cause may affect an individual at once. A wound can become infected, starvation can worsen recovery, and environmental exposure can make an existing illness more severe. Record each supported factor rather than forcing all symptoms into one diagnosis.
+
+### Established exceptional conditions
+
+The following conditions retain their existing canon descriptions and must not be expanded beyond the evidence:
+
+- **Greywater Fever:** associated with standing water. This association does not establish an animal vector, a specific pathogen, person-to-person transmission, or a treatment. Do not attribute transmission to an animal without direct evidence.
+- **Husk-lung:** associated with inhalation of Wither-decayed dust. Do not add ingestion, bodily-fluid, animal-vector, or person-to-person transmission routes without evidence.
+- **Seamrot:** a consequence of prolonged exposure to Ichor. It is not an ordinary infectious disease and must not be described as a pathogen or parasite. The documented relationship between Ichor exposure and changes in Hollowborn across generations remains distinct from the condition affecting an exposed individual.
+- **Other Ichor effects:** exposure, alteration, and magical injury must be recorded according to their own established mechanisms. Similar symptoms do not prove a shared cause.
+
+These distinctions are important for diagnosis, ecology, and canon. A condition's symptoms alone do not establish how it spreads or what causes it.
+
+### Parasite and host records
+
+A parasite entry should identify, where known:
+
+1. The parasite's own species or taxonomic identity.
+2. The confirmed host species and whether the relationship is obligatory, facultative, or not yet determined.
+3. The body surface, organ, tissue, or resource used.
+4. The documented route of exposure or transmission.
+5. The life stages that occur on or within the host, if known.
+6. Observable effects on host condition, behaviour, reproduction, or survival.
+7. Whether the host is harmed, tolerates the parasite, or benefits from a demonstrated relationship.
+8. The parasite's environmental or intermediate hosts, only where confirmed.
+
+Do not infer a parasite from irritation, lesions, poor condition, or unexplained movement. Do not assume every parasite kills its host, that every host is visibly ill, or that a parasite uses the same host at every life stage. A species may carry an organism without showing disease; carriage alone does not establish that it is a reservoir or vector.
+
+For plant and fungal organisms, record parasitic growth separately from decomposition, grazing, mutualism, and ordinary competition. A fungus growing on dead tissue is not thereby a disease of a living host. A plant with damaged leaves is not necessarily infected.
+
+### Immunity, resistance, and tolerance
+
+Use these terms precisely:
+
+- **Innate defence:** protection present without requiring prior exposure to the specific agent. Record the mechanism only when known.
+- **Acquired immunity:** a demonstrated change in protection following exposure or another established biological process.
+- **Resistance:** the host limits infection, parasite burden, or the agent's ability to establish.
+- **Tolerance:** the host experiences less damage at a comparable infection or parasite burden.
+- **Recovery:** the individual returns toward its previous functional condition after illness or injury.
+- **Carrier state:** an organism harbours an infectious agent without necessarily showing the corresponding illness, where this has been established.
+
+Survival after exposure does not prove immunity. A second exposure without visible illness does not prove sterilising protection or lifelong resistance. A population's low observed disease rate does not prove that its members are immune; exposure may be rare, symptoms may be overlooked, or susceptible individuals may have died before observation.
+
+Do not assume that immunity to one disease protects against another, that immunity passes automatically to offspring, or that a species is universally resistant because some individuals survived. Record individual variation, age, condition, and exposure history when known.
+
+### Injury, healing, and lasting impairment
+
+Record an injury by its observed location, extent, likely mechanism, immediate functional effect, treatment, and outcome. Distinguish superficial damage from deep tissue injury, fracture from bruising, and temporary impairment from permanent loss of function. Where internal damage cannot be examined, mark it as suspected rather than confirmed.
+
+Recovery is not a single event. It may include bleeding control, inflammation, tissue repair, restoration of movement, recovery of feeding ability, return to reproductive function, and resolution of infection. These stages can occur at different rates or fail independently.
+
+Do not assume that a closed wound is fully healed, that healed tissue has its original strength, or that an animal has recovered simply because it resumes movement. Scarring, reduced range of motion, chronic pain, altered behaviour, and recurring injury may persist. Regeneration must be recorded only where the species is known to replace lost structures; ordinary wound healing is not regeneration.
+
+**Bloodbirch sap** retains its established role as an aid to wound clotting. This does not establish that it disinfects wounds, prevents infection, accelerates tissue regeneration, or treats disease. Any additional use requires separate evidence.
+
+### Species-specific health limits
+
+Health capabilities must be grounded in each organism's anatomy and environment. Do not give all creatures the same immune system, blood chemistry, healing rate, fever response, pain behaviour, or tolerance to environmental exposure. Plants, fungi, animals, and unusual magical organisms require appropriate, distinct records.
+
+For Ashdrakes and other large flying creatures, injury assessment must account for the functional consequences of damage to flight structures, but do not invent a special healing mechanism. For aquatic organisms, waterborne exposure may be relevant only where a route is established. For organisms living near vents, ash, deep water, or Ichor-affected terrain, distinguish chronic environmental stress from infectious illness.
+
+A species' ability to survive harsh conditions does not imply resistance to pathogens, parasites, wounds, starvation, or every other hazard. Adaptation to one pressure is not universal invulnerability.
+
+### Disease ecology and population effects
+
+Population-level records should distinguish prevalence, incidence, mortality, recovery, chronic impairment, and reproductive effects. A cluster of sick individuals may reflect shared exposure rather than contagious spread. A decline in sightings may reflect movement, seasonal behaviour, predation, or observer access rather than disease mortality.
+
+When investigating a suspected outbreak, record the affected species, location, dates, number observed, number ill, number dead, clinical signs, environmental conditions, contact patterns, and the confidence of each observation. Do not infer a transmission chain from proximity alone. Where the cause is unknown, retain a neutral description such as an observed illness cluster.
+
+Parasites and diseases can influence food webs through reduced feeding, altered movement, lower fertility, mortality, or changed predator vulnerability, but include these effects only when supported. Do not add a new predator-prey relationship or population-control mechanism merely to explain a disease pattern.
+
+### Observation, care, and biosecurity
+
+Field observations should avoid spreading suspected infectious material between sites or organisms. Use separate handling equipment where practical, clean equipment between investigations, avoid moving sick organisms between populations, and document any deliberate intervention. These are observation safeguards, not proof that a particular disease is transmissible.
+
+Captive care records should include diet, water, temperature, shelter, crowding, handling, injuries, symptoms, treatment, and outcome where available. Captive recovery must not automatically be treated as evidence of wild survival or a proven cure. Traditional remedies, magical treatments, and medicinal substances should be recorded with observed outcomes and limitations, not assumed efficacy.
+
+Quarantine is appropriate only as a precaution when a plausible transmissible hazard exists; it must not be used to imply that an unverified condition is contagious. Where the suspected cause is environmental, correct and document the exposure rather than inventing an infectious route.
+
+### Required health record
+
+Each species entry should include, where evidence permits:
+
+1. Documented diseases and the strength of the evidence for each.
+2. Confirmed parasites and host relationships.
+3. Known routes of exposure or transmission, kept separate from speculation.
+4. Observable signs and affected body systems.
+5. Known resistance, tolerance, immunity, and carrier states, with limits.
+6. Common documented injuries and their functional consequences.
+7. Healing, recovery, scarring, regeneration, and chronic impairment.
+8. Known environmental and nutritional health pressures.
+9. Population-level disease observations and their sampling limitations.
+10. Established remedies or care practices and observed outcomes.
+11. Explicit unknowns where cause, transmission, susceptibility, or treatment has not been established.
+
+The atlas must preserve the difference between a symptom, a diagnosis, a suspected cause, and a confirmed mechanism. New evidence may refine an interpretation, but must not overwrite the original observation. No species is assigned an illness, parasite, immunity, cure, or healing ability solely because it would make an ecosystem model more convenient.

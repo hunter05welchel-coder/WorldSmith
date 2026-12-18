@@ -562,6 +562,79 @@ Plant and fungal nutrition must not be forced into an animal feeding model. Reco
 
 For organisms with symbiotic nutrition, identify each partner and the demonstrated exchange. Do not invent a symbiont to complete an energy budget. If the mechanism is unknown, record the observed growth or survival and leave the underlying process unresolved.
 
+### Individual organism nutrition and energy records
+
+These records apply the established catalogue facts to energy accounting. They do not invent calorie values, metabolic categories, digestive anatomy, or complete nutrient requirements. Unknown values remain unknown in the simulation.
+
+#### Dragon lineages and exceptional beings
+
+- **Ashdrakes:** Adults eat Greyhorns (the native animal represented by older generic goat references), Ashhounds, Vent Lizards, seals, and carrion. The recorded adult intake of a Greyhorn about every day or two is a maintenance constraint associated with their furnace-like body heat, not a complete calorie measurement. Floatstone is acquired by juveniles and supplies heat-dependent lift, not established nutrition. Fire-oil production, flight, heat, growth, and reproduction share an unmeasured energy budget.
+- **Ashhounds:** Scavenge carrion cooked by lava and hot springs and hunt weak animals in packs. Intake depends on carcass availability and pack success; daily ration and fasting limit are unknown. Sulfur fumes and hot rock are habitat conditions, not food or fuel.
+- **Barrens Basilisks:** Eat lizards, carrion, and Greyhorns, ambushing from warm cracks. Long waits are not a measured fasting limit. Venom production has an unknown replenishment cost and must not be treated as unlimited.
+- **Cherry Drakes:** Eat nectar, insects, and Bloodbirch sap. The proportions, seasonal availability, and daily intake are unmeasured. Hovering, growth, colour change, mimicry, and reproduction have unmeasured energy costs.
+- **Cliff Wyverns:** Eat Greyhorns, Pale Elk calves, and carrion. Bone-dropping establishes prey processing, not how much bone is swallowed or mineral assimilated. Soaring on updrafts reduces continuous wing work but does not remove maintenance, hunting, or breeding costs.
+- **Dark Drakes:** Eat Blindfish, Cave Shrimp, Sink Crawlers, and stray Deepfolk. Their food supply depends on underground river production, cave detritus, and access to larger prey. No stable daily intake or fasting duration is recorded.
+- **Deepwyrms:** Eat squid, deep fish, and sometimes drowned bodies. Their deep-water body and crest-driven movement imply substantial demands, but ration, digestive efficiency, and fasting duration are unknown. Stranded-body oil is a harvested material, not a food reserve.
+- **Icewyrms:** Hunt seals, fish, Rimewhale calves, and occasionally Pale hunters; they hunt in packs beneath ice. Prey size does not establish consumed portion or fasting limit. Juvenile and adult energy requirements remain unmeasured.
+- **Mirewyrms:** Eat fish, seals, pigs, and any wading animal, including Tidekin divers. Underwater ambush is not proof of low metabolic demand or unlimited breath-holding. Hard winters kill young, but the contributions of cold stress and prey shortage are not separated.
+- **Sink Hydras:** Eat Sink Crawlers, birds, and relic hunters; each head has its own appetite and heads quarrel over food. Head count cannot be converted directly into ration without knowing whether digestion is shared. Ichor-associated budding near Seams is not proof that growth or repair is cost-free.
+- **Sootwings:** Eat roaches, rats, and beetles in warm soot beds, roosting in heated chimneys. Food supply depends on foundry waste and the invertebrate community; poisoning and industrial cleanup can remove prey and refuge. Spark-oil replenishment cost is unknown.
+- **Stormdrakes:** Snatch birds, bats, and Seam Moths in flight and drink rain. Weeks aloft and sleep on the wing are recorded, but food rate, water storage, and sustained-flight costs are unknown. Rain is a water source, not a complete diet.
+- **Dragons, family reference:** “Each kind its own” remains controlling. Do not create one dragon diet, digestive anatomy, ration, fasting period, or metabolic classification. Use each lineage's own record.
+- **Titans:** Eat what their smaller kin eat, in enormous amounts; most graze forests and herds, while a few hunt other Titans. There are dozens of kinds, so no common diet or metabolic rate exists. Ichor changes how their mass is borne and causes eventual Seamrot; it is not recorded as food.
+- **Leviathans:** Ichor sustains them without ordinary food. Some individuals additionally eat according to their nature, including Gulf swallowing and Fester consuming the dead. Preserve individual behaviour; do not convert Ichor into calories or make all Leviathans food-dependent.
+- **Husks:** Do not eat and have no ordinary feeding or digestive requirement. Their animation and lack of fatigue follow the established Pall process, not a food-driven stamina budget.
+- **Choir-walkers:** Wander, spread Mycel spores, and gather bodies. Ordinary eating or digestion by the corpse-body is not established. Spore dispersal is not food intake; nutrient acquisition belongs to the Mycel network.
+- **The Mycel:** The connected network consumes what dies, including fallen forest material and animal remains, and can colonise corpses as Choir-walkers. Exact breakdown chemistry, nutrient transport, storage, and allocation among threads remain unknown. Network unity does not establish equal nutrient access at every point.
+
+#### Terrestrial, aquatic, and cave animals
+
+- **Blindfish:** Eat Cave Shrimp and material washed down from above. Their food supply depends on upstream organic inputs and shrimp production; intake rate and fasting limit are unknown.
+- **Greyhorns:** Browse tough leaves, shoots, scrub, and low plants; regional diets vary. Herd condition depends on accessible forage, season, drought, and grazing pressure. Livestock use does not establish milk yield, feed conversion, or a universal ration.
+- **Cave Shrimp:** The proposed diet is small organic particles and washed-in material; microbial-film grazing or predation remains unconfirmed. Keep its production provisional and do not treat it as an unlimited prey source.
+- **Coldcrows:** Eat carrion and lose interest when bodies cool and the smell stops rising. This does not establish consumption of every tissue or an ability to digest every decay product. Carcass pulses and competition constrain supply.
+- **Greybacks:** Grass and grain are recorded as food; they are used for ploughing and hauling. Working ration, forage preference, digestive anatomy, and seasonal requirements are unmeasured; workload must account for food and rest.
+- **Forge Roaches:** Eat crumbs, grease, dead insects, scraps, and decomposing organic matter in soot. Their energy supply is settlement and foundry waste, not heat itself; they are not established to metabolise coal or soot.
+- **Soot Rats:** Omnivorous scavengers eating grain, scraps, eggs, insects, and stored provisions. Abundance depends on food waste, cargo movement, and control measures. Communal nesting does not prove shared stores or equal access.
+- **Cinder Beetles:** Larvae eat decomposing organic matter and fine plant or animal scraps; adults eat scraps, fungal growth, and other soft material. Keep life-stage diets separate. Warm substrate is habitat, not food.
+- **Drownfish:** Eat smaller fish, aquatic invertebrates, worms, and drifting organic matter. Flood dispersal and shoaling change access to prey; oxygen-poor stagnant pools can constrain survival even when food is visible.
+- **Marsh Seals:** Eat fish, crustaceans, and other accessible aquatic prey. Blubber and oxygen storage support diving but do not establish a measured fasting reserve. Narrow-channel prey and ambush risk constrain foraging.
+- **Marsh Tusks:** Eat roots, fallen fruit, reeds, shellfish, larvae, carrion, and other accessible food. Rooting and short-distance swimming affect access but do not establish a complete nutrient profile or fixed seasonal menu.
+- **Gullet Squid:** Hunt smaller fish and crustaceans with rapid jet movement. Pursuit, ink production, growth, and reproduction have unmeasured costs; ink is a defensive secretion, not a food source.
+- **Gullet Silverfish:** Eat small drifting animals and juvenile fish; larger individuals may take smaller squid. Diet changes with size and prey distribution. Rapid ascent stress means surface catches do not represent normal feeding conditions.
+- **Blossom Moths:** Adults drink nectar; caterpillars eat selected leaves and buds. Keep adult and larval diets separate. Their pollination contribution remains unquantified.
+- **Vent Midges:** Adults gather near warm surfaces; larvae develop in wet mineral sediment and eat microbial films and fine organic matter. Larval substrate and moisture constrain production; warmth alone does not generate food.
+- **Greyfin Seals:** Feed mainly on schooling fish and squid. Colony resting does not imply communal feeding; intake depends on prey abundance, dive success, and seasonal ice conditions.
+- **Rime Shoalfish:** Eat small drifting animals and crustaceans. Their production depends on lower-level planktonic and crustacean resources; large shoals cannot appear without a sufficient prey base.
+- **Seam Kestrels:** Hunt insects and small cave-edge animals. Food supply depends on local emergence and small-animal abundance; gliding reduces some flight effort but not hunting, growth, or breeding costs.
+- **Highroost Bats:** Eat flying insects and locate them by echolocation. Their energy supply depends on insect emergence near caves and ridges; roost disturbance can separate shelter from feeding grounds.
+- **Understone Mites:** Graze fungal threads, spores, and decomposing particles. Their food base depends on fungal growth and detrital input; drought or substrate loss can reduce it.
+- **Drownland Mudclams:** Filter-feed on suspended organic particles and microscopic food in moving water; they do not eat mud. Feeding depends on flow and suspended food; prolonged unsuitable salinity, heat, or polluted stagnant water may kill them.
+- **Sink Siltwings:** Eat fine organic detritus and surface growth in damp Sink habitats. Association with Ichor-rich ground is not proof of Ichor consumption.
+- **Greyroot Bark Gnats:** Adults are prey for Cherry Drakes, but adult and larval diets are unknown. Sap, nectar, fungi, and decaying plant matter remain research possibilities, not confirmed inputs.
+- **Drownland Mudglass Stilt:** Probes shallow mud and water for small aquatic animals and organic food. Prey proportions and intake are unknown; opportunities shift with tide and flooding. It does not subsist on mud itself.
+- **Warmcrack Skink:** Hunts small invertebrates among warm stones and cracks; exact prey and seasonal diet are unknown. Warm substrate is refuge, not food.
+- **Glassback:** Eats fungi, smaller cave organisms, and organic matter. Relative contributions, feeding apparatus, digestive efficiency, and moulting costs are unknown. Shell shedding is growth-related, not nutrition.
+- **Sink Crawlers:** Scavenge and will eat living animals. Carcasses are a temporary resource, not an unlimited supply; shell growth, movement, and reproduction have unmeasured costs.
+- **Wailers:** The catalogue records a lure and cry followed by swallowing swimmers who approach; a complete diet beyond this ambush behaviour is not established. Do not assign a regular prey list or infer that every lure succeeds.
+- **Pale Elk:** Graze Pale Lichen, their main recorded forage. Lichen grows extremely slowly, so renewal is a hard ecological constraint; whiteout burial can cause starvation even while lichen remains alive. Carrying capacity must use accessible growth, not total mapped lichen area.
+
+#### Plants, fungi, and other non-animal organisms
+
+- **Bloodbirch:** Grows in cool, wet Greyroot ground with Mycel threads around its roots. Exact photosynthetic rate, mineral uptake, stored reserves, and nutrient exchange with Mycel are unknown. Root proximity does not prove mutualism.
+- **Ember Moss:** Grows on warm volcanic rock and drinks steam. Its use as slow-burning fuel does not establish its energy-capture pathway or stored combustible chemistry. Steam contact is a water-source observation, not proof it supplies all nutrients.
+- **Gravecap:** Fruits only on dead bodies reached by Mycel threads and is identified as Mycel fruiting. Nutrient acquisition belongs to the network; do not count Gravecap as an independent producer or unrelated consumer.
+- **Lullweed:** Grows in damp riverbank soil and flowers through summer. Photosynthesis, root uptake, and stored reserves are not described. Sedative and poisonous properties are not evidence that it feeds on animals.
+- **Pale Lichen:** Grows only a few fingers per century on bare rock and is the Pale Elk's main food. That recorded growth rate must constrain forage renewal. The roles of its partners, light, moisture, and mineral sources remain unresolved.
+- **Saltreed:** Grows in brackish water, spreads by roots, and returns after storms; its stems are ground into flour. Photosynthetic and mineral-uptake rates are unknown. Harvest removes biomass, so regrowth is not instantaneous or unlimited.
+- **Widow's Lace:** Opens during the Widow's Tide at night and closes by morning; its bitter root is harvested for focus-enhancing use. Tidal opening is a timing response, not proof it feeds on the tide. Energy acquisition and root storage are undocumented.
+- **Stoneveil Fungus:** Absorbs nutrients from dead organic matter and mineral-associated films and does not photosynthesise. Growth depends on decomposable substrate and moisture; it supports cave invertebrates. Its presence in the Sink does not imply Ichor consumption.
+- **Rimewater Glassfloat:** Uses light and dissolved nutrients to build organic matter. Exact nutrient requirements, productivity, and bloom response remain under study; consumer intake cannot be calculated from unmeasured production.
+- **Seam Moths:** Drink from Ichor-soaked ground, follow Ichor, and die within days away from Seams. This is an established Ichor-associated dependence, but uptake mechanism and whether it supplies all metabolic needs are unspecified. Do not convert it into an ordinary nectar diet.
+- **Vent Lizards:** Eat insects drawn to warm vents. Prey supply depends on insect abundance; heat tolerance does not mean they feed on heat, rock, or volcanic gases.
+
+**Cross-system boundary:** A prey relationship does not establish the prey's own diet, biomass production, or nutritional quality. Mycel nutrient uptake, corpse colonisation, Choir-walker movement, and Gravecap fruiting are related but distinct. No returned soul or resurrection is involved. Titans remain animals with lineage-specific diets; Leviathans are Ichor-sustained; Husks do not eat. Never merge these exceptional energy rules.
+
 ### Required nutrition and metabolism record
 
 Each species entry should include, where evidence permits:

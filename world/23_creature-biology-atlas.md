@@ -30,13 +30,13 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 - **Body plan:** Four-legged, winged reptilian dragon with a deep chest and a specialized stone-crop.
 - **Lift mechanism:** Young ashdrakes swallow floatstone from volcanic vents. The stone lodges in the crop, and the animal's own heat keeps it buoyant enough for its wings to carry its otherwise heavy body. This is a Marrow-specific biological/magical interaction, not ordinary gas-filled buoyancy.
-- **Thermal biology:** The high body temperature needed to keep the floatstone lifting also drives a large food requirement. A grown animal eats roughly one goat every day or two.
+- **Thermal biology:** The high body temperature needed to keep the floatstone lifting also drives a large food requirement. A grown animal eats roughly one Greyhorn every day or two.
 - **Fire mechanism:** Oil glands under the tongue supply fuel; pyrite plates in the jaws strike sparks. The flame damages the mouth, so old animals show cumulative injury.
 - **Reproduction:** Mating every few years during ash season is recorded. The working biological model is a clutch of one or two eggs, laid in a sheltered, warm caldera nest. A small clutch fits the species' large adult size, solitary habits, and low population. Incubation is provisionally estimated at five to seven months; neither clutch size nor incubation has been directly established in canon.
 - **Growth:** Hatchlings are much smaller than adults and cannot be assumed to fly immediately. Young Ashdrakes must locate and swallow suitable floatstone before their crop can support flight. A slow maturation period, provisionally around fifteen to twenty years, is consistent with the species' size and low reproductive rate. Exact hatchling size, growth curve, and age at first breeding remain unrecorded.
 - **Longevity:** A working lifespan estimate of roughly a century or more is appropriate for a large, slow-maturing dragon with infrequent breeding. This is not a recorded lifespan; grounded old age, predation, injury, cold, and failure to maintain body heat may shorten individual lives.
 - **Nesting and parental care:** Warm, sheltered volcanic ground is the most plausible nesting environment. The adults' degree of nest attendance, guarding, and care after hatching is unknown. Do not assume lifelong pair bonds: the established behavior is solitary outside mating.
-- **Energy and heat:** The recorded need to eat a goat every day or two is retained as the field estimate for a grown animal. Its unusually high heat output must be supported by this substantial intake. Floatstone supplies lift, not free metabolic energy; it does not remove the animal's need for food, water, oxygen, or rest.
+- **Energy and heat:** The recorded need to eat a Greyhorn every day or two is retained as the field estimate for a grown animal. Its unusually high heat output must be supported by this substantial intake. Floatstone supplies lift, not free metabolic energy; it does not remove the animal's need for food, water, oxygen, or rest.
 - **End of life:** As the stone-crop wears down, lift declines. Old animals become grounded rather than dying suddenly from loss of flight. A grounded elder can remain alive if it can still feed and maintain body heat, but it loses access to much of its normal hunting range.
 
 ### Cliff Wyverns — Biological Notes
@@ -323,7 +323,7 @@ A supporting organism is not a disposable placeholder. Its entry should establis
 
 All food-web links must be reciprocal and coherent: a predator's diet should point to prey entries, and prey entries should record known predators where established. Check that the prey's habitat, abundance, reproduction, and energy requirements can plausibly support the stated predator population. Do not invent an exact population balance when the evidence does not support one.
 
-Generic references to Earth animals in older canon must be resolved carefully. They do not establish that an unchanged Earth species exists in Marrow. The “goats” in the Ashdrake diet are currently an unresolved generic reference; develop a native Marrow prey species with its own entry rather than assuming Earth goats exist.
+Generic references to Earth animals in older canon must be resolved carefully. They do not establish that an unchanged Earth species exists in Marrow. Older generic goat and mountain-goat references are represented by the Proposed native Greyhorn entry. Keep that identity Proposed until its full entry is approved; do not reintroduce Earth goats as a separate species.
 
 ## Biological Consistency Rules
 

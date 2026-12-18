@@ -112,7 +112,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Appearance and size:** Four-legged and winged, eight to ten metres from snout to tail, with wings sixteen metres across. Black-scaled with ember-orange throats and bellies; a crest of blunt horn; a deep, round chest where the floatstone sits. A grown one weighs as much as two yoked oxen.
 - **Habitat:** The calderas and upper slopes of the Ashward's volcanoes [[03 > The Ashward]]
 - **Numbers and range:** About forty, one or two to each great volcano; the largest holds the summit of Cinderhaven's mountain. They fly the length of the island chain and out over the Hollow Sea to hunt, but always come back to the heat.
-- **Diet and behavior:** Greyhorns, ashhounds, vent lizards, seals, and carrion. A grown drake eats a Greyhorn every day or two — it has to, to keep its furnace of a body hot. Solitary; they meet only to mate, every few years, in the ash season.
+- **Diet and behavior:** Goats, ashhounds, vent lizards, seals, and carrion. A grown drake eats a goat every day or two — it has to, to keep its furnace of a body hot. Solitary; they meet only to mate, every few years, in the ash season.
 - **Abilities / weaknesses:** Young drakes hunt the floatstone drifting over the vents and swallow it; it lodges in a stone-crop in the chest, and the drake's own body heat keeps it lifting, so a grown drake is nearly light enough to float — still a heavy beast to people, but one its wings can carry. Their fire is chemistry: glands under the tongue spit a stream of oil, and plates of pyrite grown in the jaws strike sparks as the jaws snap shut, throwing a burning jet about ten metres. Every flame scorches the drake's own mouth; old drakes have black, ruined jaws. Cold is their enemy: a chilled drake loses its lift and can't fly, and a drake that falls into the sea may never rise again. Their stones wear down, and old drakes end their lives grounded.
 - **Danger level:** Extreme
 - **Intelligence:** Clever animal; remembers faces for years
@@ -140,7 +140,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Appearance and size:** Low, broad lizards three metres long, ochre and rust like the badlands, with a crown of horn and eyes ringed in bright yellow. They have eight legs, four to a side — a change of Brood's no other dragon carries.
 - **Habitat:** The Warm Barrens [[03 > The Warm Barrens]]
 - **Numbers and range:** About two thousand, spread thin through the badlands, thickest around the edges of the Hot Wells.
-- **Diet and behavior:** Lizards, carrion, and the Hollowborn's Greyhorns. Ambush hunters: they wait in the warm cracks for days.
+- **Diet and behavior:** Lizards, carrion, and the Hollowborn's goats. Ambush hunters: they wait in the warm cracks for days.
 - **Abilities / weaknesses:** They spit venom into the eyes from several metres, as real spitting cobras do. The venom pulls the lime out of the blood and lays it down in the flesh: over days the victim's muscles stiffen into stony knots, spreading from the wound, until they can't move or breathe. It kills in about a week and leaves a body rigid as a statue. Bleeding the wound early and drinking milk slows it. Cold nights make them sluggish.
 - **Danger level:** Extreme
 - **Intelligence:** Animal
@@ -238,7 +238,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Appearance and size:** Their wings are their forelimbs; two strong hind legs end in hooked talons. Wings nine to ten metres across, but hollow-boned and light — about the weight of two men. Slate-grey and mottled with lichen, long-necked, with a crest of quills.
 - **Habitat:** The cliffs and high valleys of the Spine and the Rime Wall [[03 > The Spine]], [[03 > The Rime Wall]]
 - **Numbers and range:** About six hundred, in rookeries on sheer cliffs. They soar the length of the Spine on the mountain winds and move south for the winter.
-- **Diet and behavior:** Greyhorns from mountain herds, Pale elk calves, and carrion. They knock prey off ledges and eat it where it falls, and crack bones by dropping them on rock, as bearded vultures do. They pair for life.
+- **Diet and behavior:** Mountain goats, Pale elk calves, and carrion. They knock prey off ledges and eat it where it falls, and crack bones by dropping them on rock, as bearded vultures do. They pair for life.
 - **Abilities / weaknesses:** They ate no floatstone: they're small enough to fly the old way, soaring for hours on updrafts without a wingbeat. They can barely take off from flat ground, so they live where they can drop off a ledge. When threatened they spray a foul, burning stomach oil, as real fulmars do. Grounded and slow on level land.
 - **Danger level:** High near a rookery; low elsewhere
 - **Intelligence:** Clever animal
@@ -675,7 +675,7 @@ The Ashkin harvest ember moss and keep vent lizards as pets, but industrial dema
 
 ### The Warm Barrens: a dangerous heat gradient
 
-The Warm Barrens are not uniformly hot. The Hot Wells and ichor-rich ground create local zones where exposure can cause Seamrot, while cooler margins support Hollowborn camps and the movement of herds. Barrens basilisks hunt around the warm cracks, ambushing lizards, carrion, and Greyhorns. Vent lizards also occupy the warmest ground. Their shared habitat does not mean they share a food source or tolerate one another at close range.
+The Warm Barrens are not uniformly hot. The Hot Wells and ichor-rich ground create local zones where exposure can cause Seamrot, while cooler margins support Hollowborn camps and the movement of herds. Barrens basilisks hunt around the warm cracks, ambushing lizards, carrion, and goats. Vent lizards also occupy the warmest ground. Their shared habitat does not mean they share a food source or tolerate one another at close range.
 
 The Hollowborn's ability to feel the Seams is an adaptation to this landscape, not immunity to it. They can recognize dangerous crossings and read the ground in ways outsiders cannot, but prolonged exposure to ichor remains harmful. Grey Plover's maps and family knowledge are therefore valuable because they preserve safe routes through a landscape that changes in local ways. The Lantern College expedition cannot replace that knowledge with instruments alone.
 

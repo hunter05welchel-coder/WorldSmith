@@ -2305,3 +2305,141 @@ Each species entry should include, where evidence permits:
 11. Explicit unknowns where perception, meaning, cognition, or motivation has not been established.
 
 The atlas must distinguish detection from interpretation, signalling from language, repeated behaviour from deliberate planning, and species tendencies from individual decisions. The simulation must not grant unrecorded senses or supernatural perception, and it must not erase the minds and individuality of beings whose canon establishes person-like intelligence.
+
+
+## Reproduction, Genetics, Inheritance, Variation, and Speciation Audit
+
+This audit governs how reproduction, inherited traits, population variation, lineage identity, and the formation of new species are documented and represented. It preserves established origins and species facts while preventing unsupported genetic mechanisms from being added to individual entries.
+
+### Reproductive biology
+
+Record the actual reproductive mode of each species only where established. Relevant categories may include egg-laying, live-bearing, spore production, seed production, budding, fragmentation, clonal growth, or other forms, but these must not be assigned by analogy alone.
+
+For each documented reproductive process, distinguish:
+
+- Mating or other reproductive interaction.
+- Fertilisation or the equivalent initiating process, where known.
+- Embryonic, seed, spore, or juvenile development.
+- Gestation, incubation, germination, or emergence.
+- Number of offspring, eggs, seeds, spores, or propagules produced.
+- Parental investment and protection.
+- Survival to independence and reproductive maturity.
+- Frequency, seasonality, and environmental requirements.
+- Reproductive lifespan and changes with age.
+
+A clutch size is not the same as the number of surviving offspring. A breeding event is not proof of annual reproduction. An observed pair is not proof of exclusive pairing, and the absence of observed mating does not establish asexual reproduction.
+
+Where reproductive anatomy or process is unknown, retain that unknown. Do not invent sexes, mating rituals, gestation periods, reproductive organs, or compatibility rules to make a species entry appear complete.
+
+### Heredity and inherited traits
+
+A trait should be described as inherited only when there is evidence that it passes from parent to offspring or when the lineage's canon explicitly establishes inheritance. Separate inherited characteristics from learned behaviour, temporary condition, injury, environmental influence, acquired symbiosis, and magical alteration.
+
+Record inheritance at the level supported by evidence. A trait may be:
+- Consistently present in the documented lineage.
+- Variable among individuals.
+- Associated with a particular family or breeding line.
+- Influenced by developmental conditions or environment.
+- Known to change following a specific magical process.
+- Of uncertain inheritance.
+
+Do not invent gene names, chromosomes, dominant or recessive alleles, sex-linked traits, mutation rates, or molecular pathways. Those details require actual canon or future biological evidence. Mendelian patterns may be used as a comparative model only when the observed inheritance supports them.
+
+A parent and offspring sharing a feature is not sufficient by itself to prove genetic inheritance. Repeated family records, controlled breeding observations, or other reliable evidence are needed to separate heredity from shared environment and coincidence.
+
+### Individual and population variation
+
+Species are populations of individuals, not collections of perfectly identical copies. Record variation in size, coloration, body proportions, temperament, fertility, resistance, sensory performance, and other traits only where observed or supported.
+
+Distinguish:
+- **Individual variation:** differences among members of one population.
+- **Age-related variation:** changes caused by development or ageing.
+- **Sex-associated variation:** differences correlated with sex, where sex is known.
+- **Seasonal or condition-related variation:** changes caused by environment, nutrition, health, or reproductive state.
+- **Geographic variation:** differences among populations in separate locations.
+- **Inherited population variation:** differences shown to pass between generations.
+- **Unresolved variation:** differences whose cause is not established.
+
+A rare appearance does not automatically represent a new subspecies or species. A difference caused by injury, malnutrition, disease, age, or seasonal change must not be recorded as a heritable lineage trait.
+
+### Mutation, adaptation, and natural selection
+
+Mutation and other sources of heritable variation may contribute to evolution, but their occurrence and consequences must not be invented as specific facts for a species. Adaptation is a population-level outcome across generations, not an intentional response by an individual organism.
+
+Natural selection requires heritable variation associated with differences in survival or reproduction. A trait becoming common does not, by itself, establish why it became common. Drift, migration, population bottlenecks, founder effects, selection, and other processes must be distinguished where the evidence permits.
+
+Do not describe an organism as evolving a trait because it needed it, wanted it, or encountered a challenge. Individuals may acclimatise, learn, heal, or change condition during life; those changes are not automatically inherited adaptations.
+
+### Population structure, migration, and gene flow
+
+Record population boundaries, migration, breeding contact, and geographic separation independently. Two groups occupying different habitats are not necessarily separate species. Conversely, similar appearance does not prove that two populations freely interbreed.
+
+Where evidence exists, document:
+- Population range and geographic distribution.
+- Seasonal movement and dispersal.
+- Breeding contact between neighbouring populations.
+- Interbreeding and viable offspring.
+- Barriers to reproduction or gene flow.
+- Population bottlenecks, founder events, or isolation.
+- Changes in inherited traits across generations.
+
+Do not assume that a physical barrier completely prevents gene flow, or that two populations exchange genes simply because their ranges touch. The ability to interbreed, the frequency of interbreeding, and the long-term genetic consequences are separate questions.
+
+### Species identity and speciation
+
+Species boundaries should be based on the best available combination of lineage history, reproductive compatibility, inherited differences, anatomy, ecology, and any established magical origin. No single visual difference or habitat preference automatically creates a new species.
+
+Speciation is a lineage-level process. Where ordinary biological divergence is proposed, document the population separation, inherited changes, reproductive consequences, and timescale that support the interpretation. Do not compress generations of divergence into an instantaneous change without a canon mechanism.
+
+**Ancient-created organisms and settlement-derived lineages:** an animal created by an Ancient and gifted to a kingdom begins at the place where it is created or placed, according to the established creation rule. If it is later sold, given away, escapes, or otherwise moves and establishes itself breeding in the wild, the resulting wild lineage may become a distinct species wherever it settles, as established by Marrow's creation canon. Record the original created stock, each settlement event, the descendants, and the resulting lineage separately. Do not rewrite the original stock's entry to erase its origin or merge every later wild lineage into one universal population. The precise biological or magical mechanism and timescale of each divergence must remain tied to evidence; do not invent a mechanism merely to fill that explanatory space.
+
+This exceptional lineage rule does not grant ordinary organisms the ability to create new species by choosing a habitat. It also does not override the separate canon that Ancients can create new things of every kind.
+
+### Hybridisation and reproductive compatibility
+
+Do not invent hybrids because two species are related in appearance, share a habitat, or are both described with familiar animal terms. A hybrid entry requires evidence of parentage and the offspring's viability, fertility, and stable characteristics.
+
+Where hybridisation is established, record the exact parent lineages, circumstances, observed offspring, fertility, and whether the event is repeatable. Distinguish a one-off developmental anomaly from a viable hybrid lineage. Do not assume hybrids are sterile, fertile, stronger, weaker, or magically unusual without evidence.
+
+Magical creation, transformation, or intervention may produce organisms that do not follow ordinary reproductive compatibility. Such cases must be documented as specific canon mechanisms, not treated as proof that all species can interbreed.
+
+### Clonal organisms, plants, and fungi
+
+For plants and fungi, distinguish genetic individual, visible structure, colony, and reproductive propagule where these boundaries are known. A spreading colony may consist of one genetic individual, multiple individuals, or a mixture. Do not infer clonality from physical connection alone.
+
+Record seed, spore, fragment, runner, budding, or other propagation only when established. Distinguish sexual reproduction from asexual propagation where the organism's biology supports that distinction. Do not assume that spores are equivalent to seeds or that every fungus reproduces through visible fruiting bodies.
+
+For organisms capable of fragmentation or regrowth, distinguish propagation from regeneration after injury. A fragment becoming a new individual is a reproductive process; replacement of damaged tissue within the same individual is repair or regeneration.
+
+### Magical inheritance and lineage alteration
+
+Magical traits require the same evidentiary discipline as physical traits. Record whether a magical capability is:
+- Inherent to the created being.
+- Acquired through a documented exposure or event.
+- Granted by another being.
+- Passed through a known lineage.
+- Dependent on a continuing bond, resource, or external source.
+- Temporary, revocable, or permanently incorporated.
+- Unknown in origin or inheritance.
+
+A magical gift is not automatically inherited by offspring. A parent's ability does not prove that its descendants possess the same ability. A change after Ichor exposure does not prove that the change is genetic, and a multigenerational pattern must not be confused with direct inheritance unless the mechanism is established.
+
+Leviathan gifts to mortals retain their established constraints: they consume capacity, may be revoked, and multiple gifts require the Leviathan's existing permission. These rules do not imply hereditary transmission. Do not create Leviathan reproduction or transfer of capacity between Leviathans; both remain prohibited by established canon.
+
+### Required lineage and reproduction record
+
+Each species entry should include, where evidence permits:
+
+1. Reproductive mode and the evidence supporting it.
+2. Mating, fertilisation, gestation, incubation, germination, or equivalent processes.
+3. Offspring or propagule numbers, survival, and reproductive frequency.
+4. Parental care, juvenile dependence, and age at maturity.
+5. Inherited traits and the evidence for their inheritance.
+6. Individual, age-related, seasonal, and geographic variation.
+7. Population structure, migration, isolation, and breeding contact.
+8. Confirmed hybrids or reproductive barriers.
+9. Known lineage origins, including Ancient creation or later settlement-derived populations.
+10. Documented evolutionary or magical changes across generations.
+11. Explicit unknowns concerning genetics, compatibility, inheritance, and speciation.
+
+The atlas must distinguish an individual's acquired change from an inherited trait, a local population from a separate species, and an observed lineage from a proposed evolutionary explanation. Preserve original species entries and lineage histories. New species entries must be added as distinct records with traceable origins rather than silently replacing or overwriting their source lineage.

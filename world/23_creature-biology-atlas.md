@@ -1292,3 +1292,53 @@ The following links distinguish established relationships from newly catalogued 
 5. Seasonal migration, floods, whiteouts, volcanic activity, and collapses can change local availability without changing global population.
 6. New supporting organisms receive both a catalog entry and a biological atlas record; no food-web placeholder is left as an untracked species.
 
+
+
+## Trophic Transfer and Seasonal Population Dynamics
+
+This audit follows energy from producers and detrital inputs through recorded consumers. It does not turn plausible links into confirmed diet records. Where the canon identifies a broad food category but not a species, the category remains broad until field evidence supports a narrower entry.
+
+### Producer and detrital foundations
+
+- **Greyroot:** Bloodbirch, cherry trees, and other forest growth capture the energy entering the woodland. Fallen leaves, deadwood, fruit remains, and animal remains enter the decomposer pathway. The Mycel breaks down dead organic material, but the rate and proportion processed are not quantified. Cherry Drakes consume fruit, nectar, insects, and Bloodbirch sap; the named insect catalogues describe only part of the available small-animal community.
+- **The Sink and deep caves:** The food base is mixed rather than a single producer chain. Lichen and damp-surface growth contribute local organic matter; water, falling debris, and carrion import material from elsewhere. Stoneveil Fungus and the Mycel-related cave records describe decomposition, while small arthropods and cave shrimp occupy consumer roles. No fixed percentage of cave energy is assigned to surface imports.
+- **Pale and Rimewater:** Pale Lichen is the recorded forage supporting Pale Elk. In Rimewater, Glassfloat is a candidate photosynthetic planktonic producer, not yet a quantified foundation for the entire marine food web. Other tiny marine life remains part of the recorded whale food category without being retrospectively renamed.
+- **Drownlands:** Saltreed and aquatic growth occupy the marsh producer base. Tidal exchange brings and redistributes organic matter; mud and shallow water support invertebrate and fish communities. Mudclams, Mudglass Stilts, and the broader marsh-invertebrate category are catalogued, but their precise contribution to predator diets remains unmeasured.
+- **Ashward and Warm Barrens:** Ember Moss and vent-associated growth occupy localized warm habitats. Vent Midges and other insects provide animal biomass; Vent Lizards feed on insects. The presence of warm ground does not itself create food: productivity still depends on water, nutrients, and the amount of organic growth available.
+
+### Recorded consumer pathways
+
+The following are the strongest defensible pathways from current canon:
+
+1. **Greyroot canopy:** Bloodbirch sap, fruit, nectar, and insects → Cherry Drakes. The insect portion includes catalogued small insects, but no single insect species is declared essential to the drakes.
+2. **Pale grazing system:** Pale Lichen → Pale Elk → Pale clan food, materials, and transport economy. Human harvest is a removal from the herd, not an additional natural trophic level.
+3. **Underground rivers:** Cave shrimp and other small aquatic life → Blindfish → Deepfolk and Dark Drakes. The amount available varies by river and chamber.
+4. **Drownlands aquatic system:** Small fish and aquatic invertebrates → Drownfish and other fish consumers → Mirewyrms and marsh predators. Mirewyrms also take seals, pigs, and wading creatures; the named species and proportions of those prey remain unquantified.
+5. **Vent margins:** Insects → Vent Lizards. Ashhounds scavenge and hunt, while Ashdrakes take Greyhorns and other recorded prey categories. No fixed proportion of Ashdrake intake is assigned to any one prey species.
+6. **Deep sea:** Squid and deep fish → Deepwyrms. Rimewhales filter-feed on tiny marine life; Glassfloat is a candidate contributor, not a confirmed dominant food source. Icewyrms take seals, fish, and Rimewhale calves; Greyfin Seals consume fish and other marine prey.
+
+These pathways are not closed chains. Carrion, detritus, imported organic matter, seasonal movement, and unrecorded small organisms connect habitats. A missing arrow is not proof that an organism has no food source; it marks a relationship that has not been established.
+
+### Seasonal movement of food and pressure
+
+- **Greyroot spring bloom:** Cherry Drake activity rises with cherry bloom. This is a seasonal concentration of visible activity and food, not proof that the drake population increases sharply each spring. Fruit, nectar, sap, and insect availability change through the year; the magnitude of each contribution is unmeasured.
+- **Greyroot cutting seasons:** Timber removal can reduce mature canopy and nesting cavities before replacement trees mature. Deadwood removal can also reduce decomposer substrate. These pressures accumulate over years; a single harvest cannot be translated into a recovery interval without growth and recruitment measurements.
+- **Pale whiteouts:** Snow and whiteout conditions reduce access to Pale Lichen and can starve elk. Herd owners can reduce grazing pressure or slaughter animals, but either response changes future breeding stock and household reserves. The existing population estimate of about 200,000 is not a measure of annual sustainable offtake.
+- **Rimewater ice edge:** Seasonal ice movement changes access to feeding waters and hunting grounds for whales, seals, and Icewyrms. A local concentration of prey can reflect migration or ice displacement rather than a rise in total population. The annual Rimewhale harvest of about 60 remains a count of removals; the 2% ratio against the approximate population of 3,000 does not account for age, recruitment, mortality, or catchability.
+- **Drownland tides and floods:** Tides redistribute fish and invertebrates between channels, pools, and flooded woodland. Floods can open temporary feeding habitat and also strand animals or leave stagnant water. Greywater Fever follows standing-water exposure; its spread must not be modelled as an animal-to-animal food-web process.
+- **Ash season and volcanic change:** Vent activity, surface heat, and ash deposition alter the area usable by Ember Moss, Vent Lizards, Ashhounds, and Ashdrakes. A warm period can expand suitable habitat locally, but food supply and cold exposure still limit populations. Ashdrakes travelling to sea retain the documented risk of losing lift if chilled.
+- **The Sink's collapse pulses:** A collapse can deliver a short-lived supply of carrion and debris. Scavengers may gather, followed by predators. This creates temporary local abundance and danger, not a permanent increase in carrying capacity or a guaranteed population boom.
+
+### Population accounting rules
+
+1. **Standing population is not annual production.** A population count does not reveal how many young survive, how many adults die naturally, or how many individuals can be removed each year.
+2. **Prey demand is not prey supply.** The Ashdrake estimate of roughly 7,300–14,600 goat-sized prey equivalents per year assumes all approximately 40 drakes are grown and uses their recorded one-goat-every-day-or-two intake. It is a demand scenario, not a measured Greyhorn kill total. Other prey and carrion contribute, and the wild-versus-managed share is unknown.
+3. **Forage area is not forage biomass.** Pale Elk carrying capacity cannot be derived from the fact that Pale Lichen grows only a few fingers per century. Lichen cover, edible biomass, regrowth, intake, snow access, and competing consumers are required.
+4. **Marine filter feeding requires production measurements.** Rimewhale sustainability cannot be established from catch/population ratio alone. Plankton production, the whale's actual diet composition, feeding rate, calf recruitment, natural mortality, and migration coverage are needed.
+5. **Local density can change without global population change.** Migration, floods, ice movement, vent activity, and collapse events redistribute animals and food. Surveys must record season and area before comparing counts.
+6. **Human harvest belongs in the same ledger as predation.** Hunting, fishing, timber cutting, shellfish gathering, and managed-herd slaughter remove biomass or habitat. A species can remain common in one locality while being depleted in another.
+7. **No numerical energy budget is currently justified.** The world records diets and some population figures, but lacks measured primary productivity, body-mass distributions, intake rates, assimilation efficiency, mortality, recruitment, and seasonal availability. Future estimates must state their assumptions and uncertainty rather than presenting a fabricated ecosystem balance.
+
+### Field evidence standard
+
+A food-web link becomes **recorded** when diet contents, direct feeding observation, or reliable repeated field evidence supports it. A link based on shared habitat, body size, folklore, or a broad prey category remains **candidate**. Population estimates require a stated survey area, season, method, and uncertainty. Harvest assessments require age structure and recruitment as well as total counts. These standards apply equally to ordinary organisms and magically altered species; magic does not remove the need to account for energy, food, and reproduction.

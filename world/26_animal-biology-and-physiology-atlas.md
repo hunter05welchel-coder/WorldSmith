@@ -582,11 +582,6 @@ The following entries cover the other named catalogue organisms. They are baseli
 - **Injury assessment:** Separate pressure-related distress from mechanical injury and from ordinary surface disorientation. Their long, ribbon-flat body and crest-based swimming make locomotor impairment consequential.
 - **Recovery limits:** Safe ascent rates, pressure recovery, injury healing, and tolerance thresholds are unmeasured. Do not assign human diving physiology directly to them.
 
-#### Ember Moss
-
-- **Documented vulnerabilities:** It grows on warm volcanic rock and burns slowly as a gathered fuel. Dry mats can catch fire easily.
-- **Injury assessment:** Distinguish ordinary drying, combustion, heat damage, and the confirmed syndrome Moss Blackening. A dark patch alone does not prove death or infection.
-- **Recovery limits:** Regrowth after burning, patch repair, and recovery from blackening are not established. Do not assume that every surviving edge can recolonise a burned mat.
 
 #### Greybacks
 
@@ -809,6 +804,31 @@ The following entries cover the other named catalogue organisms. They are baseli
 - **Documented vulnerabilities:** It uses warm stone and narrow fissures in the Warm Barrens. Cold tolerance and upper thermal limits are unknown; direct Ichor exposure does not protect it from Seamrot.
 - **Injury assessment:** Record substrate temperature, access to refuge, and hydration conditions before assigning a cause to inactivity. Its small size and use of cracks may make injuries difficult to observe.
 - **Recovery limits:** No healing rate, disease susceptibility, or regeneration is established.
+
+#### Dragons — family-level health boundary
+
+- **Documented vulnerabilities:** Dragons are a family, not one uniform species. The catalogue records radically different body plans, habitats, diets, and vulnerabilities. Ashdrakes depend on floatstone and heat; Cliff Wyverns depend on ledges and updrafts; Dark Drakes avoid light; Deepwyrms are pressure-adapted; Mirewyrms are vulnerable on land and young individuals to hard winters; Icewyrms are clumsy on land; Stormdrakes are helpless when grounded; Sink Hydras suffer Seamrot.
+- **Injury assessment:** Diagnose and document the individual dragon kind first. A shared family label does not establish shared disease susceptibility, anatomy, healing, immune response, or treatment. Record functional effects specific to that kind: flight, swimming, climbing, hunting, venom delivery, or head budding.
+- **Recovery limits:** No family-wide regeneration or immunity exists in canon. The Sink Hydra's Ichor-mediated head budding is location-dependent and must not be generalised to other dragons. Membrane Mycosis remains limited to one unidentified lineage.
+
+#### Choir-walkers
+
+- **Documented vulnerabilities:** A Choir-walker is a corpse colonised and moved by Mycel threads. Fire and cold kill the fungus and the body then drops. The spores can colonise fresh corpses. This is fungal occupation and animation, not resurrection.
+- **Injury assessment:** Separate condition of the corpse from condition of the Mycel threads controlling it. Physical damage may impair movement or expose internal tissue, but no pain response or ordinary living immune response should be assigned. A former person's soul has already passed to the Quiet and does not return.
+- **Recovery limits:** Do not assume a corpse heals as a living organism would. Any repair or replacement of damaged threads belongs to the Mycel's network biology and remains subject to its continuity rules. The corpse does not recover the former person's identity, memory, or immune system.
+
+#### Husks
+
+- **Documented vulnerabilities:** Husks are Pall-animated dead bodies. They do not eat, feel, or tire and decay over days to weeks. Cold does not stop an already raised Husk; destroying the body is the established way to stop it.
+- **Injury assessment:** Record structural damage and ongoing decay, not illness in a living host. Blows are also felt by the Husk's raiser, which is a documented magical consequence rather than a biological pain response in the corpse.
+- **Recovery limits:** No biological healing, immune defence, wound closure, or regeneration is established. Do not create a disease of Husks by borrowing conditions from living organisms. The soul remains in the Quiet.
+
+#### Leviathans
+
+- **Documented vulnerabilities:** Leviathans are Ichor-made companions, do not age, can be injured, and heal slowly. Their Ichor sustenance means ordinary food is not required, though some choose to eat. Their size and Ichor-bearing bodies do not establish immunity to all forms of harm.
+- **Injury assessment:** Record the specific Leviathan, its individual nature, injury location, and functional consequence. Do not infer that mortal weapons can or cannot injure them; no mortal weapon has been tried according to the catalogue. A Leviathan's bond and telepathic connection to its own Ancient remain intact unless canon explicitly states otherwise.
+- **Recovery limits:** Slow healing is established; exact rates, disease susceptibility, parasite relationships, and the limits of repair are not. If its Ancient dies, the Leviathan survives; its bond is restored when the Ancient reforms. This is bond continuity, not healing or resurrection of a mortal soul.
+
 
 #### Special lifeforms — health boundaries that must not be conflated
 

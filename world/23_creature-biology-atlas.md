@@ -961,6 +961,8 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 **Measurements and observations still needed:** shell dimensions and mass; bed distribution; water salinity, oxygen, and temperature; feeding rate; larval stages; reproduction; lifespan; tusk predation; and sustainable harvest limits.
 
+- **Excretion and dissolved waste — unresolved:** Their filter-feeding body plan places them in constant contact with surrounding water, and dissolved metabolic waste may leave through respiratory or other exchange surfaces. The exact route, nitrogen-waste form, excretory organs, and rate have not been measured. Do not assume ammonia release solely from a bivalve comparison. True feces consist of indigestible ingested particles; rejected particles or pseudofeces, if this species produces them, are a separate material and remain unobserved. Their ability to regulate ions during tidal salinity changes is also unknown.
+
 ### Sink Siltwings — Biological Notes
 
 **Evidence key:** This entry identifies the blind-insect life already named in the Sink ecology. Its presence in damp, Ichor-associated places is a habitat observation, not evidence that it feeds on Ichor or senses Seams.
@@ -979,6 +981,8 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Human interaction — recorded / limited:** No known use or direct danger. No evidence supports venom, disease transmission, or harmful dust.
 
 **Measurements and observations still needed:** adult and juvenile anatomy; wing structure; sensory function; diet; moisture and temperature limits; moulting; reproduction; lifespan; and verified predator relationships.
+
+- **Excretion and nitrogen balance — unknown:** No excretory organ, nitrogen-waste compound, urine-like output, or fecal composition has been identified. Fine organic detritus and surface growth are recorded foods, but the precise diet is unresolved, so the composition and quantity of digestive residue cannot be specified. An insect-style excretory system is only a comparative possibility until the animal's taxonomy and anatomy are established. No link between its waste and Ichor, Seamrot, or the nearby Seams is recorded.
 
 ### Greyroot Bark Gnats — Biological Notes
 
@@ -1109,6 +1113,9 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Forage processing — species-specific:** Greyhorns browse tough leaves, shoots, scrub, and low-growing plants. Their ability to use this forage establishes herbivory, not a particular stomach design. Multi-chamber fermentation, rumination, hindgut fermentation, and selective detoxification of plant chemicals remain unconfirmed. Dental wear, chewing cycle, microbial gut community, digestibility, and seasonal changes in food choice require direct examination. No specific plant should be described as a staple until regional diets are surveyed.
 - **Herd movement and locomotor constraints — species-specific:** Herds use broken hills and steep ground to escape predators. Their compact build, deep chest, dense coat, and sure-footedness support movement over uneven upland terrain. Hoof contact area, tendon leverage, maximum slope, jumping ability, sprint endurance, and injury rates are unknown. Herd escape behavior should not be interpreted as the ability to traverse sheer cliffs.
 - **Milk and domestication — unresolved:** Hollowborn keep domesticated Greyhorn herds, but milking is not yet confirmed as a routine use. Mammalian nursing is expected, while adult milk production, lactation length, yield, composition, udder anatomy, and the effect of domestication remain unrecorded. Do not build a dairy economy or assign milk properties solely from the term livestock.
+
+- **Water balance and excretion — unresolved / comparative model:** Greyhorns browse tough leaves, shoots, scrub, and low-growing plants, but the moisture and mineral content of their seasonal forage is unknown. Drinking frequency, daily water requirement, drought tolerance, urine concentration, and salt handling have not been measured. A mammalian kidney and urea-based nitrogen disposal are reasonable comparative expectations for a hoofed mammal, not confirmed Greyhorn anatomy. The digestive system is itself unresolved, so fecal composition and the water content of dung cannot be predicted from an assumed ruminant model. Do not assign cattle or goat values to Greyhorns.
+
 ### Ember Moss — Biological Notes
 
 **Evidence key:** The original canon description remains authoritative. The following adds cautious biological interpretation without replacing or narrowing any established trait.

@@ -29,40 +29,40 @@ This register tracks every organism currently named in the established creatures
 
 | Organism | Source status | Existing image/catalog status | Separate biochart status | Asset / audit note |
 |---|---|---|---|
-| Ashdrakes | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Ashhounds | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Barrens Basilisks | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Blindfish | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Bloodbirch | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Cherry Drakes | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Choir-walkers | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Cliff Wyverns | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Coldcrows | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Dark Drakes | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Deepwyrms | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Dragons | Existing canon | Existing canon | Not started | No matching image file found under the expected filename. |
-| Ember Moss | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Gravecap | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Greybacks | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Husks | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Icewyrms | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Leviathans | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Lullweed | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Mirewyrms | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Pale Elk | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Pale Lichen | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Rimewhales | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Saltreed | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Seam Moths | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Sink Crawlers | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Sink Hydras | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Sootwings | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Stormdrakes | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Titans | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Vent Lizards | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Wailers | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Widow's Lace | Existing canon | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
-| Glassback | Existing canon | Existing canon | Not started | Rejected generated image excluded; owner-approved catalog reference is layout-only. |
+| Ashdrakes | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Ashhounds | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Barrens Basilisks | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Blindfish | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Bloodbirch | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Cherry Drakes | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Choir-walkers | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Cliff Wyverns | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Coldcrows | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Dark Drakes | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Deepwyrms | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Dragons | Existing canon | Not started | Not started | No matching image file found under the expected filename. |
+| Ember Moss | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Gravecap | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Greybacks | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Husks | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Icewyrms | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Leviathans | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Lullweed | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Mirewyrms | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Pale Elk | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Pale Lichen | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Rimewhales | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Saltreed | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Seam Moths | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Sink Crawlers | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Sink Hydras | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Sootwings | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Stormdrakes | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Titans | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Vent Lizards | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Wailers | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Widow's Lace | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
+| Glassback | Existing canon | Image pending | Not started | Rejected generated image excluded; owner-approved catalog reference is layout-only. |
 
 ### Related peoples and species
 

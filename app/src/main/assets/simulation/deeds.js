@@ -74,7 +74,7 @@
     }
     return found;
   }
-  function compileEntry(entry, doc, files, World) {
+  function compileEntry(entry, doc, files, World, executionContracts, Contracts) {
     const values = Object.create(null);
     REQUIRED_FIELDS.forEach(label => { values[label] = World.field(entry, label); });
     const missingFields = REQUIRED_FIELDS.filter(label => missing(values[label]));
@@ -82,8 +82,12 @@
     const forms = formExamples(values.Forms);
     const currency = parseCurrencyMentions(values['What it costs']);
     const duration = parseDuration(values['How long it takes']);
+    const deedId = 'deed:' + slug(entry.name);
+    const executionReadiness = Contracts
+      ? Contracts.readiness({ id: deedId }, executionContracts && executionContracts[deedId])
+      : { deedId, status: 'blocked', executable: false, issues: ['Deed contract validator is unavailable'] };
     return {
-      id: 'deed:' + slug(entry.name),
+      id: deedId,
       name: entry.name,
       status: entry.status,
       domain: entry.section.title,
@@ -106,17 +110,19 @@
         unresolvedLinks: links.filter(link => !link.resolved).map(link => link.target),
         sourceComplete: missingFields.length === 0,
         machineExecutable: false
-      }
+      },
+      executionReadiness
     };
   }
-  function build(files, World) {
+  function build(files, World, executionContracts, Contracts) {
     if (!Array.isArray(files) || !World || typeof World.entries !== 'function') throw new Error('world files and the World parser are required');
     const doc = files.find(file => file.num === '20');
     if (!doc) throw new Error('authoritative Deeds file 20 is missing');
     const entries = World.entries(doc);
     const actions = entries.filter(entry => !missing(World.field(entry, 'Kind')));
     const catalogues = entries.filter(entry => missing(World.field(entry, 'Kind')));
-    const deeds = actions.map(entry => compileEntry(entry, doc, files, World));
+    const validator = Contracts || root.WorldSimulationDeedContracts || null;
+    const deeds = actions.map(entry => compileEntry(entry, doc, files, World, executionContracts || null, validator));
     const ids = new Set();
     deeds.forEach(deed => {
       if (ids.has(deed.id)) throw new Error('duplicate stable Deed ID: ' + deed.id);

@@ -37,4 +37,5 @@ assert.strictEqual(Budget.validate({
   schemaVersion: 1, period: '2026-12', currency: 'USD', limitMicros: 1,
   reservations: [{ reservationId: 'x', idempotencyKey: 'x', providerId: 'p', maxCostMicros: 2, status: 'reserved', actualCostMicros: null }]
 }).ok, false);
+assert.strictEqual(Budget.validate({ schemaVersion: 1, period: '2026-12', currency: 'USD', limitMicros: 10, reservations: [{ reservationId: 'x', idempotencyKey: 'x', providerId: 'p', maxCostMicros: 5, status: 'settled', actualCostMicros: 1, usage: { rawResponse: 'secret' } }] }).ok, false);
 console.log('provider budget ledger: all checks passed');

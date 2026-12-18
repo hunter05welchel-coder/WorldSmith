@@ -892,9 +892,6 @@
         if (deedExecutions.has(actualId)) throw new Error('Deed execution ID already exists: ' + actualId);
         const authorization = DeedContracts.authorize(deed, contract, processResolverRegistry);
         if (!authorization.authorized) return { ok: false, status: 'blocked', issues: authorization.issues };
-        if (contract.resourceReservations.length) {
-          return { ok: false, status: 'blocked', issues: ['resource-bearing Deeds remain blocked until all declared reservations can be staged and committed in the same atomic execution transaction'] };
-        }
         const execution = DeedLifecycle.create({
           deedId: deed.id, executionId: actualId, authorization,
           createdAtMs: clock.elapsedMs()
@@ -930,20 +927,65 @@
         const actualId = id(executionId, 'execution ID');
         const current = deedExecutions.get(actualId);
         if (!current) throw new Error('unknown Deed execution: ' + actualId);
-        if (command && command.action === 'complete') {
-          throw new Error('Deed completion is blocked until resolver effects and resource settlement are integrated into the same atomic transaction');
+        const action = command && command.action;
+        if (action === 'complete') {
+          throw new Error('Deed completion remains blocked until resolver-produced world effects are mapped and validated against the declared contract effects in the same transaction');
         }
-        if (command && (command.action === 'cancel' || command.action === 'fail')) {
-          throw new Error('Deed cancellation/failure is blocked until contract-defined resource compensation is represented explicitly');
+        const next = DeedLifecycle.transition(current, Object.assign({}, command, {
+          worldTimeMs: command.worldTimeMs == null ? clock.elapsedMs() : command.worldTimeMs
+        }));
+        let stagedResourceLedger = clone(resourceLedger);
+        const resourceCommands = [];
+        if (action === 'start') {
+          current.contract.resourceReservations.forEach((reservation, index) => {
+            const matches = stagedResourceLedger.accounts.filter(account =>
+              account.owner === reservation.payer && account.resource === reservation.resource &&
+              account.unit === reservation.unit);
+            if (matches.length !== 1) {
+              throw new Error('Deed resource reservation requires exactly one existing, explicitly sourced account for payer/resource/unit: ' +
+                reservation.payer + '/' + reservation.resource + '/' + reservation.unit);
+            }
+            resourceCommands.push({
+              transactionId: actualId + ':reserve:' + index,
+              expectedRevision: stagedResourceLedger.revision + resourceCommands.length,
+              action: 'reserve', accountId: matches[0].id,
+              reservationId: actualId + ':reservation:' + index,
+              deedId: current.deedId, amount: reservation.amount,
+              sourceReference: reservation.sourceReference
+            });
+            next.reservationIds.push(actualId + ':reservation:' + index);
+          });
+        } else if (action === 'cancel' || action === 'fail') {
+          const settlement = current.contract.resourceSettlement;
+          const policy = action === 'cancel' ? settlement.onCancel : settlement.onFailure;
+          if (policy !== 'release' && current.reservationIds.length) {
+            throw new Error('contract does not authorize release of outstanding Deed reservations');
+          }
+          current.reservationIds.forEach((reservationId, index) => {
+            const reservation = stagedResourceLedger.reservations.find(item => item.id === reservationId);
+            if (reservation && reservation.status === 'reserved') {
+              resourceCommands.push({
+                transactionId: actualId + ':release:' + index,
+                expectedRevision: stagedResourceLedger.revision + resourceCommands.length,
+                action: 'release', reservationId
+              });
+            }
+          });
         }
-        const next = DeedLifecycle.transition(current, Object.assign({}, command, { worldTimeMs: command.worldTimeMs == null ? clock.elapsedMs() : command.worldTimeMs }));
+        if (resourceCommands.length) {
+          stagedResourceLedger = ResourceLedger.transactBatch(stagedResourceLedger, resourceCommands).ledger;
+        }
         const stagedExecutions = new Map(deedExecutions);
         stagedExecutions.set(actualId, next);
         const stagedJournal = makeJournal(worldId, journal.list());
         const committedEvent = stagedJournal.append({
           type: 'deed-execution-' + next.status,
           worldTimeMs: clock.elapsedMs(), actorIds: [], targetIds: [],
-          payload: { executionId: actualId, deedId: next.deedId, revision: next.revision }
+          payload: {
+            executionId: actualId, deedId: next.deedId, revision: next.revision,
+            resourceLedgerRevision: stagedResourceLedger.revision,
+            reservationIds: clone(next.reservationIds)
+          }
         });
         const nextWorldRevision = worldRevision + 1;
         const stagedSpatialState = clone(spatialState);
@@ -951,14 +993,16 @@
         const stagedSnapshot = buildSnapshot({
           worldRevision: nextWorldRevision, journal: stagedJournal,
           deedExecutions: Array.from(stagedExecutions.values()).map(clone),
+          resourceLedger: stagedResourceLedger,
           spatialState: stagedSpatialState
         });
         Snapshots.saveSnapshot(saveStore, stagedSnapshot);
         deedExecutions = stagedExecutions;
+        resourceLedger = stagedResourceLedger;
         journal = stagedJournal;
         spatialState = stagedSpatialState;
         worldRevision = nextWorldRevision;
-        return { ok: true, execution: clone(next), event: clone(committedEvent) };
+        return { ok: true, execution: clone(next), event: clone(committedEvent), resourceLedgerRevision: resourceLedger.revision };
       },
       deedExecutions() { return Array.from(deedExecutions.values()).map(clone); },
       commitDecisionProposal(decisionId) {

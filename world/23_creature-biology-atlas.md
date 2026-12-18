@@ -1386,6 +1386,8 @@ These entries are not ordinary biological species. Their stats describe the body
 | Leviathans | 17; from hundreds of metres to several kilometres | Functionally immortal; they never age | Ichor-sustained companions created by the beings; no natural reproduction |
 | Titans | A few thousand across the whole planet; 50 to several hundred metres tall | Centuries, until Seamrot kills them | Ordinary wild animals altered by ichor where Seams cross; not created by a being |
 
+- **Waste and excretion — family-level boundary:** The eleven dragon kinds do not share one established digestive or excretory design. Their diets, body plans, size, and habitat differ too widely for a family-wide fecal form, nitrogen-waste pathway, or water-balance rule. Record digestive residue, nitrogenous waste, respiratory gas exchange, and any specialized secretion in each named species' own entry. Ashdrake fire-oil, Cliff Wyvern defensive stomach oil, and Barrens Basilisk venom are distinct specialized products, not interchangeable excrement. No shared kidney, cloaca, gill, or gut architecture is established.
+
 ### The Mycel — Biological Notes
 
 **Evidence key:** The Mycel is a thinking fungal species organized as networks. A connected network is one mind; separate choirs exchange memories only when their threads meet. Dozens of networks are known, but the total number is unknown. A single network can persist for centuries. It cannot breed with other organisms and grows through suitable dead material, including corpses that may become Choir-walkers.
@@ -1428,6 +1430,8 @@ These entries are not ordinary biological species. Their stats describe the body
 **Measurements and observations still needed:** time from corpse exposure to colonization; spore viability and infection conditions; thread anatomy and energy source; movement limits in different states of bodily decay; voice range and coordination; duration of an individual walker's activity; environmental limits of the fungus; and the number of fresh corpses required to sustain local network growth.
 
 
+- **Waste, decomposition, and fungal release — species-specific boundary:** A Choir-walker is a dead body moved by Mycel threads, not a living animal with normal digestion, circulation, kidneys, or active excretion. The former body's fluids and gases may continue to leak or arise through decomposition, but these are post-mortem breakdown products, not the walker's urine or feces. Spore release is a fungal dispersal process and must not be labelled excrement. The Mycel's uptake of nutrients from the corpse and release of dissolved metabolic by-products have not been measured.
+
 ### Husks
 
 **Evidence key:** About 700 husks are walking in the recorded period, nearly all under the Warm Hand's control in Drownlands fever pits, with a few in Greyhallow cellars. They are corpses raised through Pall, obey only the one who raised them, do not eat, feel, or tire, and follow simple commands. Their bodies continue to rot and fall apart within days to weeks. The raiser feels every blow suffered by the husk.
@@ -1444,6 +1448,8 @@ These entries are not ordinary biological species. Their stats describe the body
 
 **Measurements and observations still needed:** corpse condition at raising; time between death and animation; decay rates under different climates; command range and complexity; limits of raiser feedback; physical damage required to stop movement; labor capacity over the husk's remaining days; and the conditions under which the Warm Hand can raise a body.
 
+
+- **Waste and decomposition — canon:** Husks do not eat, feel, or tire and do not maintain normal living physiology. They therefore have no food-derived feces or ordinary metabolic urine in the recorded animated state. Their bodies continue to rot and fall apart within days to weeks; leaking fluids, gases, and tissue breakdown are post-mortem decomposition, not a functioning excretory system. Pall animation does not establish a supernatural waste stream or metabolic fuel.
 
 ### Leviathans
 
@@ -1465,6 +1471,8 @@ These entries are not ordinary biological species. Their stats describe the body
 
 **Measurements and observations still needed:** individual dimensions and mass estimates; body-specific structure; how Ichor supports each form; injury and healing limits; power range and constraints; the exact effects of a being's death and return on its companion; costs and capacity limits of mortal gifts; and verified observations of Clutch's shed young. Unknown map placements must remain unknown.
 
+
+- **Waste and material release — individual variation:** Ichor sustains Leviathans without ordinary food, and there is no shared biological excretory system established across their radically different bodies. Some individuals nevertheless consume things consistent with their nature. For each food-consuming Leviathan, digestive residue and any nitrogenous waste must be documented individually; no common fecal form, urine route, or metabolic output can be assigned. Ichor, healing, and each being's supernatural effects are not waste products. Their non-aging and slow healing do not establish that they produce no material by-products.
 
 ### Titans
 
@@ -1548,3 +1556,5 @@ This file is the **species catalogue and source of individual organism records**
 
 **Authority rule:** Individual species facts live here in 23. Comparative mechanisms live in 26–30. Disease-specific canon lives in 24. Ecosystem and population analysis lives in 27. Cross-system operational models live in 25. When a fact changes, update its authoritative home and only the necessary linked summaries.
 
+
+- **Waste and excretion — lineage-specific:** Titans are dozens of ordinary animal kinds transformed by prolonged Ichor exposure, not one species. Each kind should retain the digestive and excretory pattern of its underlying animal lineage unless an observed Ichor effect changes it. Grazing kinds are expected to produce enormous volumes of plant-derived dung; predatory kinds produce prey-derived residue and lineage-specific nitrogenous waste. No shared Titan fecal form, nitrogen compound, kidney design, or waste volume is established. Seamrot is a fatal Ichor-associated condition, not excrement.

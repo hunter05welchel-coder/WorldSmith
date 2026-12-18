@@ -30,13 +30,13 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 - **Body plan:** Four-legged, winged reptilian dragon with a deep chest and a specialized stone-crop.
 - **Lift mechanism:** Young ashdrakes swallow floatstone from volcanic vents. The stone lodges in the crop, and the animal's own heat keeps it buoyant enough for its wings to carry its otherwise heavy body. This is a Marrow-specific biological/magical interaction, not ordinary gas-filled buoyancy.
-- **Thermal biology:** The high body temperature needed to keep the floatstone lifting also drives a large food requirement. A grown animal eats roughly one Greyhorn every day or two.
+- **Thermal biology:** The high body temperature needed to keep the floatstone lifting also drives a large food requirement. A grown animal eats roughly one goat every day or two.
 - **Fire mechanism:** Oil glands under the tongue supply fuel; pyrite plates in the jaws strike sparks. The flame damages the mouth, so old animals show cumulative injury.
 - **Reproduction:** Mating every few years during ash season is recorded. The working biological model is a clutch of one or two eggs, laid in a sheltered, warm caldera nest. A small clutch fits the species' large adult size, solitary habits, and low population. Incubation is provisionally estimated at five to seven months; neither clutch size nor incubation has been directly established in canon.
 - **Growth:** Hatchlings are much smaller than adults and cannot be assumed to fly immediately. Young Ashdrakes must locate and swallow suitable floatstone before their crop can support flight. A slow maturation period, provisionally around fifteen to twenty years, is consistent with the species' size and low reproductive rate. Exact hatchling size, growth curve, and age at first breeding remain unrecorded.
 - **Longevity:** A working lifespan estimate of roughly a century or more is appropriate for a large, slow-maturing dragon with infrequent breeding. This is not a recorded lifespan; grounded old age, predation, injury, cold, and failure to maintain body heat may shorten individual lives.
 - **Nesting and parental care:** Warm, sheltered volcanic ground is the most plausible nesting environment. The adults' degree of nest attendance, guarding, and care after hatching is unknown. Do not assume lifelong pair bonds: the established behavior is solitary outside mating.
-- **Energy and heat:** The recorded need to eat a Greyhorn every day or two is retained as the field estimate for a grown animal. Its unusually high heat output must be supported by this substantial intake. Floatstone supplies lift, not free metabolic energy; it does not remove the animal's need for food, water, oxygen, or rest.
+- **Energy and heat:** The recorded need to eat a goat every day or two is retained as the field estimate for a grown animal. Its unusually high heat output must be supported by this substantial intake. Floatstone supplies lift, not free metabolic energy; it does not remove the animal's need for food, water, oxygen, or rest.
 - **End of life:** As the stone-crop wears down, lift declines. Old animals become grounded rather than dying suddenly from loss of flight. A grounded elder can remain alive if it can still feed and maintain body heat, but it loses access to much of its normal hunting range.
 
 ### Cliff Wyverns — Biological Notes
@@ -202,7 +202,7 @@ Wailers are fish predators with a lure that mimics a drowning person's arm and a
 
 | Entry | Recorded habitat and abundance | Estimated size / lifespan | Growth and reproduction model | Ecological and practical role |
 |---|---|---|---|---|
-| Bloodbirch | Common in Greyroot; rare elsewhere | Some reach five-house height; roughly 15–20 m is a working estimate | Lifespan and reproduction unrecorded; roots associated with Mycel threads | Sap helps clot wounds; wood takes Temper well and burns fast |
+| Bloodbirch | Common in Greyroot; rare elsewhere | Up to about 15–20 m; 100–250 years is a working estimate | Seed-bearing catkins; likely wind-pollinated; roots associated with Mycel threads | Sap helps clot wounds; wood takes Temper well and burns fast |
 | Ember Moss | Common across Ashward volcanic rock | Mats about 2–3 cm thick; lifespan of a mat varies | Spore and fragment spread; grows on warm wet rock near vents | Slow-burning fuel and ground cover |
 | Gravecap | Common wherever Mycel reaches dead bodies | Cap about 2–10 cm across | Fruiting body of the Mycel; releases spores; exact spore role in founding new networks unknown | Poisonous; visible sign of Mycel activity |
 | Lullweed | Common along the Vell and streams | About 40–60 cm tall; life span not measured | Seasonal flowering; seed spread by water is the working model | Root brewed for sleep; excessive dose can prevent waking |
@@ -253,9 +253,21 @@ Wailers are fish predators with a lure that mimics a drowning person's arm and a
 - **Reproduction and lifespan — unknown:** Gestation, litter size, birthing season, juvenile survival, age at maturity, and lifespan are unrecorded.
 - **Ecological limits — derived:** Herd abundance must be supported by forage and water. The Hollowborn herds and wild populations cannot be assigned arbitrary numbers without checking carrying capacity, predator pressure, and seasonal resource availability.
 
-### Ember Moss
+### Ember Moss — Biological Notes
 
-Ember Moss grows on warm volcanic rock and stays warm to the touch. It drinks steam near vents and dries into a slow-burning mat. The orange colour and heat retention are biological traits; it is not itself a magical flame. Dry mats ignite easily, so large stands near settlements require care.
+**Evidence key:** The original canon description remains authoritative. The following adds cautious biological interpretation without replacing or narrowing any established trait.
+
+- **Classification and growth form — recorded:** A wild moss gathered by the Ashkin. It forms thick orange mats approximately a finger deep. It is warm to the touch. Its exact taxonomic group and microscopic structure are unrecorded.
+- **Habitat and range — recorded:** Common across the Ashward, growing on volcanic rock near vents. It grows on warm rock and drinks steam. The full temperature, humidity, and mineral limits of its habitat have not been measured.
+- **Water and nutrition — derived / unresolved:** Its dependence on steam establishes a relationship with local moisture, but does not establish whether it absorbs liquid droplets, condensate, or water vapour directly. Like other photosynthetic mosses, light-driven carbon fixation is a reasonable biological model, but its actual pigments, photosynthetic efficiency, and dependence on mineral-rich volcanic surfaces are unrecorded.
+- **Warmth — recorded / unresolved mechanism:** The mats remain warm to the touch. This may reflect the temperature of the rock and persistent vent moisture rather than heat production by the moss itself. No evidence establishes that Ember Moss generates heat metabolically or magically. Measure mat and substrate temperatures separately before assigning a heat-producing mechanism.
+- **Growth and reproduction — unknown:** The original entry does not specify growth rate, spore production, fragment dispersal, seasonality, colony age, or how new mats establish. Moss-like spore reproduction is a plausible research hypothesis, not yet a recorded fact. Do not assign a lifespan or annual expansion rate without observations.
+- **Combustion — recorded / unresolved:** Ember Moss burns slowly for hours and is gathered for kindling and winter fires. Dry mats catch fire easily. The moisture content, ignition temperature, heat output, smoke composition, and whether slow burning requires compacted mats are unmeasured. Its long burn time does not establish that it produces more energy than ordinary wood.
+- **Ecological role — derived:** Thick mats cover volcanic rock and may retain moisture, trap fine mineral particles, and provide small refuges for invertebrates. These are plausible functions of a mat-forming moss, but no associated microfauna or measurable soil-forming effect is currently recorded.
+- **Harvesting — recorded / derived:** Ashkin dry Ember Moss for the ash season and use it as kindling and for winter fires. Repeated removal could reduce local ground cover. Sustainable harvest limits and regrowth after cutting are unknown.
+- **Danger and handling — recorded:** The moss itself is not dangerous, but a dry mat catches fire easily. Stored dry material should be kept away from sparks and uncontrolled flame. No additional toxicity or irritant effect is established.
+
+**Measurements and observations still needed:** surface and internal mat temperature, water uptake mechanism, growth rate, spore and fragment dispersal, light requirements, substrate chemistry, combustion duration under controlled moisture, smoke composition, and regrowth after harvesting.
 
 ### Gravecap
 

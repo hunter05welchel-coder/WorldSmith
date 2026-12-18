@@ -39,7 +39,8 @@
       mindBibles: (input.mindBibles || []).map(mind => Minds.createMindBible(mind)),
       pendingSkip: input.pendingSkip == null ? null : clone(input.pendingSkip),
       decisionLedger: input.decisionLedger == null ? DecisionLedger.createLedger() : DecisionLedger.createLedger(input.decisionLedger),
-      resourceLedger: input.resourceLedger == null ? ResourceLedger.createLedger() : ResourceLedger.createLedger(input.resourceLedger)
+      resourceLedger: input.resourceLedger == null ? ResourceLedger.createLedger() : ResourceLedger.createLedger(input.resourceLedger),
+      deedExecutions: clone(input.deedExecutions || [])
     };
     if (input.spatialState != null) snapshot.spatialState = clone(input.spatialState);
     const result = validateSnapshot(snapshot);
@@ -63,6 +64,22 @@
         if (snapshot.spatialState.worldTimeMs !== snapshot.worldElapsedMs) errors.push('spatial state world time does not match the saved clock');
         if (snapshot.spatialState.lastEventSequence !== snapshot.lastEventSequence) errors.push('spatial state event cursor does not match the journal');
       } catch (error) { errors.push('spatial state: ' + error.message); }
+    }
+    if (snapshot.deedExecutions != null) {
+      if (!Array.isArray(snapshot.deedExecutions)) errors.push('deedExecutions must be an array');
+      else {
+        const executionIds = new Set();
+        snapshot.deedExecutions.forEach((execution, index) => {
+          if (!execution || typeof execution !== 'object' || Array.isArray(execution) ||
+              execution.schemaVersion !== 1 || typeof execution.executionId !== 'string' ||
+              !execution.executionId.trim() || typeof execution.deedId !== 'string' ||
+              !execution.deedId.trim() || !['ready', 'running', 'paused', 'completed', 'cancelled', 'failed'].includes(execution.status) ||
+              !Number.isSafeInteger(execution.revision) || execution.revision < 0) {
+            errors.push('Deed execution ' + index + ' has an invalid lifecycle envelope');
+          } else if (executionIds.has(execution.executionId)) errors.push('duplicate Deed execution ID: ' + execution.executionId);
+          else executionIds.add(execution.executionId);
+        });
+      }
     }
     if (snapshot.resourceLedger != null) {
       const ledger = ResourceLedger.validateLedger(snapshot.resourceLedger);

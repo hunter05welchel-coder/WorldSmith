@@ -962,12 +962,12 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 | Entry | Recorded habitat and abundance | Estimated size / lifespan | Growth and reproduction model | Ecological and practical role |
 |---|---|---|---|---|
-| Bloodbirch | Common in Greyroot; rare elsewhere | Up to about 15–20 m; 100–250 years is a working estimate | Seed-bearing catkins; likely wind-pollinated; roots associated with Mycel threads | Sap helps clot wounds; wood takes Temper well and burns fast |
-| Ember Moss | Common across Ashward volcanic rock | Mats about 2–3 cm thick; lifespan of a mat varies | Spore and fragment spread; grows on warm wet rock near vents | Slow-burning fuel and ground cover |
+| Bloodbirch | Common in Greyroot; rare elsewhere | Some reach five-house height; 15–20 m is a rough working conversion; lifespan unknown | Reproduction unrecorded; roots associated with Mycel threads | Sap helps clot wounds; wood takes Temper well and burns fast |
+| Ember Moss | Common across Ashward volcanic rock | Mats about 2–3 cm thick; lifespan of a mat unknown | Reproductive mode and dispersal unrecorded; grows on warm wet rock near vents | Slow-burning fuel and ground cover |
 | Gravecap | Common wherever Mycel reaches dead bodies | Cap about 2–10 cm across | Fruiting body of the Mycel; releases spores; exact spore role in founding new networks unknown | Poisonous; visible sign of Mycel activity |
 | Lullweed | Common along the Vell and streams | About 40–60 cm tall; life span not measured | Seasonal flowering; seed spread by water is the working model | Root brewed for sleep; excessive dose can prevent waking |
-| Pale Lichen | Common across the Pale | Thin crust; grows only a few centimetres per century | Slow fragment and spore dispersal; colony may persist for centuries | Main food of Pale Elk; famine food for people |
-| Saltreed | Common in Drownlands marshes | About 3.5–4.5 m tall | Perennial clumps spreading by rhizomes and seed | Stems ground into flour; woven into roofs |
+| Pale Lichen | Common across the Pale | Thin crust; grows only a few centimetres per century | Reproductive structures and dispersal unrecorded; colony longevity unknown | Main food of Pale Elk; famine food for people |
+| Saltreed | Common in Drownlands marshes | About 3.5–4.5 m tall | Spreads by underground roots; whether it also produces viable seed is unknown | Stems ground into flour; woven into roofs |
 | Widow's Lace | Rare on Drownlands tidal flats | Small flower, about 10–25 cm tall | Tide-triggered flowering; seed production after pollination is the working model | Bitter root sharpens focus; associated with Widow's Night |
 
 

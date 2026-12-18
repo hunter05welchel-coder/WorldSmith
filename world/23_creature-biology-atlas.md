@@ -174,13 +174,37 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 **Important unknowns to preserve:** Their precise sensory anatomy, method of navigation, breeding behavior, lifespan, body mass, oxygen requirements, and the seasonal structure of their food supply have not been recorded. Their eyelessness and ability to sense faint water movement are known; the mechanism behind that ability is not.
 
-### Coldcrows
+### Coldcrows — Biological Notes
 
-Coldcrows are highly intelligent scavenging birds. Their ability to locate warm corpses is an extraordinary sense of smell, not supernatural detection. They lose interest once a body is cooled and the odor stops rising, which makes their behavior useful to the Wardens of the Cold. Their presence is an ecological response to available carrion, not proof of Pall.
+**Evidence key:** The original Coldcrow entry remains authoritative. These notes add cautious biological interpretation without changing its size description, range, flocking, carrion diet, sensory ability, intelligence, taming, or cultural use.
 
-### Greybacks
+- **Classification and form — recorded / unresolved:** A wild bird, described as a large grey-backed crow. Exact body length, wingspan, mass, plumage pattern, beak structure, and species-level classification are not recorded.
+- **Range and habitat — recorded:** Occurs wherever people die, including cities, battlefields, and the Drownlands. Flocks of hundreds gather where deaths occur in large numbers; they are especially numerous over the Drownlands and lower Vell in the recorded period. This distribution follows carrion availability rather than a narrowly defined natural habitat.
+- **Diet and feeding — recorded:** Eats carrion and gathers around the newly dead. It loses interest when a body cools and the smell stops rising. The exact tissues preferred, whether it scavenges other animal carcasses, and how long it can go without food are unknown.
+- **Olfaction — recorded / derived:** It can smell a warm corpse from miles away. The source explicitly describes this as smell, not supernatural detection. The sensory organ, odor compounds detected, wind dependence, humidity effects, and actual detection range under different conditions are unmeasured. Its loss of interest as a body cools suggests it responds to a changing odor plume, but the chemical signal has not been identified.
+- **Intelligence and behavior — recorded / unresolved:** It is very clever and can be tamed like a crow. Flocking around abundant carrion is recorded; pair bonds, social hierarchy, cooperative behavior, tool use, vocal repertoire, and problem-solving limits are not. Taming individual birds does not establish domestication or selective breeding.
+- **Reproduction and lifespan — unknown:** No breeding season, nest type, clutch size, incubation, fledgling period, age at maturity, or lifespan is established. Large flocks do not by themselves reveal breeding rate because carrion can attract birds from a wide area.
+- **Ecological role — derived:** Coldcrows rapidly locate and consume carrion, potentially reducing exposed remains and redistributing nutrients. They may compete with other scavengers, but no direct interactions or disease-transmission role is recorded.
+- **Danger and human interaction — recorded:** Danger is low. Their presence is useful to the Wardens of the Cold, who follow flocks to uncooled bodies. A flock circling a house is a warning sign, not proof that someone has concealed a death; the birds may be responding to another nearby source of warm carrion.
+- **Folklore — recorded:** “A coldcrow on the roof means someone inside is still warm.” This saying reflects their sensory reputation and is not a reliable diagnostic rule.
 
-Greybacks are domesticated oxen selected for steady pulling strength, tractability, and tolerance of farm work. Their replacement by engines is an economic and social shift, not a biological decline. Their population is large enough that feed supply, breeding stock, disease, and working-animal welfare materially affect Heartland agriculture.
+**Measurements and observations still needed:** body mass and dimensions; odor compounds and detection thresholds; effects of wind and weather on detection; daily food intake; breeding and nesting behavior; lifespan; flock membership and movement; and the extent of their role in carrion removal.
+
+### Greybacks — Biological Notes
+
+**Evidence key:** The original Greyback entry remains authoritative. These notes expand the biology of the established draft ox without changing its appearance, domesticated status, population, diet, temperament, or agricultural role.
+
+- **Classification and body plan — recorded / unresolved:** Greybacks are heavy grey oxen with thick necks, domesticated as draft animals. They pull plows and carts and are not ridden. Their precise ancestry, sex differences, horn form, shoulder height, mass, hoof structure, and internal anatomy are not specified. Do not assign a familiar Earth cattle breed or exact weight without evidence.
+- **Population and distribution — recorded:** About 600,000 occur across the Heartlands, roughly one for every nine people in the source's population estimate. They are a major part of the farm transport and plowing system. The number is a recorded population estimate, not a guaranteed current census.
+- **Diet and digestion — recorded / derived:** Grass and grain are the recorded diet. As large grazing herbivores, they require substantial daily forage and water. A multi-chambered fermenting digestive system is a plausible model for an ox-like grazer, but Greyback stomach anatomy, feed conversion, mineral requirements, and seasonal ration needs are not established.
+- **Locomotion and work — recorded / derived:** Their heavy build and thick necks suit pulling loads. They are used for plows and carts, not riding. Maximum draft force, sustainable work hours, recovery time, heat tolerance, hoof care, and injury thresholds remain unmeasured. “Pull anything” is retained as the source's colloquial description, not a literal claim of unlimited strength.
+- **Temperament and domestication — recorded:** Greybacks are domesticated and described as slow and steady. The source establishes ordinary farm use and no riding role. Individual temperament, training methods, herd behavior, and whether they can become dangerous when frightened are not documented.
+- **Reproduction and breeding — unknown:** Breeding season, gestation, calving frequency, litter size, age at maturity, breeding lifespan, and calf survival are not recorded. The large population requires ongoing replacement stock, but its breeding system must not be invented from that fact alone.
+- **Health and longevity — unknown:** No lifespan, common diseases, parasite burden, veterinary practices, or working-life duration are established. Their importance to farming makes these high-priority research gaps, especially where engines are replacing animal labor.
+- **Ecological and economic role — recorded / derived:** Their grass-and-grain diet links them to pasture and cultivated fodder. A population of roughly 600,000 creates substantial demand for land, feed, water, manure management, breeding stock, and animal care. The spread of engines changes their economic role; it does not imply a biological decline or immediate population collapse.
+- **Danger — recorded:** Danger is listed as none. This describes their ordinary role and expected temperament, not a guarantee that a large frightened animal cannot injure someone.
+
+**Measurements and observations still needed:** adult height and mass; horn and hoof anatomy; digestive physiology; daily forage and water requirements; draft capacity and work-rest limits; breeding and calving records; calf growth and survival; lifespan; disease and parasite prevalence; and changes in population as engines replace animal labor.
 
 ### Pale Elk
 
@@ -333,9 +357,21 @@ Wailers are fish predators with a lure that mimics a drowning person's arm and a
 
 **Measurements and observations still needed:** salinity and water-depth tolerance; stem and rhizome anatomy; growth and spread rates; flowering and seed production; storm recovery; bank-stabilization performance; flour yield and nutritional profile; roofing durability; and sustainable harvesting practices.
 
-### Widow's Lace
+### Widow's Lace — Biological Notes
 
-Widow's Lace opens only when the Widow's Tide floods the flats at night, then closes by morning. Its flowering is synchronized with the moon-driven tide. The root's focus-sharpening effect is useful to Mirage-workers but is not a substitute for sleep or training. The seed cycle is poorly observed because the flower is open for such a short period.
+**Evidence key:** The original Widow's Lace entry remains authoritative. These notes preserve its small white flower, rare occurrence, tidal-flat habitat, tide-locked flowering, bitter focus-sharpening root, inability to be grown, and cultural uses.
+
+- **Classification and form — recorded / unresolved:** A small white marsh flower on a thin stem. Its exact height, leaf shape, root structure, taxonomic family, and microscopic anatomy are not recorded. Its common name does not establish that it is a vine or a lace-like growth.
+- **Habitat and range — recorded:** Rare on the tidal flats of the Drownlands. It opens only when the Widow's Tide floods the flats at night and closes by morning. Its narrow distribution may reflect a specialized tidal or chemical cue, but the exact environmental requirements are unknown.
+- **Tidal flowering — recorded / unresolved:** Flower opening is synchronized with the Widow's Tide. The trigger could involve water level, salinity, temperature, light, or a combination, but none has been isolated. It is not established whether the plant itself measures lunar position or simply responds to the physical conditions produced by the tide.
+- **Root chemistry — recorded / unresolved:** Its bitter root sharpens focus and is chewed by Mirage-workers for this effect. The active compound, onset, duration, dose-response relationship, physiological mechanism, and adverse effects are unknown. Do not assume it improves memory, grants magic, or replaces sleep and training.
+- **Cultivation — recorded:** It cannot be grown. This is an established limitation; the reason is unknown. Its rarity and tidal timing may make collection difficult, but those facts alone do not explain why deliberate cultivation fails. Do not invent a successful garden-growing method.
+- **Reproduction — unknown:** The seed cycle is poorly observed because the flower is open for such a short period. Seed form, pollinator, pollination window, fruiting, dispersal, germination, and time to maturity remain unrecorded. The brief flowering window may constrain observation, but it does not prove that pollination occurs only during that window.
+- **Ecological role — unresolved:** No pollinators, herbivores, associated marsh organisms, or role in tidal-flat stabilization are recorded. Its rarity may make it vulnerable to repeated collection, but population trends and harvest effects have not been measured.
+- **Uses and custom — recorded:** It is worn on the Widow's Night, and Mirage-workers chew its root to sharpen focus. The folklore says a girl who finds one open will marry a sailor. These cultural uses do not establish that wearing the flower has a biological effect.
+- **Danger — recorded:** Danger is listed as none. This should not be expanded into a claim that concentrated root preparations are harmless; the effective dose and adverse effects have not been studied.
+
+**Measurements and observations still needed:** exact tidal and water conditions at opening; duration of flowering; root chemistry and safe exposure limits; seed and fruit structures; pollination and dispersal; germination requirements; cause of cultivation failure; population size and trend; and effects of root harvesting on survival.
 
 ## Altered, Animated, and Supernatural Life
 

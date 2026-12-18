@@ -22,7 +22,7 @@ Each subject has one authoritative home. Other files should summarize only what 
 | 20 | Deeds and tracked actions |
 | 21 | Language source of truth: grammar, dictionaries, scripts, phonology, and translation |
 | 22 | Comparative anatomy and physiology of established peoples |
-| 23 | Species catalogue: authoritative individual entries for creatures, plants, fungi, and altered life |
+| 23 | Detailed individual biological profiles for the creatures, plants, fungi, and altered life catalogued in 09 |
 | 26 | Comparative animal biology and physiology: anatomy, metabolism, sensory systems, movement, respiration, and environmental adaptation |
 | 27 | Ecology and populations: food webs, habitats, migration, succession, conservation, and nutrient cycling |
 | 28 | Evolution, reproduction, genetics, development, behaviour, and life histories |
@@ -33,7 +33,7 @@ Each subject has one authoritative home. Other files should summarize only what 
 
 **Organization rules**
 - Keep one canonical home for each fact. Link to it elsewhere instead of copying full entries.
-- Keep broad identity and culture in 05–06; put technical anatomy in 22–23 and disease detail in 24.
+- Keep organism identities and concise source entries in 09. Put individual biological profiles in 23, comparative animal physiology in 26, ecology and populations in 27, evolution and life histories in 28, plant biology in 29, fungal biology in 30, and clinical disease detail in 24. Use 22 for the established peoples.
 - Keep language mechanics in 21. File 06 may explain how a language shapes culture, but must not duplicate its grammar or dictionary.
 - Keep current state in the relevant subject entry and dated changes in 15; do not let the changelog become a second encyclopedia.
 - Keep 14 for active world conditions and unresolved ongoing events, not general historical background.

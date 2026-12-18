@@ -1236,7 +1236,61 @@ This ledger records what is actually established for selected non-dragon organis
 - **Eggs and early development — unknown:** Egg form, number, attachment, incubation, larval stage, juvenile habitat, parental care, and juvenile diet are unrecorded. Human-sized adults do not establish egg size or fecundity.
 - **Maturity and lifespan — provisional / unknown:** The atlas's 15–25-year lifespan is a working estimate only. Age at maturity, growth rate, breeding interval, and age-specific survival have not been measured.
 - **Population and human encounter data:** The count of a few hundred and the report of a few swimmers taken each month are recorded descriptions, not a standardized census or mortality survey. Increased attacks during floods may reflect more people entering channels, altered visibility, or animal movement; it is not evidence of a breeding pulse or population growth.
-- **Life-history boundary:** Keep channel spawning and the 15–25-year lifespan explicitly provisional. Do not infer fecundity from human attack frequency, or treat flood-associated encounters as reproductive seasonality.### Ashdrake population renewal
+- **Life-history boundary:** Keep channel spawning and the 15–25-year lifespan explicitly provisional. Do not infer fecundity from human attack frequency, or treat flood-associated encounters as reproductive seasonality.### Drownfish
+- **Recorded movement and ecology:** Common in connected Drownlands tidal channels, drowned-forest pools, and brackish estuaries. Abundance shifts with salinity, floodwater, and seasonal movement between estuary and coast. They form loose shoals when food is abundant and disperse into flooded woodland at high water.
+- **Reproductive mode — unknown:** No egg, spawning, live-bearing, or fertilisation observation is recorded. Fish classification does not establish a particular reproductive strategy.
+- **Breeding habitat and timing — unknown:** Estuary, coast, channel, and flooded woodland are feeding and movement habitats; none is confirmed as a spawning ground. Breeding season, salinity at spawning, substrate, current, and whether adults migrate specifically to reproduce are unrecorded.
+- **Early development — unknown:** Egg form, number, attachment, incubation, larval drift, juvenile habitat, and age or size at maturity have not been documented. Adult tolerance of changing salinity cannot be applied automatically to eggs or larvae.
+- **Population and harvest:** Drownfish are an important food fish caught by Tidekin and other Drownlands communities. No standardized stock assessment, age structure, catch volume, recruitment estimate, or seasonal harvest limit exists. Flood-driven dispersal may change catch availability without changing total population.
+- **Life-history boundary:** Preserve the recorded seasonal movement and salinity tolerance. Do not treat connected channels as proof of spawning migration or assign fecundity from generic estuarine fish models.
+
+### Greyfin Seals
+- **Recorded population and social pattern:** Scattered colonies in cold coastal waters and ice margins of the Hollow Sea and Rimewater. Colony numbers are not reliably counted and shift with prey and ice conditions. They forage alone or in small groups and rest in colonies.
+- **Reproductive mode — derived expectation:** Greyfin Seals are marine mammals, supporting live birth and maternal nursing as the leading model. The species record does not document a witnessed birth, placenta, or nursing observation.
+- **Breeding colony status — unresolved:** Resting colonies are recorded, but it is not established that every haul-out colony is a breeding colony or nursery. Colony composition by sex and age, pair formation, breeding fidelity, and seasonal aggregation are unknown.
+- **Breeding timing and gestation — unknown:** Mating season, gestation duration, birth interval, implantation timing, and whether breeding is synchronized with ice or prey cycles are unrecorded.
+- **Pups and development — unknown:** Pup number, birth mass, coat, nursing duration, weaning, first independent dive, maternal attendance, juvenile dispersal, and survival are unmeasured. Adult oxygen storage and cold adaptation do not establish neonatal diving capacity.
+- **Maturity and lifespan — unknown:** Age at sexual maturity, adult lifespan, reproductive senescence, and age-specific mortality have not been recorded.
+- **Population pressures:** Ice conditions, prey availability, haul-out disturbance, and predation by Icewyrms and occasional Ashdrake hunts may affect survival. No reliable population total or harvest figure exists.
+- **Life-history boundary:** Use live birth and nursing only as a mammalian inference. Do not equate resting colonies with breeding colonies or assume a fixed annual pupping season.
+
+### Rime Shoalfish
+- **Recorded schooling and movement:** Large, shifting schools occupy the Rimewater and cold shelf waters near the ice edge, moving beneath seasonal ice and into open leads. Abundance varies with season and ice cover.
+- **Reproductive mode and spawning — unknown:** No eggs, spawning behavior, fertilisation mode, or breeding migration is recorded. Dense schooling is a feeding and anti-predator behavior in the current canon; it is not evidence of synchronized spawning.
+- **Breeding habitat — unresolved:** The under-ice habitat and open leads are recorded, but no spawning depth, substrate, current, temperature, or seasonal breeding ground has been identified. The school may move for feeding without moving to spawn.
+- **Early development — unknown:** Egg size, clutch or batch number, incubation, larval stage, juvenile habitat, growth rate, and age at maturity are unrecorded. Cold adaptation in adults does not establish the thermal limits of eggs or larvae.
+- **Population renewal and food-web role:** Rime Shoalfish are major prey for Greyfin Seals and Icewyrms and transfer energy from small drifting animals and crustaceans to large predators. No stock count, recruitment series, predator-removal estimate, or fishery harvest rate is available.
+- **Life-history boundary:** Do not infer spawning synchrony, egg number, or breeding migration from schooling and seasonal ice movement. Keep all reproductive stages unknown pending direct observation.
+
+### Gullet Squid
+- **Recorded distribution and ecology:** Deep Hollow Sea and steep waters of the Gullet below the bright surface layer. Scattered schools and seasonal concentrations follow deep-water prey. They hunt smaller fish and crustaceans and may retreat into darker water when threatened.
+- **Reproductive mode — unknown:** Cephalopod classification makes egg deposition a plausible comparative hypothesis, but no egg mass, mating event, brooding site, or hatchling has been recorded for this species. Do not import a generic squid reproductive cycle.
+- **Mating and spawning — unknown:** Sex differences, courtship, mating season, spawning depth, egg attachment, and whether adults aggregate to reproduce are unrecorded. Seasonal concentrations around prey are not evidence of breeding aggregations.
+- **Embryonic and juvenile development — unknown:** Egg size, egg number, development time, hatchling form, juvenile depth range, prey size, growth rate, and survival are not documented. Adult jet propulsion and large low-light eyes do not establish hatchling capabilities.
+- **Maturity and lifespan — unknown:** Age or size at maturity, adult lifespan, reproductive frequency, and senescence have not been measured.
+- **Population and harvest:** Schools are scattered and seasonal concentrations are observed, but population size and breeding distribution are unknown. Occasional stranded specimens are salvaged; no regular fishery is established. Deepwyrm predation is recorded and must be considered separately from human removal.
+- **Life-history boundary:** Keep egg-laying as an unconfirmed cephalopod comparison only. Do not assign semelparity, a single spawning event, clutch size, or post-spawning death without species evidence.
+
+### Gullet Silverfish
+- **Recorded distribution and movement:** Dispersed schools inhabit the deep Hollow Sea, especially the Gullet's sloping water column and dark open water above the seabed. Seasonal concentrations follow plankton and smaller prey; individuals move vertically as food shifts.
+- **Reproductive mode — unknown:** Fish classification does not establish egg-laying, external fertilisation, live-bearing, or a particular spawning strategy. No reproductive observation is recorded.
+- **Spawning habitat and timing — unknown:** The known vertical movement is associated with food availability, not a documented breeding migration. Spawning depth, season, substrate, temperature, and whether adults move toward the seabed or surface to reproduce remain unknown.
+- **Early development — unknown:** Egg or embryo form, number, incubation, larval distribution, juvenile prey, growth rate, and age at maturity are unrecorded. Adult pressure adaptation cannot be assumed to apply equally to eggs or juveniles during vertical movement.
+- **Maturity and lifespan — unknown:** No age structure, breeding frequency, lifespan, or reproductive senescence is known.
+- **Population and food-web role:** The species is prey for Deepwyrms and larger deep-water predators. Schools are difficult to survey, and occasional surface catches are rare rather than a dependable fishery. No reliable stock estimate or recruitment rate exists.
+- **Life-history boundary:** Do not equate seasonal prey-following movements with spawning migration. Keep reproductive mode, fecundity, and juvenile depth range unknown.
+
+### Seam Kestrels
+- **Recorded social and nesting behavior:** Seam Kestrels nest in pairs on inaccessible shelves among rock rims, high ledges, and broken cliffs around the Sink and nearby high country. They glide over sinkholes and cliff faces and hunt insects and small cave-edge animals.
+- **Reproductive mode — derived expectation:** They are birds, making egg-laying the expected avian model. The species entry records paired nesting but does not describe an observed egg, clutch, or hatchling. Treat egg-laying as a strong comparative inference, not a documented nest observation.
+- **Nest and breeding timing — partly recorded / unknown:** Inaccessible cliff shelves are established nest locations. Nest construction, reuse, territory size, breeding season, courtship, egg-laying interval, and whether pairs remain together outside breeding are unknown.
+- **Clutch and incubation — unknown:** Egg number, dimensions, shell properties, incubation duration, parental division of duties, and nest temperature are unrecorded. Do not assign a typical raptor clutch size from the hooked beak or hunting style.
+- **Chick development — unknown:** Hatchling condition, nestling diet, feeding frequency, growth, fledging age, first flight, juvenile dispersal, and survival are not documented. Adult gliding ability cannot be assumed in newly fledged birds.
+- **Maturity and lifespan — unknown:** Age at first breeding, adult lifespan, pair-bond duration, and reproductive senescence are unrecorded.
+- **Population and nesting constraints:** The species is common in suitable cliff systems, but local abundance varies with available ledges and prey. Sink Hydras and Stormdrakes are recorded predators where ranges overlap. Loss or disturbance of nesting ledges may limit recruitment; no nest success or population trend has been measured.
+- **Life-history boundary:** Paired nesting is recorded; egg-laying is a strong bird-based inference. Clutch size, incubation, parental care, fledging, and lifespan remain unknown. Do not treat every ledge or roost as a successful breeding territory.
+
+### Ashdrake population renewal
 - The established mating interval is every few years during ash season. The existing 1–2 egg clutch, 5–7 month incubation, 15–20 year maturation, and century-plus lifespan remain working estimates, not direct measurements.
 - A breeding pair's presence does not establish successful hatching or recruitment. Nest survival, hatchling survival, juvenile feeding success, and adult mortality remain necessary for a defensible population model.
 - The recorded population of about forty must not be used to reverse-engineer an assumed clutch size or survival rate.

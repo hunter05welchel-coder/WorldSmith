@@ -34,4 +34,27 @@ assert.strictEqual(ledger.accounts[0].reserved, 0);
 assert.strictEqual(ledger.reservations[1].status, 'released');
 assert.ok(Ledger.validateLedger(ledger).ok);
 assert.throws(() => Ledger.createLedger(Object.assign({}, ledger, { accounts: [Object.assign({}, ledger.accounts[0], { reserved: 99 })] })), /reserved resources exceed/);
+
+const batchBase = Ledger.createLedger();
+const batch = Ledger.transactBatch(batchBase, [
+  { transactionId: 'batch-open', expectedRevision: 0, action: 'open-account', account: {
+    id: 'batch-account', owner: 'batch-owner', resource: 'water', unit: 'litres',
+    balance: 20, sourceReference: ref
+  }},
+  { transactionId: 'batch-reserve', expectedRevision: 1, action: 'reserve',
+    accountId: 'batch-account', reservationId: 'batch-reservation', deedId: 'deed:batch',
+    amount: 5, sourceReference: ref }
+]);
+assert.strictEqual(batch.ledger.revision, 2);
+assert.strictEqual(batch.ledger.accounts[0].reserved, 5);
+assert.throws(() => Ledger.transactBatch(batchBase, [
+  { transactionId: 'batch-open-fail', expectedRevision: 0, action: 'open-account', account: {
+    id: 'batch-fail-account', owner: 'batch-owner', resource: 'water', unit: 'litres',
+    balance: 2, sourceReference: ref
+  }},
+  { transactionId: 'batch-reserve-fail', expectedRevision: 1, action: 'reserve',
+    accountId: 'batch-fail-account', reservationId: 'batch-fail-reservation', deedId: 'deed:batch',
+    amount: 3, sourceReference: ref }
+]), /insufficient/);
+assert.strictEqual(batchBase.accounts.length, 0, 'failed batch leaves its input ledger untouched');
 console.log('resource ledger: all checks passed');

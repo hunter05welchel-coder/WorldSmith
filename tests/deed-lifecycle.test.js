@@ -7,6 +7,7 @@ const contract = {
   schemaVersion: 1, deedId: 'deed:lifecycle-fixture', sourceReferences: [source],
   actorEligibility: [{ rule: 'fixture eligibility', sourceReference: source }],
   prerequisites: [], resourceReservations: [],
+  resourceSettlement: { onComplete: 'none', onCancel: 'none', onFailure: 'none', sourceReference: source },
   duration: { minimumMs: 10, maximumMs: 100, sourceReference: source },
   interruption: { policy: 'pause', sourceReference: source },
   failureModes: [{ condition: 'fixture failure', outcome: 'fail safely', sourceReference: source }],

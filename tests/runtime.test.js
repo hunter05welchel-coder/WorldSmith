@@ -764,4 +764,47 @@ ok(resourceRecovery.ok && resourceRecovery.runtime.resourceLedger().accounts[0].
   'resource balances and reservation state survive runtime restart');
 resourceRuntime.leaveMarrow(901);
 
+
+const deedFiles = {};
+const deedStore = Persistence.createSaveStore({
+  readFile: name => deedFiles[name] || '',
+  writeFile: (name, value) => { deedFiles[name] = value; return true; }
+}, { prefix: 'runtime-deed-test' });
+const deedSource = 'tests/runtime.test.js#deed-fixture';
+const deedRegistry = ProcessResolvers.createRegistry([{
+  type: 'runtime-deed-fixture', version: '1.0.0', sourceReferences: [deedSource],
+  determinismContract: 'replay-verified-v1', resolve() { return { events: [] }; }
+}]);
+const deedRuntime = Runtime.createRuntime(testSeed, { saveStore: deedStore, processResolvers: deedRegistry });
+Runtime.REQUIRED_READINESS.forEach(component => deedRuntime.markReady(component, Readiness.createTestEvidence(component)));
+deedRuntime.activate(true, 1000);
+deedRuntime.enterMarrow(1000);
+const deed = { id: 'deed:runtime-fixture' };
+const deedContract = {
+  schemaVersion: 1, deedId: deed.id, sourceReferences: [deedSource],
+  actorEligibility: [{ rule: 'test fixture eligibility', sourceReference: deedSource }],
+  prerequisites: [], resourceReservations: [],
+  duration: { minimumMs: 1, maximumMs: 100, sourceReference: deedSource },
+  interruption: { policy: 'pause', sourceReference: deedSource },
+  failureModes: [{ condition: 'test failure', outcome: 'blocked', sourceReference: deedSource }],
+  effects: [{ operation: 'emit-event', target: 'fixture', value: {}, sourceReference: deedSource }],
+  atomicity: { boundary: 'single-transaction', rollbackComplete: true,
+    rollbackOperations: [{ operation: 'undo-fixture', target: 'fixture', sourceReference: deedSource }] },
+  resolver: { type: 'runtime-deed-fixture', version: '1.0.0', sourceReferences: [deedSource] }
+};
+const deedRegistered = deedRuntime.registerDeedExecution(deed, deedContract, 'runtime-execution-1');
+ok(deedRegistered.ok && deedRegistered.execution.status === 'ready',
+  'exactly authorized Deed lifecycle is registered through a durable runtime transaction');
+const deedStarted = deedRuntime.transitionDeedExecution('runtime-execution-1', { action: 'start', expectedRevision: 0 });
+ok(deedStarted.ok && deedStarted.execution.status === 'running',
+  'Deed start is persisted with its lifecycle event');
+const deedPaused = deedRuntime.transitionDeedExecution('runtime-execution-1', { action: 'pause', expectedRevision: 1 });
+ok(deedPaused.ok && deedPaused.execution.status === 'paused',
+  'Deed pause is persisted with revision checking');
+assert.throws(() => deedRuntime.transitionDeedExecution('runtime-execution-1', { action: 'complete', expectedRevision: 2 }), /resolver effects and resource settlement/); checks++;
+const deedRecovery = Runtime.loadRuntime(deedStore, { processResolvers: deedRegistry });
+ok(deedRecovery.ok && deedRecovery.runtime.deedExecutions()[0].status === 'paused',
+  'Deed lifecycle state and revision survive durable runtime recovery');
+deedRuntime.leaveMarrow(1000);
+
 console.log('unified runtime: ' + checks + ' checks passed');

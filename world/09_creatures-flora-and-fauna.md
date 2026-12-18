@@ -67,6 +67,9 @@ This register tracks every organism currently named in the established creatures
 | Glassback | Existing canon | Image pending | Not started | Rejected generated image excluded; owner-approved catalog reference is layout-only. |
 | Cinder Beetles | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
 | Drownfish | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
+| Drownland Mudglass Stilt | New canon addition | Not started | Not started | Native wading bird; part of the Drownlands marsh-bird category. |
+| Rimewater Glassfloat | New canon addition | Not started | Not started | Planktonic producer candidate in the Rimewater food web. |
+| Warmcrack Skink | New canon addition | Not started | Not started | Native lizard representing part of the Barrens Basilisk prey category. |
 | Forge Roaches | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
 | Gullet Silverfish | New canon addition | Not started | Not started | Supporting prey species for Deepwyrms. |
 | Gullet Squid | New canon addition | Not started | Not started | Supporting prey species for Deepwyrms. |

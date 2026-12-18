@@ -2694,3 +2694,131 @@ Each species entry should include, where evidence permits:
 11. Confidence, date, and geographic precision of each record.
 
 The atlas must distinguish a sighting from a population, suitable habitat from occupied range, migration from dispersal, and a mapped local range from a species' full planetary distribution. Geographic maps must show what is known, not what would make the world appear finished.
+
+
+## Ecological Succession, Disturbance, Recovery, and Long-Term Change Audit
+
+This audit governs how ecosystems respond to disturbance and change through time. It distinguishes ordinary ecological succession from catastrophic transformation, gradual environmental processes, population turnover, and supernatural alteration. It provides rules for a living world model without scripting a predetermined recovery or decline.
+
+### Ecosystems are processes, not fixed compositions
+
+An ecosystem is the changing interaction of organisms, physical conditions, resources, and disturbances. A biome label describes broad environmental character; it does not prescribe a fixed list or number of species. Local communities can differ within the same biome because of water, soil, exposure, elevation, substrate, disturbance history, and chance.
+
+Record the conditions and interactions that support a community rather than treating its current species list as a permanent template. A population may fluctuate or disappear while the broader ecosystem persists. A habitat may remain physically present while its biological community changes substantially.
+
+### Disturbance classification
+
+Record a disturbance by its cause, spatial extent, intensity, duration, recurrence, and affected components. Disturbances may include:
+
+- Fire, ashfall, extreme heat, or prolonged cold.
+- Flooding, drought, erosion, landslides, or changing watercourses.
+- Storms, wave action, current shifts, and coastal change.
+- Volcanic or geothermal activity where established.
+- Disease, parasite outbreaks, or sudden resource collapse.
+- Grazing, predation, overharvest, habitat removal, or introduced organisms.
+- Ichor exposure, Seam activity, or other explicitly supernatural events.
+
+Do not treat all disturbances of the same broad type as equivalent. A brief surface fire, a deep-burning event, and repeated burning may produce different outcomes. A flood may deposit nutrients in one location and strip soil from another. Record the observed effects rather than assigning a universal recovery pattern.
+
+### Ecological succession
+
+Succession describes changes in community composition and ecosystem structure following the creation of new habitat or a disturbance. It is not a guaranteed march toward a single mature or ideal state.
+
+Where succession is observed, record:
+1. The initial physical conditions and surviving organisms.
+2. The first colonisers and how they arrived.
+3. Changes in substrate, soil, water, shade, shelter, and resource availability.
+4. Later arrivals and the interactions that permit or prevent establishment.
+5. Changes in abundance, structure, and ecosystem function.
+6. Whether the community stabilises, remains dynamic, or is repeatedly reset.
+
+Do not assume a universal pioneer species, a fixed sequence, or a predictable endpoint. Succession depends on local conditions, propagule arrival, surviving roots or networks, seed or spore banks where established, grazing, predation, climate, and repeated disturbance.
+
+Primary succession on newly exposed or newly formed substrate differs from secondary succession where soil, organisms, or biological legacies remain. Use these terms only when the site history supports them.
+
+### Biological legacies and recovery
+
+Recovery depends not only on what survives visibly but also on what remains in the environment. Roots, buried seeds, spores, fungal networks, dormant stages, carcasses, nutrient deposits, shelter structures, and surviving individuals may influence what returns. Do not assume any of these legacies exist for a particular site without evidence.
+
+Distinguish:
+- **Resistance:** the degree to which a system changes during disturbance.
+- **Resilience:** the capacity to recover or reorganise while retaining relevant functions or identity.
+- **Recovery:** an observed trajectory after disturbance.
+- **Transformation:** a change into a substantially different ecosystem state.
+- **Degradation:** a decline in specified ecological properties or functions, not merely a change in appearance.
+
+An ecosystem may recover some functions but not its previous species composition. A return of vegetation cover does not prove that soil, food webs, hydrology, or population structure have recovered. Recovery should be measured against defined properties and a stated baseline.
+
+### Thresholds, feedback, and alternative states
+
+Some ecosystems can change gradually; others may cross thresholds after which feedbacks maintain a different state. Examples in general ecological modelling include vegetation loss increasing erosion, altered water flow changing habitat, or resource depletion changing consumer populations. These are possible mechanisms, not claims that every Marrow ecosystem exhibits them.
+
+A threshold should be represented only when evidence or a clearly labelled model supports it. Do not create an irreversible collapse because a variable crossed an arbitrary numerical value. Conversely, do not force an ecosystem to recover if its physical conditions or biological resources no longer support the previous community.
+
+Where several stable or persistent states are plausible, allow the outcome to emerge from conditions and interactions. Preserve uncertainty about whether a change is temporary, cyclical, or persistent until the relevant timescale has been observed.
+
+### Disturbance frequency and ecological timescales
+
+Recovery rates differ among organisms and ecosystem components. A fast-growing organism may recolonise before long-lived trees, slow-growing fungi, large animals, or complex soil communities recover. Population recovery may take multiple generations even after habitat conditions improve.
+
+Record the time scale of each response: immediate, seasonal, annual, multigenerational, or geological. Do not use one recovery timer for an entire biome. A species may return while its former abundance, age structure, or ecological role remains altered.
+
+Repeated disturbance can prevent recovery, select for different traits, or maintain an open habitat. Do not assume disturbance is always harmful or always beneficial. Its effect depends on intensity, frequency, timing, and the ecosystem's prior condition.
+
+### Food-web reorganisation after disturbance
+
+Disturbance can alter food availability, shelter, breeding sites, predator-prey encounters, competition, and disease exposure. Record which links change and why. A predator decline may release prey from predation, but prey numbers may still be constrained by food, disease, or other predators.
+
+Do not assume that the disappearance of one species causes a simple one-for-one replacement by another. Functional roles can overlap without being identical. A new colonist may fill part of a former role while changing other interactions. Food-web effects should be traced through supported relationships, not inferred from a single shared label such as herbivore or predator.
+
+When a species becomes locally absent, its ecological effects may persist through altered vegetation, carcass resources, changed grazing pressure, or other legacies. Record those effects only when the causal chain is supported.
+
+### Extirpation, extinction, and biological loss
+
+Keep local disappearance distinct from global extinction. A population may be absent from one region while persisting elsewhere. A species should not be declared extinct because it has not been seen recently, particularly where survey coverage, detectability, seasonal behaviour, and the mapped range are incomplete.
+
+A defensible extinction record should preserve the last reliable evidence, prior range, survey effort, possible refuges, and uncertainty. In a living simulation, extinction must emerge from population processes and events rather than being applied as a narrative switch. Once a lineage is truly extinct, do not restore it through an unexplained respawn or an invented surviving population.
+
+The Quiet remains the one-way afterlife for mortal souls. Ecological persistence, decomposition, memory, or a surviving species lineage must never be used to imply that a mortal soul returns from the Quiet.
+
+### Restoration and deliberate intervention
+
+Natural recovery and deliberate restoration are separate processes. Record any intervention, its purpose, source organisms or materials, location, date, and observed outcome. Moving an organism into a site does not prove it will establish. Restoration may fail, produce unintended interactions, or create a new local population with a distinct history.
+
+Do not assume that recreating the visible appearance of a former habitat restores its ecological functions. Soil structure, water regime, microbial communities, prey availability, genetic diversity, and historical relationships may all matter.
+
+Where people or Ancients deliberately introduce organisms, preserve the origin and transfer history. Apply the established rule for Ancient-created organisms and subsequent wild settlement; do not silently classify an introduced individual as a naturally occurring native population.
+
+### Ichor and supernatural ecological disturbance
+
+Ichor-associated effects must remain distinct from ordinary succession and natural ecological processes. Prolonged Ichor exposure can cause Seamrot, and exposure across generations is associated with changes in Hollowborn. These established effects do not establish that every exposed organism changes in the same way, that Ichor acts as ordinary nutrition, or that every altered habitat becomes a new biome.
+
+Record the location, duration, intensity where measurable, affected organisms, and observed consequences of Ichor exposure. Seams, leavings, and relics retain their distinct canon categories. Do not convert a Seam's presence into an assumed ecological effect without evidence.
+
+Any supernatural transformation must identify its established mechanism and costs where known. It must not be used as a catch-all explanation for ordinary erosion, disease, adaptation, population decline, or unexplained ecological change.
+
+### Long-term environmental records
+
+Long-term monitoring should track both biological and physical variables. Useful records may include species occurrence and abundance, age structure, recruitment, vegetation or fungal cover, water level and quality, soil or substrate condition, erosion, temperature, disturbance history, and relevant resource availability.
+
+Measurements must be comparable across time. Record method changes, observer effort, seasonal timing, and uncertainty. A change in survey technique can create an apparent population increase or decline without a real ecological change.
+
+Keep raw observations separate from interpretations and forecasts. Preserve historical states so that later researchers can reconstruct what changed, when it changed, and what evidence supported the explanation.
+
+### Required succession and disturbance record
+
+Each ecosystem or regional atlas entry should include, where evidence permits:
+
+1. Baseline physical conditions and known community composition.
+2. Disturbance type, cause, extent, intensity, duration, and recurrence.
+3. Organisms and environmental structures that survive disturbance.
+4. Colonisation sources and observed succession stages.
+5. Changes in habitat, resources, food webs, and species interactions.
+6. Recovery rates by species and ecosystem component.
+7. Evidence for resilience, thresholds, persistent state change, or degradation.
+8. Local disappearance and extinction evidence, with survey limitations.
+9. Restoration or deliberate introduction history.
+10. Ichor-associated or other supernatural effects kept separate from ordinary ecology.
+11. Long-term monitoring methods, baselines, and confidence.
+
+The atlas must distinguish disturbance from its consequences, recovery from restoration, local disappearance from global extinction, and natural succession from supernatural transformation. Ecosystems must be allowed to change through interacting causes and real timescales; no region is guaranteed to return to its previous state, and no region should be forced into collapse without a supported process.

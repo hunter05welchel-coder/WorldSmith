@@ -2549,3 +2549,148 @@ Each species entry should include, where evidence permits:
 10. Measured values, working estimates, and unresolved mechanical properties kept distinct.
 
 The atlas must distinguish a demonstrated capability from an anatomical possibility and a speculative model. No organism should gain movement, strength, flight, pressure tolerance, or load capacity merely because its size, habitat, or narrative role seems to demand it.
+
+
+## Ecological Distribution, Migration, Territory, and Species Range Modelling Audit
+
+This audit standardises how species locations, geographic ranges, seasonal movement, territory, dispersal, and population connectivity are represented. It supports a living ecological map without turning incomplete observations into fixed borders or treating every suitable habitat as occupied.
+
+### Occurrence, range, and occupancy
+
+Keep these geographic concepts distinct:
+
+- **Observed occurrence:** a documented individual, population, trace, nest, burrow, plant, fungal growth, or other reliable sign at a particular place and time.
+- **Confirmed local population:** repeated or otherwise sufficient evidence that members of the species occupy an area.
+- **Occupied range:** the area known to be used by a species, including seasonal or intermittent use where documented.
+- **Potential habitat:** an area whose conditions appear suitable, without proof that the species lives there.
+- **Historical range:** a location supported by past records but not necessarily occupied now.
+- **Unconfirmed report:** a sighting or trace whose identity, location, or reliability remains uncertain.
+
+A species should not be placed across an entire biome merely because one individual was recorded there. A single sighting establishes occurrence, not a stable breeding population. Likewise, absence of records does not prove absence where observation coverage is poor.
+
+Map records should include the source, date or period, confidence, life stage, number observed, and whether the location is a breeding site, feeding ground, shelter, migration stop, or incidental occurrence.
+
+### Habitat selection and environmental suitability
+
+Habitat suitability is determined by the organism's demonstrated requirements, not by broad biome labels alone. Relevant factors may include temperature, moisture, salinity, depth, pressure, substrate, vegetation, prey, shelter, breeding sites, seasonal conditions, and exposure to hazards.
+
+Separate:
+- Required conditions without which survival or reproduction is not supported.
+- Preferred conditions associated with better observed condition or abundance.
+- Tolerated conditions in which individuals can persist.
+- Temporary refuges or passage areas used during movement.
+- Unsuitable conditions supported by observed failure or well-grounded physiological limits.
+
+Do not assume that a species occupies every place it could physically survive. Competition, dispersal barriers, historical events, predators, disease, resource access, and chance may prevent colonisation. Potential habitat must remain visually and analytically distinct from confirmed occupancy.
+
+### Geographic range and environmental boundaries
+
+Range boundaries are rarely perfect lines. Record transitions as zones of changing occurrence, abundance, or suitability unless a hard barrier is established. Mountains, rivers, cliffs, coastlines, deep channels, deserts, ash fields, and other features may constrain movement, but their effect depends on the species.
+
+A river may be a corridor for one organism and a barrier for another. A mountain pass may connect populations seasonally but isolate them during harsh weather. A coastline may divide terrestrial populations while linking marine ones. Do not encode a geographic feature as a universal barrier or corridor.
+
+The known mapped region is only a small portion of Marrow's much larger surface. A species' mapped range within the known lands must not be treated as its complete planetary distribution unless the canon explicitly establishes that limit. Unmapped territory should remain unknown rather than being filled with invented populations.
+
+### Migration, dispersal, and seasonal movement
+
+Distinguish migration from dispersal, nomadic movement, daily foraging, territorial patrol, and accidental displacement.
+
+- **Migration:** recurring or directed movement between areas, often associated with season, breeding, food, or environmental conditions.
+- **Dispersal:** movement away from a natal or established area, often involving juveniles or newly independent individuals.
+- **Nomadism:** movement among resources without a fixed recurring route, where demonstrated.
+- **Foraging movement:** local travel to obtain food or water.
+- **Range expansion:** establishment in areas beyond a previously documented range.
+- **Accidental displacement:** movement caused by storms, floods, fire, transport, or other unusual events.
+
+Record routes, timing, duration, stopovers, travel conditions, and return behaviour only where observed or supported. Do not invent a precise migration route from two distant sightings. A seasonal absence may indicate movement, dormancy, concealment, or detection failure rather than migration.
+
+For each life stage, determine whether movement differs. Juveniles may disperse differently from adults; breeding individuals may remain near nesting sites; older or injured organisms may have reduced ranges. These patterns are species-specific.
+
+### Territory, home range, and resource use
+
+A **territory** is an area actively defended or controlled against others. A **home range** is the area an individual or group regularly uses and need not be defended. A feeding ground, migration corridor, nesting site, and temporary shelter are separate spatial features.
+
+Do not label an area territorial merely because an organism is repeatedly observed there. Evidence may include repeated exclusion, boundary signalling, patrol, conflict, or consistent defence. Territoriality may vary by season, sex, age, reproductive state, population density, and resource abundance.
+
+Territory size must be plausible relative to food, water, shelter, breeding requirements, mobility, and competition. A large predator does not automatically require a vast territory, and a small animal does not automatically occupy a tiny one. Use observed ranges or clearly labelled working estimates.
+
+Shared use of an area does not prove cooperation or social organisation. Several individuals may overlap their home ranges, compete at a resource, or use the same shelter at different times.
+
+### Population connectivity and isolation
+
+Population maps should identify likely connections and barriers without claiming genetic exchange unless breeding evidence supports it. Geographic proximity is not proof of gene flow. Populations separated by apparently small distances may remain isolated by behaviour, habitat specialisation, timing, or reproductive differences.
+
+Record:
+- Confirmed movement between populations.
+- Breeding contact and interbreeding, where known.
+- Physical or ecological barriers.
+- Seasonal connectivity.
+- Fragmented or isolated habitat patches.
+- Evidence of recolonisation after local disappearance.
+- Uncertainty in the continuity of the population.
+
+Population connectivity is important for long-term viability, but do not assume that every isolated population is declining or that every connected population is healthy. Demographic and genetic evidence is required for those conclusions.
+
+### Abundance, density, and detectability
+
+Counts must specify the method and area surveyed. Distinguish individuals observed, estimated population size, density, breeding pairs, nests, colonies, tracks, and indirect signs. These measures cannot be substituted for one another without a justified model.
+
+Detection probability varies with body size, behaviour, habitat, season, weather, observer skill, and whether the organism is active or concealed. A low count may indicate low abundance or poor detectability. A high count at a feeding ground may represent visitors from a wide region rather than a resident population.
+
+Population estimates should include uncertainty and the date of observation. Do not let a map render an uncertain estimate as an exact headcount. Where data are sparse, use a qualitative abundance category with a stated basis rather than false precision.
+
+### Colonisation, local extinction, and range change
+
+A population becomes established when individuals persist and reproduce over time; a transient sighting or temporary gathering is not enough. Record the founding event, source population if known, habitat conditions, reproduction, and persistence.
+
+Local extinction requires evidence that a previously established population has disappeared, with adequate survey coverage and consideration of seasonal absence or concealment. A lack of recent sightings alone is not proof. Recolonisation should be recorded as a new occurrence linked to the earlier history where supported.
+
+Range changes may result from climate, habitat alteration, resource shifts, predation, disease, competition, migration, natural disturbance, or deliberate movement by people. Record the observed change first and keep its cause provisional until supported.
+
+### Ancient-created organisms and geographic establishment
+
+Preserve the established creation and settlement rule: an organism created by an Ancient begins where it is placed. If it is later moved, sold, given away, escapes, or otherwise establishes itself breeding in the wild, its descendants may form a new species wherever the lineage settles.
+
+Geographic records must therefore preserve:
+1. The original creation and placement location.
+2. The initial created population or individual.
+3. Each documented transfer or escape.
+4. The locations where descendants establish breeding populations.
+5. The evidence for persistence and lineage divergence.
+6. The resulting species entry and its relationship to the source lineage.
+
+Do not place descendants in locations before a plausible or documented movement event. Do not treat a gifted organism as automatically widespread. A new local lineage does not erase the source organism or imply that every introduced population diverges in the same way.
+
+### Spatial modelling and simulation rules
+
+Ecological maps should represent evidence and uncertainty at appropriate scales. A species may have a known point occurrence, a local population area, a seasonal route, and a broad potential range; these should not be collapsed into one filled polygon.
+
+The simulation should:
+- Keep confirmed occurrences separate from inferred suitability.
+- Allow populations to expand, contract, migrate, disperse, colonise, and disappear through in-world causes.
+- Respect physical barriers and species-specific movement limits.
+- Track seasonal occupancy and life-stage differences.
+- Avoid spawning organisms throughout a biome because the biome matches a broad habitat label.
+- Preserve historical records when a population moves or disappears.
+- Update maps from actual simulated events and observations, not from decorative or scripted range changes.
+- Retain uncertainty where the world has not been surveyed.
+
+The known map is not the whole planet. No unobserved region should be populated with invented species ranges simply to make the atlas look complete.
+
+### Required distribution and range record
+
+Each species entry should include, where evidence permits:
+
+1. Confirmed occurrences and local populations.
+2. Known occupied range and historical range.
+3. Potential habitat, kept separate from confirmed occupancy.
+4. Required, preferred, and tolerated environmental conditions.
+5. Seasonal movement, migration, and dispersal.
+6. Territory, home range, and resource-use patterns.
+7. Population connectivity, isolation, and barriers.
+8. Abundance estimates, survey methods, and detectability limits.
+9. Colonisation, local disappearance, and range change.
+10. Creation, transfer, and settlement history where applicable.
+11. Confidence, date, and geographic precision of each record.
+
+The atlas must distinguish a sighting from a population, suitable habitat from occupied range, migration from dispersal, and a mapped local range from a species' full planetary distribution. Geographic maps must show what is known, not what would make the world appear finished.

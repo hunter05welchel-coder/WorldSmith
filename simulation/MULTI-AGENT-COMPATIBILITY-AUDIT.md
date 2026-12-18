@@ -137,3 +137,10 @@ This remains a decision boundary, not a live multi-agent system. Pending envelop
 **Implementation update, 2026-12-18.** A bounded-concurrency proposal gateway now accepts only explicitly ordered provider routes, checks declared capabilities, reserves budget before each attempt, marks transmitted requests uncertain until usage is reconciled, validates model responses against the exact decision envelope, and returns only normalized proposals. Failed/invalid provider responses may fall through to the next explicitly configured adapter. Batch results are returned in stable arbitration order rather than completion order. Idempotency is bound to the full immutable envelope and route. The gateway never commits world state and stores no API credentials.
 
 The app shell loads the gateway and budget modules, but no production adapters are registered and no gateway instance is enabled. This is intentional: provider selection, secure credential handling, real price/usage adapters, runtime dispatch integration, and owner-approved activation readiness are still outstanding. Tests use mock adapters only.
+
+
+## Durable provider response journal and crash reconciliation
+
+**Implementation update, 2026-12-18.** A separate two-slot response journal now stores only the exact decision envelope, normalized validated proposal, provider/model identity, reservation reference, and allowlisted token usage. The gateway writes this record before settling the budget and before returning the proposal. On restart, it can recover the response, reconcile an uncertain budget reservation, and return the same proposal without repeating a billable provider request. Raw model text and credentials are not stored. Tests cover response replay, interrupted budget settlement, no duplicate provider call, and timeout failover with funds held for uncertain charges.
+
+This closes the gateway-response durability gap for a successful, validated provider response. It does not yet connect the gateway to the runtime's decision lifecycle or atomically commit the accepted proposal into world state. No real provider adapters or live dispatch are enabled.

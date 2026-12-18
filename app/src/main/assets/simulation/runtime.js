@@ -14,6 +14,7 @@
   const Readiness = typeof module !== 'undefined' && module.exports ? require('./readiness-evidence.js') : root.WorldSimulationReadiness;
   const Awakening = typeof module !== 'undefined' && module.exports ? require('./awakening.js') : root.WorldSimulationAwakening;
   const DecisionLedger = typeof module !== 'undefined' && module.exports ? require('./decision-ledger.js') : root.WorldSimulationDecisionLedger;
+  const ResourceLedger = typeof module !== 'undefined' && module.exports ? require('./resource-ledger.js') : root.WorldSimulationResourceLedger;
 
   const REQUIRED = Readiness.REQUIRED.slice();
 
@@ -67,7 +68,7 @@
   }
 
   function createRuntime(initialSnapshot, options) {
-    if (!Core || !Minds || !Decisions || !Observer || !Snapshots || !Spatial || !ProcessResolvers || !Readiness || !Awakening || !DecisionLedger) throw new Error('all simulation modules must be loaded before creating the runtime');
+    if (!Core || !Minds || !Decisions || !Observer || !Snapshots || !Spatial || !ProcessResolvers || !Readiness || !Awakening || !DecisionLedger || !ResourceLedger) throw new Error('all simulation modules must be loaded before creating the runtime');
     const input = clone(record(initialSnapshot, 'initial snapshot'));
     const valid = Snapshots.validateSnapshot(input);
     if (!valid.ok) throw new Error('invalid initial snapshot: ' + valid.errors.join('; '));
@@ -111,6 +112,7 @@
     const pendingDecisionEnvelopes = new Map();
     const consumedDecisionIds = new Set();
     let decisionLedger = DecisionLedger.createLedger(input.decisionLedger);
+    let resourceLedger = ResourceLedger.createLedger(input.resourceLedger);
     decisionLedger.entries.forEach(entry => {
       if (entry.status === 'pending') pendingDecisionEnvelopes.set(entry.envelope.decisionId, clone(entry.envelope));
       else consumedDecisionIds.add(entry.envelope.decisionId);
@@ -154,6 +156,7 @@
         mindBibles: staged.mindBibles || Array.from(minds.values()).map(clone),
         pendingSkip: clone(pendingSkip),
         decisionLedger: staged.decisionLedger || clone(decisionLedger),
+        resourceLedger: staged.resourceLedger || clone(resourceLedger),
         spatialState: snapshotSpatialState
       });
       snapshot.activationState = lifecycle === 'stillness' ? 'stillness' : 'paused';
@@ -180,6 +183,7 @@
         mindBibles: Array.from(stage.stagedMinds.values()).map(clone),
         pendingSkip: clone(pendingSkipValue),
         decisionLedger: clone(decisionLedger),
+        resourceLedger: clone(resourceLedger),
         spatialState: stagedSpatialState
       });
       checkpoint.activationState = 'paused';
@@ -835,6 +839,40 @@
         consumedDecisionIds.add(decisionId);
         return { ok: true, stale: false, proposal: validation.proposal };
       },
+      applyResourceTransaction(command) {
+        assertActive();
+        if (!saveStore) throw new Error('a durable save store is required before changing resource balances');
+        const stagedResult = ResourceLedger.transact(resourceLedger, command);
+        if (stagedResult.replayed) return { ok: true, replayed: true, result: clone(stagedResult.result), revision: stagedResult.ledger.revision };
+        const now = clock.elapsedMs();
+        const stagedJournal = makeJournal(worldId, journal.list());
+        const event = {
+          type: 'resource-transaction-committed',
+          worldTimeMs: now,
+          actorIds: [],
+          targetIds: [],
+          payload: { transactionId: command.transactionId, action: command.action, ledgerRevision: stagedResult.ledger.revision, result: clone(stagedResult.result) }
+        };
+        validateEvent(event, now, registry, stagedJournal);
+        const committedEvent = stagedJournal.append(event);
+        const nextWorldRevision = worldRevision + 1;
+        const stagedSpatialState = clone(spatialState);
+        stagedSpatialState.worldTimeMs = now;
+        stagedSpatialState.lastEventSequence = stagedJournal.lastSequence();
+        const stagedSnapshot = buildSnapshot({
+          worldRevision: nextWorldRevision,
+          journal: stagedJournal,
+          resourceLedger: stagedResult.ledger,
+          spatialState: stagedSpatialState
+        });
+        Snapshots.saveSnapshot(saveStore, stagedSnapshot);
+        resourceLedger = stagedResult.ledger;
+        journal = stagedJournal;
+        spatialState = stagedSpatialState;
+        worldRevision = nextWorldRevision;
+        return { ok: true, replayed: false, result: clone(stagedResult.result), event: clone(committedEvent), revision: resourceLedger.revision };
+      },
+      resourceLedger() { return clone(resourceLedger); },
       commitDecisionProposal(decisionId) {
         assertActive();
         if (!saveStore) throw new Error('a durable save store is required before committing an accepted intention');
@@ -994,6 +1032,8 @@
           relationshipCount: relationships.length,
           pendingProcessCount: scheduler.pending().length,
           eventCount: journal.list().length,
+          resourceAccountCount: resourceLedger.accounts.length,
+          resourceReservationCount: resourceLedger.reservations.filter(item => item.status === 'reserved').length,
           mindCount: minds.size,
           spatialFeatureCount: spatialState.features.length,
           pendingSkip: clone(pendingSkip),

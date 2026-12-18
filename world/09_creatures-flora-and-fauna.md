@@ -1145,7 +1145,7 @@ These observations are reliable within the experience that produced them. They c
 
 **Clinical atlas:** Detailed transmission, progression, treatment, and public-health references are in [[24 > Disease and Pathology Atlas]].
 
-**Proposal register:** The Disease and Pathology Atlas also contains a separate Proposed-only brainstorm catalogue. These concepts are not current diseases, outbreaks, or active simulation events; they require individual approval and full organism records before canon adoption.
+**Confirmed catalogue:** The Disease and Pathology Atlas contains twenty additional confirmed diseases and disorders alongside Greywater Fever, Seamrot, and Husk-lung. Their existence is canon; unresolved causes, transmission routes, host limits, treatments, and clinical details remain explicitly unresolved. Confirmation does not establish an active outbreak or create a timeline event.
 
 ### Greywater Fever `[CANON]`
 - **What it is:** A fever spread through standing water. The skin goes grey, the lungs fill, and the sick cough up grey froth.

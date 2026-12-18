@@ -494,6 +494,7 @@
           journal: stagedJournal.list(),
           mindBibles: Array.from(stagedMinds.values()).map(clone),
           pendingSkip: clone(pendingSkip),
+          resourceLedger: clone(resourceLedger),
           spatialState: clone(stagedSpatialState)
         });
         checkpoint.activationState = 'paused';
@@ -724,6 +725,7 @@
           journal: stage.stagedJournal.list(),
           mindBibles: Array.from(stage.stagedMinds.values()).map(clone),
           pendingSkip: clone(nextPendingSkip),
+          resourceLedger: clone(resourceLedger),
           spatialState: stagedSpatial
         });
         checkpointSnapshot.activationState = 'paused';

@@ -156,15 +156,15 @@ Most people mistake Husk-lung for ordinary stone-cough. Old soldiers of the War 
 **Connected entries:** [[10 > 8. Wither]], [[12 > The War of Ash]].
 
 
-## Proposed Disease and Disorder Catalogue
+## Confirmed Disease and Disorder Catalogue
 
-**Status:** Brainstorm proposals only. Every condition in this section is **Proposed**, not established canon. Names, causes, hosts, symptoms, severity, prevalence, transmission routes, and treatments are design candidates for later review. They must not appear as active outbreaks or be simulated as existing diseases until individually approved and developed. The three established conditions above remain unchanged.
+**Status:** All twenty conditions in this section are **Confirmed canon** by owner approval. Their existence and broad clinical concepts are established. Specific causative agents, exact mechanisms, host ranges, incubation periods, prevalence, severity distributions, and treatments remain unresolved wherever this atlas says so. Canonical existence does not mean an outbreak is currently occurring; no active outbreak or historical event is created by this catalogue.
 
-The proposals deliberately cover different mechanisms. Not every illness is contagious, not every parasite causes severe disease, and not every biological failure is an infection.
+The conditions cover different mechanisms. Not every illness is contagious, not every parasite causes severe disease, and not every biological failure is an infection.
 
-### Human and community health proposals
+### Human and community health conditions
 
-#### 1. Brackwater Flux — [PROPOSED]
+#### 1. Brackwater Flux — [CANON]
 - **Concept:** An intestinal illness associated with contaminated brackish water and poorly stored food in warm coastal settlements.
 - **Possible presentation:** Sudden diarrhoea, cramps, thirst, weakness, and dangerous fluid loss; severe cases would be most dangerous to infants, elders, and already malnourished people.
 - **Possible transmission:** A water- or food-borne agent, if later selected. It must remain distinct from Greywater Fever, which is tied specifically to standing water and its recorded pulmonary presentation.
@@ -232,28 +232,28 @@ The proposals deliberately cover different mechanisms. Not every illness is cont
 ### Animal and wildlife disease proposals
 
 #### 10. Greyhorn Hoof Rot — [PROPOSED]
-- **Concept:** A hoof and lower-foot disease in Greyhorns kept or travelling in persistently wet, fouled ground.
+- **Concept:** A hoof and lower-foot disease affecting Greyhorns kept or travelling in persistently wet, fouled ground.
 - **Possible presentation:** Damaged hoof tissue, odour, lameness, reduced grazing, and loss of herd condition.
 - **Possible cause:** A microbial infection is one candidate; repeated moisture and mechanical damage may also be necessary contributors.
 - **World consequences:** Herd movement, pasture rotation, winter shelter, breeding condition, and trade in Greyhorns could all be affected.
 - **Unresolved design choice:** Whether wild Greyhorns experience it, whether it spreads between animals, and whether other hoofed species are susceptible.
 
 #### 11. Rimewater Gill Pox — [PROPOSED]
-- **Concept:** A disease affecting the gill or equivalent water-exchange tissues of one or more Rimewater fish.
+- **Concept:** A disease affecting the gill or equivalent water-exchange tissues of a Rimewater fish lineage; the exact host species remains to be established.
 - **Possible presentation:** Impaired water exchange, abnormal swimming, reduced feeding, and increased vulnerability under low-oxygen conditions.
 - **Possible cause:** A waterborne pathogen or parasite is possible but not selected.
 - **World consequences:** A serious outbreak could affect fish recruitment and predators that depend on shoals.
 - **Unresolved design choice:** Host range. Blindfish, Drownfish, and Rime Shoalfish must not be assumed to share susceptibility merely because they are fish.
 
 #### 12. Greyfin Skin Parasite — [PROPOSED]
-- **Concept:** An external parasite that attaches to Greyfin Seals and feeds from skin or superficial tissue.
+- **Concept:** An external parasitic condition affecting Greyfin Seals, involving an organism attached to and feeding from skin or superficial tissue. The parasite's identity remains unresolved.
 - **Possible presentation:** Irritated patches, repeated scratching or rubbing, local wounds, and secondary infection in damaged areas.
 - **Possible ecology:** Transmission might occur at crowded haul-outs or through shared resting sites, but this is only a candidate route.
 - **World consequences:** Could affect seal condition and the health of predators or hunters handling affected carcasses.
 - **Unresolved design choice:** Parasite identity, life cycle, host specificity, and whether it meaningfully harms healthy adults.
 
 #### 13. Ashhound Mange — [PROPOSED]
-- **Concept:** A skin disorder in Ashhounds involving persistent irritation and loss or damage of coat.
+- **Concept:** A skin disorder affecting Ashhounds involving persistent irritation and loss or damage of coat.
 - **Possible causes:** A host-specific mite, fungal infection, or non-infectious skin condition are competing possibilities.
 - **Possible presentation:** Scratching, patchy coat loss, thickened skin, and reduced condition in severe cases.
 - **World consequences:** Could affect working animals and close-contact handling, but must not be assumed to spread to people or other species.
@@ -276,34 +276,34 @@ The proposals deliberately cover different mechanisms. Not every illness is cont
 ### Plant, fungal, and network-life disease proposals
 
 #### 16. Bloodbirch Heart-Canker — [PROPOSED]
-- **Concept:** A localised disease of Bloodbirch living tissue that disrupts sap flow or structural integrity.
+- **Concept:** A localised disease affecting living Bloodbirch tissue that disrupts sap flow or structural integrity.
 - **Possible presentation:** Discoloured bark, dead branches, weakened sections, abnormal sap release, or progressive trunk damage.
 - **Possible cause:** A plant pathogen, parasitic growth, or environmental injury are competing explanations.
 - **World consequences:** Could affect woodland succession, timber quality, sap collection, and the availability of Bloodbirch material used in wound care.
 - **Unresolved design choice:** Whether the condition spreads between trees and whether it affects young and mature trees differently.
 
 #### 17. Pale Lichen Scald — [PROPOSED]
-- **Concept:** A slow-growing lichen decline associated with repeated freeze-thaw stress, salt contamination, or a competing surface organism.
+- **Concept:** A slow-growing decline affecting Pale Lichen, associated with repeated freeze-thaw stress, salt contamination, or a competing surface organism.
 - **Possible presentation:** Loss of living growth margins, brittle thallus, discolouration, and reduced annual growth.
 - **Classification:** The name describes a proposed syndrome, not a confirmed pathogen.
 - **World consequences:** Even a small decline could matter because Pale Lichen grows only a few fingers per century and is important to Pale Elk.
 - **Unresolved design choice:** Natural fluctuation versus a true disease, affected regions, and whether recovery is possible.
 
 #### 18. Ember Moss Blackening — [PROPOSED]
-- **Concept:** A condition in which patches of Ember Moss lose their normal living structure and darken.
+- **Concept:** A condition affecting patches of Ember Moss lose their normal living structure and darken.
 - **Possible causes:** Heat beyond the organism's tolerance, chemical contamination, nutrient limitation, or a specialised pathogen.
 - **World consequences:** Could affect local fuel gathering and the warm-rock microhabitats used by other organisms.
 - **Unresolved design choice:** Whether blackening is illness, dormancy, ordinary ageing, or death. Colour alone cannot diagnose it.
 
 #### 19. Gravecap Fruiting Failure — [PROPOSED]
-- **Concept:** A failure or interruption of Gravecap fruiting under conditions that normally support visible emergence.
+- **Concept:** A disorder involving failure or interruption of Gravecap fruiting under conditions that normally support visible emergence.
 - **Possible causes:** Substrate depletion, environmental stress, damage to the underlying Mycel network, or a competing organism.
 - **Classification:** A proposed reproductive or ecological disorder, not automatically an infection.
 - **World consequences:** Could affect organisms that use Gravecap structures as food or habitat, but those relationships must be established before assigning population effects.
 - **Unresolved design choice:** Whether the visible fruiting body can fail while the underlying Mycel remains healthy.
 
 #### 20. Mycel Thread Necrosis — [PROPOSED]
-- **Concept:** Localised death or loss of function in sections of a Mycel network.
+- **Concept:** Localised death or loss of function affecting sections of a Mycel network.
 - **Possible causes:** Chemical contamination, physical severing, unsuitable substrate, or a specialised antagonistic organism.
 - **Network constraint:** Damage to one region must not automatically create a second mind, transfer memories, or turn the network into a different species. The Mycel remains one mind per continuous connected network under established canon.
 - **Possible consequences:** Reduced local sensing, resource acquisition, or the ability to maintain a Choir-walker, depending on what the damaged threads actually do.
@@ -311,7 +311,7 @@ The proposals deliberately cover different mechanisms. Not every illness is cont
 
 ### Parasite and disease-agent development queue
 
-The following are organism concepts rather than diagnoses. They remain **Proposed** and must receive full individual catalogue entries, biological records, life histories, and ecological relationships before any disease that depends on them can be treated as established:
+The following are still unconfirmed causal-agent concepts, not confirmed organisms. Approval of the associated diseases does not establish that these agents exist, nor identify them as causes. Any agent selected later must receive its own full catalogue entry, biological record, life history, and ecological relationships before it is treated as an organism in Marrow:
 
 - **Greyfin skin-feeder:** candidate external parasite for Greyfin Seals.
 - **Greyhorn hoof microbe:** candidate agent for Greyhorn Hoof Rot; it may instead prove to be a mixed microbial community.
@@ -320,11 +320,11 @@ The following are organism concepts rather than diagnoses. They remain **Propose
 - **Bloodbirch canker organism:** candidate plant pathogen, not yet distinguished from environmental injury.
 - **Membrane fungus:** candidate pathogen for one dragon lineage only; its host and biology must be proven compatible.
 
-No unnamed agent in this queue is an existing organism in the world. If an owner-approved disease later requires a new pathogen or parasite, that organism must be fully catalogued rather than left as a generic microbe, mite, fungus, or parasite placeholder.
+No unnamed agent in this queue is currently an established organism or confirmed cause. Do not introduce generic microbes, mites, fungi, or parasites as hidden causal placeholders.
 
-### Proposal review standard
+### Clinical development and evidence standard
 
-Before any proposed condition becomes canon, its entry must establish:
+As clinical research advances, each condition's record should establish:
 1. The affected species, lineage, life stage, and relevant tissues.
 2. Whether it is infectious, parasitic, environmental, nutritional, degenerative, traumatic, or supernatural.
 3. The cause or agent, with a clear distinction between known and hypothesised.
@@ -336,7 +336,7 @@ Before any proposed condition becomes canon, its entry must establish:
 9. The supporting organism's own catalogue and biological records, if a new agent is involved.
 10. A timeline entry only if an outbreak or historical event is actually approved.
 
-**Canon safeguard:** These proposals do not add outbreaks to the current timeline, alter any population, establish a cure, or create an active pathogen. They are a structured idea bank for owner review.
+**Canon safeguard:** The twenty conditions themselves are now canon. This approval does not add outbreaks to the current timeline, alter any population, establish a cure, or confirm an unknown pathogen. Disease existence and disease events remain separate facts.
 
 ## Clinical Researchers and Record-Keepers
 

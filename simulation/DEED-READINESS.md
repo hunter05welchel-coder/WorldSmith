@@ -115,3 +115,12 @@ This decision does not make narrative prose executable and does not authorize ag
 - If safe separation or rollback cannot be proven, block the entire Deed rather than guessing.
 
 **Implementation status:** This is an approved policy constraint, not a claim that partial Deed execution is implemented. The current compiler remains a source index; every Deed remains non-executable. A future implementation requires explicit segment contracts, deterministic resolver validation, staged resource accounting, rollback/replay tests, and persistence tests before any segment can execute.
+
+
+## Structured execution-contract gate
+
+A strict validator now exists at `app/src/main/assets/simulation/deed-contracts.js`. It accepts only a separately authored versioned contract with explicit actor rules, prerequisites, resource reservations, exact duration bounds, interruption policy, failure conditions and outcomes, state effects, transaction boundary, rollback operations, resolver identity, and canon source references.
+
+The validator rejects missing or ambiguous values, unsupported fields, ungrounded rules, unpinned resolvers, and incomplete rollback. It does not infer executable values from the prose fields or the Forms examples. The compiler now attaches an `executionReadiness` result to each Deed. All 106 current Deeds remain **blocked** because no separately authored structured execution contracts have been approved and supplied.
+
+Even a contract that passes structural validation is marked `contract-validated-awaiting-runtime-authorization`, never executable. Runtime authorization, registered resolver matching, atomic effect application, and recovery verification remain separate gates. This is intentional: a schema check must not quietly become permission to alter the world.

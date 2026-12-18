@@ -4,6 +4,18 @@
 
 **Biological atlas:** Comparative anatomy, measurements, life histories, and ecological reference estimates are in [[23 > Dragon Family Reference]] and the creature-specific charts below.
 
+## Species Catalog Presentation Standard
+
+Every established living entry in this file must receive an individual visual species-catalog page, using the owner-approved Glassback reference image as the presentation standard. This applies to animals, dragons, other creatures, plants, trees, fungi, intelligent non-person lifeforms, and other catalogued organisms. Peoples and human lineages remain documented in [[05 > Peoples and Species]] and [[22 > Biological Atlas]], but may use the same visual catalog treatment where appropriate.
+
+**Visual standard:** cinematic, photorealistic field-guide presentation; a large, detailed and biologically credible primary image; dark information panels; restrained cyan and violet interface accents; clear typography; and organized sections for the organism's established classification, appearance, habitat, biology, behavior, ecological relationships, and other relevant facts. Preserve the composition and visual language of the owner-provided reference rather than drifting into unrelated styles.
+
+**Canon and image audit:** the written entry is authoritative. Every generated image must be checked against it before presentation. Verify anatomy, body plan, number and placement of limbs, sensory organs, coloration, materials, scale when established, habitat, behavior, and any special abilities. Explicit absences matter: an eyeless organism must not be shown with eyes or eye-like glowing organs. Do not add unsupported traits to make an image more dramatic. If an image contradicts the entry, correct or regenerate it; do not change the canon description to excuse the image.
+
+**Information discipline:** catalog panels may display only established facts or clearly labelled proposed/reference material. Do not invent size, abundance, range, ecological role, threat level, rarity, diet, reproductive biology, or other values to fill empty space. Use “Unknown” or “Not yet established” where appropriate, and omit irrelevant panels rather than fabricate content. A generated image is an illustration, not evidence that a trait exists.
+
+**Coverage:** maintain an auditable catalog register so every existing organism is accounted for. Track each entry as Not started, In development, Image pending, Needs canon review, or Complete. “Complete” requires a canon-grounded written entry, a matching image, a successful image-to-description audit, and cross-reference checks. New proposals remain Proposed until the owner approves the complete entry; visual approval alone does not establish canon.
+
 ## Entry Template
 ### [Name] `[status]`
 - **Type:** — (what it is, and whether it can be domesticated or ridden)

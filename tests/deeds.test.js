@@ -4,13 +4,14 @@ const fs = require('fs');
 const path = require('path');
 const World = require('../app/src/main/assets/world.js');
 const Deeds = require('../app/src/main/assets/simulation/deeds.js');
+const DeedContracts = require('../app/src/main/assets/simulation/deed-contracts.js');
 const root = path.join(__dirname, '..', 'world');
 const files = fs.readdirSync(root).filter(name => /^\d\d_.*\.md$/.test(name)).sort()
   .map(name => World.parse('world/' + name, fs.readFileSync(path.join(root, name), 'utf8')));
 let checks = 0;
 const ok = (value, message) => { assert.ok(value, message); checks++; };
 
-const compiled = Deeds.build(files, World);
+const compiled = Deeds.build(files, World, null, DeedContracts);
 ok(compiled.summary.actionCount === 106, 'compiler finds all 106 authored action Deeds');
 ok(compiled.summary.catalogueCount === 3, 'supporting catalogues remain separate from actions');
 ok(compiled.summary.formsExampleCount === 434, 'compiler preserves all 434 authored Forms examples');
@@ -18,6 +19,7 @@ ok(compiled.summary.missingFieldCount === 0, 'all action Deeds retain their ten 
 ok(compiled.summary.executableCount === 0, 'source compilation does not pretend prose contracts are executable');
 ok(new Set(compiled.deeds.map(deed => deed.id)).size === 106, 'every Deed receives a unique stable ID');
 ok(compiled.deeds.every(deed => deed.readiness.machineExecutable === false), 'no Deed is promoted to executable by compilation');
+ok(compiled.deeds.every(deed => deed.executionReadiness.status === 'blocked' && deed.executionReadiness.executable === false), 'all prose-only Deeds remain blocked without structured contracts');
 
 const dock = compiled.deeds.find(deed => deed.name === 'Build a Dock');
 ok(dock && dock.domain === 'Building' && dock.contract.kind === 'Building', 'Deed domain and authored kind are preserved');

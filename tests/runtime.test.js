@@ -771,11 +771,6 @@ const deedStore = Persistence.createSaveStore({
   writeFile: (name, value) => { deedFiles[name] = value; return true; }
 }, { prefix: 'runtime-deed-test' });
 const deedSource = 'tests/runtime.test.js#deed-fixture';
-const deedAccount = deedRuntime.applyResourceTransaction({
-  transactionId: 'deed-account-open', expectedRevision: 0, action: 'open-account',
-  account: { id: 'deed-grain-account', owner: fixtureId, resource: 'grain', unit: 'sacks', balance: 5, sourceReference: deedSource }
-});
-ok(deedAccount.ok, 'Deed fixture begins with an explicitly sourced resource account');
 const deedRegistry = ProcessResolvers.createRegistry([{
   type: 'runtime-deed-fixture', version: '1.0.0', sourceReferences: [deedSource],
   determinismContract: 'replay-verified-v1', resolve() { return { events: [] }; }
@@ -784,6 +779,11 @@ const deedRuntime = Runtime.createRuntime(testSeed, { saveStore: deedStore, proc
 Runtime.REQUIRED_READINESS.forEach(component => deedRuntime.markReady(component, Readiness.createTestEvidence(component)));
 deedRuntime.activate(true, 1000);
 deedRuntime.enterMarrow(1000);
+const deedAccount = deedRuntime.applyResourceTransaction({
+  transactionId: 'deed-account-open', expectedRevision: 0, action: 'open-account',
+  account: { id: 'deed-grain-account', owner: fixtureId, resource: 'grain', unit: 'sacks', balance: 5, sourceReference: deedSource }
+});
+ok(deedAccount.ok, 'Deed fixture begins with an explicitly sourced resource account');
 const deed = { id: 'deed:runtime-fixture' };
 const deedContract = {
   schemaVersion: 1, deedId: deed.id, sourceReferences: [deedSource],

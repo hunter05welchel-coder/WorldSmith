@@ -22,7 +22,12 @@ Each subject has one authoritative home. Other files should summarize only what 
 | 20 | Deeds and tracked actions |
 | 21 | Language source of truth: grammar, dictionaries, scripts, phonology, and translation |
 | 22 | Comparative anatomy and physiology of established peoples |
-| 23 | Detailed biology of established creatures, plants, fungi, and altered life |
+| 23 | Species catalogue: authoritative individual entries for creatures, plants, fungi, and altered life |
+| 26 | Comparative animal biology and physiology: anatomy, metabolism, sensory systems, movement, respiration, and environmental adaptation |
+| 27 | Ecology and populations: food webs, habitats, migration, succession, conservation, and nutrient cycling |
+| 28 | Evolution, reproduction, genetics, development, behaviour, and life histories |
+| 29 | Dedicated plant biology and physiology reference |
+| 30 | Dedicated fungal biology, mycelial systems, and ecology reference |
 | 24 | Diseases, clinical presentation, pathology, and supernatural illness |
 | 25 | Living systems: households, resources, infrastructure, institutions, ecology, and the operational model for future world simulation |
 
@@ -41,7 +46,7 @@ Each subject has one authoritative home. Other files should summarize only what 
 - `app/` — the Android app. The screens are `app/src/main/assets/index.html`; the file reading and editing logic is `world.js`, tested by `tests/world.test.js` against the real world files on every build.
 - `tools/glossary.py` — rebuilds `world/16_glossary.md` from every entry name: `python3 tools/glossary.py world`.
 - `world/22_biological-atlas.md` — comparative anatomy and physiology for the established peoples; it expands the existing entries without replacing them.
-- `world/23_creature-biology-atlas.md` — biological reference charts for the existing creatures, plants, fungi, and altered life forms.
+- `world/23_creature-biology-atlas.md` — authoritative species catalogue. Comparative biology is separated into `world/26_animal-biology-and-physiology-atlas.md`, `world/27_ecology-and-population-atlas.md`, `world/28_evolution-reproduction-and-life-history-atlas.md`, `world/29_plant-biology-atlas.md`, and `world/30_fungal-biology-atlas.md`.
 - `world/24_disease-and-pathology-atlas.md` — clinical reference for the three established diseases and supernatural pathologies.
 - `world/25_living-systems-atlas.md` — cross-system reference for daily life, resources, infrastructure, ecology, institutions, and future simulation contracts. It is not a new canon authority.
 - `LIVING-WORLD.md` — the owner's product and simulation vision, approved operating decisions, and setup plan. It is a development specification, not a substitute for the numbered canon files.

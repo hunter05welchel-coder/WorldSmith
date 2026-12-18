@@ -172,3 +172,12 @@ The readiness registry now enumerates 23 required components, including explicit
 A generic integer resource ledger is now implemented and connected to durable world snapshots and the active runtime. It supports provenance-bound account creation, reserve, commit, and release operations; stable idempotency keys; revision conflict detection; reservation ownership by account and Deed; and checks that prevent negative available balances or double consumption. Runtime writes stage the ledger and event journal together, persist the complete snapshot, and swap live state only after the save succeeds. Stillness rejects writes, and resource data survives restart recovery.
 
 This does not populate Marrow's economy. No resource amounts, inventories, prices, owners, or costs were inferred from prose or invented. No Deed has become executable. The remaining action-execution work includes contract-to-resolver binding, lifecycle state transitions, interruption/compensation rules, effect conformance, and end-to-end recovery tests with individually approved source-grounded contracts.
+
+
+## Resolver authorization and lifecycle state machine — 2026-12-18
+
+Structured Deed contracts now have an exact authorization check against the closed deterministic resolver registry. Authorization requires a matching compiled Deed ID, a fully valid contract, exact resolver type and version, and exact resolver source-reference equality. A resolver version or provenance mismatch remains blocked.
+
+A deterministic lifecycle state machine now covers ready, running, paused, completed, cancelled, and failed states. It enforces revision-checked transitions, the contract's pause-versus-cancel interruption policy, declared failure-mode selection, monotonic world timestamps, and minimum/maximum active execution duration with paused time excluded. Terminal states cannot be reopened. Tests cover successful authorization, mismatched version/provenance, timing, pause/resume, cancellation, stale revisions, and terminal-state protection.
+
+**Important integration boundary:** lifecycle records are currently a tested engine primitive, not yet persisted in the authoritative world snapshot or atomically coupled to resource reservations and resolver-produced world effects. The runtime must not dispatch these lifecycle transitions as live Deed execution until that integration and recovery coverage are complete. Existing prose-only Deeds remain blocked; Stillness and activation gate remain unchanged.

@@ -103,3 +103,6 @@ This closes only the durable-envelope lifecycle portion. The accepted-proposal-t
 ## Implementation progress checkpoint: provider budget accounting
 
 A provider-neutral hard-budget accounting module now supports integer microdollar reservations, idempotent request keys, hard-limit checks over both settled usage and reserved maximums, uncertain reservations when a provider outcome is unknown, and usage reconciliation using token-count fields only. This implements the accounting primitive for AI-02 but is not yet connected to persistent orchestration storage or provider dispatch. The $10–$30/month target is unchanged, no provider is selected, and no API spending is enabled.
+
+
+The budget accounting primitive now also has a separate two-slot durable store using checksum, read-back verification, and recovery through the existing persistence mechanism. Reservations are written before any future provider request. This is still not a live gateway or provider integration.

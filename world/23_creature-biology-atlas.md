@@ -563,33 +563,61 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 ### Gullet Squid — Biological Notes
 
-- **Classification and body plan — canon addition:** Deep-water cephalopod with a narrow mantle, eight arms, two longer feeding tentacles, dark wine-grey skin, and a beak. Common adults are 0.8–1.5 m in total length.
-- **Habitat and range:** Deep Hollow Sea and Gullet waters below the bright surface layer. Schools are scattered, with seasonal concentrations around prey.
-- **Diet and feeding:** Hunts smaller fish and crustaceans using short bursts of jet propulsion. It retreats into darker water when threatened.
-- **Physiology:** Large eyes detect faint light and movement. Its soft body is vulnerable to larger predators; ink clouds disrupt vision but do not guarantee escape.
-- **Reproduction and development:** Egg capsules, spawning depth, clutch size, larval stage, and lifespan are unrecorded. Cephalopod-like egg laying is a working model, not a surveyed fact.
-- **Ecological relationships:** Gullet Squid is prey for Deepwyrms and a predator of smaller deep-water animals. Population productivity remains unknown.
-- **Measurements still needed:** Mantle length versus total length, depth range, diet composition, spawning grounds, juvenile survival, and seasonal abundance.
+**Evidence key:** Gullet Squid are an established native deep-water cephalopod. Their body plan, adult size range, habitat, hunting behavior, sensory adaptations, ink defense, and role as Deepwyrm prey are recorded. Their life cycle and population structure remain poorly surveyed.
+
+- **Classification and body plan — canon:** Deep-water cephalopod with a narrow mantle, eight arms, two longer feeding tentacles, dark wine-grey skin, and a hard beak. Common adults reach 0.8–1.5 m in total length, including arms and tentacles. Mantle length is not specified and must not be confused with total length. Exact mass, fin shape, sucker arrangement, skin texture, and sexual dimorphism remain unrecorded.
+- **Habitat and distribution — canon:** Deep Hollow Sea and steep waters of the Gullet, below the bright surface layer. Schools are scattered, with seasonal concentrations around deep-water prey. Their exact depth range, preferred temperature, pressure limits, and breeding distribution are unknown. They are not established as ordinary surface-water animals.
+- **Locomotion — canon / derived:** Rapid jet movement supports short pursuits and sudden retreats. The mantle cavity draws in water and expels it through a muscular funnel, the standard cephalopod mechanism and a strong working explanation for the recorded jet movement. Maximum speed, sustained swimming capacity, and energy cost have not been measured. The two longer tentacles likely extend the reach of prey capture, but their precise use has not been observed.
+- **Feeding and digestion — canon:** Predatory hunter of smaller fish and crustaceans. It uses its arms and feeding tentacles to seize prey and its beak to bite. Prey species, prey-size limits, venom or saliva chemistry, digestion time, daily food requirement, and seasonal diet are unknown. No specific toxin is established.
+- **Senses and camouflage — canon / unresolved:** Large eyes detect faint light and movement. Dark wine-grey skin is recorded, but active colour change, counterillumination, or specialized camouflage has not been established. The squid retreats into darker water when threatened; this is a behavioral escape response, not proof of invisibility.
+- **Ink defense and vulnerability — canon:** Releases an ink cloud that disrupts sight but does not guarantee escape. Ink composition, cloud persistence, replenishment time, and whether the cloud also carries chemical signals are unknown. Its soft body is vulnerable to larger predators, and its beak and arms can injure a diver at close range.
+- **Behavior and intelligence — canon:** Flexible cephalopod animal intelligence; problem-solving ability varies by individual. The species can adapt its hunting approach, but no language, complex social structure, or human-equivalent reasoning is established. Schools and seasonal concentrations do not prove coordinated pack hunting.
+- **Reproduction and development — unknown:** Egg capsules, spawning depth, clutch size, parental attendance, hatchling form, juvenile habitat, growth rate, maturity, breeding interval, and lifespan are unrecorded. Cephalopod-like egg laying is a working model, not a surveyed fact. Do not assign a fixed clutch size or lifespan.
+- **Predators and ecological role — canon:** Deepwyrms prey on Gullet Squid. The squid itself consumes smaller fish and crustaceans, occupying a mid-to-upper position in the deep-water food web. The identity and abundance of its prey, additional predators, and its seasonal contribution to Deepwyrm diet are unknown.
+- **Human interaction and danger — canon:** Low danger to people overall; a large specimen can injure a diver with its beak and arms. It is a deep-water food source, but no regular fishery is established. Stranded specimens are occasionally salvaged. Safe handling, spoilage, toxins, and preservation methods are not documented.
+- **Folklore — canon:** Sailors say a Gullet Squid that rises in daylight has been driven from its home by something larger. This may reflect genuine disturbance or disorientation, but no cause is proven.
+
+**Measurements and observations still needed:** mantle length and mass; depth and pressure range; swimming speed and endurance; prey identification and diet composition; tentacle and beak function; ink chemistry and replenishment; sensory limits and skin response; spawning grounds and egg development; juvenile survival and growth; lifespan; seasonal abundance; and Deepwyrm predation rates.
+
 
 ### Gullet Silverfish — Biological Notes
 
-- **Classification and body plan — canon addition:** Deep-pelagic fish with a narrow flexible body, reflective silver flanks, charcoal dorsal surface, large low-light eyes, and tapering tail. Adults are 0.7–1.3 m and 4–12 kg.
-- **Habitat and range:** Deep Hollow Sea, especially the Gullet's sloping water column and dark open water above the seabed.
-- **Diet and feeding:** Eats small drifting animals and juvenile fish; larger individuals may take smaller squid. Schools shift vertically as prey availability changes.
-- **Physiology:** Reflective flanks disrupt its outline in dim water. It is adapted to deep-water pressure and suffers stress during rapid ascent.
-- **Reproduction and development:** Spawning depth, egg type, clutch size, juvenile growth, and lifespan are unrecorded. Schooling behavior alone does not establish a particular breeding system.
-- **Ecological relationships:** Deepwyrms eat it; it consumes smaller pelagic organisms and may compete with Gullet Squid for some prey.
-- **Measurements still needed:** Depth and pressure tolerance, vertical migration, prey identification, breeding grounds, age structure, and abundance estimates.
+**Evidence key:** Gullet Silverfish are an established native deep-pelagic fish. Their body form, adult dimensions, habitat, diet categories, vertical movement, pressure adaptation, and role as Deepwyrm prey are recorded. Their exact depth limits, reproduction, and population structure remain unknown.
+
+- **Classification and body plan — canon:** Narrow, flexible-bodied deep-pelagic fish with reflective silver flanks, charcoal dorsal surface, large low-light eyes, and a long tapering tail. Adults commonly reach 0.7–1.3 m and 4–12 kg. Fin arrangement, scale structure, gill anatomy, swim bladder presence, and sex differences are unrecorded.
+- **Habitat and distribution — canon:** Deep Hollow Sea, especially the Gullet's sloping water column and dark open water above the seabed. Schools are dispersed and difficult to survey. Seasonal concentrations follow plankton and smaller prey. Exact depth, temperature, and oxygen ranges are unknown; the species is not established as a shallow coastal fish.
+- **Body form and movement — derived:** A flexible narrow body and tapering tail are consistent with sustained swimming through open water. The fish shifts vertically as prey availability changes. The speed, distance, daily rhythm, and whether the movement follows light, temperature, pressure, or prey density have not been measured.
+- **Diet and feeding — canon:** Feeds on small drifting animals and juvenile fish; larger individuals may take smaller squid. The prey species, hunting method, filtering versus active capture, daily intake, and seasonal diet proportions are unknown. It may overlap with Gullet Squid in prey use, but direct competition has not been demonstrated.
+- **Low-light appearance — canon / unresolved:** Reflective flanks break up its outline in dim water. Large eyes are adapted to low-light detection. No bioluminescence, active colour change, or specialized light production is recorded. Reflective scales do not make the fish invisible; they alter how light is returned from its body.
+- **Pressure physiology — canon / unresolved:** Adapted to deep-water pressure and suffers stress during rapid ascent. Exact pressure tolerance, gas-space anatomy, tissue flexibility, and recovery after decompression are unknown. The species should not be assumed to tolerate arbitrary depth changes or be safely brought to the surface alive.
+- **Behavior — canon:** Ordinary schooling-fish behavior. School size, coordination, predator response, seasonal membership, and whether schools split by age or size are unrecorded. Schooling is not evidence of individual high intelligence.
+- **Reproduction and development — unknown:** Spawning depth, egg type, clutch size, fertilization, larval form, nursery habitat, juvenile growth, age at maturity, breeding season, and lifespan are unrecorded. Schooling behavior does not establish a particular breeding system. No population growth rate should be calculated from assumed fish fecundity.
+- **Predators and ecological role — canon:** Deepwyrms eat Gullet Silverfish. The fish consumes smaller pelagic organisms and juvenile fish, transferring energy from lower water-column food webs to larger predators. Additional predators and its importance in the Deepwyrm diet remain unknown.
+- **Human interaction and danger — canon:** No danger to people is recorded. Occasional surface catches are rare and do not form a dependable fishery. Catch methods, edible yield, preservation, and whether deep ascent affects meat quality are not documented.
+- **Folklore — canon:** Hollow Sea crews call a sudden silver flash beneath a storm-dark wave “the Gullet turning its scales.” The saying describes the fish's reflective flanks; it does not establish a supernatural omen.
+
+**Measurements and observations still needed:** exact depth and pressure tolerance; oxygen and temperature range; fin and gill anatomy; swimming speed and vertical migration; prey identity and diet composition; school size and structure; reproduction and larval development; age structure and lifespan; abundance estimates; and seasonal predation rates by Deepwyrms.
+
 
 
 
 ### Blossom Moths — Biological Notes
 
-- **Classification and body plan:** Small moth with a 2–3 cm wingspan, soft body, cream wings with rose-brown margins, and a long coiled feeding tube.
-- **Habitat and season:** Greyroot cherry groves and flowering Bloodbirch stands. Adults are seasonally abundant during spring bloom.
-- **Diet and development:** Adults drink nectar; larvae feed on selected leaves and buds. The exact larval host range and developmental duration are not yet recorded.
-- **Ecological role:** Cherry Drakes eat adult moths. Blossom Moths visit flowers, but their contribution to pollination has not been measured and is not assumed.
-- **Measurements needed:** Host plants, larval stages, seasonal emergence, adult lifespan, nectar use, and actual pollen transfer.
+**Evidence key:** Blossom Moths are an established native Greyroot insect. Their adult appearance, size, seasonal abundance, nectar feeding, larval feeding on selected leaves and buds, and role as Cherry Drake prey are recorded. Their host range and full life cycle remain incompletely surveyed.
+
+- **Classification and body plan — canon:** Small, soft-bodied moth with a 2–3 cm wingspan, cream wings edged in rose-brown, and a long coiled feeding tube. Body length, mass, antenna shape, leg structure, eye arrangement, wing venation, and sexual dimorphism are unrecorded.
+- **Habitat and distribution — canon:** Cherry groves and flowering Bloodbirch stands of Greyroot. Adults shelter beneath bark and leaves. Seasonal abundance rises during spring flowering, and local swarms follow bloom timing. The full range beyond surveyed Greyroot stands is unknown.
+- **Adult feeding — canon / derived:** Adults drink nectar from open flowers using the coiled feeding tube. Nectar composition, preferred flower species, feeding frequency, and whether adults also take other liquids are unrecorded. Their visits bring them into contact with flower reproductive structures, but contact alone does not establish effective pollination.
+- **Larval feeding — canon / unresolved:** Caterpillars feed on selected leaves and buds. The host plant list, whether larvae specialize on cherry or Bloodbirch, feeding damage per larva, and whether larvae move between host plants are unknown. No claim is made that every Greyroot tree is a host.
+- **Life cycle — unknown:** Egg placement, egg number, larval stages, pupation site, overwintering stage, emergence cues, generation time, adult lifespan, and breeding season beyond the observed spring adult abundance are unrecorded. Moth-like complete metamorphosis is the working biological model, but the exact stages have not been observed in a documented field study.
+- **Flight and activity — canon:** Adults fly at dusk and night and shelter beneath bark and leaves. Flight range, wind tolerance, navigation, and whether they use moonlight, scent, or other cues have not been measured. Their seasonal swarms track flowering but the exact environmental trigger is unknown.
+- **Predators and ecological role — canon:** Cherry Drakes eat adult Blossom Moths. Birds, bats, and small dragons are listed as potential predators, but not every predator relationship has been directly observed. Larvae may affect blossom and leaf production when unusually numerous. Their actual effect on tree health and fruit yield has not been quantified.
+- **Pollination — unresolved:** Blossom Moths visit flowers and may transfer pollen, but their contribution to pollination has not been measured. Do not label them a keystone pollinator or assume that Cherry Drakes rely on them to pollinate Bloodbirch or cherry trees. Pollen transfer, pollen viability, and fruit-set comparisons are required.
+- **Human interaction and danger — canon:** No direct danger to people. Larvae can damage blossoms and leaves when unusually numerous. No useful harvest, domestication, or pest-control practice is established. Whether local woodcutters tolerate, encourage, or suppress their populations is unrecorded.
+- **Folklore — canon:** Woodcutters say a moth cloud above a birch predicts a heavy blossom year. The saying may reflect the shared timing of moth emergence and flowering, but it is not a reliable forecast.
+
+**Measurements and observations still needed:** adult body dimensions and mass; host plant identification; egg and larval descriptions; pupation and overwintering sites; generation time and lifespan; adult nectar preferences; flight range and seasonal cues; pollen transfer and fruit-set data; larval damage rates; predator records; and abundance across Greyroot.
+
 
 ### Vent Midges — Biological Notes
 

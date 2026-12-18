@@ -441,6 +441,7 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Folklore — recorded:** A white elk at the door means a death in the house before spring. This is a Pale belief, not evidence that elk predict death.
 
 **Measurements and observations still needed:** adult dimensions and mass; coat and hoof anatomy; seasonal movement; herd size and structure; daily lichen intake; lichen availability and grazing impact; supplementary forage; whiteout mortality by age; gestation and calf survival; milk yield; working-life limits; and the true population trend.
+- **Water balance, excretion, and nitrogen waste — species-specific unknowns:** Pale Elk are large, domesticated grazing mammals of the cold Pale, with broad snow-adapted hooves and a diet explicitly centred on Pale Lichen. Their winter water intake, snow consumption, access to liquid water, urine concentration, and dehydration limits are unrecorded. A mammalian kidney system is a comparative expectation, not a measured Pale Elk trait. Their lichen-heavy diet makes mineral and nitrogen intake a species-specific research question; no special digestive or excretory adaptation should be assumed. Milk production and lactation are recorded uses, but milk volume, water cost, and mineral demands have not been quantified.
 
 ### Rimewhales — Biological Notes
 
@@ -506,6 +507,7 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Folklore — recorded:** Tidekin say Wailers are the drowned, still calling for help. This is folklore, not evidence that the fish contains a human soul or that the dead have returned. The Quiet remains the one-way destination of mortal souls.
 
 **Measurements and observations still needed:** body length and mass; lure anatomy and motion; sound characteristics; sensory range; salinity and depth tolerance; swimming performance; natural prey; feeding frequency; reproductive evidence; lifespan validation; oil yield and combustion properties; and reliable attack and population records.
+- **Water balance, respiration, and waste — species-specific unknowns:** Wailers are aquatic ambush fish of the Drownlands tidal channels. Their dependence on water is clear from their aquatic habitat and helplessness when stranded, but the exact cause of terrestrial weakness is not known. Their salinity range, ability to move between brackish and fresher water, osmoregulatory organs, gill structure, oxygen tolerance, and ventilation behavior have not been documented. Fish commonly release much nitrogenous waste as ammonia across gills and other surfaces, but Wailer waste chemistry is unmeasured and must remain a comparative model. Urine production, fecal composition, drinking behavior, and tolerance of stagnant channel water are unknown.
 
 ### Vent Lizards — Biological Notes
 
@@ -524,7 +526,7 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Danger and folklore — recorded:** Their danger rating is None. The saying that a Vent Lizard leaving its vent means the volcano is waking is folklore, not a verified warning system or evidence that the animal predicts eruptions.
 
 **Measurements and observations still needed:** body dimensions and mass; scale and toe anatomy; safe basking temperatures and exposure duration; cold-death threshold; water needs; insect prey identity and availability; hunting and activity cycles; reproduction; lifespan; captive care; and the ecological identity of larger vent predators.
-
+- **Water balance, excretion, and nitrogen waste — species-specific unknowns:** Vent Lizards are small terrestrial reptiles living on exceptionally hot volcanic ground and dying within hours in cold conditions. Heat exposure makes water balance a critical field question, but their drinking frequency, water sources, evaporative loss, skin permeability, and dehydration tolerance are not recorded. Reptiles often conserve water through concentrated nitrogenous waste, but the Vent Lizard's excretory anatomy and waste form have not been examined. No claim is made that their crusted scales prevent water loss or that heat tolerance implies resistance to dehydration. Fecal composition, urine output, and the effect of an insect-only recorded diet on mineral balance remain unknown.
 
 ### Forge Roaches — Biological Notes
 

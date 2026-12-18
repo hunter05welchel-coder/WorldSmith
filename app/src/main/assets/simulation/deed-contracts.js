@@ -56,8 +56,8 @@
       if (!item || !text(item.resource) || !text(item.unit) || !text(item.payer)) {
         issues.push(label + ' requires resource, unit, and payer');
       }
-      if (!item || !Number.isSafeInteger(item.amount) || item.amount < 0) {
-        issues.push(label + ' requires a non-negative exact integer amount');
+      if (!item || !Number.isSafeInteger(item.amount) || item.amount <= 0) {
+        issues.push(label + ' requires a positive exact integer amount');
       }
       sourceRef(item && item.sourceReference, label, issues);
     });

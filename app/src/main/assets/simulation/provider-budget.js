@@ -17,12 +17,13 @@
   function create(input) {
     const source = input == null ? {} : input;
     if (!source || typeof source !== 'object' || Array.isArray(source)) throw new Error('provider budget must be an object');
+    if (source.reservations != null && !Array.isArray(source.reservations)) throw new Error('budget reservations must be an array');
     const budget = {
       schemaVersion: SCHEMA_VERSION,
       period: text(source.period, 'budget period'),
-      currency: 'USD',
+      currency: source.currency == null ? 'USD' : source.currency,
       limitMicros: money(source.limitMicros, 'budget limit', true),
-      reservations: Array.isArray(source.reservations) ? clone(source.reservations) : []
+      reservations: source.reservations == null ? [] : clone(source.reservations)
     };
     const result = validate(budget);
     if (!result.ok) throw new Error('invalid provider budget: ' + result.errors.join('; '));
@@ -96,7 +97,7 @@
     if (!item) throw new Error('unknown provider reservation: ' + reservationId);
     if (item.status !== 'reserved') throw new Error('only a reserved request can become uncertain');
     item.status = 'uncertain';
-    item.uncertaintyReason = text(reason, 'uncertainty reason');
+    item.uncertaintyReason = text(reason, 'uncertainty reason').slice(0, 240);
     return budget;
   }
   function settle(input, reservationId, actualCostMicros, usage) {
@@ -114,7 +115,13 @@
     if (other.spent + other.reserved + actual > budget.limitMicros) throw new Error('settlement would exceed provider budget hard limit');
     item.status = 'settled';
     item.actualCostMicros = actual;
-    item.usage = usage == null ? null : clone(usage);
+    if (usage != null) {
+      if (!usage || typeof usage !== 'object' || Array.isArray(usage)) throw new Error('usage must be a structured token-count object');
+      const allowed = ['inputTokens', 'outputTokens', 'cachedInputTokens', 'reasoningTokens'];
+      Object.keys(usage).forEach(key => { if (!allowed.includes(key)) throw new Error('unsupported provider usage field: ' + key); });
+      Object.keys(usage).forEach(key => money(usage[key], 'usage ' + key, true));
+      item.usage = clone(usage);
+    } else item.usage = null;
     delete item.uncertaintyReason;
     return budget;
   }
@@ -124,7 +131,7 @@
     if (!item) throw new Error('unknown provider reservation: ' + reservationId);
     if (item.status !== 'reserved') throw new Error('only a definitely unsent reservation can be released');
     item.status = 'released';
-    item.releaseReason = text(reason, 'release reason');
+    item.releaseReason = text(reason, 'release reason').slice(0, 240);
     return budget;
   }
   const API = { SCHEMA_VERSION, create, validate, totals, reserve, markUncertain, settle, release };

@@ -222,6 +222,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Greyroot [[03 > Greyroot]]
 - **Numbers and range:** Common through Greyroot; rare anywhere else
 - **Diet and behavior:** Grows in cool, wet ground, with the Mycel's threads wrapped around its roots
+- **Waste and material release:** As a tree, Bloodbirch does not produce animal feces or urine. Its ordinary material outputs are expected to include fallen leaves, bark and fine root turnover, plus water vapour lost from living surfaces; the amount and seasonal pattern have not been measured. Root exudates and the release or storage of metabolic by-products have not been documented for this species. The red fluid released when cut is recorded sap with a wound-clotting use, not established as waste or a detoxification product. Its chemistry, transport tissue, and whether it is replenished after injury remain unrecorded. Do not describe the sap as disinfectant or a general healing agent.
 - **Abilities / weaknesses:** The sap helps wounds clot, and the wood holds a tempering better than other woods. It burns fast as engine fuel, which is why Greyroot is being cut.
 - **Danger level:** None
 - **Intelligence:** None
@@ -236,6 +237,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Greyroot, among the birch and cherry [[03 > Greyroot]]
 - **Numbers and range:** Tens of thousands; they swarm in spring when the cherries bloom.
 - **Diet and behavior:** Nectar, insects, and the sap of bloodbirch [[09 > Bloodbirch]]. They nest in hollow birches, including the ones with faces.
+- **Waste and excretion:** Their mixed diet gives a specific expected fecal profile: insect cuticle and other poorly digested prey material mixed with residues from nectar and Bloodbirch sap. The proportion of each depends on seasonal feeding and has not been measured. As a very small flying dragon, they likely benefit from limiting water loss, but their kidney anatomy and nitrogen-waste form are unknown; bird-like urate excretion is only a comparison, not a recorded trait. No evidence establishes that their colour-changing scales, voice mimicry, or sap feeding involve waste secretion. Their digestive output, urine route, and daily water balance have not been observed.
 - **Abilities / weaknesses:** Hover like hummingbirds, change colour with bark and blossom, and mimic voices. A bite is a pinch.
 - **Danger level:** Harmless
 - **Intelligence:** As bright as a crow
@@ -250,6 +252,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Greyroot, mass graves, fever pits [[03 > Greyroot]]
 - **Numbers and range:** About 250, mostly in Greyroot, with a few in the fever pits and old mass graves. They stand still for days, then walk when the Choir needs them [[07 > The Choir]].
 - **Diet and behavior:** Wander slowly, spreading spores. Gather more bodies for the network.
+- **Waste and excretion:** A Choir-walker is a corpse moved by the Mycel, not an ordinary living animal with a functioning digestive and urinary system. The catalogue does not establish that the corpse eats, digests food, urinates, or defecates. Spore release is a fungal reproductive/dispersal process and must not be labelled excrement. The Mycel's metabolic by-products, nutrient uptake from the corpse, and routes for releasing excess water or dissolved waste have not been recorded. Fluids leaking from a corpse, if observed, must be distinguished from active fungal excretion and from ordinary post-mortem decomposition.
 - **Abilities / weaknesses:** Can speak with the Mycel's voice. Fire and cold kill the fungus; then they drop.
 - **Danger level:** Low alone; their spores infect fresh corpses
 - **Intelligence:** As smart as the whole network behind them

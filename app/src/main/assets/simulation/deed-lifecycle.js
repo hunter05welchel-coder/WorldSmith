@@ -26,6 +26,7 @@
       schemaVersion: 1, executionId, deedId, status: 'ready',
       resolver: clone(authorization.resolver),
       sourceReferences: contract.sourceReferences.slice(),
+      failureModes: clone(contract.failureModes),
       minimumDurationMs: contract.duration.minimumMs,
       maximumDurationMs: contract.duration.maximumMs,
       interruptionPolicy: contract.interruption.policy,
@@ -59,8 +60,8 @@
     } else if ((state.status === 'ready' || state.status === 'running' || state.status === 'paused') && command.action === 'cancel') {
       state.status = 'cancelled'; state.finishedAtMs = at; state.outcome = 'cancelled';
     } else if ((state.status === 'ready' || state.status === 'running' || state.status === 'paused') && command.action === 'fail') {
-      text(command.failureModeId, 'failure mode ID');
-      state.status = 'failed'; state.finishedAtMs = at; state.outcome = { failureModeId: command.failureModeId };
+      if (!Number.isSafeInteger(command.failureModeIndex) || command.failureModeIndex < 0 || command.failureModeIndex >= state.failureModes.length) throw new Error('failure mode must reference an explicitly declared contract entry');
+      state.status = 'failed'; state.finishedAtMs = at; state.outcome = { failureModeIndex: command.failureModeIndex, declaredFailure: clone(state.failureModes[command.failureModeIndex]) };
     } else throw new Error('invalid Deed lifecycle transition: ' + state.status + ' -> ' + command.action);
     state.revision += 1;
     return state;

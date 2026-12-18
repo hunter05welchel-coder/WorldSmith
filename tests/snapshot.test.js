@@ -41,6 +41,11 @@ const invalidPendingSkip = Object.assign({}, pendingSkipSnapshot, {
 ok(!Snapshots.validateSnapshot(invalidPendingSkip).ok, 'snapshot rejects a skip target earlier than committed world time');
 ok(snapshot.mindBibles[0].entityId === snapshot.entities[0].id, 'Mind Bible remains bound to its stable world entity');
 
+const lifecycleFixture = { schemaVersion: 1, executionId: 'snapshot-exec', deedId: 'deed-fixture', status: 'ready', revision: 0 }; 
+const deedSnapshot = Object.assign({}, snapshot, { deedExecutions: [lifecycleFixture] });
+ok(Snapshots.validateSnapshot(deedSnapshot).ok, 'snapshot accepts a well-formed persisted Deed lifecycle record');
+ok(!Snapshots.validateSnapshot(Object.assign({}, snapshot, { deedExecutions: [lifecycleFixture, lifecycleFixture] })).ok, 'snapshot rejects duplicate Deed execution identities');
+
 const resourceLedger = ResourceLedger.transact(snapshot.resourceLedger, { transactionId: 'snapshot-open-account', expectedRevision: 0, action: 'open-account', account: { id: 'snapshot-account', owner: 'test-owner', resource: 'grain', unit: 'sacks', balance: 7, sourceReference: 'tests/snapshot.test.js#fixture' } }).ledger;
 const resourceSnapshot = Object.assign({}, snapshot, { resourceLedger });
 ok(Snapshots.validateSnapshot(resourceSnapshot).ok, 'snapshot validates explicitly sourced resource accounts');

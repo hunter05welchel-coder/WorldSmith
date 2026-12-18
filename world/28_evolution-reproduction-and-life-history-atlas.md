@@ -1378,5 +1378,67 @@ This ledger records what is actually established for selected non-dragon organis
 - **Population and human pressure:** A few hundred are known. Scales from lightning-struck individuals can retain a charge and are valuable to the Lantern College; collection pressure and its effect on breeding adults are unmeasured.
 - **Life-history boundary:** Preserve egg-laying on bare high peaks as recorded. Do not invent clutch size, nest structure, incubation, or a breeding link to storm gatherings.
 
+### Forge Roaches
+- **Recorded ecology:** Locally abundant in warm soot beds, furnace cracks, ash heaps, and sheltered foundry masonry where warmth, shelter, and organic waste persist. They eat crumbs, grease, dead insects, scraps, and decomposing matter. Coal, scrap, and stored materials can transport them between settlements.
+- **Reproductive mode — unknown:** The catalog describes adult insects but no eggs, nymphs, larvae, pupae, mating, or reproductive structures. The common cockroach life cycle is not automatically applicable to this distinct Marrow insect.
+- **Breeding sites and timing — unknown:** Warm cracks provide shelter, not a confirmed nest or egg-laying site. Egg case production, clutch size, incubation, seasonality, and whether adults guard eggs are unrecorded.
+- **Development — unknown:** No immature stage has been described. Metamorphosis type, number of molts, juvenile diet, development time, and age at reproductive maturity remain unknown.
+- **Dispersal and population renewal:** Accidental transport in coal, scrap, and stored materials is recorded and may explain colonization of new foundries. Local abundance depends on warmth, shelter, and organic waste; no density, reproduction rate, or seasonal mortality data exist.
+- **Life-history boundary:** Do not assign an egg case, nymphal stages, or a cockroach-like reproductive cycle from the common name. Preserve accidental cargo dispersal as a known pathway and all reproductive stages as unknown.
+
+### Soot Rats
+- **Recorded social and nesting behavior:** Communal nests occur in insulated cavities; individuals forage alone or in loose groups. Local numbers rise rapidly where food waste and nesting gaps are plentiful. They travel north in cargo and coal barges.
+- **Reproductive mode — derived expectation:** Soot Rats are small mammals, so live birth and maternal lactation are the leading mammalian model. No birth, nursing, or neonatal observation is recorded for the species.
+- **Breeding system and timing — unknown:** Mating season, pair bonds, dominance, mating frequency, gestation, and whether multiple females share communal nesting sites are unrecorded. Communal nesting does not prove communal maternity or cooperative pup-rearing.
+- **Litter and early development — unknown:** Litter size, birth mass, nestling condition, nursing duration, weaning, eye-opening, juvenile dispersal, and survival have not been measured. The species' small adult mass does not justify copying a domestic or wild rat litter size.
+- **Maturity and lifespan — unknown:** Age at first breeding, generation time, adult lifespan, reproductive senescence, and age-specific mortality are not established.
+- **Population renewal and human pressure:** Food waste and nesting gaps support rapid local increases, while traps, predators, cold snaps, food shortages, and cargo transport alter local abundance. “Rise rapidly” is qualitative and cannot be converted into a birth rate without separating local births from immigration.
+- **Life-history boundary:** Mammalian live birth and lactation are comparative expectations only. Communal nesting is recorded, but shared pup care, litter size, gestation, and breeding season remain unknown.
+
+### Cinder Beetles
+- **Recorded life stages:** Larvae consume decomposing organic matter and fine plant or animal scraps; adults feed on small scraps, fungal growth, and other soft material. Adults are 1–2 cm long and shelter beneath soot and debris by day.
+- **Reproductive mode — unknown:** The catalog establishes larval and adult stages but does not record eggs, pupae, mating, or the route between stages. Beetle classification makes complete metamorphosis a reasonable comparison, not a confirmed species-specific cycle.
+- **Eggs and early development — unknown:** Egg form, number, laying site, incubation, larval appearance, number of larval instars, and duration of larval feeding are unrecorded. Warm debris is a feeding habitat, not automatically a confirmed egg-laying site.
+- **Pupation and emergence — unknown:** Pupal structure, pupation substrate, duration, seasonal timing, and whether the pupa remains within the soot deposit are not known.
+- **Adult maturity and lifespan — unknown:** Age at emergence, reproductive maturity, adult lifespan, breeding frequency, and overwintering stage are unrecorded.
+- **Population and ecological role:** Dense local colonies occur where warm substrate and organic debris are continuous; they are absent from clean, cold, or frequently flooded sites. They are regular Sootwing prey. No colony density, seasonal emergence count, or recruitment rate exists.
+- **Life-history boundary:** Larval and adult feeding differences are recorded. Complete metamorphosis is a plausible beetle model but remains provisional until pupae or emergence are observed; do not invent instar count or generation number.
+
+### Vent Midges
+- **Recorded development and ecology:** Larvae develop in wet mineral sediment and feed on microbial films and fine organic matter. Adults gather in clouds near warm surfaces; Vent Lizards eat the adults. Dense emergences occur around suitable warm, damp vents.
+- **Reproductive mode — unknown:** The catalog records larval and adult stages but no eggs, pupae, mating, or egg-laying behavior. The name “midge” does not establish a precise taxonomic group or full metamorphic sequence.
+- **Eggs and oviposition — unknown:** Egg form, number, attachment, laying site, and incubation are unrecorded. Wet mineral sediment is a confirmed larval habitat, not proof that eggs are laid there.
+- **Larval development — partly recorded:** Larvae require moisture and feed on microbial films and fine organic matter in wet mineral sediment. Instar count, growth rate, duration, sediment depth, and tolerance of mineral concentrations are unknown.
+- **Pupation and adult emergence — unknown:** Pupal stage, pupation site, emergence trigger, and timing relative to vent temperature or moisture are not documented. Adult clouds do not establish synchronized emergence from a single brood.
+- **Adult feeding and lifespan — unknown:** Adult food source, mouthpart function, reproductive lifespan, mating behavior, and adult longevity are unrecorded. No human-biting or disease-transmission behavior is established.
+- **Population renewal:** Rapid local dispersal in warm rising air is recorded, but dispersal distance and the contribution of immigration to dense emergences are unknown. Drying and sudden heat threaten larvae; no stage-specific survival rates exist.
+- **Life-history boundary:** Preserve the larval wet-sediment habitat and adult swarming. Do not assume a complete metamorphic sequence, blood feeding, egg-laying substrate, or a fixed annual generation count without observation.
+
+### Highroost Bats
+- **Recorded social and seasonal behavior:** Large seasonal roosts form in deep crevices and high caves of the Spine, Sink escarpments, and exposed mountain ridges. Colonies split and regroup as insect abundance and shelter change. They hunt flying insects using echolocation.
+- **Reproductive mode — derived expectation:** Highroost Bats are flying mammals, so live birth and maternal nursing are the leading mammalian model. No observed birth, placenta, or nursing event is recorded in the species entry.
+- **Roost and breeding colony distinction:** Seasonal roosts are recorded, but not every roost is established as a maternity colony. The proportion of breeding adults, sex segregation, seasonal mating aggregations, and fidelity to particular nursery sites are unknown.
+- **Breeding timing and gestation — unknown:** Mating season, gestation duration, birth timing, and whether breeding follows insect peaks are unrecorded. Colony splitting and regrouping follow insects and shelter; they do not prove a reproductive migration.
+- **Pups and development — unknown:** Pup number, birth mass, naked or furred condition, nursing duration, weaning, first flight, echolocation development, and juvenile survival have not been documented. Adult flight and echo detection cannot be assumed at full performance in newborns.
+- **Maturity and lifespan — unknown:** Age at first breeding, adult lifespan, reproductive frequency, and senescence are unrecorded.
+- **Population pressures:** Cold snaps, cave disturbance, changing insect abundance, and predation by Stormdrakes and Sink Hydras may affect survival. No total population, roost census, or stage-specific mortality series exists.
+- **Life-history boundary:** Use live birth and nursing as mammalian inference only. Do not equate seasonal roosts with breeding colonies or assume a fixed pup number, annual birth cycle, or juvenile flight age.
+
+### Stoneveil Fungus
+- **Recorded growth form and ecology:** Pale grey-white sheets and clustered fruiting cups grow over damp stone and buried organic matter in cool, humid caves of the Spine and Sink. Colonies range from hand-sized patches to broad mats; growth is slow in nutrient-poor chambers. It absorbs nutrients from dead organic matter and mineral-associated films and does not photosynthesize.
+- **Reproductive structures — recorded / unresolved:** Fruiting cups are recorded as visible fungal structures. Their exact reproductive function, spore production, spore type, release mechanism, and whether every colony produces them are not documented in the current species record.
+- **Dispersal and establishment — unknown:** Spore viability, dispersal distance, germination conditions, substrate specificity, and whether new colonies arise from spores, fragments, or both are unrecorded. A visible mat does not establish the number of independent organisms beneath the stone.
+- **Growth and colony age — unknown:** The colony expands and grows slowly in nutrient-poor chambers, but no measured growth rate, lifespan, seasonal growth cycle, or maximum colony size is available. The relationship between visible fruiting cups and the age or reproductive maturity of the underlying network is unknown.
+- **Environmental constraints:** Persistent moisture and dead organic material are required; drying, disturbance, and prolonged heat are weaknesses. These constraints affect colony persistence but do not establish a dormancy or overwintering stage.
+- **Life-history boundary:** Preserve the recorded fruiting cups, mats, and slow growth in nutrient-poor chambers. Do not assume a specific spore cycle, genetic exchange, or independent colony formation mechanism until reproductive structures and new colonies are observed.
+
+### Understone Mites
+- **Recorded ecology:** Numerous in moist stone seams, fungal mats, and organic debris in deep caves and Sink fissures. They graze fungal threads, spores, and decomposing particles, shelter in cracks, and avoid light and drying. They are prey for Sink Crawlers.
+- **Reproductive mode — unknown:** The catalog establishes an eight-legged mite-like arthropod but does not record eggs, live-bearing, mating, or a juvenile form. The common mite life cycle is a comparison, not established species biology.
+- **Eggs and development — unknown:** Egg number, laying site, incubation, larval or nymphal stages, number of molts, growth rate, and age at maturity are unrecorded. Adult size of 1–3 mm does not determine the number or duration of juvenile stages.
+- **Breeding habitat and timing — unknown:** Moist fungal mats and stone seams are feeding and shelter habitats. No specific egg-laying substrate, breeding season, or seasonal emergence is known.
+- **Population renewal:** They are numerous in suitable microhabitats but rarely counted individually. Humidity and stable microclimate constrain their distribution; drying can cause local losses. No density, dispersal, fecundity, or stage-specific survival data exist.
+- **Life-history boundary:** Do not assign a generic mite egg, larval, or nymphal sequence as confirmed. Preserve the eight-legged adult form, microhabitat dependence, and fungal/detrital diet; leave reproduction and development unknown pending observation.
+
 ### Atlas integration rule
 When new observations become available, update the relevant organism's life-history entry and preserve its prior evidence state. Do not copy this ledger's unknowns into every species as generic text. Each organism's reproductive record must remain individual, and any working estimate must identify its evidence and uncertainty.

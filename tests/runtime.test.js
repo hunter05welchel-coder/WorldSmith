@@ -659,8 +659,8 @@ const retriedAcceptance = decisionFailureRuntime.acceptDecisionResponse(retryEnv
 }));
 ok(retriedAcceptance.ok, 'failed acceptance persistence leaves the pending envelope intact for retry');
 const acceptedSaved = decisionBaseStore.load();
-ok(acceptedSaved.ok && acceptedSaved.state.decisionLedger.entries.some(entry => entry.envelope.decisionId === durableEnvelope.decisionId && entry.status === 'accepted'),
-  'runtime persists the accepted proposal before consuming its in-memory decision');
+ok(acceptedSaved.ok && acceptedSaved.state.decisionLedger.entries.some(entry => entry.envelope.decisionId === durableEnvelope.decisionId && entry.status === 'committed'),
+  'runtime persists the accepted proposal and its committed intention before consuming the decision');
 const recoveredReplay = recoveredDecisionRuntime.acceptDecisionResponse(durableEnvelope, Object.assign({}, durableResponseIdentity, {
   proposal: { intention: 'resume the eligible action', action: { id: 'revision-action', targetId: 'self' } }
 }));

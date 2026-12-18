@@ -4750,3 +4750,332 @@ Do not invent molecular formulas, biochemical pathways, toxins, enzymes, materia
 Preserve the distinction between directly created life and evolutionary change while allowing both to shape Marrow's living history. A created organism may possess novel chemistry and still obey its established biological costs. Its descendants may inherit, modify, or lose traits through evolution. Record the origin and subsequent history separately.
 
 Preserve all established species canon, including unknowns deliberately retained for lore. The goal is not to make every organism chemically understood. The goal is to make every chemical claim as precise as its evidence allows.
+
+
+## Reproductive Compatibility, Hybridisation, and Lineage Formation Audit
+
+**Purpose:** Establish how organisms reproduce, how reproductive compatibility is determined, how hybrid lineages may form, and how new species arise in a world where higher powers can create life directly and evolution also occurs. Creation and evolution remain distinct, compatible realities. This audit supplies biological standards; it does not declare any existing Marrow species compatible, fertile, hybridisable, or related unless that is already established.
+
+### 1. Reproduction is not one universal system
+
+Record the reproductive process of each organism from evidence rather than assuming familiar animal patterns. Possible modes include:
+- Sexual reproduction involving gametes.
+- Asexual reproduction by fission, budding, fragmentation, or other mechanisms.
+- Spore formation and dispersal.
+- Seed or propagule production.
+- Alternation between reproductive forms or life stages.
+- Colony growth or modular propagation.
+- Parthenogenesis or other development without fertilisation.
+- Reproduction through specialised biological or magical processes, where explicitly established.
+- No known reproduction, including genuinely sterile individuals or lineages.
+
+These are categories for investigation, not a declaration that every mode exists in Marrow. Similar-looking reproductive structures do not prove the same mechanism. A structure called an egg, spore, seed, or bud must be defined by its actual developmental role.
+
+Distinguish reproduction of an individual from propagation of a colony, regeneration of a damaged body, and replacement of an Ancient's body under its established reforming rules. Regeneration is not automatically reproduction. An Ancient reforming is not ordinary reproduction and must not be used as a model for mortal species.
+
+### 2. Reproductive anatomy and life history
+
+For every known reproductive system, document:
+- Reproductive tissues and structures.
+- Gamete or propagule production.
+- Fertilisation or initiation of development.
+- Embryonic, larval, juvenile, or equivalent stages.
+- Gestation, incubation, brooding, or development time.
+- Parental investment and provisioning.
+- Maturity, reproductive lifespan, and senescence.
+- Seasonal or environmental triggers.
+- Frequency and success of reproduction.
+- Known causes of reproductive failure.
+
+Do not infer fertility from anatomy alone. A mature-looking individual may be infertile, reproductively inactive, or in a non-breeding life stage. Do not infer sex, mating system, or parental role from size, colour, behaviour, or social position without evidence.
+
+Where a species has unknown reproductive biology, retain that uncertainty. Do not fill it with a familiar mammalian, reptilian, avian, fungal, or plant model merely to complete an entry.
+
+### 3. Gametes, fertilisation, and compatibility barriers
+
+Where sexual reproduction occurs, compatibility may depend on multiple biological layers:
+- Recognition between gametes.
+- Gamete size, structure, motility, and viability.
+- Timing and location of release.
+- Chemical or molecular recognition.
+- Chromosome number and organisation, where relevant.
+- Genetic and developmental compatibility.
+- Embryonic viability.
+- Maternal or parental physiological compatibility.
+- Behavioural, ecological, and temporal barriers.
+
+Compatibility at one stage does not guarantee success at later stages. Gametes may fuse but fail to produce a viable embryo. An embryo may develop but fail to reach maturity. A mature hybrid may be sterile or unable to find a compatible mate.
+
+Record the exact stage reached and the observed outcome. Do not reduce all reproductive failure to genetic incompatibility when timing, behaviour, anatomy, environment, or physiology may be responsible.
+
+### 4. Species boundaries and reproductive isolation
+
+Species boundaries can be maintained by one or several barriers:
+- Geographic separation.
+- Habitat or ecological specialisation.
+- Different breeding seasons or timing.
+- Behavioural or signal differences.
+- Mechanical or anatomical incompatibility.
+- Gametic recognition barriers.
+- Genetic or chromosomal incompatibility.
+- Hybrid inviability or sterility.
+- Differences in development or parental physiology.
+
+No single species concept is universally sufficient for every organism. Asexual, microbial, modular, created, and unusually reproducing lineages may not fit a simple interbreeding definition.
+
+Do not infer that two organisms are the same species because they look alike, occupy the same habitat, or can produce one viable offspring. Do not infer separate species solely from visible variation. Use reproductive evidence alongside ancestry, morphology, ecology, genetics, and lineage history.
+
+### 5. Hybridisation: stages and outcomes
+
+Hybridisation is reproduction between individuals from distinct populations or lineages. Whether it occurs, and what it produces, must be established rather than assumed.
+
+Record hybridisation outcomes at each stage:
+1. Courtship or reproductive interaction occurs.
+2. Gametes are transferred or meet.
+3. Fertilisation or developmental initiation succeeds.
+4. Embryonic development proceeds.
+5. Offspring survive to birth, hatching, or emergence.
+6. Offspring survive to reproductive maturity.
+7. Offspring are fertile or sterile.
+8. Offspring can reproduce with either parent lineage or with other hybrids.
+9. A persistent hybrid population becomes established, if it does.
+
+Use precise descriptions:
+- **Attempted mating:** Behaviour occurred, but fertilisation was not established.
+- **Gametic compatibility:** Gametes successfully interacted or fused.
+- **Hybrid embryo:** Development began from a cross between the lineages.
+- **Viable hybrid:** Offspring survived to the defined life stage.
+- **Fertile hybrid:** The hybrid produced viable offspring.
+- **Backcross:** A hybrid reproduced with an individual from one parental lineage.
+- **Hybrid population:** Multiple hybrids reproduce within a persistent population.
+- **Hybrid lineage:** A heritable lineage persists across generations with a distinguishable history.
+
+A single hybrid does not automatically establish a new species. A fertile hybrid does not automatically establish a stable hybrid population. A stable hybrid population does not automatically become reproductively isolated from both parental lineages.
+
+### 6. Hybrid fitness and trade-offs
+
+Hybrid fitness is context-dependent. Assess:
+- Survival at each developmental stage.
+- Growth and age at maturity.
+- Fertility and reproductive success.
+- Disease and parasite susceptibility.
+- Locomotor and sensory performance.
+- Environmental tolerance.
+- Ability to acquire food and habitat.
+- Social acceptance or exclusion where relevant.
+- Performance relative to both parental populations.
+
+Hybrids may show reduced fitness, similar fitness, or increased fitness in particular environments. Do not assume hybrid weakness or superiority as a rule.
+
+Hybrid traits may combine parental features, show intermediate values, express one parental trait more strongly, or produce novel outcomes. Developmental interactions can create traits not obvious from either parent. Record actual inheritance and phenotype rather than assuming a simple blend.
+
+### 7. Genetic and chromosomal considerations
+
+Where genetic systems are known, assess:
+- Ploidy and chromosome number.
+- Chromosome structure and pairing.
+- Gene sequence and regulatory differences.
+- Recombination and inheritance patterns.
+- Gene expression and developmental compatibility.
+- Mitochondrial or other cytoplasmic inheritance, where present.
+- Sex determination and reproductive system differences.
+- Hybrid fertility and segregation patterns.
+
+Chromosome differences can reduce fertility but do not automatically make hybridisation impossible. Similar chromosome counts do not guarantee compatibility. Genetic similarity alone does not prove that two lineages can produce viable offspring.
+
+Do not assume all Marrow life uses DNA, chromosomes, meiosis, or the same inheritance system. Apply these analyses only where the organism's biology supports them. For unfamiliar systems, record the observed reproductive outcomes without forcing them into a familiar genetic model.
+
+### 8. Lineage formation through evolution
+
+New species can arise through evolutionary processes when populations diverge and become distinct lineages. Potential mechanisms include:
+- Geographic isolation and independent evolution.
+- Ecological specialisation and divergent selection.
+- Behavioural or temporal isolation.
+- Genetic incompatibility accumulating over generations.
+- Polyploidy or other genome changes where relevant.
+- Hybridisation followed by stable lineage formation.
+- Symbiotic or other biological transitions, if demonstrated.
+- Changes in reproductive systems or developmental pathways.
+
+Speciation is a population and lineage process, not simply an individual acquiring a new trait. A new species claim requires evidence of persistent divergence and a defensible boundary from related populations. The exact criteria may differ among sexual, asexual, microbial, and modular organisms.
+
+Do not invent a gradual ancestral chain where evidence establishes a direct creation event. Do not deny subsequent evolutionary divergence because the founding organism was created. Record the lineage's origin separately from the processes that later shaped it.
+
+### 9. Direct creation of new organisms and lineages
+
+Higher powers can create life directly. This may establish:
+- A unique individual with no reproducing population.
+- Multiple individuals of a new organism.
+- A new species placed into an existing ecosystem.
+- A new lineage with a designed reproductive system.
+- An organism that resembles an existing species without sharing its ancestry.
+- An organism capable of reproducing and evolving after creation.
+
+A direct creation event is not a hybridisation event or ordinary speciation unless the canon specifically establishes those processes as part of the creation. Do not retrofit an evolutionary ancestor to explain a deliberately created organism.
+
+Creation does not automatically establish:
+- Fertility.
+- Compatibility with existing species.
+- Viable hybrid offspring.
+- Genetic similarity to an organism it resembles.
+- Ecological success.
+- Self-sustaining population status.
+- Immunity to disease or environmental limits.
+
+Those properties must be established by the organism's entry, explicit creator-established facts, or later observation.
+
+### 10. Created organisms entering existing populations
+
+When a created organism is placed in a kingdom or other location, record its introduction as a historical event and preserve its original placement. Its later fate follows the established rules of the world.
+
+It may remain under care, be transferred, sold, given away, escape, disperse, reproduce, or fail to establish. If descendants reproduce in the wild, record:
+- The original created individual or founding group.
+- The date and location of placement, if known.
+- Transfers and escape or release history.
+- First confirmed wild reproduction.
+- First self-sustaining population.
+- Subsequent range expansion.
+- Genetic or phenotypic variation in descendants.
+- Interactions with native organisms.
+- Any divergence that eventually produces a distinct lineage.
+
+Do not describe descendants as direct creations unless a later creation event is documented. Do not treat every population descended from a created founder as biologically static. Evolution may act on that population over generations.
+
+### 11. Deliberate modification and selective breeding
+
+Higher powers or mortal societies may deliberately alter organisms, but such actions must be distinguished from ordinary evolutionary change.
+
+Use separate records for:
+- Direct creation.
+- Deliberate modification of an existing individual.
+- Selective breeding across generations.
+- Hybridisation.
+- Natural selection.
+- Genetic drift and other population-level change.
+- Environmental effects that do not alter inherited traits.
+
+Selective breeding changes population traits through differential reproduction, but does not prove that the breeder understands the underlying biology. Deliberate modification may alter one individual without establishing a heritable lineage.
+
+Do not infer a creator's intention from an organism's anatomy. Record intention only where established by reliable canon or testimony. The actual biological outcome may differ from the intended result.
+
+### 12. Asexual reproduction, cloning, and genetic continuity
+
+Asexual reproduction can generate descendants without the usual fusion of gametes, but offspring need not be perfectly identical in every respect.
+
+Record the actual mechanism and sources of variation:
+- Mutation.
+- Developmental variation.
+- Environmental effects.
+- Genetic exchange or recombination where established.
+- Epigenetic or other inherited states.
+- Somatic variation within modular or colonial organisms.
+
+Do not call a naturally produced asexual offspring a clone unless the relevant genetic identity is established. Do not assume that fragmentation or budding creates a new individual in every organism; the biological unit may be a colony or connected modular body.
+
+A created duplicate is not automatically a biological clone. The method and resulting hereditary relationship must be established.
+
+### 13. Reproductive barriers, rare crosses, and exceptional cases
+
+Rare successful crosses do not erase species boundaries. A relationship may be possible only under unusual conditions, through specialised assistance, or in a narrow subset of individuals.
+
+Record whether success depends on:
+- Unusual timing or environmental conditions.
+- Artificial or magical intervention.
+- A specific individual or genotype.
+- Specialised care during development.
+- A rare compatible population.
+- A temporary physiological state.
+- A creator's direct action.
+
+Do not generalise an exceptional event to the entire species. Do not assume that a higher power can make any two organisms biologically compatible unless that capability and event are established. Even where creation or intervention is possible, document what actually occurred rather than treating possibility as fact.
+
+### 14. Hybrid zones and gene flow
+
+Where related populations meet and interbreed, record the geographic and temporal extent of the contact zone. Assess:
+- Frequency of hybridisation.
+- Direction and amount of gene flow.
+- Fitness of hybrids in different habitats.
+- Selection against or in favour of particular traits.
+- Backcrossing into parental populations.
+- Persistence of distinct parental lineages.
+- Environmental changes affecting the zone.
+
+A hybrid zone may remain stable, expand, contract, or disappear. Gene flow can blur lineage boundaries without eliminating all distinctiveness. Do not assume that any gene flow means two populations are one species.
+
+For a created lineage, a hybrid zone with an existing species requires direct evidence of reproductive compatibility. Appearance or shared habitat is not sufficient.
+
+### 15. Reproductive ecology and demographic consequences
+
+Compatibility does not guarantee that two lineages will meet or reproduce in nature. Ecological conditions affect opportunity:
+- Range overlap.
+- Breeding season.
+- Population density.
+- Courtship and mate choice.
+- Nesting or spawning site availability.
+- Relative abundance.
+- Behavioural recognition.
+- Predation and disturbance.
+- Access to reproductive resources.
+
+A cross may be biologically possible but never occur in the wild. Conversely, repeated contact may occur without successful reproduction. Record observed contact separately from mating and offspring outcomes.
+
+Do not add a hybrid to a food web or species catalogue until its existence and relevant life history are established. If an approved creation project deliberately introduces a new hybrid organism, give it a full species entry and atlas coverage, and record its origin accurately.
+
+### 16. Species concepts for unusual and created life
+
+Some Marrow organisms may not fit a standard biological species concept. Use the concept best suited to the organism and state its limitations.
+
+Possible approaches include:
+- Reproductive compatibility for interbreeding populations.
+- Evolutionary lineage continuity through time.
+- Ecological role and niche distinction.
+- Morphological and developmental discontinuity.
+- Genetic or molecular clustering where hereditary systems permit.
+- Asexual lineage boundaries based on descent and stable variation.
+- Created identity where a higher power directly establishes a distinct organism or lineage.
+
+No single criterion should be applied mechanically to all life. A created species may be a valid distinct lineage from its origin even before reproductive isolation is testable. Asexual microbes may be distinct evolutionary lineages without mating barriers. A morphologically distinctive individual may still belong to a broader variable species.
+
+### 17. Evidence and documentation protocol
+
+For every claimed reproductive relationship or lineage transition, record:
+1. Parent or founding organism identities.
+2. Origin status of each lineage.
+3. Location, date, and environmental conditions.
+4. Observed reproductive behaviour.
+5. Evidence of gamete transfer or developmental initiation.
+6. Fertilisation and developmental success.
+7. Offspring survival and maturity.
+8. Fertility and subsequent generations.
+9. Genetic, anatomical, or other inheritance evidence.
+10. Ecological context and population frequency.
+11. Alternative explanations and limits.
+12. Evidence state and provenance.
+
+Use evidence states consistently: confirmed, strongly supported, derived, working hypothesis, unrecorded, or unknown. Preserve failed crosses and unsuccessful development as evidence. Do not record a hybrid species merely because a cross was attempted.
+
+### 18. Species catalogue and atlas integration
+
+When a new lineage is established, its documentation should include:
+- Origin and founding history.
+- Parent lineages, if applicable.
+- Reproductive system and compatibility evidence.
+- Developmental stages and life history.
+- Inherited traits and variation.
+- Hybrid fertility and backcrossing, if relevant.
+- Ecological niche and interactions.
+- Population distribution and establishment status.
+- Distinction from similar species.
+- Known unknowns and evidence provenance.
+
+Any newly authorised supporting organism must receive the same full catalogue treatment as existing organisms, a corresponding atlas entry, and inclusion in the species coverage register. Do not create an abbreviated entry merely because the organism is small, microscopic, or ecologically supporting another species.
+
+### 19. Atlas-wide safeguards
+
+Do not assume universal reproductive compatibility, infer hybridisation from resemblance, or call a single hybrid a new species. Do not equate regeneration with reproduction, creation with selective breeding, or direct creation with ordinary speciation. Do not assume created organisms are sterile, fertile, immutable, or evolutionarily exempt.
+
+Record the original origin event accurately. Then record reproduction, inheritance, population establishment, and evolutionary change as they occur. A lineage may begin through direct creation and later have a long natural evolutionary history. A lineage may also arise through ordinary evolution without any known creation event. Both histories belong in Marrow's canon.
+
+Preserve all established reproductive facts and unknowns. Do not invent compatibility or ancestry to make a catalogue feel complete.
+
+**Governing principle:** A lineage's origin, its ability to reproduce, its compatibility with other life, and its later evolutionary history are four separate questions. Answer each from its own evidence.

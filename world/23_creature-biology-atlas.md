@@ -1160,3 +1160,43 @@ Generic references to Earth animals in older canon must be resolved carefully. T
 - **What it is:** Comparative biological charts for the eleven dragon kinds and the established animals, plants, fungi, and altered life forms.
 - **Source entries:** [[09 > Creatures, Flora, and Fauna]]
 - **Connected entries:** [[09 > Creatures, Flora, and Fauna]], [[22 > Comparative Peoples Chart]], [[24 > Disease and Pathology Atlas]]
+
+## Population and Food-Web Sustainability Audit
+
+This section tests recorded populations and harvests without revising canon figures. Where prey abundance, forage production, reproduction, or mortality are missing, the correct result is **not yet calculable**, not an invented estimate.
+
+### Rimewhales — harvest pressure
+- **Recorded population:** About 3,000 in the Rimewater.
+- **Recorded annual catch:** About 60 taken by Pale clans.
+- **Simple ratio:** 60 / 3,000 = 0.02, or **2% of the recorded standing population per year**.
+- This ratio does not account for births, calf survival, natural mortality, age structure, sex ratio, migration, or census coverage.
+- At minimum, the population must recruit 60 survivors annually to replace the catch, before accounting for natural deaths or growth. Calves born are not equivalent to animals surviving to replace harvested adults.
+- The recorded population, annual catch, and lifespan exceeding 200 years remain unchanged. The provisional three-to-five-year calf interval is unverified and cannot establish sustainable yield.
+- **Conclusion:** Sustainability is unknown. No increase in hunting or engine-oil demand is justified by current evidence.
+
+### Pale Elk — forage carrying capacity
+- **Recorded population:** About 200,000 across the Pale, in clan-owned herds.
+- **Recorded diet:** Pale Lichen, which grows only a few fingers in a century.
+- Growth rate alone does not establish total food production. Available lichen area, standing biomass, edible fraction, seasonal accessibility, and recovery after grazing are unknown.
+- A defensible calculation requires daily dry-matter intake per elk multiplied by population and days per year, compared with accessible annual production of edible lichen and any confirmed supplementary forage.
+- The source does not establish whether Pale Lichen is exclusive food or the named principal forage. Do not invent abundant grass, moss, stored fodder, or magical nutrition to close the gap.
+- The population, lichen diet, domesticated clan herds, and whiteout starvation remain unchanged. Atlas mass, annual calf, and lifespan figures remain estimates.
+- **Conclusion:** Carrying capacity is not calculable yet. The slow-growing lichen is a major ecological constraint, not proof that the recorded population is impossible.
+
+### Ashdrakes — annual prey demand
+- **Recorded population:** About 40.
+- **Recorded adult intake:** Roughly one goat every day or two.
+- If all 40 were adults, the arithmetic range is about **7,300–14,600 goat-sized prey animals per year**. This is a bound based on the recorded feeding rate, not a claim every meal is a Greyhorn.
+- The recorded diet also includes Ashhounds, Vent Lizards, seals, and carrion. Age structure, feeding frequency, and prey composition are unknown.
+- Greyhorn wild population, Hollowborn herd totals, births, natural mortality, and the share of Ashdrake prey taken from livestock versus wild herds are unrecorded.
+- Other prey categories are established, but their local abundance and share of Ashdrake energy are not quantified.
+- **Conclusion:** Total demand can be bounded, but ecological impact and prey sustainability are not calculable yet. Greyhorn population and seasonal prey composition are priority survey gaps.
+
+### Cross-species evidence priorities
+1. **Greyhorns:** wild population by region, managed herd totals, births, juvenile survival, adult mortality, seasonal diet, and annual livestock offtake.
+2. **Pale Lichen:** occupied area, edible biomass per area, annual growth, grazing recovery, and seasonal accessibility beneath snow.
+3. **Rimewhales:** age structure, calf production and survival, natural mortality, census coverage, and annual catch by age and sex.
+4. **Ashdrakes:** adult/juvenile ratio, feeding frequency, seasonal prey composition, and overlap between hunting ranges and prey populations.
+5. **Supporting prey:** abundance and production of Ashhounds, Vent Lizards, Greyfin Seals, and other recorded prey in Ashdrake hunting regions.
+
+**Audit rule:** Never convert a population ratio into a sustainability claim without recruitment and mortality data. Never solve a food-web gap by silently increasing prey abundance, inventing an unrecorded food source, or changing an established population figure.

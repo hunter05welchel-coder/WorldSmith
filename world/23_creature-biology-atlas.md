@@ -4356,3 +4356,397 @@ Do not assume that a created organism is biologically static, or that every evol
 Preserve the established capabilities of higher powers, the physical costs of magic, the exceptional status of Ichor, and all existing species canon. The Quiet remains the one-way afterlife for mortal souls; no cellular, microbial, or molecular process changes that rule.
 
 **Governing principle:** In Marrow, life can be made, inherited, altered, diversified, and lost. The record must respect which of those processes actually occurred, while allowing the others to remain real possibilities.
+
+
+## Biochemistry, Organic Chemistry, and Biological Materials Audit
+
+**Purpose:** Establish how Marrow's organisms build and maintain living structures, transform matter and energy, produce specialised substances, and interact chemically with their environments. This framework recognises that higher powers can create life directly and that created lineages can subsequently reproduce and evolve. It does not assume every organism uses identical chemistry, nor does it invent chemical properties for existing species.
+
+### 1. Chemical foundations and biological diversity
+
+Chemistry describes the substances and reactions that make up organisms and their environments. Biology uses those reactions in organised systems, but no single familiar Earth organism should be treated as the universal template for Marrow.
+
+For each organism, distinguish:
+- Confirmed elemental composition.
+- Identified compounds and molecular structures.
+- Measured chemical properties.
+- Observed reactions and products.
+- Inferred biochemical pathways.
+- Comparative working models.
+- Unidentified substances and unresolved mechanisms.
+
+Carbon-based organic chemistry is a useful comparative foundation where supported. Do not assume that every living system must use familiar carbon chemistry, water as its sole solvent, DNA, proteins built from the familiar amino-acid set, or Earth's standard biochemical pathways. Equally, do not invent alternative chemistry merely because a species is unusual. Establish the actual chemistry or mark it unknown.
+
+A created organism may be designed with a particular chemical architecture by its creator. That origin does not establish the detailed chemistry unless it is recorded or measured. Once living, the organism's reactions, material requirements, maintenance, reproduction, and environmental interactions must be documented on their own evidence.
+
+### 2. Elements, compounds, and biological building blocks
+
+Where measurements permit, record the elements and compounds that form an organism's tissues and secretions. Relevant classes may include:
+- Water or another established biological solvent.
+- Sugars and other carbohydrates.
+- Lipids, waxes, and membrane components.
+- Proteins and other polymers.
+- Nucleic acids or other hereditary materials.
+- Pigments and light-reactive compounds.
+- Mineral salts and structural deposits.
+- Small signalling molecules.
+- Organic acids, bases, and buffers.
+- Gases and dissolved compounds.
+- Specialised defensive, adhesive, insulating, or structural substances.
+
+These are categories for investigation, not a claim that every Marrow organism contains every class. Record the compound, concentration or range, tissue location, method of identification, and biological role where known.
+
+Do not identify a substance by colour, smell, taste, texture, or folk name alone. A traditional name may refer to a mixture, an effect, or several chemically distinct substances. Preserve the in-world name while separately recording laboratory identification.
+
+### 3. Chemical bonds, molecular structure, and function
+
+Biological properties depend on molecular structure and interactions. When a compound is identified, record the structural evidence and distinguish it from a proposed function.
+
+Relevant properties include:
+- Molecular size and shape.
+- Charge distribution and polarity.
+- Bond types and stability.
+- Solubility in relevant solvents.
+- Acidity or basicity.
+- Reactivity and degradation.
+- Binding specificity.
+- Thermal and pressure stability.
+- Mechanical properties when assembled into larger materials.
+
+A molecule's presence does not prove its biological purpose. A compound may be a metabolic intermediate, waste product, environmental contaminant, storage material, signal, or defensive substance. Function requires evidence from its location, production, reaction, and effect.
+
+Do not infer that two substances are chemically identical because they have similar visible effects. Similar effects may arise through different mechanisms.
+
+### 4. Metabolic reaction networks
+
+Metabolism is the organised network of reactions by which an organism obtains, transforms, stores, and uses matter and energy. Record pathways as connected processes rather than isolated claims that an organism "uses" a substance.
+
+For each pathway, document:
+1. Starting materials and their source.
+2. Reaction sequence or known intermediate steps.
+3. Enzymes, catalysts, tissues, or structures involved where established.
+4. Energy input and output.
+5. Final products and waste.
+6. Rate limits and environmental dependencies.
+7. Regulation and conditions that increase or suppress activity.
+8. Evidence and unresolved steps.
+
+Distinguish catabolism, which breaks down materials and may release usable energy, from anabolism, which builds larger molecules and structures and requires inputs. An organism cannot build biomass without matter, and sustained work requires an energy source.
+
+Do not infer a complete pathway from one detected intermediate or final product. Multiple pathways can produce the same compound. Where only part of a reaction chain is known, document the known steps and leave the rest unresolved.
+
+### 5. Energy capture, conversion, and conservation
+
+Every ordinary biological process must respect energy conservation. Organisms may capture, transfer, store, and convert energy, but they do not create energy from nothing.
+
+Record the source and fate of energy:
+- Chemical energy from food or environmental compounds.
+- Light energy where a photosynthetic or other photochemical process is established.
+- Heat absorbed from the environment.
+- Mechanical work or stored elastic energy.
+- Electrochemical gradients.
+- Other demonstrated physical sources.
+- Magical energy where the organism's canon explicitly establishes it.
+
+Energy conversion is never perfectly efficient. Some energy is dissipated as heat or becomes unavailable for the process under consideration. Record efficiency only when measured or supported by a defensible model.
+
+Distinguish energy stored in a chemical bond from energy available to an organism. Breaking a bond does not automatically release useful energy; the complete reaction and its products determine the energy balance.
+
+### 6. Magic and biological energy accounting
+
+Magic is real in Marrow, but it follows the world's established physical and energetic rules. A biological mechanism involving magic must identify its source, transfer, storage, expenditure, and consequences.
+
+For each established magical biological process, record:
+- The source of usable power.
+- Whether the energy is drawn from the organism, food, heat, life, flesh, the surrounding world, stored energy, or Ichor where specifically established.
+- The mechanism by which power reaches the structure or process.
+- The capacity, rate, and duration limits.
+- Heat, tissue damage, fatigue, depletion, or other costs.
+- Recovery or replenishment requirements.
+- Whether the process can be interrupted or exhausted.
+- Whether the ability is innate, acquired, gifted, or externally supplied.
+
+Do not use "magic" as a substitute for a missing explanation when ordinary chemistry or mechanics may account for the observation. Conversely, do not erase an established magical ability by forcing it into an ordinary chemical pathway.
+
+A magical ability can alter what an organism is capable of doing, but it does not automatically remove structural stress, heat production, material requirements, or the need for a power source. The precise interaction must follow the species' canon.
+
+### 7. Ichor is not ordinary biochemistry
+
+Ichor remains a distinct category. It is leftover power from beings' making, exists outside ordinary physics, flows along Seams, and can soak relics and Seams' leavings. It must not be casually reclassified as a nutrient, element, molecule, solvent, metabolic fuel, mineral, or microbial substrate.
+
+Document separately:
+- Directly observed Ichor exposure.
+- Source and location of exposure.
+- Duration and route.
+- Any measurable or observable biological response.
+- Whether the effect is temporary, persistent, or transmitted across generations.
+- Other environmental factors that could explain the response.
+
+Existing canon remains unchanged: prolonged exposure causes Seamrot, and Hollowborn changes occur over generations in relation to Ichor exposure. Those facts do not establish a conventional biochemical pathway, genetic mechanism, detoxification process, immunity, or microbial symbiosis.
+
+Do not claim that ordinary chemical analysis fully captures Ichor's nature. A measured residue or biological response may be documented without pretending that the underlying power has become ordinary matter.
+
+### 8. Water, solvents, and chemical environments
+
+The chemical environment affects reaction rates, molecular stability, transport, and life. Record the actual environmental medium and its properties for each organism.
+
+Where relevant, measure:
+- Solvent composition and availability.
+- Acidity or alkalinity.
+- Dissolved salts and ionic strength.
+- Oxygen and other dissolved gases.
+- Temperature and pressure.
+- Water activity or equivalent solvent availability.
+- Oxidising and reducing conditions.
+- Toxic compounds and contaminants.
+- Chemical gradients across habitats.
+
+Do not assume that a species' habitat has uniform chemistry. Sediment, surface water, deep water, pore water, internal tissues, and seasonal pools may differ substantially.
+
+A compound's solubility and reactivity depend on the medium and conditions. Do not transfer a laboratory result from one environment to another without accounting for those differences.
+
+### 9. Acidity, alkalinity, salts, and ion regulation
+
+Acid-base balance and ion concentrations affect proteins, membranes, nerve signalling, muscle function, mineral formation, and many other processes.
+
+For organisms with relevant measurements, record:
+- Internal pH or equivalent acid-base state.
+- External environmental range.
+- Buffering systems.
+- Ion transport and storage.
+- Salt and water balance.
+- Excretion or sequestration of excess ions.
+- Tissue-specific chemical conditions.
+- Effects of environmental fluctuation.
+
+Tolerance is not preference. Survival at a given pH or salinity does not prove normal growth or reproduction there. Record the duration and physiological cost of exposure.
+
+Do not infer salt tolerance from coastal habitat alone, or acid tolerance from a species' presence in acidic water. Measure the environment and the organism's response.
+
+### 10. Oxidation, reduction, and chemical stress
+
+Oxidation-reduction reactions are central to energy conversion, mineral chemistry, detoxification, and cellular damage. Record the specific reaction and biological context where possible.
+
+Potential effects include:
+- Reactive chemical species and oxidative damage.
+- Protective enzymes and antioxidant compounds.
+- Metal ion transformations.
+- Anaerobic and aerobic metabolic differences.
+- Chemical corrosion or breakdown of biological materials.
+- Environmental redox gradients.
+
+Do not label every tissue injury as oxidative damage. The mechanism must be supported. A compound that acts as an antioxidant in one chemical context may have different effects in another.
+
+### 11. Biological materials and composite structures
+
+Living organisms build materials with properties that depend on composition, microstructure, geometry, and growth.
+
+Potential material classes include:
+- Mineralised support tissues.
+- Fibrous proteins and connective matrices.
+- Chitin-like or other polysaccharide structures.
+- Keratin-like protective materials.
+- Lipid-rich barriers and waxes.
+- Adhesives, gels, mucus, and hydrated matrices.
+- Pigmented coverings.
+- Composite layers combining organic and inorganic phases.
+- Secreted fibres, shells, plates, and protective deposits.
+
+Use familiar material names only when chemistry and structure support them. Otherwise use descriptive terms such as mineralised plate, fibrous support tissue, or layered external covering.
+
+For each material, distinguish:
+- Composition.
+- Microstructure and layering.
+- Density.
+- Hardness.
+- Stiffness.
+- Elasticity.
+- Toughness and fracture behaviour.
+- Wear and abrasion resistance.
+- Thermal conductivity and insulation.
+- Water permeability.
+- Regeneration or repair.
+- Production cost and growth rate.
+
+A material can be hard but brittle, flexible but weak, light but vulnerable to abrasion, or strong in one direction and weak in another. Avoid treating "armour" or "natural weapon" as a complete mechanical description.
+
+### 12. Biomineralisation and mineral use
+
+Some organisms may precipitate minerals, incorporate dissolved ions into structures, or use mineral deposits for support, protection, storage, or other functions. These processes require evidence of biological control or association.
+
+Record:
+- Mineral identity and composition.
+- Source of constituent ions.
+- Site and timing of deposition.
+- Organic templates or matrices, if present.
+- Crystal orientation and structure.
+- Growth and repair processes.
+- Mechanical role and failure modes.
+- Effects of environmental chemistry.
+
+Distinguish biologically controlled mineralisation from passive mineral accumulation or environmental encrustation. A shell coated in minerals is not necessarily made by the organism from those minerals.
+
+Do not assign familiar mineral compositions to plates, teeth, shells, scales, or spines from appearance alone. Preserve existing species descriptions while leaving unsupported chemistry open.
+
+### 13. Pigments, colour, and optical materials
+
+Colour can arise from pigments, structural interference, scattering, fluorescence, bioluminescence, or combinations of these mechanisms.
+
+For a documented colour feature, distinguish:
+- Chemical pigment and its absorption properties.
+- Structural colour from micro- or nanoscale organisation.
+- Fluorescence under specific illumination.
+- Bioluminescence from an energy-releasing chemical process.
+- Temporary colour changes from circulation, hydration, temperature, or behaviour.
+- External staining or environmental deposits.
+
+Do not infer glow from bright colour. Fluorescence requires excitation by suitable incoming radiation; bioluminescence produces light through an internal process. Neither should be assumed without observation.
+
+Record the illumination conditions, viewing angle, developmental stage, and environmental state when colour changes. A catalogue image or observer description may establish appearance, not the underlying optical chemistry.
+
+### 14. Secretions, adhesives, defensive compounds, and toxins
+
+Specialised substances require precise documentation. Categories such as venom, poison, toxin, irritant, adhesive, lubricant, pheromone, and antimicrobial compound describe different mechanisms and exposure routes.
+
+For any proposed substance, record:
+- Production tissue or source.
+- Chemical identity or degree of identification.
+- Storage and delivery structure.
+- Route of exposure.
+- Target organism or material.
+- Dose-response relationship.
+- Onset and duration of effect.
+- Physiological mechanism, if known.
+- Environmental stability and degradation.
+- Cost to the producing organism.
+
+Distinguish venom delivered through a wound or specialised apparatus from poison that harms through ingestion, contact, or another exposure route. A defensive secretion is not automatically toxic. A strong smell is not evidence of a pheromone. An adhesive is not necessarily biological glue with the same chemistry as an Earth analogue.
+
+Do not invent toxin effects, potency, antidotes, or resistance for any existing Marrow species. If a substance has not been identified, preserve the observed effect and label the chemical mechanism unknown.
+
+### 15. Hormones, signals, and chemical communication
+
+Chemical signals may coordinate development, physiology, reproduction, defence, social behaviour, or interactions between species. Distinguish internal regulation from communication between organisms.
+
+For each signal, establish:
+- Producing tissue or organism.
+- Chemical identity or signal class.
+- Release route and environmental persistence.
+- Receptor or responding structure.
+- Dose and response.
+- Specificity and effects on other species.
+- Whether the signal is learned, innate, or context-dependent where behaviour is involved.
+
+A chemical emitted by an organism is not automatically a pheromone. Demonstrate that it produces a repeatable response in another member of the relevant species. A signal that affects another species is an interspecific chemical cue or manipulation only where its effect is established.
+
+Do not infer chemical communication from coordinated behaviour alone. Visual, acoustic, tactile, electrical, and other signals may explain the same pattern.
+
+### 16. Digestion, nutrition, and chemical availability
+
+Nutritional value depends on digestibility, absorption, essential nutrients, toxins, and the organism's metabolic requirements. A food source's gross energy content is not the same as usable energy.
+
+For each food relationship, distinguish:
+- Chemical composition of the food.
+- Mechanical accessibility.
+- Digestibility and absorption.
+- Essential nutrients and limiting compounds.
+- Defensive chemicals or antinutritional factors.
+- Processing, fermentation, or symbiotic contribution.
+- Waste and excretion.
+- Differences among life stages.
+
+Do not assume that two organisms eating the same item receive the same nutritional benefit. Their digestive systems may process it differently. Do not infer that an organism can live on a food merely because it consumes it occasionally.
+
+### 17. Decomposition, detritus, and chemical recycling
+
+Decomposition is a set of chemical and biological processes, not a single organism's action. Record the contributions of microorganisms, fungi, invertebrates, scavengers, environmental chemistry, and physical breakdown separately where possible.
+
+Relevant processes include:
+- Fragmentation and surface-area increase.
+- Enzymatic breakdown of organic polymers.
+- Fermentation and anaerobic decomposition.
+- Oxidative breakdown.
+- Mineralisation and nutrient release.
+- Leaching and transport by water.
+- Chemical preservation or inhibition.
+- Accumulation of resistant residues.
+
+Do not assume all dead material decomposes at the same rate. Temperature, moisture, oxygen, acidity, pressure, material composition, and consumer communities affect decomposition. Mummification, mineralisation, burial, and chemical preservation may interrupt or redirect the process.
+
+Existing Gravecap, corpse-thread, and Mycel relationships remain unresolved where they have not been established. Do not invent a decomposition mechanism or microbial partnership to fill those gaps.
+
+### 18. Chemical ecology and environmental interactions
+
+Organisms may change their environments through secretions, waste, mineral deposition, nutrient cycling, chemical defence, and breakdown of substrates. Record the chemical change, the source organism, the pathway, and the effect on other organisms.
+
+Potential interactions include:
+- Chemical inhibition or facilitation between organisms.
+- Detoxification or transformation of environmental compounds.
+- Biofilm or surface modification.
+- Alteration of soil, sediment, or water chemistry.
+- Chemical signalling across species.
+- Accumulation or biomagnification of persistent compounds, where measured.
+
+Do not infer allelopathy, environmental detoxification, or chemical warfare from spatial patterns alone. Establish the compound and demonstrate its ecological effect. Distinguish an organism's own secretion from a compound produced by microbes living with it.
+
+### 19. Chemical evolution and created biochemical systems
+
+Biochemical pathways and biological materials can evolve through heritable variation and selection. Enzymes may change specificity, pathways may be gained or lost, and structural materials may be modified across generations. Such changes require evidence of inherited variation and population-level history.
+
+Direct creation can also establish a biochemical system without requiring that the system arose through a known evolutionary sequence. A higher power may create a new organism, a novel pathway, or an unfamiliar biological material. Record that origin where established.
+
+After creation, the system may:
+- Remain stable across generations.
+- Accumulate heritable variation.
+- Adapt to environmental conditions.
+- Be modified by selection or drift.
+- Diversify among populations.
+- Be lost through lineage extinction.
+- Be deliberately altered by a higher power, if an event is established.
+
+Do not assume a created biochemical pathway is immutable. Do not assume that every unusual molecule is evidence of divine intervention. Chemistry, inheritance, creation history, and evolutionary change are separate lines of evidence that may intersect.
+
+### 20. Chemical measurement and evidence quality
+
+Chemical claims must be tied to traceable samples and methods. Record:
+1. Organism and sample identity.
+2. Tissue, secretion, environmental medium, or material sampled.
+3. Collection time, location, and life stage.
+4. Preservation and contamination controls.
+5. Analytical method and detection limits.
+6. Calibration and reference standards.
+7. Replicate number and variation.
+8. Identified compounds versus tentative matches.
+9. Concentration units and uncertainty.
+10. Whether the result establishes composition, source, function, or causation.
+11. Independent replication and contradictory results.
+
+A chemical fingerprint may identify a mixture without revealing every component. Detection of a molecule does not prove that the organism synthesised it. A compound found in an organism may have come from food, water, soil, symbiotic microbes, or contamination.
+
+Preserve original observations and analytical uncertainty. Do not upgrade a tentative identification into confirmed canon through repeated citation.
+
+### 21. Species-entry integration
+
+Where relevant, species entries should link to:
+- Confirmed body material composition.
+- Major biochemical pathways.
+- Energy sources and metabolic limits.
+- Specialised secretions and compounds.
+- Pigmentation and optical mechanisms.
+- Chemical defences and documented toxicology.
+- Nutritional requirements and digestive chemistry.
+- Microbial and symbiotic contributions.
+- Environmental chemical tolerances.
+- Magical energy sources and costs.
+- Ichor exposure records, kept separate from ordinary chemistry.
+- Evidence state, sample provenance, and unresolved questions.
+
+Not every species needs a fully resolved molecular profile. A missing measurement should remain missing rather than be replaced by generic Earth-animal chemistry.
+
+### 22. Atlas-wide safeguards
+
+Do not invent molecular formulas, biochemical pathways, toxins, enzymes, material compositions, or chemical effects to make an organism seem complete. Do not infer function from a compound's presence, composition from appearance, or energy gain from a single broken chemical bond. Do not treat magic as free energy or Ichor as ordinary matter.
+
+Preserve the distinction between directly created life and evolutionary change while allowing both to shape Marrow's living history. A created organism may possess novel chemistry and still obey its established biological costs. Its descendants may inherit, modify, or lose traits through evolution. Record the origin and subsequent history separately.
+
+Preserve all established species canon, including unknowns deliberately retained for lore. The goal is not to make every organism chemically understood. The goal is to make every chemical claim as precise as its evidence allows.

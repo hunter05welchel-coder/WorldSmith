@@ -35,9 +35,10 @@
   }
   function createLedger(input) {
     const source = input == null ? {} : object(input, 'decision ledger');
+    if (source.entries != null && !Array.isArray(source.entries)) throw new Error('decision ledger entries must be an array');
     const ledger = {
       schemaVersion: SCHEMA_VERSION,
-      entries: Array.isArray(source.entries) ? clone(source.entries) : []
+      entries: source.entries == null ? [] : clone(source.entries)
     };
     validateLedger(ledger);
     return ledger;

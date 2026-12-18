@@ -43,6 +43,7 @@
     if (state.status === 'ready' && command.action === 'start') {
       state.status = 'running'; state.startedAtMs = at;
     } else if (state.status === 'running' && command.action === 'pause') {
+      if (at < state.startedAtMs + state.accumulatedPauseMs) throw new Error('pause time precedes active execution');
       if (state.interruptionPolicy !== 'pause') throw new Error('contract does not permit pausing this Deed');
       state.status = 'paused'; state.pausedAtMs = at;
     } else if (state.status === 'paused' && command.action === 'resume') {
@@ -50,6 +51,7 @@
       state.accumulatedPauseMs += at - state.pausedAtMs;
       state.pausedAtMs = null; state.status = 'running';
     } else if (state.status === 'running' && command.action === 'complete') {
+      if (at < state.startedAtMs + state.accumulatedPauseMs) throw new Error('completion time precedes active execution');
       const elapsed = at - state.startedAtMs - state.accumulatedPauseMs;
       if (elapsed < state.minimumDurationMs) throw new Error('Deed minimum duration has not elapsed');
       if (elapsed > state.maximumDurationMs) throw new Error('Deed maximum duration has been exceeded');

@@ -5079,3 +5079,424 @@ Record the original origin event accurately. Then record reproduction, inheritan
 Preserve all established reproductive facts and unknowns. Do not invent compatibility or ancestry to make a catalogue feel complete.
 
 **Governing principle:** A lineage's origin, its ability to reproduce, its compatibility with other life, and its later evolutionary history are four separate questions. Answer each from its own evidence.
+
+
+## Embryology, Birth, Hatching, and Early-Life Survival Audit
+
+**Purpose:** Document development from the earliest stage of a new organism through emergence and the transition to independent or mature life. This audit focuses on developmental mechanisms and early-life survival, not on assuming that all organisms share animal embryology.
+
+### 1. Define the starting point correctly
+
+The beginning of development depends on the organism's reproductive system. It may be fertilisation, activation of an unfertilised egg, spore germination, seed germination, budding, fission, fragmentation, or another documented process. Record the actual initiating event.
+
+Do not use embryo, fetus, larva, seedling, sporeling, hatchling, or juvenile interchangeably. Each term describes a particular developmental state and should be used only where appropriate. A newly divided microbial cell, a germinating fungal spore, and an animal embryo are not equivalent stages simply because each begins a new period of growth.
+
+### 2. Developmental sequence and stage definitions
+
+For each organism, document the observable stages in order:
+- Reproductive cell, propagule, or founding body.
+- Activation, fertilisation, or initiation of development.
+- Early cell divisions or equivalent growth.
+- Tissue, organ, or structural differentiation.
+- Formation of specialised systems.
+- Late embryonic or pre-emergence development.
+- Birth, hatching, germination, release, or separation.
+- Neonatal, seedling, larval, or other early free-living stage.
+- Juvenile growth and transition to maturity.
+
+Not every organism will use all stages. Some have direct development, some undergo metamorphosis, some alternate between forms, and others grow by repeated division or modular expansion. Preserve the organism's actual sequence rather than forcing it into a standard template.
+
+### 3. Developmental architecture
+
+Where relevant, record:
+- Cleavage or early division patterns.
+- Germ layers or equivalent tissue origins.
+- Body-axis establishment and symmetry.
+- Segmentation and repeated structures.
+- Organ formation and functional maturation.
+- Skeletal, shell, cuticle, or other support-system formation.
+- Nervous, sensory, circulatory, respiratory, and digestive development.
+- Growth zones, meristems, or modular construction.
+- Developmental timing and variation among individuals.
+
+Comparative developmental similarities can suggest shared mechanisms, but they do not independently prove common ancestry. In Marrow, similar structures may arise through shared descent, convergent adaptation, or direct creation. Record the evidence that distinguishes these explanations where possible.
+
+### 4. Maternal, parental, and environmental provisioning
+
+Development may depend on stored resources or ongoing provisioning. Record the source and route of nourishment:
+- Yolk or other stored reserves.
+- Placental or equivalent exchange structures.
+- Brooding, feeding, or regurgitation by parents.
+- Nest or burrow resources.
+- Seed reserves and surrounding soil conditions.
+- Fungal or microbial partnerships.
+- External nutrient uptake.
+- Specialised magical support, only where established.
+
+Do not assume that an egg is self-sufficient, that a parent feeds offspring, or that a developing organism receives nutrients through a familiar organ. Identify the actual exchange mechanism and its limits.
+
+### 5. Developmental environment
+
+Record the conditions required at each stage, including temperature, moisture, oxygen or other respiratory requirements, pressure, salinity, pH, light, substrate, nutrient availability, and exposure to toxins or Ichor. Conditions may differ sharply between the protected developmental stage and the later free-living organism.
+
+A species adapted to cold adulthood may still require a warmer incubation environment. A deep-water adult may have a surface-dispersed larva, or may not. Adult habitat alone cannot establish juvenile habitat.
+
+Where developmental conditions are unknown, preserve the unknown. Do not manufacture an incubation temperature or habitat from adult tolerance estimates.
+
+### 6. Birth, hatching, emergence, and release
+
+Document the physical process by which a developing organism becomes exposed to its surroundings:
+- Live birth or release from a parent.
+- Hatching from an egg or protective capsule.
+- Emergence from a nest, burrow, or brood chamber.
+- Germination or emergence from a seed or spore.
+- Separation from a parent or colony.
+- Fragment release or dispersal.
+- Other documented mechanisms.
+
+Record the structure or behaviour used, energetic cost, vulnerability during emergence, and any assistance required. Do not infer live birth from a soft-bodied juvenile or egg-laying from the presence of an external shell-like structure.
+
+### 7. Metamorphosis and developmental transitions
+
+Where an organism changes form, distinguish gradual growth from metamorphosis and from environmentally induced variation. Record:
+- Which structures are retained, transformed, or lost.
+- Changes in diet and habitat.
+- Changes in locomotion and sensory systems.
+- Changes in respiratory or circulatory function.
+- Hormonal, chemical, or other regulatory mechanisms where known.
+- Timing, duration, and environmental triggers.
+- Mortality and failure rates during transition.
+
+Metamorphosis may involve profound reorganisation, but it is not a second birth or a new species. A juvenile and adult with radically different appearances may remain life stages of one organism.
+
+### 8. Early-life vulnerability and survival
+
+Assess stage-specific risks rather than assigning one survival rate to an entire species:
+- Predation and parasitism.
+- Desiccation, drowning, or respiratory failure.
+- Temperature and pressure extremes.
+- Food scarcity and competition.
+- Disease and developmental defects.
+- Nest or habitat disturbance.
+- Dispersal failure.
+- Parental abandonment or provisioning failure.
+- Exposure to Ichor or other hazardous substances.
+
+Early-life mortality may be high, but do not assume it is high for every organism. Species with protected development, large propagules, parental care, or unusual defensive systems may have different survival profiles. Record measured rates separately from working estimates.
+
+### 9. Parental care and developmental learning
+
+Where care occurs, document who provides it, for how long, and what offspring receive. Care may include protection, feeding, transport, cleaning, teaching, environmental preparation, or social integration. It may be provided by one parent, multiple adults, a colony, or another species.
+
+Distinguish inherited behaviour, innate developmental responses, individual learning, and social transmission. Do not assume that a young organism understands, recognises, or bonds with a caregiver merely because it follows or responds to it.
+
+For intelligent species, record developmental cognition and social learning only where evidence supports it. Do not reduce person-like young beings to instinctive animal behaviour.
+
+### 10. Developmental defects and variation
+
+Record congenital or developmental variation without treating every unusual individual as a separate species. Potential causes include genetic variation, developmental noise, nutrition, infection, injury, environmental stress, and deliberate modification. Do not assign a cause without evidence.
+
+Distinguish:
+- Temporary developmental delay.
+- Permanent anatomical variation.
+- Functional impairment.
+- Viable polymorphism.
+- Pathological defect.
+- Heritable developmental trait.
+- Deliberately created difference.
+
+A rare defect should not be turned into a standard species trait. Conversely, a consistent inherited trait should not be dismissed as a defect simply because it is unusual.
+
+### 11. Direct creation and early development
+
+A higher power may create an organism at an early developmental stage, as a mature individual, or through another established act. Record the actual starting condition and any known developmental history. Do not invent an unseen embryonic phase for an organism created as an adult.
+
+Direct creation can establish novel developmental architecture. If that organism later reproduces, its offspring follow the reproductive and developmental biology actually established for the lineage. Creation does not imply that descendants require repeated supernatural intervention.
+
+Where a creator's act directly establishes a developmental state, distinguish that event from ordinary embryonic growth. Do not claim that a created organism bypasses every biological constraint unless the canon specifically establishes that property.
+
+### 12. Ichor and magical developmental effects
+
+Ichor exposure may have biological consequences under established Seamrot and Hollowborn canon. Do not assume that all exposure causes the same response, that every embryo is affected, or that exposure is inherited. Record dose, duration, developmental stage, and observed outcome where known.
+
+A magical influence on development must have an established mechanism and energy accounting. It cannot silently provide unlimited nutrients, heat, or work. If an effect changes an organism's form, distinguish temporary transformation, developmental alteration, injury, and heritable change.
+
+### 13. Evidence and catalogue requirements
+
+For each species, record known developmental stages, emergence method, juvenile habitat, provisioning, parental care, growth milestones, and stage-specific survival evidence. Label unobserved stages and unknown mechanisms honestly.
+
+Measurements should include sample size, age or stage, environmental conditions, method, and uncertainty. Preserve individual variation. Do not extrapolate a single captive observation to an entire wild population without justification.
+
+Newly added organisms require complete catalogue and atlas entries. Their early-life biology may remain unknown until observed; a complete entry does not require fabricated certainty.
+
+**Governing principle:** Development is a sequence of distinct biological states. Describe what is observed, distinguish it from inference, and never assume an organism's earliest life resembles its adult form.
+
+## Chronobiology, Biological Rhythms, and Seasonal Physiology Audit
+
+**Purpose:** Establish how Marrow's organisms coordinate physiology and behaviour with the world's actual cycles. Biological timing must use Marrow's calendar and astronomical conditions rather than silently importing Earth's 24-hour day or 365-day year.
+
+### 1. The planetary timing reference
+
+The established calendar provides the reference framework:
+- One day: 26 hours.
+- One year: 388 days.
+- Months: 32 days each, with the established calendar's remaining days handled by its own convention.
+- One sun and two moons.
+
+These are environmental timing facts, not proof that every organism uses the same biological clock. Do not convert Earth-based daily or seasonal schedules without recalculation. Do not invent the moons' orbital periods, phases, tidal strengths, or eclipse cycles where they have not been established.
+
+### 2. Biological clocks and rhythms
+
+A biological rhythm is a recurring pattern in physiology or behaviour. Record its period, amplitude, phase, environmental cues, and degree of flexibility.
+
+Potential rhythm classes include:
+- Daily rhythms associated with the 26-hour day.
+- Seasonal rhythms associated with the 388-day year.
+- Lunar or tidal rhythms, if supported by the moons' actual cycles and local conditions.
+- Tidal rhythms where coastlines or aquatic habitats experience measurable tides.
+- Developmental, reproductive, migratory, or metabolic cycles.
+- Shorter ultradian rhythms, such as repeated feeding or activity cycles.
+- Longer multi-season or multi-year cycles.
+
+Do not label a rhythm circadian merely because it repeats once per local day. Circadian rhythms are internally generated near-daily cycles that can be entrained by environmental cues. Where a species' internal period has not been measured, use daily rhythm or observed activity cycle.
+
+### 3. Entrainment and environmental cues
+
+Biological clocks may synchronise with:
+- Light and darkness.
+- Dawn and dusk.
+- Temperature cycles.
+- Food availability.
+- Rainfall and moisture.
+- Seasonal wind or storm patterns.
+- Water movement and tidal cycles.
+- Social signals or reproductive cues.
+
+Determine which cue actually controls the rhythm. Light may be the dominant cue for one species, while temperature or food availability dominates another. Two cues may conflict, and an organism may prioritise one over the other.
+
+The two moons may provide useful light or timing cues, but do not assign lunar entrainment until their cycles and the organism's response are documented. Moonlight is not equivalent to a gravitational tide.
+
+### 4. Photoperiod and light adaptation
+
+The duration and intensity of daylight can influence activity, reproduction, migration, growth, and dormancy. Because Marrow's day is 26 hours and its year is 388 days, the annual daylight pattern must be derived from the planet's axial tilt, orbital geometry, latitude, atmospheric conditions, and local terrain.
+
+Do not assume Earth's seasonal dates or day-length tables apply. The known region's approximate latitude near 40° N is not sufficient to calculate exact photoperiod without the remaining astronomical parameters.
+
+Record light sensitivity, thresholds, and response separately from observed seasonal behaviour. Cave, deep-water, and subterranean organisms may use non-photic timing cues or lose some daily synchronisation, but do not assume all such organisms are clockless.
+
+### 5. Temperature and seasonal timing
+
+Seasonal physiology may respond to average temperature, extremes, accumulated heat or cold, rainfall, snow or ice cover, water temperature, or resource availability. Record the actual environmental variable associated with a response.
+
+Potential adaptations include:
+- Seasonal coat, plumage, or skin changes.
+- Altered metabolism.
+- Dormancy, torpor, or hibernation.
+- Seasonal fat or nutrient storage.
+- Migration and dispersal.
+- Reproductive timing.
+- Seasonal growth or shedding.
+- Changes in water and salt regulation.
+
+Do not infer hibernation from inactivity, migration from seasonal absence, or temperature-driven breeding from a simple seasonal coincidence. Establish the mechanism where possible.
+
+### 6. Reproductive and developmental timing
+
+Reproductive cycles may be seasonal, continuous, opportunistic, or linked to a particular environmental threshold. Record breeding windows in Marrow calendar terms only when known.
+
+For each species, distinguish:
+- Courtship period.
+- Gamete production and maturation.
+- Mating or fertilisation window.
+- Gestation, incubation, or developmental duration.
+- Birth, hatching, germination, or emergence period.
+- Juvenile growth period.
+- Time to reproductive maturity.
+- Inter-breeding interval.
+
+Do not assume that all individuals in a population reproduce simultaneously. Age, condition, social position, local climate, and resource availability may create substantial variation.
+
+### 7. Migration and orientation
+
+Biological timing can influence migration, but timing alone does not explain navigation. Record departure and arrival windows, environmental triggers, route, orientation cues, and variation among individuals.
+
+Potential cues include celestial position, magnetic fields, landmarks, smell, sound, water movement, and learned routes. Only assign a cue when evidence supports it. Do not assume the two moons are navigational references simply because they are visible.
+
+A migration calendar should use the 388-day year and local environmental seasons. If the species' cycle drifts relative to the calendar, record that drift rather than forcing it into fixed dates.
+
+### 8. Tides and aquatic rhythms
+
+Tidal biology depends on the actual gravitational and hydrodynamic conditions of each coast or water body. The presence of two moons does not by itself establish a particular tidal pattern. Ocean basin geometry, orbital parameters, depth, coastline shape, and resonance all matter.
+
+Where tidal cycles exist, record local tide period, amplitude, seasonal variation, and the organism's measured response. Distinguish:
+- Tidal movement of water.
+- Lunar illumination.
+- Lunar phase.
+- Internal biological rhythms.
+- Behaviour that merely coincides with a tide.
+
+Do not assign a universal tide schedule to the entire planet. Local conditions may differ.
+
+### 9. Sleep, rest, and activity cycles
+
+Record sleep or rest as a biological state, not simply as lack of movement. Where possible, distinguish sleep, torpor, immobility, hiding, inactivity, and suspended development.
+
+Document activity patterns across the 26-hour day, including flexibility and individual variation. Some species may be diurnal, nocturnal, crepuscular, cathemeral, or active according to tides or resource availability. These categories should be evidence-based and may vary by life stage or season.
+
+Do not assume that all intelligent beings share human sleep architecture. Record the observed physiology and cognition of each people or species without imposing human norms.
+
+### 10. Internal clocks and artificial environments
+
+Captivity, caves, deep habitats, constant lighting, and artificial heating can disrupt or shift biological rhythms. Record whether observed timing comes from the natural environment or from an artificial schedule.
+
+An organism maintained under constant conditions may reveal whether a rhythm is internally generated. Such tests require ethical and practical limits, and results should not be generalised beyond the studied population without evidence.
+
+For intelligent societies, artificial lighting, shift work, engines, and scheduled labour may change sleep and activity patterns. These are ecological and social effects, not evidence that the species' underlying biological clock has changed genetically.
+
+### 11. Calendar and simulation integration
+
+Species records should use a consistent time notation tied to Marrow's calendar. Record the date system, local time, latitude or habitat, and uncertainty. Convert durations carefully: a local day is 26 hours, not 24.
+
+Do not let the simulation engine silently treat one Marrow day as one Earth day. Biological rates, incubation periods, maturation, seasonal events, and population projections must use the correct world-time units. This audit documents biological requirements; it does not authorise activating the world clock or changing Stillness.
+
+### 12. Evidence standards
+
+A rhythm claim should include repeated observations over enough cycles to distinguish regularity from coincidence. Record sampling interval, observation duration, environmental cues, individual identity, and seasonal context.
+
+Distinguish a measured period from a calendar approximation. A single observation of a species feeding at dusk does not establish a crepuscular rhythm. A single breeding season does not establish annual reproduction.
+
+Where long-term observation is unavailable, mark the timing as unknown or provisional. Preserve natural variation rather than creating exact schedules for narrative neatness.
+
+**Governing principle:** Marrow's organisms live by Marrow's physical cycles. Their biological clocks must be measured against the actual 26-hour day, 388-day year, and local environmental rhythms, not copied from Earth by convenience.
+
+## Osmoregulation, Water Balance, and Biological Fluid Transport Audit
+
+**Purpose:** Establish how organisms acquire, retain, move, and regulate water and dissolved substances across Marrow's varied habitats. This is especially important for organisms moving between freshwater, saltwater, wetland, dryland, subterranean, and high-pressure environments.
+
+### 1. Water balance is a whole-organism budget
+
+For each organism, distinguish water inputs, internal production, storage, circulation, and losses. Potential inputs include drinking, food, absorption across body surfaces, roots, gills, specialised organs, and metabolic water generated during nutrient oxidation.
+
+Potential losses include evaporation, respiration, excretion, faeces, sweating or equivalent secretion, moulting, reproductive fluids, and leakage from damaged tissues.
+
+Do not assume an organism drinks. It may obtain most water from food or direct absorption. Do not assume a desert organism is independent of external water; it may rely on brief seasonal access, humid refuges, or stored resources.
+
+### 2. Osmotic regulation
+
+Osmosis is the movement of water across a selectively permeable barrier in response to differences in water potential. Organisms must manage the movement of water and solutes between their internal fluids and the surrounding environment.
+
+Record whether the organism is:
+- An osmoconformer, with internal osmotic concentration broadly tracking its environment.
+- An osmoregulator, actively maintaining internal conditions.
+- A mixed strategy, varying by tissue, life stage, or environmental condition.
+
+These terms are comparative descriptions, not fixed labels for entire taxonomic groups. An organism may regulate some ions while allowing other solutes to vary.
+
+### 3. Freshwater and saltwater challenges
+
+Freshwater environments generally create a tendency for water to enter many animal bodies while salts are lost. Marine environments generally create a tendency for water loss and salt gain in organisms whose internal fluids are less concentrated than seawater.
+
+Possible adaptations include controlled ion transport, specialised excretory structures, salt glands, drinking behaviour, impermeable coverings, and selective gill or surface transport.
+
+Do not assume all aquatic organisms face the same osmotic problem. Internal fluid composition, permeability, habitat salinity, and evolutionary history determine the actual challenge.
+
+### 4. Euryhaline and stenohaline tolerance
+
+Some organisms tolerate broad salinity changes; others are restricted to a narrow range. Record the measured range, duration of exposure, acclimation, life stage, and survival or performance outcome.
+
+Do not call an organism euryhaline because it has been observed in both fresh and salt water. It may occupy a brackish transition zone, migrate between habitats at different life stages, or survive only brief exposure.
+
+A species' salinity tolerance may differ between eggs, larvae, juveniles, and adults. Record each stage separately where evidence exists.
+
+### 5. Excretion and ion regulation
+
+Document the structures and mechanisms used to remove metabolic waste and regulate water and ions. Depending on the organism, these may include kidneys, nephridia, Malpighian tubules, gills, salt glands, contractile vacuoles, specialised epithelia, or other systems.
+
+Do not assign a familiar organ to an organism solely because it performs a similar function. Describe the actual anatomy and function.
+
+Distinguish nitrogenous waste forms where known, including ammonia, urea, uric acid, or other compounds. These have different water and energy costs. Do not infer the waste product from habitat alone.
+
+### 6. Water conservation on land
+
+Terrestrial organisms may limit water loss through body coverings, behaviour, burrows, nocturnal activity, concentrated excretion, respiratory countercurrent exchange, or water storage.
+
+Record the effectiveness and trade-offs of each adaptation. A waterproof covering may limit water loss but create challenges for heat exchange, growth, or gas exchange. Burrowing may reduce evaporation while increasing exposure to soil moisture, parasites, or flooding.
+
+Do not claim that a species can survive indefinitely without water. Define the conditions, duration, and physiological limits of any water-deprivation claim.
+
+### 7. Plant and fungal fluid transport
+
+For plants, document water uptake, root or surface absorption, vascular transport where present, transpiration, stomatal regulation, and the role of water potential in tissue movement. Do not assume every plant has the same vascular architecture.
+
+For fungi, document water uptake through hyphae or other established structures, movement through the mycelial network, substrate dependence, and water requirements for growth and reproduction. Do not describe fungal transport as plant xylem or phloem unless the structure is actually homologous and established.
+
+For algae and aquatic photosynthetic organisms, assess exchange across surfaces, internal transport, and buoyancy-related fluid relationships without assuming terrestrial plant anatomy.
+
+### 8. Pressure, depth, and fluid mechanics
+
+Aquatic and subterranean organisms may experience pressure gradients that affect gas spaces, membranes, fluid movement, and tissue function. Record pressure at the organism's actual depth or location where known.
+
+Do not infer pressure tolerance from the fact that an organism is found in deep water. Its distribution may be limited to a narrow depth range, or it may avoid rapid pressure changes.
+
+For organisms moving between depths, record ascent and descent rates, decompression effects, gas management, and stage-specific constraints only where evidence supports them. Avoid importing Earth ocean depth limits without checking Marrow's gravity, water density, and local hydrostatic conditions.
+
+### 9. Temperature, freezing, and fluid balance
+
+Temperature changes alter water viscosity, diffusion, membrane properties, evaporation, and the risk of freezing. Some organisms may use antifreeze proteins, cryoprotectants, controlled supercooling, dehydration tolerance, or freeze avoidance.
+
+Do not infer freeze tolerance from cold tolerance. An organism may survive low temperatures while remaining vulnerable to ice formation in its tissues.
+
+Record whether cold survival depends on behavioural refuge, body insulation, antifreeze chemistry, partial dehydration, or another mechanism. Any such claim requires evidence and should include the tested temperature and exposure duration.
+
+### 10. Blood, haemolymph, sap, and other internal fluids
+
+Use the correct term for each organism's transport fluid. Blood, haemolymph, sap, cytoplasm, and extracellular fluids are not interchangeable.
+
+Record:
+- Fluid composition and major solutes.
+- Transport structures and circulation pattern.
+- Pressure and flow regulation.
+- Oxygen, nutrient, hormone, and waste transport.
+- Immune or protective functions.
+- Coagulation or sealing after injury.
+- Seasonal and developmental changes.
+
+Do not assume a fluid carries oxygen. Some organisms transport respiratory gases through specialised pigments, while others rely primarily on diffusion or different mechanisms.
+
+### 11. Injury, dehydration, and recovery
+
+Assess how water loss or fluid imbalance affects performance, tissue integrity, circulation, neural function, and survival. Record recovery mechanisms and limits.
+
+Do not conflate blood loss with dehydration, though severe injury may cause both. Do not assume that replacing water alone restores lost electrolytes, proteins, or circulating cells.
+
+Where a species has specialised wound sealing, preserve its established mechanism. For example, Bloodbirch sap's established role in aiding clotting does not establish that it disinfects wounds, prevents infection, or regenerates tissue.
+
+### 12. Ichor and fluid systems
+
+Ichor is not ordinary water, blood, or a conventional dissolved nutrient. It is the established residue of higher-power making, exists outside ordinary physics, flows along Seams, and may soak relics and leavings. Its presence must not be described as ordinary osmotic regulation unless a specific biological mechanism has been established.
+
+Prolonged Ichor exposure can cause Seamrot and contribute to Hollowborn changes over generations under existing canon. Do not generalise this into universal fluid compatibility, beneficial nourishment, or innate Ichor consumption.
+
+If an organism has an established Ichor-related adaptation, record the evidence and distinguish exposure, absorption, storage, transformation, and harm. These are separate processes.
+
+### 13. Magical effects and energy accounting
+
+Magic may alter water movement, fluid pressure, or solute behaviour only where the organism's established abilities or a documented external effect permit it. Such effects must obey Marrow's energy accounting. Water cannot be created from nothing, and moving or separating fluid requires an energy source.
+
+Do not label ordinary biological transport magical merely because it is unusual. Conversely, do not erase a confirmed magical mechanism by forcing it into an ordinary physiological explanation.
+
+### 14. Measurement and evidence protocol
+
+Useful measurements include body-water fraction, fluid osmolarity, ion concentrations, water turnover, excretion rate, transpiration, uptake rate, salinity tolerance, pressure exposure, and recovery time. Measurements must identify life stage, temperature, habitat, duration, and method.
+
+For field observations, record seasonal conditions, rainfall, substrate moisture, water salinity, depth, and recent environmental changes. A single measurement should not be treated as a species-wide constant.
+
+Use known values, derived conclusions, working estimates, and unknowns distinctly. Do not invent precise numerical limits when the available evidence only supports a qualitative description.
+
+### 15. Catalogue integration
+
+Every organism's biological entry should identify its principal water sources, likely routes of loss, known fluid transport structures, and established salinity or moisture tolerances. Where these are unknown, state that they are unrecorded rather than assuming a familiar pattern.
+
+Supporting organisms require the same level of care as large or prominent species. A small prey animal, cave invertebrate, fungus, or plant may be a critical link in an ecosystem and may have very different fluid-balance requirements from the predator or habitat around it.
+
+**Governing principle:** Water balance is a dynamic physiological budget, not a simple property of habitat. Record the actual mechanisms and limits of each organism, and do not mistake unusual fluids or magical effects for ordinary osmosis.

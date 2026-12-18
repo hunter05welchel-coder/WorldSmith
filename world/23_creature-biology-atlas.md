@@ -123,7 +123,7 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 | Entry | Recorded population / range | Estimated size and mass | Estimated lifespan and reproduction | Biological role |
 |---|---|---|---|---|
 | Ashhounds | A few thousand; packs of 6–12 on Ashward slopes | Wolf-sized; roughly 30–45 kg (working estimate) | Roughly 8–14 years (working estimate); litter size and breeding interval unrecorded | Heat- and sulfur-tolerant scavenger/predator; follows herds and carrion |
-| Blindfish | Common in underground rivers beneath the Spine | Forearm length, about 25–35 cm; 0.1–0.3 kg | 3–7 years; egg-laying cave fish | Cave food-web prey and Deepfolk staple |
+| Blindfish | Common in every underground river beneath the Spine | Forearm-length; roughly 25–35 cm is a working estimate; mass unmeasured | Lifespan and reproduction unrecorded | Cave food-web consumer and prey; Deepfolk staple |
 | Coldcrows | Flocks of hundreds near mass death | Large crow; about 1–2 kg | 10–20 years; 3–5 eggs in a clutch is the working model | Carrion removal and indicator of warm uncooled bodies |
 | Greybacks | About 600,000 across the Heartlands | Heavy ox; roughly 600–1,000 kg | 15–25 years; usually one calf after a long gestation | Domesticated draft animal for plowing and carts |
 | Pale Elk | About 200,000 across the Pale | Large elk; roughly 350–650 kg | 15–25 years; usually one calf per year | Grazing herd animal, transport, meat, milk, antler |
@@ -152,9 +152,25 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 **Important unknowns to preserve:** No reliable account currently establishes how Ashhounds reproduce, how long pups remain with a pack, whether packs maintain fixed territories, what volcanic gases they tolerate best, or how their skin and feet withstand hot rock. These are legitimate gaps in the record, not defects that need to be patched with invented facts.
 
-### Blindfish
+### Blindfish — Biological Notes
 
-Blindfish have no eyes and use water movement to detect nearby prey. Their translucent skin is consistent with low-light cave life. They feed on cave shrimp and organic material washed down from above. Their abundance supports both Deepfolk diets and cave predators. They are not adapted to surface sunlight.
+**Evidence key:** Recorded details are established by the species entry. Derived biology follows cautiously from those details. Working estimates are provisional. Unrecorded details are deliberately left open.
+
+- **Classification and body plan — recorded:** A wild cave fish, pale and translucent, with no eyes at all. It is about as long as a human forearm. The canon does not establish its exact body shape, fin arrangement, scale pattern, skeleton, or internal anatomy. Do not add visible or glowing eyes, even as decorative features.
+- **Size — working estimate:** Roughly 25–35 cm long is a practical interpretation of “forearm length,” not a measured range. Body mass has not been recorded. No sex-based or regional size differences are known.
+- **Habitat and range — recorded:** Common in every underground river beneath the Spine, including the Deep Roads. Its presence throughout this river system is established; its presence in isolated pools, lakes, or other cave waters is not.
+- **Skin and pigmentation — recorded / derived:** The body is pale and see-through. Low pigmentation is consistent with a life spent underground, but the exact tissues visible through the skin and whether translucency changes with age are unknown. The absence of eyes is confirmed; the evolutionary history of that loss is not.
+- **Movement detection — recorded / unresolved mechanism:** Blindfish feel extremely faint movement in the water. This allows them to detect nearby activity without sight. A lateral-line-like sensory system is a plausible fish-biology explanation, but its structure, range, sensitivity, and ability to distinguish prey from harmless currents have not been documented. Do not treat this sense as omnidirectional awareness or long-range sonar.
+- **Other senses — unknown:** The canon does not describe smell, taste, hearing, electrical sensitivity, or how the fish orient over long distances in underground rivers. It is not established whether they navigate by current direction, touch, chemical cues, or memory.
+- **Diet and feeding — recorded / derived:** They eat cave shrimp and whatever organic material washes down from above. This makes them consumers of both living cave prey and imported food material. The relative importance of shrimp versus washed-in matter is unknown, as are feeding frequency, hunting method, and seasonal variation.
+- **Respiration and physiology — unresolved:** They are fish living in underground rivers, so water-borne respiration is the expected biological model. The exact respiratory structures, oxygen tolerance, preferred water temperature, flow requirements, and sensitivity to contamination have not been recorded. Their translucent skin does not establish that they absorb oxygen through it.
+- **Ecological role — recorded / derived:** Blindfish are common enough to be a staple food of the Deepfolk and form part of the underground river food web. They likely transfer nutrients arriving from surface waters into cave predators and people who harvest them. The predators that depend on them, natural population density, and effect of fishing pressure have not been quantified.
+- **Reproduction and lifecycle — unknown:** No source establishes how blindfish mate, where they lay eggs or give birth, how their young develop, or how quickly they mature. Their lifespan is also unrecorded. Egg-laying should not be presented as fact until someone observes it.
+- **Behavior and intelligence — recorded / unresolved:** Their intelligence is classified as none in the source entry. Their response to water movement is established, but schooling, territoriality, migration, hiding behavior, and daily activity patterns are not.
+- **Use by the Deepfolk — recorded:** Blindfish are a staple of Deepfolk tables and are eaten smoked or raw. No domestication, aquaculture method, medicinal use, or special material is established.
+- **Danger and handling — recorded:** The established danger rating is None. There is no recorded threat to people. Their sensitivity to changes in water movement may make them difficult to approach or catch, but that is a reasonable inference rather than a documented defense.
+
+**Important unknowns to preserve:** Their precise sensory anatomy, method of navigation, breeding behavior, lifespan, body mass, oxygen requirements, and the seasonal structure of their food supply have not been recorded. Their eyelessness and ability to sense faint water movement are known; the mechanism behind that ability is not.
 
 ### Coldcrows
 

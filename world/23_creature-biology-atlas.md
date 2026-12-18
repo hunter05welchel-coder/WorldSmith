@@ -123,7 +123,7 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 | Entry | Recorded population / range | Estimated size and mass | Estimated lifespan and reproduction | Biological role |
 |---|---|---|---|---|
 | Ashhounds | A few thousand; packs of 6–12 on Ashward slopes | Wolf-sized; roughly 30–45 kg (working estimate) | Roughly 8–14 years (working estimate); litter size and breeding interval unrecorded | Heat- and sulfur-tolerant scavenger/predator; follows herds and carrion |
-| Blindfish | Common in every underground river beneath the Spine | Forearm-length; roughly 25–35 cm is a working estimate; mass unmeasured | Lifespan and reproduction unrecorded | Cave food-web consumer and prey; Deepfolk staple |
+| Blindfish | Common in every underground river beneath the Spine | Forearm-length; roughly 25–35 cm is a working estimate; mass unmeasured | Lifespan and reproduction unrecorded | Cave food-web consumer and prey; Deepfolk staple |\n| Cave Shrimp | Recorded in the underground river food web; range and abundance unmeasured | Unmeasured; no reliable specimen record | Lifespan and reproduction unrecorded | Small aquatic prey of Blindfish and Dark Drakes |\n| Greyhorns | Domesticated by Hollowborn; wild range and population unrecorded | Unmeasured; compact herd mammal | Lifespan and reproduction unrecorded | Native livestock and prey for several large predators |
 | Coldcrows | Flocks of hundreds near mass death | Large crow; about 1–2 kg | 10–20 years; 3–5 eggs in a clutch is the working model | Carrion removal and indicator of warm uncooled bodies |
 | Greybacks | About 600,000 across the Heartlands | Heavy ox; roughly 600–1,000 kg | 15–25 years; usually one calf after a long gestation | Domesticated draft animal for plowing and carts |
 | Pale Elk | About 200,000 across the Pale | Large elk; roughly 350–650 kg | 15–25 years; usually one calf per year | Grazing herd animal, transport, meat, milk, antler |
@@ -208,9 +208,48 @@ Wailers are fish predators with a lure that mimics a drowning person's arm and a
 | Saltreed | Common in Drownlands marshes | About 3.5–4.5 m tall | Perennial clumps spreading by rhizomes and seed | Stems ground into flour; woven into roofs |
 | Widow's Lace | Rare on Drownlands tidal flats | Small flower, about 10–25 cm tall | Tide-triggered flowering; seed production after pollination is the working model | Bitter root sharpens focus; associated with Widow's Night |
 
-### Bloodbirch
+### Bloodbirch — Biological Notes
 
-Bloodbirch is a tree, not an animal or supernatural body. Red sap flows when the bark is cut. The sap's clotting effect is medicinal but does not replace proper wound care. Its wood's unusual response to Temper makes it economically valuable, and its rapid burning makes it useful as engine fuel. The Mycel's threads around its roots indicate a close ecological association; whether this is mutualistic, parasitic, or both in different conditions remains to be measured.
+**Evidence key:** Recorded details are established by the species entry. Derived biology follows from those details without adding unobserved anatomy. Working estimates remain provisional. Unknowns are intentionally retained.
+
+- **Classification and growth form — recorded:** A true tree of the birch kind, with white bark and red sap released when cut. It is not a fungus, animal, or supernatural organism. Its exact botanical family and formal scientific name have not been recorded.
+- **Size — recorded / working estimate:** Some trees reach the height of five houses. A rough height of 15–20 metres is a convenient working estimate only; no measured height survey exists. Trunk diameter, crown spread, root depth, and age-related size are unrecorded.
+- **Habitat and distribution — recorded:** Common throughout Greyroot and rare elsewhere. It grows in cool, wet ground. The reasons for its regional concentration, tolerance limits, and ability to establish outside Greyroot have not been measured.
+- **Bark and sap — recorded / unresolved mechanism:** Cutting the bark releases red sap. The sap helps wounds clot, giving it a recognized medicinal use. Its exact chemistry, whether it acts directly on blood or forms a physical seal, effective dose, storage life, sterility, and adverse reactions are unknown. The clotting effect does not establish that it disinfects wounds, repairs tissue, or replaces proper medical care.
+- **Wood and Temper — recorded / unresolved mechanism:** Bloodbirch wood holds a Temper better than other woods. This is a distinct material property and an important economic reason for harvesting it. The physical or magical mechanism, best grain orientation, treatment conditions, durability, and performance limits have not been quantified. Do not invent a specific alloy-like property or claim that every piece performs identically.
+- **Combustion — recorded / derived:** The wood burns fast and is used as engine fuel. Rapid burning suggests a high rate of heat release, but does not by itself establish total energy content, smoke toxicity, ignition temperature, moisture tolerance, or efficiency in a particular engine. Those require controlled tests.
+- **Nutrition and water — derived:** As a tree, Bloodbirch must obtain water and mineral nutrients through its roots and build new tissue using an energy source. Its cool, wet habitat is established; exact soil chemistry, nutrient requirements, growth rate, and drought tolerance are not. No magical exemption from ordinary plant energy requirements is established.
+- **Roots and the Mycel — recorded / unresolved relationship:** Mycel threads wrap around Bloodbirch roots. This close physical association is established, but its biological meaning is not. It may involve nutrient exchange, decomposition, parasitism, protection, or different interactions under different conditions. Do not call it mutualism until evidence demonstrates a benefit to both organisms.
+- **Reproduction and lifespan — unknown:** Flowering, pollination, seed structure, seed dispersal, germination, juvenile growth, age at maturity, and lifespan are not recorded. Birch-like catkins or wind pollination may be research hypotheses, but are not canon facts. No numerical lifespan should be assigned yet.
+- **Ecological relationships — recorded / derived:** Cherry Drakes feed on its sap and use hollow birches for nesting. The tree's hollows therefore provide habitat as well as nesting sites. Whether Cherry Drakes pollinate Bloodbirch or affect its health is unknown. The Mycel-root association is separate and not evidence that the tree is part of the Mycel.
+- **Harvesting pressure — recorded / derived:** Greyroot is being cut because the wood is valuable as engine fuel and for Temper. Removing mature trees may reduce sap availability, hollows used by Cherry Drakes, seed production, and future timber supply. The rate of regrowth and sustainable harvest limits are unknown.
+- **Faces in the bark — recorded folklore / unresolved:** Some trees have faces in the bark, associated with people who followed Merci's blossoms too far and the Weeping Grove. This is a recorded phenomenon and cultural association, but its cause is not explained by ordinary tree biology. Do not generalize it to all Bloodbirches or declare the faces to be souls.
+
+**Measurements and observations still needed:** annual growth rings, mature-tree dimensions, sap yield by season and wound size, sap chemistry and clotting trials, wood performance under controlled Temper tests, combustion profile, root structure, Mycel interaction, reproduction, seedling survival, and sustainable harvest rates.
+
+### Cave Shrimp — Biological Notes
+
+- **Evidence status:** Cave shrimp are named as prey of Blindfish and Dark Drakes in established canon. Their presence is therefore established; most details of their biology are not.
+- **Classification — proposed working placement:** A small aquatic crustacean. The name suggests a shrimp-like body plan, but formal classification, anatomy, and relationship to other crustaceans have not been documented.
+- **Habitat and distribution — derived / unknown:** They occur in the underground river food web beneath the Spine. Exact river reaches, still-water refuges, depth range, water chemistry, and whether they inhabit isolated pools are unknown.
+- **Appearance and size — unknown:** No reliable length, mass, colour, eye structure, shell form, or limb count is recorded. Do not assume they are pale or eyeless merely because Blindfish are.
+- **Feeding — working model:** They are small aquatic consumers within the cave food web. Organic particles carried from above are a plausible food source, but grazing microbial films, scavenging, and predation have not been observed. Their diet must not be treated as settled.
+- **Predators — recorded:** Blindfish and Dark Drakes eat them. Other predators are not yet documented.
+- **Physiology and movement — unresolved:** Their respiration, oxygen tolerance, moulting, swimming behavior, and response to current are unknown. As aquatic crustaceans, water quality and dissolved oxygen are expected to constrain them, but thresholds have not been measured.
+- **Reproduction and lifespan — unknown:** No mating behavior, egg carrying, larval stage, growth rate, breeding season, or lifespan has been recorded.
+- **Food-web importance — derived:** Cave shrimp transfer energy within underground rivers and support at least two established predators. Their abundance and productivity have not been measured, so no exact claim can yet be made about how many Blindfish or Dark Drakes they can sustain.
+
+### Greyhorns — Biological Notes
+
+- **Evidence status:** The source canon refers to goats kept by the Hollowborn, prey taken by Ashdrakes and Barrens Basilisks, and mountain goats hunted by Cliff Wyverns. These generic references are now consistently represented by the proposed native species Greyhorn. The name and detailed biology remain Proposed pending owner review.
+- **Classification — proposed:** A native hoofed herd mammal, not an unchanged Earth goat. One species is used to reconcile the domestic and mountain references; whether these represent distinct regional subspecies or husbandry breeds is unknown.
+- **Appearance and size — working description:** Compact, sure-footed browser with adult horns and a weather-resistant coat. Exact size, mass, horn shape, coat colours, and sexual dimorphism remain unmeasured.
+- **Habitat — derived from existing references:** Domestic herds are kept by the Hollowborn in the Warm Barrens; wild mountain populations occupy uplands and broken slopes where Cliff Wyverns hunt. The complete range and natural habitat boundaries are unknown.
+- **Diet — working model:** Browses tough leaves, shoots, scrub, and low plants. Specific forage species, seasonal diet, water requirements, and tolerance of Barrens conditions require field records.
+- **Predators — recorded relationship, proposed prey identity:** Ashdrakes, Barrens Basilisks, and Cliff Wyverns retain their established goat-prey role through Greyhorns. Predation rates and the degree of range overlap are unmeasured.
+- **Domestication and uses — partly recorded / unresolved:** Hollowborn ownership of goats is established. The proposed Greyhorn identity provides a native species for those herds, but milk, meat, hide, horn, fibre, breeding practices, and working uses must not be assumed without further source evidence.
+- **Reproduction and lifespan — unknown:** Gestation, litter size, birthing season, juvenile survival, age at maturity, and lifespan are unrecorded.
+- **Ecological limits — derived:** Herd abundance must be supported by forage and water. The Hollowborn herds and wild populations cannot be assigned arbitrary numbers without checking carrying capacity, predator pressure, and seasonal resource availability.
 
 ### Ember Moss
 

@@ -25,6 +25,8 @@
     return {
       schemaVersion: 1, executionId, deedId, status: 'ready',
       resolver: clone(authorization.resolver),
+      contract: clone(contract),
+      reservationIds: [],
       sourceReferences: contract.sourceReferences.slice(),
       failureModes: clone(contract.failureModes),
       minimumDurationMs: contract.duration.minimumMs,

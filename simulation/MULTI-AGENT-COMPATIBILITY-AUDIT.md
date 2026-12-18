@@ -165,3 +165,10 @@ The runtime's existing staged process transaction already applies entity, mind, 
 ## Expanded activation evidence gates — 2026-12-18
 
 The readiness registry now enumerates 23 required components, including explicit gates for Deed execution, layered memory lifecycle, multi-agent orchestration, provider credential security, time-skip parity, free-look camera controls, geographic realization, map quality, device compatibility, and Chronicle projection. The production verifier registry remains empty; every gate is blocked until a component-specific verifier performs real checks. Unit tests and source presence alone do not satisfy these gates. Stillness and the stopped clock remain mandatory.
+
+
+## Transactional resource accounting foundation — 2026-12-18
+
+A generic integer resource ledger is now implemented and connected to durable world snapshots and the active runtime. It supports provenance-bound account creation, reserve, commit, and release operations; stable idempotency keys; revision conflict detection; reservation ownership by account and Deed; and checks that prevent negative available balances or double consumption. Runtime writes stage the ledger and event journal together, persist the complete snapshot, and swap live state only after the save succeeds. Stillness rejects writes, and resource data survives restart recovery.
+
+This does not populate Marrow's economy. No resource amounts, inventories, prices, owners, or costs were inferred from prose or invented. No Deed has become executable. The remaining action-execution work includes contract-to-resolver binding, lifecycle state transitions, interruption/compensation rules, effect conformance, and end-to-end recovery tests with individually approved source-grounded contracts.

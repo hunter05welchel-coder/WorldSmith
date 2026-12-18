@@ -91,6 +91,28 @@ function response(e, actionId) {
   assert.strictEqual(noCapability.ok, false);
   assert.strictEqual(budget.load().budget.reservations.length, 2);
 
+  const timeoutBudget = createBudgetStore('gateway-timeout-budget');
+  timeoutBudget.initialize('2026-12', 10_000);
+  const timeoutGateway = Gateway.createGateway({ enabled: true, budgetStore: timeoutBudget, maxConcurrency: 1, timeoutMs: 10 });
+  timeoutGateway.registerAdapter({
+    providerId: 'slow', modelId: 'slow-model', capabilities: ['structured-output'],
+    send() { return new Promise(() => {}); }
+  });
+  timeoutGateway.registerAdapter({
+    providerId: 'recovery', modelId: 'recovery-model', capabilities: ['structured-output'],
+    async send(e) { return { response: response(e, 'work'), actualCostMicros: 1000, usage: { inputTokens: 1, outputTokens: 1 } }; }
+  });
+  const timeoutResult = await timeoutGateway.dispatch(envelope('decision-timeout', 'person-timeout', 2, 'key-timeout'), {
+    providers: [
+      { providerId: 'slow', maxCostMicros: 5000 },
+      { providerId: 'recovery', maxCostMicros: 5000 }
+    ]
+  });
+  assert.strictEqual(timeoutResult.ok, true);
+  assert.strictEqual(timeoutResult.providerId, 'recovery');
+  const timeoutTotals = require('../app/src/main/assets/simulation/provider-budget.js').totals(timeoutBudget.load().budget);
+  assert.strictEqual(timeoutTotals.reservedMicros, 5000, 'unknown timeout charge remains reserved rather than being released');
+  assert.strictEqual(timeoutTotals.spentMicros, 1000, 'successful failover usage is reconciled');
   const batchGateway = Gateway.createGateway({ enabled: true, budgetStore: budget, maxConcurrency: 2 });
   let concurrent = 0, peak = 0;
   batchGateway.registerAdapter({

@@ -15,6 +15,8 @@
   const Awakening = typeof module !== 'undefined' && module.exports ? require('./awakening.js') : root.WorldSimulationAwakening;
   const DecisionLedger = typeof module !== 'undefined' && module.exports ? require('./decision-ledger.js') : root.WorldSimulationDecisionLedger;
   const ResourceLedger = typeof module !== 'undefined' && module.exports ? require('./resource-ledger.js') : root.WorldSimulationResourceLedger;
+  const DeedContracts = typeof module !== 'undefined' && module.exports ? require('./deed-contracts.js') : root.WorldSimulationDeedContracts;
+  const DeedLifecycle = typeof module !== 'undefined' && module.exports ? require('./deed-lifecycle.js') : root.WorldSimulationDeedLifecycle;
 
   const REQUIRED = Readiness.REQUIRED.slice();
 
@@ -68,7 +70,7 @@
   }
 
   function createRuntime(initialSnapshot, options) {
-    if (!Core || !Minds || !Decisions || !Observer || !Snapshots || !Spatial || !ProcessResolvers || !Readiness || !Awakening || !DecisionLedger || !ResourceLedger) throw new Error('all simulation modules must be loaded before creating the runtime');
+    if (!Core || !Minds || !Decisions || !Observer || !Snapshots || !Spatial || !ProcessResolvers || !Readiness || !Awakening || !DecisionLedger || !ResourceLedger || !DeedContracts || !DeedLifecycle) throw new Error('all simulation modules must be loaded before creating the runtime');
     const input = clone(record(initialSnapshot, 'initial snapshot'));
     const valid = Snapshots.validateSnapshot(input);
     if (!valid.ok) throw new Error('invalid initial snapshot: ' + valid.errors.join('; '));
@@ -113,6 +115,11 @@
     const consumedDecisionIds = new Set();
     let decisionLedger = DecisionLedger.createLedger(input.decisionLedger);
     let resourceLedger = ResourceLedger.createLedger(input.resourceLedger);
+    let deedExecutions = new Map();
+    (input.deedExecutions || []).forEach(execution => {
+      if (deedExecutions.has(execution.executionId)) throw new Error('duplicate saved Deed execution: ' + execution.executionId);
+      deedExecutions.set(execution.executionId, clone(execution));
+    });
     decisionLedger.entries.forEach(entry => {
       if (entry.status === 'pending') pendingDecisionEnvelopes.set(entry.envelope.decisionId, clone(entry.envelope));
       else consumedDecisionIds.add(entry.envelope.decisionId);
@@ -157,6 +164,7 @@
         pendingSkip: clone(pendingSkip),
         decisionLedger: staged.decisionLedger || clone(decisionLedger),
         resourceLedger: staged.resourceLedger || clone(resourceLedger),
+        deedExecutions: staged.deedExecutions || Array.from(deedExecutions.values()).map(clone),
         spatialState: snapshotSpatialState
       });
       snapshot.activationState = lifecycle === 'stillness' ? 'stillness' : 'paused';
@@ -184,6 +192,7 @@
         pendingSkip: clone(pendingSkipValue),
         decisionLedger: clone(decisionLedger),
         resourceLedger: clone(resourceLedger),
+        deedExecutions: Array.from(deedExecutions.values()).map(clone),
         spatialState: stagedSpatialState
       });
       checkpoint.activationState = 'paused';
@@ -726,6 +735,7 @@
           mindBibles: Array.from(stage.stagedMinds.values()).map(clone),
           pendingSkip: clone(nextPendingSkip),
           resourceLedger: clone(resourceLedger),
+          deedExecutions: Array.from(deedExecutions.values()).map(clone),
           spatialState: stagedSpatial
         });
         checkpointSnapshot.activationState = 'paused';
@@ -875,6 +885,82 @@
         return { ok: true, replayed: false, result: clone(stagedResult.result), event: clone(committedEvent), revision: resourceLedger.revision };
       },
       resourceLedger() { return clone(resourceLedger); },
+      registerDeedExecution(deed, contract, executionId) {
+        assertActive();
+        if (!saveStore) throw new Error('a durable save store is required before registering a Deed execution');
+        const actualId = id(executionId, 'execution ID');
+        if (deedExecutions.has(actualId)) throw new Error('Deed execution ID already exists: ' + actualId);
+        const authorization = DeedContracts.authorize(deed, contract, processResolverRegistry);
+        if (!authorization.authorized) return { ok: false, status: 'blocked', issues: authorization.issues };
+        if (contract.resourceReservations.length) {
+          return { ok: false, status: 'blocked', issues: ['resource-bearing Deeds remain blocked until all declared reservations can be staged and committed in the same atomic execution transaction'] };
+        }
+        const execution = DeedLifecycle.create({
+          deedId: deed.id, executionId: actualId, authorization,
+          createdAtMs: clock.elapsedMs()
+        });
+        const stagedExecutions = new Map(deedExecutions);
+        stagedExecutions.set(actualId, execution);
+        const stagedJournal = makeJournal(worldId, journal.list());
+        const event = {
+          type: 'deed-execution-registered', worldTimeMs: clock.elapsedMs(),
+          actorIds: [], targetIds: [],
+          payload: { executionId: actualId, deedId: deed.id, resolver: clone(execution.resolver), sourceReferences: clone(execution.sourceReferences) }
+        };
+        validateEvent(event, clock.elapsedMs(), registry, stagedJournal);
+        const committedEvent = stagedJournal.append(event);
+        const nextWorldRevision = worldRevision + 1;
+        const stagedSpatialState = clone(spatialState);
+        stagedSpatialState.lastEventSequence = stagedJournal.lastSequence();
+        const stagedSnapshot = buildSnapshot({
+          worldRevision: nextWorldRevision, journal: stagedJournal,
+          deedExecutions: Array.from(stagedExecutions.values()).map(clone),
+          spatialState: stagedSpatialState
+        });
+        Snapshots.saveSnapshot(saveStore, stagedSnapshot);
+        deedExecutions = stagedExecutions;
+        journal = stagedJournal;
+        spatialState = stagedSpatialState;
+        worldRevision = nextWorldRevision;
+        return { ok: true, execution: clone(execution), event: clone(committedEvent) };
+      },
+      transitionDeedExecution(executionId, command) {
+        assertActive();
+        if (!saveStore) throw new Error('a durable save store is required before changing a Deed execution');
+        const actualId = id(executionId, 'execution ID');
+        const current = deedExecutions.get(actualId);
+        if (!current) throw new Error('unknown Deed execution: ' + actualId);
+        if (command && command.action === 'complete') {
+          throw new Error('Deed completion is blocked until resolver effects and resource settlement are integrated into the same atomic transaction');
+        }
+        if (command && (command.action === 'cancel' || command.action === 'fail')) {
+          throw new Error('Deed cancellation/failure is blocked until contract-defined resource compensation is represented explicitly');
+        }
+        const next = DeedLifecycle.transition(current, Object.assign({}, command, { worldTimeMs: command.worldTimeMs == null ? clock.elapsedMs() : command.worldTimeMs }));
+        const stagedExecutions = new Map(deedExecutions);
+        stagedExecutions.set(actualId, next);
+        const stagedJournal = makeJournal(worldId, journal.list());
+        const committedEvent = stagedJournal.append({
+          type: 'deed-execution-' + next.status,
+          worldTimeMs: clock.elapsedMs(), actorIds: [], targetIds: [],
+          payload: { executionId: actualId, deedId: next.deedId, revision: next.revision }
+        });
+        const nextWorldRevision = worldRevision + 1;
+        const stagedSpatialState = clone(spatialState);
+        stagedSpatialState.lastEventSequence = stagedJournal.lastSequence();
+        const stagedSnapshot = buildSnapshot({
+          worldRevision: nextWorldRevision, journal: stagedJournal,
+          deedExecutions: Array.from(stagedExecutions.values()).map(clone),
+          spatialState: stagedSpatialState
+        });
+        Snapshots.saveSnapshot(saveStore, stagedSnapshot);
+        deedExecutions = stagedExecutions;
+        journal = stagedJournal;
+        spatialState = stagedSpatialState;
+        worldRevision = nextWorldRevision;
+        return { ok: true, execution: clone(next), event: clone(committedEvent) };
+      },
+      deedExecutions() { return Array.from(deedExecutions.values()).map(clone); },
       commitDecisionProposal(decisionId) {
         assertActive();
         if (!saveStore) throw new Error('a durable save store is required before committing an accepted intention');

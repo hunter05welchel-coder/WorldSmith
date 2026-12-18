@@ -133,7 +133,7 @@
 
     function assertActive() { if (lifecycle !== 'active') throw new Error('the integrated Marrow world is not active'); }
     function buildSnapshot() {
-      const frozenClock = clock.snapshot();
+      const frozenClock = clock.isActive() ? clock.checkpoint() : clock.snapshot();
       spatialState.worldTimeMs = frozenClock.elapsedMs;
       spatialState.lastEventSequence = journal.lastSequence();
       const snapshot = Snapshots.createSnapshot({

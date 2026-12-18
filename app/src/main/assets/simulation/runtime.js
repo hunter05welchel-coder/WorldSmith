@@ -868,17 +868,21 @@
         const nextLedger = DecisionLedger.commit(decisionLedger, actualDecisionId, {
           eventId, worldRevision: nextWorldRevision, mindRevision: stagedBible.revision
         });
+        const stagedSpatialState = clone(spatialState);
+        stagedSpatialState.worldTimeMs = now;
+        stagedSpatialState.lastEventSequence = stagedJournal.lastSequence();
         const stagedSnapshot = buildSnapshot({
           worldRevision: nextWorldRevision,
           journal: stagedJournal,
           mindBibles: Array.from(stagedMinds.values()).map(clone),
           decisionLedger: nextLedger,
-          spatialState: clone(spatialState)
+          spatialState: stagedSpatialState
         });
         Snapshots.saveSnapshot(saveStore, stagedSnapshot);
         minds = stagedMinds;
         journal = stagedJournal;
         decisionLedger = nextLedger;
+        spatialState = stagedSpatialState;
         worldRevision = nextWorldRevision;
         consumedDecisionIds.add(actualDecisionId);
         return { ok: true, intention: clone(stagedBible.activeIntentions[stagedBible.activeIntentions.length - 1]), event: clone(committedEvent) };

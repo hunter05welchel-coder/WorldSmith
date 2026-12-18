@@ -116,3 +116,10 @@ This remains a decision boundary, not a live multi-agent system. Pending envelop
 **Implementation update, 2026-12-18.** The durable ledger is now integrated into runtime snapshot creation and staged process checkpoints. Issuing a decision writes its immutable envelope before it is returned to orchestration. Pending envelopes are reconstructed into the runtime after restart. Response acceptance first validates freshness and proposal structure, then durably records only the accepted normalized proposal (not the raw provider response) before consuming the in-memory pending entry. Stale decisions are durably expired. A save failure restores the prior in-memory ledger and leaves the pending/consumed maps unchanged. CI now covers this path with runtime restart and replay tests.
 
 **Remaining atomicity boundary:** This still does not apply the accepted proposal to the world. The proposal record is durable, but mind-memory updates, Deed execution, resource/time changes, causal events, and spatial projection must be staged and committed together before an action can become world history. No provider dispatcher or world activation is enabled.
+
+
+## Provider budget ledger foundation
+
+**Implementation update, 2026-12-18.** A provider-neutral budget ledger now accounts in integer microdollars, reserves estimated maximum request cost before dispatch, enforces the configured period hard limit across settled spend plus active reservations, and supports settlement, safe release of definitely unsent requests, and uncertain reservations after timeouts where provider billing is unknown. Idempotency keys prevent duplicate reservations. Token usage persistence is allowlisted to numeric token counts; raw responses and arbitrary provider payloads are rejected.
+
+**Scope limitation:** This is the accounting core only. It is not yet connected to a durable orchestration store, provider gateway, model price catalogue, provider usage reconciliation, or a real API adapter. No provider request can be sent through it yet. The owner-approved $10–$30/month target remains a target; no provider has been selected and no spending is enabled.

@@ -1180,3 +1180,124 @@ These observations are reliable within the experience that produced them. They c
 - **What people believe:** Most think it's ordinary stone-cough. Old soldiers of the War of Ash know better.
 - **Connected entries:** [[10 > 8. Wither]]
 - **Picture:** images/husk-lung.jpg
+
+### Brackwater Flux [CANON]
+- **What it is:** An intestinal illness associated with contaminated brackish water and poorly stored food in warm coastal settlements.
+- **Signs:** Sudden diarrhoea, abdominal cramps, thirst, weakness, and potentially dangerous fluid loss.
+- **Cause and spread:** The responsible agent and exact route remain unresolved. Water- and food-borne exposure are the current clinical models; it is distinct from Greywater Fever.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]]
+
+### Red Cough [CANON]
+- **What it is:** A respiratory infection associated with close indoor contact, particularly during cold seasons.
+- **Signs:** Fever, sore throat, cough, chest pain, and variable severity; serious lower-respiratory complications may occur.
+- **Cause and spread:** The agent, infectious period, and precise respiratory transmission route remain unresolved.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]]
+
+### Wound Fever [CANON]
+- **What it is:** Infection developing in contaminated cuts, burns, bites, or surgical wounds.
+- **Signs:** Increasing pain, swelling, heat, discharge, and sometimes systemic fever.
+- **Cause and spread:** The responsible organism or organisms remain unidentified. Entry through damaged tissue is the clinical model; ordinary person-to-person spread is not established.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]]
+
+### Sallowblood [CANON]
+- **What it is:** A chronic disorder associated with impaired blood condition or nutrient processing.
+- **Signs:** Persistent fatigue, pallor or unusual skin tone, reduced exertion tolerance, dizziness, and slow recovery.
+- **Cause and spread:** Non-contagious causes such as nutritional deficiency, inherited physiology, or chronic blood loss remain under investigation; the name may cover more than one diagnosis.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]]
+
+### Salt-Balance Collapse [CANON]
+- **What it is:** A dangerous disturbance of water and dissolved salts, potentially following dehydration or severe fluid loss.
+- **Signs:** Weakness, confusion, cramps, fainting, and potentially fatal disruption of nerve and muscle function.
+- **Cause and spread:** A physiological emergency, not an infection. Exact clinical thresholds and treatment practices remain unresolved.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]]
+
+### Ashveil Lung [CANON]
+- **What it is:** Chronic respiratory injury associated with repeated inhalation of fine volcanic ash in the Ashward.
+- **Signs:** Persistent cough, irritated airways, reduced exercise tolerance, and possible gradual loss of respiratory function.
+- **Cause and spread:** Environmental inhalation injury, not an infection. It is distinct from Husk-lung, which is associated with Wither-decayed dust.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]], [[03 > The Ashward]]
+
+### Deep Pressure Sickness [CANON]
+- **What it is:** A pressure-related diving disorder associated with an unsafe ascent after deep or prolonged dives.
+- **Signs:** Joint or limb pain, weakness, dizziness, breathing difficulty, or neurological impairment.
+- **Cause and spread:** Non-contagious physical injury. The exact mechanism and species-specific susceptibility, especially among Tidekin, remain unresolved.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]]
+
+### Whiteout Injury [CANON]
+- **What it is:** Cold injury caused by prolonged exposure to severe freezing conditions and wind.
+- **Signs:** Numbness, altered skin colour, loss of sensation, blistering after rewarming, and lasting tissue damage in severe cases.
+- **Cause and spread:** Environmental injury, not infection. Susceptibility and safe exposure limits differ by species.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]]
+
+### Forge-Soot Irritation [CANON]
+- **What it is:** Chronic eye and airway irritation associated with repeated exposure to smoke, soot, and metalworking particulates in poorly ventilated workplaces.
+- **Signs:** Watering or reddened eyes, throat irritation, persistent cough, and reduced breathing comfort.
+- **Cause and spread:** Occupational exposure syndrome. A specific infectious cause is not established.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]]
+
+### Hoof Rot [CANON]
+- **What it is:** A hoof and lower-foot disease affecting Greyhorns kept or travelling in persistently wet, fouled ground.
+- **Signs:** Damaged hoof tissue, odour, lameness, reduced grazing, and declining herd condition.
+- **Cause and spread:** A microbial infection and repeated moisture or mechanical damage are possible contributing factors; the exact cause and contagiousness remain unresolved.
+- **Connected entries:** [[09 > Greyhorns]], [[24 > Disease and Pathology Atlas]]
+
+### Gill Pox [CANON]
+- **What it is:** A disease affecting the gill or equivalent water-exchange tissues of a Rimewater fish lineage.
+- **Signs:** Impaired water exchange, abnormal swimming, reduced feeding, and increased vulnerability under low-oxygen conditions.
+- **Cause and spread:** A waterborne pathogen or parasite is possible but unidentified. The exact host species and host range remain unresolved.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]], [[03 > The Rimewater]]
+
+### Skin Parasites [CANON]
+- **What it is:** An external parasitic condition affecting Greyfin Seals, involving an organism attached to and feeding from skin or superficial tissue.
+- **Signs:** Irritated patches, repeated rubbing, local wounds, and possible secondary infection.
+- **Cause and spread:** The parasite's identity, life cycle, host specificity, and route of transmission remain unresolved.
+- **Connected entries:** [[09 > Greyfin Seals]], [[24 > Disease and Pathology Atlas]]
+
+### Mange [CANON]
+- **What it is:** A skin disorder affecting Ashhounds, involving persistent irritation and damage or loss of coat.
+- **Signs:** Scratching, patchy coat loss, thickened skin, and reduced condition in severe cases.
+- **Cause and spread:** A host-specific mite, fungal infection, and non-infectious skin disorder remain competing explanations. Spread to other species or people is not established.
+- **Connected entries:** [[09 > Ashhounds]], [[24 > Disease and Pathology Atlas]]
+
+### Membrane Mycosis [CANON]
+- **What it is:** A fungal disease affecting damaged or persistently damp flight membranes in a particular dragon lineage.
+- **Signs:** Local lesions, reduced membrane flexibility, pain during flight, and impaired healing.
+- **Cause and spread:** The fungal agent, exact dragon host, and transmission route remain unresolved. It must not be generalised to every dragon lineage.
+- **Connected entries:** [[09 > Dragons]], [[24 > Disease and Pathology Atlas]]
+
+### Herd Wasting [CANON]
+- **What it is:** A chronic condition affecting Pale Elk in which body condition declines despite continued feeding.
+- **Signs:** Progressive weight loss, reduced movement, poor reproductive condition, and potentially increased winter mortality.
+- **Cause and spread:** A parasite, nutritional imbalance involving Pale Lichen, or chronic organ disorder remain separate hypotheses. Contagiousness is not established.
+- **Connected entries:** [[09 > Pale Elk]], [[09 > Pale Lichen]], [[24 > Disease and Pathology Atlas]]
+
+### Heart-Canker [CANON]
+- **What it is:** A localised disease affecting living Bloodbirch tissue and potentially disrupting sap flow or structural integrity.
+- **Signs:** Discoloured bark, dead branches, weakened sections, abnormal sap release, or progressive trunk damage.
+- **Cause and spread:** A plant pathogen, parasitic growth, and environmental injury remain possible explanations; spread between trees is unresolved.
+- **Connected entries:** [[09 > Bloodbirch]], [[24 > Disease and Pathology Atlas]]
+
+### Lichen Decline [CANON]
+- **What it is:** A slow-growing decline affecting Pale Lichen.
+- **Signs:** Loss of living growth margins, brittle thallus, discolouration, and reduced annual growth.
+- **Cause and spread:** Repeated freeze-thaw stress, salt contamination, and competing surface organisms are possible contributors. Whether this is infectious or environmental remains unresolved.
+- **Connected entries:** [[09 > Pale Lichen]], [[09 > Pale Elk]], [[24 > Disease and Pathology Atlas]]
+
+### Moss Blackening [CANON]
+- **What it is:** A condition in which patches of Ember Moss lose their normal living structure and darken.
+- **Signs:** Darkened patches and loss of normal living growth.
+- **Cause and spread:** Excess heat, chemical contamination, nutrient limitation, and specialised pathogens remain possible causes. Blackening alone does not establish infection or even distinguish illness from dormancy or death.
+- **Connected entries:** [[09 > Ember Moss]], [[24 > Disease and Pathology Atlas]]
+
+### Gravecap Fruiting Failure [CANON]
+- **What it is:** A disorder involving failure or interruption of Gravecap fruiting under conditions that normally support visible emergence.
+- **Signs:** Reduced or absent visible fruiting despite suitable expected conditions.
+- **Cause and spread:** Substrate depletion, environmental stress, damage to the underlying Mycel network, and competing organisms remain possible causes. The underlying network may remain alive even when fruiting fails.
+- **Connected entries:** [[09 > Gravecap]], [[09 > The Mycel]], [[24 > Disease and Pathology Atlas]]
+
+### Mycel Thread Necrosis [CANON]
+- **What it is:** Localised death or loss of function affecting sections of a Mycel network.
+- **Signs:** Local loss of network function; the exact visible and behavioural signs remain unresolved.
+- **Cause and spread:** Chemical contamination, physical severing, unsuitable substrate, and antagonistic organisms remain possible causes. Damage does not create a second mind or alter the rule that one continuous connected network is one mind.
+- **Connected entries:** [[09 > The Mycel]], [[09 > Choir-walkers]], [[24 > Disease and Pathology Atlas]]
+

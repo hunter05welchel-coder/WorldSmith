@@ -141,3 +141,16 @@ Each fungal entry should identify growth form, substrate or host relationship, n
 Distinguish visible fruiting bodies from underlying organisms where appropriate. Record whether individual boundaries are known, inferred, or unresolved. Supporting fungi require full catalogue and atlas treatment where established.
 
 **Governing principle:** Fungi are diverse organisms with their own physiology and ecology. Describe the actual lineage, substrate, and interactions; do not turn proximity into symbiosis, spores into toxins, or a mycelial network into unsupported collective intelligence.
+
+
+## Species-specific records and authority
+
+Individual fungal organism records are maintained in [[23 > Creature Biology Atlas]]. This atlas provides comparative fungal biology and research methods; it does not overwrite those organism-specific entries.
+
+- **The Mycel:** connected-network identity, memory transfer between touching networks, dead-material growth, corpse colonization, and Choir-walker extensions.
+- **Stoneveil Fungus:** cave substrate and decomposer record, including its documented relationship to cave invertebrates.
+- **Gravecap:** Mycel fruiting body, poisonous status, appearance around colonized dead bodies, and unresolved role of its spores.
+
+**Related animated form:** Choir-walkers are colonized corpses moved by Mycel threads, not a separate fungal species and not returned people. Their body condition, movement, voice, limits, and one-way Quiet distinction are recorded separately in [[23 > Creature Biology Atlas]].
+
+**Evidence boundary:** Do not generalize one fungus's substrate, enzymes, spores, toxicity, reproductive system, or network behaviour to another. In particular, Gravecap's unresolved role must remain unresolved; no toxin mechanism, spore infection route into living hosts, or corpse-control function is established beyond the Mycel's documented colonization of suitable dead bodies.

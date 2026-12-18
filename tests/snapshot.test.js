@@ -4,6 +4,7 @@ const Core = require('../app/src/main/assets/simulation/core.js');
 const Persistence = require('../app/src/main/assets/simulation/persistence.js');
 const Snapshots = require('../app/src/main/assets/simulation/snapshot.js');
 const DecisionLedger = require('../app/src/main/assets/simulation/decision-ledger.js');
+const ResourceLedger = require('../app/src/main/assets/simulation/resource-ledger.js');
 let checks = 0;
 function ok(value, message) { assert.ok(value, message); checks++; }
 
@@ -28,6 +29,7 @@ const input = {
 const snapshot = Snapshots.createSnapshot(input);
 ok(snapshot.format === Core.SAVE_FORMAT && snapshot.worldElapsedMs === 500, 'snapshot maps frozen clock into the canonical save envelope');
 ok(snapshot.decisionLedger && snapshot.decisionLedger.schemaVersion === DecisionLedger.SCHEMA_VERSION, 'new snapshots initialize a validated empty decision ledger');
+ok(snapshot.resourceLedger && snapshot.resourceLedger.schemaVersion === 1, 'new snapshots initialize a validated empty resource ledger');
 ok(Snapshots.validateSnapshot(snapshot).ok, 'complete snapshot validates');
 const pendingSkipSnapshot = Object.assign({}, snapshot, {
   pendingSkip: { targetWorldTimeMs: 600, startedAtMs: 500, processedCount: 4, batchCount: 2 }
@@ -38,6 +40,13 @@ const invalidPendingSkip = Object.assign({}, pendingSkipSnapshot, {
 });
 ok(!Snapshots.validateSnapshot(invalidPendingSkip).ok, 'snapshot rejects a skip target earlier than committed world time');
 ok(snapshot.mindBibles[0].entityId === snapshot.entities[0].id, 'Mind Bible remains bound to its stable world entity');
+
+const resourceLedger = ResourceLedger.transact(snapshot.resourceLedger, { transactionId: 'snapshot-open-account', expectedRevision: 0, action: 'open-account', account: { id: 'snapshot-account', owner: 'test-owner', resource: 'grain', unit: 'sacks', balance: 7, sourceReference: 'tests/snapshot.test.js#fixture' } }).ledger;
+const resourceSnapshot = Object.assign({}, snapshot, { resourceLedger });
+ok(Snapshots.validateSnapshot(resourceSnapshot).ok, 'snapshot validates explicitly sourced resource accounts');
+const resourceSaved = Snapshots.saveSnapshot(store, resourceSnapshot);
+const resourceRestored = Snapshots.loadSnapshot(store);
+ok(resourceSaved.generation === 3 && resourceRestored.ok && resourceRestored.state.resourceLedger.accounts[0].balance === 7, 'resource accounts survive durable snapshot recovery');
 
 const pendingEnvelope = { schemaVersion: 1, decisionId: 'decision-1', entityId: 'miller-001', worldRevision: 0, mindRevision: 0, contextSchemaVersion: 'mind-context-v1', providerConfigVersion: 'provider-config-v1', idempotencyKey: 'idem-1', context: { entity: { id: 'self', memories: [] }, situation: { eligibleActions: [] } } };
 const ledgerSnapshot = Object.assign({}, snapshot, { decisionLedger: DecisionLedger.issue(null, pendingEnvelope) });

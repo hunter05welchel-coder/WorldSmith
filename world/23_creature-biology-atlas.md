@@ -514,6 +514,8 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 **Measurements and observations still needed:** body length and mass; lure anatomy and motion; sound characteristics; sensory range; salinity and depth tolerance; swimming performance; natural prey; feeding frequency; reproductive evidence; lifespan validation; oil yield and combustion properties; and reliable attack and population records.
 - **Water balance, respiration, and waste — species-specific unknowns:** Wailers are aquatic ambush fish of the Drownlands tidal channels. Their dependence on water is clear from their aquatic habitat and helplessness when stranded, but the exact cause of terrestrial weakness is not known. Their salinity range, ability to move between brackish and fresher water, osmoregulatory organs, gill structure, oxygen tolerance, and ventilation behavior have not been documented. Fish commonly release much nitrogenous waste as ammonia across gills and other surfaces, but Wailer waste chemistry is unmeasured and must remain a comparative model. Urine production, fecal composition, drinking behavior, and tolerance of stagnant channel water are unknown.
 
+- **Excretion and nitrogen balance — unresolved:** The Wailer's aquatic fish body plan makes direct release of dissolved nitrogenous waste across respiratory or other body surfaces a plausible comparison, but its actual route is unknown. Ammonia release is common among many aquatic fish, not a confirmed Wailer trait. Kidney structure, urine production, ion regulation across the gills, fecal output, and the effect of changing tidal salinity on waste balance have not been measured. Its bright-burning oil is a harvested substance; it is not established as an excretory product or ordinary metabolic waste.
+
 ### Vent Lizards — Biological Notes
 
 **Evidence key:** The original Vent Lizard entry remains authoritative. The species' appearance, habitat, insect diet, heat tolerance, cold vulnerability, pet keeping, and use of dried skins are recorded. Numerical lifespan, mass, and reproduction in the atlas are working estimates only.
@@ -550,6 +552,7 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 **Measurements and observations still needed:** body mass and internal anatomy; heat and desiccation limits; smoke and gas tolerance; food preferences and digestion; activity and aggregation patterns; eggs, nymphs, molts, and generation time; lifespan; local colony density; and the effects of foundry cleaning and pest control on Sootwing food supply.
 
+- **Excretion and nitrogen balance — unresolved / comparative model:** Forge Roaches are terrestrial insects that scavenge grease, crumbs, dead insects, and decomposing scraps. Insect Malpighian tubules and uric-acid-rich waste are useful comparative hypotheses, but no internal dissection or chemical analysis confirms either in this species. The actual nitrogen-waste pathway, water recovery, fecal composition, and separation of digestive residue from dissolved metabolic waste are unknown. Their presence in soot and foundry debris does not mean they can process metal, coal, or industrial toxins.
 
 ### Soot Rats — Biological Notes
 
@@ -680,6 +683,9 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Population and movement — unknown:** Seasonal groups occur around productive mudflats. Their population size, sex and age structure, seasonal turnover, breeding distribution, and movement distance are unknown. Mudflat exposure and flooding likely change available feeding area, but no population response has been measured.
 
 **Measurements and observations still needed:** mass and body proportions; bill and foot anatomy; direct prey identification; digestive anatomy and gut contents; respiratory anatomy and flight performance; droppings and kidney physiology; sensory use while probing; feather insulation and leg heat exchange; breeding evidence; seasonal movement; and verified predators.
+
+- **Excretion and nitrogen balance — unresolved / comparative model:** The Mudglass Stilt is an air-breathing bird feeding on small aquatic animals and organic material from tidal mud. A uric-acid/urate-rich component of droppings is the standard avian comparison, but kidney structure, urine handling, salt glands, and the composition of its actual droppings have not been examined. Brackish feeding habitat makes salt and water regulation important research questions; it does not prove the presence of specialised salt glands. Fecal residues, urates, and any separate liquid urine should not be conflated before direct observation.
+
 ### Gullet Squid — Biological Notes
 
 **Evidence key:** Gullet Squid are an established native deep-water cephalopod. Their body plan, adult size range, habitat, hunting behavior, sensory adaptations, ink defense, and role as Deepwyrm prey are recorded. Their life cycle and population structure remain poorly surveyed.

@@ -13,6 +13,7 @@
   const ProcessResolvers = typeof module !== 'undefined' && module.exports ? require('./process-resolvers.js') : root.WorldSimulationProcessResolvers;
   const Readiness = typeof module !== 'undefined' && module.exports ? require('./readiness-evidence.js') : root.WorldSimulationReadiness;
   const Awakening = typeof module !== 'undefined' && module.exports ? require('./awakening.js') : root.WorldSimulationAwakening;
+  const DecisionLedger = typeof module !== 'undefined' && module.exports ? require('./decision-ledger.js') : root.WorldSimulationDecisionLedger;
 
   const REQUIRED = Readiness.REQUIRED.slice();
 
@@ -66,7 +67,7 @@
   }
 
   function createRuntime(initialSnapshot, options) {
-    if (!Core || !Minds || !Decisions || !Observer || !Snapshots || !Spatial || !ProcessResolvers || !Readiness || !Awakening) throw new Error('all simulation modules must be loaded before creating the runtime');
+    if (!Core || !Minds || !Decisions || !Observer || !Snapshots || !Spatial || !ProcessResolvers || !Readiness || !Awakening || !DecisionLedger) throw new Error('all simulation modules must be loaded before creating the runtime');
     const input = clone(record(initialSnapshot, 'initial snapshot'));
     const valid = Snapshots.validateSnapshot(input);
     if (!valid.ok) throw new Error('invalid initial snapshot: ' + valid.errors.join('; '));
@@ -109,6 +110,8 @@
     let worldRevision = input.worldRevision == null ? 0 : integer(input.worldRevision, 'world revision');
     const pendingDecisionEnvelopes = new Map();
     const consumedDecisionIds = new Set();
+    let decisionLedger = DecisionLedger.createLedger(input.decisionLedger);
+    decisionLedger.entries.forEach(entry => { if (entry.status !== 'pending') consumedDecisionIds.add(entry.envelope.decisionId); });
     const saveStore = config.saveStore || null;
     let pendingSkip = input.pendingSkip == null ? null : clone(input.pendingSkip);
     let spatialState = input.spatialState == null
@@ -144,6 +147,7 @@
         journal: journal.list(),
         mindBibles: Array.from(minds.values()).map(clone),
         pendingSkip: clone(pendingSkip),
+        decisionLedger: clone(decisionLedger),
         spatialState: clone(spatialState)
       });
       snapshot.activationState = lifecycle === 'stillness' ? 'stillness' : 'paused';
@@ -169,11 +173,23 @@
         journal: stage.stagedJournal.list(),
         mindBibles: Array.from(stage.stagedMinds.values()).map(clone),
         pendingSkip: clone(pendingSkipValue),
+        decisionLedger: clone(decisionLedger),
         spatialState: stagedSpatialState
       });
       checkpoint.activationState = 'paused';
       checkpoint.activationEvidence = clone(readiness);
       return Snapshots.saveSnapshot(saveStore, checkpoint);
+    }
+
+    function persistDecisionLedger(nextLedger) {
+      const validated = DecisionLedger.createLedger(nextLedger);
+      if (saveStore) {
+        const previous = decisionLedger;
+        decisionLedger = validated;
+        try { Snapshots.saveSnapshot(saveStore, buildSnapshot()); }
+        catch (error) { decisionLedger = previous; throw error; }
+      } else decisionLedger = validated;
+      return decisionLedger;
     }
 
     function stagedRegistry() { return Core.createEntityRegistry(registry.snapshot()); }
@@ -767,6 +783,8 @@
           mindRevision: bible.revision,
           context: this.mindContext(actualEntityId, situation)
         }));
+        const nextLedger = DecisionLedger.issue(decisionLedger, envelope);
+        persistDecisionLedger(nextLedger);
         pendingDecisionEnvelopes.set(decisionId, envelope);
         return envelope;
       },
@@ -780,7 +798,9 @@
         if (!bible) return { ok: false, stale: true, reason: 'decision mind no longer exists' };
         const freshness = Decisions.checkFreshness(envelope, { worldRevision, mindRevision: bible.revision });
         if (!freshness.fresh) {
+          persistDecisionLedger(DecisionLedger.expire(decisionLedger, decisionId));
           pendingDecisionEnvelopes.delete(decisionId);
+          consumedDecisionIds.add(decisionId);
           return { ok: false, stale: true, reason: freshness.reason };
         }
         if (pendingEnvelope !== envelope) return { ok: false, stale: false, errors: ['response does not reference the exact issued decision envelope'] };
@@ -788,6 +808,10 @@
         if (!validation.ok) return { ok: false, stale: false, errors: validation.errors };
         validation.proposal.entityId = actualEntityId;
         if (validation.proposal.action.targetId === 'self') validation.proposal.action.targetId = actualEntityId;
+        const settledLedger = DecisionLedger.settle(decisionLedger, decisionId, 'accepted', {
+          decisionId, entityId: actualEntityId, proposal: clone(validation.proposal)
+        });
+        persistDecisionLedger(settledLedger);
         pendingDecisionEnvelopes.delete(decisionId);
         consumedDecisionIds.add(decisionId);
         return { ok: true, stale: false, proposal: validation.proposal };

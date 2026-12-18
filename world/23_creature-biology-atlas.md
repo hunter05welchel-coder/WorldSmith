@@ -5834,3 +5834,353 @@ Where the evidence is absent, retain the uncertainty. Do not fill an unknown lif
 
 **Governing principle:** Size, growth, performance, and longevity must agree with the organism's structure, energy budget, environment, and life history. Exceptional biology is possible in Marrow, but every established exception must remain specific, internally coherent, and distinguishable from an unsupported assumption.
 
+---
+
+# Biological Waste, Excretion, and Detoxification Audit
+
+**Scope:** Distinguish metabolic waste removal, digestive egestion, secretion, detoxification, and storage across Marrow's organisms. This is a general framework, not an assignment of unrecorded organs or compounds to individual species.
+
+## 1. Distinct processes
+
+- **Excretion** removes metabolic by-products or excess substances.
+- **Egestion** eliminates undigested or unabsorbed material from a digestive system.
+- **Secretion** releases a substance for a biological function, including signalling, defence, lubrication, digestion, or reproduction.
+- **Detoxification** transforms, binds, isolates, or removes a harmful substance.
+- **Sequestration** stores a substance in a compartment or tissue without necessarily neutralising it.
+
+A substance may pass through several processes. Do not label every released material as waste or assume a secretion is harmless.
+
+## 2. Metabolic waste production
+
+Metabolism may produce carbon dioxide, nitrogenous compounds, excess water, salts, ions, reactive molecules, and lineage-specific by-products. The profile depends on diet, chemistry, respiratory pathways, water availability, and metabolic activity.
+
+Do not assume all organisms produce the same nitrogenous waste or possess kidneys. Record the compound, its origin, route of removal, water cost, and any developmental or seasonal variation. A detected compound may originate from food, environmental exposure, symbiotic microbes, or internal metabolism.
+
+## 3. Nitrogen and water economy
+
+Nitrogenous waste may be eliminated in different chemical forms, each with distinct synthesis, toxicity, storage, and water requirements. Aquatic organisms do not universally use one pathway, nor do terrestrial organisms all use another.
+
+Record the actual waste form and excretory route where known. Distinguish water conservation from ion regulation: an organism may conserve water while removing salts, or eliminate excess water while retaining particular ions.
+
+Do not infer an organ merely from habitat. Glands, gills, membranes, contractile vacuoles, specialised epithelia, kidneys, and other structures require anatomical evidence.
+
+## 4. Detoxification and chemical transformation
+
+Detoxification may involve enzymes, chemical conjugation, oxidation or reduction, binding proteins, microbial transformation, sequestration, or elimination. Transformation does not guarantee harmlessness: an intermediate may be more reactive or toxic than the original compound.
+
+Record the original substance, transformed products, tissues involved, energy and material costs, and final fate. Detoxification may consume water, energy, amino acids, or reducing compounds and may compete with growth, reproduction, and repair.
+
+## 5. Storage and sequestration
+
+Some organisms isolate harmful or excess substances in specialised cells, tissues, glands, shells, coverings, or other compartments. Storage may reduce exposure to sensitive tissues without neutralising the substance.
+
+A stored compound may become available when tissue is damaged, consumed, shed, or decomposed. Do not infer that a predator becomes poisonous after eating toxic prey; dietary acquisition and safe sequestration require demonstrated mechanisms.
+
+## 6. Respiratory and digestive outputs
+
+Respiratory gas exchange may remove carbon dioxide or other metabolic gases, but it is not necessarily the only excretory route. Record gas exchange separately from other waste pathways.
+
+Undigested food, swallowed substrate, mineral particles, and microbial biomass may leave through a digestive opening or another established route. Faecal material can contain nutrients and viable microbes; its ecological effects depend on chemistry, pathogen load, moisture, and recipient organisms.
+
+For organisms without conventional digestive or respiratory systems, describe their actual intake and exchange mechanisms rather than forcing them into animal models.
+
+## 7. Secretions and defensive releases
+
+Secretions may serve feeding, defence, communication, wound sealing, reproduction, or temperature regulation. Record production site, trigger, quantity, replenishment, persistence, and demonstrated effects.
+
+Do not infer poison, antimicrobial action, adhesive strength, or healing properties from colour, smell, taste, or appearance. A costly secretion may be limited by diet, hydration, season, and gland recovery.
+
+## 8. Microbial contributions
+
+Microorganisms may transform host waste, produce compounds absorbed by a host, or change the toxicity and availability of environmental substances. Distinguish host enzymes from microbial metabolism and identify where a compound is produced.
+
+Do not assume every host depends on microbes for detoxification. Association alone does not establish benefit, dependency, or causation.
+
+## 9. Plants, fungi, and other lineages
+
+Plants may store, transform, shed, volatilise, or release metabolic products through roots, leaves, bark, or other tissues. Fungi may release soluble metabolites, transport compounds through hyphae, store substances, or alter substrates. Other lineages may have distinct strategies.
+
+Do not force plant or fungal waste into an animal kidney model. Distinguish excretion from root exudation, nectar, resin, latex, spores, defensive metabolites, and ordinary tissue shedding.
+
+## 10. Ichor and magic
+
+Ichor is not a metabolic waste product, nutrient, or conventional toxin by default. It is the residue of higher-power making, flows along Seams, and may soak relics and leavings. Its presence does not prove that an organism consumes, metabolises, excretes, or detoxifies it.
+
+Seamrot remains associated with prolonged Ichor exposure. Do not describe it as an ordinary toxin processed by conventional organs or an infection eliminated through excretion. Any established magical conversion or removal requires a defined mechanism and energy cost.
+
+## 11. Environmental consequences
+
+Excreted and secreted substances may fertilise, poison, attract, repel, feed, or restructure ecological communities. Effects depend on concentration, chemical form, persistence, exposure route, and recipient species.
+
+A substance harmless to its producer may harm another organism; a compound toxic to one species may be a resource for another. Record effects by recipient and dose rather than calling a substance universally beneficial or toxic.
+
+## 12. Evidence and catalogue standards
+
+Record waste composition, excretion rate, water and ion balance, tissue concentration, detoxification products, secretion volume, replenishment time, and environmental persistence where measurable. Identify life stage, diet, temperature, hydration, season, and method.
+
+A chemical detected in tissue does not by itself establish its source, purpose, or toxicity. Separate measured concentrations from inferred exposure and observed effects.
+
+**Governing principle:** Excretion, egestion, secretion, detoxification, and storage are different processes. Catalogue only mechanisms supported for each organism and account for the water, energy, and ecological consequences of material removal or retention.
+
+---
+
+# Plant Physiology, Resource Acquisition, and Whole-Organism Function Audit
+
+**Scope:** Establish a comparative framework for plant-like organisms in Marrow. This audit does not assume all plants share Earth plant anatomy, photosynthesis, vascular tissues, roots, or a single body plan.
+
+## 1. Plant identity and nutritional mode
+
+A plant-like appearance does not prove that an organism is photosynthetic, vascular, rooted, or evolutionarily related to familiar Earth plants. Record evidence for cellular organisation, nutritional mode, growth form, reproduction, and ecological role.
+
+Some organisms may be directly created with novel biology; others may have evolved through distinct lineages. Do not transfer a trait from one species to another merely because both have leaves, stems, roots, flowers, or similar shapes.
+
+## 2. Resource acquisition
+
+Resources may be obtained through roots, rhizoids, surface tissues, leaves, specialised absorptive structures, symbiotic partners, or other interfaces. Document the actual routes for water, carbon, nitrogen, phosphorus, sulfur, mineral ions, and other required materials.
+
+Resource availability depends on chemical form, accessibility, substrate, competition, and transport cost. A mineral's presence in the ground does not prove that an organism can absorb it. Aquatic, epiphytic, parasitic, carnivorous, and symbiotic forms may use different routes.
+
+## 3. Photosynthesis and alternative energy sources
+
+Photosynthesis requires evidence of light capture and carbon fixation; green colour alone is insufficient. Pigments may serve other functions, and an organism may contain photosynthetic symbionts rather than performing photosynthesis in its own cells.
+
+Where photosynthesis is established, record light range, pigments, carbon source, water requirements, gas exchange, and environmental limits. Distinguish gross energy capture from net growth after respiration and maintenance.
+
+If an organism uses chemical energy, consumes other organisms, or depends on a symbiont, describe that mechanism specifically. Do not call an unfamiliar strategy photosynthesis by analogy.
+
+## 4. Carbon acquisition and gas exchange
+
+Photosynthetic organisms require a carbon source and a means of exchanging gases or dissolved compounds. The route may differ between terrestrial, aquatic, submerged, exposed, and specialised tissues.
+
+Record whether exchange occurs through stomata, pores, membranes, surface diffusion, or another confirmed structure. Not every plant has stomata, and not all gas exchange occurs through leaves.
+
+Water loss and carbon acquisition may compete. Surface regulation may therefore change with humidity, temperature, wind, light, and water availability.
+
+## 5. Roots, anchorage, and below-ground systems
+
+Roots may anchor, absorb, store, conduct signals, or interact with microbes. Distinguish true roots from rhizoids, holdfasts, anchoring filaments, fungal hyphae, and superficially similar structures.
+
+Below-ground growth can alter soil structure, water movement, erosion, and habitat. Record those effects only where their mechanism and scale are supported.
+
+## 6. Stems, trunks, and structural support
+
+Support structures may be woody, fibrous, mineralised, flexible, hollow, fluid-supported, or based on unfamiliar materials. They may resist wind and gravity, transport resources, and store reserves.
+
+Record composition, growth pattern, bending and fracture limits, and repair where known. A tree-like silhouette does not prove familiar wood anatomy or vascular architecture.
+
+Large plants face mechanical and transport demands that depend on mass, local gravity, wind loading, water transport distance, and material properties. Exceptional forms need coherent structural and hydraulic explanations.
+
+## 7. Leaves and photosynthetic surfaces
+
+Leaf-like organs may capture light, exchange gases, shed heat, collect water, defend against herbivores, or serve other functions. Record surface area, thickness, orientation, movement, pigment distribution, and seasonal change.
+
+Do not assume a leaf-like structure is photosynthetic or that all photosynthetic tissues are leaf-shaped. Surface adaptations may trade light capture against water loss, heat gain, physical damage, and grazing.
+
+## 8. Vascular and internal transport
+
+Some plants use specialised conducting tissues; others may rely on diffusion, pressure gradients, capillary movement, cellular transport, or other systems. Identify the actual mechanism.
+
+Use terms such as xylem and phloem only where structure and function support them. Long-distance transport must remain plausible for organism size and growth form. Record distance, pressure, flow, seasonal variation, and limits where known.
+
+## 9. Water regulation and flooding
+
+Water regulation may involve surface coverings, stomatal control, leaf shedding, dormancy, absorptive structures, storage, or other mechanisms. Distinguish dehydration avoidance from tolerance and dormancy.
+
+Drought tolerance is not indefinite survival without water. Record conditions, duration, tissue response, and recovery requirements. Flooding may also be stressful: low oxygen around roots or absorptive tissues can impair metabolism and cause injury.
+
+## 10. Mineral nutrition and soil chemistry
+
+Mineral uptake depends on solubility, pH, ion competition, microbial transformations, and transport capacity. A nutrient may be abundant in total soil content but unavailable.
+
+Deficiency and toxicity symptoms should be recorded only when observed. Similar symptoms can arise from drought, disease, physical injury, or light limitation. Plants may alter local chemistry through exudates and microbial associations, but the direction and magnitude require evidence.
+
+## 11. Plant–microbe and plant–fungus relationships
+
+Roots and other surfaces may host bacteria, fungi, and other microorganisms. Some partnerships improve nutrient acquisition, stress tolerance, defence, or growth; others are neutral or harmful.
+
+Do not assume all root-associated fungi form mycorrhizae or that every association benefits the plant. Record partner identity, exchange mechanism, dependency, and conditions where known. Exchange is not free: carbon supplied to a partner draws on the plant's energy budget.
+
+## 12. Parasitic, carnivorous, and mixed strategies
+
+Parasitic plants acquire resources from a host through specialised structures. Carnivorous plants capture organisms to obtain nutrients, often supplementing another energy source. Other organisms may combine strategies.
+
+Do not infer parasitism from attachment or carnivory from a trap-like shape. Demonstrate resource transfer and its contribution to the organism's budget. Record host specificity, prey size, capture frequency, digestion, and energetic cost where applicable.
+
+## 13. Growth, branching, and modularity
+
+Growth may occur at specialised meristems, distributed growth zones, repeated modules, branching tips, or other systems. Some organisms have determinate growth; others continue adding structures throughout life.
+
+Record how new tissues form and how damage changes future growth. Modular organisms may survive loss of one branch or ramet while a larger genetic individual persists. Distinguish individual, genet, colony, connected clone, and visible patch where supported.
+
+## 14. Defence, injury, and repair
+
+Defences may include physical barriers, thorns, tough tissues, chemical compounds, induced responses, volatile signals, symbiotic protection, or tissue shedding. Record trigger, target, effectiveness, cost, and duration.
+
+Repair may involve sealing, compartmentalisation, regrowth, callus formation, or replacement of damaged modules. Do not infer whole-organism regeneration from local regrowth or assign broad antimicrobial properties without evidence.
+
+## 15. Reproduction and dispersal
+
+Plant reproduction may use seeds, spores, vegetative propagation, fragmentation, budding, or unfamiliar structures. Record fertilisation requirements, dispersal agents, dormancy, germination conditions, and juvenile establishment.
+
+Do not assume every seed is dormant, every flower is insect-pollinated, or every fruit is designed for animal consumption. A reproductive event is not equivalent to successful recruitment; propagules may fail through competition, drought, grazing, disease, or unsuitable substrate.
+
+## 16. Seasonal physiology and world timing
+
+Plant function may change with day length, temperature, water availability, disturbance, and internal biological rhythms. Interpret timing against Marrow's 26-hour day and 388-day year, not an Earth calendar.
+
+Record environmental cue and observed response separately. Seasonal correlation does not establish which cue controls the response.
+
+## 17. Direct creation, Ichor, and magic
+
+Higher powers can create plants with novel structures, pigments, metabolism, and ecological roles. Direct creation does not prevent later growth, reproduction, inheritance, or evolution.
+
+Ichor is not a normal nutrient or fertiliser. Exposure, absorption, storage, and biological effect are separate claims. Any confirmed magical effect on growth, transport, defence, or reproduction must have a defined mechanism and energy cost.
+
+## 18. Catalogue and field standards
+
+Record growth form, nutritional mode, resource sources, transport structures, water regulation, support tissues, seasonal physiology, reproduction, dispersal, and interactions where known.
+
+Useful measurements include growth rate, surface area, water use, gas exchange, mineral uptake, biomass, photosynthetic rate where applicable, root distribution, tissue chemistry, and reproductive output. Identify life stage, habitat, season, and method.
+
+**Governing principle:** Plant biology is diverse. Describe each organism's demonstrated resource strategy and structure rather than treating familiar Earth plant anatomy as universal.
+
+---
+
+# Fungal Biology, Mycelial Networks, and Ecological Roles Audit
+
+**Scope:** Establish a framework for fungi and fungus-like organisms in Marrow, including nutrition, hyphal growth, reproduction, symbiosis, decomposition, physiology, and ecosystem effects. This audit does not resolve species-specific mysteries or assign unrecorded toxins, spores, networks, or relationships.
+
+## 1. Fungal identity and diversity
+
+Fungi are not plants and require their own biological treatment. A visible mushroom or fruiting body may be a temporary reproductive structure of a larger organism. Other fungi may be microscopic, crust-like, unicellular, aquatic, parasitic, symbiotic, or otherwise unfamiliar.
+
+Do not assume every fungus produces mushrooms, visible mycelium, or lives in soil. Record classification and life history from established evidence.
+
+## 2. Hyphae and mycelial organisation
+
+Many fungi grow as branching filaments called hyphae; a network of hyphae is commonly called mycelium. Organisation varies among lineages.
+
+Record filament dimensions, branching, wall structure, septation, cellular arrangement, growth direction, and network continuity where observed. Some fungi are unicellular or use other architectures.
+
+A visible patch does not necessarily represent one individual. It may contain several species, multiple genets, or unrelated organisms sharing a substrate.
+
+## 3. Nutrition and external digestion
+
+Many fungi release enzymes or other compounds into their surroundings and absorb soluble products. Others obtain resources from living hosts, exchange materials with partners, or use specialised pathways.
+
+Record actual substrate and compounds used. Growth on dead wood does not prove the ability to digest every component of that wood. Growth on a living organism does not by itself establish disease or parasitism.
+
+Do not infer diet from colour, shape, smell, or location alone.
+
+## 4. Decomposition and substrate transformation
+
+Fungi may break down complex organic materials and alter substrate chemistry and structure. Different species possess different enzymatic capabilities and environmental requirements.
+
+Record action on cellulose, lignin, proteins, lipids, chitin, keratin, or other compounds only where supported. Decomposition rates depend on moisture, temperature, oxygen, pH, substrate composition, competition, and growth state.
+
+A decomposer may become dormant or inactive when conditions are unsuitable. Absence of visible growth does not prove that decomposition has ceased entirely.
+
+## 5. Absorption and internal transport
+
+Water and nutrients may move through hyphae, cellular networks, cytoplasmic streaming, or other lineage-specific systems. Do not replace fungal transport with plant vascular terminology.
+
+Record how far resources move, whether regions exchange materials, and whether transport depends on living connections. Network size does not imply unlimited or rapid distribution. Growth and transport require energy and raw materials.
+
+## 6. Fruiting bodies and reproductive structures
+
+Fruiting bodies are reproductive structures in many fungi, but their form and function vary. Record structures, developmental stages, environmental cues, and reproductive output.
+
+A fruiting body may appear briefly while the underlying organism persists. Its disappearance does not establish that the fungus has died.
+
+Do not assume every fruiting body releases wind-dispersed spores. Water, animals, mechanical contact, and other dispersal routes are possible where evidence supports them.
+
+## 7. Spores and dispersal
+
+Fungal spores vary in size, wall structure, dormancy, resistance, and dispersal. They may be sexual or asexual propagules depending on lineage.
+
+Do not assume spores are airborne, infectious, poisonous, luminous, or indefinitely viable. Record viability, germination conditions, dispersal distance, and host or substrate requirements where known.
+
+Spores detected in air or on an organism do not prove infection. Germination and successful establishment are separate events.
+
+## 8. Sexual and asexual reproduction
+
+Fungal reproduction may involve sexual processes, asexual spores, fragmentation, budding, or other mechanisms. Mating systems and compatibility can differ greatly from familiar animal reproduction.
+
+Do not force a two-sex model onto fungal lineages. Record mating types, compatibility factors, nuclear states, ploidy changes, and reproductive structures only when known.
+
+Physical contact between mycelia does not prove fusion, genetic exchange, or identity as one organism.
+
+## 9. Symbiosis and mutual exchange
+
+Fungi may associate with plants, animals, algae, bacteria, or other organisms. Relationships may involve nutrient exchange, shelter, protection, digestion, chemical transformation, or disease.
+
+Mycorrhizae are one possible category, not a universal explanation for roots and fungi growing together. Demonstrate exchange and its benefit before describing a partnership as mutualistic.
+
+Relationships may change with environmental conditions. Record context and avoid describing an association as permanently beneficial or obligatory without evidence.
+
+## 10. Parasitism and fungal disease
+
+Some fungi invade living hosts and cause disease. Others colonise damaged tissue or remain on external surfaces without causing harm.
+
+Distinguish contact, surface growth, colonisation, tissue invasion, infection, and disease. Identify affected tissues and mechanisms where known.
+
+Do not assign a fungal cause to Greywater Fever, Husk-lung, Seamrot, or another established condition without evidence. Existing disease descriptions remain controlling.
+
+## 11. Chemical ecology and secondary metabolites
+
+Fungi may produce pigments, volatile compounds, enzymes, defensive metabolites, signalling chemicals, and other products. Effects depend on concentration, exposure route, persistence, and recipient species.
+
+Do not infer toxicity, hallucinogenic effects, medicinal value, or antimicrobial action from odour, colour, or traditional names. Chemical identification and biological testing are separate evidence.
+
+## 12. Competition and interaction
+
+Fungi may compete through resource capture, growth rate, physical occupation, chemical interference, or interactions with other organisms. They may also facilitate one another by changing substrates or making resources available.
+
+Proximity does not prove cooperation or competition. Record conditions and effects on growth, reproduction, survival, or substrate chemistry.
+
+## 13. Dormancy and environmental limits
+
+Fungal activity may slow or stop under unsuitable moisture, temperature, oxygen, salinity, or nutrient conditions. Some fungi form resistant propagules or dormant tissues; others persist in protected living structures.
+
+Dormancy is not death, but apparent inactivity does not prove dormancy. Confirm viability where possible. Record stress limits as ranges and durations rather than universal single values.
+
+## 14. Mycelial networks and claims of communication
+
+Mycelial networks may connect resource patches and redistribute materials within an organism. Scale, continuity, and direction of transfer must be measured.
+
+Do not assume a forest-wide communication network, shared intelligence, or coordinated behaviour merely because hyphae connect multiple structures. Chemical signalling and resource transfer do not establish a unified mind.
+
+Do not assume every visible fruiting body in a region belongs to one enormous organism. Genetic and physical evidence is required to establish identity and network boundaries.
+
+## 15. Ichor, Gravecap, and exceptional fungal canon
+
+Ichor is not an ordinary nutrient or fungal food source. An organism near a Seam or Ichor-soaked material is not automatically adapted to consume, sense, or metabolise Ichor.
+
+Gravecap biology and its relationship to the Mycel and corpse threads remain unresolved where existing canon has not established the mechanism. Preserve that uncertainty. Do not invent toxins, spores, parasitic effects, corpse control, or a hidden network to complete the entry.
+
+Any confirmed Ichor-associated change must distinguish exposure, uptake, storage, transformation, and injury. Seamrot retains its established cause and meaning.
+
+## 16. Direct creation and fungal evolution
+
+Higher powers can directly create fungal organisms and novel fungal-like life. Creation may establish a lineage with unusual chemistry, reproductive compatibility, or ecological function.
+
+After creation, a lineage may reproduce, inherit variation, adapt, diversify, or become extinct. Direct creation and evolution are compatible stages in Marrow's natural history.
+
+Do not assume a created fungus uses familiar Earth fungal genetics or reproductive biology. Describe its system from its own evidence.
+
+## 17. Measurement and field methods
+
+Useful observations include hyphal growth rate, substrate loss, moisture requirements, temperature response, fruiting frequency, spore viability, reproductive compatibility, chemical profile, host effects, and network continuity.
+
+Use microscopy, controlled substrate trials, culture where appropriate, molecular comparison, chemical analysis, and long-term field observation. Identify sampling location, season, developmental stage, and method.
+
+A culture result may not reproduce ecological behaviour in nature. A negative culture does not prove absence if the organism requires an unknown partner or specialised conditions.
+
+## 18. Catalogue integration
+
+Each fungal entry should identify growth form, substrate or host relationship, nutritional mode, reproductive structures, dispersal, environmental tolerances, ecological role, and known interactions.
+
+Distinguish visible fruiting bodies from underlying organisms where appropriate. Record whether individual boundaries are known, inferred, or unresolved. Supporting fungi require full catalogue and atlas treatment where established.
+
+**Governing principle:** Fungi are diverse organisms with their own physiology and ecology. Describe the actual lineage, substrate, and interactions; do not turn proximity into symbiosis, spores into toxins, or a mycelial network into unsupported collective intelligence.
+

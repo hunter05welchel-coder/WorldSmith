@@ -1200,3 +1200,95 @@ This section tests recorded populations and harvests without revising canon figu
 5. **Supporting prey:** abundance and production of Ashhounds, Vent Lizards, Greyfin Seals, and other recorded prey in Ashdrake hunting regions.
 
 **Audit rule:** Never convert a population ratio into a sustainability claim without recruitment and mortality data. Never solve a food-web gap by silently increasing prey abundance, inventing an unrecorded food source, or changing an established population figure.
+
+### Rimewater Glassfloat — Biological Notes
+
+- **Classification and form — provisional:** Microscopic planktonic photosynthetic organism with a clear outer structure. Its exact taxonomy, cell dimensions, and whether the visible glass-like quality belongs to the cell wall or a surrounding structure are unrecorded.
+- **Energy and nutrients — working model:** Uses light and dissolved nutrients to produce organic matter. This is a plausible biological basis for the named photosynthetic plankton, but the exact pigment chemistry, nutrient limits, and seasonal productivity have not been measured.
+- **Habitat — provisional:** Sunlit upper Rimewater and seasonal ice-edge waters. Dense ice limits light, but meltwater and seasonal mixing may create short-lived growth windows. Do not assume it blooms beneath opaque ice.
+- **Food-web role — recorded category / unresolved link:** Rimewhales filter-feed on tiny marine life. Glassfloat is now a named candidate within that food category; direct gut-content evidence and its contribution to whale energy intake are not yet established. Rime Shoalfish may also consume planktonic material, but this specific link remains unverified.
+- **Population dynamics — unknown:** Bloom timing, cell density, annual production, grazing pressure, nutrient cycling, and crash conditions are unmeasured. A seasonal bloom is a working ecological model, not a quantified event.
+- **Ecological limits:** Its production cannot be used to declare the Rimewhale population sustainable until primary productivity, trophic transfer, whale intake, and other consumers are measured.
+
+**Measurements still needed:** cell morphology; light and nutrient requirements; seasonal abundance; primary productivity; grazing rates; and verified presence in Rimewhale and Rime Shoalfish diets.
+
+### Drownland Mudglass Stilt — Biological Notes
+
+- **Classification and anatomy — provisional:** Native marsh wading bird with long legs, a probing bill, and broad toes suited to soft mud. Adult height is provisionally 35–55 cm; body mass, wing dimensions, and plumage are unrecorded.
+- **Habitat — provisional:** Tidal mudflats, reed margins, shallow channels, and flooded fields. Feeding habitat shifts with tides and water level; breeding sites are unknown.
+- **Feeding — working model:** Probes shallow water and mud for small aquatic animals and organic food. Exact prey species, intake, and seasonal diet are unknown. Mudclams are present in the same system, but consumption of adult clams is not assumed; bill size and feeding behavior need observation.
+- **Movement and behavior — provisional:** Loose feeding groups are a working field model. Migration, flock size, nesting behavior, and flight range are unrecorded.
+- **Food-web role — recorded category / unresolved link:** Drownlands ecology records marsh birds and wading creatures. Mirewyrms are recorded to eat wading creatures, making the stilt a plausible prey item, but direct predation is not confirmed. No population effect can be calculated.
+- **Physiology and reproduction — unknown:** Salt tolerance, feather waterproofing, breeding season, clutch size, chick development, lifespan, and disease susceptibility are unrecorded.
+- **Human interaction — unknown:** No established hunting, domestication, or trade use is recorded.
+
+**Measurements still needed:** adult mass and anatomy; diet by season; breeding sites and success; migration; predator observations; and population estimates across tidal and inland marshes.
+
+### Warmcrack Skink — Biological Notes
+
+- **Classification and anatomy — provisional:** Small native lizard with a flattened body, mottled ochre-brown back, and toes suited to narrow warm-rock fissures. Adult total length is provisionally 12–20 cm; mass and detailed anatomy are unmeasured.
+- **Habitat — provisional:** Warm cracks, stone margins, and sun-heated ground in the Warm Barrens, especially around but not necessarily inside the Hot Wells. The species is not assumed to tolerate direct Ichor exposure.
+- **Feeding — working model:** Hunts small invertebrates among stones and fissures. Specific prey, daily intake, and seasonal changes are unknown. No particular insect is assigned as prey without observation.
+- **Behavior and physiology — unresolved:** Fissures provide shelter and likely reduce exposure to predators and temperature swings. Thermal preference, upper and lower temperature limits, water needs, activity cycle, and cold survival are unmeasured.
+- **Food-web role — recorded category / provisional link:** Barrens Basilisks are recorded to eat lizards. The Warmcrack Skink provides a native candidate for part of that prey category. Direct predation, prey frequency, and the skink's contribution to basilisk diet remain unverified.
+- **Reproduction and population — unknown:** Courtship, egg-laying or live birth, clutch size, juvenile growth, lifespan, and regional abundance are unrecorded.
+- **Human interaction — unknown:** No established use, domestication, or danger is recorded.
+
+**Measurements still needed:** body mass and thermal limits; diet and invertebrate prey; reproductive mode; juvenile survival; density around Hot Wells; and verified basilisk predation.
+
+## Regional Ecosystem Audit
+
+The following links distinguish established relationships from newly catalogued candidate organisms. Shared habitat alone is not treated as proof of predation, pollination, or competition.
+
+### Greyroot woodland
+- **Established structure:** Bloodbirch and cherry trees form the visible forest; the Mycel's threads occupy roots and deadwood and break down dead leaves, branches, and animal remains.
+- **Established consumers:** Cherry Drakes eat fruit, nectar, insects, and Bloodbirch sap. Blossom Moths and Greyroot Bark Gnats catalogue part of the small insect life; no pollination service is assumed without direct evidence.
+- **Pressure and recovery:** Bloodbirch removal affects canopy, nesting cavities, roots, and the Mycel network. Regrowth rates, sustainable timber yield, and the forest's recovery after industrial cutting remain unquantified.
+- **Audit rule:** Mycel decomposition does not establish that it consumes every dead organism immediately or that it functions as a unified human-like mind.
+
+### The Sink
+- **Established structure:** Lichen, damp fog zones, blind insects, Seam Moths, Sink Crawlers, and Sink Hydras occur in the vertical ecosystem. Falling material provides episodic food to scavengers and decomposers.
+- **Supporting organisms:** Understone Mites and Stoneveil Fungus catalogue part of the small cave food base; Sink Siltwings identify the blind-insect category. Their exact consumer relationships remain unverified unless individually recorded.
+- **Predator links:** Sink Hydras eat Sink Crawlers and birds. Seam Kestrels and Highroost Bats are established aerial organisms in the wider cliff/high-roost system, but should not be assigned as prey to a particular hydra without evidence.
+- **Audit rule:** Ichor association does not establish Ichor consumption or Seam perception. A collapse-driven food pulse is temporary, not a permanent increase in carrying capacity.
+
+### The Pale and Rimewater
+- **Terrestrial chain:** Pale Lichen supports Pale Elk; the elk support clan economies through meat, milk, hides, antler, and transport. Whiteouts restrict access to forage and can cause starvation.
+- **Marine chain:** Rimewater Glassfloat is a named candidate planktonic producer; Rime Shoalfish and other small marine consumers may transfer this production upward. Greyfin Seals and Icewyrms prey on fish and marine animals; Rimewhales filter-feed on tiny marine life.
+- **Harvest control:** Rimewhale catch remains about 60 from a recorded population of about 3,000. The 2% standing-population ratio is not a sustainability rate.
+- **Audit rule:** No numerical carrying capacity or safe harvest can be calculated without primary production, forage biomass, age structure, recruitment, and natural mortality.
+
+### The Spine and Deep Roads
+- **Established chain:** Cave shrimp and small aquatic life support Blindfish; Blindfish are eaten by Deepfolk and Dark Drakes. Sink Crawlers and other cave organisms form additional prey resources for Dark Drakes.
+- **Habitat and transport:** Underground rivers connect chambers and settlements. Water quality, oxygen, organic input, and seasonal runoff determine whether a river can support fish and crustaceans.
+- **Audit rule:** Do not treat all underground rivers as equally productive. The presence of Blindfish in every recorded river does not establish equal density or unlimited harvest.
+
+### The Drownlands
+- **Producer and habitat base:** Saltreed occupies brackish marshes; tidal exchange supports fish, shellfish, and marsh organisms. Drownland Mudclams and Mudglass Stilts now give named identities to parts of the shellfish and wading-bird categories.
+- **Consumers and predators:** Drownfish and other aquatic prey support marsh predators. Mirewyrms eat fish, seals, pigs, and wading creatures; Marsh Seals and Marsh Tusks are distinct catalogued organisms. Direct Mudglass Stilt predation remains unverified.
+- **Disease control:** Greywater Fever is carried by standing water. This is a disease transmission rule, not evidence that any listed animal is a disease vector. Draining standing water and boiling water interrupt the physical route; no organism should be assigned as a host without canon evidence.
+- **Audit rule:** Tidal productivity does not make stagnant pools safe. Do not infer disease transmission from proximity to marsh wildlife.
+
+### The Ashward
+- **Producer and vent base:** Ember Moss grows on warm volcanic rock; Vent Midges represent part of the vent insect life; Vent Lizards feed on insects; Ashhounds scavenge and hunt; Ashdrakes prey on several animal categories.
+- **Predator demand:** Ashdrake adult intake creates substantial annual prey demand. Greyhorns resolve the relevant older goat references, but their population and the share of kills taken from wild versus managed herds are unknown.
+- **Audit rule:** Heat tolerance is species-specific. The ability of Vent Lizards or Ashhounds to occupy hot terrain does not imply immunity to lava, all sulfur concentrations, or direct Ichor exposure.
+
+### The Warm Barrens
+- **Habitat gradient:** Warm cracks and Hot Wells create localized thermal and Ichor hazards; cooler margins support Hollowborn camps and herds.
+- **Prey and predator links:** Warmcrack Skinks catalogue part of the recorded lizard prey of Barrens Basilisks. Vent Lizards also occupy the warmest ground, but are not silently substituted for every lizard reference.
+- **Audit rule:** Shared warm habitat does not establish competition or predation. Basilisk venom and Ichor exposure remain separate hazards.
+
+### Open seas and connected waters
+- **Ordinary marine life:** Rimewhales, Deepwyrms, seals, fish, and squid remain animals with specific diets and habitats. Gullet Squid and Gullet Silverfish support the Deepwyrm food web; Rime Shoalfish and Greyfin Seals support the cold-water web.
+- **Supernatural beings:** Leviathans are not ordinary apex predators or a trophic level. Their environmental effects must be recorded separately from animal feeding relationships.
+- **Audit rule:** A wake, bloom, storm, or current change near a Leviathan is not automatically evidence of feeding or predation.
+
+### Cross-ecosystem verification rules
+1. A named prey item must exist in the catalog, and its own food sources must be accounted for at the appropriate level.
+2. Predator and prey records must agree, but candidate links remain labelled until observed.
+3. Population size, prey biomass, annual production, and harvest must not be inferred from qualitative words such as “common,” “thousands,” or “few.”
+4. Disease transmission, Ichor exposure, Seamrot, and ordinary predation are separate mechanisms.
+5. Seasonal migration, floods, whiteouts, volcanic activity, and collapses can change local availability without changing global population.
+6. New supporting organisms receive both a catalog entry and a biological atlas record; no food-web placeholder is left as an untracked species.
+

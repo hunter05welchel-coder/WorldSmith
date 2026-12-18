@@ -1440,5 +1440,87 @@ This ledger records what is actually established for selected non-dragon organis
 - **Population renewal:** They are numerous in suitable microhabitats but rarely counted individually. Humidity and stable microclimate constrain their distribution; drying can cause local losses. No density, dispersal, fecundity, or stage-specific survival data exist.
 - **Life-history boundary:** Do not assign a generic mite egg, larval, or nymphal sequence as confirmed. Preserve the eight-legged adult form, microhabitat dependence, and fungal/detrital diet; leave reproduction and development unknown pending observation.
 
+### Cave Shrimp
+- **Recorded food-web role:** Named prey for Blindfish and Dark Drakes in the underground rivers beneath the Spine. Their presence in that food web is established, but their abundance and exact range have not been surveyed.
+- **Reproductive mode — unknown:** The proposed placement is a small aquatic crustacean. No egg, brood, larva, juvenile, mating event, or reproductive organ has been observed. Crustacean classification does not establish a particular egg or larval strategy.
+- **Breeding habitat and timing — unknown:** Submerged crevices and sheltered river margins are proposed habitat details, not confirmed spawning or brooding sites. Seasonality, water-flow requirements, egg attachment, and whether adults migrate to reproduce are unrecorded.
+- **Development — unknown:** Offspring number, egg dimensions, incubation, larval form, moulting stages, juvenile habitat, growth rate, and age at maturity are unknown. Adult shell shedding is a possible crustacean process but has not been directly documented for this species.
+- **Population renewal:** Blindfish and Dark Drakes consume Cave Shrimp, but no predation rate, density, or recruitment data exist. The amount of organic material washed into cave rivers may affect food supply; its effect on reproduction is unmeasured.
+- **Life-history boundary:** Keep the crustacean placement and prey relationships at their recorded evidence level. Do not assume shrimp-like egg brooding, planktonic larvae, or a fixed moulting schedule.
+
+### Rimewater Glassfloat
+- **Recorded form and habitat:** Microscopic, single-celled, free-floating photosynthetic organism with a glass-clear outer structure in sunlit upper Rimewater and at the seasonal ice edge. Seasonal blooms are expected where light and nutrients permit, but distribution and biomass are not measured.
+- **Reproductive mode — unknown:** Cell division is a plausible way for a single-celled organism to multiply, but the species record does not describe observed division, resting stages, sexual exchange, or any other reproductive process. Do not mark binary fission as established.
+- **Bloom formation — unresolved:** Seasonal blooms are expected under suitable light and nutrient conditions. The triggers, timing, duration, cell density, nutrient thresholds, and role of ice melt or seasonal mixing have not been measured. A bloom is a population event, not a measured reproductive rate.
+- **Dispersal and persistence — unknown:** The organism drifts freely in water, but transport distance, survival beneath ice, resting-stage formation, and recolonization after winter are unrecorded. Its presence beneath dense persistent ice has not been established.
+- **Food-web contribution:** It is a candidate primary producer and possible food for filter-feeding Rimewhales and smaller marine consumers. Actual ingestion, digestibility, and contribution to annual food-web production remain unmeasured.
+- **Life-history boundary:** Preserve single-celled photosynthetic form and seasonal bloom expectation. Do not assume a specific division rate, sexual cycle, dormant stage, or direct Rimewhale diet contribution.
+
+### Drownland Mudglass Stilt
+- **Recorded ecology:** Native marsh wading bird of tidal mudflats, reed margins, shallow channels, and flooded fields. Seasonal groups feed in small loose flocks, probing mud and shallow water for small aquatic animals and organic food. Population and migration range are unrecorded.
+- **Reproductive mode — derived expectation:** As a bird, egg-laying is the expected comparative model. The catalog does not record a nest, egg, breeding pair, or hatchling, so this remains an inference rather than observed species biology.
+- **Breeding habitat and timing — unknown:** Feeding mudflats and reed margins are recorded, but no nesting substrate, nest height, breeding season, territory, or migration-to-breed pattern is established. Seasonal feeding groups do not prove a breeding colony.
+- **Clutch and incubation — unknown:** Egg number, dimensions, shell, incubation period, nest attendance, and parental roles are unrecorded. Do not assign a typical wader clutch size.
+- **Chick development — unknown:** Hatchling condition, down, feeding, mobility, fledging age, juvenile diet, and survival have not been documented. Long legs and broad toes are adult traits; they do not establish hatchling locomotion.
+- **Population constraints:** Exposed mudflats provide feeding ground but also expose birds to aquatic predators. Flooding, disturbance, and loss of exposed feeding areas may affect local abundance; no nest-success or juvenile-survival data exist.
+- **Life-history boundary:** Treat egg-laying as a bird-based inference only. Do not invent clutch size, nest placement, migration routes, or confirmed Mirewyrm predation.
+
+### Warmcrack Skink
+- **Recorded ecology and habitat:** Small lizard of warm cracks and sun-heated ground in the Warm Barrens, especially around but not necessarily inside the Hot Wells. It hunts small invertebrates and shelters in narrow fissures. Adult length including tail is provisionally 12–20 cm.
+- **Reproductive mode — unknown:** Lizard classification makes egg-laying a plausible comparative model, but no egg, nest, gravid individual, or hatchling is recorded. Live-bearing cannot be ruled out from the current evidence.
+- **Breeding habitat and timing — unknown:** Warm fissures are established refuges, not confirmed nesting sites. Breeding season, nest depth, substrate, egg moisture needs, and whether reproduction occurs near Hot Wells are unrecorded.
+- **Offspring and development — unknown:** Clutch or litter size, egg dimensions, incubation, hatchling size, juvenile prey, growth rate, age at maturity, and lifespan are unknown. Adult use of warm ground does not establish the thermal limits of embryos or juveniles.
+- **Population renewal:** Locally common in suitable warm ground, but no total abundance or density estimate exists. Its invertebrate prey, shelter availability, cold exposure during dispersal, and predation by Barrens Basilisks may affect recruitment; no rates are measured.
+- **Life-history boundary:** Preserve its lizard identity and warm-ground ecology. Keep egg-laying provisional and do not assign clutch size, incubation, or lifespan from generic skink biology.
+
+### Drownland Mudclams
+- **Recorded ecology:** Native freshwater-to-brackish bivalve in sheltered tidal creeks, mudflats, and slow Drownlands channels. Adults partially bury in submerged or regularly flooded sediment and filter suspended organic particles and microscopic food. Adult shell length is provisionally 4–8 cm.
+- **Reproductive mode — unknown:** Bivalve classification does not establish broadcast spawning, brooding, separate sexes, hermaphroditism, or a larval type in this species. No gametes, eggs, larvae, or breeding event are recorded.
+- **Breeding habitat and timing — unknown:** Existing beds are feeding habitat, not confirmed spawning grounds. Salinity, current, temperature, and sediment conditions during reproduction are unmeasured. Seasonal flooding may influence dispersal but is not established as a reproductive trigger.
+- **Early development — unknown:** Egg number, fertilisation, larval form, planktonic duration, settlement cues, juvenile burial depth, and growth rate are unrecorded. Adult valve closure does not establish larval defense.
+- **Maturity and lifespan — unknown:** Age or size at maturity, adult lifespan, annual growth, and mortality are not known.
+- **Population and harvest:** Beds are known in productive channels, but total abundance and range are unrecorded. They may be a food source and prey for Marsh Tusks; harvesting practice and the effect of collection on bed renewal are unknown. Raw shellfish safety is not established.
+- **Life-history boundary:** Keep filter-feeding and partial burial as recorded. Do not assign broadcast spawning, a planktonic larva, or a particular reproductive season without direct evidence.
+
+### Sink Siltwings
+- **Recorded ecology:** Small pale, soft-bodied insects with reduced eyes and long antennae, provisionally 5–12 mm as adults. They occupy damp ledges, cracks, and sheltered lower fog-zone surfaces in the Sink and feed on fine organic detritus and surface growth.
+- **Reproductive mode — unknown:** The catalog does not record eggs, larvae, pupae, mating, or reproductive anatomy. The phrase “blind insects” does not establish a specific insect order or life cycle.
+- **Breeding site and timing — unknown:** Damp surfaces and organic films are feeding habitats. No egg-laying substrate, breeding season, nest, or seasonal emergence has been observed. Association with Ichor-rich ground is not evidence of Ichor-based reproduction.
+- **Development — unknown:** Egg form, number, incubation, larval stages, pupation, moulting, juvenile diet, and age at maturity are unrecorded. Wing structure and whether all life stages can fly are also unknown.
+- **Population renewal:** Locally numerous where damp organic films accumulate, but no census or recruitment series exists. Drying and loss of surface food are likely local constraints; their effect on eggs and juveniles has not been measured.
+- **Life-history boundary:** Preserve the recorded adult appearance, damp habitat, and detrital feeding. Do not assign a generic insect metamorphosis or claim special reproduction near Ichor.
+
+### Greyroot Bark Gnats
+- **Recorded food-web role and habitat:** Adult gnats are eaten by Cherry Drakes. They occur seasonally in damp Greyroot woodland around Bloodbirch bark, hollow trunks, fallen fruit, and shaded leaf litter. Adult body length of 2–5 mm is provisional.
+- **Reproductive mode — unknown:** No egg, larva, pupa, mating behavior, or breeding structure is documented. The term “gnat” is a broad common name and does not establish a specific life cycle.
+- **Breeding and larval habitat — unknown:** Bark, hollow trunks, fruit, and leaf litter are recorded habitat associations, not confirmed oviposition or larval feeding sites. Their own adult and larval diets are explicitly unrecorded; sap, nectar, fungi, and decaying plant matter remain research targets only.
+- **Development and seasonality — unknown:** Egg number, larval form, host or substrate, pupation, emergence timing, number of generations, adult lifespan, and overwintering stage are not known. Seasonal concentrations do not establish a single annual brood.
+- **Ecological role:** They provide adult insect prey for Cherry Drakes. No pollination role, tree damage, or other ecosystem service is established.
+- **Life-history boundary:** Do not invent a plant-feeding larva, pollination role, or complete metamorphic sequence. Keep the adult prey link and seasonal woodland presence separate from the unknown life cycle.
+
+### Ember Moss
+- **Recorded growth and harvest:** Orange moss forms thick mats about a finger deep on warm volcanic rock across the Ashward. It drinks steam, remains warm to the touch, and burns slowly for hours when harvested and dried by the Ashkin.
+- **Reproductive mode — unknown:** The common name “moss” does not establish its taxonomic placement or reproductive cycle. No spores, capsules, fragments, seed-like structures, or observed new growth from parent mats are recorded.
+- **Growth and renewal — partly recorded / unknown:** Mats grow on warm rock near vents and are common across the Ashward. Growth rate, seasonal growth, mat age, recovery after harvesting, and whether new mats form from spores or fragments are unrecorded.
+- **Water and nutrition:** Steam is the recorded water source, but uptake as vapour, condensate, or droplets is unresolved. Photosynthesis is a plausible plant-like model but is not confirmed by the original description; do not assume ordinary moss reproduction or physiology solely from the name.
+- **Population and harvesting:** “Common across the Ashward” is qualitative. Harvesting for kindling is established, but no sustainable collection rate, regrowth interval, or local depletion data exist.
+- **Life-history boundary:** Preserve the recorded mat form, steam association, slow-burning harvested material, and Ashkin use. Do not assign spores, capsules, sexual reproduction, or a regrowth schedule without evidence.
+
+### Gravecap
+- **Recorded relationship to the Mycel:** Gravecap is the Mycel's fruiting form where its threads have reached a dead body. Pale-grey mushrooms range from thumbnail to hand size and occur in graves, battlefields, and fever pits. They are poisonous to eat.
+- **Reproductive status — unresolved:** The visible mushroom is called a fruiting body, but the precise production and release of spores, their viability, and whether they can establish new Mycel networks are not recorded. Do not treat Gravecap spores as independent Mycel offspring without evidence.
+- **Substrate and timing — recorded / unknown:** Fruiting requires the Mycel's threads to have reached a corpse. The time from death or colonization to visible Gravecap, the condition of the body required, and whether fruiting recurs from the same body are unrecorded.
+- **Dispersal and new network formation — unknown:** Spore dispersal distance, germination conditions, genetic exchange, and the mechanism by which a new independent thinking network forms are unknown. The Mycel is a connected network mind; fruiting on a corpse does not create a returned person or restore the dead person's soul.
+- **Growth and lifespan — unknown:** Mushroom size is recorded, but growth rate, fruiting duration, seasonal timing, and longevity of the underground network are not established by the Gravecap entry.
+- **Life-history boundary:** Preserve Gravecap as the Mycel's fruiting form on bodies its threads have reached. Do not equate mushroom appearance with a new network, a new mind, or the return of a soul.
+
+### Pale Lichen
+- **Recorded growth and ecology:** Grey-green crust grows on bare rock and wind-scoured ground across the Pale, through every winter. It grows only a few fingers in a century and is the Pale Elk's main food; in bad winters it is boiled into famine soup.
+- **Reproductive mode — unknown:** The name “lichen” suggests a symbiotic organism, but the exact partners and reproductive structures of Pale Lichen are not recorded. No spores, propagules, fragments, or reproductive bodies have been observed in the current canon.
+- **Growth and renewal — recorded / unresolved:** Extremely slow growth is established. The rate of colonization, recovery after grazing or scraping, seasonal metabolic activity, and maximum age of a patch are unknown. The recorded growth rate does not reveal whether the organism spreads locally by fragments or through a separate reproductive stage.
+- **Dispersal and establishment — unknown:** The mechanism by which new rock surfaces are colonized, the role of wind, and the conditions required for establishment are unrecorded. Survival through winter does not establish the ability to colonize bare rock under every temperature or moisture condition.
+- **Food-web and population implications:** Pale Elk depend heavily on a resource that renews extremely slowly. Grazing intensity, lichen cover, accessible biomass beneath snow, and recovery after feeding must be measured before herd carrying capacity or sustainable use can be calculated.
+- **Life-history boundary:** Preserve the few-fingers-per-century growth and extreme cold survival. Do not assume ordinary lichen spore biology, rapid regeneration, or a fixed replenishment rate.
+
 ### Atlas integration rule
 When new observations become available, update the relevant organism's life-history entry and preserve its prior evidence state. Do not copy this ledger's unknowns into every species as generic text. Each organism's reproductive record must remain individual, and any working estimate must identify its evidence and uncertainty.

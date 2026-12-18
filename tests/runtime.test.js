@@ -658,6 +658,20 @@ const retriedAcceptance = decisionFailureRuntime.acceptDecisionResponse(retryEnv
   proposal: { intention: 'retry after storage recovers', action: { id: 'revision-action', targetId: 'self' } }
 }));
 ok(retriedAcceptance.ok, 'failed acceptance persistence leaves the pending envelope intact for retry');
+const beforeFailedIntentionCommitRevision = decisionFailureRuntime.diagnostics().worldRevision;
+rejectDecisionWrite = true;
+assert.throws(() => decisionFailureRuntime.commitDecisionProposal(retryEnvelope.decisionId), /simulated decision ledger write failure/); checks++;
+rejectDecisionWrite = false;
+ok(decisionFailureRuntime.diagnostics().worldRevision === beforeFailedIntentionCommitRevision &&
+  !decisionFailureRuntime.mindContext(fixtureId, envelopeSituation).entity.activeIntentions.some(item => item.decisionId === retryEnvelope.decisionId) &&
+  !decisionFailureRuntime.journal().some(event => event.type === 'mind-intention-formed'),
+  'failed intention checkpoint leaves mind, journal, and world revision unchanged');
+ok(decisionFailureBase.load().state.decisionLedger.entries.some(entry =>
+  entry.envelope.decisionId === retryEnvelope.decisionId && entry.status === 'accepted'),
+  'failed intention checkpoint preserves the prior accepted decision record');
+const recoveredIntentionCommit = decisionFailureRuntime.commitDecisionProposal(retryEnvelope.decisionId);
+ok(recoveredIntentionCommit.ok, 'the accepted intention can be safely retried after storage recovers');
+
 const acceptedSaved = decisionBaseStore.load();
 ok(acceptedSaved.ok && acceptedSaved.state.decisionLedger.entries.some(entry => entry.envelope.decisionId === durableEnvelope.decisionId && entry.status === 'committed'),
   'runtime persists the accepted proposal and its committed intention before consuming the decision');

@@ -285,17 +285,53 @@ Wailers are fish predators with a lure that mimics a drowning person's arm and a
 
 **Measurements and observations still needed:** cap dimensions across age classes; time from body exposure to first fruiting; duration and frequency of fruiting; thread distribution around and within the body; verified nutrient source; spore viability and dispersal distance; whether spores establish new networks; toxin identity, dose, and symptoms; and the conditions that prevent ordinary cultivation.
 
-### Lullweed
+### Lullweed — Biological Notes
 
-Lullweed is a damp-bank herb with heavy blue-grey flowers. Its root contains the sedating compound responsible for deep sleep. Dose, preparation, and individual sensitivity matter: too much can make a person fail to wake. The active compound, safe dose, and antidote have not been chemically identified.
+**Evidence key:** The original Lullweed entry remains authoritative. These notes expand its biology without changing its appearance, habitat, distribution, flowering season, use, toxicity, or folklore.
 
-### Pale Lichen
+- **Classification and form — recorded / unresolved:** A wild herb grown in herb gardens, soft blue-grey and approximately knee-high, with heavy drooping flowers. Its exact species-level classification and internal anatomy are unrecorded.
+- **Habitat and range — recorded:** Common along the Vell and its streams, on damp riverbank soil in the Heartlands. The source records flowering through summer. Its tolerance for flooding, drought, soil acidity, and seasonal cold has not been measured.
+- **Growth and nutrition — derived / unresolved:** As a green herb it requires water, mineral nutrients, and an energy source for growth. Photosynthesis is the ordinary working model, but its pigments, light tolerance, nutrient requirements, root depth, and growth rate are not recorded. Its preference for damp banks does not mean it is aquatic.
+- **Flowers and reproduction — unresolved:** Heavy drooping flowers and summer flowering are recorded. Pollinators, seed or fruit structure, seed dispersal, germination conditions, and whether garden-grown plants reproduce reliably are unknown. Do not assign a pollinator or reproduction cycle without observation.
+- **Sedative effect — recorded / unresolved:** Lullweed tea produces deep sleep; a strong dose can prevent waking and is deadly. The atlas currently identifies the root as containing the sedating compound, but the source entry does not specify which plant part is used in the tea. The active molecule, concentration, dose-response curve, onset, duration, metabolism, and interaction with other substances remain unidentified.
+- **Preparation and medical risk — recorded / unresolved:** It is used as sleep tea and poison. Garden cultivation does not make it safe. No safe dose, reliable antidote, or treatment protocol is established. Individual sensitivity and preparation may affect potency, but the scale of those effects is unknown. Do not invent a harmless household dose.
+- **Ecology and cultivation — recorded / derived:** It grows wild along waterways and is also grown in herb gardens. Garden cultivation shows that it can be maintained outside wild riverbanks, but does not establish that cultivated plants retain identical potency. Its role in the riverbank ecosystem and any animal interactions are unrecorded.
+- **Folklore — recorded:** Mothers place a sprig beneath a child's pillow to keep nightmares away. This is a cultural practice, not evidence that the plant prevents nightmares pharmacologically.
 
-Pale Lichen is a slow-growing crust that survives severe cold and wind. It grows only a few centimetres in a century, so grazing pressure and harvesting can remove decades of growth quickly. It is the main food source for Pale Elk and a famine food for people after boiling.
+**Measurements and observations still needed:** plant-part potency comparisons; active compound identification; concentration by season and growing conditions; safe handling and poisoning profile; root and shoot dimensions; soil and flood tolerance; pollinator observations; seed production and germination; and whether garden cultivation changes potency.
 
-### Saltreed
+### Pale Lichen — Biological Notes
 
-Saltreed is a tall marsh plant that tolerates brackish water. Its underground rhizomes let it return after storms and hold soft ground together. The salty stem can be ground into flour, and the stalks are a common roofing material. Cutting roots too heavily weakens marsh banks.
+**Evidence key:** The original Pale Lichen entry remains authoritative. The biological interpretation below preserves its recorded appearance, range, extreme cold tolerance, growth rate, and importance as food.
+
+- **Classification and form — recorded / unresolved:** A wild grey-green lichen forming a crust on rock and wind-scoured ground. The exact lichen-forming partners and taxonomic identity are unrecorded. Its crust form should not be mistaken for a moss or ordinary leafy plant.
+- **Habitat and range — recorded:** Common across the Pale, growing on exposed rock and wind-scoured ground. It persists through every winter and survives cold that kills other life in the region. Its upper and lower temperature limits, moisture requirements, and preferred rock chemistry have not been measured.
+- **Growth — recorded:** It grows only a few fingers in a century. The atlas's approximate centimetre-scale description is a rough conversion, not a more precise measurement; the original wording remains the authority until a standard unit and measured sample are available. Growth is exceptionally slow, so damage can represent many decades of lost cover.
+- **Nutrition and energy — derived / unresolved:** Lichens commonly combine a fungal partner with a photosynthetic partner, but Pale Lichen's exact structure has not been documented. Do not assume its partners or metabolic details are identical to Earth lichens. Its survival on bare rock suggests it obtains minerals and moisture from sparse environmental sources, but the mechanisms and minimum requirements are unknown.
+- **Cold and desiccation tolerance — recorded / unresolved:** It survives severe cold and exposed conditions. Whether it remains metabolically active through winter, becomes dormant, or repeatedly dries and reactivates is unrecorded. Survival does not establish continuous growth during the coldest periods.
+- **Food-web role — recorded:** It is the main food source of Pale Elk and can be boiled into bitter famine soup by people. Its nutritional composition, digestibility, mineral content, and energy value are unknown. Being a staple for Pale Elk does not establish that it is nutritionally complete for people.
+- **Grazing and harvesting — derived:** Because growth is measured in fingers per century, heavy grazing or harvesting can remove a very long period of accumulated growth. Recovery after stripping, trampling, fire, or rock disturbance is likely slow, but exact recovery rates and sustainable harvest limits are unrecorded. Treat intact lichen fields as slow-renewing habitat.
+- **Reproduction and dispersal — unknown:** No reproductive structures, spore release, fragments, dispersal distance, or establishment conditions are described in canon. Lichen-like fragmentation or spore reproduction may be research avenues, not established facts.
+- **Folklore — recorded:** The Pale say lichen soup tastes of every winter one has survived. This is a cultural saying, not a measured property of the food.
+
+**Measurements and observations still needed:** standardized growth measurements; seasonal activity and dormancy; moisture and temperature limits; rock chemistry; nutritional analysis; Pale Elk grazing rates; recovery after grazing and harvest; reproductive structures; and successful establishment of new colonies.
+
+### Saltreed — Biological Notes
+
+**Evidence key:** The original Saltreed entry remains authoritative. These notes expand its ecology and practical biology without changing its recorded height, habitat, distribution, brackish-water tolerance, root spread, food use, roofing use, or folklore.
+
+- **Classification and form — recorded / unresolved:** A wild reed also farmed in the Drownlands' marshes. It forms tall grey-green stems approximately twice the height of a person. Its exact species classification, leaf structure, flowering form, and mature root dimensions are unrecorded.
+- **Habitat and range — recorded:** Common through every marsh of the Drownlands, growing in brackish water. Its tolerance for salt is established, but the full salinity range, freshwater tolerance, water depth, and seasonal limits have not been measured.
+- **Growth and spread — recorded:** It spreads by underground roots and returns after storms. The atlas identifies these as rhizomes, a useful working botanical term for horizontal underground stems, but their exact anatomy has not been examined. The rate and distance of spread, colony age, and seasonal growth cycle are unknown.
+- **Bank stability — recorded / derived:** Its underground spread holds soft ground together. The roots or rhizomes bind sediment and reduce erosion; cutting them too heavily weakens marsh banks. The degree of protection depends on root density, sediment type, current, and storm strength, none of which have been quantified.
+- **Nutrition and physiology — derived / unresolved:** As a tall green marsh plant, it requires water, mineral nutrients, and an energy source for growth. Photosynthesis is the ordinary working model, but its salt-management mechanism, oxygen supply to submerged tissues, nutrient preferences, and tolerance of prolonged submersion are unrecorded.
+- **Reproduction — unknown:** Root-driven spread is recorded, but it is not known whether Saltreed also produces viable seed, flowers, or spreads by broken rhizome fragments. Do not infer that every storm creates new plants; regrowth from established underground structures is the recorded behavior.
+- **Food use — recorded / unresolved:** Its salty stems can be ground into flour for Tidekin bread. The nutritional composition, salt concentration, preparation method, yield per harvest, and safe dietary limits are unmeasured. The flour's use does not establish that the raw stem is suitable to eat.
+- **Building material — recorded / derived:** The stalks are woven into roofs. Stem strength, drying time, rot resistance, fire behavior, and service life have not been measured. Harvesting mature stalks while leaving underground structures intact may be less damaging than uprooting whole plants, but sustainable methods have not been established.
+- **Farming and ecological role — recorded / unresolved:** Saltreed is farmed in Drownlands marshes as well as growing wild. The methods, harvest cycles, yields, and effects of cultivation on wild stands are unknown. It likely provides structure and shelter in marsh habitat, but associated species have not yet been recorded.
+- **Folklore — recorded:** Tidekin say Saltreed was the first thing to grow after the sea took the old town. This is a cultural memory and saying, not a verified account of the plant's evolutionary origin.
+
+**Measurements and observations still needed:** salinity and water-depth tolerance; stem and rhizome anatomy; growth and spread rates; flowering and seed production; storm recovery; bank-stabilization performance; flour yield and nutritional profile; roofing durability; and sustainable harvesting practices.
 
 ### Widow's Lace
 

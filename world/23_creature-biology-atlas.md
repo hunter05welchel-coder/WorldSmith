@@ -1693,3 +1693,107 @@ Future entries should add numerical thresholds only when measurements or reliabl
 10. Evidence class, source, uncertainty, and the date or season of observation.
 
 For simulation, use conservative working ranges and explicit uncertainty. When a threshold is unknown, the system should not treat the organism as immune or invulnerable; it should model ordinary physiological stress qualitatively until better evidence exists. This keeps survival outcomes tied to the organism's recorded biology rather than arbitrary environmental immunity.
+
+
+## Anatomy, Functional Systems, and Body-Plan Audit
+
+This audit connects each organism's recorded body structure to the functions it must perform. It does not authorize adding unseen organs or replacing a creature's established anatomy with a familiar Earth-animal template. Where a mechanism is not recorded, describe the functional requirement and leave the exact structure unresolved.
+
+### Anatomical evidence rules
+
+- **Recorded structure:** A body part, arrangement, or external feature explicitly described in canon.
+- **Functional consequence:** A limited capability that follows directly from that structure, such as a broad paddle-shaped foot providing a larger surface for pushing against water.
+- **Comparative model:** A possible mechanism borrowed from known biological principles for testing, not a confirmed Marrow anatomical fact.
+- **Unresolved anatomy:** The internal structure, tissue, organ, or mechanism has not been documented.
+
+External appearance does not reveal every internal system. Do not add a heart arrangement, lung type, blood chemistry, digestive chamber, reproductive organ, venom gland, sensory receptor, or skeletal feature unless canon or a defensible functional inference supports it. Comparative models must remain visibly labelled as provisional.
+
+### Locomotion and structural support
+
+Locomotion records should explain how the body interacts with its environment: support, propulsion, balance, steering, climbing, swimming, gliding, or flight. The relevant forces and constraints must be included.
+
+- **Ashdrakes:** Four legs support the body on land; wings provide powered flight. Their large chest crop contains swallowed floatstone, whose heat-dependent lift assists flight but does not replace muscular work. Flight still requires wing force, control, oxygen, energy, and suitable thermal conditions. The exact wing skeleton, flight-muscle arrangement, and crop plumbing are unrecorded.
+- **Cherry Drakes:** Four legs and thin wings support a sparrow-sized flying body. Their recorded hovering and hummingbird-like flight imply rapid wing movement and precise control, but wingbeat frequency, shoulder anatomy, and energy expenditure are unmeasured.
+- **Mirewyrms:** Two hind legs and short clawed forelimbs support a long, heavy body. Their broad, flat head and eyes and nostrils positioned high on the head suit a submerged ambush posture. Their recorded coil and death-roll behaviour imposes substantial torsional loads; exact spinal and muscle construction is unresolved.
+- **Deepwyrms:** Their long, ribbon-flat body is suited to movement through deep water, but the exact undulation pattern, fin arrangement, and propulsion anatomy have not been recorded. Do not add limbs or assume a conventional sea-serpent skeleton.
+- **Icewyrms:** Webbed paddle-feet, a seal-like body, and thick fat support swimming and cold-water life. The exact gait on land, swimming stroke, and skeletal arrangement remain unmeasured.
+- **Dark Drakes:** Splayed climbing claws, ear-frills, and wing ridges are recorded. The ridges are not functional wings. Their climbing body plan should not be converted into powered flight or gliding without evidence.
+- **Cliff Wyverns and Stormdrakes:** Preserve their individual recorded flight, launch, pair, nesting, and storm-associated behaviours. Similarity as winged dragons does not establish identical wing proportions, muscle power, respiratory systems, or flight limits.
+- **Barrens Basilisks:** Their slow movement and venom-driven calcification are distinct recorded traits. Do not reinterpret calcification as a gaze effect or assume a particular delivery organ unless described.
+- **Blindfish:** Their aquatic body and forearm-length size are recorded. Faint movement detection is recorded, but the exact lateral-line or other sensory anatomy remains a hypothesis, not a confirmed organ description.
+- **Marsh Tusks:** Short legs, stocky build, broad snout, and outward-curving lower tusks support a low, powerful body plan and rooting behaviour. The exact tusk growth pattern and digging musculature remain unrecorded.
+- **Mudglass Stilts:** Long legs, long bill, and broad toes support wading on soft ground and probing shallow margins. Exact foot-bone structure, bill sensory function, and feeding technique remain unrecorded.
+- **Seals:** Greyfin and Marsh Seals must retain their separate species records. Do not transfer one species' body dimensions, diving performance, coloration, or feeding behaviour to the other merely because both are seals.
+
+### Feeding apparatus and digestion
+
+A feeding description should distinguish prey capture, food handling, ingestion, digestion, and waste elimination. A recorded diet does not automatically reveal the digestive system that processes it.
+
+- **Ashdrakes:** Their fire-producing system is described separately from digestion. Oil glands beneath the tongue and pyrite plates in the jaws create the ignition mechanism. Do not treat the oil as ordinary saliva or assume that pyrite plates are teeth. Floatstone is swallowed and retained in a chest crop; the exact passage from mouth to crop and the crop's internal structure remain undescribed.
+- **Mirewyrms:** Their broad flat head, submerged ambush, strong jaws, and coil-and-roll feeding behaviour are recorded. Tooth arrangement, swallowing mechanics, and digestive chemistry remain unknown.
+- **Wailers:** A fleshy lure shaped and moving like a drowning person's arm is recorded, as is the ambush behaviour and gurgling cry. The exact muscles, sensory organs, and anatomical basis of the lure's movement are unresolved. Do not assign mimicry of human thought or supernatural attraction.
+- **Gullet Squid:** Jet propulsion, ink defence, and predatory feeding are recorded. The detailed beak, radula, arm arrangement, digestive gland, and ink chemistry should not be specified unless supported by a source entry or direct observation.
+- **Gullet Silverfish and Rime Shoalfish:** Preserve their separate feeding and habitat records. Do not give them identical jaw, gill, stomach, or buoyancy anatomy based on the shared word fish.
+- **Blindfish and Cave Shrimp:** Their recorded diets establish resource use, not exact mouthpart or gut anatomy. Cave Shrimp's role in the food web does not establish that all cave detritus is edible.
+- **Mudclams:** Their bivalve form and filter-feeding are recorded. They process suspended organic particles; they are not described as eating mud. Exact gill, siphon, and digestive anatomy remains provisional unless separately documented.
+- **Pale Elk:** Grazing on Pale Lichen is recorded. A herbivorous digestive strategy is a reasonable functional model, but a multi-chambered stomach or ruminant anatomy must not be asserted without evidence.
+
+### Respiration and circulation
+
+The atlas should identify the medium from which an organism obtains oxygen and the broad exchange requirement, while avoiding invented internal anatomy.
+
+- Terrestrial animals require atmospheric oxygen exchange; aquatic fish require dissolved oxygen exchange; marine mammals and seals must surface to breathe air. These are functional requirements, not proof of a particular lung, gill, or heart arrangement.
+- **Ashhounds:** Their tolerance of sulfurous fumes is recorded, but their respiratory anatomy and exact gas-processing mechanism are not. Do not infer that they filter every harmful volcanic gas.
+- **Ashdrakes:** Sustained flight and a large body imply substantial oxygen delivery. Whether their respiratory system includes air sacs, one-way airflow, or another arrangement is unknown.
+- **Marine mammals:** Rimewhales, Greyfin Seals, and Marsh Seals require air access. Their dive capacity and oxygen storage must be measured separately; no universal seal or whale dive profile is assigned.
+- **Aquatic invertebrates:** Gullet Squid and Cave Shrimp require oxygen exchange appropriate to their aquatic life. Do not assign fish gills or mammalian lungs to them.
+- **Cave organisms:** A chamber's ventilation and oxygen availability can constrain active animals. Presence in a cave does not prove tolerance of stagnant or oxygen-poor air.
+
+### Sensory systems and information processing
+
+A sensory claim must specify what stimulus is detected, the likely operating medium, and the known limit. It must not imply information the sensory system cannot physically provide.
+
+- **Blindfish:** Faint movement in water is detected. Exact receptor structures, direction-finding precision, and detection range are unknown. No echolocation or supernatural perception is assigned.
+- **Dark Drakes:** Clicking and echolocation are recorded, alongside complete absence of eyes and intolerance of lamplight. Returning echoes provide information about nearby surfaces and moving objects; they do not reveal thoughts, hidden history, or distant events without a physical signal.
+- **Highroost Bats:** Echolocation is recorded. It supports navigation and prey detection through sound reflections. It is not language or omniscience, and its effectiveness depends on distance, surface shape, background noise, and habitat geometry.
+- **Wailers:** Their lure and gurgling cry are recorded. The mechanism by which prey responds is not established beyond the recorded ambush outcome. Do not assign mind control, telepathy, or soul attraction.
+- **Cherry Drakes:** Voice mimicry and colour change are recorded. Neither proves human-level language comprehension, intent to deceive, or perfect visual camouflage in every background.
+- **Seam-associated species:** No sensory ability to detect Ichor, relics, or Seam activity is granted by proximity alone.
+
+### Skin, covering, insulation, and protection
+
+Body coverings should be tied to their demonstrated functions. A covering may reduce abrasion, water loss, heat loss, or injury, but one benefit does not prove all the others.
+
+- **Ashhounds:** Hairless black skin with a cracked grey appearance is recorded. Their heat and fume tolerance is also recorded, but the exact skin structure and protective chemistry are unknown.
+- **Ashdrakes:** Black scales and a scorched, damaged mouth in old individuals are recorded. Scales do not establish immunity to flame, heat injury, or cold.
+- **Icewyrms:** Thick fat is recorded and supports insulation and energy storage as a plausible function. Exact blubber thickness and thermal performance remain unmeasured.
+- **Marsh Seals and Greyfin Seals:** Their coverings and insulation should remain species-specific. Do not assume identical blubber depth or skin properties.
+- **Pale Elk:** White coat coloration is recorded. Camouflage and insulation are plausible functions, but neither should be quantified without observation.
+- **Stoneveil Fungus and Ember Moss:** Fungal tissue and moss-like growth are not animal skin or insulation. Their surface appearance should not be converted into an unsupported defensive structure.
+
+### Reproduction and developmental anatomy
+
+Reproductive behaviour, reproductive anatomy, and developmental stages are separate records. Knowing that a species lays eggs does not establish clutch size, fertilization method, incubation physiology, parental care, or juvenile anatomy.
+
+- Preserve the distinction between recorded egg-laying, live birth, budding, and unrecorded reproduction in every species entry.
+- Working reproductive models must not be used to overwrite unknown anatomy. A provisional egg-laying model does not establish shell composition, nesting organ, internal fertilization, or parental behaviour.
+- **Sink Hydras:** The appearance of additional heads after cuts near Seams is a specific Ichor-associated phenomenon. It is not evidence of ordinary asexual reproduction, unlimited regeneration, or a general body plan shared by other dragons.
+- **Plants and fungi:** Spores, seeds, runners, fruiting bodies, and other reproductive structures must be recorded only where observed or supported by their existing entry. Do not assign spores to every fungus or seeds to every plant by default.
+
+### Internal anatomy register and completion standard
+
+For each species, the atlas should keep a structured anatomy record with these fields:
+
+1. Overall body plan, symmetry, segmentation, and major regions, where known.
+2. Support system: skeleton, shell, hydrostatic support, or unresolved.
+3. Locomotor structures and movement modes.
+4. Feeding structures and food-processing evidence.
+5. Respiratory medium and exchange structures, where known.
+6. Circulation or internal transport system, where known.
+7. Sensory structures and the stimuli they detect.
+8. Protective coverings, insulation, and defensive structures.
+9. Reproductive structures and developmental stages, where known.
+10. Special structures, including magical or Ichor-related features, with their energy costs and limitations.
+11. Evidence class for every anatomical claim.
+
+The absence of an anatomical description is not permission to fill the page with familiar Earth biology. Use comparative anatomy as a labelled research model, not as a canon replacement. A functional requirement may be clear while the physical mechanism remains unknown. Preserve that distinction until reliable observation resolves it.

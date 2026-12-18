@@ -2952,3 +2952,122 @@ For each species, record what is known and leave unsupported values explicitly u
 12. Evidence type, measurement method, uncertainty, and date.
 
 The atlas must not turn missing planetary measurements into fictional certainty. Marrow's established environmental facts remain intact, organism biology must fit the conditions actually known, and unknown limits remain unknown until observation or a justified calculation resolves them.
+
+
+---
+
+## Population Genetics, Genetic Diversity, Inbreeding, Adaptation, and Evolutionary Pressures Audit
+
+This section extends the existing inheritance, variation, reproduction, and speciation standards. It does not replace established species facts or imply that every organism has been genetically studied. The governing distinction is that individual variation, population-level genetic structure, and evolutionary change are separate phenomena.
+
+### Evidence and certainty
+
+Every genetic claim must be classified as directly recorded, strongly supported, derived from established biology, a working hypothesis, unrecorded, or unknown by nature. Do not invent chromosome counts, gene names, allele frequencies, genome sizes, mutation rates, or inheritance mechanisms to make an entry look complete. Comparative Earth genetics may guide questions but is not proof that Marrow organisms share particular molecular details.
+
+A phenotype is an observed characteristic, not an explanation of its cause. Differences may be genetic, developmental, environmental, behavioural, magical, or mixed. Do not call a trait hereditary without evidence of transmission across generations.
+
+### Individual variation and population diversity
+
+Record variation among individuals, differences between populations, recognised regional forms, and life-stage or seasonal changes separately. A visible difference between two individuals does not establish a subspecies or genetic divergence. Age, diet, season, disease, lighting, and local conditions may produce differences without a heritable population split.
+
+A small sample cannot describe the full diversity of a species. Where known, record sample size, location, season, life stage, and sampling bias. A rare colour or unusual body form observed once must not become a population-wide trait.
+
+### Inheritance and heritability
+
+For each documented inherited trait, record the trait, method of observation, evidence of transmission, known parent-offspring patterns, environmental influences, life-stage or sex differences, and confidence. Family resemblance alone does not establish a simple dominant/recessive mechanism. Polygenic inheritance, gene interactions, maternal effects, developmental conditions, and environmental influences are possible models, not facts to assign without evidence.
+
+Do not infer parentage from resemblance alone. Breeding observed without following offspring to maturity does not establish successful multigenerational transmission.
+
+### Population size, effective size, and genetic drift
+
+Census population size is not effective population size. A large population may have few successful breeders, uneven sex ratios, or highly unequal reproductive contribution. Distinguish total individuals, mature individuals, known breeders, breeding groups, and effective population size. Estimate the latter only when reproductive structure and data support a defensible model.
+
+Genetic drift is random change in inherited variation across generations and may be influential in small or isolated populations. Do not describe every population change as natural selection. Drift, migration, mutation, selection, and demographic chance may operate together.
+
+### Inbreeding and genetic health
+
+Inbreeding increases the chance that some harmful recessive variants are expressed, but does not guarantee defects in every offspring. Possible outcomes include reduced fertility, lower embryo survival, developmental abnormalities, reduced disease resistance, and lower reproductive success. These are possible effects, not symptoms to assign automatically.
+
+Record evidence of related mating, isolation history, fertility and survival outcomes, alternative explanations, and confidence. Do not label a population genetically defective or doomed because it is small. Do not assume a large population has high effective diversity. Do not introduce unrelated breeding stock as an assumed natural recovery mechanism; gene flow requires actual movement and successful reproduction.
+
+### Gene flow, isolation, and connectivity
+
+Gene flow requires successful reproduction that transfers heritable material between populations. Physical movement, shared territory, seasonal contact, courtship, mating, viable offspring, and demonstrated genetic exchange are distinct evidence stages. Crossing a geographic barrier does not prove gene flow.
+
+Use established migration and range records. Do not create undocumented routes or genetic connections to make isolated populations appear connected. Geographic barriers, breeding seasons, behaviour, and habitat specialisation may reduce exchange without necessarily making it impossible.
+
+### Mutation and inherited novelty
+
+Mutation can introduce heritable variation, but its rate and effects must not be fabricated. Mutations are not purposeful responses to need. A population does not produce the exact trait it requires because conditions change. A new trait may be neutral, harmful, or beneficial depending on context, and may impose trade-offs.
+
+For a proposed novel inherited trait, record its first known occurrence, evidence of inheritance, whether its cause is genetic, developmental, environmental, or magical, its effects under observed conditions, and whether it spreads or remains rare. Do not assign precise mutation rates or dates without evidence.
+
+### Natural selection and evolutionary pressures
+
+Natural selection is differential reproductive success associated with heritable variation. Survival alone is insufficient: an individual may survive without reproducing, while another may reproduce successfully despite a shorter lifespan.
+
+Potential pressures include predation, disease, competition, food availability, climate, habitat structure, parasites, mating access, and disturbance. Identify the evidence for each pressure or label it a hypothesis. Avoid teleology: species do not evolve because they want, need, or decide to improve. Evolution has no guaranteed direction or endpoint.
+
+Traits can involve trade-offs. Greater size may demand more food; stronger armour may reduce mobility; conspicuous displays may improve mating access while increasing detection risk. These are possible patterns, not traits to assign without species-specific support.
+
+### Acclimation, behaviour, and adaptation
+
+Keep three processes distinct:
+- **Acclimation:** a reversible physiological adjustment within an individual's lifetime.
+- **Behavioural flexibility:** an individual changes actions in response to conditions.
+- **Evolutionary adaptation:** inherited variation changes in frequency across generations through differential reproductive success.
+
+Seasonal colour change, shelter-seeking, or altered activity does not by itself establish genetic adaptation. Population change across generations may reflect selection, drift, migration, or a combination. Not every useful trait is necessarily an adaptation; it may be neutral, ancestral, constrained, or useful only under past conditions.
+
+### Bottlenecks, founder effects, and speciation
+
+A bottleneck is a sharp population reduction that may remove variation by chance. A founder effect occurs when a new population is established by a limited subset of a source population. Record the event, timing, source, founders where known, and subsequent trajectory. Do not infer a bottleneck solely from present rarity.
+
+A new colony does not automatically become a new species. Isolation, inherited divergence, reproductive compatibility, and sufficient generations must be evaluated. Do not invent a deep pre-creation lineage for an organism created by an Ancient. After creation, its descendants may disperse, reproduce, vary, and evolve through ordinary biological processes unless a specific canon mechanism establishes otherwise.
+
+### Hybridisation and reproductive compatibility
+
+Hybridisation requires evidence of cross-population or cross-species reproduction, not similar appearance, shared habitat, or related names. Record parent taxa, confidence of identification, observed mating and viable offspring, survival to maturity, fertility, backcrossing, and whether the event was natural, managed, deliberate, or magical.
+
+Do not assume hybrids are always sterile, fertile, vigorous, or unstable. Outcomes must be observed. Magical changes to compatibility or inheritance require a distinct canon mechanism and explicit energy accounting; magic is not a generic explanation for unexplained offspring.
+
+### Generation time and evolutionary history
+
+Evolutionary timelines depend on generation length, inheritance, population structure, and selection or drift. Do not infer evolutionary rate from lifespan alone. Use Marrow's 26-hour day and 388-day year when recording ages and generational histories. Do not silently substitute Earth's calendar. Where generation length is unknown, avoid precise evolutionary timelines.
+
+### Ancient-created organisms and Ichor
+
+Preserve the distinction between an Ancient's original act of creation or alteration, inherited traits present at creation, later biological variation, and subsequent population-level evolution. Creation does not automatically prevent ordinary inheritance, mutation, drift, adaptation, or speciation.
+
+Ichor-associated changes and Seamrot remain governed by their established canon. Do not automatically classify Ichor-induced changes as ordinary mutation or assume they are inherited through the same mechanisms as genetic traits. Do not infer that proximity to a Seam makes an organism an Ichor consumer, detector, or metaboliser.
+
+### Conservation genetics and population management
+
+Genetic diversity can contribute to long-term resilience but is not the sole determinant of survival. Habitat, food, disease, demography, disturbance, and connectivity also matter. Do not declare a population secure solely because it appears diverse, or doomed solely because it appears isolated.
+
+Captive breeding, translocation, deliberate introduction, and managed gene flow are interventions. Record purpose, source individuals, destination, known risks, and outcomes. Do not present managed populations as untouched wild populations.
+
+### Required population-genetics record
+
+For each species or population, record only supported information:
+1. Observed individual variation and sample coverage.
+2. Heritable traits and evidence of inheritance.
+3. Population structure and geographic isolation.
+4. Reproductive participation and demographic structure.
+5. Genetic diversity, only where measured or defensibly inferred.
+6. Evidence of inbreeding or relatedness.
+7. Gene flow and successful reproductive connectivity.
+8. Bottlenecks, founder events, or population expansions.
+9. Novel inherited traits and their evidence.
+10. Selection pressures and documented trade-offs.
+11. Acclimation and behavioural flexibility, distinguished from evolution.
+12. Hybridisation and reproductive compatibility.
+13. Ancient creation or alteration history, where applicable.
+14. Ichor-related changes, kept distinct from ordinary genetics.
+15. Evidence source, sampling limits, confidence, and date.
+
+### Atlas-wide safeguards
+
+Do not alter established species descriptions, measurements, origins, or relationships while adding genetic context. Do not turn one unusual individual into a population trait, a population difference into a new taxon, survival into reproductive success, movement into gene flow, or usefulness into proof of adaptation. Do not treat rarity as proof of inbreeding or imminent extinction. Do not treat Ancient creation, Ichor effects, or magic as ordinary genetic mechanisms. Preserve unknown and unrecorded facts as such.
+
+The atlas should describe what is known, derive only what follows, and leave the rest open for future observation.

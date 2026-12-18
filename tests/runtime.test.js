@@ -559,6 +559,42 @@ const staleDecision = revisionSeedRuntime.acceptDecisionResponse(staleEnvelope, 
 }));
 ok(!staleDecision.ok && staleDecision.stale && staleDecision.reason === 'world revision changed',
   'runtime rejects a delayed decision response after authoritative world state changes');
+const decisionFiles = {};
+const decisionBaseStore = Persistence.createSaveStore({
+  readFile: name => decisionFiles[name] || '',
+  writeFile: (name, value) => { decisionFiles[name] = value; return true; }
+}, { prefix: 'decision-ledger-runtime' });
+const decisionRuntime = Runtime.createRuntime(testSeed, { saveStore: decisionBaseStore });
+Runtime.REQUIRED_READINESS.forEach(component => decisionRuntime.markReady(component, Readiness.createTestEvidence(component)));
+decisionRuntime.activate(true, 900);
+decisionRuntime.enterMarrow(900);
+const durableEnvelope = decisionRuntime.createDecisionEnvelope(fixtureId, envelopeSituation, {
+  decisionId: 'decision:durable:1', contextSchemaVersion: 'mind-context-v1',
+  providerConfigVersion: 'provider-config:1', idempotencyKey: 'idempotency:durable:1'
+});
+const pendingSaved = decisionBaseStore.load();
+ok(pendingSaved.ok && pendingSaved.state.decisionLedger.entries.some(entry => entry.envelope.decisionId === durableEnvelope.decisionId && entry.status === 'pending'),
+  'runtime durably writes a decision envelope before returning it to a provider');
+const recoveredDecisionRuntime = Runtime.createRuntime(pendingSaved.state, { saveStore: decisionBaseStore });
+recoveredDecisionRuntime.enterMarrow(901);
+const durableResponseIdentity = {
+  decisionId: durableEnvelope.decisionId, entityId: durableEnvelope.entityId,
+  worldRevision: durableEnvelope.worldRevision, mindRevision: durableEnvelope.mindRevision,
+  contextSchemaVersion: durableEnvelope.contextSchemaVersion,
+  providerConfigVersion: durableEnvelope.providerConfigVersion,
+  idempotencyKey: durableEnvelope.idempotencyKey
+};
+const recoveredAcceptance = recoveredDecisionRuntime.acceptDecisionResponse(durableEnvelope, Object.assign({}, durableResponseIdentity, {
+  proposal: { intention: 'resume the eligible action', action: { id: 'revision-action', targetId: 'self' } }
+}));
+ok(recoveredAcceptance.ok, 'a pending decision can be accepted after runtime restart using its persisted envelope');
+const acceptedSaved = decisionBaseStore.load();
+ok(acceptedSaved.ok && acceptedSaved.state.decisionLedger.entries.some(entry => entry.envelope.decisionId === durableEnvelope.decisionId && entry.status === 'accepted'),
+  'runtime persists the accepted proposal before consuming its in-memory decision');
+const recoveredReplay = recoveredDecisionRuntime.acceptDecisionResponse(durableEnvelope, Object.assign({}, durableResponseIdentity, {
+  proposal: { intention: 'resume the eligible action', action: { id: 'revision-action', targetId: 'self' } }
+}));
+ok(!recoveredReplay.ok && recoveredReplay.stale, 'durably settled decisions reject replay after restart');
 revisionSeedRuntime.leaveMarrow(800);
 const revisionSnapshot = revisionSeedRuntime.snapshot();
 ok(revisionSnapshot.worldRevision === revisionSeedRuntime.diagnostics().worldRevision,

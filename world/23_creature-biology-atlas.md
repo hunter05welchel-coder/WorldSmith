@@ -1416,3 +1416,86 @@ Future species entries should capture the following fields, using **Unknown** ra
 A population should not be called sustainable solely because the annual harvest is a small fraction of the standing count. The relevant comparison is between removals and the number of individuals that reach the population's reproductive stages, after natural mortality and environmental losses. This is especially important for long-lived dragons and whales, species with few eggs or slow maturation, and animals whose nesting sites are limited.
 
 Until those measurements exist, the atlas may describe observed abundance, known harvest, and plausible constraints, but it must not invent a maximum sustainable yield, replacement rate, or recovery time. The same standard applies to managed herds: births, deaths, slaughter, breeding-stock retention, forage availability, and losses to predators belong in one account.
+
+
+## Habitat Capacity, Resource Bottlenecks, and Range Limits
+
+Population size is constrained by more than food. Water, shelter, breeding sites, thermal refuges, safe movement corridors, and access to seasonal resources can each limit a species even when other resources are plentiful. This audit records the constraints already implied by Marrow's established habitats and identifies how they should be represented in future ecological records. It does not assign unsupported carrying-capacity numbers.
+
+### Greyroot woodland
+
+- **Canopy and nesting structure:** Mature bloodbirches and cherry trees provide the established upper-forest structure used by Cherry Drakes. Removing mature trees can reduce hollows, shade, sap sources, and fruiting habitat at once. Replanting a cleared patch does not immediately replace mature-tree functions.
+- **Forest-floor continuity:** The Mycel occupies roots and deadwood and breaks down organic remains. Repeated removal of deadwood, soil disturbance, and severing of root zones can change the habitat even where standing trees remain. The scale and speed of network recovery are not quantified.
+- **Seasonal food:** Cherry bloom concentrates nectar and fruit availability. Insects are also part of Cherry Drake diet, but the abundance and timing of each insect group are not measured. A strong blossom season should not be used as a proxy for year-round carrying capacity.
+- **Limiting factors:** Mature cavities, canopy continuity, sap and fruit production, insect availability, damp ground, and undisturbed root zones. No single factor is established as the universal limit.
+
+### The Sink and deep cave systems
+
+- **Organic input:** Cave ecosystems receive material through water, falling debris, carrion, and local damp-surface growth. The amount of imported organic matter varies by chamber and water connection. A cave with a river is not automatically productive if the river carries little organic material.
+- **Refuge and movement:** Crevices, ledges, dry shelves, and connected passages determine where small organisms can shelter and where larger predators can move. A collapse may open a route or destroy a refuge; the effect is local and can change again as debris settles.
+- **Ichor boundaries:** Seams and leavings create conditions distinct from ordinary cave habitat. Species associated with those places are not thereby immune to exposure. Ichor concentration, exposure duration, and physical access remain relevant to Seamrot and other established effects.
+- **Limiting factors:** Organic input, moisture, oxygen in water, suitable substrate, stable refuges, and safe passage. Collapse-driven carrion is a pulse, not a dependable annual food supply.
+
+### The Pale and Rimewater
+
+- **Terrestrial forage:** Pale Elk depend on Pale Lichen. The lichen's very slow growth makes the area and condition of grazing grounds central to herd pressure. Snow cover can make existing forage inaccessible without killing the lichen itself.
+- **Herd mobility:** Access between grazing patches and sheltered ground matters as much as total range area. A route blocked by deep snow, weather, or human activity can create a local shortage while other patches remain productive.
+- **Marine feeding habitat:** Rimewhales filter-feed on tiny marine life; Glassfloat is a candidate planktonic producer. Ice movement, light penetration, nutrient supply, and seasonal mixing may affect productivity, but no measured production map exists.
+- **Ice-edge habitat:** Seals and Icewyrms use cold-water and ice-edge environments. The distribution of breathing access, haul-out ground, prey, and sheltered juvenile habitat may constrain local populations. Exact breeding locations are not established for every species.
+- **Limiting factors:** Lichen biomass and access, winter severity, herd movement, marine primary production, ice-edge configuration, prey availability, and safe hunting conditions.
+
+### Spine and Deep Roads
+
+- **River productivity:** Blindfish and cave shrimp depend on connected underground water and organic input. Water flow, oxygen, temperature, sediment, and food carried from upstream can differ between rivers.
+- **Passage connectivity:** Rockfalls and blocked tunnels can isolate chambers or redirect water. A population in one connected river should not be assumed to replenish another separated system.
+- **Predator access:** Dark Drakes hunt in deep cave environments; their presence depends on access to prey and suitable dark refuge. Deepfolk settlements and fishing activity also remove biomass from the same waterways.
+- **Limiting factors:** Water quality, oxygen, organic input, refuge habitat, passage connectivity, and harvest intensity. No uniform density is assigned to all underground rivers.
+
+### Drownlands
+
+- **Tidal exchange:** Channels, mudflats, pools, and drowned woodland differ in how often tides refresh them. The same marsh can contain productive moving water and stagnant pockets within a short distance.
+- **Salinity gradient:** Freshwater, brackish, and more saline reaches support different communities. Drownfish and Mudclams are recorded as native to relevant aquatic settings, but their tolerance ranges and exact distribution along the gradient remain unmeasured.
+- **Mud and shallow-water habitat:** Mudglass Stilts and other wading birds depend on accessible shallow margins. Changes in water level can expose feeding ground or submerge it; the amount of suitable nesting ground is unknown.
+- **Disease boundary:** Greywater Fever spreads through standing water. Habitat suitability for wildlife does not imply that the water is safe for people, and wildlife presence is not evidence that an animal carries the disease.
+- **Limiting factors:** Tidal renewal, salinity, dissolved oxygen, mudflat area, shallow-water access, channel connectivity, and the availability of dry or elevated nesting and resting sites.
+
+### Ashward
+
+- **Thermal mosaic:** Ember Moss, Vent Lizards, Ashhounds, and Ashdrakes use different parts of the volcanic landscape. A vent field is a mosaic of warm rock, hotter ground, unstable surfaces, fumes, and cooler margins rather than one uniformly suitable habitat.
+- **Heat and water:** Warmth can support activity but also increases water loss and heat stress. The ability to tolerate hot rock does not establish tolerance of dehydration, every gas, or direct contact with lava.
+- **Ashdrake range:** The calderas and upper slopes provide the thermal base to which Ashdrakes return. Their hunting range extends beyond that base, but cold exposure over the sea can threaten their lift. Suitable hunting territory therefore does not equal suitable permanent habitat.
+- **Limiting factors:** Stable warm refuges, prey, water, oxygen quality, safe nesting ground, and the availability of routes between hunting areas and thermal refuge.
+
+### Warm Barrens
+
+- **Thermal gradient:** Warm cracks, Hot Wells, cooler margins, and ordinary sun-heated stone are distinct microhabitats. Warmcrack Skinks, Vent Lizards, and Barrens Basilisks must not be treated as if they occupy identical temperature ranges.
+- **Water and shade:** Warm ground can be physiologically costly when water and shade are scarce. A species' presence near a hot fissure does not establish that it can remain there through every season or weather condition.
+- **Ichor exposure:** The Hot Wells and Seams are hazards as well as landscape features. Hollowborn sensitivity to Seams supports route-finding but does not confer immunity to Seamrot.
+- **Limiting factors:** Thermal refuges, water, prey, shade, safe movement between microhabitats, and tolerable Ichor exposure.
+
+### Open seas and migration corridors
+
+- **Depth and pressure:** Deepwyrms, Gullet Squid, and Gullet Silverfish occupy deep-water environments; surface conditions cannot be used to infer conditions at depth. Vertical movement can expose animals to rapid changes in light, temperature, and pressure.
+- **Migration corridors:** Rimewhales and other marine animals move through waters that may be used by hunters and ships. A route can remain biologically important even when it is not visible from shore or regularly charted.
+- **Breathing and resting access:** Marine mammals and seal-like animals need access to the surface or suitable resting sites according to their physiology. Ice cover, storms, and disturbance can change access locally.
+- **Limiting factors:** Prey production, depth-specific habitat, oxygen and breathing access, ice configuration, migration routes, breeding refuges, and human hunting pressure.
+
+### Habitat fragmentation and local depletion
+
+A species can remain numerous across its full range while disappearing from a particular valley, rookery, river, or forest. Local loss may result from repeated hunting, timber removal, water diversion, pollution, blocked passages, disturbance of breeding sites, or loss of a thermal refuge. The reverse is also possible: a seasonal aggregation can make a species appear locally abundant without any increase in its total population.
+
+Future maps and simulations should therefore distinguish:
+- **Range:** the broad area a species can occupy over time.
+- **Occupied habitat:** places where it is actually recorded during a stated period.
+- **Breeding habitat:** places where reproduction is observed or strongly supported.
+- **Seasonal habitat:** feeding, migration, resting, or refuge areas used only during part of the year.
+- **Suitable but unoccupied habitat:** places with apparently appropriate conditions where the species has not been recorded.
+- **Historical range:** places where the species was previously recorded but is no longer confirmed.
+
+These categories must not be collapsed. A map showing a broad range should not imply that every cell contains the species, and a single sighting should not establish a breeding population.
+
+### Carrying-capacity evidence standard
+
+A defensible carrying-capacity estimate needs, at minimum, the area of accessible habitat, the amount of usable food or primary production, seasonal availability, water and shelter constraints, species-specific intake, competition, predation, disease, reproduction, and mortality. For migratory species, the estimate must include the connected seasonal range rather than one survey site.
+
+Where those measurements do not exist, record the limiting factors qualitatively and leave numerical capacity unknown. Do not convert “common,” “thousands,” a broad map range, or a single harvest figure into a population ceiling. The purpose of this atlas is to make later simulation more coherent, not to manufacture ecological precision that the world has not earned.

@@ -111,7 +111,10 @@
     const pendingDecisionEnvelopes = new Map();
     const consumedDecisionIds = new Set();
     let decisionLedger = DecisionLedger.createLedger(input.decisionLedger);
-    decisionLedger.entries.forEach(entry => { if (entry.status !== 'pending') consumedDecisionIds.add(entry.envelope.decisionId); });
+    decisionLedger.entries.forEach(entry => {
+      if (entry.status === 'pending') pendingDecisionEnvelopes.set(entry.envelope.decisionId, clone(entry.envelope));
+      else consumedDecisionIds.add(entry.envelope.decisionId);
+    });
     const saveStore = config.saveStore || null;
     let pendingSkip = input.pendingSkip == null ? null : clone(input.pendingSkip);
     let spatialState = input.spatialState == null
@@ -803,7 +806,7 @@
           consumedDecisionIds.add(decisionId);
           return { ok: false, stale: true, reason: freshness.reason };
         }
-        if (pendingEnvelope !== envelope) return { ok: false, stale: false, errors: ['response does not reference the exact issued decision envelope'] };
+        if (JSON.stringify(pendingEnvelope) !== JSON.stringify(envelope)) return { ok: false, stale: false, errors: ['response envelope does not match the durably issued decision'] };
         const validation = Decisions.validateEnvelopeResponse(envelope, response);
         if (!validation.ok) return { ok: false, stale: false, errors: validation.errors };
         validation.proposal.entityId = actualEntityId;

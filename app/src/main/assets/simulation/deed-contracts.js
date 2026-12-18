@@ -132,7 +132,30 @@
     };
   }
 
-  const API = { validate, readiness };
+  function authorize(deed, contract, registry) {
+    const ready = readiness(deed, contract);
+    if (ready.issues.length) return { authorized: false, status: 'blocked', issues: ready.issues };
+    if (!registry || typeof registry.descriptor !== 'function') {
+      return { authorized: false, status: 'blocked', issues: ['registered deterministic resolver registry is required'] };
+    }
+    const registered = registry.descriptor(contract.resolver.type);
+    if (!registered) return { authorized: false, status: 'blocked', issues: ['contract resolver type is not registered'] };
+    if (registered.version !== contract.resolver.version) {
+      return { authorized: false, status: 'blocked', issues: ['registered resolver version does not exactly match the contract'] };
+    }
+    const declared = contract.resolver.sourceReferences.slice().sort();
+    const actual = registered.sourceReferences.slice().sort();
+    if (JSON.stringify(declared) !== JSON.stringify(actual)) {
+      return { authorized: false, status: 'blocked', issues: ['registered resolver source references do not exactly match the contract'] };
+    }
+    return {
+      authorized: true, status: 'resolver-authorized',
+      deedId: deed.id, resolver: { type: registered.type, version: registered.version, sourceReferences: actual },
+      contract: clone(contract)
+    };
+  }
+
+  const API = { validate, readiness, authorize };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.WorldSimulationDeedContracts = API;
 })(typeof window !== 'undefined' ? window : this);

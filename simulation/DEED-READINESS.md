@@ -124,3 +124,12 @@ A strict validator now exists at `app/src/main/assets/simulation/deed-contracts.
 The validator rejects missing or ambiguous values, unsupported fields, ungrounded rules, unpinned resolvers, and incomplete rollback. It does not infer executable values from the prose fields or the Forms examples. The compiler now attaches an `executionReadiness` result to each Deed. All 106 current Deeds remain **blocked** because no separately authored structured execution contracts have been approved and supplied.
 
 Even a contract that passes structural validation is marked `contract-validated-awaiting-runtime-authorization`, never executable. Runtime authorization, registered resolver matching, atomic effect application, and recovery verification remain separate gates. This is intentional: a schema check must not quietly become permission to alter the world.
+
+
+## Transactional resource ledger foundation
+
+**Implementation update, 2026-12-18.** A canon-neutral resource ledger now supports explicitly sourced account creation, integer-only reservations, commit/consumption, and release. Every account requires an owner, resource identifier, unit, starting balance, and exact source reference. The engine does not seed resource inventories, prices, quantities, or ownership from assumptions. Reservation checks prevent overspending; committed consumption reduces balance exactly once; release restores availability without consuming the balance. Stable transaction IDs are idempotent, conflicting reuse is rejected, and stale ledger revisions are rejected.
+
+The runtime exposes `applyResourceTransaction` only while active and only when a durable save store exists. It stages the new ledger and causal journal event, saves the complete world snapshot, and only then swaps live state. Failed persistence therefore leaves the live ledger, journal, and world revision unchanged. Resource accounts, reservations, and transaction identities are included in snapshots and runtime recovery. Stillness rejects resource writes.
+
+**Scope boundary:** this is the resource-accounting primitive, not a complete Deed executor. No actual Marrow inventory, ownership, price, or resource quantities have been authored. Existing prose-only Deeds remain blocked. Next required work is contract-to-resolver binding and a full Deed lifecycle with explicit start, pause, resume, completion, cancellation, failure, compensation, and end-to-end recovery tests.

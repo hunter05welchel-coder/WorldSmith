@@ -3756,3 +3756,276 @@ Never infer population size from sightings alone, extinction from non-detection,
 Preserve existing species facts and established relationships. Mark estimates as estimates, retain unknowns where evidence is absent, and distinguish natural fluctuation from persistent decline. Conservation status is a dated assessment of evidence, not a permanent biological property.
 
 The governing rule is simple: assess the population that was actually measured, identify the process that is actually supported, and state the uncertainty that remains.
+
+
+## Comparative Anatomy, Evolutionary Development, and Functional Morphology Audit
+
+**Purpose:** Provide a rigorous framework for describing and comparing the bodies of Marrow's organisms. This audit connects anatomy to function, development, and evolutionary history without assuming that every organism follows an Earth vertebrate plan. It adds documentation standards and does not overwrite established anatomy, measurements, or species descriptions.
+
+### 1. Describe the organism before interpreting it
+
+Every anatomical account should begin with observable structure:
+- Overall body organisation and major regions.
+- Symmetry, if any, and the axis or axes used to describe it.
+- External coverings, surface structures, and openings.
+- Appendages, supports, attachment points, and specialised structures.
+- Major internal cavities and organ systems, where known.
+- Growth pattern and changes across life stages.
+- Visible variation among individuals.
+
+Separate direct description from functional interpretation. A structure may resemble a familiar organ without having the same function. A projection is not automatically a horn, a cavity is not automatically a lung, and a fin-like shape is not proof of aquatic propulsion. Use neutral anatomical descriptions until function is supported.
+
+Where a familiar term is useful, state whether it is a strict homologous structure, a functional analogy, or simply a descriptive resemblance. Do not imply shared ancestry from similar appearance alone.
+
+### 2. Body plans and symmetry
+
+Record body organisation without treating one plan as the default:
+- Radial, bilateral, asymmetrical, or other demonstrated organisation.
+- Distinct anterior/posterior, dorsal/ventral, or equivalent axes where meaningful.
+- Segmentation, repeated modules, fused regions, or unsegmented organisation.
+- Cephalisation or concentration of sensory and neural structures, where present.
+- Repeated appendage pairs, serial structures, or irregular appendage arrangements.
+- Internal or external support systems.
+
+Symmetry may change during development or between life stages. Some organisms may have a dominant functional axis despite irregular external form. Document the actual geometry and its developmental history.
+
+Do not impose head, torso, limb, or vertebral terminology on organisms whose anatomy does not support those divisions. Use species-specific terms consistently once defined.
+
+### 3. Homology, analogy, and convergence
+
+Distinguish three important comparisons:
+- **Homology:** Similarity due to inheritance from a shared ancestral structure, potentially modified for different functions.
+- **Analogy:** Similar function or role without demonstrated shared structural ancestry.
+- **Convergent evolution:** Independent evolution of similar traits under similar functional or environmental pressures.
+
+A wing, eye, shell, grasping appendage, or burrowing structure may evolve more than once. Similar function does not establish common origin. Conversely, homologous structures can look very different after evolutionary modification.
+
+Claims of homology should be supported by developmental pattern, detailed anatomy, transitional evidence, genetic or other inherited markers, and phylogenetic context where available. If ancestry is unknown, record the resemblance without choosing an evolutionary explanation.
+
+### 4. Structural support and material properties
+
+Document how an organism supports its body and resists mechanical loads. Possible systems include:
+- Internal rigid skeletons.
+- External shells, plates, or articulated coverings.
+- Hydrostatic support through pressurised fluid compartments.
+- Fibrous, muscular, or composite support.
+- Distributed support structures without a single central skeleton.
+- Mineralised, keratin-like, chitinous, collagenous, or other materials, only where composition is established.
+
+Record material properties separately from appearance. Hardness, stiffness, toughness, elasticity, density, fracture resistance, and wear resistance are different properties. A hard structure may be brittle; a flexible structure may be tough; a dense structure may still fail under repeated stress.
+
+Do not assign Earth material chemistry to a Marrow structure merely because it looks like bone, shell, horn, or metal. Use a comparative description or working hypothesis until composition is known.
+
+### 5. Muscles, movement, and force transmission
+
+For each movement system, identify:
+- Muscular or other force-generating tissue.
+- Attachment or anchoring points.
+- Levers, joints, tendons, membranes, and load paths.
+- Range of motion and mechanical constraints.
+- Antagonistic or stabilising structures.
+- Energy cost, heat production, and fatigue limits.
+- Differences between routine movement and maximum performance.
+
+Muscle volume alone does not establish strength. Force depends on physiological cross-sectional area, architecture, leverage, attachment geometry, fibre properties, and activation. Speed, endurance, acceleration, and lifting capacity are separate performance dimensions.
+
+Do not infer extraordinary strength from body size or dramatic descriptions. If a species has unusual force production, identify the supporting anatomy and the energetic and mechanical costs.
+
+### 6. Locomotor specialisation
+
+Describe locomotion by mechanism rather than familiar labels alone. Relevant modes include walking, running, climbing, digging, swimming, gliding, powered flight, undulation, peristalsis, jet propulsion, and other demonstrated movement.
+
+For each mode, document:
+- Propulsive structures and contact surfaces.
+- Gait or movement cycle.
+- Stability and balance.
+- Speed, acceleration, endurance, and manoeuvrability where measured.
+- Substrate or medium requirements.
+- Energy and heat costs.
+- Constraints imposed by body mass, appendage span, fluid density, pressure, and gravity.
+
+A species may use multiple locomotor modes at different life stages or in different environments. Record transitions and trade-offs rather than selecting one defining mode.
+
+Powered flight requires a coherent account of lift, thrust, control, mass, and energy. Gliding is not powered flight. Buoyancy is not lift from wings. A magical or unusual material contribution must retain its established mechanism and costs. In particular, floatstone-based lift in the relevant dragon life histories remains governed by existing canon; it does not justify assuming that every large flying organism uses floatstone.
+
+### 7. Feeding anatomy and digestive function
+
+Connect feeding structures to demonstrated diet and processing:
+- Capture, grasping, filtering, scraping, piercing, tearing, crushing, or swallowing structures.
+- Jaw, beak, proboscis, tentacle, tooth, radula-like, or other feeding mechanisms where present.
+- Digestive tract organisation and specialised chambers.
+- Mechanical processing, chemical digestion, fermentation, and absorption.
+- Symbiotic digestive partners only when evidenced.
+- Food storage, regurgitation, and waste elimination where documented.
+
+A structure's shape may suggest a feeding function, but diet and use require evidence. Teeth do not prove a particular prey species. A large mouth does not establish a large daily food requirement. Digestive anatomy does not by itself reveal the full diet.
+
+Record ontogenetic changes: juveniles may consume different foods, use different capture methods, or possess structures that are reduced or transformed in adulthood.
+
+### 8. Gas exchange, circulation, and transport
+
+Describe how gases, nutrients, wastes, heat, and signals move through the body. Possible systems include lungs, gills, tracheal networks, cutaneous exchange, internal fluid circulation, open transport systems, or other arrangements. Do not assume a closed blood vascular system.
+
+For each established system, record:
+- Exchange surface and its structure.
+- Transport medium and circulation mechanism.
+- Ventilation or fluid movement.
+- Oxygen or other respiratory-gas requirements, where relevant.
+- Waste removal and osmoregulation.
+- Environmental constraints such as pressure, salinity, temperature, or water availability.
+
+Do not call a structure a lung or gill based only on location or appearance. Demonstrate exchange function. A species may use different systems at different life stages or in different environments.
+
+### 9. Nervous, sensory, and control architecture
+
+Describe the distribution of sensory and processing structures without assuming a central brain. Possible arrangements include centralised nervous systems, distributed nerve networks, ganglia, specialised sensory clusters, or non-neural control systems.
+
+Record:
+- Sensory organs and their actual stimuli.
+- Signal transmission and processing structures.
+- Motor control and coordination.
+- Reflexes versus learned or flexible responses.
+- Redundancy and recovery after injury.
+- Developmental changes in sensory and neural organisation.
+
+Do not infer human-like cognition from a large neural structure, or dismiss cognition because the system is distributed. Sensory anatomy establishes what may be detected; behavioural evidence establishes what the organism actually detects and uses.
+
+Magic, Ichor exposure, and the exceptional minds of named beings must not be used as shortcuts to invent anatomical mechanisms.
+
+### 10. Reproductive anatomy and developmental structures
+
+Describe reproductive structures and processes separately from assumptions about mating behaviour or social organisation. Record:
+- Gamete production and delivery.
+- Fertilisation location and mechanism.
+- Embryonic or equivalent early development.
+- Gestation, brooding, egg development, budding, fragmentation, or other reproductive modes.
+- Parental or non-parental provisioning structures.
+- Developmental tissues and temporary organs.
+- Sexual dimorphism only where demonstrated.
+- Sterility, seasonal reproductive anatomy, and age-related changes where known.
+
+Do not assume that visually distinct individuals represent sexes, or that every organism has two sexes. Reproductive anatomy may be internal, external, distributed, alternating, or otherwise specialised. Preserve unknown reproductive biology as unknown.
+
+### 11. Developmental biology and body construction
+
+A developmental account should follow the organism from its earliest known stage through maturity and ageing. Record:
+- The sequence of major developmental stages.
+- When body axes and major regions become established.
+- Formation and differentiation of tissues and organs.
+- Growth rates and periods of rapid change.
+- Metamorphosis or other major structural transitions.
+- Temporary structures that are later lost or repurposed.
+- Environmental influences on development.
+- Developmental variation and congenital abnormalities where recorded.
+
+Distinguish continuous growth from determinate growth, and developmental transformation from ordinary size increase. Do not assume that juveniles are miniature adults. Their proportions, physiology, habitat, diet, and vulnerabilities may differ substantially.
+
+Where early development has not been observed, do not fill the sequence with a familiar animal's embryology. Mark the stage as undocumented.
+
+### 12. Evolutionary development and inherited body architecture
+
+Evolutionary developmental biology examines how inherited developmental processes produce anatomical variation across generations. It does not mean that an individual organism evolves its body plan during its lifetime.
+
+When comparing related organisms, investigate:
+- Shared developmental stages and tissue origins.
+- Conserved structures and altered developmental timing.
+- Changes in growth location, duration, or rate.
+- Loss, fusion, duplication, or repatterning of structures.
+- Differences between embryonic, juvenile, and adult anatomy.
+- Heritable variation and its developmental consequences.
+
+Use **heterochrony** only where a change in developmental timing or rate explains an inherited anatomical difference. Use **heterotopy** where a developmental process or structure occurs in a different location. These explanations require comparative evidence; they are not labels for any unusual shape.
+
+Do not assume that complex structures evolved in one leap or that every developmental similarity proves close relationship. Preserve uncertainty in lineage reconstruction.
+
+### 13. Allometry, scaling, and body-size limits
+
+Anatomical proportions often change with body size. Record dimensions and mass estimates with methods and uncertainty. Compare scaling relationships rather than assuming that a larger organism is a proportionally enlarged smaller one.
+
+Relevant properties include:
+- Surface area relative to volume.
+- Cross-sectional area of load-bearing structures.
+- Bone, shell, or support strength relative to mass.
+- Heat generation and heat loss.
+- Oxygen and nutrient transport distances.
+- Circulatory pressure and fluid movement.
+- Locomotor power and energy demand.
+- Reproductive output and developmental duration.
+
+A structure that works at small scale may fail when enlarged because mass, stress, diffusion distance, heat retention, and fluid dynamics do not scale identically. Do not use a simple square-cube argument as a complete analysis; geometry, material properties, posture, environment, and evolutionary adaptation also matter.
+
+Marrow's planetary gravity and physical scale must be included when assessing locomotion and structural support. Do not silently substitute Earth-normal conditions. Where the relevant local gravity or environmental parameters are not yet established, label calculations as conditional.
+
+### 14. Thermoregulation and internal environmental control
+
+Record how organisms maintain or tolerate internal conditions:
+- Internal heat production and metabolic heat.
+- Environmental heat absorption and loss.
+- Insulation, circulation, evaporative or other cooling.
+- Behavioural thermoregulation.
+- Dormancy, torpor, seasonal shutdown, or migration.
+- Water and ion balance.
+- Acid-base regulation and waste management.
+- Physiological tolerance versus preferred operating range.
+
+A tolerance limit is not an optimal condition. Survival at an extreme does not imply normal activity, growth, or reproduction there. Record the duration and cost of exposure.
+
+For organisms with heat-dependent structures or abilities, distinguish the heat source, storage, transfer, and loss. Preserve the established energy costs of magical and unusual biological mechanisms.
+
+### 15. Integrated functional morphology
+
+No anatomical system operates in isolation. Evaluate interactions among systems:
+- A larger feeding apparatus may increase capture ability but also mass and energy demand.
+- Armour may reduce injury while limiting mobility or heat loss.
+- Large sensory structures may improve detection while increasing maintenance costs or vulnerability.
+- Reproductive investment may compete with growth, immunity, and survival.
+- High locomotor performance may require specialised circulation, respiration, and heat management.
+
+A functional explanation should identify the structure, mechanism, performance benefit, cost, and limiting condition. Avoid single-purpose explanations when a structure may serve multiple functions or have changed function over evolutionary time.
+
+Where a proposed function is uncertain, list competing hypotheses and the evidence that would distinguish them.
+
+### 16. Anatomical variation, injury, and abnormality
+
+Distinguish normal variation from pathology:
+- Individual variation within the species.
+- Age- and sex-associated variation.
+- Seasonal or reproductive changes.
+- Developmental polymorphism.
+- Injury, disease, parasites, and acquired deformity.
+- Congenital or inherited abnormalities.
+- Environmental or Ichor-associated changes where established.
+
+Do not define a species from one unusual individual. Do not call an uncommon but healthy morph a disease. A visible difference is not necessarily inherited, and an inherited difference is not automatically an adaptation.
+
+Record whether the feature affects survival, movement, feeding, reproduction, sensory function, or social interaction. Avoid assigning suffering, disability, or behavioural consequences without evidence.
+
+### 17. Comparative anatomy record
+
+Each species entry should be able to distinguish these fields:
+
+1. **Body plan:** Organisation, symmetry, axes, segmentation, and major regions.
+2. **External anatomy:** Coverings, appendages, openings, and visible structures.
+3. **Internal anatomy:** Established organs, cavities, support, and transport systems.
+4. **Material composition:** Confirmed substances, measured properties, and unresolved composition.
+5. **Musculoskeletal function:** Force generation, support, joints, and mechanical limits.
+6. **Locomotion:** Modes, mechanisms, performance, and environmental constraints.
+7. **Feeding and digestion:** Structures, processing, diet evidence, and developmental change.
+8. **Respiration and circulation:** Exchange and transport mechanisms.
+9. **Sensory and neural organisation:** Detectors, processing, control, and demonstrated capabilities.
+10. **Reproductive anatomy:** Structures and confirmed reproductive processes.
+11. **Development:** Known stages, transitions, growth, and missing observations.
+12. **Physiological regulation:** Heat, water, ions, and internal conditions.
+13. **Scaling:** Measured dimensions, mass, allometry, and conditional limits.
+14. **Variation:** Normal, developmental, pathological, and inherited differences.
+15. **Comparative interpretation:** Homology, analogy, convergence, and phylogenetic uncertainty.
+16. **Evidence state:** Known, derived, working estimate, unrecorded, or unknown.
+17. **Provenance:** Observation, specimen, measurement, source, and date.
+
+### 18. Atlas-wide safeguards
+
+Do not force every organism into a vertebrate body plan, infer ancestry from resemblance, assign function from shape alone, or use an Earth species as a complete anatomical template. Do not infer material composition from colour or hardness, powered flight from wings, respiration from a cavity, or cognition from brain-like appearance.
+
+Keep observation, measurement, functional interpretation, and evolutionary explanation separate. Record developmental stages as observed, not as assumed. Treat scaling calculations as conditional on real body dimensions, materials, gravity, and environment. Preserve all existing species-specific anatomy and named canon; this audit supplies comparative standards, not permission to redesign organisms.
+
+The governing rule is to explain what a structure is, how it works, how it develops, and what evidence supports its evolutionary interpretation, without pretending those are the same question.

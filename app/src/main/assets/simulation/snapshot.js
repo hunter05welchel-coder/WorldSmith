@@ -10,6 +10,8 @@
     ? require('./spatial-state.js') : root.WorldSimulationSpatialState;
   const DecisionLedger = typeof module !== 'undefined' && module.exports
     ? require('./decision-ledger.js') : root.WorldSimulationDecisionLedger;
+  const ResourceLedger = typeof module !== 'undefined' && module.exports
+    ? require('./resource-ledger.js') : root.WorldSimulationResourceLedger;
 
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
 
@@ -36,7 +38,8 @@
       journal: clone(input.journal || []),
       mindBibles: (input.mindBibles || []).map(mind => Minds.createMindBible(mind)),
       pendingSkip: input.pendingSkip == null ? null : clone(input.pendingSkip),
-      decisionLedger: input.decisionLedger == null ? DecisionLedger.createLedger() : DecisionLedger.createLedger(input.decisionLedger)
+      decisionLedger: input.decisionLedger == null ? DecisionLedger.createLedger() : DecisionLedger.createLedger(input.decisionLedger),
+      resourceLedger: input.resourceLedger == null ? ResourceLedger.createLedger() : ResourceLedger.createLedger(input.resourceLedger)
     };
     if (input.spatialState != null) snapshot.spatialState = clone(input.spatialState);
     const result = validateSnapshot(snapshot);
@@ -60,6 +63,10 @@
         if (snapshot.spatialState.worldTimeMs !== snapshot.worldElapsedMs) errors.push('spatial state world time does not match the saved clock');
         if (snapshot.spatialState.lastEventSequence !== snapshot.lastEventSequence) errors.push('spatial state event cursor does not match the journal');
       } catch (error) { errors.push('spatial state: ' + error.message); }
+    }
+    if (snapshot.resourceLedger != null) {
+      const ledger = ResourceLedger.validateLedger(snapshot.resourceLedger);
+      if (!ledger.ok) errors.push.apply(errors, ledger.errors.map(error => 'resource ledger: ' + error));
     }
     if (snapshot.decisionLedger != null) {
       const ledger = DecisionLedger.validateLedger(snapshot.decisionLedger);

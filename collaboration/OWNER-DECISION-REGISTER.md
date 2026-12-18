@@ -98,3 +98,8 @@ Other previously established canon guardrails in the same log include the one-wa
 As of 2026-12-18, the decision-ledger foundation is connected to runtime snapshot creation, staged process checkpoints, and runtime decision issuance/acceptance. Issuance persists before an envelope is exposed; pending envelopes restore after restart; accepted normalized proposals and stale expirations persist before in-memory consumption; duplicate replay is rejected. The runtime restart/replay regression is included in CI.
 
 This closes only the durable-envelope lifecycle portion. The accepted-proposal-to-world transaction remains open: proposal acceptance must still be staged with memory effects, Deed/process execution, resources, clock changes, causal events, and spatial projection as one recoverable commit. Provider gateway, provider adapters, credential vault, budget reservations, concurrent dispatch, production process catalogue, complete visual projection, and real production readiness verifiers remain unimplemented. Stillness, activation gate, and world clock remain unchanged.
+
+
+## Implementation progress checkpoint: provider budget accounting
+
+A provider-neutral hard-budget accounting module now supports integer microdollar reservations, idempotent request keys, hard-limit checks over both settled usage and reserved maximums, uncertain reservations when a provider outcome is unknown, and usage reconciliation using token-count fields only. This implements the accounting primitive for AI-02 but is not yet connected to persistent orchestration storage or provider dispatch. The $10–$30/month target is unchanged, no provider is selected, and no API spending is enabled.

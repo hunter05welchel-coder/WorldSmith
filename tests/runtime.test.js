@@ -809,7 +809,7 @@ ok(deedStarted.ok && deedStarted.execution.status === 'running' &&
 const deedPaused = deedRuntime.transitionDeedExecution('runtime-execution-1', { action: 'pause', expectedRevision: 1 });
 ok(deedPaused.ok && deedPaused.execution.status === 'paused',
   'Deed pause is persisted with revision checking');
-assert.throws(() => deedRuntime.transitionDeedExecution('runtime-execution-1', { action: 'complete', expectedRevision: 2 }), /resolver effects and resource settlement/); checks++;
+assert.throws(() => deedRuntime.transitionDeedExecution('runtime-execution-1', { action: 'complete', expectedRevision: 2 }), /resolver-produced world effects/); checks++;
 const deedRecovery = Runtime.loadRuntime(deedStore, { processResolvers: deedRegistry });
 ok(deedRecovery.ok && deedRecovery.runtime.deedExecutions()[0].status === 'paused' &&
   deedRecovery.runtime.resourceLedger().accounts[0].reserved === 2,

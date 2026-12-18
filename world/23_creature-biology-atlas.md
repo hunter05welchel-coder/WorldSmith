@@ -183,6 +183,14 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 | Sink Crawlers | A few thousand in the Sink and deep Spine caves | Pony-sized; roughly 300–700 kg | 60 years or more recorded; egg-laying with slow juvenile growth is the working model | Large cave scavenger and predator; prey for hydras and dark drakes |
 | Vent Lizards | Common on Ashward vents and warm Barrens ground | Hand-long; about 15–25 cm and 30–100 g | 2–5 years; small egg clutches in warm cracks are the working model | Insect predator and prey for larger vent animals |
 | Wailers | A few hundred in Drownlands tidal channels | Human-sized fish; about 1.5–2 m and 50–100 kg | 15–25 years; channel spawning is the working model | Ambush predator using a lure that mimics a drowning person's arm |
+| Blossom Moths | Seasonal abundance in Greyroot blossom stands | 2–3 cm wingspan | Life cycle and lifespan not surveyed | Flower-visiting insect and prey for Cherry Drakes |
+| Greyfin Seals | Scattered colonies in Hollow Sea and Rimewater | 1.8–2.4 m; 120–220 kg | Breeding interval and lifespan not surveyed | Cold-water mammal and prey for Ashdrakes and Icewyrms |
+| Highroost Bats | Seasonal colonies in high caves and cliff roosts | 25–40 cm wingspan | Reproduction and lifespan not surveyed | Aerial insectivore and prey for Stormdrakes and Sink Hydras |
+| Rime Shoalfish | Large shifting schools in Rimewater | 35–60 cm; 0.7–2.5 kg | Reproduction and lifespan not surveyed | Cold-water forage fish for seals and Icewyrms |
+| Seam Kestrels | Common at suitable Sink and high-country cliffs | 28–36 cm body length | Pair nesting; clutch and lifespan not surveyed | Small cliff bird and prey for Sink Hydras / Stormdrakes |
+| Stoneveil Fungus | Local cave mats in humid Spine and Sink chambers | Patch-forming; dimensions variable | Growth rate and reproductive cycle not surveyed | Cave decomposer and base of invertebrate food web |
+| Understone Mites | Numerous in moist cave microhabitats | 1–3 mm | Life cycle and lifespan not surveyed | Fungal grazer and prey for Sink Crawlers |
+| Vent Midges | Dense emergences around suitable warm Ashward vents | 4–7 mm | Life cycle and lifespan not surveyed | Vent insect and prey for Vent Lizards |
 | Cinder Beetles | Dense local colonies around warm soot and foundry debris | 1–2 cm; mass unmeasured | Life cycle and lifespan not yet surveyed | Detritivore and prey for Sootwings |
 | Drownfish | Common in connected Drownlands channels and estuaries | 45–75 cm; 2–6 kg | Reproduction and lifespan not yet surveyed | Brackish fish and prey for Mirewyrms |
 | Forge Roaches | Locally abundant in warm foundry and chimney debris | 2–4 cm; mass unmeasured | Reproduction and lifespan not yet surveyed | Scavenging insect and prey for Sootwings |
@@ -443,6 +451,79 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Reproduction and development:** Spawning depth, egg type, clutch size, juvenile growth, and lifespan are unrecorded. Schooling behavior alone does not establish a particular breeding system.
 - **Ecological relationships:** Deepwyrms eat it; it consumes smaller pelagic organisms and may compete with Gullet Squid for some prey.
 - **Measurements still needed:** Depth and pressure tolerance, vertical migration, prey identification, breeding grounds, age structure, and abundance estimates.
+
+
+
+### Blossom Moths — Biological Notes
+
+- **Classification and body plan:** Small moth with a 2–3 cm wingspan, soft body, cream wings with rose-brown margins, and a long coiled feeding tube.
+- **Habitat and season:** Greyroot cherry groves and flowering Bloodbirch stands. Adults are seasonally abundant during spring bloom.
+- **Diet and development:** Adults drink nectar; larvae feed on selected leaves and buds. The exact larval host range and developmental duration are not yet recorded.
+- **Ecological role:** Cherry Drakes eat adult moths. Blossom Moths visit flowers, but their contribution to pollination has not been measured and is not assumed.
+- **Measurements needed:** Host plants, larval stages, seasonal emergence, adult lifespan, nectar use, and actual pollen transfer.
+
+### Vent Midges — Biological Notes
+
+- **Classification and body plan:** Slender flying insect, 4–7 mm long, with narrow wings.
+- **Habitat:** Warm, damp cracks and mineral films around Ashward vents. Larvae develop in wet mineral sediment; adults gather in clouds near warm surfaces.
+- **Diet and development:** Larvae consume microbial films and fine organic matter. Adults are prey for Vent Lizards. Exact larval diet and emergence cycle require observation.
+- **Physiology:** Their range depends on moisture as well as warmth; dry or excessively hot vent margins are unsuitable.
+- **Measurements needed:** Heat and moisture limits, larval development, emergence season, adult lifespan, and local abundance.
+
+### Greyfin Seals — Biological Notes
+
+- **Classification and body plan:** Cold-water marine mammal with a streamlined body, slate-grey back, pale mottled underside, broad foreflippers, and thick blubber; adults 1.8–2.4 m and 120–220 kg.
+- **Habitat:** Cold coastal waters and ice margins of the Hollow Sea and Rimewater. They haul out on remote rock shelves and floes.
+- **Diet and behavior:** Feed mainly on schooling fish and squid; forage alone or in small groups and rest in colonies.
+- **Physiology:** Blubber insulates in cold water and oxygen storage supports diving. They are vulnerable while hauled out and to large aquatic predators.
+- **Ecological links:** Icewyrms hunt them in the Rimewater. Ashdrakes sometimes take seals while hunting over the Hollow Sea. Rime Shoalfish is a major prey item.
+- **Measurements needed:** Dive depth and duration, breeding season, pup survival, lifespan, colony size, migration, and predation rates.
+
+### Rime Shoalfish — Biological Notes
+
+- **Classification and body plan:** Cold-water schooling fish with silver-blue body, dark dorsal bars, blunt head, and forked tail; adults 35–60 cm and 0.7–2.5 kg.
+- **Habitat:** Rimewater and cold shelf waters near the ice edge, beneath seasonal ice and in open leads.
+- **Diet:** Feeds on small drifting animals and crustaceans. Dense schools attract Greyfin Seals and Icewyrms.
+- **Physiology and behavior:** Cold-adapted and strongly schooling. Ice and shoreline can trap or compress schools, increasing predation risk.
+- **Reproduction:** Spawning site, egg type, breeding season, and lifespan remain unrecorded.
+- **Measurements needed:** Diet composition, seasonal movement, spawning, age structure, school density, and harvest sustainability.
+
+### Seam Kestrels — Biological Notes
+
+- **Classification and body plan:** Small cliff-country bird with long wings, ash-brown upper feathers, pale underside, hooked beak, and short forked tail; body length 28–36 cm.
+- **Habitat:** Rock rims, high ledges, and broken cliffs around the Sink and nearby high country.
+- **Diet and behavior:** Hunts insects and small cave-edge animals; glides over sinkholes and cliff faces. Pairs nest on inaccessible shelves.
+- **Ecological links:** Sink Hydras take birds, including Seam Kestrels, when they enter hunting range. Stormdrakes may take them where their high-country ranges overlap.
+- **Reproduction:** Pair nesting is established in this entry; clutch size, incubation, fledging, and lifespan remain unmeasured.
+- **Measurements needed:** Diet, nesting success, clutch size, migration, population trend, and predation pressure.
+
+### Highroost Bats — Biological Notes
+
+- **Classification and body plan:** Small flying mammal with dark leathery wings, broad ears, and narrow muzzle; wingspan 25–40 cm, body 7–11 cm.
+- **Habitat:** Deep crevices and high caves in the Spine, Sink escarpments, and exposed mountain ridges.
+- **Diet and behavior:** Eats flying insects and locates prey by echolocation. Large seasonal roosts split and regroup as insect availability and shelter change.
+- **Physiology:** Powered flight and high-frequency calls support night hunting. Daylight roosting, cold snaps, and cave disturbance are significant risks.
+- **Ecological links:** Stormdrakes snatch them from the air; Sink Hydras take them when hunting near cave openings. They consume Blossom Moths, Vent Midges, and other flying insects.
+- **Reproduction:** Roosting colonies are observed, but mating, pup number, nursing period, maturity, and lifespan remain unrecorded.
+- **Measurements needed:** Echolocation range, seasonal migration, insect intake, breeding cycle, pup survival, and colony size.
+
+### Stoneveil Fungus — Biological Notes
+
+- **Classification and form:** Pale grey-white cave fungus forming sheets and short clustered fruiting cups over damp stone and buried organic material.
+- **Habitat:** Cool, humid cave walls, sheltered cracks, and organic deposits in the Spine and Sink.
+- **Nutrition:** Decomposer that absorbs nutrients from dead organic matter and associated films. It does not photosynthesize.
+- **Ecological links:** Provides food and substrate for Understone Mites and other cave invertebrates, which in turn support Sink Crawlers.
+- **Growth and reproduction:** Colony expansion and fruiting are observed as the working model; exact growth rate, spore production, dispersal, and lifespan remain unmeasured.
+- **Measurements needed:** Nutrient sources, moisture limits, fruiting cycle, spore dispersal, growth rate, and effects of cave disturbance.
+
+### Understone Mites — Biological Notes
+
+- **Classification and body plan:** Minute pale cave arthropod, approximately 1–3 mm long, with eight legs and sensory bristles.
+- **Habitat:** Moist stone seams, fungal mats, and organic debris in deep caves and Sink fissures.
+- **Diet:** Grazes fungal threads, spores, and decomposing particles, including Stoneveil Fungus.
+- **Ecological role:** Small prey for Sink Crawlers and part of the cave detritus cycle. Their abundance depends on humidity, stable microclimates, and fungal growth.
+- **Life history:** Moulting and egg laying are expected for a mite-like arthropod but remain unobserved in this species. No clutch size or lifespan is assigned.
+- **Measurements needed:** Anatomy, feeding rate, life stages, humidity limits, reproduction, and contribution to cave nutrient cycling.
 
 
 

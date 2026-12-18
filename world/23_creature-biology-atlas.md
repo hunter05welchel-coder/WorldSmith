@@ -1499,3 +1499,91 @@ These categories must not be collapsed. A map showing a broad range should not i
 A defensible carrying-capacity estimate needs, at minimum, the area of accessible habitat, the amount of usable food or primary production, seasonal availability, water and shelter constraints, species-specific intake, competition, predation, disease, reproduction, and mortality. For migratory species, the estimate must include the connected seasonal range rather than one survey site.
 
 Where those measurements do not exist, record the limiting factors qualitatively and leave numerical capacity unknown. Do not convert “common,” “thousands,” a broad map range, or a single harvest figure into a population ceiling. The purpose of this atlas is to make later simulation more coherent, not to manufacture ecological precision that the world has not earned.
+
+
+## Species Interactions and Ecological Relationships
+
+This audit records how organisms affect one another beyond simple predator-and-prey lists. An interaction is only treated as established when the source canon or a recorded observation supports it. Shared habitat, similar diet, or physical proximity alone does not prove a relationship.
+
+### Interaction evidence classes
+
+- **Recorded interaction:** The source material directly states that one organism eats, shelters in, damages, uses, or otherwise interacts with another.
+- **Strong biological inference:** The relationship follows from established anatomy or behaviour, but has not been directly documented. Keep it labelled as derived.
+- **Candidate relationship:** The organisms could interact under known conditions, but evidence is insufficient to establish that they do.
+- **Unrecorded:** No reliable observation has been preserved. This is not evidence that the interaction never occurs.
+- **Unknown by nature or inaccessible:** The relationship cannot currently be observed or resolved with available methods.
+
+A relationship can be established in one direction without establishing every consequence. An animal eating fruit does not prove it pollinates the plant; an animal carrying a parasite does not prove it transmits a disease; a fungus growing near roots does not prove mutual benefit.
+
+### Feeding, competition, and resource overlap
+
+Recorded feeding relationships remain the foundation of the food web. The atlas should distinguish direct observations from broad diet categories and should not promote a possible prey item into a confirmed species-specific link without evidence.
+
+Competition is possible when organisms use the same limiting resource at the same place and time. Similar diets alone do not prove meaningful competition. To establish it, field records should show overlap in resource use and a measurable effect such as reduced access, displacement, poorer condition, or reduced breeding success.
+
+- **Pale Elk and Pale Lichen:** The dependence of Pale Elk on Pale Lichen is recorded. Competition within and between herds is a reasonable ecological possibility where grazing patches are limited, but its intensity and effects have not been measured.
+- **Ashdrakes and other predators:** Ashdrakes consume several kinds of prey, while other Ashward predators also require animal food. This creates potential overlap, not proof of direct competition or routine displacement.
+- **Underground river consumers:** Blindfish, Cave Shrimp, and larger cave predators are connected by recorded feeding relationships. The same river may support fishing by Deepfolk and feeding by wild predators. Human harvest is an additional removal from the system, not a natural predator.
+- **Drownlands consumers:** Fish, shellfish, seals, wading animals, and marsh predators use overlapping aquatic resources. The exact degree of competition varies with tide, salinity, water depth, and season; it is not quantified.
+- **Industrial scavengers:** Forge Roaches, Soot Rats, and Cinder Beetles use waste, scraps, or decomposing material in settlements and industrial spaces. Their resource overlap may cause competition, but abundance and displacement have not been recorded.
+
+### Shelter, substrate, and physical modification
+
+An organism can alter habitat without being a keystone species or deliberately engineering an ecosystem. Record the physical effect first; assign broader ecological importance only when evidence supports it.
+
+- **Cherry Drakes and hollow trees:** Cherry Drakes nest in hollow Bloodbirches and other suitable trees. This is a recorded shelter relationship. No claim is made that the drakes create the hollows or improve tree health.
+- **Dark Drakes and cave structure:** Dark Drakes use deep caves, ledges, and climbing surfaces. Their presence is associated with suitable cave structure; they are not established as builders or excavators of the passages.
+- **Marsh Tusks:** Their rooting behaviour disturbs marsh soil and vegetation. The scale of this disturbance, its effects on plant succession, and whether other species benefit from it have not been measured.
+- **Marsh Seals and haul-out ground:** Seals use banks and other resting places. Repeated occupation may affect local substrate, but no quantified habitat modification is established.
+- **Sink collapses:** A collapse can expose material, create temporary carrion access, block passages, or open new routes. These are geological disturbance effects, not actions by the organisms living nearby.
+
+### Plants, fungi, and possible symbiosis
+
+The presence of two organisms in the same root zone or substrate is not sufficient to establish mutualism.
+
+- **Mycel and Bloodbirch:** Mycel threads occur around Bloodbirch roots. The physical association is recorded; nutrient exchange, protection, parasitism, and mutual benefit remain unresolved. Do not label it a mycorrhizal partnership without evidence.
+- **Mycel and Gravecap:** Gravecap is associated with graves, battlefields, fever pits, and bodies reached by Mycel threads. The exact relationship, nutrient source, and role of either organism remain unresolved. Gravecap must not be described as feeding on souls or as a confirmed decomposer of corpses.
+- **Stoneveil Fungus:** Its cave growth and mineral-associated surfaces are recorded in the atlas. It does not eat stone. Its organic nutrient source and relationship with other cave organisms remain open.
+- **Ember Moss:** Its occurrence on warm volcanic rock and slow-burning properties are recorded. No animal food, pollination, or nitrogen-fixing relationship is established.
+- **Pale Lichen:** Pale Elk grazing on it is recorded. Its growth is extremely slow. The exact fungal and photosynthetic partners, if any, have not been characterized in the surviving observations.
+
+### Pollination, seed dispersal, and plant reproduction
+
+Do not infer pollination from nectar feeding, flower visitation, or seasonal swarming. A pollination relationship requires evidence that an animal transfers viable pollen and contributes to plant reproduction.
+
+Cherry Drakes feed on nectar and gather around cherry bloom. Blossom Moths and other flying insects also occur in plant-rich habitats. These are plausible candidate pollinators, not confirmed pollinators. No named animal is currently assigned a proven pollination role solely from feeding behaviour.
+
+Likewise, fruit consumption does not prove effective seed dispersal. A dispersal record needs evidence that viable seeds survive handling and reach a site where they can germinate. Until such observations exist, keep animal-mediated pollination and dispersal unassigned.
+
+### Parasitism, disease, and exposure
+
+Disease ecology must remain separate from predation, ordinary injury, Ichor exposure, and supernatural or magical effects. An organism is not a disease vector merely because it lives where a disease occurs.
+
+- **Greywater Fever:** Standing water is the recorded transmission condition. No animal reservoir, insect vector, or wildlife carrier is established. Do not assign the disease to Mudclams, Drownfish, Marsh Seals, Mudglass Stilts, or any other Drownlands organism without evidence.
+- **Seamrot:** This is associated with prolonged Ichor exposure. Organisms living near Seams are not automatically infected, immune, or adapted to Ichor. Exposure concentration and duration matter.
+- **Husk-lung:** Wither-decayed dust is the established exposure concern. Do not invent a biting, parasitic, or animal-vector pathway.
+- **Ordinary parasites:** The existence of parasites is biologically plausible, but no unnamed parasite should be silently attached to a named species as established canon. Record a parasite only when its host, route of transmission, life stage, and observed effects are supported.
+- **Predation and disease:** A predator consuming a sick animal does not prove it transmits the illness. Scavenging, infection, and vector competence are separate questions.
+
+### Human use, domestication, and introduced populations
+
+Human use changes ecological pressure, but it does not automatically change a wild species into a domesticated one.
+
+- Ashhounds are recorded as wild animals that can be tamed and used as guard dogs or mounts. This does not establish a fully domesticated population or erase their wild behaviour.
+- Pale Elk are kept in clan-owned herds. Herd ownership and management are recorded; the degree of selective breeding and physiological domestication is not established.
+- Rimewhales are harvested, with the recorded annual catch kept distinct from total population and sustainable yield.
+- Tidekin hunting of Mirewyrms, Pale hunting of Icewyrms, and Deepfolk fishing are forms of human or people-driven mortality. Their effect on local populations depends on effort, access, season, and reproduction.
+- Captive Cherry Drakes and other collected wild organisms remain captive wild individuals unless a sustained domesticated lineage is documented.
+- When an Ancient gifts an animal to a kingdom, the animal begins where it is placed. If it is later sold, given away, escapes, and breeds in the wild, its descendants may establish a new population and range. The founding event, movement, breeding success, and later range expansion should be tracked separately. A single escaped individual is not yet an established wild population.
+
+### Interaction records for future fieldwork
+
+For each newly observed relationship, preserve:
+1. The organisms and life stages involved.
+2. The location, habitat, season, and environmental conditions.
+3. The behaviour directly observed, without inferred motive.
+4. Whether the observation was repeated or independently confirmed.
+5. The measured effect, if any, on survival, growth, reproduction, or resource access.
+6. The evidence class and any plausible alternative explanation.
+
+The simulation and future field atlas should represent relationships as evidence-bearing links, not permanent labels. A feeding link may be seasonal; a shelter relationship may apply only to juveniles; a disease exposure may depend on water conditions; a competition effect may disappear when a resource becomes abundant. Unknown relationships remain unknown until the world supplies evidence.

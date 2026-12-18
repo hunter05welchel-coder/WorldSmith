@@ -31,6 +31,7 @@ This register tracks every organism currently named in the established creatures
 
 | Organism | Source status | Existing image/catalog status | Separate biochart status | Asset / audit note |
 |---|---|---|---|
+| Greyhorns | Approved supporting organism | Not started | Not started | Hoofed herd mammal; separate biochart pending. |
 | Ashdrakes | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Ashhounds | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Barrens Basilisks | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
@@ -84,6 +85,7 @@ This register tracks every organism currently named in the established creatures
 | Stoneveil Fungus | New canon addition | Not started | Not started | Cave decomposer and food source for cave invertebrates. |
 | Understone Mites | New canon addition | Not started | Not started | Small cave prey for Sink Crawlers. |
 | Vent Midges | New canon addition | Not started | Not started | Flying insect prey for Vent Lizards. |
+| Cave Shrimp | Proposed addition | Not started | Not started | Supporting cave-river organism; separate biochart pending. |
 
 ### Related peoples and species
 

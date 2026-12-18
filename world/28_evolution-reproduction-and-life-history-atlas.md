@@ -1123,3 +1123,88 @@ Measurements should include sample size, age or stage, environmental conditions,
 Newly added organisms require complete catalogue and atlas entries. Their early-life biology may remain unknown until observed; a complete entry does not require fabricated certainty.
 
 **Governing principle:** Development is a sequence of distinct biological states. Describe what is observed, distinguish it from inference, and never assume an organism's earliest life resembles its adult form.
+
+---
+
+## Species-Specific Life-History Records — Evidence Ledger
+
+This ledger records what is actually established for selected non-dragon organisms and identifies the life-history variables that remain open. It does not fill gaps with generic mammal, fish, bird, or insect defaults. A blank field is not permission for the simulation to improvise a reproductive cycle.
+
+### Ashhounds
+- **Recorded social unit:** Packs of six to twelve; wild population described as a few thousand on Ashward slopes.
+- **Recorded human-managed lives:** Some are tamed as guards; specific individuals are yoked and ridden by the Concord's war-queens.
+- **Unknown:** Sex-specific roles, mating season, gestation, litter size, den sites, nursing, age at independence, maturity, lifespan, and juvenile survival.
+- **Life-history boundary:** Pack size is not litter size, and the existence of tamed individuals does not establish a domesticated breeding population.
+
+### Greyhorns
+- **Recorded population structure:** Wild mountain populations and domesticated Hollowborn stock; wild population and managed herd totals are unrecorded.
+- **Recorded development:** No species-specific birth, nursing, horn-growth, or maturity schedule is established.
+- **Unknown:** Mating system, breeding season, gestation, offspring number, calving sites, juvenile survival, age at first reproduction, lifespan, and rate of domestication-related change.
+- **Life-history boundary:** Hoofed herd-mammal anatomy supports comparison with other mammals only. It does not establish a particular rut, gestation length, litter size, or cud-chewing behaviour.
+
+### Blindfish
+- **Recorded ecology relevant to development:** Common in underground rivers; feed on Cave Shrimp and organic material washed down from above.
+- **Unknown:** Spawning season, egg or live-bearing mode, spawning substrate, parental care, larval stage, juvenile habitat, growth rate, maturity, lifespan, and movement between river systems.
+- **Life-history boundary:** Being a fish does not establish external fertilisation, free-swimming larvae, or mass spawning in this species.
+
+### Pale Elk
+- **Recorded management and mortality:** Clan-owned herds; long whiteouts starve weaker animals. Used for riding, milk, meat, and antler tools.
+- **Unknown:** Breeding season, mating system, gestation, offspring number, calving grounds, nursing period, juvenile survival, maturity, lifespan, and age-specific herd losses.
+- **Life-history boundary:** A large elk-like body plan is not sufficient evidence for a specific rut, single-calf norm, or lifespan. Do not apply Earth elk schedules as canon.
+
+### Rimewhales
+- **Recorded lifespan and movement:** Live more than two hundred years; visit the ice edge in summer and vanish beneath the ice in winter.
+- **Recorded population pressure:** About 3,000 in Rimewater; approximately 60 harvested annually by Pale clans.
+- **Unknown:** Calving interval, mating season, gestation, calf number, nursery grounds, nursing duration, calf survival, age at maturity, natural mortality, and age/sex composition of the annual catch.
+- **Life-history boundary:** Their long lifespan does not by itself establish a slow breeding interval. The provisional three-to-five-year calf interval elsewhere in the atlas remains unverified and must not be used as a confirmed demographic rate.
+
+### Marsh Seals
+- **Recorded population pattern:** Small, scattered breeding groups; locally common where haul-out sites remain undisturbed and fish are available.
+- **Recorded social behaviour:** Forage alone or in small groups and rest at sheltered haul-outs.
+- **Unknown:** Mating system, pupping season, gestation, pup number, nursing duration, pup dependency, nursery-site fidelity, age at maturity, lifespan, and dispersal.
+- **Life-history boundary:** The presence of breeding groups establishes reproduction locally but does not establish annual pupping, colony structure, or a particular litter size.
+
+### Marsh Tusks
+- **Recorded population and management:** Widespread but patchy in suitable Drownlands habitat; wild and locally managed groups occur near some Tidekin settlements.
+- **Unknown:** Mating system, breeding season, gestation, litter size, nest or birthing shelter, parental care, juvenile growth, age at maturity, lifespan, and dispersal.
+- **Life-history boundary:** Omnivory and herd-like behaviour do not establish a pig-like litter size or rapid reproduction.
+
+### Greybacks
+- **Recorded population and role:** About 600,000 domesticated across the Heartlands; used for ploughing and hauling, with engines replacing some work.
+- **Unknown:** Breeding season, controlled breeding practices, gestation, calf number, calving interval, nursing, working-life duration, maturity, lifespan, and retirement or slaughter age.
+- **Life-history boundary:** Their ox-like appearance does not establish cattle gestation, twin frequency, or lifespan. Farm records may eventually provide better evidence than anatomical comparison.
+
+### Vent Lizards
+- **Recorded habitat constraint:** Common on hot vents in the Ashward and warmest Warm Barrens ground; die within hours in cold conditions.
+- **Recorded feeding:** Insects drawn to warmth. Ashkin children keep some as pets.
+- **Unknown:** Egg-laying or live birth, nest site, clutch size, incubation, hatchling thermal requirements, juvenile growth, maturity, lifespan, and seasonal breeding.
+- **Life-history boundary:** Reptilian appearance alone does not establish egg laying or a particular incubation strategy.
+
+### Sootwings
+- **Recorded population pattern:** Thousands in Cinderhaven, hundreds in Greyhallow, with numbers rising in the latter since foundries arrived; spread north on coal barges.
+- **Recorded habitat and food:** Warm chimneys, foundry stacks, and vents; eat Forge Roaches, Soot Rats, and Cinder Beetles.
+- **Unknown:** Nest construction, egg or live-bearing mode, clutch size, incubation, parental care, juvenile development, maturity, lifespan, and whether barge-mediated dispersal includes eggs or juveniles.
+- **Life-history boundary:** A rising local count may reflect immigration and newly available habitat rather than increased birth rate.
+
+### Cherry Drakes
+- **Recorded reproduction:** Nest in hollow birches, including trees with faces. Their spring swarming coincides with cherry bloom.
+- **Unknown:** Clutch size, egg dimensions, incubation, hatchling care, fledging, age at maturity, lifespan, pair-bond duration, and annual survival.
+- **Life-history boundary:** Spring swarming is not evidence of a spring hatching event. Hollow-birch nesting does not establish a particular clutch size or nesting density.
+
+### Blossom Moths
+- **Recorded development:** Caterpillars feed on selected leaves and buds; adults drink nectar and fly at dusk and night.
+- **Unknown:** Egg placement, egg number, larval instar count, pupation site, overwintering stage, number of generations per year, adult lifespan, and survival rates.
+- **Life-history boundary:** Complete metamorphosis is a reasonable insect comparison but remains a working model until the pupal stage is observed. Do not assume a fixed annual generation count.
+
+### Wailers
+- **Recorded ecology:** A few hundred occupy Drownlands tidal channels; human encounters rise during floods and Widow's Tides.
+- **Unknown:** Breeding habitat, spawning or birthing mode, egg or offspring number, juvenile habitat, parental care, maturity, lifespan, and seasonal movement.
+- **Life-history boundary:** Human attack frequency is not a proxy for breeding rate, population growth, or prey availability.
+
+### Ashdrake population renewal
+- The established mating interval is every few years during ash season. The existing 1–2 egg clutch, 5–7 month incubation, 15–20 year maturation, and century-plus lifespan remain working estimates, not direct measurements.
+- A breeding pair's presence does not establish successful hatching or recruitment. Nest survival, hatchling survival, juvenile feeding success, and adult mortality remain necessary for a defensible population model.
+- The recorded population of about forty must not be used to reverse-engineer an assumed clutch size or survival rate.
+
+### Atlas integration rule
+When new observations become available, update the relevant organism's life-history entry and preserve its prior evidence state. Do not copy this ledger's unknowns into every species as generic text. Each organism's reproductive record must remain individual, and any working estimate must identify its evidence and uncertainty.

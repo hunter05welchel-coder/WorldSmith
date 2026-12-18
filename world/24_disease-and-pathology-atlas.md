@@ -215,7 +215,7 @@ The confirmed conditions cover different mechanisms. Not every illness is contag
 - **World consequences:** Could shape Tidekin diving practice, salvage work, underwater hunting, rescue, and the design of decompression shelters.
 - **Unresolved design choice:** Whether Marrow's water pressure and Tidekin physiology produce an Earth-like mechanism or a distinct one.
 
-#### 8. Whiteout Skin Failure — [CANON]
+#### 8. Whiteout Injury — [CANON]
 - **Concept:** Cold injury caused by prolonged exposure to extreme wind and freezing conditions.
 - **Possible presentation:** Numbness, pale or darkened tissue, loss of sensation, blistering after rewarming, and lasting damage in severe cases.
 - **Classification:** Environmental tissue injury, not infection.

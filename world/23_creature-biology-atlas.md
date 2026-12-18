@@ -3508,3 +3508,251 @@ A relationship may be removed from the active network only when evidence shows t
 Do not infer an interaction from shared habitat, similar anatomy, plausible encounter, or narrative convenience. Do not infer predation from remains alone, pollination from flower visits, vector status from proximity to disease, mutualism from apparent benefit to one partner, or coevolution from parallel adaptation. Do not label an introduced organism invasive without evidence of spread and harm. Do not turn a working hypothesis into confirmed canon through repetition.
 
 Record the observation first, the mechanism second, and the interpretation last. Keep uncertainty visible. Preserve all existing species facts and named relationships; this audit adds a method for documenting interactions, not permission to rewrite them.
+
+
+## Biological Conservation, Population Viability, and Extinction Risk Audit
+
+**Purpose:** Establish consistent standards for assessing the persistence, decline, recovery, and loss of Marrow's organisms. This audit provides methods for evaluating populations and conservation needs without inventing population counts, assuming that rarity means imminent extinction, or changing established species canon.
+
+### 1. What is being assessed
+
+Keep the biological unit explicit. These terms are not interchangeable:
+
+- **Individual:** One organism, including its age, condition, reproductive status, and known history.
+- **Local population:** Individuals of one species occupying a defined locality and connected by at least some demographic or reproductive exchange.
+- **Subpopulation:** A geographically or ecologically distinguishable part of a broader population with limited exchange.
+- **Metapopulation:** Multiple local populations connected by dispersal, where local disappearance and recolonisation may occur.
+- **Regional population:** The population within a defined region, regardless of whether it forms one continuous group.
+- **Species-wide population:** All known and inferred populations across the species' range.
+- **Functional group or ecological guild:** Organisms grouped by ecological role, not a substitute for a taxonomic population.
+
+Define the assessment boundary before interpreting a count. A local decline does not establish a species-wide decline. A species may be abundant in one refuge and absent from much of its former range. A map symbol, sighting cluster, or number of catalogue entries is not a population estimate.
+
+### 2. Abundance, density, and uncertainty
+
+Use measured quantities only when the sampling method supports them. Distinguish:
+- Total population estimate from the number observed.
+- Population density from local encounter rate.
+- Breeding adults from all individuals.
+- Mature individuals from reproductively active individuals.
+- Resident individuals from seasonal visitors or migrants.
+- Confirmed occupied range from possible or unverified range.
+
+Every estimate should include its date, geographic boundary, method, sample coverage, uncertainty interval where calculable, and assumptions. If the available evidence cannot support a numerical estimate, report a qualitative status such as common, locally uncommon, sparse, or unknown only where observations justify it. Do not convert qualitative terms into invented numbers.
+
+Detection probability matters. A species that is cryptic, nocturnal, subterranean, deep-water, migratory, or seasonally dormant may be present but missed by surveys. Repeated non-detection becomes meaningful only when survey effort, method sensitivity, season, and expected detectability are considered.
+
+Do not treat the absence of records as proof of absence. Record **not detected**, **not recently recorded**, **possibly locally absent**, and **confirmed locally extirpated** as distinct states.
+
+### 3. Population structure and connectivity
+
+Assess how populations are distributed and connected:
+- Continuous range versus separated habitat patches.
+- Barriers to movement and dispersal.
+- Seasonal corridors and breeding aggregation sites.
+- Source populations that produce dispersers.
+- Sink populations that persist through immigration but have insufficient local replacement.
+- Isolated populations with restricted gene flow.
+- Refuge populations that remain after wider habitat decline.
+
+A population's apparent stability may depend on immigration from elsewhere. Do not call a locality self-sustaining without evidence of local recruitment and survival. Conversely, geographic separation does not prove reproductive isolation or separate species status.
+
+Connectivity is not automatically beneficial. Movement can restore genetic exchange and recolonisation, but it can also spread pathogens, expose organisms to unsuitable habitat, or disrupt locally adapted populations. Assess the mechanism and context rather than prescribing connectivity as a universal solution.
+
+### 4. Demographic viability
+
+Population persistence depends on births, deaths, immigration, and emigration. Where data allow, record:
+- Age and life-stage structure.
+- Sex ratio and reproductive contribution.
+- Age at maturity and generation length.
+- Fertility, clutch or litter size, and successful recruitment.
+- Juvenile and adult survival.
+- Natural mortality and documented human-caused mortality.
+- Dispersal and migration.
+- Variation among years and seasons.
+
+A large clutch or litter does not guarantee population growth. Survival to reproductive age may be low, breeding may be infrequent, or suitable nesting and juvenile habitat may be limiting. Long-lived species with delayed maturity may recover slowly even when adult survival is high.
+
+Use stage-structured or age-structured population models only when the necessary inputs are supported. Identify which parameters are measured, estimated, borrowed as comparative working assumptions, or unknown. Do not present a model projection as a prediction with certainty.
+
+### 5. Population trends and warning signals
+
+A trend requires comparable observations over time. Record the survey method, effort, area, season, and detection limitations for every time point. A change in observation effort can mimic a population change.
+
+Potential warning signals include:
+- Sustained decline in abundance or occupied range.
+- Reduced recruitment or repeated breeding failure.
+- Loss of older reproductive individuals.
+- Increasing mortality or disease prevalence.
+- Declining genetic diversity or evidence of inbreeding.
+- Fragmentation and loss of connectivity.
+- Shrinking access to critical seasonal resources.
+- Greater population fluctuation or repeated local collapse.
+- Dependence on a single breeding site, refuge, or resource.
+
+No single signal automatically establishes extinction risk. Interpret indicators together and state the evidence strength. A short-lived decline may reflect migration or environmental variation; a stable count may conceal an ageing population with poor recruitment.
+
+### 6. Genetic and evolutionary resilience
+
+Population size alone does not describe genetic health. Where evidence exists, assess:
+- Genetic diversity and effective population size.
+- Relatedness and inbreeding.
+- Gene flow between populations.
+- Founder effects and bottlenecks.
+- Local adaptation and variation among habitats.
+- Heritable disease resistance or susceptibility.
+- Genetic load and reproductive consequences.
+
+Effective population size is not the same as the number of organisms counted. Unequal reproductive success, skewed sex ratios, population fluctuations, and overlapping generations can make the genetically contributing population substantially smaller than the census total.
+
+Do not assume that low genetic diversity means immediate decline or that high diversity guarantees resilience. Record observed consequences separately from theoretical risk. Avoid recommending indiscriminate mixing of isolated populations where local adaptation, disease exposure, or distinct lineage history may matter.
+
+### 7. Habitat requirements and limiting resources
+
+Conservation assessments must identify the resources that actually limit persistence. These may include:
+- Breeding, nesting, denning, nursery, or juvenile habitat.
+- Seasonal feeding grounds and migration corridors.
+- Fresh water, suitable substrate, shelter, or thermal refuges.
+- Specific prey, host organisms, plants, fungi, or microbial partners.
+- Appropriate depth, pressure, light, temperature, salinity, or atmospheric conditions.
+- Mineral, chemical, or other resources with demonstrated physiological importance.
+
+Distinguish habitat use from habitat dependence. An organism being observed in a location does not prove that the location is essential. A resource is limiting when its availability constrains survival or reproduction, not merely because the organism consumes it.
+
+Record whether requirements change across life stages. Juveniles may depend on habitats adults rarely use. Breeding grounds may be geographically separate from feeding grounds. A species' range may be limited by one critical developmental stage rather than its adult tolerance.
+
+### 8. Threat assessment and causal attribution
+
+Separate the pressure, the exposure, and the demonstrated biological consequence. Potential threat categories include:
+- Habitat loss, degradation, or fragmentation.
+- Overharvest, persecution, accidental capture, and other direct mortality.
+- Pollution, toxic exposure, and altered water or soil chemistry.
+- Disease, parasites, and introduced pathogens.
+- Climate and environmental shifts.
+- Altered fire, flood, erosion, sediment, or other disturbance regimes.
+- Decline or loss of essential food, host, pollinator, or partner species.
+- Competition or predation changes caused by ecological disruption.
+- Physical barriers, transport, and other human or supernatural interventions where established.
+
+A threat may be plausible without being demonstrated for a particular species. Record the exposure pathway and evidence connecting it to harm. Do not attribute a decline to a nearby industry, predator, disease, or Ichor site solely because it is present.
+
+Assess threat severity, geographic scope, duration, reversibility, and the population stage most affected. A low-frequency pressure may still be serious if it repeatedly removes breeding adults; a widespread pressure may have little measurable effect if the population is resilient. Do not assume either outcome.
+
+### 9. Extinction risk and status language
+
+Use transparent status language and avoid false precision.
+
+- **Secure:** Available evidence indicates low near-term risk under current conditions; this is not a guarantee of permanence.
+- **Watch:** One or more credible pressures or warning signals warrant continued monitoring.
+- **Vulnerable:** Evidence indicates a meaningful risk of severe decline or loss under plausible conditions.
+- **Endangered:** Evidence indicates a high risk of extinction in the defined assessment scope.
+- **Critically endangered:** Evidence indicates an exceptionally high and immediate risk within the defined scope.
+- **Possibly extinct:** The organism has not been reliably detected despite substantial, appropriately timed search effort, but extinction cannot yet be confirmed.
+- **Extinct in the wild:** No self-sustaining wild population remains, though individuals may survive under managed or captive conditions.
+- **Extinct:** No living individuals remain after sufficient evidence and appropriate search effort.
+- **Data deficient / unknown:** Available evidence cannot support a defensible risk classification.
+
+These labels require explicit scope, date, and evidence. A local population may be endangered while the species remains widespread elsewhere. Local extirpation is not global extinction. A species with few sightings is not automatically rare, and a species with many sightings is not automatically secure.
+
+Do not assign a formal status where the available information is inadequate. Preserve uncertainty rather than manufacturing a ranking.
+
+### 10. Natural rarity, low detectability, and ecological specialisation
+
+Rarity can arise from naturally low density, large territories, specialised habitat, low reproductive rate, seasonal aggregation, deep or inaccessible environments, or naturally limited range. These traits do not alone demonstrate decline or human-caused threat.
+
+Distinguish:
+- Naturally rare species.
+- Species rare only within a particular region.
+- Species with naturally restricted distributions.
+- Species that are difficult to detect.
+- Species whose abundance has recently declined.
+- Species whose historical abundance is unknown.
+
+Specialisation can increase sensitivity to environmental change, but a specialist is not automatically doomed. Generalists can also decline when a key resource disappears or when their broad habitat becomes unsuitable. Assess the actual limiting factors.
+
+### 11. Recovery, recolonisation, and conservation intervention
+
+Recovery should be measured by more than a temporary rise in sightings. Relevant outcomes include sustained recruitment, survival, breeding success, genetic health, occupied range, restored ecological function, and reduced exposure to the original threat.
+
+Potential interventions include habitat protection or restoration, disturbance management, harvest limits, pathogen control, pollution reduction, corridor protection, managed breeding, translocation, and reintroduction. These are assessment options, not automatic prescriptions.
+
+Before intervention, identify:
+- The demonstrated cause of decline.
+- The population or life stage most constrained.
+- Whether the threat can be removed or reduced.
+- Whether the proposed intervention addresses that mechanism.
+- Risks to recipient ecosystems and other species.
+- Disease and genetic compatibility.
+- Monitoring criteria and a defined review period.
+- Conditions under which the intervention should stop or change.
+
+Do not assume captive breeding, translocation, or reintroduction will succeed. Release does not equal establishment. Establishment does not equal recovery. Recovery does not necessarily restore the former ecosystem if other components have changed.
+
+### 12. Ecological consequences of population loss
+
+The loss of a species or local population may affect predators, prey, hosts, parasites, competitors, habitat structure, nutrient cycling, and other ecological processes. Record demonstrated dependencies and credible indirect effects, but do not assume every species is a keystone or that every disappearance causes ecosystem collapse.
+
+A **keystone effect** requires evidence that the organism has a disproportionately large ecological effect relative to its abundance or biomass in the specified system. An **ecosystem engineer** changes habitat or resource conditions through its activity. These are distinct roles and may overlap.
+
+Assess functional redundancy carefully. Another species may perform a similar ecological function without replacing the lost organism's full set of effects, timing, location, or interactions. Do not assume ecological replacement merely because two species share a diet or body form.
+
+### 13. Natural disturbance, catastrophic events, and resilience
+
+Populations may fluctuate after storms, fires, floods, volcanic events, extreme winters, droughts, habitat shifts, or other natural disturbances. Distinguish normal disturbance dynamics from sustained degradation and from a disturbance regime altered by external pressures.
+
+Record:
+- Pre-disturbance baseline, if known.
+- Immediate mortality and habitat effects.
+- Survival refuges and recolonisation sources.
+- Recruitment and recovery trajectory.
+- Changes in species interactions.
+- Whether repeated disturbances occur faster than recovery.
+- Whether the disturbance has become more severe, frequent, or extensive.
+
+Resilience is the capacity to absorb disturbance and retain or regain important functions. Resistance to change and speed of recovery are different properties. Do not infer resilience from survival of a single event.
+
+### 14. Ichor, Seamrot, and exceptional biological risk
+
+Ichor exposure must be assessed separately from ordinary environmental stressors. Record exposure, duration, route, dose where measurable, biological response, and uncertainty. Proximity to a Seam or relic does not establish exposure level or physiological effect.
+
+Existing canon remains authoritative:
+- Prolonged Ichor exposure causes Seamrot.
+- Ichor soaks relics and leavings, but Seams' leavings are not relics.
+- Hollowborn changes occur over generations in relation to Ichor exposure.
+- These facts do not establish that every Hollowborn population is threatened, every exposed organism is altered, or any species has evolved Ichor dependence or resistance.
+
+Do not invent Ichor detoxification, immunity, consumption, inherited adaptation, or a new ecological pathway. If a population response is observed, distinguish direct exposure effects from secondary effects such as habitat damage, food-web change, injury, or disease.
+
+### 15. Species-specific and exceptional safeguards
+
+Apply ordinary population biology to ordinary organisms while preserving each species' established physiology, life history, range, and ecological canon. Do not use a generic mammalian model for organisms whose biology differs.
+
+Named creatures are individuals. Their survival, death, absence, or unusual reproductive history must not be converted into a species-wide demographic rule without evidence.
+
+Ancients and Leviathans do not receive ordinary conservation labels by default. Their established creation, death, reforming, bond, and capacity rules remain unchanged. An Ancient's eventual reformation does not imply that a mortal soul returns from the Quiet. Leviathan survival after its Ancient's death and restoration of its bond on reform remain specific canon, not a template for other species.
+
+### 16. Monitoring and evidence protocol
+
+A useful monitoring programme should specify:
+1. Assessment question and geographic scope.
+2. Target population and life stages.
+3. Survey method and detection limitations.
+4. Timing, season, duration, and repeat frequency.
+5. Sample size and coverage.
+6. Abundance, survival, recruitment, and distribution measures.
+7. Habitat and resource measures.
+8. Relevant threats and exposure pathways.
+9. Data quality, uncertainty, and alternative explanations.
+10. Decision thresholds and the action each threshold would trigger.
+
+Use repeatable methods wherever possible. Preserve raw observations and the method used to derive summaries. When methods change, document the change and avoid treating the resulting numbers as directly comparable without adjustment.
+
+Monitoring should be proportionate to risk and uncertainty. Do not imply that every species requires constant intensive surveillance. Prioritise populations with credible threats, critical ecological roles, restricted ranges, unresolved demographic concerns, or high uncertainty that materially affects decisions.
+
+### 17. Atlas-wide safeguards
+
+Never infer population size from sightings alone, extinction from non-detection, decline from a single survey, or security from apparent abundance. Do not equate local extirpation with global extinction, rarity with endangerment, or a model projection with a known future. Do not claim a threat caused a decline without a supported causal pathway.
+
+Preserve existing species facts and established relationships. Mark estimates as estimates, retain unknowns where evidence is absent, and distinguish natural fluctuation from persistent decline. Conservation status is a dated assessment of evidence, not a permanent biological property.
+
+The governing rule is simple: assess the population that was actually measured, identify the process that is actually supported, and state the uncertainty that remains.

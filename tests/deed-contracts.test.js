@@ -9,6 +9,7 @@ const valid = {
   sourceReferences: [source],
   actorEligibility: [{ rule: 'Actor is eligible under the cited source rule.', sourceReference: source }],
   prerequisites: [{ rule: 'Required materials and location are present.', sourceReference: source }],
+  resourceSettlement: { onComplete: 'commit', onCancel: 'release', onFailure: 'release', sourceReference: source },
   resourceReservations: [{ resource: 'crowns', amount: 200, unit: 'crowns', payer: 'declared-builder', sourceReference: source }],
   duration: { minimumMs: 1000, maximumMs: 2000, sourceReference: source },
   interruption: { policy: 'pause', sourceReference: source },

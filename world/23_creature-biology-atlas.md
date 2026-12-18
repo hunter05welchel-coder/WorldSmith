@@ -2189,3 +2189,119 @@ Each species entry should include, where evidence permits:
 11. The confidence level and assumptions behind every quantitative estimate.
 
 The atlas must distinguish observed feeding from a complete diet, food intake from usable nutrition, and a plausible energy model from a measured physiological fact. Ecological simulations must not create unsupported food sources or energy pathways merely to keep a population numerically stable.
+
+
+## Sensory Biology, Communication, Cognition, and Behaviour Audit
+
+This audit establishes how sensory capabilities, information processing, communication, learning, and behaviour are recorded across Marrow's organisms. It does not grant an organism a sense, language, intelligence, or supernatural awareness merely because such a trait would be useful or familiar from an Earth analogue. Existing species descriptions and observed behaviour remain authoritative.
+
+### Sensation and perception
+
+A sensory claim must identify what information an organism can detect, the physical or magical mechanism involved where known, and the limits of that detection. Distinguish the presence of a sensory structure from demonstrated perception: an organ that resembles an eye does not by itself establish colour vision, distance judgement, night vision, or image resolution.
+
+Record each sensory channel independently:
+
+- **Vision:** light sensitivity, image formation, useful range, acuity, colour discrimination, motion detection, and low-light performance, only where known.
+- **Hearing:** detectable vibrations or sound frequencies, directional ability, useful range, and whether the organism responds to airborne sound, waterborne sound, or substrate vibration.
+- **Chemical senses:** detection of airborne or dissolved compounds, taste, scent tracking, and the distinction between detecting a chemical and identifying its source.
+- **Touch and mechanosensation:** pressure, contact, texture, movement, vibration, water flow, or substrate disturbance.
+- **Temperature sensing:** detection of heat or cold, including whether it is directional, local, or broad.
+- **Balance and orientation:** gravity, acceleration, body position, magnetic or other orientation cues, only where supported.
+- **Electroreception or other specialised senses:** include only when a species-specific structure or repeatable observation supports the claim.
+- **Magical perception:** record the exact phenomenon detected, its range, conditions, limits, and energy cost. Do not use this category as a vague explanation for otherwise unexplained awareness.
+
+A sensory range is not automatically a detection guarantee. Weather, terrain, water depth, noise, concealment, fatigue, injury, attention, and competing stimuli may reduce effective detection. A creature that can hear a sound does not necessarily understand it, locate its source precisely, or react correctly.
+
+### Known limits and sensory trade-offs
+
+Sensory systems have limits. Greater sensitivity may increase distraction or vulnerability to intense stimuli; a highly specialised sense may provide little information outside its target domain. These are possible trade-offs, not universal rules. Apply them only when anatomy or observed behaviour supports them.
+
+Do not assume an organism has all five human senses. Do not infer blindness from an absent external eye, or sight from an eye-like marking. Do not assign echolocation, infrared vision, ultraviolet vision, sonar, magnetic navigation, or vibration mapping without species-specific support.
+
+For aquatic organisms, distinguish pressure, current, dissolved chemicals, and sound transmission through water. For burrowing or cave-dwelling organisms, darkness alone does not prove loss of vision or the evolution of another sensory system. For organisms near vents, ash, or intense heat, environmental tolerance does not establish the ability to sense heat at a distance.
+
+### Communication and signalling
+
+Communication is the transfer of information between organisms. A signal may be visual, acoustic, chemical, tactile, vibrational, electrical, or magical. Record the sender, receiver, context, signal form, and demonstrated response.
+
+Distinguish:
+- **Signal production:** an organism produces a sound, movement, scent, colour change, secretion, or other detectable event.
+- **Signal reception:** another organism detects that event.
+- **Behavioural response:** the receiver changes behaviour after the event.
+- **Meaning or information:** a specific interpretation is supported by repeated context and response.
+- **Language:** a structured, learned or conventional system capable of conveying more than a narrow fixed signal set. Do not label ordinary calls or repeated gestures as language without evidence.
+
+A call may attract a mate, warn nearby individuals, coordinate movement, advertise territory, or have another function, but its purpose must be supported by observation. A sound that frightens people is not necessarily a warning call. A repeated movement is not necessarily a deliberate message.
+
+Do not assume that two species understand one another because they share a habitat or respond to the same stimulus. Communication between species requires its own evidence. Do not infer pollination, hunting cooperation, domestication, or mutualism from proximity or simultaneous activity.
+
+### Cognition, learning, and memory
+
+Cognitive descriptions should be based on demonstrated abilities rather than a single label such as clever, primitive, instinctive, or intelligent. Record observable capacities independently, including:
+
+- Recognition of individuals, places, threats, or resources.
+- Habituation and sensitisation.
+- Associative learning and learned avoidance.
+- Spatial memory and route learning.
+- Problem solving and tool use.
+- Planning, delayed action, or flexible strategy.
+- Social learning and imitation.
+- Communication complexity.
+- Self-directed behaviour and evidence of individual preference.
+- Long-term memory, where demonstrated.
+
+A successful action does not prove planning; repeated behaviour does not prove understanding; and failure to solve a task does not prove incapacity. Testing conditions, motivation, stress, age, sensory access, and prior experience can affect performance.
+
+Distinguish species-typical behaviour from individual variation. A species may show a broad behavioural pattern while individuals differ in temperament, curiosity, risk tolerance, social preference, and learned skills. Named creatures are individual characters with minds comparable to persons; their choices and personalities must not be reduced to a species-wide instinct table.
+
+### Instinct, emotion, and motivation
+
+Use behavioural terms carefully. Feeding, fleeing, mating, defending young, resting, exploring, and social contact may be described as observed behaviours without claiming a specific subjective feeling. Where emotional states are established for an individual or species, preserve those descriptions. Do not invent inner thoughts for ordinary wildlife from an external action alone.
+
+An organism's behaviour may reflect several competing motivations. Hunger does not guarantee attack; fear does not guarantee flight; territoriality does not mean every encounter becomes a fight. Record context, prior experience, available escape routes, condition, social relationships, and resource value where known.
+
+Do not anthropomorphise ordinary organisms by assigning human speech or abstract beliefs without canon support. Equally, do not flatten intelligent beings into mechanical instincts when canon establishes person-like minds.
+
+### Social organisation and individual recognition
+
+Record whether a species is solitary, pair-bonded, colonial, flocking, schooling, herd-forming, territorial, or variably social only where evidence supports the pattern. Group size and structure may change with season, age, food availability, breeding, migration, or local conditions.
+
+Distinguish temporary aggregation from stable social bonds. Shared shelter or feeding grounds do not prove cooperation. A group may contain dominance relationships, kinship, alliances, or role specialisation, but each requires evidence. Do not assume a fixed hierarchy or a single leader for every group-living species.
+
+For social species, record how individuals recognise one another, maintain contact, resolve conflict, coordinate movement, care for young, and respond to separation, where known. Captive behaviour may differ from wild behaviour and must be identified as such.
+
+### Special canon boundaries
+
+- **Wailers:** their established lure is flesh shaped and moving like an arm, accompanied by a gurgling cry. This does not establish soul detection, awareness of the Quiet, or any ability to perceive the dead.
+- **Deepwyrms:** their feeding on squid, deep fish, and sometimes drowned bodies does not imply soul-sensing or perception of the Quiet.
+- **Leviathans:** their constant telepathic connection with their own Ancient at any distance is a specific established bond. It does not grant universal telepathy, unrestricted access to other minds, or automatic communication with mortals.
+- **Ancients:** they possess awareness but do not constantly perceive everything. Luxna's access to minds and hidden things is a distinct capability and must not be generalised to every Ancient.
+- **Plants and fungi:** chemical or physical responses do not by themselves establish conscious intention, language, or person-like cognition. Preserve any specific canon evidence without extrapolating beyond it.
+
+These boundaries apply even when a speculative ability might make an ecological or narrative explanation convenient.
+
+### Behavioural ecology and observation
+
+Behaviour records should identify the context, location, time, life stage, environmental conditions, observer distance, and whether the behaviour was spontaneous or induced. Disturbance by observers, captivity, injury, hunger, and repeated exposure can alter behaviour.
+
+Distinguish an observed event from an inferred function. A creature seen near a carcass may be scavenging, investigating, sheltering, or passing through. A predator seen near prey has not necessarily hunted it. A call followed by movement does not prove the call caused the movement.
+
+Behavioural models should allow individual variation and uncertainty. Do not make every member of a species perform the same action at the same time. The simulation may use species-typical tendencies as probabilities or decision biases, but should preserve context, memory, relationships, learning, and individual choice.
+
+### Required sensory and behavioural record
+
+Each species entry should include, where evidence permits:
+
+1. Confirmed sensory channels and the information each detects.
+2. Sensory range, acuity, conditions, and known limitations.
+3. Signal forms, receivers, contexts, and demonstrated responses.
+4. Evidence for communication, social signalling, or language, kept distinct.
+5. Documented learning, memory, recognition, and problem-solving abilities.
+6. Species-typical behaviours and known individual variation.
+7. Social structure, bonds, group dynamics, and conflict patterns.
+8. Known behavioural responses to food, danger, injury, reproduction, and environmental change.
+9. Magical perception or communication, with exact limits and costs.
+10. Observation conditions and confidence for behavioural claims.
+11. Explicit unknowns where perception, meaning, cognition, or motivation has not been established.
+
+The atlas must distinguish detection from interpretation, signalling from language, repeated behaviour from deliberate planning, and species tendencies from individual decisions. The simulation must not grant unrecorded senses or supernatural perception, and it must not erase the minds and individuality of beings whose canon establishes person-like intelligence.

@@ -125,3 +125,17 @@ Useful measurements include growth rate, surface area, water use, gas exchange, 
 **Governing principle:** Plant biology is diverse. Describe each organism's demonstrated resource strategy and structure rather than treating familiar Earth plant anatomy as universal.
 
 ---
+
+
+## Species-specific records and authority
+
+The following species records are maintained in [[23 > Creature Biology Atlas]]. This discipline atlas defines comparative plant mechanisms and research methods; it does not replace the organism-specific evidence.
+
+- **Bloodbirch:** tree structure, red wound-clotting sap, Temper-holding wood, combustion, Mycel-root association, and unresolved reproduction.
+- **Ember Moss:** warm volcanic-rock mats, steam relationship, persistent warmth of uncertain origin, and slow-burning fuel use.
+- **Lullweed:** riverbank herb, deep-sleep effect of root tea, dose danger, and unresolved active compound.
+- **Pale Lichen:** extreme cold survival, exceptionally slow growth, and importance as Pale Elk forage and famine food.
+- **Saltreed:** brackish marsh growth, underground spread, bank binding, edible stem flour, and roofing use.
+- **Widow's Lace:** rare tidal-flat flower, Widow's Tide flowering, focus-sharpening root, and inability to cultivate.
+
+**Evidence boundary:** Do not fill the unknowns in these species records by applying a general plant model. A mechanism described in this atlas becomes a fact about a named species only when that species' own evidence supports it.

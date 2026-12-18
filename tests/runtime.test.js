@@ -604,6 +604,8 @@ ok(committedEntry.status === 'committed' && committedEntry.commit.eventId === co
 const committedBible = committedSnapshot.state.mindBibles.find(bible => bible.entityId === fixtureId);
 ok(committedBible.activeIntentions.some(item => item.decisionId === durableEnvelope.decisionId),
   'accepted intention and ledger commit are saved in the same snapshot');
+ok(committedSnapshot.state.spatialState.lastEventSequence === committedSnapshot.state.lastEventSequence,
+  'spatial journal cursor remains aligned with the committed intention event');
 const committedRestart = Runtime.createRuntime(committedSnapshot.state, { saveStore: decisionBaseStore });
 committedRestart.enterMarrow(902);
 assert.throws(() => committedRestart.commitDecisionProposal(durableEnvelope.decisionId), /only accepted decisions/); checks++;

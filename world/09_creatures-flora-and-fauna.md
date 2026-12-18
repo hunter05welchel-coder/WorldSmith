@@ -312,6 +312,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** The Gullet and the deep water of the Hollow Sea [[03 > The Gullet]], [[03 > The Hollow Sea]]
 - **Numbers and range:** A few dozen at most. They live in the deep and come up only in storms, or to die.
 - **Diet and behavior:** Squid and deep fish, and sometimes the drowned. They swim by rippling the crest.
+- **Waste and excretion:** Their deep-water diet produces fecal material from squid and fish tissue, including any hard prey structures that pass through digestion; the amount of beak, bone, scale, or other residue is unknown. Nitrogenous waste must be removed, but Deepwyrm gill anatomy, kidney structure, urine production, and the chemical form of nitrogen waste are not recorded. Ammonia release across aquatic respiratory surfaces is a possible fish-like comparison only if such surfaces are later confirmed; the dorsal crest is a swimming structure in the current record, not an established gill. Occasional consumption of drowned bodies does not involve souls or the Quiet. Oil from a stranded Deepwyrm is a harvested body material, not proof that oil is an excretory product.
 - **Abilities / weaknesses:** At home under crushing depths; at the surface they're dazed by the light and the change in pressure.
 - **Danger level:** Low — but a ship that panics at one can end up in the Gullet's current
 - **Intelligence:** Animal
@@ -326,6 +327,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Every region: ashdrakes and sootwings in the Ashward, cliff wyverns on the Spine, dark drakes beneath it, stormdrakes in the high storms, Barrens basilisks in the Warm Barrens, Sink hydras in the Sink, cherry drakes in Greyroot, mirewyrms in the Drownlands, icewyrms in the Rimewater, deepwyrms in the Gullet.
 - **Numbers and range:** About four and a half thousand of the larger kinds in all, plus tens of thousands of cherry drakes and sootwings.
 - **Diet and behavior:** Each kind its own; see each entry.
+- **Waste and excretion:** There is no single family-wide excretory system or waste profile. The twelve dragon kinds differ greatly in body size, habitat, diet, and anatomy, so feces, nitrogen-waste chemistry, water balance, respiratory outputs, and specialised secretions must be documented in each species entry. Ashdrake fire-oil, Cliff Wyvern defensive stomach oil, and Barrens Basilisk venom are distinct specialised secretions and must not be grouped together as ordinary excrement. The family entry intentionally delegates all organism-specific waste details to the individual dragon entries; no shared kidney, cloaca, gill, or digestive design is established for the family.
 - **Abilities / weaknesses:** Real bodies and real biology. Where they do more than a body can, Marrow's magic does the rest, and it always costs them: the big ones fly because they ate floatstone when they were young and their own heat keeps it lifting [[11 > Floatstone]]; ashdrakes' fire burns their own mouths.
 - **Danger level:** From harmless to extreme
 - **Intelligence:** Animals; the cleverest remember faces for years
@@ -339,6 +341,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Habitat:** Volcanic rock in the Ashward [[03 > The Ashward]]
 - **Numbers and range:** Common across the Ashward
 - **Diet and behavior:** Grows on warm rock near the vents, drinking the steam
+- **Waste and material release:** Ember Moss has no recorded animal digestive tract, so it does not have animal feces or urine. Its established water source is volcanic steam. Whether it condenses and absorbs droplets, takes up vapour directly, or uses another surface mechanism is not yet described. Its photosynthetic status, gas exchange, mineral uptake, metabolic by-products, and route for releasing excess water are unrecorded; do not assume ordinary moss physiology solely from its name. The slow-burning property describes harvested material as fuel. Ash left after that material burns is a combustion residue, not excrement produced by the living moss.
 - **Abilities / weaknesses:** Burns slowly for hours
 - **Danger level:** None, though a dry mat catches fire easily
 - **Intelligence:** None

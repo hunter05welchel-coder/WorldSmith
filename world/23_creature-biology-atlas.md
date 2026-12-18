@@ -1797,3 +1797,84 @@ For each species, the atlas should keep a structured anatomy record with these f
 11. Evidence class for every anatomical claim.
 
 The absence of an anatomical description is not permission to fill the page with familiar Earth biology. Use comparative anatomy as a labelled research model, not as a canon replacement. A functional requirement may be clear while the physical mechanism remains unknown. Preserve that distinction until reliable observation resolves it.
+
+
+## Field Observation, Measurement, and Long-Term Monitoring Protocol
+
+This protocol governs how biological observations become usable atlas records. It applies to wild organisms, captive specimens, harvested remains, tracks, nests, feeding sites, and indirect ecological evidence. It does not override existing canon or turn an estimate into a confirmed measurement.
+
+### Observation records
+
+Every useful field record should preserve, where available:
+
+- Observer or source, date, and confidence in the identification.
+- Location at the finest reliable scale, with uncertainty recorded rather than hidden.
+- Habitat and immediate conditions: temperature, weather, water state, light, season, and relevant disturbance.
+- Whether the organism was observed alive, dead, captive, injured, moulting, breeding, feeding, migrating, or represented only by indirect evidence.
+- Number of individuals, observation duration, and method used to detect them.
+- Measurements, units, instrument or estimation method, and measurement uncertainty.
+- Behaviour directly seen, separated from interpretation of its purpose.
+- Evidence attachments or descriptions: tracks, calls, feeding marks, remains, nests, photographs, samples, or witness accounts.
+
+A record without a reliable date or location may still preserve lore or a useful lead, but it must not silently become a precise range or seasonal record.
+
+### Identification and evidence strength
+
+Use the narrowest identification supported by evidence. A damaged scale, shed feather, shell fragment, distant silhouette, or single track may support a broad group without proving a species. Similar-looking organisms must not be merged solely because they share a habitat or role. Conflicting observations remain attributed to their sources until resolved.
+
+Keep these evidence classes distinct:
+
+- **Direct observation:** the behaviour, structure, or event was witnessed.
+- **Physical trace:** remains, tracks, feeding marks, nests, or other material evidence supports the claim.
+- **Repeated field pattern:** independent observations show a consistent association or seasonal pattern.
+- **Witness report:** a named or otherwise traceable account that has not been independently verified.
+- **Derived interpretation:** a conclusion that follows from stronger evidence but was not itself observed.
+- **Working hypothesis:** a testable explanation awaiting evidence.
+- **Unknown or unrecorded:** no reliable evidence currently establishes the answer.
+
+Repeated retelling does not increase evidence strength. A popular story is not a census, and a pile of old bones is not automatically proof of the cause of death.
+
+### Population and survey design
+
+Population estimates must state the surveyed area, survey dates, detection method, repeat count, and likely detection bias. A count from one valley is a local count, not a global population. A count of visible animals is not necessarily the number present when species hide, dive, burrow, migrate, or become inactive.
+
+Where practical, repeat surveys across seasons and years using comparable methods. Record effort as well as detections: hours watched, distance travelled, traps or cameras used, water volume sampled, or area searched. A rise in sightings may reflect better visibility or greater observer effort rather than population growth.
+
+Separate the following quantities:
+
+- Individuals observed during a survey.
+- Estimated individuals occupying the surveyed area.
+- Estimated total population across the known range.
+- Breeding adults and successful recruits.
+- Seasonal visitors and temporary aggregations.
+- Captive, domesticated, escaped, or introduced individuals.
+
+Do not calculate a precise global total from an unmeasured detection rate. If the evidence supports only an order of magnitude or a qualitative abundance class, preserve that limitation.
+
+### Morphology and measurement practice
+
+For body measurements, define landmarks and posture. Record whether length includes tail, horns, wings, tentacles, or other appendages. Distinguish body mass from lifted, buoyant, or supported apparent weight. For aquatic organisms, state whether mass was measured in air or estimated in water. For plants and fungi, distinguish height, spread, fruiting-body size, colony extent, and underground network extent.
+
+Prefer repeated measurements of multiple individuals and life stages. A single unusually large specimen does not define the species average. Record sex or developmental stage only when it can be identified reliably. Preserve ranges and sample sizes; do not replace them with a falsely precise midpoint.
+
+### Behaviour, diet, and interaction evidence
+
+A feeding interaction is strongest when the organism is seen consuming an identified food item or when diagnostic remains provide equivalent evidence. Presence in the same habitat is not proof of predation, competition, pollination, parasitism, or mutualism. Record the observed action first, then any interpretation separately.
+
+For diet studies, distinguish food offered in captivity from food selected in the wild; distinguish stomach contents from regular diet; and distinguish scavenging from active killing. For plant and fungal relationships, record contact, nutrient exchange, damage, or reproductive transfer only when observed or otherwise supported. Do not infer a magical sense or supernatural motive from a creature's apparent response to a place or object.
+
+### Sampling, handling, and specimen limits
+
+Sampling should be proportionate to the question and must not destroy a rare population merely to improve a catalogue entry. Record the number and life stages collected, the reason for collection, and whether the specimen was released, retained, or consumed. A captive specimen may reveal anatomy or development but may behave differently under confinement, altered diet, or artificial temperature.
+
+Do not assume that ordinary tools, restraints, poisons, or handling methods work on a species with unusual strength, heat, venom, magic, or Ichor exposure. Unknown handling risk remains unknown; it is not a licence to declare a creature harmless. No protocol may assume that Ichor-associated organisms feed on Ichor or perceive Seams without separate evidence.
+
+### Seasonal and long-term records
+
+Use Marrow's established calendar: a year is 388 days, months are 32 days, and a day is 26 hours. Record dates in the established calendar and retain the original date notation from historical sources. Compare like seasons with like seasons; a survey made during a migration, whiteout, flood, ash season, bloom, or ice retreat cannot be treated as a neutral annual sample.
+
+Long-term monitoring should track survival, recruitment, breeding success, body condition, range shifts, habitat quality, harvest, and major disturbance separately. Where possible, retain raw observations so future researchers can revise an interpretation without erasing the original record.
+
+### Atlas update rule
+
+When new evidence arrives, add its provenance and evidence class. Correct a demonstrable transcription or calculation error without altering unrelated canon. If new evidence conflicts with an established entry, preserve the original statement and document the conflict for adjudication rather than silently overwriting it. New supporting organisms authorized for ecological completeness must receive a full catalogue entry, a biological atlas entry, and a coverage-register entry; their measurements and uncertain relationships remain explicitly labelled.

@@ -1342,3 +1342,77 @@ These pathways are not closed chains. Carrion, detritus, imported organic matter
 ### Field evidence standard
 
 A food-web link becomes **recorded** when diet contents, direct feeding observation, or reliable repeated field evidence supports it. A link based on shared habitat, body size, folklore, or a broad prey category remains **candidate**. Population estimates require a stated survey area, season, method, and uncertainty. Harvest assessments require age structure and recruitment as well as total counts. These standards apply equally to ordinary organisms and magically altered species; magic does not remove the need to account for energy, food, and reproduction.
+
+
+## Reproductive Cycles and Population Renewal Audit
+
+This section consolidates the life-history rules already recorded across the atlas. It is an audit of how populations renew, not permission to assign convenient breeding rates. A species can be abundant and still reproduce slowly; a short-lived species can remain common only when recruitment is high enough to replace losses. Neither condition should be inferred from appearance or population adjectives.
+
+### Dragon life-history ledger
+
+| Species | Established reproductive information | Working model already in the atlas | Population interpretation |
+|---|---|---|---|
+| Ashdrakes | Mate every few years during ash season. | 1–2 eggs; 5–7 month incubation; 15–20 year maturation; century-scale lifespan are estimates. | Low recruitment is consistent with a population of about 40, but breeding success and adult survival are unmeasured. |
+| Cliff Wyverns | Pair for life; eggs are taken by hunters; live in cliff rookeries. | 1–2 eggs in a breeding season. | Rookery capacity, egg removal, fledging success, and pair replacement determine renewal; none has a measured rate. |
+| Stormdrakes | Land to lay eggs on bare high peaks. | Clutch size and all later stages remain unknown. | A few hundred observed individuals and storm gatherings do not establish breeding population size or annual recruitment. |
+| Barrens Basilisks | No complete breeding cycle is recorded. | Egg-laying in warm cracks; clutch size unmeasured. | About 2,000 is a standing estimate, not evidence of rapid replacement after hunting. |
+| Cherry Drakes | Small clutches in hollow birches during blossom season are recorded in the atlas. | 20–50 g adult mass; clutch size, incubation, and fledging schedule remain unmeasured. | Tens of thousands may reflect small body size and many nesting sites, but annual survival and recruitment remain unknown. |
+| Sootwings | Small clutches in warm chimneys are recorded in the atlas. | Exact clutch size and breeding interval are unknown. | Thousands in Cinderhaven and hundreds in Greyhallow are local counts, not a global census or growth rate. |
+| Mirewyrms | No direct nesting observation is recorded. | Eggs in warm, sheltered banks; incubation and clutch size unknown. | About 300 adults or observed animals cannot be projected forward without juvenile survival and hard-winter mortality. |
+| Deepwyrms | Breeding grounds and eggs are unobserved. | Deep-water spawning is a hypothesis only. | A few dozen known individuals may reflect rarity, deep habitat, or detection limits; none can yet be separated. |
+| Icewyrms | No complete breeding cycle is recorded. | Eggs in sheltered ice-edge dens; clutch size and incubation unknown. | About 800 is not a harvest allowance. Calf/juvenile survival and access to cold-water prey are important unknowns. |
+| Dark Drakes | No direct nest or egg record is established in the source. | Small clutches in deep cave chambers are a working model. | A few hundred is an approximate count; cave connectivity and survey coverage affect confidence. |
+| Sink Hydras | Head number can increase through Ichor-associated budding after injury near Seams; Seamrot eventually kills them. | Ordinary egg-laying is a working model; clutch size unknown. | Head budding is not population reproduction. It increases heads on an individual and must not be counted as births or asexual multiplication. |
+
+The dragon family table and individual species records remain authoritative for anatomy, diet, and behavior. The ledger above does not convert any working model into a recorded observation.
+
+### Other animal life-history records
+
+- **Mammals:** Pale Elk, Rimewhales, Ashhounds, Greyhorns, Marsh Seals, Marsh Tusks, Greyfin Seals, and other mammalian forms require separate age, breeding, nursing, and juvenile-survival records. A mammalian body plan can support a provisional live-bearing and nursing model where explicitly labelled, but it does not establish litter size, breeding interval, maturity, or lifespan for a particular Marrow species.
+- **Fish and other aquatic vertebrates:** Blindfish, Drownfish, Rime Shoalfish, and the named marine fish categories need species-specific spawning season, egg or live-bearing mode, fecundity, juvenile habitat, and survival evidence. Shoaling does not prove synchronized spawning, and a fish's habitat does not establish whether it migrates to breed.
+- **Birds and flying animals:** Seam Kestrels, Highroost Bats, Drownland Mudglass Stilts, and other aerial organisms need nest or roost observations, clutch or litter size, incubation or gestation, fledging or weaning, and juvenile dispersal. A roosting colony is not automatically a breeding colony.
+- **Invertebrates:** Moths, midges, gnats, mites, shrimp, clams, squid, and other small organisms can have very different reproductive strategies despite similar size. Metamorphosis, egg masses, brooding, larval drift, and adult lifespan must be recorded per organism rather than copied across an entire group.
+- **Plants and fungi:** Seed, spore, vegetative spread, fruiting, and network expansion are distinct processes. A visible fruiting body does not establish the full extent or age of the underlying organism. Mycel growth and Gravecap appearance must not be treated as interchangeable reproductive events.
+
+### Population renewal and age structure
+
+Every future population estimate should distinguish at least four classes where the species' biology permits it:
+
+1. **New recruits:** eggs, embryos, larvae, hatchlings, or newborns, with the relevant stage named rather than grouped into a generic “young” category.
+2. **Immature individuals:** alive but not yet contributing to reproduction. Their survival and time to maturity determine how quickly a population can recover.
+3. **Breeding adults:** individuals capable of reproduction. The number of breeding adults may be much smaller than the total population.
+4. **Older or nonbreeding adults:** individuals that remain part of the population but may reproduce less often or not at all.
+
+For species with metamorphosis, complex migration, or multiple juvenile habitats, record each stage separately. For long-lived species such as Rimewhales, a stable adult count can conceal poor calf recruitment for many years. For short-lived insects, a large seasonal swarm can coexist with high mortality and a small overwintering population.
+
+### Reproductive timing and environmental constraints
+
+- **Temperature:** Ashdrake nests, warm-crack basilisk refuges, and proposed warm-bank Mirewyrm nests are distinct thermal settings. A warm nest is not evidence that embryos tolerate unlimited heat. Incubation temperature and safe range must be measured per species.
+- **Cold and seasonal access:** Pale whiteouts, Rimewater ice, and hard Drownland winters can affect adults, young, food access, and nest survival differently. Do not apply adult cold tolerance to eggs or juveniles without evidence.
+- **Habitat availability:** Cliff ledges, hollow birches, warm chimneys, high bare peaks, sheltered banks, and deep cave chambers are finite or specialized nesting sites. Their availability can limit breeding even when food is abundant.
+- **Food and parental investment:** Egg number alone does not determine recruitment. Egg size, incubation, feeding of young, guarding, and the ability of adults to forage while caring for offspring all affect survival.
+- **Human removal:** Egg collection, hunting of breeding adults, removal of nesting trees, disturbance of rookeries, and harvesting of long-lived marine animals can reduce future recruitment before a decline is visible in total counts.
+- **Magic and Ichor:** Magical effects may alter growth, injury, or physiology only where canon establishes them and their energy costs. Ichor-driven head budding in Sink Hydras is a distinct pathological process, not a normal reproductive strategy. Seamrot is a lethal exposure, not a breeding adaptation.
+
+### Minimum life-history record for each species
+
+Future species entries should capture the following fields, using **Unknown** rather than invented values when evidence is absent:
+
+- Reproductive mode: egg-laying, live-bearing, budding, spores, seeds, vegetative spread, or unknown.
+- Breeding trigger and season, including whether timing varies by region.
+- Mating system and social arrangement during breeding.
+- Nest, den, spawning ground, roost, fruiting site, or other reproductive habitat.
+- Number of eggs, young, seeds, or reproductive units per event, with range and sample size where known.
+- Incubation, gestation, germination, or development time.
+- Parental care, guarding, nursing, feeding, or dispersal behavior.
+- Stage-specific growth and age or size at maturity.
+- Juvenile survival and major causes of mortality.
+- Adult lifespan, breeding frequency, and reproductive senescence where observable.
+- Population estimate by life stage, survey area, season, method, and uncertainty.
+- Human harvest or habitat disturbance affecting reproductive success.
+
+### Recovery and harvest interpretation
+
+A population should not be called sustainable solely because the annual harvest is a small fraction of the standing count. The relevant comparison is between removals and the number of individuals that reach the population's reproductive stages, after natural mortality and environmental losses. This is especially important for long-lived dragons and whales, species with few eggs or slow maturation, and animals whose nesting sites are limited.
+
+Until those measurements exist, the atlas may describe observed abundance, known harvest, and plausible constraints, but it must not invent a maximum sustainable yield, replacement rate, or recovery time. The same standard applies to managed herds: births, deaths, slaughter, breeding-stock retention, forage availability, and losses to predators belong in one account.

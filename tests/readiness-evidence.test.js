@@ -1,6 +1,6 @@
 const assert = require('assert');
 const Readiness = require('../app/src/main/assets/simulation/readiness-evidence.js');
-assert.strictEqual(Readiness.REQUIRED.length, 13);
+assert.strictEqual(Readiness.REQUIRED.length, 23);
 const audit = Readiness.audit();
 assert.strictEqual(audit.ready, false, 'the current project has no complete production readiness verifiers');
 assert.deepStrictEqual(audit.missing, Readiness.REQUIRED, 'every unverified production gate remains closed');

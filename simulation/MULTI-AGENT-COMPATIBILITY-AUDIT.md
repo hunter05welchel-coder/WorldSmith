@@ -123,3 +123,10 @@ This remains a decision boundary, not a live multi-agent system. Pending envelop
 **Implementation update, 2026-12-18.** A provider-neutral budget ledger now accounts in integer microdollars, reserves estimated maximum request cost before dispatch, enforces the configured period hard limit across settled spend plus active reservations, and supports settlement, safe release of definitely unsent requests, and uncertain reservations after timeouts where provider billing is unknown. Idempotency keys prevent duplicate reservations. Token usage persistence is allowlisted to numeric token counts; raw responses and arbitrary provider payloads are rejected.
 
 **Scope limitation:** This is the accounting core only. It is not yet connected to a durable orchestration store, provider gateway, model price catalogue, provider usage reconciliation, or a real API adapter. No provider request can be sent through it yet. The owner-approved $10–$30/month target remains a target; no provider has been selected and no spending is enabled.
+
+
+## Durable provider budget storage
+
+**Implementation update, 2026-12-18.** The provider budget ledger now has a separate two-slot durable store using the existing checksum/read-back/manifest recovery mechanism. Reservations are persisted before dispatch can be attempted, and store write failures leave the previous generation recoverable. Budget state remains orchestration metadata, separate from world events and Mind Bibles.
+
+**Remaining:** connect the store to a provider gateway and real adapters; reconcile actual usage from providers; choose and configure the monthly period/cap; and test concurrent reservations and failover under live provider conditions. The gateway remains unimplemented and dispatch remains disabled.

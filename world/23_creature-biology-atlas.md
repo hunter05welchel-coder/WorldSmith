@@ -146,6 +146,14 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 | Sink Crawlers | A few thousand in the Sink and deep Spine caves | Pony-sized; roughly 300–700 kg | 60 years or more recorded; egg-laying with slow juvenile growth is the working model | Large cave scavenger and predator; prey for hydras and dark drakes |
 | Vent Lizards | Common on Ashward vents and warm Barrens ground | Hand-long; about 15–25 cm and 30–100 g | 2–5 years; small egg clutches in warm cracks are the working model | Insect predator and prey for larger vent animals |
 | Wailers | A few hundred in Drownlands tidal channels | Human-sized fish; about 1.5–2 m and 50–100 kg | 15–25 years; channel spawning is the working model | Ambush predator using a lure that mimics a drowning person's arm |
+| Cinder Beetles | Dense local colonies around warm soot and foundry debris | 1–2 cm; mass unmeasured | Life cycle and lifespan not yet surveyed | Detritivore and prey for Sootwings |
+| Drownfish | Common in connected Drownlands channels and estuaries | 45–75 cm; 2–6 kg | Reproduction and lifespan not yet surveyed | Brackish fish and prey for Mirewyrms |
+| Forge Roaches | Locally abundant in warm foundry and chimney debris | 2–4 cm; mass unmeasured | Reproduction and lifespan not yet surveyed | Scavenging insect and prey for Sootwings |
+| Gullet Silverfish | Dispersed schools in deep Hollow Sea and Gullet | 0.7–1.3 m; 4–12 kg | Reproduction and lifespan not yet surveyed | Deep-pelagic forage fish and prey for Deepwyrms |
+| Gullet Squid | Scattered deep-water schools in Hollow Sea and Gullet | 0.8–1.5 m total length; mass unmeasured | Reproduction and lifespan not yet surveyed | Deep-water predator and prey for Deepwyrms |
+| Marsh Seals | Scattered groups in Drownlands channels and coast | 1.6–2.1 m; 90–170 kg | Breeding interval and lifespan not yet surveyed | Semi-aquatic mammal and prey for Mirewyrms |
+| Marsh Tusks | Patchy populations in Drownlands marsh mosaics | 0.9–1.2 m shoulder height; 90–180 kg | Litter size, breeding interval, and lifespan not yet surveyed | Marsh omnivore and prey for Mirewyrms |
+| Soot Rats | Common around foundries, coal yards, and warehouses | 18–24 cm body; 180–350 g | Reproduction and lifespan not yet surveyed | Urban omnivore and prey for Sootwings |
 
 ### Ashhounds — Biological Notes
 
@@ -315,6 +323,90 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Danger and folklore — recorded:** Their danger rating is None. The saying that a Vent Lizard leaving its vent means the volcano is waking is folklore, not a verified warning system or evidence that the animal predicts eruptions.
 
 **Measurements and observations still needed:** body dimensions and mass; scale and toe anatomy; safe basking temperatures and exposure duration; cold-death threshold; water needs; insect prey identity and availability; hunting and activity cycles; reproduction; lifespan; captive care; and the ecological identity of larger vent predators.
+
+
+### Forge Roaches — Biological Notes
+
+- **Classification and body plan — canon addition:** A small, flattened, six-legged insect with a hard segmented back and short sensory feelers. Adult length is 2–4 cm; mass is unmeasured.
+- **Habitat and range:** Warm soot beds, furnace cracks, ash heaps, and foundry masonry in Cinderhaven and Greyhallow. Cargo and coal transport account for spread between industrial settlements.
+- **Diet and ecological role:** Scavenges grease, crumbs, dead insects, and decomposing organic scraps. It is prey for Sootwings and helps move detrital energy through the foundry micro-ecosystem.
+- **Physiology:** Tolerates warm surfaces and intermittent heat, not direct flame or unlimited temperature. Water balance, respiration, and exact heat thresholds have not been measured.
+- **Life history:** Egg stage, number of molts, clutch size, breeding season, and lifespan are not yet recorded. Rapid local increase is observed where warmth, shelter, and food persist; no exact generation time is assigned.
+- **Interactions:** Competes with other small scavengers and shares shelter with Soot Rats and Cinder Beetles. Predation rates are unknown.
+- **Measurements still needed:** Heat and desiccation limits, diet proportions, egg and larval stages, lifespan, colony density, and the impact of foundry pest control.
+
+### Soot Rats — Biological Notes
+
+- **Classification and body plan — canon addition:** Small commensal mammal with a long body, close-set ears, whiskered muzzle, strong forefeet, and tapering tail. Adult body length 18–24 cm; mass 180–350 g, both established as reference ranges for this new species.
+- **Habitat and range:** Foundries, coal yards, warehouses, drains, and warm cavities in Cinderhaven and Greyhallow. Northward transport occurs in cargo and coal barges.
+- **Diet and feeding:** Omnivorous scavenger taking grain, scraps, eggs, insects, and stored provisions. Its broad diet allows it to persist near human industry.
+- **Physiology and behavior:** Strong climber and gnawer; nests communally in insulated cavities while individuals forage alone or in loose groups. It is vulnerable to cold, traps, predators, and food shortage.
+- **Reproduction and development:** Live birth is the working mammalian life-history model. Litter size, gestation, weaning, maturity, and lifespan remain unmeasured; no exact breeding rate is used in population calculations.
+- **Ecological relationships:** Sootwings prey on them. They also consume Forge Roaches and Cinder Beetles, making the food web bidirectional rather than a one-way list of meals.
+- **Measurements still needed:** Field mass distribution, breeding rate, juvenile survival, den density, disease and parasite load, and the effects of poison campaigns on scavenger populations.
+
+### Cinder Beetles — Biological Notes
+
+- **Classification and body plan — canon addition:** Small oval beetle with a soot-black shell and dull bronze seam; adult length 1–2 cm. Exact taxonomy and mass are unmeasured.
+- **Habitat and range:** Warm soot, coal dust, furnace debris, and decomposing material around foundries, chimneys, and volcanic vents.
+- **Diet and feeding:** Larvae consume decomposing organic matter and fine scraps; adults take soft detritus and fungal growth. The exact larval and adult diets overlap but are not identical.
+- **Physiology:** Dark wing cases absorb heat quickly, and the beetle tolerates warm substrate. It cannot withstand direct flame or sustained extreme temperatures.
+- **Life history:** Complete metamorphosis is the working beetle model. Egg placement, larval duration, pupation site, clutch size, and lifespan have not been observed.
+- **Ecological relationships:** Sootwings eat them; they also compete with Forge Roaches for detritus and shelter. Their local abundance depends on organic waste and warm refuge.
+- **Measurements still needed:** Larval morphology, thermal limits, generation time, diet analysis, population density, and response to soot removal.
+
+### Drownfish — Biological Notes
+
+- **Classification and body plan — canon addition:** Brackish-water fish with a deep body, slate-silver flanks, dark back, pale belly, blunt snout, and forked tail. Adults commonly reach 45–75 cm and 2–6 kg.
+- **Habitat and range:** Tidal channels, drowned-forest pools, and brackish estuaries of the Drownlands. Connected watercourses support movement between estuary and coast.
+- **Diet and feeding:** Eats smaller fish, aquatic invertebrates, worms, and drifting organic matter. Shoals gather where food is abundant and disperse into flooded woodland during high water.
+- **Physiology:** Tolerates changing salinity but still requires dissolved oxygen. Stagnant, oxygen-poor pools are unsuitable for long-term survival.
+- **Reproduction and development:** Spawning season, nest or open-water spawning, egg number, juvenile habitat, and lifespan remain unmeasured. No exact population growth model is assigned.
+- **Ecological relationships:** Prey for Mirewyrms and a food source for marsh predators and Tidekin fishers. It consumes aquatic invertebrates, so its abundance depends partly on the smaller marsh food web.
+- **Measurements still needed:** Salinity tolerance, spawning observations, diet composition, seasonal movement, age structure, and local harvest rates.
+
+### Marsh Seals — Biological Notes
+
+- **Classification and body plan — canon addition:** Semi-aquatic marine mammal with smooth dark umber skin, pale throat, and broad foreflippers. Adults are 1.6–2.1 m long and 90–170 kg.
+- **Habitat and range:** Drownlands outer channels, mud banks, drowned-forest margins, and nearby coastal waters. Sheltered banks and fallen trunks serve as haul-out sites.
+- **Diet and feeding:** Eats fish, crustaceans, and accessible aquatic prey. Foraging is solitary or in small groups.
+- **Physiology:** Blubber provides insulation and oxygen storage supports diving. It is agile in water but less capable on land, especially in narrow channels where Mirewyrms can ambush it.
+- **Reproduction and development:** Live birth and nursing are the working mammalian model. Breeding season, pup dependence, maturity, and lifespan remain unmeasured.
+- **Ecological relationships:** Mirewyrms prey on them; they consume fish and crustaceans. Their presence depends on both haul-out habitat and productive coastal water.
+- **Human interaction:** Hunted for meat and hide in some communities. A regular oil trade is not established.
+- **Measurements still needed:** Dive duration and depth, seasonal movements, pup survival, breeding interval, population survey, and hunting pressure.
+
+### Marsh Tusks — Biological Notes
+
+- **Classification and body plan — canon addition:** Stocky omnivorous hoofed mammal with bristled dark hide, short legs, broad snout, and outward-curving lower tusks. Adults are 0.9–1.2 m at the shoulder and 90–180 kg.
+- **Habitat and range:** Reed margins, raised hummocks, drowned woodland edges, and marsh farms in the Drownlands.
+- **Diet and feeding:** Omnivorous forager taking roots, fallen fruit, reeds, shellfish, larvae, carrion, and other accessible food. Its broad snout disturbs soft mud to uncover food.
+- **Physiology and behavior:** Strong neck and snout support rooting. It can swim short distances but is vulnerable in deep channels. Groups shelter in dense vegetation; adults may defend young aggressively.
+- **Reproduction and development:** Live birth is the working mammalian model. Litter size, gestation, weaning, maturity, and lifespan are not yet surveyed.
+- **Ecological relationships:** Mirewyrms prey on them. Their rooting disturbs sediment and can expose buried invertebrates, while dense populations may damage reed margins.
+- **Human interaction:** Kept or hunted for meat and hide; tusks are sometimes carved. Husbandry and selection practices vary by settlement.
+- **Measurements still needed:** Seasonal diet, rooting impact, breeding rate, growth curve, disease burden, and wild versus managed population sizes.
+
+### Gullet Squid — Biological Notes
+
+- **Classification and body plan — canon addition:** Deep-water cephalopod with a narrow mantle, eight arms, two longer feeding tentacles, dark wine-grey skin, and a beak. Common adults are 0.8–1.5 m in total length.
+- **Habitat and range:** Deep Hollow Sea and Gullet waters below the bright surface layer. Schools are scattered, with seasonal concentrations around prey.
+- **Diet and feeding:** Hunts smaller fish and crustaceans using short bursts of jet propulsion. It retreats into darker water when threatened.
+- **Physiology:** Large eyes detect faint light and movement. Its soft body is vulnerable to larger predators; ink clouds disrupt vision but do not guarantee escape.
+- **Reproduction and development:** Egg capsules, spawning depth, clutch size, larval stage, and lifespan are unrecorded. Cephalopod-like egg laying is a working model, not a surveyed fact.
+- **Ecological relationships:** Gullet Squid is prey for Deepwyrms and a predator of smaller deep-water animals. Population productivity remains unknown.
+- **Measurements still needed:** Mantle length versus total length, depth range, diet composition, spawning grounds, juvenile survival, and seasonal abundance.
+
+### Gullet Silverfish — Biological Notes
+
+- **Classification and body plan — canon addition:** Deep-pelagic fish with a narrow flexible body, reflective silver flanks, charcoal dorsal surface, large low-light eyes, and tapering tail. Adults are 0.7–1.3 m and 4–12 kg.
+- **Habitat and range:** Deep Hollow Sea, especially the Gullet's sloping water column and dark open water above the seabed.
+- **Diet and feeding:** Eats small drifting animals and juvenile fish; larger individuals may take smaller squid. Schools shift vertically as prey availability changes.
+- **Physiology:** Reflective flanks disrupt its outline in dim water. It is adapted to deep-water pressure and suffers stress during rapid ascent.
+- **Reproduction and development:** Spawning depth, egg type, clutch size, juvenile growth, and lifespan are unrecorded. Schooling behavior alone does not establish a particular breeding system.
+- **Ecological relationships:** Deepwyrms eat it; it consumes smaller pelagic organisms and may compete with Gullet Squid for some prey.
+- **Measurements still needed:** Depth and pressure tolerance, vertical migration, prey identification, breeding grounds, age structure, and abundance estimates.
+
 
 
 ## Plants, Fungi, and Lichens

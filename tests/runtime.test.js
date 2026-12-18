@@ -714,4 +714,54 @@ const revisionRestored = Runtime.createRuntime(revisionSnapshot);
 ok(revisionRestored.diagnostics().worldRevision === revisionSeedRuntime.diagnostics().worldRevision,
   'authoritative world revision survives runtime restoration');
 
+
+const resourceFiles = {};
+const resourceStore = Persistence.createSaveStore({
+  readFile: name => resourceFiles[name] || '',
+  writeFile: (name, value) => { resourceFiles[name] = value; return true; }
+}, { prefix: 'runtime-resource-test' });
+const resourceRuntime = Runtime.createRuntime(testSeed, { saveStore: resourceStore });
+assert.throws(() => resourceRuntime.applyResourceTransaction({
+  transactionId: 'stillness-resource-write', expectedRevision: 0, action: 'open-account',
+  account: { id: 'blocked', owner: 'test', resource: 'grain', unit: 'sacks', balance: 1, sourceReference: 'tests/runtime.test.js' }
+}), /not active/); checks++;
+Runtime.REQUIRED_READINESS.forEach(component => resourceRuntime.markReady(component, Readiness.createTestEvidence(component)));
+resourceRuntime.activate(true, 900);
+resourceRuntime.enterMarrow(900);
+const resourceSource = 'tests/runtime.test.js#explicit-fixture';
+const accountWrite = resourceRuntime.applyResourceTransaction({
+  transactionId: 'runtime-resource-open', expectedRevision: 0, action: 'open-account',
+  account: { id: 'fixture-grain', owner: fixtureId, resource: 'grain', unit: 'sacks', balance: 10, sourceReference: resourceSource }
+});
+ok(accountWrite.ok && resourceRuntime.resourceLedger().accounts[0].balance === 10,
+  'resource account creation commits through the active runtime');
+const reservationWrite = resourceRuntime.applyResourceTransaction({
+  transactionId: 'runtime-resource-reserve', expectedRevision: 1, action: 'reserve',
+  accountId: 'fixture-grain', reservationId: 'fixture-reservation', deedId: 'deed:fixture',
+  amount: 6, sourceReference: resourceSource
+});
+ok(reservationWrite.ok && resourceRuntime.resourceLedger().accounts[0].reserved === 6,
+  'resource reservation is recorded without consuming the balance');
+const repeatedReservation = resourceRuntime.applyResourceTransaction({
+  transactionId: 'runtime-resource-reserve', expectedRevision: 1, action: 'reserve',
+  accountId: 'fixture-grain', reservationId: 'fixture-reservation', deedId: 'deed:fixture',
+  amount: 6, sourceReference: resourceSource
+});
+ok(repeatedReservation.replayed, 'replayed resource transaction returns the prior result without double-reserving');
+const resourceBeforeFailedCommit = resourceRuntime.resourceLedger();
+const resourceWorldRevision = resourceRuntime.diagnostics().worldRevision;
+const resourceEventCount = resourceRuntime.journal().length;
+const resourceCommit = resourceRuntime.applyResourceTransaction({
+  transactionId: 'runtime-resource-commit', expectedRevision: 2, action: 'commit',
+  reservationId: 'fixture-reservation'
+});
+ok(resourceCommit.ok && resourceRuntime.resourceLedger().accounts[0].balance === 4 &&
+  resourceRuntime.resourceLedger().accounts[0].reserved === 0,
+  'resource consumption commits the reservation and balance atomically');
+const resourceRecovery = Runtime.loadRuntime(resourceStore);
+ok(resourceRecovery.ok && resourceRecovery.runtime.resourceLedger().accounts[0].balance === 4 &&
+  resourceRecovery.runtime.resourceLedger().reservations[0].status === 'committed',
+  'resource balances and reservation state survive runtime restart');
+resourceRuntime.leaveMarrow(901);
+
 console.log('unified runtime: ' + checks + ' checks passed');

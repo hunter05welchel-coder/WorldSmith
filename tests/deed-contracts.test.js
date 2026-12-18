@@ -1,5 +1,6 @@
 const assert = require('assert');
 const Contracts = require('../app/src/main/assets/simulation/deed-contracts.js');
+const ProcessResolvers = require('../app/src/main/assets/simulation/process-resolvers.js');
 
 const source = 'world/20_deeds.md#Build-a-Dock';
 const valid = {
@@ -23,6 +24,29 @@ const valid = {
 const accepted = Contracts.validate(valid);
 assert.strictEqual(accepted.valid, true, accepted.issues.join('; '));
 assert.strictEqual(accepted.executable, false, 'contract validation alone never grants execution permission');
+const registry = ProcessResolvers.createRegistry([{
+  type: valid.resolver.type, version: valid.resolver.version,
+  sourceReferences: valid.resolver.sourceReferences,
+  determinismContract: 'replay-verified-v1',
+  resolve() { return { events: [] }; }
+}]);
+const authorization = Contracts.authorize({ id: valid.deedId }, valid, registry);
+assert.strictEqual(authorization.authorized, true, 'a valid contract binds only to its exact registered resolver version and provenance');
+const wrongVersionRegistry = ProcessResolvers.createRegistry([{
+  type: valid.resolver.type, version: '2.0.0',
+  sourceReferences: valid.resolver.sourceReferences,
+  determinismContract: 'replay-verified-v1', resolve() { return { events: [] }; }
+}]);
+assert.strictEqual(Contracts.authorize({ id: valid.deedId }, valid, wrongVersionRegistry).authorized, false,
+  'a resolver version mismatch blocks execution authorization');
+const wrongSourceRegistry = ProcessResolvers.createRegistry([{
+  type: valid.resolver.type, version: valid.resolver.version,
+  sourceReferences: ['unrelated/source.md'],
+  determinismContract: 'replay-verified-v1', resolve() { return { events: [] }; }
+}]);
+assert.strictEqual(Contracts.authorize({ id: valid.deedId }, valid, wrongSourceRegistry).authorized, false,
+  'a resolver provenance mismatch blocks execution authorization');
+
 
 const noCosts = JSON.parse(JSON.stringify(valid));
 delete noCosts.resourceReservations;

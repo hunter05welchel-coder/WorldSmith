@@ -594,6 +594,20 @@ const recoveredAcceptance = recoveredDecisionRuntime.acceptDecisionResponse(dura
   proposal: { intention: 'resume the eligible action', action: { id: 'revision-action', targetId: 'self' } }
 }));
 ok(recoveredAcceptance.ok, 'a pending decision can be accepted after runtime restart using its persisted envelope');
+const committedIntention = recoveredDecisionRuntime.commitDecisionProposal(durableEnvelope.decisionId);
+ok(committedIntention.ok && committedIntention.intention.status === 'active',
+  'an accepted proposal becomes an active intention only through a durable world transaction');
+const committedSnapshot = decisionBaseStore.load();
+const committedEntry = committedSnapshot.state.decisionLedger.entries.find(entry => entry.envelope.decisionId === durableEnvelope.decisionId);
+ok(committedEntry.status === 'committed' && committedEntry.commit.eventId === committedIntention.event.id,
+  'decision ledger commit points to the authoritative journal event');
+const committedBible = committedSnapshot.state.mindBibles.find(bible => bible.entityId === fixtureId);
+ok(committedBible.activeIntentions.some(item => item.decisionId === durableEnvelope.decisionId),
+  'accepted intention and ledger commit are saved in the same snapshot');
+const committedRestart = Runtime.createRuntime(committedSnapshot.state, { saveStore: decisionBaseStore });
+committedRestart.enterMarrow(902);
+assert.throws(() => committedRestart.commitDecisionProposal(durableEnvelope.decisionId), /only accepted decisions/); checks++;
+
 const decisionFailureFiles = {};
 const decisionFailureBase = Persistence.createSaveStore({
   readFile: name => decisionFailureFiles[name] || '',

@@ -111,3 +111,35 @@ The budget accounting primitive now also has a separate two-slot durable store u
 ## Implementation progress checkpoint: provider-neutral gateway
 
 A disabled-by-default provider-neutral gateway prototype now supports explicit ordered routes, capability checks, bounded concurrency, request timeouts, failover, durable pre-dispatch budget reservations, uncertain reservation handling, strict response validation against immutable decision envelopes, and deterministic batch result ordering. It returns normalized proposals only and cannot commit world state. The app shell loads the module, but no real adapters are registered, no instance is enabled, and runtime dispatch is not connected. Provider choice, credential vault, real pricing/usage adapters, and live integration remain open. No API spending or world activation is enabled.
+
+
+## Provider research checkpoint — provisional, not owner-approved
+
+**Checked:** 2026-12-18 against current first-party model/pricing documentation. Prices are USD per million tokens; actual cost depends on prompt length, output, caching, tools, retries, and request volume.
+
+| Model | Context / max output | Standard input / output | Relevant capabilities | Preliminary role |
+|---|---:|---:|---|---|
+| OpenAI GPT-6 Luna | 1.05M / 128K | $0.10 / $0.50 | Responses API, function calling, structured outputs, reasoning effort, tool support | Best cost-first candidate for routine high-volume mind decisions |
+| OpenAI GPT-6.1 Terra | 1.05M / 128K | $1 / $5 | Responses API, function calling, structured outputs, reasoning effort, tool support | Same-provider escalation for harder tasks |
+| Anthropic Claude Sonnet 5.5 | 1M / 128K | $2 / $10 | Adaptive thinking, agentic tool use, prompt caching, fast latency | Independent-provider escalation/failover candidate |
+| Google Gemini 3.8 Flash | 1M / 64K | $0.75 / $3.75 through 2026-12-31; $1.50 / $7.50 from 2027-01-01 | Structured output, function calling, long-horizon agent workflows | Possible alternative, but introductory price ends imminently |
+
+**Provisional recommendation:** benchmark GPT-6 Luna as the routine high-volume primary and Claude Sonnet 5.5 as the independent-provider fallback/escalation option. Use GPT-6.1 Terra only when a more capable same-provider escalation is warranted. Do not route ordinary minds to premium models by default. Gemini Flash should not be selected solely on its temporary December price because it doubles on January 1, 2027. This is a research recommendation, not an owner-approved provider choice or authorization to create accounts, enable billing, or dispatch requests.
+
+Illustrative token-only cost at standard rates:
+- GPT-6 Luna, 10M input + 1M output: about $1.50.
+- GPT-6.1 Terra, same volume: about $15.
+- Claude Sonnet 5.5, same volume: about $30.
+
+These figures exclude tools, caching writes, taxes, retries, and any overage caused by usage not bounded before dispatch. A 1M context window is not a reason to send the entire canon on every call; use scoped perspective assembly and cache stable prompt prefixes. Confirm current account rate limits and billing controls before selecting a model.
+
+First-party references:
+- OpenAI GPT-6 Luna: https://developers.openai.com/api/docs/models/gpt-6-luna
+- OpenAI GPT-6.1 Terra: https://developers.openai.com/api/docs/models/gpt-6.1-terra
+- OpenAI pricing: https://developers.openai.com/api/docs/pricing
+- Anthropic Claude Sonnet 5.5: https://platform.claude.com/docs/en/models/sonnet-5-5/overview
+- Anthropic pricing: https://platform.claude.com/docs/en/about-claude/pricing
+- Google Gemini pricing: https://ai.google.dev/gemini-api/docs/pricing
+- Google Gemini structured output: https://ai.google.dev/gemini-api/docs/get-started
+
+No provider has been selected. The next provider step is to run a small, source-grounded evaluation of the leading candidates using the same Mind Bible context, proposal schema, and canon boundary tests before any live dispatch is enabled.

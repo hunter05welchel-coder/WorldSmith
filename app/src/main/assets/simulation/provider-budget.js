@@ -31,11 +31,13 @@
   }
   function totals(input) {
     const budget = create(input);
-    return budget.reservations.reduce((sum, item) => {
+    const result = budget.reservations.reduce((sum, item) => {
       if (item.status === 'settled') sum.spentMicros += item.actualCostMicros;
       if (ACTIVE.has(item.status)) sum.reservedMicros += item.maxCostMicros;
       return sum;
     }, { spentMicros: 0, reservedMicros: 0 });
+    result.availableMicros = budget.limitMicros - result.spentMicros - result.reservedMicros;
+    return result;
   }
   function validate(input) {
     const errors = [];

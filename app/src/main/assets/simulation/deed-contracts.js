@@ -6,7 +6,7 @@
 
   const ROOT_FIELDS = new Set([
     'schemaVersion', 'deedId', 'sourceReferences', 'actorEligibility',
-    'prerequisites', 'resourceReservations', 'duration', 'interruption',
+    'prerequisites', 'resourceReservations', 'resourceSettlement', 'duration', 'interruption',
     'failureModes', 'effects', 'atomicity', 'resolver'
   ]);
   const EFFECT_OPERATIONS = new Set(['set-attribute', 'create-entity', 'relationship', 'emit-event']);
@@ -61,6 +61,18 @@
       }
       sourceRef(item && item.sourceReference, label, issues);
     });
+
+    const settlement = contract.resourceSettlement;
+    if (!settlement || !['commit', 'none'].includes(settlement.onComplete) ||
+        !['release', 'none'].includes(settlement.onCancel) ||
+        !['release', 'none'].includes(settlement.onFailure)) {
+      issues.push('resourceSettlement must explicitly declare onComplete (commit/none), onCancel (release/none), and onFailure (release/none)');
+    }
+    sourceRef(settlement && settlement.sourceReference, 'resourceSettlement', issues);
+    if (list(contract.resourceReservations) && contract.resourceReservations.length &&
+        (!settlement || settlement.onComplete !== 'commit' || settlement.onCancel !== 'release' || settlement.onFailure !== 'release')) {
+      issues.push('resource-bearing Deeds must explicitly commit reservations on completion and release them on cancellation or failure');
+    }
 
     const duration = contract.duration;
     if (!duration || !Number.isSafeInteger(duration.minimumMs) || !Number.isSafeInteger(duration.maximumMs) ||

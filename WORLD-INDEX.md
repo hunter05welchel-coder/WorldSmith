@@ -31,15 +31,21 @@ This file is a navigation guide for the Marrow source files. It is not canon and
 | [[19 > In-world Documents]] | Letters, records, books and documents that exist inside Marrow |
 | [[20 > Deeds]] | Actions, milestones and progression records |
 | [[21 > Languages]] | Full grammars, dictionaries, scripts and translation rules |
-| [[22 > Biological Atlas]] | Comparative anatomy and physiology of established peoples |
-| [[23 > Creature Biology Atlas]] | Biology and ecology of established creatures, plants and fungi |
-| [[24 > Disease and Pathology Atlas]] | Clinical reference for established diseases and supernatural pathologies |
-| [[25 > Living Systems Atlas]] | Daily life, demography, food, trade, money, warfare, institutions, ecology, and simulation relationships |
+| [[22 > Biological Atlas]] | Comparative anatomy and physiology of the established peoples |
+| [[23 > Creature and Flora Biological Atlas]] | Detailed biological profiles for individual creatures, plants, fungi, and altered life; species identities remain catalogued in 09 |
+| [[24 > Disease and Pathology Atlas]] | Individual disease records, clinical presentation, pathology, transmission, and treatment limits |
+| [[25 > Living Systems Atlas]] | Household life, resources, infrastructure, institutions, demography, and cross-system operations |
+| [[26 > Animal Biology and Physiology Atlas]] | Comparative animal anatomy, respiration, circulation, digestion, excretion, sensory systems, movement, and physiological limits |
+| [[27 > Ecology and Population Atlas]] | Species interactions, habitats, food webs, nutrient cycling, migration, population dynamics, and conservation |
+| [[28 > Evolution, Reproduction, and Life-History Atlas]] | Inheritance, genetics, reproductive compatibility, development, behaviour, speciation, and life histories |
+| [[29 > Plant Biology Atlas]] | Comparative plant physiology, resource acquisition, transport, growth, reproduction, and plant ecology |
+| [[30 > Fungal Biology Atlas]] | Fungal physiology, hyphae, mycelial organisation, nutrition, decomposition, reproduction, and fungal ecology |
 
 ## Where a new detail belongs
 
-- A new people or lineage goes in **05**; its cultural practices go in **06**; its biology goes in **22**.
-- A new creature, plant, fungus, or disease source entry goes in **09**; biological detail goes in **23**; clinical detail goes in **24**.
+- A new people or lineage goes in **05**; its cultural practices go in **06**; its individual biological profile goes in **22**.
+- A new creature, plant, fungus, or disease source entry goes in **09**. Preserve each organism's identity, known traits, and concise organism-specific facts there. Detailed individual biology belongs in **23**; comparative animal physiology in **26**; ecosystem and population analysis in **27**; evolution, reproduction, and development in **28**; plant physiology in **29**; fungal physiology in **30**; disease-specific clinical records in **24**.
+- Do not use a comparative audit as a substitute for completing individual organism entries. Where a biological process matters to a species, document its actual species-specific mechanism in that organism's profile and link to the relevant comparative reference.
 - A new city or named site goes in **04**; its wider region and terrain belong in **03**.
 - A named individual goes in **08**; their organization belongs in **07**; their deeds belong in **20**.
 - A language's cultural role belongs in **06**; grammar, dictionary, and translation rules belong only in **21**.

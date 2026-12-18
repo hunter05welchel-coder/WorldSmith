@@ -27,6 +27,7 @@
     const adapters = new Map();
     const inFlight = new Map();
     const completed = new Map();
+    const signatures = new Map();
     let dispatchStarted = false;
 
     function registerAdapter(adapter) {
@@ -64,7 +65,9 @@
       if (!route || typeof route !== 'object' || Array.isArray(route) || !Array.isArray(route.providers) || !route.providers.length) {
         throw new Error('an explicit ordered provider route is required');
       }
-      const required = Array.isArray(route.requiredCapabilities) ? route.requiredCapabilities : [];
+      if (route.requiredCapabilities != null && !Array.isArray(route.requiredCapabilities)) throw new Error('required capabilities must be an array');
+      const required = route.requiredCapabilities || [];
+      if (required.some(capability => typeof capability !== 'string' || !capability.trim())) throw new Error('required capability names must be non-empty strings');
       const failures = [];
       for (const candidate of route.providers) {
         const providerId = text(candidate && candidate.providerId, 'route provider ID');
@@ -124,8 +127,11 @@
     function dispatch(envelope, route) {
       if (options.enabled !== true) return Promise.reject(new Error('provider dispatch is disabled'));
       const key = text(envelope && envelope.idempotencyKey, 'decision idempotency key');
+      const signature = JSON.stringify({ decisionId: envelope.decisionId, route });
+      if (signatures.has(key) && signatures.get(key) !== signature) return Promise.reject(new Error('idempotency key was reused with a different decision or route'));
       if (completed.has(key)) return Promise.resolve(clone(completed.get(key)));
       if (inFlight.has(key)) return inFlight.get(key);
+      signatures.set(key, signature);
       dispatchStarted = true;
       const promise = execute(envelope, route).then(result => {
         if (result.ok) completed.set(key, clone(result));

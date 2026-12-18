@@ -148,3 +148,8 @@ No provider has been selected. The next provider step is to run a small, source-
 ## Implementation progress checkpoint: durable provider response recovery
 
 A normalized provider response journal now persists the validated proposal and exact envelope before budget settlement. If the app stops between receiving a response and settling the reservation, a restarted gateway can reconcile the reservation and replay the same response without making another billable request. Only normalized proposal data and allowlisted token usage are retained; raw provider output and credentials are excluded. This remains disconnected from runtime/world commits and uses mock adapters only.
+
+
+## Implementation progress checkpoint: atomic intention commit
+
+The runtime can now turn a validated, accepted proposal into a durable active intention. It rechecks world/mind revisions, stages the Mind Bible update and journal event, marks the decision ledger entry committed, and saves the full snapshot before swapping live state. Save failure leaves live state untouched; restart recovery and duplicate-commit rejection are covered by tests. This is not execution of the intended Deed/action. The deterministic action resolver, costs, duration, resource effects, interruption, consequences, and spatial projection still need to be completed before an intention can change the world.

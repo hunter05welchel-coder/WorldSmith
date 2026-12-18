@@ -99,3 +99,19 @@ The new Mycel-specific entries explicitly cover network extension and corpse col
 6. Add tests for resource conservation, valid actor eligibility, action interruption, and complete causal effects.
 
 The Deed catalogue must remain extensible. A new situation may require a new Deed, a combination of existing Deeds, or a context-specific form. Do not force every possible event into one generic action, and do not mistake a large list for complete coverage.
+
+## Owner-approved partial execution policy (AI-05)
+
+**Owner decision, 2026-12-17: B — safe partial execution.** When a Deed contains both sufficiently defined and unresolved portions, WorldSmith may proceed only with portions that are independently specified, safe, reversible, and valid under existing canon. Unresolved portions remain blocked.
+
+This decision does not make narrative prose executable and does not authorize agents to fill gaps by intuition. In particular:
+
+- A segment must have an explicit source-grounded definition of its actor eligibility, prerequisites, resource reservation/cost, duration or time behavior, affected entities, and resulting state changes.
+- Its required effects must be independently stageable and reversible under a registered deterministic resolver. A label such as "reversible" is not sufficient evidence by itself.
+- It must not depend on an unresolved segment, an unverified outcome, or a missing canon rule.
+- The system must preserve the original Deed identity and record which segments were staged, committed, blocked, or deferred, with source references and reasons.
+- A blocked segment must not prevent a genuinely independent safe segment from being evaluated, but no partial result may be committed if the overall transaction cannot preserve atomicity and causal consistency.
+- Costs, resources, time, and consequences must not be charged or applied twice if a partial plan is retried.
+- If safe separation or rollback cannot be proven, block the entire Deed rather than guessing.
+
+**Implementation status:** This is an approved policy constraint, not a claim that partial Deed execution is implemented. The current compiler remains a source index; every Deed remains non-executable. A future implementation requires explicit segment contracts, deterministic resolver validation, staged resource accounting, rollback/replay tests, and persistence tests before any segment can execute.

@@ -92,7 +92,6 @@
 - **The Digger's Last Pages** — term — Journal pages — 19 — _also heard as: —_
 - **Discovery and Invention** — power/magic/invention — — — 10 — _also heard as: —_
 - **Disease and Pathology Atlas** — pathology — Clinical reference for Greywater Fever, Seamrot, and Husk-lung, preserving their established transmission… — 24 — _also heard as: —_
-- **Dragon Family Reference** — creature biology — Comparative biological charts for the eleven dragon kinds and the established animals, plants, fungi, and… — 23 — _also heard as: —_
 - **Dragons** — creature/plant — A family of creatures, every kind cousin to every other — Brood's oldest work . All are wild; a few can be… — 09 — _also heard as: —_
 - **The Draw** — concept — what people call magic in-world — 10 — _also heard as: —_
 - **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_

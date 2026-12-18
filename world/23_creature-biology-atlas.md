@@ -4029,3 +4029,330 @@ Do not force every organism into a vertebrate body plan, infer ancestry from res
 Keep observation, measurement, functional interpretation, and evolutionary explanation separate. Record developmental stages as observed, not as assumed. Treat scaling calculations as conditional on real body dimensions, materials, gravity, and environment. Preserve all existing species-specific anatomy and named canon; this audit supplies comparative standards, not permission to redesign organisms.
 
 The governing rule is to explain what a structure is, how it works, how it develops, and what evidence supports its evolutionary interpretation, without pretending those are the same question.
+
+
+## Microbiology, Cellular Biology, Molecular Physiology, and the Coexistence of Creation and Evolution Audit
+
+**Purpose:** Establish standards for investigating life at cellular, microbial, and molecular scales while explicitly preserving two valid features of Marrow's reality: higher powers can create life, and life can also arise, diversify, and change through evolution. These explanations are not mutually exclusive. This audit does not reduce divine creation to ordinary evolution, nor does it treat created organisms as exempt from biological processes.
+
+### 1. Two real pathways: creation and evolution
+
+Marrow's living world must be understood with both creation and evolutionary history in view.
+
+- **Higher-power creation:** Higher powers, including the Ancients under their established capabilities, can create living things. Creation may produce an organism, lineage, or form of life without requiring that it descend from an ordinary biological ancestor. Do not impose an evolutionary precursor where canon establishes direct creation.
+- **Evolutionary change:** Populations of reproducing organisms can change across generations through heritable variation, mutation, recombination where applicable, inheritance, natural selection, genetic drift, gene flow, and other supported mechanisms.
+- **Created lineages can evolve:** An organism's created origin does not prevent it from reproducing, adapting, diversifying, speciating, or becoming part of an evolving ecosystem. Its descendants may have an evolutionary history even where the founding organism was directly created.
+- **Creation can introduce new life into an existing ecosystem:** A newly created organism begins where it is placed. Its subsequent survival, movement, reproduction, dispersal, and ecological effects follow its established biology and any explicitly established special properties.
+- **Multiple origins may coexist:** Different organisms, or different lineages within a broad group, may have different origins. Do not assume all life shares one natural origin, one created origin, or a single universal history.
+
+A created organism is not automatically a member of a pre-existing evolutionary lineage merely because it resembles one. Similarity may reflect shared ancestry, convergent evolution, deliberate design, or another established cause. Record the origin supported by canon and leave the mechanism open where it is not known.
+
+Do not use evolutionary theory to deny an established act of creation. Do not use creation to deny observed inheritance, adaptation, or evolutionary change. Each explains different parts of the world's living history.
+
+### 2. Origin, ancestry, and provenance records
+
+For each organism or lineage, distinguish:
+- **Origin status:** Directly created, evolved through an established lineage, mixed or uncertain origin, or unknown.
+- **Creator and circumstances:** Record only where canon or reliable history establishes them.
+- **Founding event or ancestral population:** Record the event or population if known; do not invent one.
+- **Subsequent reproduction:** Whether the organism reproduces, and whether descendants are known.
+- **Evolutionary history after origin:** Document observed or supported changes across generations.
+- **Lineage relationships:** Confirmed ancestry, probable relationship, superficial resemblance, or unresolved relationship.
+- **Ecological establishment:** Whether a created or introduced organism remains an individual, has reproduced, or supports a self-sustaining population.
+
+Creation is not the same as domestication, selective breeding, spontaneous generation, or ordinary reproduction. Keep these processes distinct in historical and biological records.
+
+A creator's identity does not establish every detail of the organism's internal construction. A created organism may have ordinary cells, unusual cells, a non-cellular organisation, or other architecture, but the actual structure must be established from its biology or explicit canon.
+
+### 3. What counts as life
+
+Use a broad, evidence-led approach to identifying living systems. Familiar Earth criteria such as metabolism, reproduction, cellular organisation, homeostasis, response, and evolution are useful comparative tools, not an unquestionable boundary for every possible form of Marrow life.
+
+Assess the following independently:
+- Organisation and maintenance of a distinct system.
+- Exchange of matter or energy with the environment.
+- Internal chemical or physical processes.
+- Response to environmental change.
+- Growth, repair, or self-maintenance.
+- Reproduction or propagation, if applicable.
+- Heritable continuity or another mechanism of persistence across generations.
+- Capacity for evolutionary change, if variation and inheritance occur.
+
+An individual may be alive without reproducing. A sterile organism is not thereby nonliving. A dormant organism may remain alive with greatly reduced activity. A self-propagating biological entity may be dependent on a host. A created being may be alive even if its origin cannot be explained by ordinary abiogenesis.
+
+Do not classify every active chemical system as alive. Crystals, flames, storms, and self-organising nonliving processes can grow, spread, or respond without satisfying the relevant biological criteria. Conversely, do not dismiss an unfamiliar organism because it lacks a familiar cell, organ, or reproductive structure.
+
+Where the boundary is uncertain, record the observations and the unresolved classification rather than forcing a familiar label.
+
+### 4. Cells and cellular organisation
+
+Where organisms are cellular, document the cell types and their functions. Do not assume that every species shares one standard cell architecture.
+
+Relevant features include:
+- Cell boundaries and membrane composition.
+- Internal compartments and organelles.
+- Genetic or hereditary material and its organisation.
+- Ribosomes or other protein-production machinery, where present.
+- Energy conversion structures and pathways.
+- Transport across membranes.
+- Cell signalling and coordination.
+- Cell division, differentiation, and programmed cell death.
+- Extracellular matrices, cell walls, and structural materials.
+
+Distinguish observed structures from inferred function. A compartment that resembles a nucleus is not proof of the same molecular machinery. A membrane-bound structure is not automatically a mitochondrion. Similarities should be described at the level actually established.
+
+Some organisms may be single-celled, multicellular, colonial, coenocytic, modular, or organised in another way. Do not assume that a visible body is made of many discrete cells. Investigate whether apparent tissues are cellular, fused, fluid-supported, mineralised, or otherwise organised.
+
+### 5. Cell types, tissues, and differentiation
+
+For multicellular organisms, record how cells specialise and coordinate:
+- Epithelial or boundary-forming tissues.
+- Contractile and force-generating tissues.
+- Supportive and connective tissues.
+- Transport and exchange tissues.
+- Sensory and signalling tissues.
+- Storage and metabolic tissues.
+- Reproductive and developmental tissues.
+- Immune or defence-associated systems, where established.
+
+These labels are functional comparisons. Use them only when the tissue's organisation and role support the comparison. A species may combine functions in one tissue or distribute a familiar function across several structures.
+
+Document cell differentiation, tissue renewal, stem or progenitor cell populations, repair capacity, and developmental limits. Do not infer unlimited regeneration from the presence of regenerative cells. Repair has energetic costs and may be incomplete, age-dependent, or restricted to certain tissues.
+
+### 6. Microorganisms and microscopic diversity
+
+Microbial life should be treated as a major component of Marrow's ecosystems, not as decorative background. Investigate microorganisms in soil, water, sediment, air, organic matter, host bodies, deep environments, and extreme habitats where evidence or a credible research basis exists.
+
+Potential groups to investigate include bacteria-like organisms, archaea-like organisms, microscopic eukaryotes, microscopic fungi, algae-like organisms, protists, viruses or other replicating biological agents, and unfamiliar microbial forms. These are comparative research categories, not a declaration that every Earth taxonomic group exists in Marrow.
+
+Do not assume that a microbe belongs to a familiar Earth domain because it has a similar shape or role. Establish cellular structure, hereditary organisation, metabolism, reproduction, and phylogenetic relationship before assigning a formal classification.
+
+Microorganisms may be:
+- Free-living.
+- Host-associated.
+- Symbiotic.
+- Parasitic or pathogenic.
+- Decomposers or detrital consumers.
+- Chemically specialised.
+- Dormant or resistant to harsh conditions.
+- Temporary members of a habitat or host community.
+
+Do not invent a microbial species to explain every unexplained process. Where an organism is not identified, record the process and its unknown agent separately.
+
+### 7. Viruses and other host-dependent replicators
+
+Viruses and virus-like agents require careful classification because they depend on host machinery for replication and do not perform all functions associated with independent cellular life.
+
+If such agents are documented, record:
+- Hereditary material and structural organisation.
+- Host range and tissue specificity.
+- Entry and replication mechanisms.
+- Transmission route.
+- Persistence, latency, and environmental stability.
+- Effects on host survival and reproduction.
+- Evidence for integration, exchange, or inheritance.
+- Whether the agent is infectious, defective, dormant, or non-replicating.
+
+Do not assume that every infectious disease is viral, bacterial, fungal, or parasitic. Do not infer a virus from symptoms alone. Keep the causative agent unknown until identified.
+
+The existence of higher-power creation does not remove the need to establish how a host-dependent agent replicates once it exists. Conversely, ordinary replication mechanisms do not explain away the origin of an agent if canon establishes direct creation.
+
+### 8. Molecular biology and hereditary systems
+
+At the molecular scale, document what is known about the information systems and chemical processes that maintain and reproduce organisms.
+
+Potential subjects include:
+- Hereditary molecules and their structure.
+- Information storage and expression.
+- Replication and error correction.
+- Transcription, translation, or functionally comparable processes.
+- Protein and other functional molecule synthesis.
+- Gene regulation and developmental control.
+- Inheritance beyond DNA sequence, where demonstrated.
+- Molecular recognition and signalling.
+- Cellular energy conversion.
+- Molecular repair and degradation.
+
+Do not assume DNA is the hereditary material of every form of life. Do not assume that every organism uses the same genetic code, amino acids, membrane chemistry, or molecular machinery as Earth life. These may be productive comparative hypotheses for particular organisms, but must be supported.
+
+A genetic sequence is not a complete explanation of an organism. Development, cellular context, environment, physiology, inheritance, and interactions all influence phenotype.
+
+### 9. Metabolism, energy, and biochemical pathways
+
+Record how organisms acquire, transform, store, and spend energy and matter. Potential metabolic strategies include consumption of organic material, photosynthesis-like processes, chemosynthesis-like processes, fermentation, anaerobic metabolism, and other pathways, but each requires organism-specific evidence.
+
+For each established pathway, identify:
+- Inputs and required resources.
+- Energy source and conversion mechanism.
+- Products and waste.
+- Rate limitations and environmental dependencies.
+- Heat production and loss.
+- Storage mechanisms.
+- Toxic or harmful intermediates.
+- Differences across life stages and environmental conditions.
+
+Do not claim photosynthesis, chemosynthesis, or a specific biochemical pathway based only on habitat or appearance. A plant-like organism may obtain energy by a different mechanism; a cave organism may rely on imported organic matter or chemical energy. The pathway must be established.
+
+All ordinary biological energy budgets must obey Marrow's physical rules. Magic has costs and cannot produce energy from nothing. If a biological process uses magic, record the source, transfer, storage, expenditure, waste, and physiological consequences rather than treating magic as a free metabolic substitute.
+
+### 10. Proteins, enzymes, and molecular function
+
+Where the relevant chemistry is established, document enzymes and other functional molecules by their demonstrated roles rather than assuming familiar Earth proteins.
+
+Record:
+- Substrate and reaction.
+- Reaction conditions and operating range.
+- Specificity and possible alternative substrates.
+- Regulation and inhibition.
+- Production location and transport.
+- Degradation and turnover.
+- Physiological consequences of deficiency or excess.
+
+A substance that accelerates a reaction is not necessarily an enzyme produced by the organism. Catalysis may arise from minerals, environmental chemistry, microbial activity, or other processes. Identify the source before assigning a biological function.
+
+Do not infer toxins, venoms, antibiotics, hormones, or pheromones from an organism's defensive behaviour or appearance. Establish the molecule, route, target, dose, and observed effect.
+
+### 11. Membranes, transport, and internal chemistry
+
+Cell membranes and internal compartments regulate what enters, leaves, and moves within an organism. Record permeability, transport proteins or equivalent mechanisms, electrical gradients, osmotic balance, and chemical compartmentalisation where established.
+
+Distinguish:
+- Passive diffusion.
+- Facilitated transport.
+- Active transport using energy.
+- Bulk movement or vesicle-like transport.
+- Electrical or electrochemical signalling.
+- Water and ion regulation.
+
+Do not assume that a substance crosses a membrane because it is small or soluble in water. Membrane composition and transport mechanisms matter. Likewise, do not infer that a high external concentration means a high internal concentration.
+
+For organisms in extreme pressure, salinity, temperature, or chemical environments, investigate how cellular structures remain functional. Survival at an extreme does not imply that all cellular processes operate at their normal rate.
+
+### 12. Microbiomes and host-associated communities
+
+A microbiome is a community of microorganisms associated with a particular host or habitat. Do not treat it as a single organism or assume that every host has a stable, beneficial microbial community.
+
+For host-associated communities, record:
+- Anatomical location and environmental conditions.
+- Identified members and confidence of identification.
+- Stability across time, diet, age, and life stage.
+- Transmission between generations or individuals.
+- Effects on nutrition, defence, development, or disease.
+- Host costs and benefits.
+- Whether the association is necessary, beneficial, neutral, harmful, or unresolved.
+
+A microorganism detected in a host is not automatically a symbiont. It may be transient, contaminant, pathogen, prey, or environmental residue. Demonstrate persistence and function before assigning a relationship.
+
+Do not invent a microbiome for a named species merely to make its digestion or immunity resemble an Earth analogue.
+
+### 13. Immunity, cellular defence, and biological recognition
+
+Defence against infection or foreign material may involve barriers, chemical conditions, cellular responses, recognition systems, or other mechanisms. Do not assume every species possesses an Earth-like adaptive immune system.
+
+Record only demonstrated components:
+- Physical and chemical barriers.
+- Recognition of damage or foreign material.
+- Cellular engulfment or destruction.
+- Antimicrobial compounds.
+- Immune memory or priming, if established.
+- Inflammatory or repair responses.
+- Tolerance and immune regulation.
+- Pathogen evasion and host resistance.
+
+Distinguish resistance, tolerance, and recovery. Resistance reduces infection or pathogen burden; tolerance reduces damage at a given burden; recovery describes return toward function after illness or injury. A host may survive infection without eliminating the agent.
+
+Do not infer immunity from survival of one exposure. Do not invent universal immunity, perfect pathogen resistance, or a cure from one observed recovery.
+
+### 14. Molecular development and regulation
+
+Development is controlled by interacting hereditary, cellular, chemical, and environmental processes. Record how molecular signals and gene regulation relate to tissue formation and life-stage transitions where evidence exists.
+
+Potential mechanisms include:
+- Regulatory gene networks.
+- Chemical gradients and positional signals.
+- Cell-cell recognition and adhesion.
+- Hormonal or equivalent long-distance signalling.
+- Timing and thresholds in developmental pathways.
+- Environmental effects on gene expression.
+- Epigenetic inheritance where demonstrated.
+
+Do not use a named molecular pathway as decoration. If a pathway is assigned, it must explain an observed mechanism and be consistent with the organism's established biology. Unknown developmental mechanisms remain unknown.
+
+### 15. Microbial ecology and ecosystem function
+
+Microorganisms influence nutrient cycling, decomposition, soil formation, water chemistry, host health, and food webs. Their ecological roles should be documented with the same care as those of larger organisms.
+
+Potential functions include:
+- Decomposition of organic matter.
+- Nutrient transformation and recycling.
+- Primary production where a supported energy pathway exists.
+- Symbiotic digestion or nutrient provision.
+- Disease and parasitism.
+- Chemical modification of substrates.
+- Biofilm formation and habitat construction.
+- Detoxification or chemical breakdown, only where measured.
+
+Do not attribute a regional chemical cycle to microbes without evidence. A change in soil or water chemistry may have geological, atmospheric, mineral, or biological causes. Establish the responsible process and distinguish microbial contribution from other drivers.
+
+### 16. Biochemical evolution and the limits of inference
+
+Evolution at molecular and cellular scales follows the same requirement for heritable change across generations. Useful evidence may include inherited sequence variation, conserved molecular machinery, lineage-specific changes, gene duplication, gene loss, horizontal transfer, and comparative biochemical function.
+
+Do not infer that a molecular feature evolved because it is useful today. Historical origin and current function are separate questions. A feature may be inherited from an ancestor, repurposed, neutral under current conditions, or retained for reasons not yet understood.
+
+Horizontal gene transfer, if established, can move hereditary material between lineages without ordinary parent-to-offspring descent. Do not assume it occurs in every microbial group or use it to explain unexplained similarities without evidence.
+
+For directly created organisms, molecular similarity to another lineage does not by itself establish common descent. It may reflect shared ancestry, common biochemical constraints, deliberate creation, or another cause. Record the alternatives and seek independent evidence.
+
+### 17. Creation, reproduction, and the emergence of new lineages
+
+A higher power may create an organism or a new form of life directly. The created organism's origin should be recorded as a creation event when that is established, not rewritten as an undocumented evolutionary transition.
+
+After creation:
+- The organism may remain a unique individual.
+- It may reproduce according to its established biology.
+- Its descendants may form a self-sustaining population.
+- Heritable variation may accumulate over generations.
+- Populations may adapt, diverge, and become distinct species.
+- The lineage may interact with existing organisms and alter local ecology.
+- It may fail to establish, become extinct, or persist only through continued creation or care, if those conditions are established.
+
+Do not assume that a created organism is fertile, sterile, genetically compatible with similar organisms, or capable of producing viable hybrids. These are biological properties requiring evidence or explicit canon.
+
+A newly created organism gifted to a kingdom begins where placed. If it is sold, given away, escapes, or disperses and reproduces in the wild, its descendants may establish a new wild population and species presence wherever they successfully settle. Record the historical transition from individual placement to breeding population to established range. Do not retroactively describe the original creation as ordinary natural colonisation.
+
+### 18. Ichor and molecular biology
+
+Ichor is not an ordinary biochemical nutrient or a standard component of cellular metabolism. Its established nature as leftover power from beings' making, outside ordinary physics and flowing along Seams, must remain distinct from conventional molecular physiology.
+
+Record Ichor exposure and biological consequences separately from normal metabolic pathways. Prolonged exposure causes Seamrot, and Hollowborn changes occur over generations in relation to Ichor exposure. These facts do not establish a molecular pathway, genetic mechanism, microbial symbiosis, or Ichor-based metabolism.
+
+Do not assume that Ichor can be sequenced, metabolised, detoxified, inherited as a conventional molecule, or explained by ordinary chemistry. Equally, do not invent an extra supernatural mechanism when an observed effect is already explained by established canon.
+
+### 19. Evidence and laboratory standards
+
+Microscopic and molecular claims require traceable evidence. For every finding, record:
+1. Species or sample identity and provenance.
+2. Tissue, cell type, environmental sample, or body location.
+3. Collection method, preservation, and contamination controls.
+4. Instrument or assay and its limitations.
+5. Replicate number and sample size.
+6. Positive and negative controls where appropriate.
+7. Observed result versus interpretation.
+8. Alternative explanations and unresolved uncertainty.
+9. Whether the result has been independently repeated.
+10. Whether the claim applies to one individual, one population, or the species broadly.
+
+A microscopic image can reveal shape and organisation but may not identify molecular composition or function. A chemical detection does not automatically establish biological synthesis. A genetic sequence does not by itself prove expression, function, ancestry, or causation.
+
+Preserve failed, ambiguous, and contradictory measurements as part of the evidence history. Do not silently replace earlier observations.
+
+### 20. Atlas-wide safeguards
+
+Do not force all life into Earth cell biology, assume universal DNA-based inheritance, or invent microbes to fill every unknown. Do not treat creation and evolution as competing explanations that require one to erase the other. Record direct creation where established; record inherited change where evidenced; allow created lineages to evolve after their origin.
+
+Do not assume that a created organism is biologically static, or that every evolved organism must have a known ancestral chain. Do not confuse the origin of a lineage with the mechanisms by which its descendants live, reproduce, and change.
+
+Preserve the established capabilities of higher powers, the physical costs of magic, the exceptional status of Ichor, and all existing species canon. The Quiet remains the one-way afterlife for mortal souls; no cellular, microbial, or molecular process changes that rule.
+
+**Governing principle:** In Marrow, life can be made, inherited, altered, diversified, and lost. The record must respect which of those processes actually occurred, while allowing the others to remain real possibilities.

@@ -3169,3 +3169,119 @@ For each species or population, record supported information only:
 ### Atlas-wide safeguards
 
 Do not change established reproductive measurements, life stages, relationships, or species descriptions. Do not infer mating systems from appearance, pair bonds from proximity, parentage from care, mate preference from one mating, or reproductive success from eggs or births alone. Do not assume sex roles, parental care, aggression, or hybridisation from Earth analogies. Preserve unknown and unrecorded behaviour. Reproductive ecology must emerge from observed organisms and their environments, not a universal template.
+
+
+---
+
+## Behaviour, Social Structure, Intelligence, Learning, and Culture Audit
+
+This section extends the existing sensory, communication, cognition, and behaviour material without replacing established species descriptions or named-character canon. Its governing distinction is that observable behaviour, inferred mental ability, and claims about subjective experience are not interchangeable. A behaviour can be recorded without knowing why it occurs; a successful task does not by itself prove human-like reasoning; and a repeated group behaviour is not automatically a cultural tradition.
+
+### Behavioural evidence and interpretation
+
+Separate direct observation from interpretation. Record the action, context, conditions, observation method, repetition, and confidence. Classify claims as observed, repeated pattern, derived, working hypothesis, unrecorded, or unknown by nature.
+
+Do not assign motives such as spite, loyalty, curiosity, grief, affection, deception, or revenge from a single action. Describe the observable act first. Interpretations require repeated, contextual evidence and must remain distinguishable from the act itself.
+
+### Instinct, development, and flexible behaviour
+
+Instinctive behaviour is not necessarily simple or unchangeable. Learned behaviour is not necessarily conscious or deliberate. Behaviour may combine inherited tendencies, development, immediate conditions, and experience.
+
+Distinguish innate or strongly developmentally canalised behaviour, individual learning, social learning, behavioural flexibility, habit, and conditioning where evidence supports those categories. Do not label a behaviour instinctive merely because it is common, or learned merely because it is complex. Record developmental stage and experience where known.
+
+### Intelligence and cognitive claims
+
+Intelligence is not a single ladder on which all species can be ranked. Different organisms may specialise in navigation, memory, social coordination, manipulation, sensory discrimination, problem solving, communication, or other domains. Describe demonstrated abilities by task and context rather than assigning unsupported global intelligence scores.
+
+Keep sensory discrimination, learning and retention, spatial memory, individual recognition, causal reasoning, planning, flexible problem solving, tool use, social inference, communication complexity, self-recognition, and metacognition separate. A successful task may result from instinct, trial and error, conditioning, social learning, or specialised sensory and motor abilities. Test alternatives before claiming abstract reasoning or insight.
+
+### Memory, recognition, and time
+
+Memory may concern places, routes, individuals, threats, food sources, events, or learned procedures. Do not infer autobiographical memory or a human-like sense of time from route fidelity or repeated recognition. Record retention interval, cue, task, and whether behaviour was spontaneous or trained. Distinguish recognition from recall where possible. Do not invent memory spans or forgetting rates without evidence.
+
+### Communication and information transfer
+
+Record signal production, detection, range, environmental limits, receiver response, and context. Signals may be acoustic, visual, chemical, tactile, electrical, movement-based, or otherwise specialised. Distinguish evolved communication signals from incidental cues such as tracks, odour, heat, or disturbed vegetation that another organism may exploit.
+
+Do not assume communication is language. Language-like structure requires evidence for learned or conventional signals, meaningful combinations, flexible use, and receiver comprehension. Repeated calls or complex displays alone are insufficient. Do not assume signals are detectable by humans or every other species.
+
+### Social structure and group organisation
+
+Describe social organisation from repeated interaction. Potential forms include solitary activity, temporary aggregations, stable pairs, family groups, colonies, herds, flocks, schools, cooperative groups, dominance relationships, and fluid fission-fusion associations. Distinguish co-location, coordinated activity, persistent partners, kin groups, reproductive groups, cooperative groups, and temporary resource aggregations.
+
+Do not infer friendship, kinship, hierarchy, or cooperation from proximity alone. A group may assemble around food or shelter without lasting social bonds.
+
+### Cooperation, competition, and conflict
+
+Record coordinated behaviour and outcomes before assigning a mechanism such as reciprocity, kin cooperation, mutualism, or incidental benefit. Competition may concern food, mates, shelter, territory, light, nesting sites, or other resources. It may involve avoidance, displacement, display, interference, or physical conflict. Do not assume all competition is violent or that one aggressive encounter defines a species' temperament.
+
+### Dominance, leadership, and group decisions
+
+Dominance describes a repeated relationship affecting access or interaction; it is not synonymous with leadership, intelligence, or moral authority. Leadership requires evidence that an individual's behaviour influences group movement or decisions. A group following an individual once may simply respond to the same food cue, threat, or route. Distinguish initiators, followers, coordinators, and individuals that merely move first.
+
+Group decisions may arise through consensus, threshold responses, following, competition, or shared environmental cues. Do not assume a central leader.
+
+### Social learning and cultural transmission
+
+Social learning occurs when an individual acquires behaviour through observing or interacting with another. Cultural transmission requires a behaviour or information pattern to spread socially and persist beyond what independent rediscovery or shared environmental pressure would explain.
+
+Evidence should identify a recognisable behavioural variant, acquisition through social exposure, persistence or spread, and evidence against purely genetic or environmental explanations. Do not call every local behavioural difference a culture. Different populations may behave differently because their habitats differ. Independent rediscovery is not necessarily social transmission.
+
+Where traditions are supported, record their content, distribution, stability, variation, and transmission route. Do not infer symbolic meaning, ritual, religion, art, or language from repetition alone.
+
+### Play, exploration, and innovation
+
+Play may be repetitive, flexible, and apparently non-functional in the immediate moment, but its function must not be assumed. Exploration may gather information or locate resources. Innovation requires evidence that a new behaviour or technique emerged and was adopted or repeated. Describe actions before assigning curiosity, amusement, boredom, or creativity.
+
+### Emotion, attachment, and welfare
+
+Emotional states are difficult to infer from outward behaviour. Record behavioural indicators and physiological context separately from interpretation. Where evidence supports persistent attachment, distress, fear responses, play, or affiliative behaviour, describe the pattern and limits. Avoid both anthropomorphic certainty and the opposite mistake of dismissing demonstrated social or emotional capacities because they are nonhuman.
+
+For captive, injured, transported, or constrained organisms, distinguish natural behaviour from responses to confinement, pain, stress, deprivation, or unfamiliar conditions. Artificial-condition behaviour is not automatically the natural baseline.
+
+### Tool use and environmental modification
+
+Tool use requires evidence that an organism manipulates an external object to achieve a task. Record the object, action, task, context, and whether the behaviour repeats or is socially learned. Not every object interaction is tool use.
+
+Environmental modification may include nest construction, burrowing, damming, vegetation cutting, sediment movement, or other changes. Distinguish incidental physical effects from repeated habitat-modifying behaviour. Record ecological consequences without assuming deliberate ecosystem engineering.
+
+### Individual personality and named creatures
+
+Stable individual behavioural differences require repeated observations across contexts and time. Record distinguishing behaviours without converting one individual's traits into species-wide characteristics. Named creatures with person-like minds retain their established individual canon. Do not overwrite their decisions, memories, loyalties, or relationships with generic species tendencies, and do not generalise one named individual's behaviour to its entire species.
+
+Ancients and Leviathans are not ordinary animal cognition cases. Their established awareness, abilities, bonds, and individual variation remain governed by their own canon. Do not reduce them to instinctive beasts or assign unestablished omniscience. Leviathans' telepathic bond and absolute obedience to their own Ancient remain specific rules, not templates for other organisms.
+
+### Nonhuman intelligence boundaries
+
+A species may be intelligent without being human-like. Do not assume intelligence entails speech, technology, moral reasoning, self-awareness, long-term planning, or human institutions. Absence of human-style tools or speech does not prove absence of complex cognition.
+
+For organisms interacting with peoples, distinguish demonstrated comprehension, trained responses, learned associations, and independent flexible understanding. Obedience is not proof of understanding; mimicry is not proof of comprehension.
+
+### Magic and Ichor
+
+If magic affects behaviour or cognition, record its mechanism, energy cost, limits, duration, and evidence. Do not use magic as a vague explanation for unusual intelligence, obedience, instinct, telepathy, or social organisation.
+
+Ichor exposure and Seamrot remain distinct from ordinary learning, genetics, disease, and behaviour. Do not infer mind alteration, memory changes, or enhanced perception from proximity to Ichor unless established for that organism and exposure.
+
+### Required behaviour and cognition record
+
+For each species or individual, record supported information only:
+1. Repeated activity patterns and behavioural context.
+2. Innate, developmental, and learned components where distinguished.
+3. Demonstrated learning tasks and retention evidence.
+4. Sensory and cognitive abilities by domain.
+5. Memory and recognition evidence.
+6. Communication signals and receiver responses.
+7. Social organisation and relationship stability.
+8. Cooperation, competition, conflict, and resource context.
+9. Dominance, leadership, and group decision processes.
+10. Social learning and evidence for cultural transmission.
+11. Play, exploration, innovation, and tool use.
+12. Environmental modification and ecological effects.
+13. Individual variation and named-character canon.
+14. Effects of captivity, injury, stress, magic, or Ichor where documented.
+15. Evidence type, observation duration, sample size, and uncertainty.
+
+### Atlas-wide safeguards
+
+Do not infer motives from isolated actions, intelligence from body size, language from calls, culture from local variation, leadership from moving first, cooperation from proximity, or parentage from social care. Do not project human emotional meanings without evidence or dismiss demonstrated nonhuman cognition because it differs from ours. Preserve named-character canon and the special rules for Ancients and Leviathans. Record actions first, interpretations second, and uncertainty explicitly.

@@ -80,6 +80,33 @@ ok(parityRuntime.getEntity(target.id).ordinaryTransaction === 2, 'ordinary paren
 ok(parityRuntime.journal().some(event => event.type === 'ordinary-child-resolved' && event.worldTimeMs === 2), 'ordinary child event retains its scheduled world timestamp');
 parityRuntime.leaveMarrow(22);
 
+
+const cancellationAtomicRuntime = Runtime.createRuntime(testSeed);
+Runtime.REQUIRED_READINESS.forEach(component => cancellationAtomicRuntime.markReady(component, Readiness.createTestEvidence(component)));
+cancellationAtomicRuntime.activate(true, 5);
+cancellationAtomicRuntime.enterMarrow(5);
+cancellationAtomicRuntime.schedule({ id: 'cancel-invalid-parent', type: 'cancel-fixture', dueAtMs: 1 });
+cancellationAtomicRuntime.schedule({ id: 'cancel-still-pending', type: 'cancel-fixture', dueAtMs: 2 });
+const beforeInvalidCancellation = cancellationAtomicRuntime.diagnostics();
+assert.throws(() => cancellationAtomicRuntime.advance(6, job => ({
+  cancel: ['process-that-does-not-exist'],
+  events: [{ type: 'invalid-cancel-attempt', worldTimeMs: 1, actorIds: [], targetIds: [], causeIds: [], payload: {} }]
+})), /cannot cancel a process that is not pending/); checks++;
+ok(cancellationAtomicRuntime.diagnostics().worldTimeMs === beforeInvalidCancellation.worldTimeMs &&
+  cancellationAtomicRuntime.diagnostics().pendingProcessCount === 2 &&
+  !cancellationAtomicRuntime.journal().some(event => event.type === 'invalid-cancel-attempt'),
+  'an invalid cancellation rolls back the parent process, clock, event, and every staged mutation together');
+assert.throws(() => cancellationAtomicRuntime.advance(6, job => ({
+  cancel: ['cancel-still-pending', 'cancel-still-pending'],
+  events: [{ type: 'duplicate-cancel-attempt', worldTimeMs: 1, actorIds: [], targetIds: [], causeIds: [], payload: {} }]
+})), /same process more than once/); checks++;
+ok(cancellationAtomicRuntime.diagnostics().pendingProcessCount === 2 &&
+  !cancellationAtomicRuntime.journal().some(event => event.type === 'duplicate-cancel-attempt'),
+  'duplicate cancellation cannot partially consume a pending process or commit its causal event');
+cancellationAtomicRuntime.leaveMarrow(6, job => ({
+  events: [{ type: 'drain-cancel-test', worldTimeMs: job.dueAtMs, actorIds: [], targetIds: [], causeIds: [], payload: {} }]
+}));
+
 const boundedRuntime = Runtime.createRuntime(testSeed);
 Runtime.REQUIRED_READINESS.forEach(component => boundedRuntime.markReady(component, Readiness.createTestEvidence(component)));
 boundedRuntime.activate(true, 50);

@@ -771,6 +771,11 @@ const deedStore = Persistence.createSaveStore({
   writeFile: (name, value) => { deedFiles[name] = value; return true; }
 }, { prefix: 'runtime-deed-test' });
 const deedSource = 'tests/runtime.test.js#deed-fixture';
+const deedAccount = deedRuntime.applyResourceTransaction({
+  transactionId: 'deed-account-open', expectedRevision: 0, action: 'open-account',
+  account: { id: 'deed-grain-account', owner: fixtureId, resource: 'grain', unit: 'sacks', balance: 5, sourceReference: deedSource }
+});
+ok(deedAccount.ok, 'Deed fixture begins with an explicitly sourced resource account');
 const deedRegistry = ProcessResolvers.createRegistry([{
   type: 'runtime-deed-fixture', version: '1.0.0', sourceReferences: [deedSource],
   determinismContract: 'replay-verified-v1', resolve() { return { events: [] }; }
@@ -783,7 +788,9 @@ const deed = { id: 'deed:runtime-fixture' };
 const deedContract = {
   schemaVersion: 1, deedId: deed.id, sourceReferences: [deedSource],
   actorEligibility: [{ rule: 'test fixture eligibility', sourceReference: deedSource }],
-  prerequisites: [], resourceReservations: [],
+  prerequisites: [],
+  resourceReservations: [{ resource: 'grain', amount: 2, unit: 'sacks', payer: fixtureId, sourceReference: deedSource }],
+  resourceSettlement: { onComplete: 'commit', onCancel: 'release', onFailure: 'release', sourceReference: deedSource },
   duration: { minimumMs: 1, maximumMs: 100, sourceReference: deedSource },
   interruption: { policy: 'pause', sourceReference: deedSource },
   failureModes: [{ condition: 'test failure', outcome: 'blocked', sourceReference: deedSource }],
@@ -796,15 +803,22 @@ const deedRegistered = deedRuntime.registerDeedExecution(deed, deedContract, 'ru
 ok(deedRegistered.ok && deedRegistered.execution.status === 'ready',
   'exactly authorized Deed lifecycle is registered through a durable runtime transaction');
 const deedStarted = deedRuntime.transitionDeedExecution('runtime-execution-1', { action: 'start', expectedRevision: 0 });
-ok(deedStarted.ok && deedStarted.execution.status === 'running',
-  'Deed start is persisted with its lifecycle event');
+ok(deedStarted.ok && deedStarted.execution.status === 'running' &&
+  deedRuntime.resourceLedger().accounts[0].reserved === 2,
+  'Deed start and all declared resource reservations commit atomically');
 const deedPaused = deedRuntime.transitionDeedExecution('runtime-execution-1', { action: 'pause', expectedRevision: 1 });
 ok(deedPaused.ok && deedPaused.execution.status === 'paused',
   'Deed pause is persisted with revision checking');
 assert.throws(() => deedRuntime.transitionDeedExecution('runtime-execution-1', { action: 'complete', expectedRevision: 2 }), /resolver effects and resource settlement/); checks++;
 const deedRecovery = Runtime.loadRuntime(deedStore, { processResolvers: deedRegistry });
-ok(deedRecovery.ok && deedRecovery.runtime.deedExecutions()[0].status === 'paused',
-  'Deed lifecycle state and revision survive durable runtime recovery');
+ok(deedRecovery.ok && deedRecovery.runtime.deedExecutions()[0].status === 'paused' &&
+  deedRecovery.runtime.resourceLedger().accounts[0].reserved === 2,
+  'Deed lifecycle and reserved resources survive durable runtime recovery');
+const deedCancelled = deedRuntime.transitionDeedExecution('runtime-execution-1', { action: 'cancel', expectedRevision: 2 });
+ok(deedCancelled.ok && deedCancelled.execution.status === 'cancelled' &&
+  deedRuntime.resourceLedger().accounts[0].reserved === 0 &&
+  deedRuntime.resourceLedger().accounts[0].balance === 5,
+  'Deed cancellation releases reserved resources without consuming the balance in the same checkpoint');
 deedRuntime.leaveMarrow(1000);
 
 console.log('unified runtime: ' + checks + ' checks passed');

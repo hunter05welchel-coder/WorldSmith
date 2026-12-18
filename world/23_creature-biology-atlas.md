@@ -146,6 +146,9 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Hovering energetics — species-specific:** They hover like hummingbirds despite being four-legged and winged, and are approximately sparrow-sized. This is a recorded flight behavior, not proof of identical hummingbird wing mechanics. Wingbeat frequency, shoulder structure, muscle mass, oxygen demand, and hovering duration are unmeasured. Their seasonal swarming during cherry bloom may reflect concentrated nectar and insect resources; it does not prove that every individual migrates.
 - **Colour change and voice mimicry — unresolved mechanisms:** Scales shift between birch-bark white and blossom pink, and individuals mimic voices. The physical mechanism, speed, energetic cost, visual range, social use, learning process, and limits of mimicry remain unknown. Neither trait is established as magic or as a waste or scent signal.
 - **Nesting and reproduction — species-specific unknowns:** They nest in hollow birches, including face-bearing trees. Nest placement is recorded, but clutch size, egg structure, incubation, hatchling diet, parental care, and lifespan remain unmeasured. Spring swarming does not by itself establish the mating season or breeding interval.
+
+- **Water balance and excretion — unresolved / comparative model:** Nectar and Bloodbirch sap provide liquid intake, while insects may contribute additional water; the relative contribution of each source is unknown. Their tiny body size and sustained hovering make water balance worth measuring, but no daily requirement, drinking frequency, or dehydration threshold is recorded. Their dragon classification does not establish bird or mammal kidneys. Nitrogen-waste chemistry, excretory organs, waste form, and output are all unrecorded. Do not assign uric acid or urea as fact, and do not assume colour-changing scales or voice mimicry are waste-disposal mechanisms.
+
 ### Sootwings — Biological Notes
 
 **Evidence key:** The original Sootwing entry is authoritative. Recorded facts are preserved; biological consequences are marked derived, and any life-history model without direct observations remains provisional.
@@ -566,6 +569,7 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 **Measurements and observations still needed:** field mass and body-length distributions; coat and skull variation; diet analysis; nesting-group size; den turnover; sensory ranges; parasite identity and prevalence; gestation, litter size, juvenile survival, and maturity; lifespan; local density; and the effects of poison campaigns on the wider foundry food web.
 
+- **Water balance and excretion — unresolved / comparative model:** Grain, scraps, eggs, and insects are recorded foods, but their water content varies and no drinking pattern or daily water requirement has been measured. Warm insulated nesting cavities may reduce exposure to cold, but do not establish a water-conservation mechanism. A mammalian kidney and urea-based nitrogen disposal are reasonable comparative expectations, not confirmed Soot Rat anatomy. Urine concentration, salt handling, fecal moisture, waste volume, and dehydration tolerance remain unmeasured. Parasite carriage is recorded, but no parasite should be assigned a role in waste production without identification.
 
 ### Cinder Beetles — Biological Notes
 
@@ -584,6 +588,7 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 **Measurements and observations still needed:** larval and pupal morphology; adult mass; diet analysis by life stage; thermal and desiccation limits; egg placement and clutch size; larval duration and pupation; generation time; colony density; predation rate; and the response of local populations to soot removal and foundry pest control.
 
+- **Water balance and excretion — unresolved / comparative model:** Larvae and adults consume different mixtures of decomposing material, scraps, and fungal growth; the moisture available from these foods and any separate drinking behavior are unknown. Their warm, soot-rich habitat does not prove resistance to drying, and dark wing cases do not establish a water-tight barrier. Insect-like Malpighian tubules and uric-acid-dominant nitrogen disposal are comparative possibilities only; neither the beetles' excretory anatomy nor waste chemistry has been observed. Larval and adult waste form, quantity, and role in foundry detritus turnover remain unmeasured.
 
 ### Drownfish — Biological Notes
 

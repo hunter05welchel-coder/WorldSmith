@@ -106,3 +106,8 @@ A provider-neutral hard-budget accounting module now supports integer microdolla
 
 
 The budget accounting primitive now also has a separate two-slot durable store using checksum, read-back verification, and recovery through the existing persistence mechanism. Reservations are written before any future provider request. This is still not a live gateway or provider integration.
+
+
+## Implementation progress checkpoint: provider-neutral gateway
+
+A disabled-by-default provider-neutral gateway prototype now supports explicit ordered routes, capability checks, bounded concurrency, request timeouts, failover, durable pre-dispatch budget reservations, uncertain reservation handling, strict response validation against immutable decision envelopes, and deterministic batch result ordering. It returns normalized proposals only and cannot commit world state. The app shell loads the module, but no real adapters are registered, no instance is enabled, and runtime dispatch is not connected. Provider choice, credential vault, real pricing/usage adapters, and live integration remain open. No API spending or world activation is enabled.

@@ -1587,3 +1587,109 @@ For each newly observed relationship, preserve:
 6. The evidence class and any plausible alternative explanation.
 
 The simulation and future field atlas should represent relationships as evidence-bearing links, not permanent labels. A feeding link may be seasonal; a shelter relationship may apply only to juveniles; a disease exposure may depend on water conditions; a competition effect may disappear when a resource becomes abundant. Unknown relationships remain unknown until the world supplies evidence.
+
+
+## Physiological Limits and Environmental Tolerance Audit
+
+This section records the environmental conditions that organisms must endure to remain active, feed, travel, reproduce, and survive. A species' habitat is not a statement that every part of that habitat is safe at every time. Tolerance is conditional on life stage, exposure duration, acclimation, access to refuge, and the organism's current condition.
+
+### Evidence and tolerance rules
+
+- **Observed tolerance:** A condition explicitly recorded as endured by the organism. It applies only to the circumstances described.
+- **Derived physiological requirement:** A basic requirement implied by established anatomy or life history, such as oxygen exchange in an active animal.
+- **Working range:** A provisional numerical range for simulation or research. It is not a measured canon fact.
+- **Unknown threshold:** The point at which performance declines, injury begins, or death occurs has not been established.
+
+Do not turn an observed extreme into an unlimited immunity. Surviving hot rock does not mean surviving lava; living in cold water does not mean tolerating every freezing condition; inhabiting deep water does not establish an exact pressure limit. Record both the condition and its duration whenever possible.
+
+### Temperature, heat, and cold
+
+Temperature affects metabolism, movement, water loss, digestion, development, and reproduction. Ectothermic organisms generally depend more directly on environmental heat, while endothermic animals must spend energy maintaining internal temperature. These broad physiological categories may guide investigation, but a species' precise regulation strategy must not be invented when its biology is unknown.
+
+- **Ashdrakes:** Their body heat maintains the lift supplied by swallowed floatstone. Cold exposure reduces lift and can prevent flight; a drake chilled over the sea may be unable to rise again after falling into the water. Their thermal refuge is therefore essential to the recorded flight cycle. This is not immunity to overheating, dehydration, smoke, or volcanic gases.
+- **Ashhounds:** They walk hot rock and tolerate sulfurous volcanic air, but dislike cold water. Their known tolerance is tied to Ashward conditions; it does not establish resistance to every toxic gas or direct lava contact.
+- **Ember Moss:** It grows on warm volcanic rock and burns slowly when used as fuel. Its warm touch does not establish that it generates heat internally or can survive every temperature around an active vent.
+- **Vent Lizards and Vent Midges:** Their association with volcanic or warm habitats does not establish a shared thermal limit. Microhabitat, life stage, moisture, and exposure duration must be recorded separately.
+- **Warmcrack Skinks and Barrens Basilisks:** Warm cracks and sun-heated stone provide distinct thermal environments. Barrens Basilisks are cold-sensitive; no equivalent threshold is assigned to Warmcrack Skinks without observation.
+- **Icewyrms:** Their cold-water habitat, thick fat, and seasonal association with ice are recorded adaptations. These do not establish immunity to starvation, oxygen limitation, injury, or every degree of cold.
+- **Rimewhales, Greyfin Seals, Marsh Seals, and Pale Elk:** Their established habitats and body forms imply species-specific thermal demands, but exact lower and upper critical temperatures remain unmeasured. Do not assign a shared cold tolerance simply because several species inhabit northern waters or coasts.
+- **Pale Lichen:** Its slow growth and cold-region habitat are recorded. Its response to unusually warm seasons, burial, drought, or changes in snow cover requires direct evidence.
+
+### Water balance, humidity, and salinity
+
+Water availability is a survival constraint even where the landscape appears wet. Salt content, dissolved minerals, temperature, and the rate of water loss can matter as much as visible water.
+
+- **Terrestrial Ashward animals:** Volcanic warmth can increase evaporative water loss. Access to drinking water and humid or sheltered refuges should be tracked independently of heat tolerance.
+- **Warm Barrens organisms:** Water and shade may be limiting even where warm ground is abundant. Presence near a fissure does not prove an animal can remain there through dry periods.
+- **Drownlands organisms:** Freshwater, brackish water, and saline channels are distinct conditions. Drownfish and Mudclams occupy relevant aquatic settings, but exact salinity thresholds and acclimation limits remain unmeasured. Do not assume that every individual can move freely across the full gradient.
+- **Marsh Seals:** Their semi-aquatic anatomy supports life in water and on land. Exact drinking behaviour, salt balance, and dehydration tolerance are not established.
+- **Blindfish and Cave Shrimp:** Aquatic life requires suitable dissolved oxygen and water chemistry. Underground rivers are not interchangeable; stagnant pools, flowing channels, and mineral-rich waters may impose different constraints.
+- **Cave organisms:** High humidity may reduce water loss for some small-bodied animals, but cave humidity does not remove the need for oxygen, food, or suitable substrate. No species is assumed to breathe water or absorb all required water through its body surface without evidence.
+
+### Oxygen, gases, and respiration
+
+All active animals require a means of exchanging respiratory gases, but the structures and limits differ. Do not infer gas immunity from survival in a habitat where the gas occurs.
+
+- **Ashhounds:** Tolerance of sulfurous fumes is recorded. The concentration, duration, and exact gas mixture are not. This cannot be generalized to all volcanic gases or to an unlimited exposure.
+- **Ashdrakes:** Their large, powerful bodies and sustained flight imply substantial oxygen demand. Exact respiratory anatomy, altitude ceiling, and tolerance of smoke or low-oxygen air remain unknown.
+- **Aquatic fish:** Blindfish, Drownfish, Rime Shoalfish, and deep-water fishes require dissolved oxygen. Water temperature, current, salinity, and organic decay can change oxygen availability. A fish's presence in a river or pool does not prove the water is oxygen-rich at all times.
+- **Marine mammals and seal-like animals:** Rimewhales, Greyfin Seals, and Marsh Seals must surface to exchange air. Dive duration, oxygen storage, recovery time, and maximum depth remain species-specific measurements, not interchangeable traits.
+- **Gullet Squid and other aquatic invertebrates:** Their respiratory surfaces and oxygen demands must be treated separately from fish and mammals. Exact oxygen thresholds are unrecorded.
+- **Cave air:** Deep chambers may differ in ventilation and gas composition. No cave is assumed breathable merely because it contains animals; no species is assigned immunity to oxygen depletion or accumulated gases without evidence.
+
+### Pressure, depth, and structural stress
+
+Depth changes pressure, temperature, light, and available oxygen. Adaptation to one depth range does not imply unrestricted movement through the water column.
+
+- **Deepwyrms:** Their deep-water habitat is recorded. Exact depth range, pressure tolerance, and the effects of rapid ascent remain unknown. Their occasional appearance at the surface does not reveal their normal depth.
+- **Gullet Squid and Gullet Silverfish:** Both are associated with deep-water environments. Pressure adaptation is necessary to their recorded habitat, but exact pressure limits and safe vertical migration rates are not established.
+- **Rimewhales:** Their marine movements and filter-feeding are recorded, but maximum dive depth and pressure tolerance remain unmeasured.
+- **Cave organisms:** Rock pressure is part of the surrounding geology, not a direct biological pressure exposure in the same sense as deep-water pressure. Buried or collapsing chambers impose crushing, entrapment, and loss-of-air hazards rather than a presumed pressure adaptation.
+
+### Light, darkness, and sensory conditions
+
+Light is both an environmental condition and a sensory input. Darkness does not automatically imply blindness, and living underground does not establish supernatural perception.
+
+- **Blindfish:** They have no eyes and are recorded as sensing faint water movement. The exact sensory organs and detection range remain unresolved. Do not give them echolocation or mind perception.
+- **Dark Drakes:** They are completely eyeless and use clicks consistent with echolocation. They flee lamplight and cannot stand light. Their clicks are not language, and echolocation does not grant knowledge beyond returning sound.
+- **Highroost Bats:** Echolocation is recorded. Its effective range and performance in different cave geometries remain unmeasured. It is a sensory system, not supernatural awareness.
+- **Sink Crawlers and other cave animals:** Pale coloration and cave habitat do not establish complete blindness. Preserve each species' recorded eye condition independently.
+- **Seam-associated organisms:** Proximity to a Seam does not establish that an organism can perceive Ichor, detect a relic, or sense hidden activity.
+
+### Food, energy, and sustained activity
+
+An organism's ability to survive an environmental condition depends on energy reserves and access to food. A short burst of extreme activity is not proof that it can maintain that activity indefinitely.
+
+- **Ashdrakes:** Floatstone supplies lift while body heat maintains its effect; it does not remove the need for food, water, oxygen, rest, and working muscles. Their recorded hunting and return to volcanic heat are parts of one energy and thermal budget.
+- **Large marine animals:** Body size and long migrations require reliable food supply. Rimewhale filter-feeding and the tiny marine life on which it depends must be evaluated through prey production, not simply the visible abundance of whales.
+- **Pale Elk:** Dependence on extremely slow-growing Pale Lichen makes forage access and seasonal food shortage important. Whiteout starvation is recorded; no unrecorded substitute forage should be added.
+- **Cave predators:** Dark Drakes, Sink Hydras, and Sink Crawlers depend on prey and organic inputs that may be patchy. Collapse-driven carrion is a temporary pulse, not a stable food source.
+- **Small insects and scavengers:** Small body size can permit use of narrow resource niches, but it also makes moisture loss, temperature swings, and brief food shortages potentially important. Exact endurance periods remain unknown.
+
+### Injury, recovery, and life-stage vulnerability
+
+Tolerance differs between healthy adults, juveniles, eggs, pregnant or brooding individuals, and injured animals. A species-level statement should not erase those differences.
+
+- Ashdrake juveniles and adults may face different floatstone acquisition and flight constraints; the adult flight mechanism must not be assigned to hatchlings without evidence.
+- Hard winters are recorded as a cause of young Mirewyrm mortality. This does not establish the same mortality pattern for all Drownlands reptiles or dragons.
+- Icewyrm predation on Rimewhale calves establishes a juvenile-specific risk. It does not imply that adult Rimewhales are equally vulnerable.
+- Whiteout starvation among Pale Elk shows that food accessibility can become critical even where forage plants remain present.
+- Sink Hydra head growth associated with Ichor is a distinct process and must not be treated as ordinary wound healing or proof of general regenerative immunity.
+- Ancient-created or magically altered organisms still require an explicit energy source and biological mechanism for any exceptional recovery. Magic does not silently erase injury costs.
+
+### Environmental tolerance record for each species
+
+Future entries should add numerical thresholds only when measurements or reliable observations support them. The minimum record is:
+
+1. Preferred active conditions, separated from mere survival conditions.
+2. Lower and upper temperature limits, if known, including exposure duration.
+3. Water requirement, humidity tolerance, and salinity range where relevant.
+4. Respiratory medium, oxygen requirements, and known gas sensitivities.
+5. Depth or altitude range and pressure constraints where relevant.
+6. Light conditions and sensory limits.
+7. Fasting, exertion, and recovery limits, if observed.
+8. Differences between juveniles, adults, breeding individuals, and injured animals.
+9. Refuge behaviour and the conditions that make refuge necessary.
+10. Evidence class, source, uncertainty, and the date or season of observation.
+
+For simulation, use conservative working ranges and explicit uncertainty. When a threshold is unknown, the system should not treat the organism as immune or invulnerable; it should model ordinary physiological stress qualitatively until better evidence exists. This keeps survival outcomes tied to the organism's recorded biology rather than arbitrary environmental immunity.

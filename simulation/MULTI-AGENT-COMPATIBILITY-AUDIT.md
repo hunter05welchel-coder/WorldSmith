@@ -160,3 +160,8 @@ This records a mind's intention; it does not carry out the proposed action. The 
 The runtime's existing staged process transaction already applies entity, mind, relationship, schedule, cancellation, journal, and spatial changes to isolated copies, persists a checkpoint, and swaps the complete state only after validation. Cancellation now additionally rejects unknown/non-pending process IDs and duplicate cancellation requests. Tests verify that either error rolls back the parent process, staged event, clock, and pending queue together.
 
 **Remaining action-execution work:** source-grounded resource inventory/accounting and reservation ownership; contract-to-resolver binding and effect conformance; explicit start/complete/pause/resume/cancel/fail state transitions; interruption and compensation semantics; durable reservation records and crash recovery; and end-to-end Deed tests using actual approved contracts. No current Deed has been promoted to executable.
+
+
+## Expanded activation evidence gates — 2026-12-18
+
+The readiness registry now enumerates 23 required components, including explicit gates for Deed execution, layered memory lifecycle, multi-agent orchestration, provider credential security, time-skip parity, free-look camera controls, geographic realization, map quality, device compatibility, and Chronicle projection. The production verifier registry remains empty; every gate is blocked until a component-specific verifier performs real checks. Unit tests and source presence alone do not satisfy these gates. Stillness and the stopped clock remain mandatory.

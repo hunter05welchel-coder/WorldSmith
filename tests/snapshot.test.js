@@ -3,6 +3,7 @@ const assert = require('assert');
 const Core = require('../app/src/main/assets/simulation/core.js');
 const Persistence = require('../app/src/main/assets/simulation/persistence.js');
 const Snapshots = require('../app/src/main/assets/simulation/snapshot.js');
+const DecisionLedger = require('../app/src/main/assets/simulation/decision-ledger.js');
 let checks = 0;
 function ok(value, message) { assert.ok(value, message); checks++; }
 
@@ -26,6 +27,7 @@ const input = {
 };
 const snapshot = Snapshots.createSnapshot(input);
 ok(snapshot.format === Core.SAVE_FORMAT && snapshot.worldElapsedMs === 500, 'snapshot maps frozen clock into the canonical save envelope');
+ok(snapshot.decisionLedger && snapshot.decisionLedger.schemaVersion === DecisionLedger.SCHEMA_VERSION, 'new snapshots initialize a validated empty decision ledger');
 ok(Snapshots.validateSnapshot(snapshot).ok, 'complete snapshot validates');
 const pendingSkipSnapshot = Object.assign({}, snapshot, {
   pendingSkip: { targetWorldTimeMs: 600, startedAtMs: 500, processedCount: 4, batchCount: 2 }
@@ -37,6 +39,11 @@ const invalidPendingSkip = Object.assign({}, pendingSkipSnapshot, {
 ok(!Snapshots.validateSnapshot(invalidPendingSkip).ok, 'snapshot rejects a skip target earlier than committed world time');
 ok(snapshot.mindBibles[0].entityId === snapshot.entities[0].id, 'Mind Bible remains bound to its stable world entity');
 
+const pendingEnvelope = { schemaVersion: 1, decisionId: 'decision-1', entityId: 'miller-001', worldRevision: 0, mindRevision: 0, contextSchemaVersion: 'mind-context-v1', providerConfigVersion: 'provider-config-v1', idempotencyKey: 'idem-1', context: { entity: { id: 'self', memories: [] }, situation: { eligibleActions: [] } } };
+const ledgerSnapshot = Object.assign({}, snapshot, { decisionLedger: DecisionLedger.issue(null, pendingEnvelope) });
+ok(Snapshots.validateSnapshot(ledgerSnapshot).ok, 'snapshot accepts a valid pending decision ledger');
+const corruptLedgerSnapshot = Object.assign({}, ledgerSnapshot, { decisionLedger: { schemaVersion: 1, entries: [{ envelope: pendingEnvelope, status: 'accepted', response: null }] } });
+ok(!Snapshots.validateSnapshot(corruptLedgerSnapshot).ok, 'snapshot rejects a completed decision without a response record');
 const duplicateMind = Object.assign({}, snapshot, { mindBibles: [snapshot.mindBibles[0], snapshot.mindBibles[0]] });
 ok(!Snapshots.validateSnapshot(duplicateMind).ok, 'duplicate minds for one entity are rejected');
 const orphanMind = Object.assign({}, snapshot, { mindBibles: [Object.assign({}, snapshot.mindBibles[0], { entityId: 'missing-entity' })] });
@@ -54,6 +61,9 @@ const saved = Snapshots.saveSnapshot(store, snapshot);
 ok(saved.generation === 1, 'validated world and mind snapshot is committed through the durable save store');
 const restored = Snapshots.loadSnapshot(store);
 ok(restored.ok && restored.state.mindBibles[0].memories[0].content === 'The mill wheel stopped.', 'save and restore preserve mind continuity with the world state');
+const ledgerSaved = Snapshots.saveSnapshot(store, ledgerSnapshot);
+const ledgerRestored = Snapshots.loadSnapshot(store);
+ok(ledgerSaved.generation === 2 && ledgerRestored.ok && ledgerRestored.state.decisionLedger.entries[0].status === 'pending', 'save and restore preserve pending decision envelopes in the durable ledger');
 
 assert.throws(() => Snapshots.saveSnapshot(store, orphanMind), /refusing to save invalid snapshot/); checks++;
 console.log('simulation snapshots: ' + checks + ' checks passed');

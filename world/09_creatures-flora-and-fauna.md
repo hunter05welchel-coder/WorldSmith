@@ -14,7 +14,7 @@ Every established living entry in this file must receive an individual visual sp
 
 **Information discipline:** catalog panels may display only established facts or clearly labelled proposed/reference material. Do not invent size, abundance, range, ecological role, threat level, rarity, diet, reproductive biology, or other values to fill empty space. Use “Unknown” or “Not yet established” where appropriate, and omit irrelevant panels rather than fabricate content. A generated image is an illustration, not evidence that a trait exists.
 
-**Supporting-lifeform coverage:** every distinct organism introduced to explain another organism's diet, habitat, reproduction, symbiosis, disease, or ecological role must receive its own entry in this catalog and a matching biological-atlas record where relevant. This includes small or background life such as cave shrimp, prey animals, forage species, parasites, scavengers, decomposers, and pollinators. Do not leave a newly invented organism as an unnamed food-source placeholder. Give it a coherent Marrow identity, biology, habitat, and ecological relationships; preserve unknowns where evidence is absent. Generic animal names in older entries are not permission to import Earth species unchanged. In particular, older references to goats and mountain goats are now represented by the Proposed native Greyhorn entry; do not assume Earth goats exist in Marrow.
+**Supporting-lifeform coverage:** every distinct organism introduced to explain another organism's diet, habitat, reproduction, symbiosis, disease, or ecological role must receive its own entry in this catalog and a matching biological-atlas record where relevant. This includes small or background life such as cave shrimp, prey animals, forage species, parasites, scavengers, decomposers, and pollinators. Do not leave a newly invented organism as an unnamed food-source placeholder. Give it a coherent Marrow identity, biology, habitat, and ecological relationships; preserve unknowns where evidence is absent. Generic animal names in older entries are not permission to import Earth species unchanged. In particular, older references to goats and mountain goats are now represented by the Canon native Greyhorn entry; do not assume Earth goats exist in Marrow.
 
 **Coverage:** maintain an auditable catalog register so every existing organism is accounted for. Preserve each existing single-species image as its own asset. In addition, create a separate scientific biochart image for each organism, following the owner-approved Glassback reference layout. The biochart is a second asset, not a replacement for the existing image. Track the original species image/catalog workflow separately from the new biochart workflow. “Complete” requires canon-grounded content, the relevant image asset, a successful image-to-description audit, and cross-reference checks. New proposals remain Proposed until the owner approves the complete entry; visual approval alone does not establish canon.
 
@@ -842,6 +842,48 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Uses (hunting, taming, materials):** Prey for Sink Crawlers and part of the cave detritus cycle; feeds on Stoneveil Fungus.
 - **Legends and folklore:** Deepfolk say a wall crawling with mites means the stone is alive, though the saying is metaphorical.
 - **Connected entries:** [[09 > Sink Crawlers]], [[09 > Stoneveil Fungus]]
+
+### Drownland Mudclams `[CANON]`
+- **Type:** Native freshwater-to-brackish bivalve mollusc; wild, not domesticated.
+- **Appearance and size:** Two-valved shellfish living partly buried in soft mud. Adult shell length is provisionally estimated at 4–8 cm; shell shape, colour, and maximum size vary by bed and have not been surveyed.
+- **Habitat:** Sheltered tidal creeks, mudflats, and slow channels in the Drownlands. They require submerged or regularly flooded sediment; they are not established in open sea water.
+- **Numbers and range:** Beds are known in productive marsh channels, but total abundance and full range are unrecorded.
+- **Diet and behavior:** Filter-feeds on suspended organic particles and microscopic food in moving water. It does not eat mud itself. It partially buries in sediment and can close its valves when exposed.
+- **Abilities / weaknesses:** The shell protects soft tissue from some predators and drying, but prolonged exposure to unsuitable salinity, heat, or stagnant polluted water may kill it. Exact tolerances are unmeasured.
+- **Danger level:** None known. Raw shellfish safety is not established; Greywater Fever transmission must not be attributed to the animal without evidence.
+- **Intelligence:** None.
+- **Uses (hunting, taming, materials):** A possible local food source and prey item for Marsh Tusks; harvesting practices and nutritional value are not yet recorded.
+- **Legends and folklore:** None recorded.
+- **Connected entries:** [[09 > Marsh Tusks]], [[09 > Drownfish]], [[03 > The Drownlands]].
+- **Evidence note:** The shellfish category in the Marsh Tusks' established diet is represented by this native species. Measurements and its exact contribution to the diet remain working estimates or unknown.
+
+### Sink Siltwings `[CANON]`
+- **Type:** Small cave-dwelling insect; wild.
+- **Appearance and size:** Pale, soft-bodied insect with reduced eyes and long sensory antennae. Adult body length provisionally estimated at 5–12 mm. Wing structure and whether every life stage can fly are unrecorded.
+- **Habitat:** Damp ledges, cracks, and sheltered surfaces in the Sink's lower fog zones. They avoid exposed dry stone; exact vertical range is unknown.
+- **Numbers and range:** Locally numerous where damp organic films and detritus accumulate; no reliable population estimate or complete range.
+- **Diet and behavior:** Feeds on fine organic detritus and surface growth. Its association with ichor-rich ground is a habitat observation, not proof that it consumes Ichor. Adults may disperse between damp patches; movement has not been studied.
+- **Abilities / weaknesses:** Reduced vision is recorded in the local description of blind insects; antennae are the leading candidate for close-range sensing, but their exact function is unmeasured. Drying and loss of suitable surface food are likely constraints, not quantified tolerances.
+- **Danger level:** None known. No venom, disease transmission, or Seamrot effect is established.
+- **Intelligence:** Insect-level behavior; no evidence of higher cognition.
+- **Uses (hunting, taming, materials):** No known use. They form part of the Sink's small-invertebrate life.
+- **Legends and folklore:** None recorded.
+- **Connected entries:** [[09 > Seam Moths]], [[09 > Sink Crawlers]], [[03 > The Sink]].
+- **Evidence note:** This entry gives a catalog identity to the blind-insect life already named in the Sink ecology. Its relationship to Seam Moths and larger predators remains unrecorded; no predator link is assumed solely from shared habitat.
+
+### Greyroot Bark Gnats `[CANON]`
+- **Type:** Small flying insect; wild.
+- **Appearance and size:** Slender, short-lived flying insects. Adult body length provisionally estimated at 2–5 mm; colour, wing pattern, and larval form have not been documented.
+- **Habitat:** Damp Greyroot woodland, especially around bloodbirch bark, hollow trunks, fallen fruit, and shaded leaf litter.
+- **Numbers and range:** Seasonal concentrations are reported in suitable woodland, but abundance and distribution are unmeasured.
+- **Diet and behavior:** The adult stage is eaten by Cherry Drakes. What the adults and larvae feed on is not established; sap, nectar, fungi, and decaying plant matter are possible research targets, not confirmed diet. No pollination role is established.
+- **Abilities / weaknesses:** Small size permits use of narrow bark and litter refuges. Flight range, seasonal emergence, and tolerance of drying or cold are unknown.
+- **Danger level:** None known.
+- **Intelligence:** Insect-level behavior; no evidence of higher cognition.
+- **Uses (hunting, taming, materials):** No known use beyond their place as insect prey.
+- **Legends and folklore:** None recorded.
+- **Connected entries:** [[09 > Cherry Drakes]], [[09 > Bloodbirch]], [[03 > Greyroot]].
+- **Evidence note:** This species represents part of the unnamed insect prey already included in the Cherry Drakes' diet. Its own food, life cycle, and possible ecological services remain unresolved.
 
 ## Ecosystems and Food Chains
 - **Greyroot:** Birches and cherries above; the Mycel under everything, eating whatever dies.

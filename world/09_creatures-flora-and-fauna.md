@@ -65,6 +65,14 @@ This register tracks every organism currently named in the established creatures
 | Wailers | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Widow's Lace | Existing canon | Not started | Not started | Image file exists; visual and canon audit not yet performed. |
 | Glassback | Existing canon | Image pending | Not started | Rejected generated image excluded; owner-approved catalog reference is layout-only. |
+| Cinder Beetles | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
+| Drownfish | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
+| Forge Roaches | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
+| Gullet Silverfish | New canon addition | Not started | Not started | Supporting prey species for Deepwyrms. |
+| Gullet Squid | New canon addition | Not started | Not started | Supporting prey species for Deepwyrms. |
+| Marsh Seals | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
+| Marsh Tusks | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
+| Soot Rats | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
 
 ### Related peoples and species
 
@@ -609,6 +617,119 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Legends and folklore:** Not established.
 - **Connected entries:** To be determined after cross-reference research.
 - **Catalog image:** Pending. The owner rejected the newly generated Glassback image. Do not use it. The owner-approved reference image defines catalog presentation only; it is not a Glassback depiction.
+
+### Forge Roaches `[CANON]`
+- **Type:** Small heat-tolerant insect; wild.
+- **Appearance and size:** Flattened, dark copper-brown scavenging insect, approximately 2–4 cm long as an adult, with a hard segmented back, six legs, and short sensory feelers.
+- **Habitat:** Warm soot beds, furnace cracks, ash heaps, and sheltered masonry around foundries and forge chimneys in Cinderhaven and Greyhallow.
+- **Numbers and range:** Locally abundant wherever warm organic waste and shelter persist; transported accidentally in coal, scrap, and stored materials. No global population count exists.
+- **Diet and behavior:** Eats crumbs, grease, dead insects, scraps, and decomposing organic matter trapped in soot. Mostly active in darkness and hides in narrow cracks when disturbed.
+- **Abilities / weaknesses:** Tolerates brief contact with hot surfaces but not direct flame, prolonged dry heat, or immersion. Its flattened body allows it to shelter in tiny gaps.
+- **Danger level:** Negligible to people; can contaminate stored food and contribute to foundry vermin.
+- **Intelligence:** Insect-level behavior.
+- **Uses (hunting, taming, materials):** Important prey for Sootwings. No useful harvest or domestication is established.
+- **Legends and folklore:** Foundry workers say a sudden disappearance of forge roaches means a chimney has grown too hot even for sootwings.
+- **Connected entries:** [[09 > Sootwings]], [[09 > Soot Rats]], [[09 > Cinder Beetles]].
+- **Evidence note:** The existence of warm-soot beetles/roaches in Sootwing diets is established. This distinct Marrow insect, its appearance, measurements, and ecological details are new canon additions.
+
+### Soot Rats `[CANON]`
+- **Type:** Small mammal; wild commensal rodent.
+- **Appearance and size:** Long-bodied, dark ash-grey mammal with close-set ears, whiskered muzzle, strong forefeet, and a tapering tail; adults average 18–24 cm body length, with a similar-length tail and roughly 180–350 g mass.
+- **Habitat:** Foundry districts, coal yards, warehouses, drains, and warm cavities in Cinderhaven and Greyhallow; travels north in cargo and coal barges.
+- **Numbers and range:** Common around dense settlements and industrial stores; local numbers rise rapidly where food waste and nesting gaps are plentiful.
+- **Diet and behavior:** Omnivorous scavenger eating grain, scraps, eggs, insects, and stored provisions. Nests communally in insulated cavities; individuals forage alone or in loose groups.
+- **Abilities / weaknesses:** Excellent climber and gnawer; can squeeze through narrow gaps. Vulnerable to cold exposure, traps, predators, and food shortage.
+- **Danger level:** Low directly; damages stores, wiring, sacks, and food supplies, and can carry parasites.
+- **Intelligence:** Cautious, adaptable mammalian animal intelligence.
+- **Uses (hunting, taming, materials):** Prey for Sootwings and other urban predators; no established husbandry or useful material.
+- **Legends and folklore:** Greyhallow's workers say a rat fleeing a foundry before the bell has heard a fault in the furnace.
+- **Connected entries:** [[09 > Sootwings]], [[09 > Forge Roaches]], [[09 > Cinder Beetles]].
+- **Evidence note:** Rats are named in the Sootwing diet. Soot Rat is the native Marrow form; its detailed anatomy and measurements are new canon additions, not an unchanged Earth species.
+
+### Cinder Beetles `[CANON]`
+- **Type:** Warmth-associated beetle; wild insect.
+- **Appearance and size:** Oval, soot-black beetle with a dull bronze seam along the wing cases; adults approximately 1–2 cm long, with short digging legs and hard wing covers.
+- **Habitat:** Warm deposits of soot, coal dust, furnace debris, and decomposing material around foundries, chimneys, and volcanic vents.
+- **Numbers and range:** Dense local colonies occur where heat and organic debris are continuous; absent from clean, cold, or frequently flooded sites.
+- **Diet and behavior:** Larvae consume decomposing organic matter and fine plant or animal scraps; adults feed on small scraps, fungal growth, and other soft material. They shelter beneath soot and debris by day.
+- **Abilities / weaknesses:** Can survive warm substrate and intermittent heat, but cannot withstand direct flame or sustained extreme temperatures. Their dark shell absorbs heat quickly.
+- **Danger level:** None to people; may damage stored organic materials in large colonies.
+- **Intelligence:** Insect-level behavior.
+- **Uses (hunting, taming, materials):** A regular prey item for Sootwings; no other established use.
+- **Legends and folklore:** Smiths sometimes call a thick beetle emergence a “black harvest,” though it is not considered an omen everywhere.
+- **Connected entries:** [[09 > Sootwings]], [[09 > Forge Roaches]], [[09 > Soot Rats]].
+- **Evidence note:** Warm-soot beetles are established in the Sootwing diet. Cinder Beetles provide a distinct native species for that food source; all detailed measurements are newly established canon.
+
+### Drownfish `[CANON]`
+- **Type:** Brackish-water fish; wild.
+- **Appearance and size:** Deep-bodied, slate-silver fish with a dark back, pale belly, blunt snout, and strong forked tail; adults commonly reach 45–75 cm and 2–6 kg.
+- **Habitat:** Tidal channels, drowned forest pools, and brackish estuaries of the Drownlands.
+- **Numbers and range:** Common in connected channels and sheltered pools; abundance shifts with salinity, floodwater, and seasonal movement between estuary and coast.
+- **Diet and behavior:** Eats smaller fish, aquatic invertebrates, worms, and drifting organic matter. Moves in loose shoals where food is abundant and disperses into flooded woodland during high water.
+- **Abilities / weaknesses:** Tolerates changing salinity and turbid water. Requires dissolved oxygen and cannot survive indefinitely in stagnant, oxygen-poor pools.
+- **Danger level:** None to people; an important food fish.
+- **Intelligence:** Ordinary fish behavior.
+- **Uses (hunting, taming, materials):** Caught for food by Tidekin and other Drownlands communities; prey for Mirewyrms and larger aquatic hunters.
+- **Legends and folklore:** Tidekin children are told that a Drownfish turning sharply against the current has sensed a Mirewyrm nearby.
+- **Connected entries:** [[09 > Mirewyrms]], [[09 > Marsh Seals]], [[09 > Marsh Tusks]].
+- **Evidence note:** Fish are established Mirewyrm prey. Drownfish is a new native species defining one portion of that broad food category; exact local stock assessments remain unavailable.
+
+### Marsh Seals `[CANON]`
+- **Type:** Semi-aquatic marine mammal; wild.
+- **Appearance and size:** Smooth-bodied, dark umber seal with a pale throat and broad foreflippers; adults approximately 1.6–2.1 m long and 90–170 kg.
+- **Habitat:** Drownlands outer channels, mud banks, drowned forest margins, and nearby coastal waters; haul out on isolated banks and fallen trunks.
+- **Numbers and range:** Small, scattered breeding groups; locally common where undisturbed haul-out sites and fish are available. No reliable total population count.
+- **Diet and behavior:** Eats fish, crustaceans, and other accessible aquatic prey. Forages alone or in small groups and rests in sheltered haul-out sites.
+- **Abilities / weaknesses:** Insulating blubber and efficient oxygen storage support cold-water diving. On land it can move but is far less agile than in water; vulnerable to Mirewyrm ambushes in narrow channels.
+- **Danger level:** Low to people unless cornered; adults can bite hard.
+- **Intelligence:** Social mammalian animal intelligence; individual learning and vocal communication are present.
+- **Uses (hunting, taming, materials):** Hunted for meat and hide in some Drownlands communities; oil use is possible but not established as a standard practice.
+- **Legends and folklore:** Some Tidekin avoid killing a seal that rests beside a drowned tree, believing it is watching the channel for the dead.
+- **Connected entries:** [[09 > Mirewyrms]], [[09 > Drownfish]], [[03 > The Drownlands]].
+- **Evidence note:** Seals are named in the Mirewyrm diet. Marsh Seals are the native Drownlands form added to give that prey category a distinct biological entry.
+
+### Marsh Tusks `[CANON]`
+- **Type:** Stocky omnivorous hoofed mammal; wild and locally managed.
+- **Appearance and size:** Low, barrel-bodied animal with a bristled dark hide, short legs, broad snout, and two outward-curving lower tusks; adults average 0.9–1.2 m at the shoulder and 90–180 kg.
+- **Habitat:** Drownlands reed margins, raised hummocks, drowned woodland edges, and settled marsh farms.
+- **Numbers and range:** Widespread in suitable marsh mosaics but patchy where deep water or intensive hunting removes cover. Managed groups are kept near some Tidekin settlements.
+- **Diet and behavior:** Omnivorous forager eating roots, fallen fruit, reeds, shellfish, larvae, carrion, and other accessible food. Roots through soft ground and shelters in dense vegetation.
+- **Abilities / weaknesses:** Strong snout and neck allow it to disturb mud and uncover buried food. It swims short distances but is vulnerable in deep channels and to large ambush predators.
+- **Danger level:** Moderate when startled or protecting young; tusks can cause serious wounds.
+- **Intelligence:** Adaptable herd-animal intelligence; learns feeding routes and recognizes familiar handlers.
+- **Uses (hunting, taming, materials):** Kept or hunted for meat and hide; the tusks are sometimes carved. Local husbandry practices vary.
+- **Legends and folklore:** A Marsh Tusk rooting beside a house is said to be looking for a lost path beneath the water.
+- **Connected entries:** [[09 > Mirewyrms]], [[09 > Drownfish]], [[09 > Marsh Seals]], [[03 > The Drownlands]].
+- **Evidence note:** Pigs are named in the Mirewyrm diet. Marsh Tusks are the native Drownlands omnivore that fills this ecological role; they are not Earth pigs unchanged.
+
+### Gullet Squid `[CANON]`
+- **Type:** Deep-water cephalopod; wild.
+- **Appearance and size:** Elongate, soft-bodied squid with a narrow mantle, eight arms, two longer feeding tentacles, and dark wine-grey skin; common adults are 0.8–1.5 m in total length, larger individuals occur.
+- **Habitat:** Deep Hollow Sea and the steep waters of the Gullet, below the bright surface layer.
+- **Numbers and range:** Scattered schools and seasonal concentrations around deep-water prey; population size and breeding distribution are unknown.
+- **Diet and behavior:** Predatory hunter of smaller fish and crustaceans. Uses rapid jet movement for short pursuits and retreats into darker water when threatened.
+- **Abilities / weaknesses:** Large eyes detect faint light and movement. Soft body is vulnerable to larger predators; its ink cloud disrupts sight but does not guarantee escape.
+- **Danger level:** Low to people; a large specimen can injure a diver with its beak and arms.
+- **Intelligence:** Flexible cephalopod animal intelligence; problem-solving ability varies by individual.
+- **Uses (hunting, taming, materials):** Deep-water food source and prey for Deepwyrms; occasional stranded specimens are salvaged, but no regular fishery is established.
+- **Legends and folklore:** Sailors say a Gullet Squid that rises in daylight has been driven from its home by something larger.
+- **Connected entries:** [[09 > Deepwyrms]], [[03 > The Gullet]], [[03 > The Hollow Sea]].
+- **Evidence note:** Squid are established Deepwyrm prey. Gullet Squid is the native deep-water species entered to make that prey relationship biologically concrete.
+
+### Gullet Silverfish `[CANON]`
+- **Type:** Deep-pelagic fish; wild.
+- **Appearance and size:** Narrow, flexible-bodied fish with reflective silver flanks, a charcoal dorsal surface, large low-light eyes, and a long tapering tail; adults commonly reach 0.7–1.3 m and 4–12 kg.
+- **Habitat:** Deep Hollow Sea, especially the Gullet's sloping water column and dark open water above the seabed.
+- **Numbers and range:** Schools are dispersed and difficult to survey; seasonal concentrations follow plankton and smaller prey. No population estimate is available.
+- **Diet and behavior:** Feeds on small drifting animals and juvenile fish, rising and sinking through the water column as food shifts. Larger individuals may take smaller squid.
+- **Abilities / weaknesses:** Reflective flanks break up its outline in dim water. It is adapted to deep-water pressure and suffers stress during rapid ascent.
+- **Danger level:** None to people.
+- **Intelligence:** Ordinary schooling-fish behavior.
+- **Uses (hunting, taming, materials):** Prey for Deepwyrms and larger deep-water predators; occasional surface catches are rare and not a dependable fishery.
+- **Legends and folklore:** Hollow Sea crews call a sudden silver flash beneath a storm-dark wave “the Gullet turning its scales.”
+- **Connected entries:** [[09 > Deepwyrms]], [[09 > Gullet Squid]], [[03 > The Gullet]].
+- **Evidence note:** Deep fish are established Deepwyrm prey. Gullet Silverfish is a distinct native prey species added to support the deep-water food web; exact depth limits and population size remain unmeasured.
+
 
 ## Ecosystems and Food Chains
 - **Greyroot:** Birches and cherries above; the Mycel under everything, eating whatever dies.

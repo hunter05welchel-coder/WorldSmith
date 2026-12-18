@@ -3071,3 +3071,101 @@ For each species or population, record only supported information:
 Do not alter established species descriptions, measurements, origins, or relationships while adding genetic context. Do not turn one unusual individual into a population trait, a population difference into a new taxon, survival into reproductive success, movement into gene flow, or usefulness into proof of adaptation. Do not treat rarity as proof of inbreeding or imminent extinction. Do not treat Ancient creation, Ichor effects, or magic as ordinary genetic mechanisms. Preserve unknown and unrecorded facts as such.
 
 The atlas should describe what is known, derive only what follows, and leave the rest open for future observation.
+
+---
+
+## Reproductive Ecology, Mating Systems, Courtship, and Parental Investment Audit
+
+This section extends the existing reproductive biology and population-genetics standards without replacing established species facts. It addresses mate finding, mating systems, breeding sites, reproductive competition, parental investment, and offspring recruitment. A strategy must be grounded in observed behaviour and outcomes, not inferred from appearance or familiar Earth-animal analogies.
+
+### Mating systems and social relationships
+
+Use precise terms only where evidence supports them: monogamy (distinguishing seasonal, repeated, and lifelong bonds), polygyny, polyandry, polygynandry, display-site or lek mating, and asexual reproductive mechanisms. Do not infer parthenogenesis or cloning from the absence of observed males. A species may vary between populations, seasons, or ecological conditions.
+
+Keep mating, pair bonding, social association, shared territory, cooperative care, and genetic parentage distinct. Two individuals travelling together are not necessarily a breeding pair. A social pair does not prove exclusive mating. Shared care does not prove parentage.
+
+### Mate finding and reproductive signals
+
+Signals may be visual, acoustic, chemical, tactile, movement-based, or otherwise specialised. Record the signal, its producer, receiver, context, range if measured, and observed response. Do not invent pheromones, mating calls, bioluminescence, or supernatural attraction because they seem plausible. A sound heard in breeding season is not automatically a courtship call; a scent trail may serve navigation or territorial marking instead.
+
+Do not assume a signal communicates species identity, sex, reproductive condition, readiness, or individual identity without evidence. Avoid assuming that signals are detectable by humans or by every other species.
+
+### Mate choice and reproductive competition
+
+Sexual selection involves differential mating access or reproductive success associated with heritable traits or behaviour. It is not synonymous with beauty, strength, dominance, or aggression. Possible influences include display, health, territory quality, resources, compatibility, familiarity, or courtship behaviour. Record observed preferences and outcomes rather than deciding which traits must be attractive.
+
+Distinguish preference from availability: mating with the only available partner does not establish preference. Competition may involve display, endurance, resource defence, alliances, ritualised contests, or avoidance. Do not insert physical combat or assume the largest or strongest individual always wins.
+
+### Breeding timing and environmental cues
+
+Breeding may be seasonal, continuous, opportunistic, or irregular. Candidate cues include temperature, rainfall, food availability, water levels, day length, migration, and prey abundance, but none should be assigned without evidence. Use Marrow's 26-hour day and 388-day year.
+
+Record reproductive condition, courtship, mating or fertilisation, egg laying or birth, incubation or gestation, hatching or birth, dependency, dispersal, and the interval before another breeding attempt separately. One observed breeding event does not establish a precise annual cycle or prove that all populations share the same timing.
+
+### Breeding territories and sites
+
+Distinguish defended breeding territories from home ranges, feeding areas, migration stops, communal roosts, and temporary aggregations. Record the defended resource, territory size if measured, duration, holders, boundary evidence, and response to intruders.
+
+Breeding sites may be associated with microclimate, substrate, concealment, ventilation, water, or food access. Record conditions actually observed. Do not attribute deliberate site selection to a particular advantage without behavioural or repeated site evidence. Territorial defence may cost energy, feeding time, and expose individuals to injury; quantify these costs only when measured.
+
+### Pair bonds and group breeding
+
+Record pair-bond duration, seasonal persistence, partner fidelity, and whether partners remain associated outside breeding. Group breeding, colonies, communal nests, leks, and cooperative family units must be described without assuming that all group members reproduce or that helpers are sterile or related.
+
+Distinguish mating individuals, egg-layers or birth-givers, genetic parents where known, incubators, feeders, guards, carriers, teachers, helpers, and individuals merely sharing a site. Do not assign care roles to a sex based on familiar mammalian or avian patterns.
+
+### Parental investment and offspring care
+
+Parental investment includes energy, time, protection, feeding, incubation, gestation, transport, teaching, and other contributions that improve offspring survival while imposing a cost. Record care by life stage and caregiver: nest or egg guarding, incubation, brooding, provisioning, carrying, sheltering, defence, social learning, or extended association.
+
+No observed care is not proof that care never occurs; young may be concealed or care may occur in inaccessible habitats. Conversely, do not assume every parent recognises or tends offspring. Where care is shared, identify the individuals and tasks actually observed.
+
+### Reproductive output and recruitment
+
+Eggs laid, embryos conceived, live births, hatchlings, weaned young, juveniles reaching maturity, and individuals that later reproduce are different measures. Reproductive output is not population growth. A large clutch does not establish high recruitment; a small litter does not establish poor reproductive success.
+
+Record survival denominators and observation periods. Potential mortality causes include predation, starvation, disease, exposure, flooding, nest failure, competition, developmental failure, and parental loss. Assign causes only when evidence supports them.
+
+Separate fertilisation or conception success, embryonic survival, hatching or birth success, early juvenile survival, survival to independence, maturity, and successful reproduction by the next generation.
+
+### Reproductive costs and condition
+
+Courtship, gamete or egg production, gestation, lactation, incubation, migration, nest defence, and parental care may impose energetic or survival costs. Record observed costs and recovery periods. Do not assume reproduction shortens lifespan, causes permanent damage, or requires a fixed recovery interval without evidence.
+
+Condition-dependent reproduction may occur when food, body reserves, health, or environmental conditions constrain breeding, but this remains a hypothesis until documented. A lack of sightings does not prove reproductive suppression.
+
+### Dispersal and reproductive connectivity
+
+Record natal dispersal separately from seasonal migration and foraging movement. Site fidelity may apply to nesting sites, territories, roosts, or spawning grounds; one return does not establish fidelity. Successful dispersal connects populations genetically only when individuals survive and reproduce. Movement alone is not gene flow.
+
+### Reproductive failure and population consequences
+
+One failed season does not establish population collapse. Assess repeated breeding outcomes alongside age structure, sex ratio where known, adult and juvenile survival, breeding participation, habitat, disease, food availability, and dispersal. Possible constraints include mate shortage, nesting habitat loss, migration disruption, skewed sex ratios, and low juvenile survival. Record causal chains and confidence; do not assume a population compensates by producing more offspring.
+
+### Ancient-created organisms and special cases
+
+An organism created by an Ancient begins where it is placed. Its later mating behaviour and population expansion follow its established biology and explicit canon rules. Do not assume creation either guarantees or prevents reproduction. Distinguish the original created individual from descendants and later evolutionary history.
+
+Leviathans do not reproduce. This established rule overrides generic biological assumptions. Named creatures with person-like minds must not automatically be assigned human reproductive behaviour, social expectations, or family structures. Their species biology and individual character canon both matter.
+
+### Required reproductive ecology record
+
+For each species or population, record supported information only:
+1. Mating system and variation by population or season.
+2. Mate-finding signals and demonstrated functions.
+3. Mate choice and competition evidence.
+4. Breeding timing and environmental cues.
+5. Breeding territory and site requirements.
+6. Courtship and contest behaviour.
+7. Pair bonds and group-breeding structure.
+8. Parental roles and care by life stage.
+9. Eggs, births, clutches, litters, and reproductive intervals.
+10. Offspring survival at each documented stage.
+11. Reproductive costs and recovery.
+12. Juvenile dispersal and site fidelity.
+13. Population-level reproductive success or failure.
+14. Evidence type, sample size, uncertainty, and observation period.
+
+### Atlas-wide safeguards
+
+Do not change established reproductive measurements, life stages, relationships, or species descriptions. Do not infer mating systems from appearance, pair bonds from proximity, parentage from care, mate preference from one mating, or reproductive success from eggs or births alone. Do not assume sex roles, parental care, aggression, or hybridisation from Earth analogies. Preserve unknown and unrecorded behaviour. Reproductive ecology must emerge from observed organisms and their environments, not a universal template.

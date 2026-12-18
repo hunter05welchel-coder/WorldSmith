@@ -18,7 +18,7 @@ Every established living entry in this file must receive an individual visual sp
 
 ## Species Catalog Coverage Register
 
-This register tracks every organism currently named in the established creatures, flora, and fauna inventory. It is an audit ledger, not a claim that catalog images already exist. Existing `Picture` paths are references to check; their presence in text does not prove that an image file exists or matches canon.
+This register tracks every organism currently named in the established creatures, flora, and fauna inventory. Asset existence was checked against the repository tree on this pass. A file's presence does **not** mean its contents have been visually inspected or found canon-accurate.
 
 **Status definitions**
 - **Not started:** Entry has not yet passed the full catalog workflow.
@@ -27,41 +27,42 @@ This register tracks every organism currently named in the established creatures
 - **Needs canon review:** A proposed or revised entry awaits owner approval.
 - **Complete:** Entry, image, image-to-description audit, and cross-references have all passed.
 
-| Organism | Source status | Catalog status | Audit note |
+| Organism | Source status | Catalog status | Asset / audit note |
 |---|---|---|---|
-| Ashdrakes | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Ashhounds | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Barrens Basilisks | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Blindfish | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Bloodbirch | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Cherry Drakes | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Choir-walkers | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Cliff Wyverns | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Coldcrows | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Dark Drakes | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Deepwyrms | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Dragons | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Ember Moss | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Gravecap | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Greybacks | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Husks | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Icewyrms | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Leviathans | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Lullweed | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Mirewyrms | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Pale Elk | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Pale Lichen | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Rimewhales | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Saltreed | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Seam Moths | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Sink Crawlers | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Sink Hydras | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Sootwings | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Stormdrakes | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Titans | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Vent Lizards | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Wailers | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
-| Widow's Lace | Existing canon | Not started | Existing image asset and canon-to-image audit pending |
+| Ashdrakes | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Ashhounds | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Barrens Basilisks | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Blindfish | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Bloodbirch | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Cherry Drakes | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Choir-walkers | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Cliff Wyverns | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Coldcrows | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Dark Drakes | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Deepwyrms | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Dragons | Existing canon | Not started | No matching image file found under the expected filename. |
+| Ember Moss | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Gravecap | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Greybacks | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Husks | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Icewyrms | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Leviathans | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Lullweed | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Mirewyrms | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Pale Elk | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Pale Lichen | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Rimewhales | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Saltreed | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Seam Moths | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Sink Crawlers | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Sink Hydras | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Sootwings | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Stormdrakes | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Titans | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Vent Lizards | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Wailers | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Widow's Lace | Existing canon | Not started | Image file exists; visual and canon audit not yet performed. |
+| Glassback | Existing canon | Image pending | Rejected generated image excluded; owner-approved catalog reference is layout-only. |
 
 ### Related peoples and species
 
@@ -78,12 +79,11 @@ These are documented in [[05 > Peoples and Species]] and [[22 > Biological Atlas
 
 ### Coverage rules
 
-- Do not mark an entry Complete until its actual image asset has been located or created, checked against the written canon, and reviewed for visual realism.
+- Do not mark an entry Complete until its actual image asset has been opened and visually inspected, checked against the written canon, and reviewed for visual realism.
 - The owner-approved reference image controls page presentation only. It is not an image of every species and must not be repurposed as one.
 - The rejected generated Glassback image is excluded from the catalog and must not be reused.
 - Preserve existing image paths until each asset has been verified. Do not silently replace, rename, or claim to have audited files that have not been inspected.
 - Track newly discovered organisms in this register only after confirming that they are distinct entries in the canon source.
-
 ## Entry Template
 ### [Name] `[status]`
 - **Type:** — (what it is, and whether it can be domesticated or ridden)
@@ -562,6 +562,20 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Connected entries:** [[03 > The Widow's Tides]]
 - **Picture:** images/widows-lace.jpg
 
+### Glassback `[CANON]`
+- **Type:** Cave-dwelling arthropod; wild. Domestication and riding status are not established.
+- **Appearance and size:** Eyeless, with a translucent, layered external shell and sensory antennae. Exact dimensions, limb count, coloration, and other anatomical details are not yet established.
+- **Habitat:** Deep cave networks and underground water systems. Exact range and preferred conditions are not yet established.
+- **Numbers and range:** Unknown; no population estimate or confirmed distribution is established.
+- **Diet and behavior:** Feeds on fungi, smaller cave organisms, and organic matter. Uses sensitive antennae to detect vibrations through stone and soil. Avoids larger predators.
+- **Abilities / weaknesses:** No supernatural abilities are established. The species sheds its outer shell as it grows. Details of molting, respiration, reproduction, and other physiological systems remain undocumented.
+- **Danger level:** Not established.
+- **Intelligence:** Not established.
+- **Uses (hunting, taming, materials):** Not established.
+- **Legends and folklore:** Not established.
+- **Connected entries:** To be determined after cross-reference research.
+- **Catalog image:** Pending. The owner rejected the newly generated Glassback image. Do not use it. The owner-approved reference image defines catalog presentation only; it is not a Glassback depiction.
+
 ## Ecosystems and Food Chains
 - **Greyroot:** Birches and cherries above; the Mycel under everything, eating whatever dies.
 - **The Sink:** Fog, lichen, blind insects, Sink crawlers, Seam moths, Sink hydras near the Seams, and whatever falls in.
@@ -709,19 +723,6 @@ No inhabitant needs to understand an entire food web to make a useful decision. 
 
 These observations are reliable within the experience that produced them. They can also fail when conditions move beyond that experience. A familiar channel can become contaminated; a known vent can change; an old route can cross a shifted Seam. Local ecological knowledge is not primitive guesswork, but neither is it omniscient. The living world should preserve both its practical value and its limits.
 
-### Glassback `[CANON]`
-- **Type:** Cave-dwelling arthropod; wild. Domestication and riding status are not established.
-- **Appearance and size:** Eyeless, with a translucent, layered external shell and sensory antennae. Exact dimensions, limb count, coloration, and other anatomical details are not yet established.
-- **Habitat:** Deep cave networks and underground water systems. Exact range and preferred conditions are not yet established.
-- **Numbers and range:** Unknown; no population estimate or confirmed distribution is established.
-- **Diet and behavior:** Feeds on fungi, smaller cave organisms, and organic matter. Uses sensitive antennae to detect vibrations through stone and soil. Avoids larger predators.
-- **Abilities / weaknesses:** No supernatural abilities are established. The species sheds its outer shell as it grows. Details of molting, respiration, reproduction, and other physiological systems remain undocumented.
-- **Danger level:** Not established.
-- **Intelligence:** Not established.
-- **Uses (hunting, taming, materials):** Not established.
-- **Legends and folklore:** Not established.
-- **Connected entries:** To be determined after cross-reference research.
-- **Catalog image:** Pending. The owner rejected the newly generated Glassback image. Do not use it. The owner-approved reference image defines catalog presentation only; it is not a Glassback depiction.
 
 ## Diseases and Plagues
 

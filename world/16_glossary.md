@@ -47,6 +47,7 @@
 - **Blindfish** — creature/plant — Cave fish — wild — 09 — _also heard as: —_
 - **Bloodbirch** — creature/plant — Plant — a birch tree; wild, and planted around the woodcutters' villages for its sap — 09 — _also heard as: —_
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
+- **Blossom Moths** — creature/plant — Small dusk-flying insect; wild — 09 — _also heard as: —_
 - **The Blossom Sisters** — faction — Healing order of Merci — 07 — _also heard as: —_
 - **Brand** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Broker Row Price Board** — term — Public notice, painted, with prices chalked fresh each morning — 19 — _also heard as: —_
@@ -54,10 +55,12 @@
 - **Brood** — person/being — Being of birth, change, and mutation; holds up the slow change of one thing into another — the force by… — 08 — _also heard as: —_
 
 ## C
+- **Cave Shrimp** `[PROPOSED]` — creature/plant — Small aquatic cave crustacean; wild — 09 — _also heard as: —_
 - **Cherry Drakes** — creature/plant — Dragon — tiny, four-legged, and winged (our stories' little fairy dragons, but real animals). Wild; kept… — 09 — _also heard as: —_
 - **The Choir** — faction — Mycel networks acting together — 07 — _also heard as: —_
 - **Choir-walkers** — creature/plant — Corpses moved by the Mycel — can't be domesticated or ridden — 09 — _also heard as: —_
 - **The Chosen of Lastlight** — situation — Word is spreading that a Hollowborn guide in Lastlight was chosen by a being — 14 — _also heard as: —_
+- **Cinder Beetles** — creature/plant — Warmth-associated beetle; wild insect — 09 — _also heard as: —_
 - **Cinderhaven** — place — City; capital of the Ash Concord — 04 — _also heard as: —_
 - **Cliff Wyverns** — creature/plant — Dragon — a two-legged flier (our stories' wyvern, but lighter, and it has no fire). Wild; can be tamed… — 09 — _also heard as: —_
 - **Clutch** — person/being — Leviathan — 08 — _also heard as: —_
@@ -95,6 +98,9 @@
 - **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_
 - **The Dreaming** — realm/concept — Where minds go when bodies sleep; held up by Lull — 02 — _also heard as: —_
 - **The Drowned Bell** — place — Tavern — 04 — _also heard as: —_
+- **Drownfish** — creature/plant — Brackish-water fish; wild — 09 — _also heard as: —_
+- **Drownland Mudclams** — creature/plant — Native freshwater-to-brackish bivalve mollusc; wild, not domesticated — 09 — _also heard as: —_
+- **Drownland Mudglass Stilt** — creature/plant — Native marsh wading bird; wild, not domesticated — 09 — _also heard as: —_
 - **The Drownland Storm Season** — region/feature — — — 03 — _also heard as: —_
 - **The Drownlands** — region/feature — Ossland's west coast and the islands off it — 03 — _also heard as: —_
 - **Drowse** — person/being — Leviathan — 08 — _also heard as: —_
@@ -118,6 +124,7 @@
 - **The First Engine** — event/era — 12 Ember, 1290 AV — 12 — _also heard as: —_
 - **Flicker** — person/being — Leviathan — 08 — _also heard as: —_
 - **Floatstone** — item/material — A pale, porous, glassy rock that pushes up against the pull while it's hot. The hotter it is, the harder… — 11 — _also heard as: —_
+- **Forge Roaches** — creature/plant — Small heat-tolerant insect; wild — 09 — _also heard as: —_
 - **Fork** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Founding of the Lantern College** — event/era — 600 AV — 12 — _also heard as: —_
 - **The Founding of Varrow** — event/era — 1 Frostwake, year 0 — 12 — _also heard as: —_
@@ -127,16 +134,22 @@
 ## G
 - **The Gallows Field** — place — Battlefield shrine — 04 — _also heard as: —_
 - **Garrick Hale** — person/being — Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn  — 08 — _also heard as: —_
+- **Glassback** — creature/plant — Cave-dwelling arthropod; wild. Domestication and riding status are not established — 09 — _also heard as: —_
 - **Grafting** — power/magic/invention — Regrows lost flesh — even a finger — by growing it out of the patient's own body — 10 — _also heard as: —_
 - **Grask** — person/being — Barrens Basilisk — 08 — _also heard as: Grasp_
 - **Gravecap** — creature/plant — Fungus — a mushroom; wild, and impossible to grow on purpose — 09 — _also heard as: —_
 - **Grey Plover** — person/being — Eldest of a Hollowborn family that camps at the edge of the Warm Barrens, 41 — old for a Hollowborn — 08 — _also heard as: —_
 - **Greybacks** — creature/plant — Draft oxen — domesticated; they pull plows and carts and aren't ridden — 09 — _also heard as: —_
+- **Greyfin Seals** — creature/plant — Cold-water marine mammal; wild — 09 — _also heard as: —_
 - **Greyhallow** — place — Capital city — 04 — _also heard as: —_
+- **Greyhorns** — creature/plant — Native hoofed herd mammal; wild mountain populations and domesticated Hollowborn stock. Not an Earth goat — 09 — _also heard as: —_
 - **Greyroot** — region/feature — North-central Ossland, between the Heartlands and the Pale — 03 — _also heard as: —_
+- **Greyroot Bark Gnats** — creature/plant — Small flying insect; wild — 09 — _also heard as: —_
 - **Greywater Fever** — creature/plant — A fever spread through standing water. The skin goes grey, the lungs fill, and the sick cough up grey froth — 09 — _also heard as: —_
 - **Gulf** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Gullet** — region/feature — Ocean trench — 03 — _also heard as: —_
+- **Gullet Silverfish** — creature/plant — Deep-pelagic fish; wild — 09 — _also heard as: —_
+- **Gullet Squid** — creature/plant — Deep-water cephalopod; wild — 09 — _also heard as: —_
 
 ## H
 - **Hadrik Sorn** — person/being — Ashkin ore inspector at Blackstep — 08 — _also heard as: —_
@@ -150,6 +163,7 @@
 - **Hesper Coldwell** — person/being — Commander of the Wardens of the Cold — 08 — _also heard as: —_
 - **Hesper Coldwell's Field Book** — term — Warden's field book — 19 — _also heard as: —_
 - **Hessa Lark** — person/being — The newest member of the Relic Brokers' board, 33, seated this season after the last one died — 08 — _also heard as: —_
+- **Highroost Bats** — creature/plant — Small flying mammal; wild — 09 — _also heard as: —_
 - **Hild Seventusk** — person/being — A clan-chief of the Pale, 50, who wants to sell whale oil to Varrow for grain — 08 — _also heard as: —_
 - **Hogt'eg** — person/being — Ashhound — 08 — _also heard as: Hog teg, Hogtag, Smoke_
 - **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
@@ -211,6 +225,8 @@
 - **The Making** — event/era — The Creation — 12 — _also heard as: —_
 - **Mara Venn** — person/being — Human miller and keeper of Millcross's public grain measure — 08 — _also heard as: —_
 - **Marrow** — realm/concept — The physical world — 02 — _also heard as: Mirror_
+- **Marsh Seals** — creature/plant — Semi-aquatic marine mammal; wild — 09 — _also heard as: —_
+- **Marsh Tusks** — creature/plant — Stocky omnivorous hoofed mammal; wild and locally managed — 09 — _also heard as: —_
 - **Maw** — person/being — Being of weight, falling, and hunger; holds up gravity — the pull of every piece of matter on every other — 08 — _also heard as: —_
 - **Merci** — person/being — Being of forgiveness, love, and hope — 08 — _also heard as: Mercy_
 - **Millcross** — place — River village and milling settlement — 04 — _also heard as: —_
@@ -266,9 +282,11 @@
 - **Relic Brokers of Lastlight** — faction — Trading company — 07 — _also heard as: —_
 - **Relics of the Ancients** — item/material — Ungodly tools and special relics from the gods — 11 — _also heard as: —_
 - **The Rime Freeze** — region/feature — — — 03 — _also heard as: —_
+- **Rime Shoalfish** — creature/plant — Cold-water schooling fish; wild — 09 — _also heard as: —_
 - **The Rime Wall** — region/feature — Ridge — 03 — _also heard as: —_
 - **Rimegate** — place — Border fort — 04 — _also heard as: —_
 - **The Rimewater** — region/feature — Frozen sea — 03 — _also heard as: —_
+- **Rimewater Glassfloat** — creature/plant — Microscopic planktonic photosynthetic organism; free-floating marine life — 09 — _also heard as: —_
 - **Rimewhales** — creature/plant — Whale — wild; can't be tamed or ridden — 09 — _also heard as: —_
 - **Rovan Dorr** — person/being — An Ashkin man, 61, a former sulfur-works laborer who now repairs household vent grilles and stone flues… — 08 — _also heard as: —_
 - **Rowan Lamplighter** — person/being — A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern… — 08 — _also heard as: —_
@@ -283,6 +301,7 @@
 - **The Saltmere Flood** — event/era — The Widow's Night, 1009 AV — 12 — _also heard as: —_
 - **Saltreed** — creature/plant — Reed — wild, and farmed in the Drownlands' marshes — 09 — _also heard as: —_
 - **The Scorch Line** — region/feature — Landmark — 03 — _also heard as: —_
+- **Seam Kestrels** — creature/plant — Small cliff- and sink-country bird; wild — 09 — _also heard as: —_
 - **Seam Moths** — creature/plant — Insect — wild — 09 — _also heard as: —_
 - **Seamrot** — creature/plant — Sickness from too long near ichor or the Hot Wells: hair falls out, gums bleed, and the skin blisters and… — 09 — _also heard as: —_
 - **The Seams** — region/feature — Lines of ichor — 03 — _also heard as: —_
@@ -296,9 +315,11 @@
 - **Sink Crawlers** — creature/plant — Giant cave arthropod — wild; can be tamed only with yoke — 09 — _also heard as: —_
 - **The Sink Fogs** — region/feature — — — 03 — _also heard as: —_
 - **Sink Hydras** — creature/plant — Dragon — a many-headed serpent (our stories' hydra, but its heads come from the Seams). Wild; can't be… — 09 — _also heard as: —_
+- **Sink Siltwings** — creature/plant — Small cave-dwelling insect; wild — 09 — _also heard as: —_
 - **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
 - **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
 - **The Skill Ladder in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
+- **Soot Rats** — creature/plant — Small mammal; wild commensal rodent — 09 — _also heard as: —_
 - **Sootwings** — creature/plant — Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither). Wild;… — 09 — _also heard as: —_
 - **Span** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
@@ -306,6 +327,7 @@
 - **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_
 - **Stillglass** — item/material — A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if… — 11 — _also heard as: —_
 - **Stillglass and Engines in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
+- **Stoneveil Fungus** — creature/plant — Cave fungus; wild decomposer — 09 — _also heard as: —_
 - **Stormdrakes** — creature/plant — Dragon — a legless, four-winged sky serpent (our stories' winged serpents and long sky dragons, but… — 09 — _also heard as: —_
 - **Strata** — person/being — Being of stone, burial, and deep time; holds up the slow making of rock — layer on layer, pressure turning… — 08 — _also heard as: Strada_
 - **Suni Varn** — person/being — Halla and Eirik's daughter, 15, learning smokehouse work and the repair of small bone fittings. She has… — 08 — _also heard as: —_
@@ -336,6 +358,7 @@
 - **Tomas Reed** — person/being — Relic broker in Lastlight and Sable Wren's only friend there — 08 — _also heard as: —_
 
 ## U
+- **Understone Mites** — creature/plant — Minute cave arthropod; wild — 09 — _also heard as: —_
 - **Undertow** — person/being — Being of water, tides, and drowning; holds up how water moves — currents, tides, and the weight of the deep — 08 — _also heard as: —_
 - **The Unfallen** — item/material — Relic — a set of twelve floating stones — 11 — _also heard as: —_
 
@@ -349,6 +372,7 @@
 - **The Vell Barges** — region/feature — River route — 03 — _also heard as: —_
 - **Vellmouth** — place — Port town — 04 — _also heard as: —_
 - **Vent Lizards** — creature/plant — Lizard — wild; Ashkin children keep them as pets — 09 — _also heard as: —_
+- **Vent Midges** — creature/plant — Tiny heat-associated flying insect; wild — 09 — _also heard as: —_
 - **Vessa Thorne** — person/being — Guild-Mistress of the Tithers' Guild, called the Scarred Mother. She moves the king's heart pain into… — 08 — _also heard as: —_
 - **Vigil** — power/magic/invention — Quiets the self until it nearly merges with everything. Gives glimpses of possible futures and far places,… — 10 — _also heard as: —_
 
@@ -363,6 +387,7 @@
 - **The Warm Hand** — faction — Necromancer cult — 07 — _also heard as: —_
 - **The Warm Hand Rising** — situation — The Warm Hand is raising fever victims as husks faster than the Wardens can stop them — 14 — _also heard as: —_
 - **Warm Raising** — power/magic/invention — Raises a freshly dead body as a husk that obeys simple commands — 10 — _also heard as: —_
+- **Warmcrack Skink** — creature/plant — Small native lizard; wild — 09 — _also heard as: —_
 - **The Weeping Grove** — place — Sacred grove — 04 — _also heard as: —_
 - **The Western Deep** — region/feature — Ocean — 03 — _also heard as: —_
 - **Whale's Rest** — place — Pale coastal station and winter shelter — 04 — _also heard as: —_

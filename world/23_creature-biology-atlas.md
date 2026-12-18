@@ -14,7 +14,7 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 
 | Kind | Recorded size and population | Estimated adult mass | Life history model | Principal biological constraint |
 |---|---|---:|---|---|
-| Ashdrakes | 8–10 m long; 16 m wingspan; about 40 | 1.2–1.8 tonnes | 1–2 eggs every few years in warm caldera nests; solitary outside mating | Floatstone wears down; cold removes lift; fire scorches its own mouth |
+| Ashdrakes | 8–10 m long; 16 m wingspan; about 40 | 1.2–1.8 tonnes | Low reproductive rate; 1–2 eggs per breeding attempt is a provisional estimate; long juvenile development | Floatstone wears down; cold removes lift; fire scorches its own mouth |
 | Cliff Wyverns | 9–10 m wingspan; about 600 | 120–160 kg, consistent with the recorded weight of two men | Long-term pairs; 1–2 eggs in a cliff nest in a breeding season | Needs a ledge or updraft to launch; weak on flat ground |
 | Stormdrakes | 5–7 m long; a few hundred | 25–40 kg, consistent with “light as a child” | Eggs laid on bare high peaks; clutch size not measured | Nearly helpless when grounded |
 | Barrens Basilisks | About 3 m long; about 2,000 | 150–250 kg | Egg-laying in warm cracks is the working model; clutch size unmeasured | Cold slows them; venom causes progressive tissue calcification |
@@ -32,8 +32,12 @@ The eleven dragon kinds are Brood's oldest work. They are real animals with real
 - **Lift mechanism:** Young ashdrakes swallow floatstone from volcanic vents. The stone lodges in the crop, and the animal's own heat keeps it buoyant enough for its wings to carry its otherwise heavy body. This is a Marrow-specific biological/magical interaction, not ordinary gas-filled buoyancy.
 - **Thermal biology:** The high body temperature needed to keep the floatstone lifting also drives a large food requirement. A grown animal eats roughly one goat every day or two.
 - **Fire mechanism:** Oil glands under the tongue supply fuel; pyrite plates in the jaws strike sparks. The flame damages the mouth, so old animals show cumulative injury.
-- **Reproduction:** The every-few-years ash-season mating pattern is recorded. A small clutch in warm volcanic nesting ground is the working model; exact clutch size and incubation time remain unmeasured.
-- **End of life:** As the stone-crop wears down, lift declines. Old animals become grounded rather than dying suddenly from loss of flight.
+- **Reproduction:** Mating every few years during ash season is recorded. The working biological model is a clutch of one or two eggs, laid in a sheltered, warm caldera nest. A small clutch fits the species' large adult size, solitary habits, and low population. Incubation is provisionally estimated at five to seven months; neither clutch size nor incubation has been directly established in canon.
+- **Growth:** Hatchlings are much smaller than adults and cannot be assumed to fly immediately. Young Ashdrakes must locate and swallow suitable floatstone before their crop can support flight. A slow maturation period, provisionally around fifteen to twenty years, is consistent with the species' size and low reproductive rate. Exact hatchling size, growth curve, and age at first breeding remain unrecorded.
+- **Longevity:** A working lifespan estimate of roughly a century or more is appropriate for a large, slow-maturing dragon with infrequent breeding. This is not a recorded lifespan; grounded old age, predation, injury, cold, and failure to maintain body heat may shorten individual lives.
+- **Nesting and parental care:** Warm, sheltered volcanic ground is the most plausible nesting environment. The adults' degree of nest attendance, guarding, and care after hatching is unknown. Do not assume lifelong pair bonds: the established behavior is solitary outside mating.
+- **Energy and heat:** The recorded need to eat a goat every day or two is retained as the field estimate for a grown animal. Its unusually high heat output must be supported by this substantial intake. Floatstone supplies lift, not free metabolic energy; it does not remove the animal's need for food, water, oxygen, or rest.
+- **End of life:** As the stone-crop wears down, lift declines. Old animals become grounded rather than dying suddenly from loss of flight. A grounded elder can remain alive if it can still feed and maintain body heat, but it loses access to much of its normal hunting range.
 
 ### Cliff Wyverns — Biological Notes
 

@@ -6,6 +6,7 @@ const envelope = (decisionId, key) => ({
   contextSchemaVersion: 'mind-context-v1', providerConfigVersion: 'provider-config-v1',
   idempotencyKey: key, context: { entity: { id: 'self', memories: [] }, situation: { eligibleActions: [] } }
 });
+assert.throws(() => Ledger.createLedger({ entries: {} }), /entries must be an array/);
 let ledger = Ledger.createLedger();
 ledger = Ledger.issue(ledger, envelope('d-1', 'key-1'));
 assert.strictEqual(Ledger.pending(ledger).length, 1);

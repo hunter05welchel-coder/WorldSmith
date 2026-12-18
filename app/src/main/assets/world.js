@@ -334,7 +334,7 @@
       nodes.push({ id: nodes.length, name: e.name, doc: d, entry: e, group: d.num === '07' ? 'faction' : /gods|beings/i.test(sec.title) ? 'being' : 'mortal' });
     })));
     const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pats = nodes.map(n => { const core = n.name.replace(/^the /i, '').replace(/\s*\(.*\)$/, ''); return new RegExp('(^|[^A-Za-z])(the\\s+)?' + escRe(core) + '(?![A-Za-z])'); });
+    const pats = nodes.map(n => { const core = n.name.replace(/^the /i, '').replace(/\s*\(.*\)$/, ''); return new RegExp('(^|[^A-Za-z])(the\s+)?' + escRe(core) + '(?![A-Za-z])'); });
     const edges = [], seen = {};
     nodes.forEach(a => [['Allies', 'ally'], ['Enemies', 'enemy']].forEach(([label, kind]) => {
       const v = field(a.entry, label); if (!v || v === '—') return;
@@ -537,11 +537,11 @@
       const s = doc.sections.find(x => x.title === b || bare(x.title) === bare(b));
       if (s) return { doc, section: s };
       const headingLine = doc.lines.findIndex(line => {
-        const match = /^\\s*(#{3,6})\\s+(.+?)\\s*$/.exec(line);
+        const match = /^\s*(#{3,6})\s+(.+?)\s*$/.exec(line);
         return !!match && bare(match[2]) === bare(b);
       });
       if (headingLine >= 0) {
-        const match = /^\\s*(#{3,6})\\s+(.+?)\\s*$/.exec(doc.lines[headingLine]);
+        const match = /^\s*(#{3,6})\s+(.+?)\s*$/.exec(doc.lines[headingLine]);
         return { doc, heading: { title: match[2].trim(), level: match[1].length, line: headingLine + 1 } };
       }
     }

@@ -44,9 +44,6 @@ ok(snapshot.mindBibles[0].entityId === snapshot.entities[0].id, 'Mind Bible rema
 const resourceLedger = ResourceLedger.transact(snapshot.resourceLedger, { transactionId: 'snapshot-open-account', expectedRevision: 0, action: 'open-account', account: { id: 'snapshot-account', owner: 'test-owner', resource: 'grain', unit: 'sacks', balance: 7, sourceReference: 'tests/snapshot.test.js#fixture' } }).ledger;
 const resourceSnapshot = Object.assign({}, snapshot, { resourceLedger });
 ok(Snapshots.validateSnapshot(resourceSnapshot).ok, 'snapshot validates explicitly sourced resource accounts');
-const resourceSaved = Snapshots.saveSnapshot(store, resourceSnapshot);
-const resourceRestored = Snapshots.loadSnapshot(store);
-ok(resourceSaved.generation === 3 && resourceRestored.ok && resourceRestored.state.resourceLedger.accounts[0].balance === 7, 'resource accounts survive durable snapshot recovery');
 
 const pendingEnvelope = { schemaVersion: 1, decisionId: 'decision-1', entityId: 'miller-001', worldRevision: 0, mindRevision: 0, contextSchemaVersion: 'mind-context-v1', providerConfigVersion: 'provider-config-v1', idempotencyKey: 'idem-1', context: { entity: { id: 'self', memories: [] }, situation: { eligibleActions: [] } } };
 const ledgerSnapshot = Object.assign({}, snapshot, { decisionLedger: DecisionLedger.issue(null, pendingEnvelope) });
@@ -73,6 +70,10 @@ ok(restored.ok && restored.state.mindBibles[0].memories[0].content === 'The mill
 const ledgerSaved = Snapshots.saveSnapshot(store, ledgerSnapshot);
 const ledgerRestored = Snapshots.loadSnapshot(store);
 ok(ledgerSaved.generation === 2 && ledgerRestored.ok && ledgerRestored.state.decisionLedger.entries[0].status === 'pending', 'save and restore preserve pending decision envelopes in the durable ledger');
+const resourceSaved = Snapshots.saveSnapshot(store, resourceSnapshot);
+const resourceRestored = Snapshots.loadSnapshot(store);
+ok(resourceSaved.generation === 3 && resourceRestored.ok && resourceRestored.state.resourceLedger.accounts[0].balance === 7, 'resource accounts survive durable snapshot recovery');
+
 
 assert.throws(() => Snapshots.saveSnapshot(store, orphanMind), /refusing to save invalid snapshot/); checks++;
 console.log('simulation snapshots: ' + checks + ' checks passed');

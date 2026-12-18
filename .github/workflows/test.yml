@@ -52,6 +52,7 @@ jobs:
           node --check app/src/main/assets/simulation/spatial-state.js
           node --check app/src/main/assets/simulation/decision-ledger.js
           node --check app/src/main/assets/simulation/provider-budget.js
+          node --check app/src/main/assets/simulation/provider-budget-store.js
           node --check app/src/main/assets/simulation/snapshot.js
           node --check app/src/main/assets/simulation/runtime.js
           node --check app/src/main/assets/simulation/lifecycle-controller.js

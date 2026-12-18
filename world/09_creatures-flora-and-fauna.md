@@ -885,6 +885,48 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Connected entries:** [[09 > Cherry Drakes]], [[09 > Bloodbirch]], [[03 > Greyroot]].
 - **Evidence note:** This species represents part of the unnamed insect prey already included in the Cherry Drakes' diet. Its own food, life cycle, and possible ecological services remain unresolved.
 
+### Rimewater Glassfloat `[CANON]`
+- **Type:** Microscopic planktonic photosynthetic organism; free-floating marine life.
+- **Appearance and size:** Single-celled drifting organism with a glass-clear outer structure. Individual cells are microscopic; colony size and exact structure are unrecorded.
+- **Habitat:** Sunlit upper waters of the Rimewater and the seasonal ice edge. Its presence beneath dense, persistent ice has not been established.
+- **Numbers and range:** Seasonal blooms are expected where light and nutrients permit, but distribution and biomass have not been measured.
+- **Diet and behavior:** Uses light and dissolved nutrients to build organic matter. It is a primary-production candidate in the cold-water food web; exact species composition and nutrient requirements remain under study.
+- **Abilities / weaknesses:** Depends on light, suitable water chemistry, and liquid water. Bloom response to ice cover, meltwater, and seasonal mixing is unknown.
+- **Danger level:** None known.
+- **Intelligence:** None.
+- **Uses (hunting, taming, materials):** No established direct use. It is a candidate food source for filter-feeding Rimewhales and smaller marine consumers.
+- **Legends and folklore:** None recorded.
+- **Connected entries:** [[09 > Rimewhales]], [[09 > Rime Shoalfish]], [[03 > The Rimewater]].
+- **Evidence note:** Gives a named native organism to the tiny marine life in the Rimewhales' recorded filter-feeding diet. Its actual dietary contribution and annual production remain unmeasured.
+
+### Drownland Mudglass Stilt `[CANON]`
+- **Type:** Native marsh wading bird; wild, not domesticated.
+- **Appearance and size:** Long-legged, long-billed bird with a compact body and broad toes for soft mud. Adult height provisionally 35–55 cm; plumage and exact mass unrecorded.
+- **Habitat:** Tidal mudflats, reed margins, shallow channels, and flooded fields in the Drownlands.
+- **Numbers and range:** Seasonal groups occur around productive mudflats; population and migration range are unrecorded.
+- **Diet and behavior:** Probes shallow mud and water for small aquatic animals and organic food. Specific prey proportions are unrecorded. Feeds in small loose groups and moves with exposed feeding ground.
+- **Abilities / weaknesses:** Long legs allow feeding in shallow water; soft mud and open flats expose it to aquatic predators. Flight distance and escape behavior are unmeasured.
+- **Danger level:** None known.
+- **Intelligence:** Animal.
+- **Uses (hunting, taming, materials):** No established use.
+- **Legends and folklore:** None recorded.
+- **Connected entries:** [[09 > Mirewyrms]], [[09 > Marsh Tusks]], [[09 > Drownland Mudclams]], [[03 > The Drownlands]].
+- **Evidence note:** Catalogues one native species within the marsh birds already described in the Drownlands ecology. Mirewyrms' recorded predation on wading creatures makes it a plausible prey item, but direct predation on this bird is not yet documented.
+
+### Warmcrack Skink `[CANON]`
+- **Type:** Small native lizard; wild.
+- **Appearance and size:** Low-bodied, quick-moving lizard with flattened toes and a mottled ochre-brown back. Adult body length provisionally 12–20 cm including tail; mass unmeasured.
+- **Habitat:** Warm cracks, stone margins, and sun-heated ground of the Warm Barrens, especially around but not necessarily inside the Hot Wells.
+- **Numbers and range:** Locally common in suitable warm ground; total range and abundance unrecorded.
+- **Diet and behavior:** Hunts small invertebrates among stones and cracks. Specific prey species and seasonal diet are unrecorded. Uses narrow fissures as refuge.
+- **Abilities / weaknesses:** Can exploit warm ground and narrow shelters. Cold tolerance, thermal limits, and ability to survive direct Ichor exposure are unknown; it is not immune to Seamrot.
+- **Danger level:** None known.
+- **Intelligence:** Animal.
+- **Uses (hunting, taming, materials):** No established use.
+- **Legends and folklore:** None recorded.
+- **Connected entries:** [[09 > Barrens Basilisks]], [[09 > Vent Lizards]], [[03 > The Warm Barrens]].
+- **Evidence note:** Gives a native identity to part of the lizard prey already recorded for Barrens Basilisks. Direct predation frequency and the proportion of basilisk diet represented by this species remain unknown.
+
 ## Ecosystems and Food Chains
 - **Greyroot:** Birches and cherries above; the Mycel under everything, eating whatever dies.
 - **The Sink:** Fog, lichen, blind insects, Sink crawlers, Seam moths, Sink hydras near the Seams, and whatever falls in.

@@ -113,7 +113,20 @@
     next.transactions.push({ id: idValue, fingerprint, revision: next.revision, result: clone(result) });
     return { ledger: createLedger(next), replayed: false, result };
   }
-  const API = { createLedger, transact, validateLedger(value) {
+  function transactBatch(current, commands) {
+    if (!Array.isArray(commands) || !commands.length) throw new Error('a non-empty resource transaction batch is required');
+    let staged = createLedger(current);
+    const results = [];
+    let replayed = true;
+    commands.forEach(command => {
+      const result = transact(staged, command);
+      staged = result.ledger;
+      results.push(clone(result.result));
+      replayed = replayed && result.replayed;
+    });
+    return { ledger: staged, replayed, results };
+  }
+  const API = { createLedger, transact, transactBatch, validateLedger(value) {
     try { createLedger(value); return { ok: true, errors: [] }; }
     catch (error) { return { ok: false, errors: [error.message] }; }
   }};

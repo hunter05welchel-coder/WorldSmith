@@ -160,7 +160,7 @@ Most people mistake Husk-lung for ordinary stone-cough. Old soldiers of the War 
 
 **Status:** All twenty conditions in this section are **Confirmed canon** by owner approval. Their existence and broad clinical concepts are established. Specific causative agents, exact mechanisms, host ranges, incubation periods, prevalence, severity distributions, and treatments remain unresolved wherever this atlas says so. Canonical existence does not mean an outbreak is currently occurring; no active outbreak or historical event is created by this catalogue.
 
-The conditions cover different mechanisms. Not every illness is contagious, not every parasite causes severe disease, and not every biological failure is an infection.
+The confirmed conditions cover different mechanisms. Not every illness is contagious, not every parasite causes severe disease, and not every biological failure is an infection.
 
 ### Human and community health conditions
 
@@ -171,138 +171,138 @@ The conditions cover different mechanisms. Not every illness is contagious, not 
 - **World consequences:** Water storage, fish markets, wells, boat crews, and seasonal crowding become relevant to prevention.
 - **Unresolved design choice:** Whether this is one pathogen or a clinical name for several similar illnesses.
 
-#### 2. Red Cough — [PROPOSED]
+#### 2. Red Cough — [CANON]
 - **Concept:** A respiratory infection that spreads through close indoor contact during cold seasons.
 - **Possible presentation:** Fever, sore throat, cough, chest pain, and variable severity. A minority of cases could develop serious lower-respiratory complications.
 - **Possible transmission:** Respiratory droplets or close-range aerosols are candidates, not established facts.
 - **World consequences:** Winter barracks, crowded ships, mines, schools, and hospitals could become outbreak settings.
 - **Unresolved design choice:** The responsible agent, infectious period, immunity after recovery, and whether children or adults suffer more severe disease.
 
-#### 3. Hearth-Wound Fever — [PROPOSED]
+#### 3. Wound Fever — [CANON]
 - **Concept:** A wound infection following contaminated cuts, burns, bites, or poorly cleaned surgical injuries.
 - **Possible presentation:** Increasing pain, swelling, heat, discharge, fever, and in severe cases systemic illness.
 - **Possible transmission:** Usually introduced through a wound rather than passed directly between people. The organism and environmental reservoir remain undecided.
 - **World consequences:** Makes battlefield surgery, smithies, farms, childbirth care, and wound cleaning consequential without making every injury fatal.
 - **Unresolved design choice:** Whether one agent causes the condition or whether it is a common name for several wound infections.
 
-#### 4. Sallowblood — [PROPOSED]
+#### 4. Sallowblood — [CANON]
 - **Concept:** A chronic blood or nutrient-processing disorder that develops slowly rather than spreading as an epidemic.
 - **Possible presentation:** Persistent fatigue, pallor or unusual skin tone, reduced exertion tolerance, dizziness, and slow recovery.
 - **Possible causes:** Nutrient deficiency, inherited physiology, chronic blood loss, or an as-yet-unknown disease. These causes should not be collapsed into one diagnosis.
 - **World consequences:** Food security, poverty, pregnancy, occupational demands, and access to varied diets influence risk.
 - **Unresolved design choice:** Whether this is one disease, several conditions grouped by appearance, or a non-infectious syndrome.
 
-#### 5. Salt-Balance Collapse — [PROPOSED]
+#### 5. Salt-Balance Collapse — [CANON]
 - **Concept:** A dangerous disturbance of water and dissolved salts after prolonged dehydration, severe diarrhoea, or inappropriate replacement of fluids.
 - **Possible presentation:** Weakness, confusion, cramps, fainting, and potentially fatal disruption of nerve and muscle function.
 - **Classification:** A physiological emergency, not an infectious disease.
 - **World consequences:** Relevant to desert travel, shipwrecks, fever care, mine labour, and long-distance caravans.
 - **Unresolved design choice:** The clinical thresholds and the practical rehydration knowledge available to different cultures.
 
-### Regional and occupational health proposals
+### Regional and occupational health conditions
 
-#### 6. Ashveil Lung — [PROPOSED]
+#### 6. Ashveil Lung — [CANON]
 - **Concept:** Chronic respiratory injury from repeated inhalation of fine volcanic ash in the Ashward.
 - **Possible presentation:** Persistent cough, reduced exercise tolerance, irritated airways, and gradual loss of respiratory function after long exposure.
 - **Classification:** Environmental inhalation injury, not an infection and not a second name for Husk-lung. Husk-lung remains specifically associated with Wither-decayed dust.
 - **World consequences:** Exposure differs between miners, smiths, farmers, children, and people living downwind of active vents.
 - **Unresolved design choice:** Whether ordinary ash alone can produce lasting injury in Marrow's species and what protective practices are effective.
 
-#### 7. Deep Pressure Sickness — [PROPOSED]
+#### 7. Deep Pressure Sickness — [CANON]
 - **Concept:** A pressure-related injury among divers who ascend too quickly after deep or prolonged dives.
 - **Possible presentation:** Joint or limb pain, weakness, dizziness, breathing difficulty, or neurological impairment are candidate signs.
 - **Classification:** A diving-related physiological disorder, not contagious.
 - **World consequences:** Could shape Tidekin diving practice, salvage work, underwater hunting, rescue, and the design of decompression shelters.
 - **Unresolved design choice:** Whether Marrow's water pressure and Tidekin physiology produce an Earth-like mechanism or a distinct one.
 
-#### 8. Whiteout Skin Failure — [PROPOSED]
+#### 8. Whiteout Skin Failure — [CANON]
 - **Concept:** Cold injury caused by prolonged exposure to extreme wind and freezing conditions.
 - **Possible presentation:** Numbness, pale or darkened tissue, loss of sensation, blistering after rewarming, and lasting damage in severe cases.
 - **Classification:** Environmental tissue injury, not infection.
 - **World consequences:** Shelter design, travel timing, clothing, rescue practices, and the protection of exposed extremities become medically important.
 - **Unresolved design choice:** Species-specific cold injury thresholds; cold tolerance must not be treated as immunity.
 
-#### 9. Forge-Soot Irritation — [PROPOSED]
+#### 9. Forge-Soot Irritation — [CANON]
 - **Concept:** Chronic eye and airway irritation among workers exposed to poorly ventilated smoke, soot, and metalworking particulates.
 - **Possible presentation:** Red or watering eyes, persistent throat irritation, cough, and reduced breathing comfort.
 - **Classification:** Occupational exposure syndrome unless a specific infectious cause is later demonstrated.
 - **World consequences:** Ventilation, workshop design, protective equipment, and labour standards become meaningful.
 - **Unresolved design choice:** Which materials and processes create the greatest risk in Ashkin and non-Ashkin workers.
 
-### Animal and wildlife disease proposals
+### Animal and wildlife diseases
 
-#### 10. Greyhorn Hoof Rot — [PROPOSED]
+#### 10. Hoof Rot — [CANON]
 - **Concept:** A hoof and lower-foot disease affecting Greyhorns kept or travelling in persistently wet, fouled ground.
 - **Possible presentation:** Damaged hoof tissue, odour, lameness, reduced grazing, and loss of herd condition.
 - **Possible cause:** A microbial infection is one candidate; repeated moisture and mechanical damage may also be necessary contributors.
 - **World consequences:** Herd movement, pasture rotation, winter shelter, breeding condition, and trade in Greyhorns could all be affected.
 - **Unresolved design choice:** Whether wild Greyhorns experience it, whether it spreads between animals, and whether other hoofed species are susceptible.
 
-#### 11. Rimewater Gill Pox — [PROPOSED]
+#### 11. Gill Pox — [CANON]
 - **Concept:** A disease affecting the gill or equivalent water-exchange tissues of a Rimewater fish lineage; the exact host species remains to be established.
 - **Possible presentation:** Impaired water exchange, abnormal swimming, reduced feeding, and increased vulnerability under low-oxygen conditions.
 - **Possible cause:** A waterborne pathogen or parasite is possible but not selected.
 - **World consequences:** A serious outbreak could affect fish recruitment and predators that depend on shoals.
 - **Unresolved design choice:** Host range. Blindfish, Drownfish, and Rime Shoalfish must not be assumed to share susceptibility merely because they are fish.
 
-#### 12. Greyfin Skin Parasite — [PROPOSED]
+#### 12. Skin Parasites — [CANON]
 - **Concept:** An external parasitic condition affecting Greyfin Seals, involving an organism attached to and feeding from skin or superficial tissue. The parasite's identity remains unresolved.
 - **Possible presentation:** Irritated patches, repeated scratching or rubbing, local wounds, and secondary infection in damaged areas.
 - **Possible ecology:** Transmission might occur at crowded haul-outs or through shared resting sites, but this is only a candidate route.
 - **World consequences:** Could affect seal condition and the health of predators or hunters handling affected carcasses.
 - **Unresolved design choice:** Parasite identity, life cycle, host specificity, and whether it meaningfully harms healthy adults.
 
-#### 13. Ashhound Mange — [PROPOSED]
+#### 13. Mange — [CANON]
 - **Concept:** A skin disorder affecting Ashhounds involving persistent irritation and loss or damage of coat.
 - **Possible causes:** A host-specific mite, fungal infection, or non-infectious skin condition are competing possibilities.
 - **Possible presentation:** Scratching, patchy coat loss, thickened skin, and reduced condition in severe cases.
 - **World consequences:** Could affect working animals and close-contact handling, but must not be assumed to spread to people or other species.
 - **Unresolved design choice:** The cause and whether the name should describe one diagnosis or several visibly similar conditions.
 
-#### 14. Dragon Membrane Mycosis — [PROPOSED]
+#### 14. Membrane Mycosis — [CANON]
 - **Concept:** A fungal disease affecting damaged or persistently damp flight membranes in a particular dragon lineage.
 - **Possible presentation:** Localised lesions, reduced membrane flexibility, pain during flight, and impaired healing.
 - **Host limits:** It must be developed for one named dragon lineage first. Similar wings do not prove that every dragon kind is susceptible.
 - **World consequences:** Could make roost hygiene, injury care, wet-season flight, and rehabilitation relevant to dragon keepers.
 - **Unresolved design choice:** Whether the fungus can invade intact tissue, how it spreads, and whether it is actually capable of surviving the temperatures and chemistry of dragon tissue.
 
-#### 15. Pale Herd Wasting — [PROPOSED]
+#### 15. Herd Wasting — [CANON]
 - **Concept:** A chronic condition affecting Pale Elk in which body condition declines despite continued feeding.
 - **Possible causes:** A parasite, a nutritional imbalance linked to Pale Lichen, or a chronic organ disorder are separate hypotheses.
 - **Possible presentation:** Progressive weight loss, reduced movement, poor reproductive condition, and increased winter mortality.
 - **World consequences:** Could expose hidden weakness in herd management and the Pale Lichen food system.
 - **Unresolved design choice:** Whether it is infectious, nutritional, or several unrelated conditions mistaken for one.
 
-### Plant, fungal, and network-life disease proposals
+### Plant, fungal, and network-life disorders
 
-#### 16. Bloodbirch Heart-Canker — [PROPOSED]
+#### 16. Heart-Canker — [CANON]
 - **Concept:** A localised disease affecting living Bloodbirch tissue that disrupts sap flow or structural integrity.
 - **Possible presentation:** Discoloured bark, dead branches, weakened sections, abnormal sap release, or progressive trunk damage.
 - **Possible cause:** A plant pathogen, parasitic growth, or environmental injury are competing explanations.
 - **World consequences:** Could affect woodland succession, timber quality, sap collection, and the availability of Bloodbirch material used in wound care.
 - **Unresolved design choice:** Whether the condition spreads between trees and whether it affects young and mature trees differently.
 
-#### 17. Pale Lichen Scald — [PROPOSED]
+#### 17. Lichen Decline — [CANON]
 - **Concept:** A slow-growing decline affecting Pale Lichen, associated with repeated freeze-thaw stress, salt contamination, or a competing surface organism.
 - **Possible presentation:** Loss of living growth margins, brittle thallus, discolouration, and reduced annual growth.
-- **Classification:** The name describes a proposed syndrome, not a confirmed pathogen.
+- **Classification:** The name describes a clinical syndrome, not a confirmed pathogen.
 - **World consequences:** Even a small decline could matter because Pale Lichen grows only a few fingers per century and is important to Pale Elk.
 - **Unresolved design choice:** Natural fluctuation versus a true disease, affected regions, and whether recovery is possible.
 
-#### 18. Ember Moss Blackening — [PROPOSED]
-- **Concept:** A condition affecting patches of Ember Moss lose their normal living structure and darken.
+#### 18. Moss Blackening — [CANON]
+- **Concept:** A condition in which patches of Ember Moss lose their normal living structure and darken.
 - **Possible causes:** Heat beyond the organism's tolerance, chemical contamination, nutrient limitation, or a specialised pathogen.
 - **World consequences:** Could affect local fuel gathering and the warm-rock microhabitats used by other organisms.
 - **Unresolved design choice:** Whether blackening is illness, dormancy, ordinary ageing, or death. Colour alone cannot diagnose it.
 
-#### 19. Gravecap Fruiting Failure — [PROPOSED]
+#### 19. Gravecap Fruiting Failure — [CANON]
 - **Concept:** A disorder involving failure or interruption of Gravecap fruiting under conditions that normally support visible emergence.
 - **Possible causes:** Substrate depletion, environmental stress, damage to the underlying Mycel network, or a competing organism.
-- **Classification:** A proposed reproductive or ecological disorder, not automatically an infection.
+- **Classification:** A reproductive or ecological disorder, not automatically an infection.
 - **World consequences:** Could affect organisms that use Gravecap structures as food or habitat, but those relationships must be established before assigning population effects.
 - **Unresolved design choice:** Whether the visible fruiting body can fail while the underlying Mycel remains healthy.
 
-#### 20. Mycel Thread Necrosis — [PROPOSED]
+#### 20. Mycel Thread Necrosis — [CANON]
 - **Concept:** Localised death or loss of function affecting sections of a Mycel network.
 - **Possible causes:** Chemical contamination, physical severing, unsuitable substrate, or a specialised antagonistic organism.
 - **Network constraint:** Damage to one region must not automatically create a second mind, transfer memories, or turn the network into a different species. The Mycel remains one mind per continuous connected network under established canon.
@@ -311,11 +311,11 @@ The conditions cover different mechanisms. Not every illness is contagious, not 
 
 ### Parasite and disease-agent development queue
 
-The following are still unconfirmed causal-agent concepts, not confirmed organisms. Approval of the associated diseases does not establish that these agents exist, nor identify them as causes. Any agent selected later must receive its own full catalogue entry, biological record, life history, and ecological relationships before it is treated as an organism in Marrow:
+The following are unconfirmed causal-agent concepts, not confirmed organisms. Approval of the associated diseases does not establish that these agents exist, nor identify them as causes. Any agent selected later must receive its own full catalogue entry, biological record, life history, and ecological relationships before it is treated as an organism in Marrow:
 
 - **Greyfin skin-feeder:** candidate external parasite for Greyfin Seals.
-- **Greyhorn hoof microbe:** candidate agent for Greyhorn Hoof Rot; it may instead prove to be a mixed microbial community.
-- **Ashhound skin mite:** candidate cause of one possible form of Ashhound Mange.
+- **Greyhorn hoof microbe:** candidate agent for Hoof Rot; it may instead prove to be a mixed microbial community.
+- **Ashhound skin mite:** candidate cause of one possible form of Mange.
 - **Rimewater gill parasite:** candidate organism for a future fish disease, with host identity still undecided.
 - **Bloodbirch canker organism:** candidate plant pathogen, not yet distinguished from environmental injury.
 - **Membrane fungus:** candidate pathogen for one dragon lineage only; its host and biology must be proven compatible.

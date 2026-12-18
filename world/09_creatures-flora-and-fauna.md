@@ -179,7 +179,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Connected entries:** [[05 > Deepfolk]]
 - **Picture:** images/blindfish.jpg
 
-### Greyhorns `[PROPOSED]`
+### Greyhorns `[CANON]`
 - **Type:** Native hoofed herd mammal; wild mountain populations and domesticated Hollowborn stock. Not an Earth goat.
 - **Appearance and size:** Compact, sure-footed browsers with a deep chest, narrow muzzle, dense weatherproof coat, and backward-sweeping horns in adults. Exact body dimensions, horn variation, and coat colours remain unmeasured.
 - **Habitat:** Open rocky uplands, broken hills, and mountain margins; domesticated herds are kept by the Hollowborn in the Warm Barrens and nearby settled country.
@@ -188,10 +188,10 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Abilities / weaknesses:** Sure-footed on broken slopes. They remain vulnerable to large predators, disease, drought, and loss of forage. No special supernatural ability is established.
 - **Danger level:** Low under ordinary conditions; defensive adults may injure handlers.
 - **Intelligence:** Herd mammal; individual learning and temperament vary. No evidence of human-like intelligence.
-- **Uses (hunting, taming, materials):** Hollowborn keep them as livestock. Their meat, milk, hides, and horn uses require local confirmation before specific claims are treated as established. Wild Greyhorns are prey for Ashdrakes, Barrens Basilisks, and Cliff Wyverns where their ranges overlap.
+- **Uses (hunting, taming, materials):** Hollowborn keep them as livestock. Their meat, milk, hides, and horn uses are possible uses, but their relative importance and local practices remain unrecorded. Wild Greyhorns are prey for Ashdrakes, Barrens Basilisks, and Cliff Wyverns where their ranges overlap.
 - **Legends and folklore:** Not yet recorded.
 - **Connected entries:** [[05 > Hollowborn]], [[09 > Ashdrakes]], [[09 > Barrens Basilisks]], [[09 > Cliff Wyverns]]
-- **Evidence note:** This entry resolves older generic “goat” and “mountain goat” references as a single native Marrow animal. The exact taxonomy, body measurements, breeding cycle, and regional varieties remain open for field documentation.
+- **Evidence note:** This entry resolves older generic “goat” and “mountain goat” references as a single native Marrow animal. Greyhorns are an established native Marrow species, and older generic “goat” and “mountain goat” references in these food-web entries refer to them. Detailed measurements, breeding biology, and regional varieties remain open for field documentation.
 
 ### Cave Shrimp `[PROPOSED]`
 - **Type:** Small aquatic cave crustacean; wild.

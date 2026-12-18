@@ -133,3 +133,12 @@ Even a contract that passes structural validation is marked `contract-validated-
 The runtime exposes `applyResourceTransaction` only while active and only when a durable save store exists. It stages the new ledger and causal journal event, saves the complete world snapshot, and only then swaps live state. Failed persistence therefore leaves the live ledger, journal, and world revision unchanged. Resource accounts, reservations, and transaction identities are included in snapshots and runtime recovery. Stillness rejects resource writes.
 
 **Scope boundary:** this is the resource-accounting primitive, not a complete Deed executor. No actual Marrow inventory, ownership, price, or resource quantities have been authored. Existing prose-only Deeds remain blocked. Next required work is contract-to-resolver binding and a full Deed lifecycle with explicit start, pause, resume, completion, cancellation, failure, compensation, and end-to-end recovery tests.
+
+
+## Resolver authorization and lifecycle state machine — 2026-12-18
+
+Structured Deed contracts now have an exact authorization check against the closed deterministic resolver registry. Authorization requires a matching compiled Deed ID, a fully valid contract, exact resolver type and version, and exact resolver source-reference equality. A resolver version or provenance mismatch remains blocked.
+
+A deterministic lifecycle state machine now covers ready, running, paused, completed, cancelled, and failed states. It enforces revision-checked transitions, the contract's pause-versus-cancel interruption policy, declared failure-mode selection, monotonic world timestamps, and minimum/maximum active execution duration with paused time excluded. Terminal states cannot be reopened. Tests cover successful authorization, mismatched version/provenance, timing, pause/resume, cancellation, stale revisions, and terminal-state protection.
+
+**Important integration boundary:** lifecycle records are currently a tested engine primitive, not yet persisted in the authoritative world snapshot or atomically coupled to resource reservations and resolver-produced world effects. The runtime must not dispatch these lifecycle transitions as live Deed execution until that integration and recovery coverage are complete. Existing prose-only Deeds remain blocked; Stillness and activation gate remain unchanged.

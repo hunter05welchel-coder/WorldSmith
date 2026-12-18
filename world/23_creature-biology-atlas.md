@@ -2822,3 +2822,133 @@ Each ecosystem or regional atlas entry should include, where evidence permits:
 11. Long-term monitoring methods, baselines, and confidence.
 
 The atlas must distinguish disturbance from its consequences, recovery from restoration, local disappearance from global extinction, and natural succession from supernatural transformation. Ecosystems must be allowed to change through interacting causes and real timescales; no region is guaranteed to return to its previous state, and no region should be forced into collapse without a supported process.
+
+
+## Environmental Physiology and Planetary Adaptation Audit
+
+This audit establishes how organism entries should describe the environmental conditions that bodies must withstand, exploit, or avoid on Marrow. It is a framework for completing species biology, not permission to invent planetary measurements or silently resolve open physical questions.
+
+### Environmental facts and evidence levels
+
+Every environmental value must retain its source and confidence. Separate direct measurements, repeated observations, reliable canon statements, biological inference, and working estimates. A creature's survival in a location is evidence that it tolerates the conditions it actually experiences; it does not establish the full range of its tolerance.
+
+The established planetary context includes a diameter of approximately 140,000 km and surface gravity described as slightly stronger than Earth's. These values must be preserved as canon while their physical relationship is handled in the planetary physics work. Do not alter either value to make an organism calculation easier. The atmosphere's full composition, pressure profile, and many regional environmental measurements must not be filled with invented Earth defaults.
+
+### Gravity and body support
+
+Gravity influences weight, balance, posture, locomotion, impact forces, circulation, fluid movement, and the mechanical demands placed on bones, shells, muscles, connective tissues, and other support structures.
+
+For each organism, distinguish mass from weight. Mass is an intrinsic property; weight depends on local gravitational acceleration. A body plan that works under one gravitational load cannot automatically be assumed to work at another. Record observed locomotion, posture, structural support, and performance rather than assigning a universal correction factor to all species.
+
+Do not infer that every organism must be squat, heavily built, or slow because Marrow's gravity is slightly stronger than Earth's. Body size, tissue strength, buoyancy, habitat, gait, and evolutionary history all affect the outcome. Equally, do not ignore the additional mechanical cost when a large organism accelerates, jumps, climbs, or supports its own mass.
+
+Flight requires particular care. Record mass, wing area, wing loading, muscle power, take-off conditions, air density, and any established magical or material assistance. Ashdrake flight retains its specific floatstone mechanism: juveniles acquire floatstone, body heat powers its lift effect, and the animal remains heavy. Do not generalise that mechanism to unrelated flying species.
+
+### Atmosphere, respiration, and gas exchange
+
+Respiratory biology must be compatible with the atmosphere and pressure at the organism's actual habitat. Record the respiratory medium, exchange surface, ventilation method, and known tolerance limits where established.
+
+For air-breathing organisms, oxygen availability depends on more than the percentage of oxygen in the atmosphere. Total pressure, oxygen partial pressure, temperature, humidity, and activity level all matter. Do not assume that an Earth-like oxygen percentage proves Earth-like respiratory conditions. Do not invent atmospheric composition, pressure, or elevation corrections to complete a species entry.
+
+For aquatic organisms, distinguish dissolved oxygen availability from atmospheric oxygen. Water temperature, salinity, flow, depth, and biological activity can affect dissolved gases. Gills, skin, lungs, and other exchange structures should be described only where supported by the organism's anatomy.
+
+If an organism tolerates an unusual respiratory environment, document the evidence and limits. Survival in a short exposure does not prove that it can feed, reproduce, develop, or remain active there indefinitely.
+
+### Temperature, heat, and cold
+
+Temperature affects enzyme function, reaction rates, membrane behaviour, water balance, muscle performance, development, and energy demand. Each species should have separately considered limits for survival, normal activity, feeding, growth, and reproduction where evidence permits.
+
+Distinguish:
+- Preferred activity conditions.
+- Conditions tolerated for limited exposure.
+- Conditions under which the organism becomes inactive or enters dormancy.
+- Conditions causing injury or loss of function.
+- Conditions incompatible with survival.
+
+Do not equate cold tolerance with immunity to freezing, or heat tolerance with unlimited resistance to overheating. Behavioural thermoregulation, shelter use, body size, insulation, circulation, colour, and seasonal life stages may alter exposure. State these mechanisms only when supported.
+
+Heat budgets must include both environmental heat gain and internally generated heat. Large or active organisms may face overheating risks even in cold environments. Small organisms may exchange heat rapidly with their surroundings. These are comparative principles, not substitute measurements for Marrow species.
+
+### Water balance, salinity, and fluid regulation
+
+Water is a resource and a physiological constraint. Record how organisms obtain it, conserve it, excrete waste, and regulate internal fluid and salt balance where known.
+
+Do not assume that an organism living near water drinks it, that a marine organism can use seawater as drinking water, or that a terrestrial organism obtains all required water from food. These depend on physiology and must not be invented from habitat labels alone.
+
+For aquatic and shoreline species, distinguish freshwater, brackish water, and marine conditions only where the location's salinity is known. Salinity tolerance is not binary: an organism may survive brief exposure while being unable to feed or reproduce. Changes in salinity can affect eggs, larvae, gill function, osmoregulation, and prey availability.
+
+### Pressure, depth, and structural limits
+
+Water pressure increases with depth and affects gas spaces, buoyancy, circulation, sensory structures, and body mechanics. Deep-water organisms require descriptions compatible with their known depth range and anatomy. Do not infer pressure resistance solely from a creature's size or monstrous appearance.
+
+For deep-sea species, record observed depth, vertical movement, buoyancy mechanism, pressure-related adaptations, and the limits of available evidence. If a species is known only from remains or brief sightings, do not manufacture a complete pressure physiology.
+
+Atmospheric pressure also varies with elevation and weather. Do not assign precise altitude limits without a grounded pressure model and evidence about the organism's respiratory and circulatory capabilities.
+
+### Substrate, terrain, and mechanical environment
+
+The ground, water column, vegetation, ice, rock, sediment, and built structures impose different mechanical demands. Species entries should identify the substrates used for movement, anchoring, burrowing, nesting, or feeding.
+
+Climbing, digging, swimming, walking on ice, and moving through loose sediment require different structures and energy budgets. A habitat description should not imply that every part of a biome is physically accessible to every organism. Terrain barriers and substrate conditions can restrict distribution even when temperature and food appear suitable.
+
+For burrowing species, distinguish loose soil, compacted soil, gravel, sediment, and solid rock. Do not assume an animal can excavate material beyond the strength and geometry its anatomy supports.
+
+### Radiation, light, and seasonal exposure
+
+Light availability varies with depth, cloud, canopy, latitude, season, and local atmospheric conditions. Record an organism's actual reliance on light for vision, timing, growth, or energy acquisition. Do not claim photosynthesis or other light-powered metabolism without specific evidence.
+
+Radiation tolerance must not be inferred from darkness, underground habitat, unusual coloration, or supernatural association. If a species is exposed to a special radiation source or magical field, identify the source and observed effect separately from ordinary light exposure.
+
+Seasonal day length, temperature, water availability, and food supply may influence migration, breeding, dormancy, and activity. Marrow's established 26-hour day and 388-day year must be used when calculating biological schedules. Do not silently substitute Earth's 24-hour day or 365-day year.
+
+### Nutrient chemistry and environmental toxins
+
+Nutrient availability depends on local geology, water chemistry, decomposition, biological production, and food-web transfer. Species entries should distinguish nutrients directly observed in diet from inferred requirements.
+
+Do not assume that familiar Earth foods or minerals have identical nutritional value in Marrow. Likewise, do not assign toxins, antidotes, detoxification pathways, or immunity without evidence. Exposure, absorption, dose, route, duration, and life stage can all affect toxicity.
+
+Ichor is not ordinary nutrient chemistry or a generic environmental contaminant. Its established effects, including Seamrot after prolonged exposure and generational changes associated with Hollowborn, must remain distinct. Do not infer that an organism consumes, detects, metabolises, or benefits from Ichor merely because it lives near a Seam or Ichor-affected site.
+
+### Habitat suitability is not proof of occupancy
+
+Environmental tolerance defines where an organism might survive under specified conditions; it does not prove that the organism lives there. Actual distribution also depends on dispersal, barriers, competition, predation, reproduction, historical events, and chance.
+
+Keep these concepts separate:
+- **Observed habitat:** a place where the organism has been reliably recorded.
+- **Occupied range:** an area with evidence of an established population.
+- **Tolerance envelope:** measured or inferred environmental conditions the organism can endure.
+- **Potentially suitable habitat:** a place whose known conditions appear compatible, without proof of occupancy.
+- **Physiological limit:** a demonstrated boundary for a specific function or life stage.
+
+Do not populate every apparently suitable biome. Use the distribution and migration standards already established in this atlas.
+
+### Life-stage differences
+
+Environmental limits may differ between eggs, embryos, larvae, juveniles, adults, and reproductive individuals. A species may require a particular substrate or microclimate for breeding even if adults occupy a wider range. Record migration between life-stage habitats where known.
+
+Do not assume that an adult's tolerance applies to its eggs or young. Where life stages are undocumented, preserve the uncertainty rather than copying adult values into the entire life cycle.
+
+### Magic and environmental physiology
+
+Magic may alter physical performance only through established mechanisms and costs. Any biological entry involving magical support must identify what the magic changes, when it operates, what energy source sustains it, and what limits or failure conditions are known.
+
+Magic does not remove the need for coherent anatomy, energy accounting, or environmental compatibility. It must not be used as an unexplained answer to respiration, temperature regulation, structural strength, pressure tolerance, or food requirements.
+
+### Required environmental physiology record
+
+For each species, record what is known and leave unsupported values explicitly unknown:
+
+1. Habitat and microhabitat, with observed conditions.
+2. Gravity-related locomotion and structural demands where relevant.
+3. Respiratory medium and known gas-exchange requirements.
+4. Temperature range for activity, survival, and reproduction where known.
+5. Water acquisition and fluid or salt regulation where known.
+6. Pressure and depth limits for aquatic or high-altitude species.
+7. Substrate use and mechanical constraints.
+8. Light and seasonal exposure requirements.
+9. Nutritional chemistry and known toxic exposures.
+10. Differences between life stages.
+11. Magical mechanisms and their energy costs, if present.
+12. Evidence type, measurement method, uncertainty, and date.
+
+The atlas must not turn missing planetary measurements into fictional certainty. Marrow's established environmental facts remain intact, organism biology must fit the conditions actually known, and unknown limits remain unknown until observation or a justified calculation resolves them.

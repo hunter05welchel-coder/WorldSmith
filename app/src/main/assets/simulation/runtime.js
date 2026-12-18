@@ -853,10 +853,8 @@
         });
         const stagedMinds = new Map(minds);
         stagedMinds.set(actualEntityId, stagedBible);
-        const eventId = 'decision-intention:' + actualDecisionId;
         const stagedJournal = makeJournal(worldId, journal.list());
         const event = {
-          id: eventId,
           type: 'mind-intention-formed',
           worldTimeMs: now,
           actorIds: [actualEntityId],
@@ -864,7 +862,8 @@
           payload: { decisionId: actualDecisionId, intentionId, intention: proposal.intention, actionId: proposal.action.id }
         };
         validateEvent(event, now, registry, stagedJournal);
-        stagedJournal.append(event);
+        const committedEvent = stagedJournal.append(event);
+        const eventId = committedEvent.id;
         const nextWorldRevision = worldRevision + 1;
         const nextLedger = DecisionLedger.commit(decisionLedger, actualDecisionId, {
           eventId, worldRevision: nextWorldRevision, mindRevision: stagedBible.revision
@@ -882,7 +881,7 @@
         decisionLedger = nextLedger;
         worldRevision = nextWorldRevision;
         consumedDecisionIds.add(actualDecisionId);
-        return { ok: true, intention: clone(stagedBible.activeIntentions[stagedBible.activeIntentions.length - 1]), event: clone(event) };
+        return { ok: true, intention: clone(stagedBible.activeIntentions[stagedBible.activeIntentions.length - 1]), event: clone(committedEvent) };
       },
       validateDecision(entityId, situation, proposal) {
         const result = Decisions.validateProposal(this.mindContext(entityId, situation), proposal);

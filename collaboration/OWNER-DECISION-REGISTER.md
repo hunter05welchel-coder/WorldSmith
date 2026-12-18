@@ -1,0 +1,77 @@
+# WorldSmith Owner Decision Register
+
+**Status:** Active engineering decision record  
+**Updated:** 2026-12-18  
+**Authority:** Owner-confirmed decisions from the WorldSmith AI-integration interview, reconciled with existing repository governance where known.
+
+This file records decisions that must not be re-asked as unanswered questions. It is not a substitute for Marrow canon. Canon remains authoritative for world facts; this register records owner-approved system behavior.
+
+## Confirmed AI-integration decisions
+
+| ID | Owner answer | Decision | Implementation requirements |
+|---|---|---|---|
+| AI-01 | C | Maximum agent autonomy within assigned responsibilities and system boundaries. | Agents may act independently only within explicit permissions, validated capabilities, canon, budgets, and transaction rules. |
+| AI-02 | C | Initial monthly AI budget target: $10–$30. | Enforce shared hard spending limits, atomic reservations, usage reconciliation, model routing, and safe behavior at exhaustion. This is a target, not a guarantee that every desired workload fits. |
+| AI-03 | D | Safeguards determine which actions require approval, with an audit trail. | Implement risk classification, policy checks, escalation, and traceable approval decisions. |
+| AI-04 | E | Use multiple providers if that produces the best overall system. | Provider-neutral gateway, model/provider capability routing, provider isolation, and safe failover. No provider is selected yet. |
+| AI-05 | B | If Deed/rule details are incomplete, safe reversible portions may proceed while unresolved portions remain blocked. | Never invent missing canon, eligibility, costs, duration, prerequisites, or consequences. Partial work must be explicitly separable, reversible, and validated. |
+| AI-06 | E | Independent arbitration reviews agent disagreements; high-risk unresolved decisions are paused and escalated. | Arbitration is evidence-based and deterministic at the world boundary. It cannot override canon, permissions, or safety rules. |
+| AI-07 | C | On provider outage, switch to another configured provider when safe; otherwise queue work and preserve state. | Revalidate queued work before execution; preserve idempotency, revisions, privacy, and world state. |
+| AI-08 | A | The world pauses completely while the user is away. | No offline world-time progression or autonomous simulation. Resume from saved state; do not catch up elapsed real time. |
+| AI-09 | C | Minds use layered memory: detailed recent memories, compressed long-term memories, and durable important memories. | Preserve identity, consequential experiences, relationships, and knowledge; compression must not rewrite history. Stillness awakening memory wiping remains a separate mandatory atomic event. |
+| AI-10 | D | Critical failures isolate affected subsystems, preserve valid state, and halt dependent operations as necessary. | Fail closed for uncertain state; no partial transaction commits or silent continuation from corruption. Independent safe subsystems may continue only when isolation is proven. |
+| AI-11 | A | Simulation speed is fixed while the user is inside the world. | No user-adjustable speed setting. Processing optimization must not alter the established simulation-time rate. |
+| AI-12 | D | Save protection includes automatic backups, manual restore points, integrity verification, and recovery testing before old backups are discarded. | Verify backup integrity and restoreability; never delete the last known-good recovery path before a replacement is validated. |
+| AI-13 | C | Agents may make routine, non-contradictory refinements within defined authority; major canon changes require owner approval. | Existing canon remains authoritative. Proposed canon changes and contradictions require individual review and owner approval. Routine refinements cannot silently alter foundational facts, history, cosmology, or established laws. |
+
+## Existing governance constraints that overlap these decisions
+
+These are not new questions and must not be re-asked as if unresolved:
+
+- Canon is authoritative; agents do not get to invent or overwrite it.
+- Proposed canon changes and contradictions require individual review and owner approval. This is consistent with AI-13, not a separate competing policy.
+- Providers return proposals, never world truth. Deterministic validation and committed transactions establish world history.
+- Each AI-backed mind receives only its legitimate in-world perspective. Provider IDs, credentials, budgets, token use, and orchestration metadata remain outside Mind Bibles and in-world memories.
+- Provider completion order must never determine world history.
+- Provider failure or exhausted credits must not corrupt, duplicate, or silently freeze world state.
+- Stillness remains the current world state. The world clock is stopped. The activation gate remains closed until genuine production readiness evidence is complete and the owner separately approves first start.
+- The first transition out of Stillness must perform the approved tailored awakening message and atomic per-mind memory wipe. No provider dispatch or clock start is authorized by this decision register.
+
+## Provider selection and setup: pending, not yet a decision
+
+The owner explicitly wants help selecting the best provider strategy for WorldSmith and step-by-step setup. Do not ask the owner to choose a provider before presenting a current comparison grounded in the actual workload and $10–$30/month target.
+
+When provider selection becomes actionable:
+1. Compare suitable providers/models for reasoning quality, long-context handling, structured tool use, concurrency, reliability, privacy/data controls, rate limits, and current pricing.
+2. Evaluate whether a mixed-provider routing strategy is genuinely better than a single provider under the budget.
+3. Explain expected workload limits and cost trade-offs without promising an unrealistic number of agents.
+4. Recommend a configuration and explain why.
+5. Guide account creation, API access, secure credential storage, budget caps, and a small end-to-end test one step at a time.
+6. Never ask the owner to paste API keys or secrets into chat or commit them to the repository.
+
+## Anti-duplication and new-chat continuity protocol
+
+Before asking any new mandatory question:
+1. Search this register, the canon's open-question/change log, prior owner decisions, and relevant review/handoff notes.
+2. Compare meaning, not merely wording. Treat semantically equivalent questions as already answered.
+3. If a new question overlaps an existing decision, apply the recorded decision and do not ask again.
+4. If prior records conflict, stop and reconcile the conflict against source chronology and explicit owner corrections before asking anything.
+5. Ask only when a genuinely unresolved owner choice materially blocks safe implementation. Prefer technical judgment for engineering choices.
+6. Give each genuinely new decision a stable ID, record the answer and implications here, and update the relevant subsystem documentation.
+7. Keep unanswered questions separate from confirmed decisions. Never infer an answer from silence.
+
+When a new chat is needed because of lag, prepare a handoff containing:
+- repository and branch, latest commit, and verified workflow/test state;
+- completed implementation and exact files changed;
+- outstanding engineering blockers and their evidence;
+- confirmed decisions and genuinely unresolved questions;
+- canon corrections and non-negotiable constraints;
+- exact next actions, with no repeated interview questions.
+
+The new chat must read this register and current repository state before asking questions or changing implementation.
+
+## Audit status
+
+The 13 decisions above are confirmed. This does **not** mean the full historical canon interview and all earlier mandatory question batches have been completely reconciled. Continue auditing historical decision sources before introducing any additional numbered interview batch. Do not invent questions 14 onward merely to keep numbering moving.
+
+The register itself is not readiness evidence. It does not authorize provider dispatch, world activation, or world-clock start.

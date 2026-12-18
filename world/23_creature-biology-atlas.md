@@ -2082,3 +2082,110 @@ Each species entry should include, where evidence permits:
 11. Explicit unknowns where cause, transmission, susceptibility, or treatment has not been established.
 
 The atlas must preserve the difference between a symptom, a diagnosis, a suspected cause, and a confirmed mechanism. New evidence may refine an interpretation, but must not overwrite the original observation. No species is assigned an illness, parasite, immunity, cure, or healing ability solely because it would make an ecosystem model more convenient.
+
+
+## Nutrition, Metabolism, and Organism Energy Budgets Audit
+
+This audit standardises how Marrow's organisms acquire, process, store, allocate, and expend energy and material. It supports ecological modelling without treating every organism as if it shared an Earth-derived metabolism. Existing species facts remain unchanged; estimates and explanatory models must be labelled separately from observations.
+
+### Food, nutrients, and energy are not interchangeable
+
+A diet record should distinguish what an organism consumes from what it can digest, absorb, and use. An observed prey item establishes consumption, not the complete nutritional value of that prey or the predator's full dietary requirements.
+
+Record, where known:
+
+- Food identity and whether it is eaten alive, scavenged, gathered, filtered, absorbed, or obtained by another documented method.
+- Portion, frequency, season, and life stage.
+- Whether the food is a primary resource, occasional resource, emergency food, or unverified report.
+- Digestibility and any known processing requirements.
+- Nutritional contribution, including energy, water, minerals, salts, and other required compounds, only where supported.
+- Food availability and competition with other consumers.
+
+Do not assume that a creature can live indefinitely on a food simply because it has been observed eating it. A prey species may provide calories but lack another required nutrient. Conversely, an organism may obtain essential compounds from several sources, including mineral deposits, symbiotic organisms, or environmental absorption, if such a mechanism is established.
+
+### Intake, digestion, and assimilation
+
+Keep these stages separate:
+
+1. **Encounter:** the organism finds or contacts a potential food source.
+2. **Consumption:** material enters the organism.
+3. **Digestion or breakdown:** the material is physically or chemically processed.
+4. **Absorption:** usable compounds cross into the organism's internal systems.
+5. **Assimilation:** absorbed material is incorporated into maintenance, growth, storage, repair, or reproduction.
+6. **Waste and loss:** indigestible material and metabolic by-products leave or accumulate.
+
+An organism's observed appetite does not establish its daily energy requirement. A full stomach does not prove adequate nutrition, and visible feeding does not establish successful absorption. Where anatomy or physiology is unknown, retain the uncertainty rather than inventing organs or digestive chemistry.
+
+### Metabolic demand and energy allocation
+
+Energy budgets should distinguish maintenance, movement, thermoregulation, growth, reproduction, healing, defence, and specialised activity. These demands compete for available resources. An organism under nutritional stress may reduce growth, reproductive investment, movement, or repair before it dies, but the order and severity are species-specific.
+
+Use measured intake and expenditure when available. Otherwise, use clearly labelled working estimates and state the assumptions. Do not calculate precise daily calorie requirements from body mass alone when activity, temperature, digestive efficiency, life stage, and metabolic type are unknown.
+
+For ectothermic or otherwise environmentally dependent organisms, temperature may alter activity and metabolic demand. Do not assign a conventional Earth metabolic category to a Marrow organism without evidence. Large size, cold habitat, flight, aquatic life, or magical traits do not by themselves establish a specific metabolic rate.
+
+### Energy storage and body condition
+
+Record known storage forms separately, such as fat, glycogen-like reserves, stored food, mineral deposits, or specialised tissues. Do not assume a storage mechanism merely because an organism survives periods without feeding.
+
+Body condition should be assessed using species-appropriate indicators. Structural dimensions, mass, hydration, gut contents, pregnancy, egg load, seasonal coat or tissue changes, and injury can all affect measurements differently. A change in mass is not automatically growth or fat gain.
+
+For plants and fungi, distinguish stored resources in roots, stems, seeds, spores, rhizomes, mycelial networks, or other structures only where those structures are documented. Seasonal dormancy does not establish that an organism is metabolically inactive.
+
+### Water, salts, and mineral requirements
+
+Water acquisition and water balance must be recorded independently of food intake. An organism may obtain water from prey, standing water, flowing water, moisture in air, internal metabolic processes, or another documented source. Do not assume that a species can drink seawater, tolerate fresh water, or survive dehydration based only on its habitat.
+
+Record salinity, mineral access, and waste removal where relevant. Aquatic organisms are not automatically adapted to every water chemistry. A species living near mineral-rich vents does not necessarily consume minerals, and contact with a substance does not prove absorption.
+
+Where an organism depends on a scarce mineral, trace compound, or environmental resource, that dependency should be represented in its habitat and population model. Do not invent a nutrient deficiency syndrome without evidence.
+
+### Fasting, scarcity, and seasonal strategy
+
+Distinguish ordinary feeding intervals from seasonal fasting, dormancy, migration, food caching, and starvation. A long interval without observed feeding does not establish that the organism requires no food; it may feed outside observation, use stored reserves, or obtain nutrients by an unrecorded route.
+
+Food scarcity can affect body condition, movement, territory, competition, reproduction, juvenile survival, and mortality. These effects should be recorded in the order actually observed for each species. Do not assume every species responds to scarcity by migrating, becoming aggressive, entering dormancy, or eating a different prey species.
+
+A diet expansion during scarcity should be labelled opportunistic unless the food is established as part of the normal diet. An isolated scavenging event does not make a species a regular scavenger.
+
+### Predation, food-web accounting, and carrying capacity
+
+Food-web models should account for both the consumer and the resource. A predator population cannot be supported by prey biomass that does not exist, is inaccessible, or is replenished too slowly. Prey production must account for reproduction, juvenile mortality, seasonal variation, habitat capacity, and consumption by all relevant predators.
+
+Do not derive exact population limits from a simple predator-to-prey ratio. Carrying capacity depends on accessible food, water, shelter, breeding sites, disease, competition, environmental variability, and the organism's life history. Any numerical carrying-capacity estimate must be labelled as a model result with stated assumptions, not a recorded fact.
+
+Where a predator consumes several prey species, preserve the known diet and distinguish common prey from occasional or uncertain prey. Do not add a new prey relationship merely to balance a spreadsheet. If the current evidence cannot support a complete energy budget, the model should expose the uncertainty rather than silently create food.
+
+### Magical energy and specialised biological processes
+
+Magic does not remove the need for an energy account. A magical ability must identify its energy source, transfer pathway, costs, constraints, and recovery conditions wherever those are known. Costs may include heat, life, flesh, stored energy, world energy, or Ichor according to the established mechanism. No organism gains energy from nothing.
+
+Do not treat Ichor as ordinary food, a nutrient, or a universally available fuel. Its behaviour is governed by its own canon and must not be folded into a conventional caloric budget without an established conversion mechanism.
+
+**Ashdrake floatstone** retains its established life-history and energy relationship: juveniles acquire floatstone through feeding, and body heat sustains its lifting effect. This does not establish that floatstone is a complete food source, that it removes the Ashdrake's need for ordinary nutrition, or that other dragons use the same mechanism. Ashdrakes remain heavy and require substantial lift; the mechanism does not make them weightless.
+
+For any other specialised magical metabolism, document the specific organism and mechanism independently. Do not generalise from Ashdrakes, Sink Hydras, Leviathans, or any other exceptional organism.
+
+### Plants, fungi, and non-animal nutrition
+
+Plant and fungal nutrition must not be forced into an animal feeding model. Record light use, chemical energy sources, mineral uptake, decomposition, symbiosis, and absorption only where established for the organism. A green colour or surface exposure to light does not prove photosynthesis. Growth on decaying material does not by itself establish the exact compounds absorbed or whether the organism is a decomposer, parasite, or mutualist.
+
+For organisms with symbiotic nutrition, identify each partner and the demonstrated exchange. Do not invent a symbiont to complete an energy budget. If the mechanism is unknown, record the observed growth or survival and leave the underlying process unresolved.
+
+### Required nutrition and metabolism record
+
+Each species entry should include, where evidence permits:
+
+1. Confirmed diet by life stage and season.
+2. Feeding method and observed feeding frequency.
+3. Digestive or absorptive anatomy and function, if known.
+4. Required food, water, salts, minerals, and other nutrients.
+5. Metabolic demands and major energy expenditures.
+6. Known storage mechanisms and fasting limits.
+7. Body-condition indicators and seasonal variation.
+8. Effects of scarcity on growth, movement, reproduction, and survival.
+9. Dependencies on prey, symbionts, minerals, or specialised environmental resources.
+10. Magical energy sources, costs, limits, and recovery conditions.
+11. The confidence level and assumptions behind every quantitative estimate.
+
+The atlas must distinguish observed feeding from a complete diet, food intake from usable nutrition, and a plausible energy model from a measured physiological fact. Ecological simulations must not create unsupported food sources or energy pathways merely to keep a population numerically stable.

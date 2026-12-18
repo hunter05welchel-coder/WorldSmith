@@ -565,6 +565,12 @@ const decisionBaseStore = Persistence.createSaveStore({
   writeFile: (name, value) => { decisionFiles[name] = value; return true; }
 }, { prefix: 'decision-ledger-runtime' });
 const decisionRuntime = Runtime.createRuntime(testSeed, { saveStore: decisionBaseStore });
+decisionRuntime.addMindBible({
+  entityId: fixtureId, cognitionMode: 'mortal', sourceRevision: index.revision,
+  identity: { name: 'Durable Decision Witness' }, nature: {}, perception: {}, personality: {},
+  drives: {}, capabilities: {}, voice: {}, relationships: [], memories: [],
+  knowledge: [], activeIntentions: [], conditions: {}
+});
 Runtime.REQUIRED_READINESS.forEach(component => decisionRuntime.markReady(component, Readiness.createTestEvidence(component)));
 decisionRuntime.activate(true, 900);
 decisionRuntime.enterMarrow(900);

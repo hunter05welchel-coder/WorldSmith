@@ -73,6 +73,14 @@ This register tracks every organism currently named in the established creatures
 | Marsh Seals | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
 | Marsh Tusks | New canon addition | Not started | Not started | Supporting prey species for Mirewyrms. |
 | Soot Rats | New canon addition | Not started | Not started | Supporting prey species for Sootwings. |
+| Blossom Moths | New canon addition | Not started | Not started | Insect prey for Cherry Drakes; pollination role unresolved. |
+| Greyfin Seals | New canon addition | Not started | Not started | Cold-water prey for Ashdrakes and Icewyrms. |
+| Highroost Bats | New canon addition | Not started | Not started | Flying prey for Stormdrakes and Sink Hydras. |
+| Rime Shoalfish | New canon addition | Not started | Not started | Prey for Greyfin Seals and Icewyrms. |
+| Seam Kestrels | New canon addition | Not started | Not started | Cliff-country bird prey for Sink Hydras and Stormdrakes. |
+| Stoneveil Fungus | New canon addition | Not started | Not started | Cave decomposer and food source for cave invertebrates. |
+| Understone Mites | New canon addition | Not started | Not started | Small cave prey for Sink Crawlers. |
+| Vent Midges | New canon addition | Not started | Not started | Flying insect prey for Vent Lizards. |
 
 ### Related peoples and species
 
@@ -730,6 +738,110 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Connected entries:** [[09 > Deepwyrms]], [[09 > Gullet Squid]], [[03 > The Gullet]].
 - **Evidence note:** Deep fish are established Deepwyrm prey. Gullet Silverfish is a distinct native prey species added to support the deep-water food web; exact depth limits and population size remain unmeasured.
 
+
+### Blossom Moths `[CANON]`
+- **Type:** Small dusk-flying insect; wild.
+- **Appearance and size:** Soft-bodied moth, 2–3 cm wingspan, cream wings with rose-brown margins and a long coiled feeding tube.
+- **Habitat:** Cherry groves and flowering Bloodbirch stands of Greyroot; adults shelter beneath bark and leaves.
+- **Numbers and range:** Seasonally abundant during spring flowering; local swarms follow bloom timing.
+- **Diet and behavior:** Adults drink nectar and visit open flowers; caterpillars feed on selected leaves and buds. Cherry Drakes eat the adults.
+- **Abilities / weaknesses:** Adults fly at dusk and night; vulnerable to birds, bats, and small dragons. Larval host range is limited and not fully mapped.
+- **Danger level:** Low; larvae can damage blossoms and leaves when unusually numerous.
+- **Intelligence:** Insect-level behavior.
+- **Uses (hunting, taming, materials):** Prey for Cherry Drakes; possible flower visitor, but its pollination contribution is not yet quantified.
+- **Legends and folklore:** Woodcutters say a moth cloud above a birch predicts a heavy blossom year.
+- **Connected entries:** [[09 > Cherry Drakes]], [[09 > Bloodbirch]]
+
+### Vent Midges `[CANON]`
+- **Type:** Tiny heat-associated flying insect; wild.
+- **Appearance and size:** Slender dark-bodied midge, 4–7 mm long, with narrow wings and short legs.
+- **Habitat:** Warm cracks, vent margins, and damp mineral films around Ashward volcanic vents.
+- **Numbers and range:** Dense local emergences occur around suitable warm, damp vents; no total population estimate.
+- **Diet and behavior:** Adults gather in clouds near warm surfaces; larvae develop in wet mineral sediment and feed on microbial films and fine organic matter. Vent Lizards eat the adults.
+- **Abilities / weaknesses:** Small size allows rapid dispersal in rising warm air; larvae require moisture and are vulnerable to drying and sudden heat.
+- **Danger level:** None to people.
+- **Intelligence:** Insect-level behavior.
+- **Uses (hunting, taming, materials):** Regular prey for Vent Lizards; larvae recycle fine organic matter around vents.
+- **Legends and folklore:** Ashkin children call a cloud of them a volcano's breath made visible.
+- **Connected entries:** [[09 > Vent Lizards]], [[09 > Ember Moss]]
+
+### Greyfin Seals `[CANON]`
+- **Type:** Cold-water marine mammal; wild.
+- **Appearance and size:** Streamlined seal with slate-grey back, pale mottled underside, broad foreflippers, and thick blubber; adults 1.8–2.4 m and 120–220 kg.
+- **Habitat:** Cold coastal waters and ice margins of the Hollow Sea and Rimewater, hauling out on remote rock shelves and floes.
+- **Numbers and range:** Scattered colonies; numbers are not reliably counted and shift with prey and ice conditions.
+- **Diet and behavior:** Feeds mainly on schooling fish and squid. Forages alone or in small groups and rests in colonies.
+- **Abilities / weaknesses:** Insulation and oxygen storage support cold-water dives; vulnerable when hauled out and to large aquatic predators.
+- **Danger level:** Low to people unless cornered; large adults can bite defensively.
+- **Intelligence:** Social mammalian animal intelligence.
+- **Uses (hunting, taming, materials):** Prey for Icewyrms and occasional Ashdrake hunts in the Hollow Sea; fish and squid are its main prey.
+- **Legends and folklore:** Rimewater hunters say a seal that abandons a familiar floe has heard the ice groan below.
+- **Connected entries:** [[09 > Icewyrms]], [[09 > Ashdrakes]], [[09 > Rime Shoalfish]]
+
+### Rime Shoalfish `[CANON]`
+- **Type:** Cold-water schooling fish; wild.
+- **Appearance and size:** Compact silver-blue fish with dark dorsal bars, blunt head, and forked tail; adults 35–60 cm and 0.7–2.5 kg.
+- **Habitat:** Rimewater and cold shelf waters near the ice edge, moving beneath seasonal ice and into open leads.
+- **Numbers and range:** Large, shifting schools; abundance varies with season and ice cover.
+- **Diet and behavior:** Feeds on small drifting animals and crustaceans; forms dense schools that attract larger predators.
+- **Abilities / weaknesses:** Cold-adapted physiology and schooling reduce individual predation risk; vulnerable when schools are trapped against ice or shore.
+- **Danger level:** None to people.
+- **Intelligence:** Ordinary schooling-fish behavior.
+- **Uses (hunting, taming, materials):** Major prey fish for Greyfin Seals and Icewyrms; an important transfer of energy from small drifting life to large predators.
+- **Legends and folklore:** Pale fishers say a school turning all at once is a warning that something enormous has passed below.
+- **Connected entries:** [[09 > Icewyrms]], [[09 > Greyfin Seals]], [[09 > Rimewhales]]
+
+### Seam Kestrels `[CANON]`
+- **Type:** Small cliff- and sink-country bird; wild.
+- **Appearance and size:** Long-winged, narrow-bodied bird with ash-brown upper feathers, pale underside, hooked beak, and short forked tail; 28–36 cm body length.
+- **Habitat:** Rock rims, high ledges, and broken cliffs around the Sink and nearby high country; nests on inaccessible shelves.
+- **Numbers and range:** Common in suitable cliff systems, with local abundance varying by nesting ledges and prey.
+- **Diet and behavior:** Hunts insects and small cave-edge animals; glides over sinkholes and cliff faces, nesting in pairs.
+- **Abilities / weaknesses:** Excellent gliding and rapid turns; vulnerable to larger flying predators and loss of nesting ledges.
+- **Danger level:** Low; may defend a nest with dives and pecks.
+- **Intelligence:** Bird-level learning and pair behavior.
+- **Uses (hunting, taming, materials):** Prey for Sink Hydras when they descend to the Sink; also one of the birds available to Stormdrakes where ranges overlap.
+- **Legends and folklore:** A kestrel circling without calling is said to be watching a Seam breathe.
+- **Connected entries:** [[09 > Sink Hydras]], [[09 > Stormdrakes]], [[03 > The Sink]]
+
+### Highroost Bats `[CANON]`
+- **Type:** Small flying mammal; wild.
+- **Appearance and size:** Dark, leathery-winged bat with broad ears and a narrow muzzle; wingspan 25–40 cm, body 7–11 cm.
+- **Habitat:** Deep crevices and high caves in the Spine, Sink escarpments, and exposed mountain ridges.
+- **Numbers and range:** Large seasonal roosts; colonies split and regroup as insects and shelter change.
+- **Diet and behavior:** Eats flying insects, locating prey by high-frequency calls and hearing returning echoes.
+- **Abilities / weaknesses:** Powered flight and echolocation support night hunting; vulnerable during daylight roosting, cold snaps, and cave disturbance.
+- **Danger level:** None under ordinary conditions; bites can injure if handled.
+- **Intelligence:** Social mammalian animal intelligence.
+- **Uses (hunting, taming, materials):** Prey for Stormdrakes and Sink Hydras; consumes moths, midges, and other flying insects.
+- **Legends and folklore:** Miners say a bat leaving its roost before dusk means the air in the tunnel has changed.
+- **Connected entries:** [[09 > Stormdrakes]], [[09 > Sink Hydras]], [[09 > Blossom Moths]], [[09 > Vent Midges]]
+
+### Stoneveil Fungus `[CANON]`
+- **Type:** Cave fungus; wild decomposer.
+- **Appearance and size:** Pale grey-white fungal sheets and short clustered fruiting cups growing over damp stone and buried organic matter; colony size varies from hand-sized patches to broad mats.
+- **Habitat:** Cool, humid cave walls, sheltered cracks, and organic deposits in the Spine and Sink.
+- **Numbers and range:** Locally common where moisture and dead organic material persist; growth is slow in nutrient-poor chambers.
+- **Diet and behavior:** Absorbs nutrients from dead organic matter and mineral-associated films; does not photosynthesize.
+- **Abilities / weaknesses:** Requires persistent moisture and suitable substrate; vulnerable to drying, disturbance, and prolonged heat.
+- **Danger level:** No direct danger established; ingestion safety unknown.
+- **Intelligence:** No animal intelligence.
+- **Uses (hunting, taming, materials):** Food for cave invertebrates and part of the decomposer base supporting Sink Crawlers.
+- **Legends and folklore:** Deepfolk call a fresh pale mat a stone's second skin.
+- **Connected entries:** [[09 > Sink Crawlers]], [[09 > Understone Mites]], [[03 > The Deep Roads]]
+
+### Understone Mites `[CANON]`
+- **Type:** Minute cave arthropod; wild.
+- **Appearance and size:** Pale, compact, eight-legged mite, approximately 1–3 mm long; sensory bristles replace any obvious large visual structures.
+- **Habitat:** Moist stone seams, fungal mats, and organic debris in deep caves and Sink fissures.
+- **Numbers and range:** Numerous in suitable microhabitats but rarely counted individually.
+- **Diet and behavior:** Grazes fungal threads, spores, and decomposing particles; shelters in cracks and avoids light and drying.
+- **Abilities / weaknesses:** Small size allows it to occupy narrow spaces; highly dependent on humidity and stable microclimate.
+- **Danger level:** None to people.
+- **Intelligence:** Simple arthropod behavior.
+- **Uses (hunting, taming, materials):** Prey for Sink Crawlers and part of the cave detritus cycle; feeds on Stoneveil Fungus.
+- **Legends and folklore:** Deepfolk say a wall crawling with mites means the stone is alive, though the saying is metaphorical.
+- **Connected entries:** [[09 > Sink Crawlers]], [[09 > Stoneveil Fungus]]
 
 ## Ecosystems and Food Chains
 - **Greyroot:** Birches and cherries above; the Mycel under everything, eating whatever dies.

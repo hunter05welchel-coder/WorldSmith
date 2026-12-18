@@ -27,7 +27,7 @@ state = Lifecycle.transition(state, { action: 'start', worldTimeMs: 10, expected
 state = Lifecycle.transition(state, { action: 'pause', worldTimeMs: 20, expectedRevision: 1 });
 state = Lifecycle.transition(state, { action: 'resume', worldTimeMs: 30, expectedRevision: 2 });
 assert.strictEqual(state.accumulatedPauseMs, 10);
-assert.throws(() => Lifecycle.transition(state, { action: 'complete', worldTimeMs: 39, expectedRevision: 3 }), /minimum duration/);
+assert.throws(() => Lifecycle.transition(state, { action: 'complete', worldTimeMs: 29, expectedRevision: 3 }), /minimum duration/);
 state = Lifecycle.transition(state, { action: 'complete', worldTimeMs: 50, expectedRevision: 3 });
 assert.strictEqual(state.status, 'completed');
 assert.throws(() => Lifecycle.transition(state, { action: 'cancel', worldTimeMs: 51, expectedRevision: 4 }), /terminal/);

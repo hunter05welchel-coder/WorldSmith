@@ -159,3 +159,10 @@ Marrow's durable world data is authoritative, and its map, globe, event cards, C
 Tests: `tests/event-projection.test.js`, invoked by `tests/simulation.test.js`. Coverage includes identity and causal preservation, explicit movement/effect/dialogue data, payload isolation, detached projection data, data-only events, cursor ordering, and malformed presentation rejection.
 
 This is the first event-to-view boundary, not the finished event pipeline. The app does not yet publish committed runtime events to this adapter, resolve entity/geometry details for presentation, maintain a renderer subscription cursor, or depict the resulting records in the live map and close-up scenes. It does not open the activation gate or alter the Stillness.
+
+
+## Expanded activation gate — 2026-12-18
+
+The production readiness registry now requires 23 independently verified gates. In addition to world rules, Deed resolvers, ecology, population, minds, Observer, persistence, map projection, event rendering, cinematic scenes, shared-state integration, end-to-end verification, and world opening, activation now explicitly requires: Deed execution, memory lifecycle, multi-agent orchestration, provider security, time-skip parity, camera controls, geographic realization, map quality, device compatibility, and Chronicle projection.
+
+No production verifier is currently registered. All 23 gates therefore remain blocked. This is deliberate: an implemented primitive, a passing unit test, a successful APK build, or a documentation statement is not proof that a complete production subsystem works. Stillness remains unchanged, the world clock remains stopped, and activation remains unavailable.

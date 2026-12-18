@@ -276,6 +276,16 @@ The biological atlas should be built from the records of people who actually obs
 
 No new naturalist has been silently inserted into the character register. Where an entry needs a named researcher, the researcher should be created as a real character with a home, training, affiliations, motives, methods, and limits on what they know.
 
+## Supporting Organisms and Food-Web Completeness
+
+Every distinct lifeform introduced to explain the biology or ecology of an established organism must have its own catalog entry and biological record. This applies even when the organism is small, common, unnamed in older notes, or mentioned only as food. Examples include cave shrimp eaten by Blindfish; native prey animals eaten by dragons; forage plants; pollinators; parasites; scavengers; decomposers; and organisms involved in symbiosis or disease.
+
+A supporting organism is not a disposable placeholder. Its entry should establish, where known, its body plan, approximate size, habitat, range, diet, predators, life history, reproduction, ecological role, and relationship to the organism whose biology it supports. Mark measurements as working estimates when needed. Keep genuinely unrecorded or unknowable details open rather than filling every field.
+
+All food-web links must be reciprocal and coherent: a predator's diet should point to prey entries, and prey entries should record known predators where established. Check that the prey's habitat, abundance, reproduction, and energy requirements can plausibly support the stated predator population. Do not invent an exact population balance when the evidence does not support one.
+
+Generic references to Earth animals in older canon must be resolved carefully. They do not establish that an unchanged Earth species exists in Marrow. The “goats” in the Ashdrake diet are currently an unresolved generic reference; develop a native Marrow prey species with its own entry rather than assuming Earth goats exist.
+
 ## Biological Consistency Rules
 
 1. No creature from Earth is copied unchanged. Real biology is a reference, and Marrow's magic follows Marrow's established laws.

@@ -54,6 +54,7 @@ jobs:
           node --check app/src/main/assets/simulation/provider-budget.js
           node --check app/src/main/assets/simulation/provider-budget-store.js
           node --check app/src/main/assets/simulation/provider-gateway.js
+          node --check app/src/main/assets/simulation/provider-response-store.js
           node --check app/src/main/assets/simulation/snapshot.js
           node --check app/src/main/assets/simulation/runtime.js
           node --check app/src/main/assets/simulation/lifecycle-controller.js

@@ -5500,3 +5500,337 @@ Every organism's biological entry should identify its principal water sources, l
 Supporting organisms require the same level of care as large or prominent species. A small prey animal, cave invertebrate, fungus, or plant may be a critical link in an ecosystem and may have very different fluid-balance requirements from the predator or habitat around it.
 
 **Governing principle:** Water balance is a dynamic physiological budget, not a simple property of habitat. Record the actual mechanisms and limits of each organism, and do not mistake unusual fluids or magical effects for ordinary osmosis.
+
+---
+
+# Biological Immunity, Host–Microbiome Relationships, and Disease Ecology Audit
+
+**Scope:** Establish consistent standards for immune defence, microbial communities, host-associated organisms, infection, and disease ecology across Marrow's animals, plants, fungi, and other life. This audit supplies general biological rules; it does not assign unrecorded diseases, pathogens, vectors, cures, or immunity to individual catalogue species.
+
+## 1. Immune systems are lineage-specific
+
+Immune defence is not one universal organ system. It may involve physical barriers, chemical defences, cellular responses, circulating molecules, symbiotic organisms, behavioural avoidance, or combinations of these.
+
+For each organism, record only structures and mechanisms supported by its anatomy or observations. Do not assume every animal has vertebrate-style white blood cells, antibodies, lymph nodes, fever, or adaptive immunity. Plants, fungi, invertebrates, microorganisms, and unfamiliar created lineages require descriptions appropriate to their own biology.
+
+An organism may have effective defence without possessing a vertebrate-like immune system. Conversely, the presence of immune cells or antimicrobial compounds does not establish resistance to every pathogen.
+
+## 2. First-line barriers and local defence
+
+Record the role of skin, cuticle, scales, shells, mucus, waxes, bark, cell walls, membranes, secretions, and other exposed barriers. Their functions may include limiting entry, reducing water loss, resisting abrasion, trapping particles, or supporting protective microbial communities.
+
+Chemical barriers may include acidity, salts, enzymes, antimicrobial peptides, defensive metabolites, or other compounds. Do not infer a specific antimicrobial effect from bitterness, toxicity to predators, strong odour, or wound-sealing ability. Each effect requires separate evidence.
+
+Local inflammation-like responses, tissue isolation, melanisation, clotting, encapsulation, wound sealing, and cell death may occur in different lineages through different mechanisms. Use descriptive language until the underlying mechanism is known.
+
+## 3. Cellular and systemic defence
+
+Where evidence supports it, document mobile defensive cells, phagocytosis, encapsulation, cytotoxic responses, clotting cascades, signalling molecules, and systemic immune coordination. Do not import vertebrate terminology where the cells or pathways are not homologous.
+
+Separate immediate innate defence from learned or memory-associated immune responses. Some organisms may possess immune priming or persistent recognition without an antibody-based system. Do not call every repeated response immunological memory; altered exposure, microbiome change, and developmental conditioning can produce similar observations.
+
+## 4. Microbiomes and host-associated communities
+
+A microbiome is a community of microorganisms associated with a host or habitat. It may include bacteria, archaea, fungi, viruses, protists, and other microscopic life. Its composition can vary by body region, life stage, season, diet, health, and environment.
+
+Potential functions include digestion, nutrient synthesis, chemical transformation, defence, waste processing, signalling, and competition with harmful organisms. These are possible functions, not automatic properties of every host microbiome.
+
+Record the host, body site, sampling method, environmental conditions, and whether the organisms were observed consistently. A microbe found on a host is not necessarily a mutualist, parasite, pathogen, or permanent resident.
+
+## 5. Symbiosis is a measured relationship
+
+Use mutualism, commensalism, parasitism, and other ecological terms only when the effect on the participants is supported. A relationship may change with life stage, population density, diet, or environmental stress.
+
+A microorganism may benefit a host under one condition and impose a cost under another. A host may tolerate a microbe without depending on it. A parasite may cause little visible harm in one host while causing severe disease in another.
+
+Do not infer coevolution, obligate dependence, or vertical transmission from repeated co-occurrence alone.
+
+## 6. Pathogens, infection, and disease
+
+Distinguish exposure, colonisation, infection, disease, and transmission. These are not interchangeable states.
+
+- **Exposure:** contact with a suspected infectious agent or contaminated material.
+- **Colonisation:** establishment or persistence on or within a host, not necessarily causing damage.
+- **Infection:** invasion or replication in a host, according to the organism's biology.
+- **Disease:** measurable harm or functional impairment associated with the agent or host response.
+- **Transmission:** movement of an infectious agent between hosts or reservoirs by an identified route.
+
+A pathogen may be host-specific, affect several related hosts, or cross distant lineages. Host range must be demonstrated, not guessed from shared habitat or superficial similarity.
+
+## 7. Transmission routes and reservoirs
+
+Record transmission as contact, ingestion, inhalation, wound entry, reproductive transfer, vector-mediated transfer, environmental persistence, or another evidenced route. A suspected route remains a hypothesis until supported.
+
+Reservoirs may include living hosts, soil, water, sediments, decaying matter, or persistent environmental stages. Do not name an animal as a vector simply because it lives near an infected host.
+
+Existing disease canon remains distinct: Greywater Fever is associated with standing water and must not be reassigned to an animal vector without evidence. Husk-lung is associated with inhaled Wither-decayed dust. Seamrot follows prolonged Ichor exposure and is not an ordinary infectious disease.
+
+## 8. Disease severity, resistance, tolerance, and recovery
+
+Resistance reduces the probability of infection or limits pathogen burden. Tolerance reduces harm at a given burden. These are different traits and may have different costs.
+
+Record morbidity, mortality, duration, shedding, recurrence, carrier states, and recovery only when documented. A recovered host may retain damage, remain infectious, become immune to a particular strain, or gain no lasting protection. None of these outcomes should be assumed universally.
+
+Disease severity may vary with age, nutrition, stress, temperature, co-infection, genetics, microbiome composition, and exposure dose. Population-level observations should not be converted into fixed individual outcomes.
+
+## 9. Plants, fungi, and non-animal hosts
+
+Plant defence may include physical barriers, wound responses, signalling, defensive chemistry, and interactions with associated microbes. Fungal defence may include structural barriers, chemical competition, immune-like recognition, and changes in growth or reproduction. Other life may use entirely different systems.
+
+Do not describe plant or fungal disease using animal-specific physiology unless the analogy is clearly marked as an analogy. Distinguish infection from herbivory, poisoning, nutrient deficiency, environmental injury, and ordinary senescence.
+
+## 10. Ichor, magic, and immune interpretation
+
+Ichor is outside ordinary physics and is not a pathogen by default. Exposure, absorption, storage, transformation, and biological injury are separate observations. Seamrot and multigenerational Hollowborn changes retain their established canon and must not be rewritten as ordinary infection or a universal immune response.
+
+A magical defence or disease mechanism may be recorded only where established. Any magical intervention must obey Marrow's energy costs. Do not assume magic can sterilise a host, cure infection, or create immunity without a specific mechanism and cost.
+
+## 11. Evidence and monitoring
+
+Disease investigations should record host identity, life stage, location, season, symptoms, progression, tissue affected, environmental conditions, suspected agent, sampling method, and confidence. Compare healthy and affected hosts where possible.
+
+To establish causation, distinguish correlation from evidence that an agent produces the observed condition. Where safe and appropriate, use microscopy, culture, molecular identification, controlled exposure, pathology, and longitudinal observation. Do not treat a single positive sample as proof of disease causation.
+
+**Governing principle:** Defence, microbiome association, infection, and disease are distinct biological phenomena. Record the organism and mechanism actually observed; never invent a pathogen, vector, cure, or immunity to make an explanation feel complete.
+
+---
+
+# Ecological Nutrient Cycling, Decomposition, and Material Turnover Audit
+
+**Scope:** Describe how matter moves through Marrow's ecosystems, from primary production and consumption through waste, death, decomposition, mineral return, and long-term storage. This audit establishes ecosystem accounting without inventing new species interactions or assuming that all matter is rapidly recycled.
+
+## 1. Matter cycles; usable energy flows
+
+Ecosystems transfer energy through food webs while chemical elements and materials are redistributed and reused. Energy is dissipated as heat during metabolism and cannot be perfectly recycled. Matter may be stored, transported, transformed, buried, or returned to biological use.
+
+Do not confuse nutrient recycling with energy creation. An organism cannot gain unlimited usable energy simply because its waste is consumed by another organism. Every trophic transfer has losses and constraints.
+
+## 2. Primary production and biological inputs
+
+Primary producers obtain energy from sunlight, chemical gradients, or another established source and use it to build biomass. Do not assume every plant, fungus, or photosynthetic organism has the same metabolism. Fungi are not automatically primary producers; their roles must reflect their actual biology.
+
+Record production by habitat and season where possible. Growth may be constrained by light, water, temperature, mineral availability, substrate, space, grazing, disturbance, and the organism's own energy budget.
+
+Directly created organisms enter an ecosystem as matter with a provenance. Their creation does not remove the need to account for the mass and energy involved in their continued maintenance, growth, and reproduction.
+
+## 3. Trophic transfer and food-web accounting
+
+For each established feeding relationship, record the resource consumed, the consumer life stage, feeding frequency where known, and whether the interaction is observed, derived, or provisional.
+
+A consumer does not convert all ingested material into growth. Some is undigested and expelled; some is absorbed and used for maintenance, movement, repair, storage, or reproduction; some is lost through respiration and other metabolic processes.
+
+Do not infer a predator's full diet from a single observed meal. Do not infer a prey species is abundant merely because it appears in a predator's diet.
+
+## 4. Waste streams and detritus
+
+Ecosystems receive organic material through faeces, urine or equivalent excretions, shed skin, feathers, hair, leaves, roots, dead wood, carcasses, eggshells, moults, secretions, and microbial biomass.
+
+These materials differ in chemical composition and decomposition rate. Woody tissues, mineralised structures, lipid-rich tissues, soft plant matter, and nitrogen-rich waste do not become available to decomposers at the same rate.
+
+Record the material, source organism, location, physical condition, and likely decomposition pathway. Do not assume every waste product is edible or harmless to every decomposer.
+
+## 5. Decomposition is a succession of processes
+
+Decomposition may involve physical fragmentation, leaching, chemical oxidation, enzymatic breakdown, microbial metabolism, scavenging, and incorporation into soil or sediment. Several processes can occur at once, and their relative importance changes with moisture, temperature, oxygen, pH, salinity, substrate chemistry, and organism activity.
+
+Scavengers remove and redistribute material but do not necessarily complete its chemical breakdown. Detritivores fragment and ingest material. Microbes transform compounds into forms that may become available to other organisms. These roles should not be collapsed into a single generic category.
+
+## 6. Decomposer communities and habitat differences
+
+A forest floor, dry ash field, cave, wetland, open sea, deep-water basin, mineral vent, and frozen region can support different decomposer communities and rates.
+
+Oxygen availability strongly influences many decomposition pathways, but anaerobic systems are not biologically inactive. They may produce different gases, acids, reduced compounds, and persistent organic deposits. Record the actual conditions rather than assuming all decay requires air.
+
+Caves and deep habitats may receive little fresh organic input. Their food webs may depend on transported detritus, roots, water movement, animal remains, microbial production, or other established sources. A seemingly rich local population still requires an identifiable material and energy supply.
+
+## 7. Nutrient limitation and ecosystem bottlenecks
+
+Nitrogen, phosphorus, sulfur, carbon, iron, salts, and trace elements can limit growth in different settings. The limiting resource may change seasonally or after disturbance.
+
+A nutrient can be abundant in total quantity but unavailable because it is chemically bound, inaccessible, toxic at that concentration, or located beyond the organism's reach. Record bioavailability separately from total environmental concentration.
+
+Do not assume fertilisation always increases productivity. Excess nutrients can alter oxygen conditions, favour particular species, cause toxicity, or destabilise existing food webs.
+
+## 8. Soil, sediment, and long-term storage
+
+Soils and sediments are active biological environments and long-term stores of organic and mineral material. Their structure, acidity, water content, oxygen status, mineralogy, and disturbance history affect nutrient availability and decomposition.
+
+Organic matter may be incorporated into stable soil fractions, buried beneath sediment, transformed into peat-like deposits, or preserved under conditions that slow decay. These are distinct processes and should not be assumed to occur in every habitat.
+
+Erosion, flooding, landslides, wind, fire, and animal movement can redistribute stored material. The resulting changes may affect distant ecosystems as well as the site of origin.
+
+## 9. Mineral weathering and biological access
+
+Organisms may contribute to mineral weathering through root growth, organic acids, microbial activity, physical penetration, and changes to local chemistry. Weathering can release elements from rock, but the rate depends on mineral composition and environmental conditions.
+
+Do not describe every mineral deposit as a nutrient source. Some minerals are inaccessible, insoluble, toxic, or physically unsuitable for uptake. Mineral-rich habitats may support specialised organisms without supporting general biological abundance.
+
+## 10. Aquatic nutrient movement
+
+Water transports dissolved nutrients, suspended particles, organic matter, and organisms. Currents, mixing, stratification, sediment disturbance, salinity gradients, and seasonal turnover can redistribute resources.
+
+Record whether a nutrient is dissolved, particulate, sediment-bound, biologically incorporated, or temporarily unavailable. Do not assume surface productivity feeds deep ecosystems directly or uniformly; sinking material may be consumed, fragmented, transformed, or diverted before reaching depth.
+
+Wetlands and floodplains may connect terrestrial and aquatic food webs through seasonal water movement. Their role depends on actual hydrology, not simply proximity to water.
+
+## 11. Disturbance, pulses, and ecosystem recovery
+
+Fire, storms, floods, drought, volcanic activity, landslides, predation events, mass mortality, and other disturbances can release or redistribute nutrients. A pulse of dead biomass may temporarily support scavengers and decomposers while also creating oxygen depletion, contamination, or disease risk.
+
+Recovery is not necessarily a return to the exact former community. Species may recolonise in a different order, soil and sediment properties may change, and some populations may fail to return. Preserve existing succession and extinction findings rather than treating disturbance as automatically beneficial.
+
+## 12. Ichor and Seam material accounting
+
+Ichor is not an ordinary nutrient, mineral, dissolved organic compound, or energy source. It is the residue of higher-power making, exists outside ordinary physics, flows along Seams, and may soak relics and leavings. Its presence must remain distinct from ordinary nutrient cycling.
+
+Seamrot is a consequence of prolonged Ichor exposure under established canon. Ichor-associated biological changes must not be recast as ordinary decomposition, microbial infection, or a conventional nutrient dependency without specific evidence.
+
+Seams, leavings, relics, and ordinary geological deposits remain distinct categories. A digger's informal name for a deposit does not change its underlying nature.
+
+## 13. Mass balance and ecological plausibility
+
+For a defined ecosystem and time interval, account for major material inputs, outputs, accumulation, and transformation. Useful measures include primary production, consumption, respiration, excretion, mortality, decomposition, burial, erosion, and export.
+
+A population cannot persist indefinitely on a food source whose production is lower than its long-term demand unless it has access to another source, stored reserves, immigration, or a different documented strategy.
+
+Where numerical data are absent, use qualitative constraints and clearly marked working estimates. Do not manufacture precise nutrient budgets or carrying capacities from incomplete observations.
+
+## 14. Catalogue and field integration
+
+Species entries should identify established trophic roles, waste or detrital contributions, decomposition relationships, and major nutrient dependencies where known. Ecosystem entries should distinguish observed pathways from plausible but unverified links.
+
+Field records should note substrate, moisture, temperature, oxygen conditions, salinity, pH, season, disturbance, and the state of the material being consumed or decomposed. Repeated measurements are needed to distinguish seasonal pulses from stable ecosystem processes.
+
+**Governing principle:** Every ecosystem depends on material inputs, transformations, storage, and losses. Nutrient cycling must explain where matter goes without implying that energy is recycled, that all waste is edible, or that every dead organism is rapidly returned to the food web.
+
+---
+
+# Organismal Growth, Scaling, and Lifespan Limits Audit
+
+**Scope:** Establish consistent standards for growth, body size, structural scaling, maintenance, ageing, and lifespan across Marrow's organisms. This audit does not replace species-specific measurements or assign unsupported ages, weights, or maximum sizes.
+
+## 1. Growth is a life-history process
+
+Growth may involve increases in cell number, cell size, extracellular material, mineral deposition, tissue expansion, branching, or changes in body proportions. Different organisms may grow continuously, seasonally, in pulses, through moults, or through discrete developmental transitions.
+
+Record what changes during growth and when. A single adult measurement does not reveal the growth trajectory, and the largest observed individual does not automatically define the species' maximum size.
+
+## 2. Growth curves and developmental stages
+
+Where sufficient observations exist, record body length, mass, height, volume, structural dimensions, and relevant functional measures across life stages. Identify whether measurements are from wild or captive organisms and whether the individual was healthy, injured, malnourished, or otherwise atypical.
+
+Growth may be rapid early in life and slower later, or follow a different pattern. Some organisms continue growing after reproductive maturity; others reach a stable adult size, undergo repeated moults, or change form substantially during metamorphosis.
+
+Do not force every species into a single growth equation. Use an appropriate model only when repeated measurements support it.
+
+## 3. Allometry and scaling
+
+Body parts do not necessarily grow in direct proportion to total body size. Limb dimensions, muscle cross-section, respiratory surfaces, sensory structures, feeding apparatus, support tissues, and energy reserves may scale at different rates.
+
+Record both absolute dimensions and their relationship to body size. A larger animal may require disproportionately stronger support structures, different movement patterns, expanded exchange surfaces, or altered circulation.
+
+Do not scale an existing animal by multiplying every dimension by the same factor and assume its biology remains viable.
+
+## 4. Structural support and gravity
+
+Marrow's gravity is slightly stronger than Earth's, and its planetary scale and the Reach's role in holding the planet apart are established world conditions. Organismal design must nevertheless be evaluated using local gravity, body size, material properties, posture, habitat, and movement.
+
+Large terrestrial organisms face increased support and locomotor demands as mass rises. Aquatic buoyancy can reduce effective weight but does not remove pressure, drag, tissue-support, or circulation constraints. Burrowing and climbing impose their own mechanical limits.
+
+Do not use Earth maximum-size examples as automatic limits or proof of Marrow biology. They are comparative references only. Any unusually large body plan needs a coherent explanation using its actual anatomy, habitat, and, where established, magic.
+
+## 5. Muscle, locomotion, and power requirements
+
+Movement costs depend on mass, acceleration, speed, gait, terrain, limb geometry, muscle architecture, and duration. A large organism may move slowly and economically, use intermittent bursts, rely on buoyancy, or reduce movement during resource-poor periods.
+
+Record maximum performance separately from sustainable performance. A brief burst does not establish that the same speed, force, or flight performance can be maintained for hours.
+
+For flying organisms, assess lift, wing loading, muscle power, take-off conditions, thermal limits, and energy supply. Existing Ashdrake floatstone biology remains specific: juvenile acquisition and body heat support lift, but the animal still has substantial mass and requires energy. Do not generalise floatstone physiology to unrelated species.
+
+## 6. Surface area, heat exchange, and metabolism
+
+As body size changes, surface area and volume scale differently. This affects heat loss, heat retention, water exchange, respiration, and the distribution of nutrients and wastes.
+
+Small organisms may lose heat and water rapidly relative to their mass. Large organisms may retain heat, face cooling limits, or require specialised circulation and behaviour. These are tendencies, not universal laws; insulation, shape, environment, metabolism, and physiology alter the outcome.
+
+Record resting, active, feeding, reproductive, and seasonal metabolic demands where possible. Do not infer a precise metabolic rate from body mass alone.
+
+## 7. Growth materials and mineral requirements
+
+Growth requires access to water, energy, carbon-containing material, nitrogen, minerals, and other lineage-specific resources. Shells, bones, teeth, scales, exoskeletons, wood, fungal structures, and mineralised tissues may require specialised inputs.
+
+A mineralised structure may be costly to build and maintain. Moulting organisms may temporarily lose protection or mobility; organisms with rigid external structures may need to replace or expand them through specific developmental processes.
+
+Do not assume a creature can grow indefinitely merely because food is available. Growth may be limited by anatomy, hormonal or signalling systems, tissue transport, waste removal, mechanical support, or reproductive trade-offs.
+
+## 8. Age, maturity, and reproductive lifespan
+
+Distinguish chronological age, developmental stage, sexual or reproductive maturity, social maturity, and physical senescence. These may not coincide.
+
+An organism may reproduce before reaching maximum size, continue growing after maturity, or lose reproductive capacity while remaining alive. Record age at first reproduction, reproductive interval, reproductive lifespan, and age-related changes only when known.
+
+Do not treat a species' expected lifespan, oldest observed individual, and theoretical maximum lifespan as the same measurement.
+
+## 9. Ageing and senescence
+
+Ageing may involve accumulated molecular damage, reduced repair, changes in cellular function, altered immunity, tissue wear, reproductive decline, and changes in behaviour or cognition. Different lineages may show very different patterns.
+
+Some organisms may show negligible senescence over observed periods, continued growth, periodic tissue replacement, or unusually effective repair. Such patterns do not prove immortality. A long-lived organism can still die from injury, predation, infection, environmental change, or resource failure.
+
+Record the evidence for age-related decline and distinguish it from disease, starvation, injury, and environmental stress.
+
+## 10. Lifespan and ecological mortality
+
+Lifespan is shaped by intrinsic physiology and extrinsic hazards. Predation, disease, competition, weather, habitat instability, accidents, food shortage, and reproductive costs may prevent individuals from reaching their potential lifespan.
+
+Average lifespan in the wild may therefore differ greatly from maximum lifespan under protected conditions. A low average age does not prove rapid intrinsic ageing.
+
+Population studies should distinguish age-specific survival, causes of mortality, reproductive output, and the proportion of individuals surviving to maturity.
+
+## 11. Regeneration, repair, and replacement
+
+Regeneration may replace cells, tissues, organs, or entire body structures. Repair can restore function without recreating the original anatomy. Compensatory growth may enlarge remaining structures without replacing the lost part.
+
+Record the scale, speed, completeness, energy cost, and limitations of any regenerative ability. Do not infer unlimited regeneration from a single successful recovery or from the existence of a specialised healing mechanism.
+
+Existing species-specific rules remain controlling. Sink Hydra extra-head formation is Ichor-associated and is not a generic model for regeneration. Bloodbirch sap's clotting role does not establish tissue regeneration. Ancient reformation and Leviathan persistence are exceptional cosmological rules, not ordinary animal ageing.
+
+## 12. Created organisms and growth design
+
+Higher powers can create organisms with novel body plans, developmental schedules, growth patterns, and lifespans. Direct creation is compatible with subsequent growth, reproduction, inheritance, and evolution.
+
+A creator may establish an organism at a particular developmental stage or with a mature body. That initial condition does not imply that descendants share the same starting state. Record whether the organism was placed as an embryo, juvenile, adult, seed, spore, colony, or another life stage only when known.
+
+Created organisms remain subject to their established biology after creation unless a specific ongoing magical effect is documented. Their growth and maintenance must not be assumed to be cost-free or independent of resources.
+
+## 13. Magic and exceptional size or longevity
+
+Magic may alter growth, support, metabolism, repair, or lifespan only through an established mechanism. It must draw on an identified energy source and obey the world's existing costs and limits.
+
+Do not use magic as a vague explanation for every scaling problem. Specify what the effect changes, what it does not change, how it is sustained, and what happens when its energy source is exhausted or withdrawn.
+
+Ancients, Leviathans, and other exceptional beings retain their own canon. Their longevity, death, reformation, or persistence must not be used to infer the lifespan of ordinary species.
+
+## 14. Measurement and uncertainty
+
+A useful growth and lifespan record includes individual identity, sex or reproductive type where relevant, lineage, origin, life stage, age-estimation method, body measurements, condition, habitat, diet, season, and observation duration.
+
+Mark values as known, derived, working estimates, or unknown. State measurement uncertainty and sample size. A measurement from one individual is an individual record, not a species average.
+
+For age estimates, identify the method and its validation. Growth rings, tooth wear, bone structure, moulting records, known birth dates, and chemical markers may be useful in different organisms, but none is universally reliable.
+
+## 15. Catalogue integration
+
+Each species entry should distinguish:
+- Hatchling, newborn, seedling, sporeling, juvenile, subadult, and adult stages where applicable.
+- Growth pattern and size range.
+- Age at maturity and reproductive lifespan where known.
+- Expected and maximum observed lifespan.
+- Structural and metabolic limits.
+- Known ageing, repair, and regeneration traits.
+- Differences between wild and protected survival.
+
+Where the evidence is absent, retain the uncertainty. Do not fill an unknown lifespan with an arbitrary number simply to make a catalogue appear complete.
+
+**Governing principle:** Size, growth, performance, and longevity must agree with the organism's structure, energy budget, environment, and life history. Exceptional biology is possible in Marrow, but every established exception must remain specific, internally coherent, and distinguishable from an unsupported assumption.
+

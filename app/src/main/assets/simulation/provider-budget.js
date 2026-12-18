@@ -65,6 +65,16 @@
           if (item.actualCostMicros > item.maxCostMicros) errors.push('actual cost exceeds reservation: ' + reservationId);
           spent += item.actualCostMicros;
         } else if (item.actualCostMicros != null) errors.push('unsettled reservation cannot contain actual cost: ' + reservationId);
+        if (item.usage != null) {
+          if (!item.usage || typeof item.usage !== 'object' || Array.isArray(item.usage)) throw new Error('usage must be an object');
+          const allowedUsage = ['inputTokens', 'outputTokens', 'cachedInputTokens', 'reasoningTokens'];
+          Object.keys(item.usage).forEach(key => {
+            if (!allowedUsage.includes(key)) throw new Error('unsupported provider usage field: ' + key);
+            money(item.usage[key], 'usage ' + key, true);
+          });
+        }
+        if (item.uncertaintyReason != null && (typeof item.uncertaintyReason !== 'string' || item.uncertaintyReason.length > 240)) throw new Error('uncertainty reason is invalid');
+        if (item.releaseReason != null && (typeof item.releaseReason !== 'string' || item.releaseReason.length > 240)) throw new Error('release reason is invalid');
         if (ACTIVE.has(item.status)) reserved += item.maxCostMicros;
       } catch (error) { errors.push('reservation ' + index + ': ' + error.message); }
     });

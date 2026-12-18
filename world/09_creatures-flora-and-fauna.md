@@ -112,7 +112,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Appearance and size:** Four-legged and winged, eight to ten metres from snout to tail, with wings sixteen metres across. Black-scaled with ember-orange throats and bellies; a crest of blunt horn; a deep, round chest where the floatstone sits. A grown one weighs as much as two yoked oxen.
 - **Habitat:** The calderas and upper slopes of the Ashward's volcanoes [[03 > The Ashward]]
 - **Numbers and range:** About forty, one or two to each great volcano; the largest holds the summit of Cinderhaven's mountain. They fly the length of the island chain and out over the Hollow Sea to hunt, but always come back to the heat.
-- **Diet and behavior:** Goats, ashhounds, vent lizards, seals, and carrion. A grown drake eats a goat every day or two — it has to, to keep its furnace of a body hot. Solitary; they meet only to mate, every few years, in the ash season.
+- **Diet and behavior:** Greyhorns, ashhounds, vent lizards, seals, and carrion. A grown drake eats a Greyhorn every day or two — it has to, to keep its furnace of a body hot. Solitary; they meet only to mate, every few years, in the ash season.
 - **Abilities / weaknesses:** Young drakes hunt the floatstone drifting over the vents and swallow it; it lodges in a stone-crop in the chest, and the drake's own body heat keeps it lifting, so a grown drake is nearly light enough to float — still a heavy beast to people, but one its wings can carry. Their fire is chemistry: glands under the tongue spit a stream of oil, and plates of pyrite grown in the jaws strike sparks as the jaws snap shut, throwing a burning jet about ten metres. Every flame scorches the drake's own mouth; old drakes have black, ruined jaws. Cold is their enemy: a chilled drake loses its lift and can't fly, and a drake that falls into the sea may never rise again. Their stones wear down, and old drakes end their lives grounded.
 - **Danger level:** Extreme
 - **Intelligence:** Clever animal; remembers faces for years
@@ -140,7 +140,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Appearance and size:** Low, broad lizards three metres long, ochre and rust like the badlands, with a crown of horn and eyes ringed in bright yellow. They have eight legs, four to a side — a change of Brood's no other dragon carries.
 - **Habitat:** The Warm Barrens [[03 > The Warm Barrens]]
 - **Numbers and range:** About two thousand, spread thin through the badlands, thickest around the edges of the Hot Wells.
-- **Diet and behavior:** Lizards, carrion, and the Hollowborn's goats. Ambush hunters: they wait in the warm cracks for days.
+- **Diet and behavior:** Lizards, carrion, and the Hollowborn's Greyhorns. Ambush hunters: they wait in the warm cracks for days.
 - **Abilities / weaknesses:** They spit venom into the eyes from several metres, as real spitting cobras do. The venom pulls the lime out of the blood and lays it down in the flesh: over days the victim's muscles stiffen into stony knots, spreading from the wound, until they can't move or breathe. It kills in about a week and leaves a body rigid as a statue. Bleeding the wound early and drinking milk slows it. Cold nights make them sluggish.
 - **Danger level:** Extreme
 - **Intelligence:** Animal
@@ -162,6 +162,34 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Legends and folklore:** A blindfish swimming upstream means the mountain is about to move.
 - **Connected entries:** [[05 > Deepfolk]]
 - **Picture:** images/blindfish.jpg
+
+### Greyhorns `[PROPOSED]`
+- **Type:** Native hoofed herd mammal; wild mountain populations and domesticated Hollowborn stock. Not an Earth goat.
+- **Appearance and size:** Compact, sure-footed browsers with a deep chest, narrow muzzle, dense weatherproof coat, and backward-sweeping horns in adults. Exact body dimensions, horn variation, and coat colours remain unmeasured.
+- **Habitat:** Open rocky uplands, broken hills, and mountain margins; domesticated herds are kept by the Hollowborn in the Warm Barrens and nearby settled country.
+- **Numbers and range:** Wild population size and full range are unrecorded. Hollowborn ownership of domesticated herds is established; herd counts are not.
+- **Diet and behavior:** Browsers and mixed feeders, taking tough leaves, shoots, scrub, and low-growing plants. They form herds and use steep ground to escape predators. The exact diet varies by region and has not been surveyed.
+- **Abilities / weaknesses:** Sure-footed on broken slopes. They remain vulnerable to large predators, disease, drought, and loss of forage. No special supernatural ability is established.
+- **Danger level:** Low under ordinary conditions; defensive adults may injure handlers.
+- **Intelligence:** Herd mammal; individual learning and temperament vary. No evidence of human-like intelligence.
+- **Uses (hunting, taming, materials):** Hollowborn keep them as livestock. Their meat, milk, hides, and horn uses require local confirmation before specific claims are treated as established. Wild Greyhorns are prey for Ashdrakes, Barrens Basilisks, and Cliff Wyverns where their ranges overlap.
+- **Legends and folklore:** Not yet recorded.
+- **Connected entries:** [[05 > Hollowborn]], [[09 > Ashdrakes]], [[09 > Barrens Basilisks]], [[09 > Cliff Wyverns]]
+- **Evidence note:** This entry resolves older generic “goat” and “mountain goat” references as a single native Marrow animal. The exact taxonomy, body measurements, breeding cycle, and regional varieties remain open for field documentation.
+
+### Cave Shrimp `[PROPOSED]`
+- **Type:** Small aquatic cave crustacean; wild.
+- **Appearance and size:** Shrimp-like invertebrate with a segmented body, jointed limbs, and a flexible outer shell. Exact size, pigmentation, eye structure, and appendage count have not been recorded; do not assume it shares the blindfish's eyelessness.
+- **Habitat:** Underground rivers beneath the Spine and in the Deep Roads, especially submerged crevices and sheltered margins.
+- **Numbers and range:** Present in the underground river food web, but abundance and distribution have not been surveyed. The name is established in the diets of Blindfish and Dark Drakes; its precise range is not.
+- **Diet and behavior:** Consumes small organic particles and material washed into the cave rivers; whether it also grazes microbial films or feeds on living matter is unrecorded. Likely shelters among stones and crevices, but this remains a working ecological model.
+- **Abilities / weaknesses:** Aquatic and dependent on suitable dissolved oxygen and water chemistry. No special ability or defense is established.
+- **Danger level:** None known.
+- **Intelligence:** No evidence of complex intelligence; detailed behavior unrecorded.
+- **Uses (hunting, taming, materials):** A prey species for Blindfish and Dark Drakes. Human harvesting or culinary use is not established.
+- **Legends and folklore:** Not yet recorded.
+- **Connected entries:** [[09 > Blindfish]], [[09 > Dark Drakes]], [[03 > The Deep Roads]]
+- **Evidence note:** The organism is named as prey in existing canon. Its crustacean classification and detailed ecology are provisional pending direct observation. Keep unknowns open rather than inventing a complete life cycle.
 
 ### Bloodbirch `[CANON]`
 - **Type:** Plant — a birch tree; wild, and planted around the woodcutters' villages for its sap
@@ -210,7 +238,7 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Appearance and size:** Their wings are their forelimbs; two strong hind legs end in hooked talons. Wings nine to ten metres across, but hollow-boned and light — about the weight of two men. Slate-grey and mottled with lichen, long-necked, with a crest of quills.
 - **Habitat:** The cliffs and high valleys of the Spine and the Rime Wall [[03 > The Spine]], [[03 > The Rime Wall]]
 - **Numbers and range:** About six hundred, in rookeries on sheer cliffs. They soar the length of the Spine on the mountain winds and move south for the winter.
-- **Diet and behavior:** Mountain goats, Pale elk calves, and carrion. They knock prey off ledges and eat it where it falls, and crack bones by dropping them on rock, as bearded vultures do. They pair for life.
+- **Diet and behavior:** Greyhorns from mountain herds, Pale elk calves, and carrion. They knock prey off ledges and eat it where it falls, and crack bones by dropping them on rock, as bearded vultures do. They pair for life.
 - **Abilities / weaknesses:** They ate no floatstone: they're small enough to fly the old way, soaring for hours on updrafts without a wingbeat. They can barely take off from flat ground, so they live where they can drop off a ledge. When threatened they spray a foul, burning stomach oil, as real fulmars do. Grounded and slow on level land.
 - **Danger level:** High near a rookery; low elsewhere
 - **Intelligence:** Clever animal
@@ -647,7 +675,7 @@ The Ashkin harvest ember moss and keep vent lizards as pets, but industrial dema
 
 ### The Warm Barrens: a dangerous heat gradient
 
-The Warm Barrens are not uniformly hot. The Hot Wells and ichor-rich ground create local zones where exposure can cause Seamrot, while cooler margins support Hollowborn camps and the movement of herds. Barrens basilisks hunt around the warm cracks, ambushing lizards, carrion, and goats. Vent lizards also occupy the warmest ground. Their shared habitat does not mean they share a food source or tolerate one another at close range.
+The Warm Barrens are not uniformly hot. The Hot Wells and ichor-rich ground create local zones where exposure can cause Seamrot, while cooler margins support Hollowborn camps and the movement of herds. Barrens basilisks hunt around the warm cracks, ambushing lizards, carrion, and Greyhorns. Vent lizards also occupy the warmest ground. Their shared habitat does not mean they share a food source or tolerate one another at close range.
 
 The Hollowborn's ability to feel the Seams is an adaptation to this landscape, not immunity to it. They can recognize dangerous crossings and read the ground in ways outsiders cannot, but prolonged exposure to ichor remains harmful. Grey Plover's maps and family knowledge are therefore valuable because they preserve safe routes through a landscape that changes in local ways. The Lantern College expedition cannot replace that knowledge with instruments alone.
 

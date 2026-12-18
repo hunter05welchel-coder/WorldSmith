@@ -3285,3 +3285,226 @@ For each species or individual, record supported information only:
 ### Atlas-wide safeguards
 
 Do not infer motives from isolated actions, intelligence from body size, language from calls, culture from local variation, leadership from moving first, cooperation from proximity, or parentage from social care. Do not project human emotional meanings without evidence or dismiss demonstrated nonhuman cognition because it differs from ours. Preserve named-character canon and the special rules for Ancients and Leviathans. Record actions first, interpretations second, and uncertainty explicitly.
+
+
+## Species Interactions and Coevolution Audit
+
+**Purpose:** Establish a consistent, evidence-led method for documenting relationships among Marrow's organisms. This audit governs how ecological interactions are recorded, how strong a claimed relationship may be, and when reciprocal evolutionary change may legitimately be called coevolution. It does not create new species relationships or alter existing species canon.
+
+### 1. Interaction categories
+
+Use the narrowest category supported by observations. The categories describe biological effects, not moral intent.
+
+- **Predation:** One organism captures, kills, and consumes another. Record capture and consumption separately when the evidence does not establish both.
+- **Herbivory:** An organism consumes living plant or other photosynthetic-organism tissue. Browsing, grazing, seed predation, sap feeding, and destructive root feeding may be recorded as distinct behaviours.
+- **Scavenging:** Consumption of an organism that was already dead when feeding began. Do not classify scavenging as predation without evidence that the consumer caused the death.
+- **Parasitism:** One organism obtains resources from a living host while imposing a cost on it. The cost may vary and need not be immediately fatal.
+- **Parasitoid interaction:** A specialised developmental relationship in which the developing organism uses a host and ordinarily kills it by or before completing development. Do not use this label for ordinary parasites without evidence of the defining life history.
+- **Pathogen interaction:** A microorganism or other infectious agent causes disease in a host. A disease name alone does not establish the organism responsible, its transmission route, or its full life cycle.
+- **Mutualism:** Both partners receive a measurable net benefit under the stated conditions. A benefit to one partner is not enough.
+- **Commensalism:** One partner benefits while the other's effect is demonstrably negligible under the conditions studied. Absence of observed harm is not proof of no cost.
+- **Competition:** Organisms reduce one another's access to a limiting resource, directly or indirectly. Shared diet or habitat alone does not prove competition; the resource must be limiting or the effect demonstrated.
+- **Amensalism:** One partner is harmed while the other's fitness is not detectably affected. Use cautiously because an unmeasured benefit or cost may change the classification.
+- **Facilitation:** One organism makes conditions or resources more favourable for another without requiring a close, persistent partnership.
+- **Ecosystem engineering:** An organism physically or chemically changes habitat structure or resource availability in ways that affect other organisms. Record the mechanism and affected habitat.
+- **Neutral association / incidental contact:** Use when organisms interact or occur together but no meaningful effect has been established. Do not force every association into a positive or negative category.
+
+An interaction may change category with life stage, season, population density, location, or resource availability. Record those conditions rather than treating a context-specific outcome as universal.
+
+### 2. Evidence for relationships
+
+A relationship is not established merely because two species share a biome, appear in the same catalogue, occupy adjacent map locations, or could plausibly encounter one another.
+
+For each proposed interaction, record:
+1. The organisms involved, using their canonical names.
+2. The observed action or measurable effect.
+3. Where and under what environmental conditions it occurred.
+4. The life stages and population context involved, when known.
+5. Whether the observation was direct, indirect, inferred from physical evidence, reported second-hand, or merely hypothesised.
+6. The number and duration of observations where available.
+7. Alternative explanations that remain plausible.
+8. Confidence and the specific evidence that supports it.
+
+Use these evidence states consistently:
+- **Confirmed:** Direct or independently corroborated evidence establishes the interaction and its stated mechanism.
+- **Strongly supported:** Multiple compatible observations support the relationship, although a detail remains unresolved.
+- **Derived:** The relationship follows from established facts, but has not itself been directly observed.
+- **Working hypothesis:** Biologically plausible and useful to investigate, but not established canon.
+- **Unrecorded:** No reliable record currently establishes the relationship.
+- **Unknown:** The relevant fact cannot presently be determined; do not fill the gap with a convenient assumption.
+
+A feeding trace may establish that something consumed a resource without identifying the consumer. A stomach sample may establish ingestion without proving active predation. Tracks, remains, scars, nest contents, and witness reports each have different limits. Preserve what each piece of evidence can actually demonstrate.
+
+### 3. Food-web relationships and trophic roles
+
+Record diet as a set of evidence-backed resources, not as a single rigid label. Distinguish regular foods, seasonal foods, opportunistic foods, rare recorded foods, and unverified possibilities.
+
+For every documented feeding relationship:
+- Identify whether the resource was living, recently killed, already dead, or non-living organic material.
+- Separate capture, killing, handling, ingestion, and digestion when these are not all established.
+- Record whether the food is essential, preferred, common, occasional, or exceptional only when evidence supports that frequency.
+- Record life-stage differences. Juveniles and adults may use different foods and habitats.
+- Distinguish direct feeding from indirect nutrient transfer through prey, hosts, detritus, or environmental pathways.
+- Do not infer that a predator can safely consume every organism it can kill.
+- Do not infer that a species is a major population-control agent from isolated kills.
+
+Trophic position can vary by season and resource. Omnivory, scavenging, cannibalism, detritivory, and opportunistic feeding should be represented where documented rather than forcing organisms into one permanent trophic level.
+
+Pollination, seed dispersal, fertilisation, and other reproductive services require evidence that the interaction transfers pollen, viable seeds, gametes, or another necessary reproductive unit and produces the claimed result. Visiting a flower is not proof of pollination. Carrying a seed is not proof of successful dispersal. Preserve unresolved plant-animal relationships as unresolved.
+
+### 4. Symbiosis and persistent partnerships
+
+Use **symbiosis** for a close, sustained association between different species. It is not a synonym for mutualism: a symbiotic relationship may be mutualistic, commensal, or parasitic.
+
+For every proposed symbiosis, document:
+- Whether physical contact or residence within another organism occurs.
+- How long the association persists and whether it recurs across the partners' lives.
+- Whether the association is obligatory or facultative for each partner.
+- The exchanged resources, services, or costs.
+- Whether partners recognise, select, maintain, or reject one another.
+- How the relationship is transmitted to offspring or new hosts, if known.
+- Whether either partner can survive and reproduce without the other.
+
+Use **obligate** only when survival or successful reproduction depends on the partner under the relevant natural conditions. Use **facultative** when the association improves outcomes but is not required. A relationship may be obligatory for one partner and facultative for the other.
+
+Do not infer a microbial symbiont, internal organism, specialised organ, or inherited partnership without evidence. Do not create a new organism merely to explain an unexplained biological effect.
+
+### 5. Parasites, pathogens, hosts, and vectors
+
+Keep these roles distinct:
+- **Host:** Organism in or on which another organism lives or develops.
+- **Definitive host:** Host in which a parasite reaches sexual maturity or completes the relevant sexual stage, where that life cycle is established.
+- **Intermediate host:** Host required for a developmental stage before the parasite reaches its definitive host.
+- **Reservoir:** Host population or environmental source that maintains an infectious agent and can contribute to continued transmission.
+- **Vector:** Organism that transmits an infectious agent between hosts. A vector may be biological or mechanical; specify which only when known.
+- **Carrier:** An infected or contaminated organism that can harbour or transmit an agent, without implying that it is a proven vector or reservoir.
+- **Pathogen:** The infectious agent that causes disease, not the disease name itself.
+
+Do not assign a vector from proximity to illness, or infer that a species is a reservoir because it appears healthy while exposed. A vector relationship requires evidence of acquisition and onward transmission. A biological vector may support development or replication of an agent; a mechanical vector need not.
+
+Document transmission routes separately: direct contact, inhalation, ingestion, contaminated water or soil, wounds, vertical transmission, or vector-borne transfer. These are possible categories, not assumptions about any Marrow disease.
+
+Existing disease canon remains fixed. Greywater Fever is associated with standing water; no animal vector is established. Husk-lung is associated with inhaled Wither-decayed dust. Seamrot follows prolonged Ichor exposure. Do not invent their causative organisms, incubation periods, vectors, reservoirs, treatments, or complete life cycles.
+
+### 6. Competition, resource partitioning, and coexistence
+
+Competition requires a shared limiting resource and a demonstrated or well-supported reduction in access, survival, growth, or reproduction. Similar diets do not automatically establish competition if resources are abundant, spatially separated, or used at different times.
+
+Record the resource and the mechanism:
+- Exploitative competition through depletion or prior use.
+- Interference competition through exclusion, aggression, territorial defence, or obstruction.
+- Apparent competition where a shared predator or pathogen creates an indirect negative effect.
+- Intraspecific competition among members of one species, distinct from interspecific competition.
+
+Resource partitioning may occur through differences in prey size, feeding height, depth, season, activity period, microhabitat, or digestive capability. Record partitioning only when those differences are observed or strongly supported. Coexistence does not prove that species have evolved to avoid one another.
+
+Territoriality and dominance may affect access to resources, but do not automatically establish ecological competition unless the resource effect is documented.
+
+### 7. Indirect interactions and ecosystem effects
+
+Species can affect one another without direct contact. Record the causal chain rather than compressing it into a direct relationship.
+
+Examples of mechanisms include:
+- A predator reducing herbivore pressure and indirectly changing plant recruitment.
+- A habitat engineer changing shelter, water flow, soil, or substrate availability.
+- A parasite changing host behaviour or vulnerability to another predator.
+- A species altering a resource used by a third species.
+- A disturbance changing the balance between competitors or consumers.
+
+A **trophic cascade** requires evidence that a change at one trophic level propagates through other levels by a causal pathway. A simultaneous population change is not enough. Record competing causes such as climate, disease, migration, harvest, habitat change, and sampling differences.
+
+Distinguish a direct effect, an indirect effect, and a correlation. If the mechanism is unknown, record the pattern and leave the causal interpretation open.
+
+### 8. Coevolution and evolutionary arms races
+
+**Coevolution** means reciprocal evolutionary change: heritable change in one interacting lineage alters selection on the other, which in turn produces heritable evolutionary change in the first. It is not simply evolution occurring in two species that share an environment.
+
+Evidence for coevolution should establish:
+1. A persistent or repeated interaction between the lineages.
+2. Heritable variation relevant to the interaction.
+3. A selection effect in one lineage attributable to the other.
+4. A reciprocal response or credible historical evidence of reciprocal change.
+5. A temporal or comparative pattern consistent with the proposed sequence.
+6. Consideration of alternative drivers, including climate, geography, drift, and other interacting species.
+
+If only one lineage is known to have changed in response to the other, record **one-sided adaptation to an interaction**, not confirmed coevolution.
+
+An **evolutionary arms race** is a particular coevolutionary pattern in which adaptations in one partner impose selection for counter-adaptations in the other, potentially producing repeated escalation. Do not assume that every predator-prey, host-parasite, or competitor relationship is an arms race. Evolution may instead favour avoidance, tolerance, restraint, resistance, altered timing, or stable compromise.
+
+Record trade-offs and limits. A defensive adaptation may reduce growth, fertility, mobility, or energy reserves. A counter-adaptation may be costly, incomplete, or effective only in certain conditions. Evolution does not guarantee a perfect countermeasure, unlimited escalation, or a predetermined winner.
+
+### 9. Population, geography, and time
+
+Interaction networks must be geographically and temporally bounded. A relationship recorded in one valley, depth zone, or season does not automatically apply across a species' full range.
+
+Record:
+- Locality, habitat, and environmental conditions.
+- Season and relevant world-calendar date where known.
+- Population density or abundance context.
+- Life stage and sex where relevant and reliably identified.
+- Whether the relationship is current, historical, seasonal, intermittent, newly observed, or no longer observed.
+- Whether the relationship changes across the species' range.
+- Whether the interaction is resilient to population decline or depends on a narrow abundance threshold.
+
+When an organism disappears from a locality, do not immediately declare local extinction or loss of an ecological relationship. Distinguish absence of observation, temporary absence, migration, local extirpation, and global extinction.
+
+### 10. Newly introduced and Ancient-created organisms
+
+A newly created or introduced organism begins interacting with the local ecosystem from the place and circumstances in which it is placed. Its presence does not establish that native organisms recognise it as prey, predator, competitor, host, or partner.
+
+Assess new interactions through ordinary biological evidence. Record immediate encounters separately from persistent relationships and population-level effects. A single escape, feeding event, or successful breeding event does not by itself establish an invasive population.
+
+Use **introduced** for an organism moved beyond its prior natural range by an external agent or deliberate placement. Use **established** when a self-sustaining population is demonstrated. Use **invasive** only when an introduced population spreads and causes documented ecological, economic, or other defined harm. These terms are not interchangeable.
+
+Ancient creation does not exempt an organism from ecological consequences or establish special compatibility with local life. Any unusual properties must be supported by its canon entry. Do not attribute an interaction to magic merely because its mechanism is not yet understood.
+
+### 11. Ichor-related relationships
+
+Keep ordinary ecological interactions separate from Ichor effects. An organism living near a Seam, relic, or Ichor-soaked site is not thereby an Ichor consumer, detector, carrier, or immune organism.
+
+Record separately:
+- Direct, measured or observed Ichor exposure.
+- Duration and route of exposure.
+- Biological response and whether it is reversible.
+- Evidence of accumulation, tolerance, dependence, or injury.
+- Whether an observed change is attributable to Ichor rather than heat, toxins, infection, starvation, or another environmental factor.
+
+Seamrot and Hollowborn changes remain governed by their existing canon. Do not invent a symbiosis with Ichor, a new Ichor metabolism, or a special ecological role without explicit evidence. Seams' leavings are not relics, regardless of informal terminology used by inhabitants.
+
+### 12. Named beings and exceptional relationships
+
+Named creatures remain individuals with their established personalities, histories, and relationships. A species-level tendency does not overwrite an individual's canon. Record a named individual's behaviour as an individual observation unless broader evidence supports a species-wide pattern.
+
+Ancients and Leviathans are exceptional beings with their own established canon. Do not reduce their bonds to ordinary predation, domestication, parasitism, or mutualism. In particular:
+- A Leviathan's bond is with its own Ancient; it does not imply obedience to other Ancients or mortals.
+- The established bond, telepathy, independent travel, dormancy, and recovery rules remain unchanged.
+- Gifts to mortals draw on the Leviathan's capacity and may be revoked; this is not a biological symbiosis unless separate evidence establishes one.
+- Ancient creation of organisms does not automatically establish an ecological relationship between creator and creation.
+- Death and the Quiet remain governed by existing cosmology. No ecological interaction implies the return of a mortal soul.
+
+### 13. Interaction-network record
+
+Each relationship should have a structured record, either in the relevant species entry or in a linked interaction register, with these fields:
+
+1. **Participants:** Canonical organism names and relevant life stages.
+2. **Interaction class:** The narrowest supported category.
+3. **Direction:** Which participant benefits, is harmed, or experiences no measurable effect; use a two-way description for reciprocal effects.
+4. **Mechanism:** Observed action or supported causal process.
+5. **Resource or outcome:** Food, shelter, transport, disease, reproduction, habitat modification, or other effect.
+6. **Geographic scope:** Known locality and habitat.
+7. **Temporal scope:** Season, date range, persistence, and status.
+8. **Frequency and strength:** Quantified where possible; otherwise clearly qualitative and evidence-based.
+9. **Life-stage scope:** Juvenile, adult, reproductive, dormant, or other relevant stage.
+10. **Evidence state:** Confirmed, strongly supported, derived, working hypothesis, unrecorded, or unknown.
+11. **Evidence source:** Field observation, physical trace, specimen, measurement, testimony, or other source.
+12. **Alternative explanations:** Plausible competing mechanisms.
+13. **Dependencies and limits:** Whether the relationship is obligatory, facultative, conditional, or unresolved.
+14. **Canon status:** Confirmed, proposed, unresolved, or retired, preserving prior decisions and provenance.
+
+A relationship may be removed from the active network only when evidence shows that the record was erroneous, the relationship no longer occurs, or its status has changed. Retain the historical record and explain the basis for the change. Never silently erase an established observation.
+
+### 14. Atlas-wide safeguards
+
+Do not infer an interaction from shared habitat, similar anatomy, plausible encounter, or narrative convenience. Do not infer predation from remains alone, pollination from flower visits, vector status from proximity to disease, mutualism from apparent benefit to one partner, or coevolution from parallel adaptation. Do not label an introduced organism invasive without evidence of spread and harm. Do not turn a working hypothesis into confirmed canon through repetition.
+
+Record the observation first, the mechanism second, and the interpretation last. Keep uncertainty visible. Preserve all existing species facts and named relationships; this audit adds a method for documenting interactions, not permission to rewrite them.

@@ -641,6 +641,20 @@ No inhabitant needs to understand an entire food web to make a useful decision. 
 
 These observations are reliable within the experience that produced them. They can also fail when conditions move beyond that experience. A familiar channel can become contaminated; a known vent can change; an old route can cross a shifted Seam. Local ecological knowledge is not primitive guesswork, but neither is it omniscient. The living world should preserve both its practical value and its limits.
 
+### Glassback `[CANON]`
+- **Type:** Cave-dwelling arthropod; wild. Domestication and riding status are not established.
+- **Appearance and size:** Eyeless, with a translucent, layered external shell and sensory antennae. Exact dimensions, limb count, coloration, and other anatomical details are not yet established.
+- **Habitat:** Deep cave networks and underground water systems. Exact range and preferred conditions are not yet established.
+- **Numbers and range:** Unknown; no population estimate or confirmed distribution is established.
+- **Diet and behavior:** Feeds on fungi, smaller cave organisms, and organic matter. Uses sensitive antennae to detect vibrations through stone and soil. Avoids larger predators.
+- **Abilities / weaknesses:** No supernatural abilities are established. The species sheds its outer shell as it grows. Details of molting, respiration, reproduction, and other physiological systems remain undocumented.
+- **Danger level:** Not established.
+- **Intelligence:** Not established.
+- **Uses (hunting, taming, materials):** Not established.
+- **Legends and folklore:** Not established.
+- **Connected entries:** To be determined after cross-reference research.
+- **Catalog image:** Pending. The owner rejected the newly generated Glassback image. Do not use it. The owner-approved reference image defines catalog presentation only; it is not a Glassback depiction.
+
 ## Diseases and Plagues
 
 **Clinical atlas:** Detailed transmission, progression, treatment, and public-health references are in [[24 > Disease and Pathology Atlas]].

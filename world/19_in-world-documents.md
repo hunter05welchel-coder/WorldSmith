@@ -326,7 +326,7 @@
   
   Vessels with foul or stagnant bilges may be held until the harbor master is satisfied.
 - **What it gets wrong or hides:** The notice recognizes stagnant bilge water as a nuisance and orders its removal, but it does not identify contaminated standing water as the route of Greywater Fever. Its emphasis on fevered passengers and dead bodies reflects the prevailing mistaken explanation. The instruction may reduce exposure in some circumstances while leaving other reservoirs unrecognized.
-- **Connected entries:** [[09 > Greywater Fever]], [[14 > The Greywater Fever]], [[04 > Vellmouth]], [[25 > Drownland water as habitat and infrastructure]]
+- **Connected entries:** [[09 > Greywater Fever]], [[14 > The Greywater Fever]], [[04 > Vellmouth]], [[25 > Water systems]]
 
 ### Frosthold: Winter Store Count [CANON]
 - **Type:** Household and clan store inventory

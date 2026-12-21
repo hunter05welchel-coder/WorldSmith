@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { SKY_GLSL, WATER_GLSL } from './land.js';
+import { BODY, makeMind, makeDriver, makeParticles, makeBolts } from './life.js';
 
 /* lat/lon: where it is in the Stillness, in degrees (the known lands lie at 40° N, 0° E). wander: how far (degrees)
    and how often (days) it roams from there. mapX/mapY: a place given in map coordinates instead (0..1 is the known
@@ -58,19 +59,50 @@ export function placeOf(def, abs, still) {
 }
 
 const beastVS = `
-uniform float uTime, uMotion, uAmp, uFlex, uSpeed; uniform vec3 uAxis, uMid;
+attribute vec4 aRigA, aRigB, aRigC;
+uniform float uTime, uRig, uKind, uPhase, uSwim, uWaveK, uLimb, uLimbPhase, uHead, uHeadUp, uBreath, uShiver, uCoil, uLen;
+uniform vec4 uLegs;
+uniform float uMotion, uAmp, uFlex, uSpeed; uniform vec3 uAxis, uMid;     // the simple sway, for a body with no rig
 varying vec2 vUv; varying vec3 vN; varying vec3 vW;
 void main(){
   vec3 p = position;
-  float along = dot(p - uMid, uAxis);                 // -1..1 along the body
-  float t = clamp(along*uFlex, 0.0, 1.0);             // 0 at the middle, 1 at the end that bends
-  if (uMotion < 1.5) {                                 // swim: the tail beats slowly up and down
-    p.y += uAmp*t*t*sin(uTime*0.8*uSpeed - along*2.2);
-  } else if (uMotion < 2.5) {                          // coil: the whole body sways and ripples
-    p.x += uAmp*sin(uTime*0.6 + along*3.0)*(0.35 + 0.65*abs(along));
-  } else {                                             // wade: the long legs give a little in the swell
-    float low = clamp(0.5 - along*0.5, 0.0, 1.0);
-    p.x += uAmp*low*low*sin(uTime*0.3 + p.z*3.0);
+  if (uRig > 0.5) {
+    float t = aRigA.x, L = aRigA.y, lat = aRigA.z*2.0 - 1.0, s = aRigA.w;
+    vec3 S = aRigB.xyz, U = aRigC.xyz;
+    float tail = 1.0 - t;
+    if (uKind < 2.5) {
+      // a wave runs down the real spine, growing toward the tail: whales beat up and down, fish and serpents sweep sideways
+      float env = uKind < 1.5 ? (0.10 + 0.90*tail*tail) : (0.40 + 0.60*tail);
+      float w = sin(uPhase - t*uWaveK*6.2832);
+      p += (uKind < 0.5 ? U : S)*(uSwim*env*w*uLen);
+      p += U*(uCoil*sin(uPhase*0.5 - t*4.0)*uLen*0.25);
+      // fins, flippers, tentacles and calves move on their own beat, most at their tips
+      p += U*(uLimb*L*sin(uLimbPhase + t*2.5 + lat*0.8)*uLen*0.10);
+    } else if (uKind < 3.5) {
+      // standing: each leg lifts and swings forward in turn
+      float id = floor(aRigB.w*127.0 + 0.5);
+      float lift = id < 0.5 ? 0.0 : id < 1.5 ? uLegs.x : id < 2.5 ? uLegs.y : id < 3.5 ? uLegs.z : uLegs.w;
+      p.y += lift*s*s*uLen*0.10;
+      p.z += lift*s*uLen*0.06;
+      p.x += sin(uTime*0.25 + id*1.7)*s*uLen*0.01;
+    } else {
+      // a turtle: the front flippers stroke against the back pair; the shell hardly moves
+      float front = step(0.5, t);
+      p += U*(uLimb*L*sin(uLimbPhase + front*3.1416)*uLen*0.12);
+      p += S*(uLimb*L*cos(uLimbPhase + front*3.1416)*lat*uLen*0.04);
+      p += U*(uSwim*sin(uPhase)*uLen*0.01);
+    }
+    float hw = smoothstep(0.75, 1.0, t);
+    if (uKind > 2.5 && uKind < 3.5) p += vec3(uHead, uHeadUp, 0.0)*smoothstep(0.8, 1.0, t)*uLen*0.06;
+    else p += (S*uHead + U*uHeadUp)*hw*hw*uLen*0.22;
+    p += normal*(uBreath*(1.0 - L)*uLen*0.012);
+    p += normal*(uShiver*sin(uTime*37.0 + t*80.0)*uLen*0.003);
+  } else {
+    float along = dot(p - uMid, uAxis);
+    float t = clamp(along*uFlex, 0.0, 1.0);
+    if (uMotion < 1.5) p.y += uAmp*t*t*sin(uTime*0.8*uSpeed - along*2.2);
+    else if (uMotion < 2.5) p.x += uAmp*sin(uTime*0.6 + along*3.0)*(0.35 + 0.65*abs(along));
+    else { float low = clamp(0.5 - along*0.5, 0.0, 1.0); p.x += uAmp*low*low*sin(uTime*0.3 + p.z*3.0); }
   }
   vUv = uv;
   vN = normalize(mat3(modelMatrix)*normal);
@@ -78,7 +110,7 @@ void main(){
   gl_Position = projectionMatrix*viewMatrix*w;
 }`;
 const beastFS = `
-uniform sampler2D uMap; uniform float uFlash, uSea, uGlow;
+uniform sampler2D uMap; uniform float uFlash, uSea, uGlow, uGlowPulse;
 varying vec2 vUv; varying vec3 vN; varying vec3 vW;
 ${SKY_GLSL}
 void main(){
@@ -91,12 +123,30 @@ void main(){
   float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0);     // a painted rim of sky light round the silhouette
   c += uFogCol*rim*0.32*(0.35 + 0.65*max(uSunDir.y, 0.0));
   c += alb*uFlash*1.6 + vec3(0.55, 0.42, 1.0)*uFlash*rim*1.2;   // lightning, from inside and around
-  float hot = smoothstep(0.55, 0.9, alb.r - alb.b*0.6)*uGlow;   // Brand's slag glows by its own heat, day or night
+  float hot = clamp(smoothstep(0.55, 0.9, alb.r - alb.b*0.6)*uGlow*(1.0 + 0.7*uGlowPulse), 0.0, 1.0);   // Brand's slag glows by its own heat, more when it stirs
   c = mix(c, alb*1.25 + vec3(0.25, 0.08, 0.0), hot);
   gl_FragColor = vec4(shoulder(haze(c, vW)), 1.0);
 }`;
 
-const cache = {};
+const cache = {}, rigs = {};
+function rigScript(file) {
+  if (!rigs[file]) rigs[file] = new Promise(res => {
+    if (window.MARROW_RIGS && window.MARROW_RIGS[file]) return res(window.MARROW_RIGS[file]);
+    const s = document.createElement('script'); s.src = 'map/beasts/' + file + '.rig.js';
+    s.onload = () => res((window.MARROW_RIGS || {})[file] || null); s.onerror = () => res(null); document.head.appendChild(s);
+  });
+  return rigs[file];
+}
+function bytes(b64) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+// the rig as three vertex attributes: along the spine, limb, side, leg param | the spine's side direction, leg | its up direction
+function addRig(geo, rig) {
+  if (!rig || geo.attributes.aRigA || geo.attributes.position.count !== rig.n) return !!geo.attributes.aRigA;
+  const a = bytes(rig.a), b = bytes(rig.b), c = bytes(rig.c);
+  geo.setAttribute('aRigA', new THREE.BufferAttribute(a, 4, true));
+  geo.setAttribute('aRigB', new THREE.BufferAttribute(new Int8Array(b.buffer), 4, true));
+  geo.setAttribute('aRigC', new THREE.BufferAttribute(new Int8Array(c.buffer), 4, true));
+  return true;
+}
 function script(file) {
   return new Promise((res, rej) => {
     if (window.MARROW_BEASTS && window.MARROW_BEASTS[file]) return res();
@@ -106,12 +156,13 @@ function script(file) {
 }
 // a leviathan's body, at true size (1 world unit = 1 km), its middle at the group's origin and facing north (−z)
 export function loadBeast(def, U) {
-  if (!cache[def.file]) cache[def.file] = script(def.file).then(() => new Promise((res, rej) => {
+  if (!cache[def.file]) cache[def.file] = Promise.all([script(def.file).then(() => new Promise((res, rej) => {
     const bin = atob(window.MARROW_BEASTS[def.file]), buf = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
     new GLTFLoader().parse(buf.buffer, '', res, rej);
-  }));
-  return cache[def.file].then(gltf => {
+  })), rigScript(def.file)]);
+  return cache[def.file].then(([gltf, rig]) => {
+    const B = BODY[def.name] || {};
     const src = gltf.scene.clone(true), mats = [];
     src.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(src), size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
@@ -122,19 +173,26 @@ export function loadBeast(def, U) {
       if (tex) { tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 4; tex.needsUpdate = true; }
       o.geometry.computeBoundingBox();
       const gb = o.geometry.boundingBox, gs = gb.getSize(new THREE.Vector3()), half = Math.abs(gs.dot(axis)) / 2 || 1;
+      const rigged = addRig(o.geometry, rig);
       const m = new THREE.ShaderMaterial({ vertexShader: beastVS, fragmentShader: beastFS, side: THREE.DoubleSide,
         uniforms: Object.assign({ uMap: { value: tex }, uMotion: { value: def.motion === 'swim' ? 1 : def.motion === 'coil' ? 2 : 3 },
           uAmp: { value: (def.amp || (def.motion === 'swim' ? 0.10 : def.motion === 'coil' ? 0.05 : 0.015)) * half }, uFlex: { value: def.flex || 1 },
           uAxis: { value: axis.clone().divideScalar(half) }, uMid: { value: gb.getCenter(new THREE.Vector3()) },
-          uFlash: { value: 0 }, uGlow: { value: def.glow || 0 }, uSpeed: { value: def.speed || 1 }, uSea: { value: def.y < def.size / 2 ? 1 : 0 } }, U) });
+          uFlash: { value: 0 }, uGlow: { value: def.glow || 0 }, uGlowPulse: { value: 0 }, uSpeed: { value: def.speed || 1 }, uSea: { value: def.y < def.size / 2 ? 1 : 0 },
+          uRig: { value: rigged ? 1 : 0 }, uKind: { value: B.kind || 0 }, uWaveK: { value: B.waveK || 0.5 }, uLen: { value: Math.max(gs.x, gs.y, gs.z) / 2 },
+          uPhase: { value: 0 }, uSwim: { value: 0 }, uLimb: { value: 0 }, uLimbPhase: { value: 0 }, uHead: { value: 0 }, uHeadUp: { value: 0 },
+          uBreath: { value: 0 }, uShiver: { value: 0 }, uCoil: { value: 0 }, uLegs: { value: new THREE.Vector4() } }, U) });
       o.material = m; mats.push(m); o.frustumCulled = false;
     });
     src.position.sub(centre);
     const holder = new THREE.Group(); holder.add(src); holder.scale.setScalar(k);
     // the head points the way it's going: turn the model so its front faces north, then the group turns to its heading
     if (def.axis[2]) holder.rotation.y = def.front > 0 ? Math.PI : 0;
-    const group = new THREE.Group(); group.add(holder);
-    group.userData = { def, mats };
+    // group: where it is and which way it's headed · pose: what it's doing (rolling, diving, turning) · holder: the model
+    const pose = new THREE.Group(); pose.add(holder);
+    const group = new THREE.Group(); group.add(pose);
+    const hbox = new THREE.Box3().setFromObject(holder);    // its extent, for where spray and steam come from
+    group.userData = { def, mats, pose, box: hbox };
     return group;
   });
 }
@@ -241,7 +299,19 @@ export function makeSea(U, noise, skyMesh) {
     const m = new THREE.SpriteMaterial({ map: texs[i % 3], transparent: true, depthWrite: false, opacity: 0.7, fog: false });
     const sp = new THREE.Sprite(m); sp.userData = {}; puffs.add(sp);
   }
-  let beast = null, def = null, flash = 0, next = 2, kind = null;
+  let beast = null, def = null, flash = 0, next = 2, kind = null, mind = null, drv = null, petalT = 0;
+  const parts = makeParticles(scene, U), bolts = makeBolts(scene);
+  const tmpV = new THREE.Vector3();
+  // where on the body something happens, in the sea's coordinates
+  function spot(where) {
+    const b = beast.userData.box, pose = beast.userData.pose, L = b.max.z - b.min.z, W = b.max.x - b.min.x;
+    const r = Math.random;
+    const at = where === 'head' ? [0, b.max.y * 0.5, b.min.z * 0.85] : where === 'blowhole' ? [0, b.max.y * 0.9, b.min.z * 0.5]
+      : where === 'tail' ? [0, 0, b.max.z * 0.9] : where === 'back' ? [(r() - 0.5) * W * 0.4, b.max.y * 0.8, b.min.z + L * (0.2 + 0.6 * r())]
+      : where === 'side' ? [(r() < 0.5 ? -1 : 1) * W * 0.45, 0, b.min.z + L * (0.3 + 0.4 * r())] : [0, 0, 0];
+    beast.updateMatrixWorld(true);
+    return pose.localToWorld(tmpV.set(...at)).clone();
+  }
   function setPuffs() {
     let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
     const L = def.size;
@@ -273,8 +343,9 @@ export function makeSea(U, noise, skyMesh) {
       su.uWakeK.value = def.wakeK == null ? 1 : def.wakeK; su.uCalm.value = def.calm == null ? 1 : def.calm;
       kind = def.puffs || null; puffs.visible = !!kind;
       if (kind) setPuffs();
+      mind = makeMind(def); drv = makeDriver(group, def);
     },
-    update(dt, t, camera) {
+    update(dt, t, camera, pxHigh) {
       sky.position.copy(camera.position);
       if (!def) return;
       if (def.storm) {
@@ -311,9 +382,31 @@ export function makeSea(U, noise, skyMesh) {
           c.material.color.setRGB(0.92 * lit + low * 0.35 * (0.3 + U.uNight.value), 0.92 * lit + low * 0.12 * (0.3 + U.uNight.value), 0.94 * lit);
         }
       });
+      // its mind chooses, its body follows
+      if (mind) {
+        drv.begin(); mind.update(dt, { night: U.uNight.value > 0.5, storm: !!def.storm }, drv.P); drv.end(dt, t);
+        const sc = def.size / 2;
+        while (mind.events.length) {
+          const ev = mind.events.shift(), p = spot(ev.where);
+          if (ev.type === 'bolt') {
+            const down = Math.random() < 0.6, d = def.size * (0.3 + Math.random() * 0.5), a = Math.random() * 6.283;
+            bolts.strike(p, down ? new THREE.Vector3(p.x + Math.cos(a) * d, 0, p.z + Math.sin(a) * d) : new THREE.Vector3(p.x + Math.cos(a) * d * 0.5, p.y + 3 + Math.random() * 3, p.z + Math.sin(a) * d * 0.5));
+            flash = Math.max(flash, 1.1); next = 1 + Math.random() * 2;
+          } else {
+            if (ev.type === 'splash') p.y = 0;
+            parts.emit(ev.type, p, sc);
+          }
+        }
+        // Haven sheds blossom all the time, a little at a time
+        if (def.sign === 'petals') { petalT += dt; if (petalT > 1.5) { petalT = 0; parts.emit('petals', spot('back'), sc * 0.5); } }
+        const fw = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), beast.rotation.y + beast.userData.pose.rotation.y);
+        su.uWake.value.set(0, 0, fw.x, fw.z);
+      }
+      parts.update(dt, pxHigh || 800); bolts.update(dt);
       beast.userData.mats.forEach(m => { m.uniforms.uFlash.value = flash * 0.5; m.uniforms.uGlow.value = def.glow || 0; });
     },
-    dispose() { sea.geometry.dispose(); sea.material.dispose(); texs.forEach(t => t.dispose()); puffs.children.forEach(c => c.material.dispose()); },
+    get mind() { return mind; },
+    dispose() { sea.geometry.dispose(); sea.material.dispose(); texs.forEach(t => t.dispose()); puffs.children.forEach(c => c.material.dispose()); parts.dispose(); bolts.dispose(); },
   };
   return st;
 }

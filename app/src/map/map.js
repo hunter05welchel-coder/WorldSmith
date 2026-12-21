@@ -8,6 +8,7 @@ import { rebaseOrbitCamera, panScaleForDistance, keyboardPanSpeed } from './came
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM, MAP_KM, MAP_FRAME_KM } from './globe.js';
 import { BEASTS, placeOf, loadBeast, face, makeSea } from './beasts.js';
+import { makeMind, makeDriver } from './life.js';
 import { readLand, MASKS } from './data.js';
 import { makeLand, seasonColours, S, UNIT, REALM_COLOURS, REALM_NAMES } from './land.js';
 import { skyAt, seasonAt, dateText, dateOf, stillnessAbs, SEASON_PREVIEW, DAY_HOURS } from './calendar.js';
@@ -996,7 +997,7 @@ function build(root, T, L, opts) {
       const sd = seaCam.position.distanceTo(seaCtl.target);
       seaCam.near = Math.max(0.004, Math.min(sd * 0.03, seaCam.position.y * 0.6)); seaCam.far = 90000; seaCam.updateProjectionMatrix();
       U.uFogDensity.value = seaB.def.storm ? 0.014 : 0.35 / (sd + 400);
-      seaW.update(dt, U.uTime.value, seaCam);
+      seaW.update(dt, U.uTime.value, seaCam, renderer.domElement.height);
       if (seaB.def.storm) U.uAmbSky.value.copy(seaBase).multiplyScalar(1 + seaW.flash * 1.4);
       if (seaB.def.drift && opts.worldTime && clock.mode === 'live') timeEl.textContent = dateText(abs + 0.025 * Math.sin(U.uTime.value * 0.37) + 0.008 * Math.sin(U.uTime.value * 1.9)) + ' · the clocks drift here';
       renderer.render(seaW.scene, seaCam);
@@ -1108,6 +1109,7 @@ function build(root, T, L, opts) {
     routes.children.forEach(r => { r.material.uniforms.uWidth.value = r.userData.w * renderer.getPixelRatio() * (0.8 + 0.4 * sstep(600, 60, dist)); });
     land.uniforms.uBorders.value += ((layers.borders ? 1 : 0) - land.uniforms.uBorders.value) * Math.min(1, dt * 5);
     land.update(camera);
+    if (span) { span.drv.begin(); span.mind.update(dt, { night: U.uNight.value > 0.5 }, span.drv.P); span.drv.end(dt, U.uTime.value); }   // Span wades on, as it chooses
     renderer.render(scene, camera);
 
     // markers follow their spots on the ground; names come in as you get closer, and the more important name wins a collision
@@ -1179,11 +1181,13 @@ function build(root, T, L, opts) {
   }
   // Span, wading the edge of the Western Deep — on the far western horizon from the known lands, at its true size
   const spanDef = BEASTS.find(d => d.mapX != null);
+  let span = null;
   const spanTimer = spanDef ? setTimeout(() => {
     if (!alive || gone) return;
     loadBeast(spanDef, U).then(g => {
       if (!alive || gone) return;
       face(g, spanDef.heading); const p = toWorld(spanDef.mapX, spanDef.mapY, 0); g.position.set(p.x, spanDef.y, p.z); scene.add(g);
+      span = { g, mind: makeMind(spanDef), drv: makeDriver(g, spanDef) };
     }).catch(() => {});
   }, 900) : 0;
 
@@ -1192,13 +1196,14 @@ function build(root, T, L, opts) {
     globe(alt, lat, lon) { if (mode !== 'globe') toGlobe(); G.anim = null; if (alt) G.alt = alt; if (lat != null) G.lat = lat; if (lon != null) G.lon = lon; },
     mode() { return mode; },
     view() { if (mode === 'globe') return { globe: { lat: G.lat, lon: G.lon, alt: G.alt } }; const t = controls.target; return { x: t.x / S + 0.5, y: t.z / S + 0.5, dist: camera.position.distanceTo(t), az: controls.getAzimuthalAngle(), polar: controls.getPolarAngle() }; },
-    renderOnce(t) { last = performance.now() - 16; step(performance.now()); },
+    renderOnce(t) { const d = typeof t === 'number' ? Math.min(0.1, t) * 1000 : 16; last = performance.now() - d; step(performance.now()); if (typeof t === 'number') { perf.t = 0; perf.n = 0; } },   // t: seconds to advance (tests and filming)
     setPreview(hour, season) { clock.mode = hour ? 'preview' : 'live'; if (hour) clock.hour = hour; if (season) clock.season = season; applyTime(); if (mode === 'globe') bakeGlobe(); },
     look(x, y, dist, polar, az) { controls.target.copy(toWorld(x, y, land.heightAt(x, y))); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar == null ? 0.7 : polar, az || 0)); controls.update(); },
     debug(v) { land.uniforms.uDebug.value = v; },
     sea(name) { const b = levs.find(x => x.def.name === name && x.def.sea); if (b) toSea(b); return !!b; },
     seaView(dist, polar, az) { seaFly = null; seaCam.position.copy(seaCtl.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, az)); seaCtl.update(); },
     seaReady() { return !!(seaW && seaW.beast); },
+    seaAct(name) { if (seaW && seaW.mind) seaW.mind.act(name); return seaW && seaW.mind ? seaW.mind.now() : null; },
     _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders && !selected ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     setSpatialState(nextState) { syncSpatialState(nextState); },

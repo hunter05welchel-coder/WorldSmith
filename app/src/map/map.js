@@ -4,6 +4,8 @@
    calendar, sun and moons come from canon in calendar.js.
    Map coordinates are 0..1 west→east (x) and north→south (y); entries store them ×100 as "Map pin: x, y". */
 import * as THREE from 'three';
+import { makeTraffic } from './traffic.js';
+import { makeTrafficRender } from './traffic-render.js';
 import { rebaseOrbitCamera, panScaleForDistance, keyboardPanSpeed } from './camera-motion.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM, MAP_KM, MAP_FRAME_KM } from './globe.js';
@@ -38,7 +40,7 @@ const CSS = `
 .wm-card{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;background:rgba(24,20,18,.96);border:1px solid #3a302a;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;max-width:560px;margin:0 auto}
 .wm-card img{width:64px;height:84px;object-fit:cover;border-radius:8px;flex:none;background:#000}
 .wm-card .t{font:400 18px Georgia,serif;color:#efe7da}.wm-card .s{font:12.5px system-ui;color:#9b8f82;margin-top:2px}.wm-card .scale{font:11px/1.35 system-ui;color:#c8b89f;margin-top:5px}.wm-card .structures{font:10.5px/1.3 system-ui;color:#9f9688;margin-top:4px}
-.wm-card .b{flex:1;min-width:0}.wm-card .wm-row{display:flex;gap:8px;margin-top:8px}
+.wm-card .lines{font:11.5px/1.4 system-ui;color:#c8b89f;margin-top:5px}.wm-card .lines b{color:#9b8f82;font-weight:600}.wm-card .b{flex:1;min-width:0}.wm-card .wm-row{display:flex;gap:8px;margin-top:8px}
 .wm-card button{background:#a3342b;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:600 13px system-ui}
 .wm-card button.g{background:#2a221e;color:#efe7da;border:1px solid #3a302a}
 .wm-banner{position:absolute;left:10px;right:62px;top:66px;z-index:4;background:rgba(29,24,16,.95);border:1px solid #5a4a2c;color:#efe7da;border-radius:12px;padding:9px 12px;font:14px system-ui}
@@ -281,7 +283,7 @@ function build(root, T, L, opts) {
   const weather = makeWeather({ realm: L.realm, rn: L.rn, sink: T.sink, pins: opts.pins || [] });
   const sky2 = makeSkyWeather(scene, U, { lowPower, groundAt });
   const sinkInfo = { x: T.sink[0], y: T.sink[1], r: T.sink[2], floor: groundAt(T.sink[0], T.sink[1]) / UNIT };
-  let wst = null, wstAbs = -1;
+  let wst = null, wstAbs = -1, wstT = 0, lapseTick = 0;
   const wxBase = { fog: new THREE.Color(), amb: new THREE.Color(), sun: new THREE.Color(), top: new THREE.Color(), haze: new THREE.Color() };
   let wxNow = null;
   const wxSound = makeWeatherSound();
@@ -309,6 +311,7 @@ function build(root, T, L, opts) {
   const STYLE = { road: { col: [0.93, 0.80, 0.55], edge: [0.25, 0.17, 0.10], w: 2.2, dash: 0 },
     sea: { col: [0.90, 0.95, 1.0], edge: [0.10, 0.22, 0.30], w: 1.6, dash: 1 }, river: { col: [0.86, 0.95, 1.0], edge: [0.08, 0.2, 0.28], w: 1.3, dash: 1 },
     water: { col: [0.20, 0.42, 0.48], edge: [0.12, 0.26, 0.30], w: 1.3, dash: 0, ww: 0.09, ww2: 0.32 } };   // the Vell: about 300 yards wide at Greyhallow (canon), wider to the sea
+  const drawnPaths = {}, riverPaths = {};
   function buildRoutes() {
     routes.children.slice().forEach(c => { routes.remove(c); c.geometry.dispose(); c.material.dispose(); });
     const rivers = (T.rivers || []).map(([name, pts]) => ({ name, type: 'water', pts, water: true }));
@@ -328,6 +331,7 @@ function build(root, T, L, opts) {
         }
       }
       const [xe, ye] = r.pts[r.pts.length - 1]; pts.push(at(xe, ye));
+      (r.water ? riverPaths : drawnPaths)[r.name] = pts;
       const N = pts.length, pos = new Float32Array(N * 6), nxt = new Float32Array(N * 6), side = new Float32Array(N * 2), dist = new Float32Array(N * 2), idx = [];
       let d = 0;
       for (let i = 0; i < N; i++) {
@@ -346,6 +350,12 @@ function build(root, T, L, opts) {
     });
   }
   buildRoutes();
+
+  // --- travellers: the boats, caravans, armies and herds of the world files, where they are at this moment
+  const traffic = makeTraffic({ routes: opts.routes || [], pins: opts.pins || [], realm: L.realm, rn: L.rn, heightAt: groundAt });
+  const trafR = makeTrafficRender({ scene, U, groundAt, toWorld, landU: land.uniforms, lowPower });
+  trafR.setPaths(drawnPaths, riverPaths, opts.routes || []);
+  let trafList = [], trafAbs = -1, placedNow = [], following = null, followTick = 0;
 
   // --- markers and labels
   const overlay = document.createElement('div'); overlay.style.cssText = 'position:absolute;inset:0;pointer-events:none'; root.appendChild(overlay);
@@ -540,7 +550,7 @@ function build(root, T, L, opts) {
   if (opts.placing) { const banner = document.createElement('div'); banner.className = 'wm-banner'; banner.textContent = 'Tap the map where ' + opts.placing + ' is.'; root.appendChild(banner); }
   let menu = null;
   const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
-  const layers = { clouds: true, labels: true, routes: true, borders: false, goods: false, sound: true };
+  const layers = { clouds: true, labels: true, routes: true, borders: false, goods: false, sound: true, traffic: true };
 
   // time: the world's own moment (the Stillness until time starts), or a preview of another hour and season
   const clock = { mode: 'live', hour: 'day', season: 'summer' };
@@ -560,10 +570,13 @@ function build(root, T, L, opts) {
   }
   function currentAbs() {
     if (clock.fixed != null) return clock.fixed;   // a set moment (tests and filming)
+    if (clock.lapse) return clock.lapse.abs;       // a time-lapse preview, running on from where it began
     if (clock.mode === 'live') return worldAbs();
     const doy = SEASON_PREVIEW[clock.season];
     const off = mode === 'sea' && seaB ? seaB.lon / DEG / 360 : 0;   // at sea, the hour you pick is the local hour there
-    return 1312 * 388 + doy + hourFor(doy, clock.hour) - off;
+    // a preview looks ahead to the next such season, never back into what history has already recorded
+    const now = worldAbs(), y = Math.floor(now / 388), year = doy + 1 >= now - y * 388 ? y : y + 1;
+    return year * 388 + doy + hourFor(doy, clock.hour) - off;
   }
 
   ui.addEventListener('click', ev => {
@@ -582,13 +595,17 @@ function build(root, T, L, opts) {
       const chips = (list, key) => `<div class="chips">${list.map(([k, t]) => `<button data-${key}="${k}" class="${clock.mode === 'preview' && clock[key] === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
       menu.innerHTML = `<div class="h">The world</div><button data-live class="${clock.mode === 'live' ? 'on' : ''}">● ${opts.worldTime ? 'Now' : 'The Stillness'}</button>
         <div class="note">${dateText(worldAbs())}${opts.worldTime ? '' : '. Time hasn\'t started yet, so the world holds still here.'}</div>
-        <div class="h">Preview</div><div class="note">Only a look — the world itself doesn't change.</div>${chips(HOURS, 'hour')}${chips(SEASONS, 'season')}`;
+        <div class="h">Preview</div><div class="note">Only a look — the world itself doesn't change.</div>${chips(HOURS, 'hour')}${chips(SEASONS, 'season')}
+        <div class="h">Time-lapse</div><div class="note">Watch the roads, rivers and seas move on from the moment shown. Also only a look.</div>
+        <div class="chips">${[[0, 'Off'], [1, 'An hour a second'], [26, 'A day a second']].map(([r, t]) => `<button data-lapse="${r}" class="${(clock.lapse ? clock.lapse.rate : 0) === r ? 'on' : ''}">${t}</button>`).join('')}</div>`;
       menu.addEventListener('click', e2 => {
         const t = e2.target.closest('button'); if (!t) return; e2.stopPropagation();
+        if (t.dataset.lapse !== undefined) { const r = +t.dataset.lapse; clock.lapse = r ? { abs: currentAbs(), rate: r } : null; }
+        else clock.lapse = null;
         if (t.dataset.live !== undefined) clock.mode = 'live';
         if (t.dataset.hour) { clock.mode = 'preview'; clock.hour = t.dataset.hour; }
         if (t.dataset.season) { clock.mode = 'preview'; clock.season = t.dataset.season; }
-        b.classList.toggle('on', clock.mode === 'preview');
+        b.classList.toggle('on', clock.mode === 'preview' || !!clock.lapse);
         applyTime(); if (mode === 'globe') bakeGlobe(); closeMenu();
       });
       root.appendChild(menu);
@@ -597,7 +614,7 @@ function build(root, T, L, opts) {
       if (menu) return closeMenu();
       menu = document.createElement('div'); menu.className = 'wm-menu';
       const row = (k, t) => `<button data-l="${k}">${layers[k] ? '☑' : '☐'} ${t}</button>`;
-      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('borders', 'Political regions (approx.)') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and weather') + row('sound', 'Weather sounds') + `<div class="note" style="font-size:10.5px;opacity:.65;padding:6px 10px 2px;max-width:230px;line-height:1.3">${SOUND_CREDITS}</div>`;
+      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('traffic', 'Travellers, herds and patrols') + row('borders', 'Political regions (approx.)') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and weather') + row('sound', 'Weather sounds') + `<div class="note" style="font-size:10.5px;opacity:.65;padding:6px 10px 2px;max-width:230px;line-height:1.3">${SOUND_CREDITS}</div>`;
       menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; if (l.dataset.l === 'sound') wxSound.setEnabled(layers.sound); legend.style.display = layers.borders && !selected ? '' : 'none'; closeMenu(); });
       root.appendChild(menu);
     }
@@ -615,14 +632,16 @@ function build(root, T, L, opts) {
   let turnTo = null;
 
   let selected = null;
+  const linesHTML = list => list.map(([k, v]) => `<div><b>${k}</b> · ${String(v).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c])}</div>`).join('');
   function select(m) {
     if (selected && selected.el.classList) selected.el.classList.remove('sel');
     selected = m; closeMenu();
+    if (!m || !m.traveller) following = null;
     if (!m) { card.style.display = 'none'; legend.style.display = layers.borders ? '' : 'none'; return; }
     legend.style.display = 'none';
     if (m.el.classList) m.el.classList.add('sel');
     const ref = m.pin.ref;
-    card.innerHTML = `<img alt="" style="display:none"><div class="b"><div class="t"></div><div class="s"></div><div class="scale" style="display:none"></div><div class="structures" style="display:none"></div><div class="wm-row">${ref && opts.onOpen ? '<button data-o>Open</button>' : ''}<button class="g" data-c>Close</button></div></div>`;
+    card.innerHTML = `<img alt="" style="display:none"><div class="b"><div class="t"></div><div class="s"></div><div class="scale" style="display:none"></div><div class="structures" style="display:none"></div><div class="lines" style="display:none"></div><div class="wm-row">${m.traveller ? '<button data-f>Follow</button>' : ''}${ref && opts.onOpen ? '<button data-o>Open</button>' : ''}<button class="g" data-c>Close</button></div></div>`;
     card.querySelector('.t').textContent = m.pin.name;
     card.querySelector('.s').textContent = m.pin.sub || '';
     const scale = card.querySelector('.scale');
@@ -631,8 +650,15 @@ function build(root, T, L, opts) {
     const structures = card.querySelector('.structures');
     structures.textContent = m.pin.structureSummary ? 'Canon structures · ' + m.pin.structureSummary : '';
     structures.style.display = m.pin.structureSummary ? '' : 'none';
+    const lines = card.querySelector('.lines');
+    if (m.pin.lines && m.pin.lines.length) { lines.innerHTML = linesHTML(m.pin.lines); lines.style.display = ''; }
     card.style.display = 'flex';
     const o = card.querySelector('[data-o]'); if (o) o.onclick = () => opts.onOpen(ref);
+    const fo = card.querySelector('[data-f]'); if (fo) fo.onclick = () => {
+      following = m.traveller.id; fo.textContent = 'Following';
+      const [wx, wz] = trafR.worldOf(m.traveller), w = new THREE.Vector3(wx, groundAt(wx / S + 0.5, wz / S + 0.5), wz);
+      if (camera.position.distanceTo(controls.target) > 6) flyTo(w, 3); else fly = null;
+    };
     card.querySelector('[data-c]').onclick = () => select(null);
     if (ref && opts.portrait) Promise.resolve(opts.portrait(ref)).then(u => { if (u && selected === m) { const im = card.querySelector('img'); im.src = u; im.style.display = 'block'; } });
   }
@@ -643,14 +669,34 @@ function build(root, T, L, opts) {
   renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now(), n: (down && down.n ? down.n : 0) + 1 }; closeMenu(); fly = null; turnTo = null; seaFly = null; });
   renderer.domElement.addEventListener('pointerup', e => {
     if (!down) return; if (mode === 'sea') { down = null; return; } const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; const d = down; down = null;
+    if (moved > 8) following = null;
     if (moved > 8 || dt > 600 || d.n > 1) return;
     const r = renderer.domElement.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
+    if (layers.traffic && placedNow.length && !opts.placing) {
+      const tp = pickTraveller(e.clientX - r.left, e.clientY - r.top, r.width, r.height);
+      if (tp) { selectTraveller(tp); return; }
+    }
     const hit = land.hit(ray.ray);
     if (opts.placing && hit && opts.onPlace) { opts.onPlace(+(hit.x / S + 0.5).toFixed(4), +(hit.z / S + 0.5).toFixed(4)); return; }
     select(null);
   });
+  const PV = new THREE.Vector3();
+  function pickTraveller(sx, sy, w, h) {   // the traveller nearest a tap, within a finger's width
+    let best = null, bd = 28;
+    for (const p of placedNow) {
+      PV.set(p.x, p.y, p.z).project(camera); if (PV.z < -1 || PV.z > 1) continue;
+      const d = Math.hypot((PV.x + 1) / 2 * w - sx, (1 - PV.y) / 2 * h - sy); if (d < bd) { bd = d; best = p.t; }
+    }
+    return best;
+  }
+  function travellerRef(t) {
+    if (t.ref && opts.sectionRef) { const r = opts.sectionRef(t.ref.section, t.ref.name); if (r) return r; }
+    const rt = t.route && (opts.routes || []).find(q => q.name === t.route);
+    return rt && rt.ref ? rt.ref : null;
+  }
+  function selectTraveller(t) { select({ el: {}, traveller: t, pin: { name: t.title, sub: '', lines: traffic.describe(t), ref: travellerRef(t) } }); }
   const keys = {};
   const kd = e => { if (/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) return; keys[e.key.toLowerCase()] = true; if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(e.key.toLowerCase())) e.preventDefault(); };
   const ku = e => { keys[e.key.toLowerCase()] = false; };
@@ -898,11 +944,12 @@ function build(root, T, L, opts) {
     lu.uSnowLine.value = se.snowLine; lu.uLowSnow.value = se.lowSnow; lu.uPaleSnow.value = se.paleSnow; lu.uFlood.value = se.flood; lu.uPackIce.value = se.packIce; lu.uAsh.value = se.ash;
     lu.uLava.value = 0.55 + 0.75 * night; lu.uLights.value = sstep(0.35, 0.8, night);
     // the weather for this hour and season (recomputed when the time moves on more than a few minutes)
-    if (!wst || Math.abs(abs - wstAbs) > 0.004) { wst = weather.state(abs); wstAbs = abs; sky2.set(wst); }
+    if (!wst || Math.abs(abs - wstAbs) > 0.004 && (!clock.lapse || performance.now() - wstT > 240)) { wst = weather.state(abs); wstAbs = abs; wstT = performance.now(); sky2.set(wst); }
     lu.uFloodSpill.value = se.flood * (wst.flood ? 1.0 : 0.4);
     wxBase.fog.copy(U.uFogCol.value); wxBase.amb.copy(U.uAmbSky.value); wxBase.sun.copy(U.uSunCol.value); wxBase.top.copy(skyU.uTop.value); wxBase.haze.copy(U.uHazeCol.value);
     const parts = [];
-    if (clock.mode === 'preview') parts.push('Preview', SEASONS.find(s => s[0] === clock.season)[1], HOURS.find(h => h[0] === clock.hour)[1]);
+    if (clock.lapse) parts.push(dateText(abs) + ' · time-lapse');
+    else if (clock.mode === 'preview') parts.push('Preview', SEASONS.find(s => s[0] === clock.season)[1], HOURS.find(h => h[0] === clock.hour)[1]);
     else parts.push(dateText(abs) + (opts.worldTime ? '' : ' · the Stillness'));
     if (night > 0.5 && wv > 0.5) parts.push(wLit > 0.9 ? 'the Widow is full' : wLit < 0.1 ? 'the Widow is dark' : 'the Widow is up');
     if (night > 0.5 && ev > 0.5 && eLit > 0.15) parts.push('the Ember too');
@@ -964,6 +1011,7 @@ function build(root, T, L, opts) {
       else if (avg < 1 / 52 && pr < perf.max) { renderer.setPixelRatio(Math.min(perf.max, pr + 0.25)); resize(); }
       perf.t = 0; perf.n = 0;
     }
+    if (clock.lapse) { clock.lapse.abs += Math.min(dt, 0.1) * clock.lapse.rate / 26; lapseTick += dt; if (lapseTick > 0.05) { lapseTick = 0; applyTime(); } }
     timeTick += dt; if (timeTick > 1) { timeTick = 0; if (clock.mode === 'live' && opts.worldTime) { applyTime(); if (mode === 'globe' && ++bakeTick >= 20) { bakeTick = 0; bakeGlobe(); } } }
 
     if (mode === 'sea') {
@@ -1075,6 +1123,16 @@ function build(root, T, L, opts) {
       groundY: gc - 0.15, whiteout: wst ? wst.events.whiteout * sstep(0.34, 0.22, controls.target.z / S + 0.5) : 0,
       onThunder: (x, z) => wxSound.thunder(Math.hypot(x - camera.position.x, z - camera.position.z, Math.max(0, camera.position.y) / EX)) });
     wxSound.update(dt, wxNow, layers.clouds && mode === 'map');
+    if (layers.traffic && Math.abs(abs - trafAbs) > 1e-7) { trafList = traffic.at(abs); trafAbs = abs; }
+    placedNow = trafR.update(layers.traffic ? trafList : [], camera, controls.target, { on: layers.traffic, time: U.uTime.value, abs, pxHigh: renderer.domElement.height });
+    if (following && !down && !fly) {   // ride along with the traveller you're following, and keep its card current
+      const t = trafList.find(q => q.id === following);
+      if (t) {
+        const [wx, wz] = trafR.worldOf(t), d = new THREE.Vector3(wx, groundAt(wx / S + 0.5, wz / S + 0.5), wz).sub(controls.target);   // stay right on it: in a time-lapse a ship covers kilometres a frame
+        controls.target.add(d); camera.position.add(d);
+        followTick += dt; if (followTick > 0.5 && selected && selected.traveller) { followTick = 0; const lines = card.querySelector('.lines'); if (lines) lines.innerHTML = linesHTML(traffic.describe(t)); }
+      } else following = null;   // the journey is over
+    }
     if (wxNow) {
       // under a grey sky the light goes flat and grey; in fog the world closes in; lightning lights everything for a moment
       const og = wxNow.overcast * 0.85, lum = c => c.r * 0.3 + c.g * 0.55 + c.b * 0.15;
@@ -1174,7 +1232,7 @@ function build(root, T, L, opts) {
         land.setData(H);
         if (mode === 'globe') bakeGlobe();
         marks.forEach(m => { m.w = pinPos(m.pin); });
-        buildRoutes();
+        buildRoutes(); trafR.setPaths(drawnPaths, riverPaths, opts.routes || []);
       }).catch(() => { hdRequested = false; hdRetryAt = Date.now() + 5000; });
     }
   }
@@ -1204,7 +1262,7 @@ function build(root, T, L, opts) {
     seaView(dist, polar, az) { seaFly = null; seaCam.position.copy(seaCtl.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, az)); seaCtl.update(); },
     seaReady() { return !!(seaW && seaW.beast); },
     seaAct(name) { if (seaW && seaW.mind) seaW.mind.act(name); return seaW && seaW.mind ? seaW.mind.now() : null; },
-    _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs, wxSound, sky2, weather, wst: () => wst, wxNow: () => wxNow }; },
+    _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs, wxSound, sky2, weather, wst: () => wst, wxNow: () => wxNow, traffic, trafR, travellers: () => trafList, placed: () => placedNow, selectTraveller, following: () => following }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders && !selected ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     setSpatialState(nextState) { syncSpatialState(nextState); },
     stats() { return { routes: routes.children.length, spatialFeatures: spatialObjects.size, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
@@ -1212,7 +1270,7 @@ function build(root, T, L, opts) {
     resume() { manuallyPaused = false; startRender(); },
     unmount() {
       alive = false; gone = true; stopRender();
-      try { sky2.dispose(); wxSound.dispose(); } catch (e) { }
+      try { sky2.dispose(); wxSound.dispose(); trafR.dispose(); } catch (e) { }
       if (spanTimer) clearTimeout(spanTimer);
       if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
       if (visibilityObserver) visibilityObserver.disconnect();

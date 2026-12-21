@@ -945,8 +945,9 @@ function mapRoutes() {   // routes are projected from the same frozen source sna
     if (!path || path === '—') return;
     const pts = path.split('·').map(p => p.split(',').map(Number)).filter(p => p.length === 2 && p.every(Number.isFinite)).map(([x, y]) => [x / 100, y / 100]);
     if (pts.length > 1) {
-      const typeField = e.fields.find(x => x.label === 'Type');
-      out.push({ name: e.name, type: (typeField ? typeField.value : '').toLowerCase(), pts, entityId: e.id });
+      const typeField = e.fields.find(x => x.label === 'Type'), dangers = e.fields.find(x => x.label === 'Dangers');
+      out.push({ name: e.name, type: (typeField ? typeField.value : '').toLowerCase(), pts, entityId: e.id, ref: { path: e.sourcePath, name: e.name, entityId: e.id },
+        dangers: dangers ? dangers.value.replace(/\[\[.*?\]\]/g, '').trim() : '' });
     }
   });
   return out;
@@ -971,6 +972,7 @@ function vMap(placePath, placeName, focusName) {
         } catch (error) { S.lifecycleError = String(error && error.message || error); }
       },
       onOpen: ref => { const d = doc(ref.path); if (d) go(entryHref(d, { name: ref.name })); },
+      sectionRef: (num, name) => { const d = S.docs.find(x => x.path.split('/').pop().startsWith(num + '_') && !x.path.includes('reference/')); return d ? { path: d.path, name } : null; },
       portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
       beastRef: name => { const d = S.docs.find(x => x.num === '08'); return d && World.entries(d).some(e => e.name === name) ? { path: d.path, name } : null; },
       onPlace: (x, y) => {

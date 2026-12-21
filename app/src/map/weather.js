@@ -184,4 +184,4 @@ export function makeWeather({ realm, rn, sink, pins }) {
   }
   return { state, at, climateOf: (x, y) => { const i = Math.min(WX_N - 1, Math.floor(x * WX_N)), j = Math.min(WX_N - 1, Math.floor(y * WX_N)), o = (j * WX_N + i) * R; let best = 0; for (let k = 1; k < R; k++) if (W[o + k] > W[o + best]) best = k; return CLIMATE[best].name; } };
 }
-export { CLIMATE };
+export { CLIMATE, eventsNear };

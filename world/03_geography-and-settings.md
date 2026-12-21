@@ -285,7 +285,7 @@ _Entry template:_
 - **Where:** The Rimewater and the Rime Wall
 - **Spatial form:** A seasonal sea-ice extent polygon plus separate snow-closure states for Rimegate and the North Road.
 - **What happens:** The Rimewater freezes out from the shore until the pack ice runs past sight, and drifts close the Ice Gate at Rimegate [[04 > Rimegate]].
-- **How often:** Every year. In a hard year the gate shuts in Ashfall and opens in Bloom.
+- **How often:** Every year. About one winter in five is a hard one: the gate shuts in Ashfall and opens in Bloom, and Pale raiders come over the Rime Wall [[14 > Active Wars and Conflicts]].
 - **Effects:** No road between Varrow and the Pale Holds for about half the year [[03 > The North Road]]. Whaling stops until the ice breaks up in Bloom; rimewhales feed along its edge in summer [[09 > Rimewhales]].
 
 ### The Drownland Storm Season `[CANON]`

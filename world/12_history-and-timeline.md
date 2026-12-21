@@ -172,16 +172,22 @@ _One line per event, oldest first._
 | The beginning | The Ancients create the world | [[12 > The Creation]] |
 | Year 0 | Varric crowned; Varrow founded | [[12 > The Founding of Varrow]] |
 | 412 AV | The Swallowing of Old Varrow; the Bare Crown lost with it | [[12 > The Swallowing of Old Varrow]] |
+| About 489 AV | The First Oath: nine whaling clans found the Ninefold Compact, beyond the known lands (unknown to them) | [[12 > The First Oath]] |
 | 600 AV | Lantern College founded | [[12 > The Founding of the Lantern College]] |
 | 871 AV | Brann climbs out of the cave under Karrow Deep with the Heartstone Key in his heart | [[11 > The Heartstone Key]] |
 | 902–915 AV | The Tide Wars | [[12 > The Tide Wars]] |
+| About 912 AV | A white scale falls into a child's hands at Peerfall, beyond the known lands; the Scaleseekers begin | [[07 > The Scaleseekers]] |
 | 1009 AV | The Saltmere Flood; the Black Tongue brought up from the Gullet | [[12 > The Saltmere Flood]] |
+| About 1040–1059 AV | The Crossing War on the Wake Steppe, beyond the known lands | [[12 > The Crossing War]] |
+| About 1082 AV | Lode turns beneath the Wake Steppe; the Lode Scar opens, beyond the known lands | [[12 > The Opening of the Lode Scar]] |
 | 1102 AV | The last smith to lift the Starheart dies | [[11 > The Starheart]] |
 | 1104–1131 AV | The War of Ash | [[12 > The War of Ash]] |
+| 1105 AV | The Great Melt drowns Icemouth, beyond the known lands | [[12 > The Great Melt]] |
 | 1135 AV | The Cold Law and the Wardens founded | [[12 > The Cold Law]] |
 | 1150 AV | The Fifth Seat steals the Black Tongue | [[11 > The Black Tongue]] |
 | 1188 AV | Rimegate built after a Pale raid reaches Greyroot | [[04 > Rimegate]] |
 | 1201 AV | Lantern College splits into Ledger and Ember | [[12 > The Ledger–Ember Split]] |
+| About 1222 AV | Grandmother's Mother dies; the Ribcage is founded, beyond the known lands | [[12 > The Death of Grandmother's Mother]] |
 | 1251 AV | The Yokebloom's last bloom (next due 1351 AV) | [[11 > The Yokebloom]] |
 | 1270 AV | First recorded Greywater Fever outbreak before the 1311 return | [[09 > Greywater Fever]] |
 | 1271 AV | Aldric Varrow III crowned | [[08 > Aldric Varrow III]] |
@@ -189,6 +195,8 @@ _One line per event, oldest first._
 | 1288 AV | Vail's Tooth last seen, in Saltmere | [[11 > Vail's Tooth]] |
 | 1289 AV | A Ledger scholar measures the world by noon shadows; the College refuses to print the number | [[02 > The Size of Marrow]] |
 | 1290 AV | The first Thace Engine | [[12 > The First Engine]] |
+| 1297 AV | The Black Winter on the Wake Steppe, beyond the known lands | [[12 > The Black Winter]] |
+| 1301 AV | Torvek Halune's crew lost on the Screaming Ice, beyond the known lands | [[08 > Torvek Halune]] |
 | 1304 AV | First hum-stones found in the Sink | [[10 > Hum-stones]] |
 | 1310 AV | Sable Wren chosen by Luxna (kept secret; rumors spread in 1312) | [[08 > Sable Wren]] |
 | 1311 AV | New Seam opens in the Sink and the Unfallen are found; Greywater Fever returns | [[14 > The Lastlight Relic Rush]] |
@@ -323,3 +331,72 @@ When adding a historical event, record the following where evidence exists:
 
 An unknown field is not a defect to conceal. It is a boundary on what the current record can responsibly claim.
 
+
+## The Walking Country: History
+_Beyond the known lands; unknown to them. The Ninefold count years from their First Oath (489 AV is their year 1); the Wakefolk count by circuits of their titans. Dates are given here in AV for comparison._
+
+### The Long Following `[CANON]`
+- **Start and end:** Time out of mind — now
+- **Defining events:** Steppe hunters learn to live by following titans; the Circuit Songs; the first Seamwalkers on the Kneeling Fields.
+- **State of the world:** Clans on the steppe, skin-boat peoples on the coast.
+- **How it ended:** It hasn't. For the Wakefolk it is all of history.
+
+### The Oath Years `[CANON]`
+- **Start and end:** 489 AV — now (the Ninefold's years 1–824)
+- **Defining events:** The First Oath; the wars with Hookfast; the Great Melt of 1105 AV.
+- **State of the world:** Nine cities holding the coast by oath; iron spreading up the Long Melt.
+- **How it ended:** It hasn't.
+
+### The First Oath `[CANON]`
+- **Date:** About 489 AV
+- **Location:** Whalesrest [[04 > Whalesrest]]
+- **Who was involved:** Nine whaling clans; the Answerers
+- **What happened:** After a generation of boat-burning over the whale grounds, nine clans met in the fjord where Whalesrest now stands and swore to share the coast. Under the hall where they swore, they carved a second bargain with the Answerers: a child each winter, and Shiver keeps north.
+- **Cause:** Starvation and burned fleets.
+- **Consequences:** The Ninefold Compact; eight centuries of peace on the coast; eight centuries of children walked onto the ice.
+- **How it's remembered:** Read aloud every Long Night. The second bargain is not.
+
+### The Crossing War `[CANON]`
+- **Date:** About 1040–1059 AV
+- **Location:** The Wake Steppe
+- **Who was involved:** The Clan of the Long Shadow and the Clan of the Red Ford
+- **What happened:** Their titans' circuits came to cross over the same meadows, and neither clan could leave its titan. They fought for nineteen years, until the Red Ford's titan died and the clan with it.
+- **Cause:** The Following Law makes a clan's circuit everything.
+- **Consequences:** The Great Gathering's rule that crossing circuits must be shared by turns.
+- **How it's remembered:** A Circuit Song no clan sings at gatherings.
+
+### The Opening of the Lode Scar `[CANON]`
+- **Date:** About 1082 AV
+- **Location:** The Wake Steppe [[03 > The Lode Scar]]
+- **Who was involved:** No one knew. Lode, Strata's leviathan, turned in the rock below [[08 > Lode]].
+- **What happened:** Three days of earthquakes; the steppe split along 600 km; two clans and their titans fell in.
+- **Cause:** Lode.
+- **Consequences:** A barrier across the circuits; the Wakefolk belief that the ground can open under the wicked.
+- **How it's remembered:** As the night the ground ate the Clan of the Deep Grass.
+
+### The Great Melt `[CANON]`
+- **Date:** Summer 1105 AV
+- **Location:** The Long Melt and Icemouth [[04 > Icemouth]]
+- **Who was involved:** Everyone on the river
+- **What happened:** The White Crown's edge melted fast after a warm spring; the Long Melt rose eleven metres and drowned Icemouth for the second time.
+- **Cause:** Weather.
+- **Consequences:** Icemouth rebuilt on piles; the Breaking Tower built to watch the ice.
+- **How it's remembered:** Water-marks on Icemouth's walls.
+
+### The Death of Grandmother's Mother `[CANON]`
+- **Date:** About 1222 AV
+- **Location:** The Wake Steppe, where the Ribcage now stands [[04 > The Ribcage]]
+- **Who was involved:** The hillback the Wakefolk called Grandmother's Mother; the Clan of the Grandmother
+- **What happened:** The old hillback died of Seamrot. Half her clan stayed to harvest her and became the Clan of the Ribcage; half followed her daughter, Old Grandmother, born at the Kneeling Fields a hundred years before.
+- **Cause:** Seamrot, after about seven centuries.
+- **Consequences:** The Ribcage; the richest glass trade the coast has ever seen; Glasslung.
+- **How it's remembered:** As a warning by the Clan of the Grandmother, and as luck by the Ribcage.
+
+### The Black Winter `[CANON]`
+- **Date:** 1297 AV
+- **Location:** The Wake Steppe
+- **Who was involved:** Every clan
+- **What happened:** The Crown Winds blew for seventy days without stopping. A third of the goats on the steppe froze standing.
+- **Cause:** Weather.
+- **Consequences:** Hunger for three years; many young Wakefolk went to the coast for work.
+- **How it's remembered:** By anyone over twenty.

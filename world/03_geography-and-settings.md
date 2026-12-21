@@ -511,6 +511,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 
 ### The Walking Country `[CANON]`
 - **Location on the map:** The whole far north, from about 50° north to the pole and round much of the world (longitude −131° to 134°); its southern coasts reach about 27° north in places. North of the Rimewater, though no one from the Pale has ever crossed the ice to it.
+- **Globe position:** About 62° north, 20° east
 - **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
 - **Size:** About 2.8 billion km² (nineteen times Earth's land), most of it under ice.
 - **Terrain:** A polar ice cap, the **White Crown**, covers three quarters of it. South of the ice lie endless tundra and cold steppe, then dark taiga along the southern shores, broken by ice-sheet highlands, inland seas and fjord coasts.
@@ -529,6 +530,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 
 ### Longsun `[CANON]`
 - **Location on the map:** West of the known lands across the Stormsea, from about 16° south to 63° north, longitude −135° to −74°.
+- **Globe position:** About 26° north, 99° west
 - **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
 - **Size:** About 2.6 billion km² (eighteen times Earth's land).
 - **Terrain:** A heart of desert and dry steppe so vast that whole peoples live and die without seeing its edge — cold deserts in the north, sand and salt in the south — ringed by green coasts, great inland seas, and the longest rivers on Marrow, which rise in wet mountain ranges and cross thousands of kilometres of desert to the sea.
@@ -547,6 +549,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 
 ### The Stormward `[CANON]`
 - **Location on the map:** South-west of Longsun, from about 8° south to 36° north, longitude −153° to −115°, joined to Longsun by a broad neck of land.
+- **Globe position:** About 12° north, 132° west
 - **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
 - **Size:** About 1.2 billion km² (eight times Earth's land).
 - **Terrain:** Rainforest along the equator, savanna and dry scrub to the north, and a hot desert where the dry belt crosses it. Its west coast faces the Great Wide.
@@ -565,6 +568,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 
 ### Greenmantle `[CANON]`
 - **Location on the map:** East of the known lands beyond the Endless Water, from about 23° south to 61° north, longitude 31° to 132°.
+- **Globe position:** About 35° north, 71° east
 - **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
 - **Size:** About 2.6 billion km² (eighteen times Earth's land).
 - **Terrain:** A forest belt near 40° north like the known lands' own, but thousands of kilometres deep; taiga to the north; grassland and steppe in the dry belts; a desert heart; tropical forest and savanna in the far south where it reaches past the equator.
@@ -583,6 +587,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 
 ### Sleepwold `[CANON]`
 - **Location on the map:** South of the known lands across the Mist Sea and the Endless Water, from about 15° south to 62° south, longitude −92° to 28°.
+- **Globe position:** About 40° south, 15° west
 - **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
 - **Size:** About 2.4 billion km² (sixteen times Earth's land).
 - **Terrain:** Cold temperate and subpolar: taiga, tundra, cold steppe and desert, with high mountain ranges and many inland seas. Its northern coast is milder, facing the Mist Sea.
@@ -601,6 +606,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 
 ### Noondark `[CANON]`
 - **Location on the map:** The far side of the world, south of the equator, from about 3° south to 66° south, longitude about −169° to −117°.
+- **Globe position:** About 34° south, 139° west
 - **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
 - **Size:** About 1.6 billion km² (eleven times Earth's land).
 - **Terrain:** Great mountain ranges, high steppe and cold desert, with savanna and forest on its northern coasts and tundra in the far south.
@@ -619,6 +625,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 
 ### Blightmarch `[CANON]`
 - **Location on the map:** The far north of the far side, from about 30° north to 81° north, round longitude 180°.
+- **Globe position:** About 60° north, 179° east
 - **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
 - **Size:** About 2.5 billion km² (seventeen times Earth's land), much of it ice and tundra.
 - **Terrain:** Tundra and ice in the north, cold desert and steppe in the middle, grassland and fen along its southern coasts, where Fester's grey water washes in.
@@ -637,6 +644,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 
 ### The Long White `[CANON]`
 - **Location on the map:** The south pole, from about 63° south.
+- **Globe position:** About 79° south, 26° east
 - **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
 - **Size:** About 1.7 billion km², all under ice up to three kilometres thick.
 - **Terrain:** An ice sheet over a buried highland. Nunataks — mountain peaks — break through near its coasts.
@@ -658,6 +666,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Brandwake Isles `[CANON]`
 - **Type:** Volcanic island chain
 - **Spatial form:** A long curving chain of islands, about 23° to 43° south, longitude 52° to 93°
+- **Globe position:** About 33° south, 73° east
 - **Where:** The Steaming Sea, south-east of Sleepwold and south of Greenmantle
 - **Details:** About 128 million km² of islands — almost as much land as all of Earth's — every one raised by Brand, Kiln's leviathan, where it rested [[08 > Brand]]. The newest still steam where the sea boils over Brand's back; the oldest are green and peopled. Volcanic cones and black lava fields stand over forests and terraced slopes.
 - **Significance:** The youngest land on Marrow, still growing. Its peoples know exactly where new land comes from.
@@ -665,6 +674,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Thousand Isles `[CANON]`
 - **Type:** Volcanic island chain and reefs
 - **Spatial form:** A broad scatter of islands across the equator, about 14° south to 14° north, longitude 116° to 135°
+- **Globe position:** About 0° north, 125° east
 - **Where:** East of Greenmantle, between the Reef Sea and the Great Wide
 - **Details:** Thousands of islands, from rock stacks to islands the size of countries, with smoking cones and rainforest. The reefs among them move: Clutch, Brood's leviathan, crusts the shallows with its young, and reefs build and die in a lifetime [[08 > Clutch]].
 - **Significance:** The strangest sea life on Marrow begins here.
@@ -672,6 +682,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Teeth `[CANON]`
 - **Type:** Volcanic island chain
 - **Spatial form:** A chain of jagged islands, about 40° to 52° north, longitude 113° to 142°
+- **Globe position:** About 46° north, 129° east
 - **Where:** North-east of Greenmantle, along the edge of the Grey Sea
 - **Details:** Black volcanic peaks rising sheer from cold water, snow on their summits, hot springs at their feet.
 - **Significance:** The stepping stones between Greenmantle and Blightmarch.
@@ -679,6 +690,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Stormkeys `[CANON]`
 - **Type:** Volcanic island chain
 - **Spatial form:** A chain of islands, about 19° south to 3° north, longitude −71° to −60°
+- **Globe position:** About 7° south, 66° west
 - **Where:** The southern Stormsea, between Longsun and Sleepwold
 - **Details:** Steep green islands under Fork's storms. Every one has its storm shelters cut into the rock.
 - **Significance:** The only land in the Stormsea.
@@ -686,6 +698,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Southern Embers `[CANON]`
 - **Type:** Volcanic island chain
 - **Spatial form:** A chain of islands, about 48° to 58° south, longitude −169° to −117°
+- **Globe position:** About 53° south, 139° west
 - **Where:** South of Noondark, in the Ring Ocean
 - **Details:** Cold volcanic islands, glacier-capped and smoking, with fumaroles that keep pockets of green alive in the snow.
 - **Significance:** The southernmost peopled land on Marrow.
@@ -693,6 +706,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Cinder Chain `[CANON]`
 - **Type:** Volcanic island chain
 - **Spatial form:** A chain of islands, about 10° south to 1° south, longitude 68° to 101°
+- **Globe position:** About 5° south, 84° east
 - **Where:** Off Greenmantle's southern coast, in the Blossom Sea
 - **Details:** Tropical volcanic islands, rainforest up to the cones.
 - **Significance:** Spice and sulphur.
@@ -702,6 +716,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Endless Water `[CANON]`
 - **Type:** Ocean (Reach-stretched)
 - **Spatial form:** The whole sea round the known lands, about 25° south to 55° north, longitude about −74° to 45°
+- **Globe position:** About 22° north, 5° west
 - **Where:** Between Longsun, Greenmantle, Sleepwold and the Walking Country
 - **Details:** The other side of the known lands' Western Deep, Rimewater and Hollow Sea. Ships from any of the continents that sail into it sail forever: the horizon never changes and no shore ever comes nearer, exactly as the known lands' sailors find on their side [[03 > The Western Deep]]. No one knows anything lies at its heart. Span, Reach's leviathan, walks its edges [[08 > Span]].
 - **Significance:** The reason no one out here has ever found the known lands, and the known lands have never found them.
@@ -709,6 +724,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Stormsea `[CANON]`
 - **Type:** Ocean
 - **Spatial form:** About 5° to 30° north, longitude −75° to −40°
+- **Globe position:** About 17° north, 58° west
 - **Where:** Off Longsun's east coast, at the western edge of the Endless Water
 - **Details:** The stormiest sea on Marrow. Fork, Arc's leviathan, rides the great storms that turn over it [[08 > Fork]].
 - **Significance:** Longsun's storm coast faces it.
@@ -716,6 +732,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Mist Sea `[CANON]`
 - **Type:** Ocean
 - **Spatial form:** About 10° south to 8° north, longitude −35° to −10°
+- **Globe position:** About 1° south, 24° west
 - **Where:** North of Sleepwold, at the southern edge of the Endless Water
 - **Details:** A calm equatorial sea where Drowse, Lull's leviathan, floats asleep. Dream-mist lies on the water for hundreds of kilometres [[08 > Drowse]].
 - **Significance:** Ships that cross it carry no one who sleeps.
@@ -723,6 +740,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Blossom Sea `[CANON]`
 - **Type:** Ocean
 - **Spatial form:** About 30° south to 5° north, longitude 15° to 65°
+- **Globe position:** About 14° south, 38° east
 - **Where:** Between Sleepwold, Greenmantle and the Brandwake Isles
 - **Details:** Warm southern sea where Haven, Merci's leviathan, drifts; its petals lie on the water in slicks a thousand kilometres long, and wounded sea creatures heal in its shadow [[08 > Haven]].
 - **Significance:** Greenmantle's southern coast and the Cinder Chain trade across it.
@@ -730,6 +748,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Steaming Sea `[CANON]`
 - **Type:** Ocean
 - **Spatial form:** About 45° to 25° south, longitude 55° to 95°
+- **Globe position:** About 36° south, 70° east
 - **Where:** Round the Brandwake Isles
 - **Details:** Where Brand rests the sea boils, and new islands rise [[08 > Brand]].
 - **Significance:** The Brandwake Isles.
@@ -737,6 +756,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Reef Sea `[CANON]`
 - **Type:** Ocean
 - **Spatial form:** About 5° south to 15° north, longitude 100° to 120°
+- **Globe position:** About 5° north, 108° east
 - **Where:** Between Greenmantle and the Thousand Isles
 - **Details:** Shallow, turquoise, crowded with reefs that move as Clutch passes [[08 > Clutch]].
 - **Significance:** The richest fishing on Marrow, and the strangest.
@@ -744,6 +764,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Grey Sea `[CANON]`
 - **Type:** Ocean
 - **Spatial form:** About 20° to 40° north, longitude 130° to 155°
+- **Globe position:** About 28° north, 141° east
 - **Where:** Between Greenmantle, the Teeth and Blightmarch
 - **Details:** Fester, Blight's leviathan, feeds on the sea's dead here; the water goes grey and the fish come up dead in plagues [[08 > Fester]].
 - **Significance:** Blightmarch's southern shore takes its drift.
@@ -751,6 +772,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Great Wide `[CANON]`
 - **Type:** Ocean
 - **Spatial form:** The broad ocean of the far side, about 10° south to 30° north, longitude 135° east round to −165°
+- **Globe position:** About 12° north, 165° east
 - **Where:** Between the Stormward, Noondark, the Thousand Isles and Blightmarch
 - **Details:** The widest open water on Marrow. Rush, Surge's leviathan, drives its currents [[08 > Rush]]; Mute glides in its black deeps [[08 > Mute]]; Gulf feeds in its trenches [[08 > Gulf]].
 - **Significance:** The far side's highway, for those who dare it.
@@ -758,6 +780,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Kithwater `[CANON]`
 - **Type:** Ocean
 - **Spatial form:** About 30° to 55° south, longitude −115° to −92°
+- **Globe position:** About 44° south, 104° west
 - **Where:** Between Noondark and Sleepwold
 - **Details:** Cold open sea where Kith, Kin's leviathan, swims with its calves [[08 > Kith]].
 - **Significance:** Whalers of both coasts leave whales alone here.
@@ -765,6 +788,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Old Sea `[CANON]`
 - **Type:** Ocean
 - **Spatial form:** About 62° to 48° south, longitude 140° to 165°
+- **Globe position:** About 57° south, 152° east
 - **Where:** North of the Long White on the far side
 - **Details:** Slow cold currents where Yore, Ebb's leviathan, swims, sometimes backward; near it clocks and seasons misbehave [[08 > Yore]].
 - **Significance:** A sea sailors would rather not mention.
@@ -772,6 +796,7 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Crown Sea `[CANON]`
 - **Type:** Frozen ocean
 - **Spatial form:** Round the north pole, wherever the White Crown's ice meets the sea
+- **Globe position:** About 84° north, 100° west
 - **Where:** North of the Walking Country and Blightmarch
 - **Details:** Pack ice year-round; the lightless trenches where Shiver hunts [[08 > Shiver]].
 - **Significance:** The Rimewater is its stretched southern arm on the known lands' side.
@@ -779,6 +804,95 @@ _The rest of Marrow, as it truly is. **No one in the known lands knows any of it
 ### The Ring Ocean `[CANON]`
 - **Type:** Ocean
 - **Spatial form:** All round the Long White, about 50° to 65° south
+- **Globe position:** About 62° south, 60° west
 - **Where:** The far south
 - **Details:** Cold, wild, westerly gales; icebergs off the Long White.
 - **Significance:** Sleepwold, Noondark and the Southern Embers face it.
+
+## The Walking Country: Land, Water and Weather
+_The features of the Walking Country, beyond the known lands. Unknown to everyone in the known lands. See [[03 > The Walking Country]]._
+
+### The White Crown `[CANON]`
+- **Type:** Ice cap
+- **Spatial form:** A dome of ice covering the northern three quarters of the Walking Country, from the pole to about 62° north; its edge is a wall of ice cliffs and outlet glaciers.
+- **Globe position:** About 72° north, 15° east
+- **Where:** The far north of the Walking Country
+- **Details:** Ice up to four kilometres thick, so heavy it has pushed the land beneath it below the sea. Its surface is a white desert where nothing lives; at its edges it breaks into glaciers that grind down to the tundra and calve into the Crown Sea. The wind that pours off it never stops. Wakefolk say the ice is the titans' dead, piled up since the world began; the Ninefold say it is where the cold is kept.
+- **Significance:** It feeds the Crown Winds and the summer Melt, and its glaciers carry ichor-glass down from Seams buried beneath it.
+
+### The Wake Steppe `[CANON]`
+- **Type:** Grazed steppe and tundra
+- **Spatial form:** A belt of cold grassland and tundra between the White Crown and the taiga, about 56° to 63° north — some 8,000 km from south to north — crossing most of the continent from west to east.
+- **Globe position:** About 59° north, 18° east
+- **Where:** The middle of the Walking Country
+- **Details:** Kept open by the titans. A grazing titan crops a swath of grass a kilometre wide and leaves dung heaps the size of houses, and a meadow of tall, rich **wake-grass** springs from every heap within a year. Over centuries the titans' circuits have turned the steppe into a striped land of old meadows, fresh dung-hills, trampled flats and the deep ruts the titans' feet leave in the permafrost, which fill with water each summer and become chains of round lakes. Wakefolk call the ruts **the Following Roads** and travel them.
+- **Significance:** Where the Wakefolk live and the titans graze; the reason the Walking Country can feed anyone at all.
+
+### The Black Taiga `[CANON]`
+- **Type:** Forest
+- **Spatial form:** A band of dark conifer forest along the Walking Country's southern lowlands, from the coast inland for hundreds of kilometres.
+- **Globe position:** About 55.5° north, 8° east
+- **Where:** The south of the Walking Country, behind the Ninefold Coast
+- **Details:** Ironpine and larch so dense the snow under them lies until midsummer. Wolves, snow bears and bloodberry thickets. Titans rarely enter it — the trees are too close — so it is where the Ninefold cut timber and where outlaws go.
+- **Significance:** Timber, furs, charcoal for Oathstone's iron.
+
+### The Kneeling Fields `[CANON]`
+- **Type:** Seam crossing (ichor field)
+- **Spatial form:** A plain of fused ichor-glass about 300 km across where seven Seams cross, on the Wake Steppe.
+- **Globe position:** About 60° north, 28° east
+- **Where:** The heart of the Wake Steppe, about 60° north, 28° east
+- **Details:** The greatest Seam crossing in the Walking Country and the cradle of its titans. The ground is glass the colour of a bruise, warm underfoot even in winter, and it hums. Ordinary beasts that graze here too long — an elk, a musk-ox, a bear — begin to grow past all reason and never stop, and in time walk off as titans [[09 > Titans]]. Young titans are born here as ordinary calves that kneel to drink at the glass seeps; the Wakefolk say the land itself is kneeling. Those who stay sicken with Seamrot [[09 > Seamrot]].
+- **Significance:** Where the Glass Midwives live and every Wakefolk clan's titan was born [[07 > The Glass Midwives]].
+
+### The Long Melt `[CANON]`
+- **Type:** River
+- **Spatial form:** A great river running about 9,000 km, with its bends, from the edge of the White Crown south across the Wake Steppe and through the Black Taiga to the sea at Icemouth.
+- **Globe position:** About 58° north, 18° east
+- **Where:** The Walking Country, north to south
+- **Details:** Frozen for eight months; in early summer the ice breaks with a sound like war, and the meltwater off the White Crown floods the steppe for weeks. It carries glacier silt and chips of ichor-glass from the Crown's buried Seams, which the Ninefold sieve from its bars.
+- **Significance:** The road between the coast and the steppe in summer, and an ice road in winter.
+
+### The Screaming Ice `[CANON]`
+- **Type:** Frozen coast
+- **Spatial form:** The northern shores where the White Crown meets the Crown Sea: ice cliffs, fast ice and pressure ridges.
+- **Globe position:** About 80° north, 40° east
+- **Where:** The north coast of the Walking Country
+- **Details:** Where Shiver hunts under the ice [[08 > Shiver]]. Through the ice comes a scream held in a throat — felt in the teeth more than heard — and every animal that hears it runs south. Whalers who go too far north come back grey-haired or not at all.
+- **Significance:** The edge no one in the Walking Country goes beyond.
+
+### The Ninefold Coast `[CANON]`
+- **Type:** Fjord coast
+- **Spatial form:** A long coast of deep fjords, skerries and sea cliffs along the Walking Country's southern shore, facing the Endless Water.
+- **Globe position:** About 55° north, 4° east
+- **Where:** The south of the Walking Country
+- **Details:** Warmer than anywhere else in the country: the sea stays open most winters. The nine cities of the Ninefold sit at the heads of its fjords [[07 > The Ninefold Compact]]. Bowhead whales pass along it each summer on their way to the ice edge.
+- **Significance:** The only settled coast; home of whaling, iron and trade.
+
+### The Lode Scar `[CANON]`
+- **Type:** Rift
+- **Spatial form:** A crack in the land about 600 km long and up to a kilometre deep, running north-east across the steppe south of the Kneeling Fields.
+- **Globe position:** About 58° north, 25° east
+- **Where:** The Wake Steppe
+- **Details:** Opened in a single night about 230 years ago when the ground heaved for three days and the steppe split. No one in the Walking Country knows that Lode, Strata's leviathan, turned in the rock beneath it [[08 > Lode]]. Fossils as long as ships stand out of its walls.
+- **Significance:** A barrier on the Following Roads; titans go round it, and clans with them.
+
+### The Crown Winds `[CANON]`
+- **Type:** Weather — katabatic gales
+- **Spatial form:** Winds pouring off the White Crown down every valley and across the steppe, strongest at its edge.
+- **Where:** Across the Walking Country, worst in the north
+- **Details:** Cold air slides off the ice like water off a roof and gains speed downhill. In winter it blows for weeks at a time, carrying ground-blizzards that bury camps and freeze cattle standing. Titans turn their backs to it and stand still; Wakefolk camp in their lee.
+- **Significance:** Why the Wakefolk camp beside their titans in winter, and why nothing grows tall north of the steppe.
+
+### The Melt `[CANON]`
+- **Type:** Weather — the summer thaw floods
+- **Spatial form:** Floods along every river from the White Crown, and a sheet of shallow water over the lower steppe for a few weeks.
+- **Where:** The Wake Steppe and the Long Melt
+- **Details:** In early summer the ice edge melts fast. Rivers rise, the Long Melt breaks up, the titans' rut-lakes join into lagoons, and the steppe swarms with midges, geese and calving herds. A good Melt means a fat year; a late one means hunger.
+- **Significance:** The Walking Country's whole year turns on it.
+
+### The Scale-falls `[CANON]`
+- **Type:** Weather — something falls from a clear sky
+- **Spatial form:** Single white scales, each about the size of a hand, falling from cloudless skies over the steppe.
+- **Where:** Anywhere over the Walking Country, most often over Peerfall
+- **Details:** On clear, still days a white scale sometimes falls out of an empty sky. No one has ever seen what drops them. They are Peer's — Luxna's leviathan, which keeps just outside sight in the high air [[08 > Peer]]. Each scale is a leaving.
+- **Significance:** The Scaleseekers' whole lives turn on them [[07 > The Scaleseekers]].

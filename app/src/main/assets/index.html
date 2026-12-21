@@ -936,6 +936,22 @@ function mapPins() {
     return { name: e.name, kind, type, x: e.mapPin.x / 100, y: e.mapPin.y / 100, entityId: e.id, ref: { path: e.sourcePath, name: e.name, entityId: e.id }, sub: sub.slice(0, 110), scaleSummary, structureSummary, res };
   });
 }
+function globePins() {   // places, lands and seas beyond the known lands, by their "Globe position"
+  const entities = S.stillnessSnapshot ? S.stillnessSnapshot.entities : [];
+  const out = [];
+  entities.filter(e => e.active && (e.sourceNumber === '03' || e.sourceNumber === '04')).forEach(e => {
+    const f = e.fields.find(x => x.label === 'Globe position'); if (!f) return;
+    const m = /(-?\d+(?:\.\d+)?)\s*°\s*(north|south)[^0-9]*?(\d+(?:\.\d+)?)\s*°\s*(east|west)/i.exec(f.value);
+    if (!m) return;
+    const lat = (+m[1]) * (/south/i.test(m[2]) ? -1 : 1), lon = (+m[3]) * (/west/i.test(m[4]) ? -1 : 1);
+    const field = label => { const g = e.fields.find(x => x.label === label); return g ? g.value.replace(/\[\[.*?\]\]/g, '').replace(/\s+/g, ' ').trim() : ''; };
+    const sec = e.section || '';
+    const kind = e.sourceNumber === '04' ? 'place' : /continent/i.test(sec) ? 'land' : /ocean/i.test(sec) ? 'sea' : /island/i.test(sec) ? 'isles' : 'feature';
+    const sub = [field('Type'), field('Region') || field('Where')].filter(v => v && v !== '—').join(' · ');
+    out.push({ name: e.name, kind, lat, lon, sub: sub.slice(0, 110), ref: { path: e.sourcePath, name: e.name, entityId: e.id } });
+  });
+  return out;
+}
 function mapRoutes() {   // routes are projected from the same frozen source snapshot as map pins
   const out = [];
   const entities = S.stillnessSnapshot ? S.stillnessSnapshot.entities : [];
@@ -963,7 +979,7 @@ function vMap(placePath, placeName, focusName) {
     const el = $('#map3d'); if (!el || NAV.cur !== want) return;
     el.innerHTML = '';
     MAP = WorldMap.mount(el, {
-      pins: mapPins(), routes: mapRoutes(), spatialState: S.spatialState, view: MAPVIEW, placing: placeName || null,
+      pins: mapPins(), routes: mapRoutes(), globePins: globePins(), spatialState: S.spatialState, view: MAPVIEW, placing: placeName || null,
       onReady: mapApi => {
         if (MAP !== mapApi || !S.lifecycleController) return;
         try {

@@ -693,3 +693,134 @@ The settlement's architecture is therefore temporary in material but not in cons
 ## Other Important Places
 - The Cold Market in Greyhallow, where families bring their dead to be cooled before burial (part of [[04 > Greyhallow]]).
 - The Lift Yards of Lastlight, where hunters are lowered into the Sink (part of [[04 > Lastlight]]).
+
+## The Walking Country
+_Places beyond the known lands; no one there knows the known lands exist, and no one in the known lands knows these places. Positions are on the globe ([[03 > Beyond the Known Lands]])._
+
+### Whalesrest `[CANON]`
+- **Type:** City — first of the Ninefold
+- **Region:** The Ninefold Coast [[03 > The Ninefold Coast]]
+- **Globe position:** About 54.3° north, 6° east
+- **Description:** The oldest and largest of the nine cities, at the head of a deep fjord, where the First Oath of the Ninefold was sworn. Its harbour never freezes.
+- **Notable buildings / districts:** **The Oath Hall**, roofed with the ribs of the first whale ever taken in the fjord; **the Flensing Strand**, a kilometre of slipways where whales are cut up; **the Oil Vaults** cut into the cliff; **the Rope Walk**; the **Cold Market**, where Wakefolk trade titanglass for iron each autumn.
+- **Layout:** Terraces climbing both sides of the fjord, joined by rope bridges; the poor live lowest, nearest the stink of the strand.
+- **Look:** Black timber and whalebone, roofs turfed against the cold, every window shuttered with oiled hide. In winter the whole fjord glows with oil lamps.
+- **Population / who lives here:** About 160,000, nearly all Ninefold folk [[05 > Ninefold Folk]], with a winter quarter of Wakefolk traders.
+- **Ruler / owner / faction in control:** The First Oath, Kaldra Ivrun, for the Ninefold Compact [[07 > The Ninefold Compact]]
+- **Important people here:** Kaldra Ivrun, Torvek Halune, Hadde Marrun
+- **History:** Founded about 489 AV (year 1 of the Oath in the Ninefold's own reckoning), when nine whaling clans swore to share the coast instead of burning each other's boats.
+- **Secrets / hidden things:** Under the Oath Hall is a room no one enters, where the First Oath's original bargain is carved: the nine clans agreed to send the Answerers a child each winter in return for Shiver keeping to the north. Kaldra Ivrun has read it [[07 > The Answerers]].
+- **Current state:** Rich after three good whaling years, and arguing with Hookfast over the summer grounds.
+- **Connected entries:** [[07 > The Ninefold Compact]], [[14 > The Ninth Oath Broken]]
+
+### Icemouth `[CANON]`
+- **Type:** City — one of the Ninefold
+- **Region:** The Ninefold Coast, at the mouth of the Long Melt [[03 > The Long Melt]]
+- **Globe position:** About 55.2° north, 18° east
+- **Description:** The river city, where the Long Melt meets the sea. Everything going inland goes through Icemouth: iron, salt, oil and boats up the river in summer, sledges up the ice in winter.
+- **Notable buildings / districts:** **The Silt Bars**, where glass-sievers pan the river for ichor-glass chips; **the Breaking Tower**, from which the Melt's first crack is watched for and announced; the sledge yards.
+- **Layout:** A walled town on a bar between two river channels, rebuilt after every bad flood.
+- **Look:** Grey stone and turf, everything raised on piles against the Melt.
+- **Population / who lives here:** About 70,000
+- **Ruler / owner / faction in control:** The Oathkeeper of Icemouth, for the Compact
+- **Important people here:** —
+- **History:** Drowned twice in great Melts, in about 770 and 1105 AV, and rebuilt higher each time.
+- **Secrets / hidden things:** The sievers' guild hides the best glass chips from the Compact's tally and sells them to the Scaleseekers.
+- **Current state:** Waiting on the Melt, as always.
+- **Connected entries:** [[03 > The Melt]]
+
+### Hookfast `[CANON]`
+- **Type:** City — one of the Ninefold
+- **Region:** The Ninefold Coast
+- **Globe position:** About 56.4° north, 2° west
+- **Description:** The whalers' city. Hookfast's crews go farthest north and take the most whales, and Hookfast has never forgiven Whalesrest for being first.
+- **Notable buildings / districts:** **The Hook**, a breakwater shaped like a harpoon barb; **the Widows' Stair**, where the wives of lost crews keep watch; the harpoon forges.
+- **Layout:** A single long street along a rocky shore, docks below, forges above.
+- **Look:** Narrow, crooked, tarred.
+- **Population / who lives here:** About 55,000
+- **Ruler / owner / faction in control:** The Oathkeeper of Hookfast, Imra Vost
+- **Important people here:** Imra Vost
+- **History:** Has twice tried to leave the Compact and twice been brought back.
+- **Secrets / hidden things:** Hookfast crews have been killing whales on the summer grounds that the Oath gives to Whalesrest, and burning the carcasses at sea so no one finds them.
+- **Current state:** Close to breaking the Ninth Oath [[14 > The Ninth Oath Broken]].
+- **Connected entries:** [[07 > The Ninefold Compact]]
+
+### Oathstone `[CANON]`
+- **Type:** City — one of the Ninefold
+- **Region:** The Ninefold Coast, inland at the edge of the Black Taiga [[03 > The Black Taiga]]
+- **Globe position:** About 55.9° north, 12° east
+- **Description:** The only Ninefold city not on the sea: the iron town, built over bog-iron pits and fed by the taiga's charcoal.
+- **Notable buildings / districts:** **The Nine Furnaces**, kept burning since the founding; **the Oath Stone**, a standing stone each new Oathkeeper must touch; the charcoal camps.
+- **Layout:** Furnaces in the middle, slag hills round them, houses in the lee.
+- **Look:** Black with soot, red at night.
+- **Population / who lives here:** About 40,000
+- **Ruler / owner / faction in control:** The Ironmaster, Oskel Dravn
+- **Important people here:** Oskel Dravn
+- **History:** Every harpoon, nail and pot in the Walking Country was made here or in a town that learned from it.
+- **Secrets / hidden things:** The furnaces are failing; the bog-iron is nearly gone, and Oskel Dravn has told no one.
+- **Current state:** Working at full fire on harpoons for Hookfast, which pays better than the Compact.
+- **Connected entries:** [[11 > Titanglass]]
+
+### The Nine Cities of the Ninefold `[CANON]`
+- **Type:** League of cities (a list)
+- **Region:** The Ninefold Coast
+- **Globe position:** About 55° north, 10° east (the nine lie along the coast from about 4° west to 24° east)
+- **Description:** In order of the Oath: **Whalesrest**, **Hookfast**, **Icemouth**, **Oathstone**, **Saltjaw** (salt pans and a seal colony), **Firnhold** (a glacier town at the west end), **Bell Harbour** (named for the iron bell rung when Shiver is felt), **Lanternreach** (lighthouse town on the outermost skerry) and **Gravewater** (the smallest, where the Compact's dead are sunk).
+- **Notable buildings / districts:** —
+- **Layout:** —
+- **Look:** —
+- **Population / who lives here:** About 480,000 in the nine together, and about 1.4 million more in villages along the coast.
+- **Ruler / owner / faction in control:** The Ninefold Compact [[07 > The Ninefold Compact]]
+- **Important people here:** —
+- **History:** —
+- **Secrets / hidden things:** —
+- **Current state:** —
+- **Connected entries:** [[13 > The Ninefold Compact (government)]]
+
+### The Ribcage `[CANON]`
+- **Type:** Town inside the skeleton of a dead titan
+- **Region:** The Wake Steppe [[03 > The Wake Steppe]]
+- **Globe position:** About 59° north, 33° east
+- **Description:** A mining town built inside the bones of the titan the Wakefolk called Grandmother's Mother, which died of Seamrot about ninety years ago. The skeleton is a hill: ribs as tall as towers arch over hide tents and bone sheds, and the clan that followed her stayed to harvest her.
+- **Notable buildings / districts:** **The Spine Walk**, along her backbone; **the Marrow Pits**, where her leg bones are being opened for the glass inside; **the Breathing House**, where those dying of Glasslung are kept [[09 > Glasslung]].
+- **Layout:** Tents and sheds between the ribs; the skull at the north end is the clan's hall.
+- **Look:** White bone furred with glassmoss, glittering where ichor-glass shows through.
+- **Population / who lives here:** About 6,000 Wakefolk and glass-traders, most of them sick.
+- **Ruler / owner / faction in control:** The Clan of the Ribcage, once part of the Clan of the Grandmother
+- **Important people here:** —
+- **History:** Every titan death makes a town like this; the Ribcage is the largest and longest-lived.
+- **Secrets / hidden things:** The marrow is richer than anyone admits — and it is still warm.
+- **Current state:** Half the town has Glasslung. Traders keep coming.
+- **Connected entries:** [[11 > Titanglass]], [[14 > Grandmother Is Dying]]
+
+### Midwife Camp `[CANON]`
+- **Type:** Settlement at a Seam crossing
+- **Region:** The Kneeling Fields [[03 > The Kneeling Fields]]
+- **Globe position:** About 60° north, 28° east
+- **Description:** The only lasting settlement on the Kneeling Fields: domes of hide over ribs of titan bone, where the Glass Midwives tend newborn titans through their first years.
+- **Notable buildings / districts:** **The Seeps**, where glass-water wells up warm; **the Calf Pens**, earthworks big enough to hold a calf that will one day be a hill; **the Grave Ring**, where midwives are buried standing up.
+- **Layout:** A ring round the seeps.
+- **Look:** Glass ground, hide domes, steam.
+- **Population / who lives here:** About 900 Seamwalkers and a few Wakefolk apprentices
+- **Ruler / owner / faction in control:** The Glass Midwives [[07 > The Glass Midwives]]
+- **Important people here:** Ithe
+- **History:** Older than the Ninefold; the midwives say older than the clans.
+- **Secrets / hidden things:** The midwives know which ordinary beasts will turn, and sometimes lead them onto the glass on purpose.
+- **Current state:** A calf born in midwinter — something that has never happened [[14 > The Midwinter Calf]].
+- **Connected entries:** [[05 > Seamwalkers]]
+
+### Peerfall `[CANON]`
+- **Type:** Shrine-town
+- **Region:** The Wake Steppe, on a high plateau
+- **Globe position:** About 58.5° north, 42° east
+- **Description:** A plateau town where more white scales fall than anywhere else; the Scaleseekers' home.
+- **Notable buildings / districts:** **The Watching Field**, a plain kept swept so a fallen scale can be seen; **the Scale House**, where every scale ever found is counted.
+- **Layout:** Houses in a ring round the Watching Field, all facing inward.
+- **Look:** White-washed turf; nobody looks at anything but the sky.
+- **Population / who lives here:** About 3,000
+- **Ruler / owner / faction in control:** The Scaleseekers [[07 > The Scaleseekers]]
+- **Important people here:** Wenna Thole
+- **History:** A scale fell here into a child's hands about four hundred years ago; she was the first Scaleseeker.
+- **Secrets / hidden things:** The Scale House count has been falsified for a generation.
+- **Current state:** No scale has fallen in two years.
+- **Connected entries:** [[03 > The Scale-falls]], [[11 > Peer-scales]]

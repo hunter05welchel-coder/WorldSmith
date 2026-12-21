@@ -493,3 +493,86 @@ The beings' actual choices remain independent of mortal worship. No rite purchas
 - "Warm hands, cold heart." — said of necromancers.
 - "May your luck be your own." — a blessing against Hazard.
 - "Hold your breath for Dread." — said before something painful.
+
+## The Walking Country: Cultures, Faiths and Tongues
+_Beyond the known lands; unknown to them._
+
+### Wakefolk Ways `[CANON]`
+- **Who practices it:** The Wakefolk clans of the Wake Steppe [[05 > Wakefolk]]
+- **Values and taboos:** Follow, never lead: a clan goes where its titan goes and takes only what it sheds. To strike a titan, or to dig into a living one's dung-hill before the grass has grown, is the worst thing a person can do. To leave the following without the clan's leave is to become no one. Waste is shameful — every part of an animal is used — and so is fear shown in front of children.
+- **Social structure:** The clan is everything. It is led by the **Walker**, the eldest woman who has gone the whole circuit at least once; under her, families by the hearth they keep. Men hunt and drive the goats; women hold the hearths, the glass and the circuit's memory. A clan that grows too big splits, and the new half chooses another titan.
+- **Clothing and appearance:** Goat-hair felt, fur and hide, layered thick; titan-glass beads braided into the hair, one for each circuit walked. Faces scarred across one cheek at the first titan rite.
+- **Food and drink:** Goat milk, curds and blood; wake-grass grain boiled into a sour porridge; dried fish from the rut-lakes in summer; bloodberries; and, when a titan dies, titan meat smoked for years. Fermented goat's milk is drunk at every gathering.
+- **Architecture:** Round felt tents on frames of titan rib, packed and moved every few days; winter camps dug half into the lee of a dung-hill, where the rotting dung keeps the ground warm.
+- **Music, art, and stories:** Throat-singing that copies the titans' rumble; drums of titan hide; the **Circuit Songs**, which carry the clan's route as a song a child can learn — every lake, every ford, every bad winter. Glass-beadwork.
+- **Coming-of-age, marriage, and death customs:** At about thirteen a child walks alone under their titan's belly from one side to the other while it grazes, and is cut across the cheek with a shard of its shed glass. Marriage happens between clans at the Great Gatherings, and the husband goes to the wife's clan. The dead are laid in the titan's path to be trampled into the ground it will graze next year: "she walks with Grandmother now".
+- **Holidays and festivals:** **The Turning**, when the titan reaches the far end of its circuit and turns back; **Melt-Day**; the **Great Gathering** every seven years, where clans meet at the edge of the Kneeling Fields to trade, marry and settle feuds.
+- **Greetings, manners, and insults:** "Whose wake?" — "Grandmother's wake" (the titan one follows). To refuse milk offered is an insult. The worst insult is *sty-born*, one who stays in one place.
+- **Customs that shape choices:** A clan cannot leave its titan, so it will fight to the death for its circuit, and it can't help a neighbour who lies off its route. A dying titan pulls its clan into years of harvest and sickness [[14 > Grandmother Is Dying]].
+- **Connected entries:** [[07 > The Following Clans]], [[06 > The Walking Faith]]
+
+### Ninefold Ways `[CANON]`
+- **Who practices it:** The Ninefold folk of the southern coast [[05 > Ninefold Folk]]
+- **Values and taboos:** An oath is the self: a person who breaks one is struck from their city's roll and has no name. Loyalty to the crew before the city, the city before the Compact. Courage at sea; thrift on land. Never whistle on a boat (it calls the wind) and never speak Shiver's name north of Bell Harbour.
+- **Social structure:** Crews, guilds and cities. Each city is ruled by its Oathkeeper, chosen by the heads of its crews and guilds; the nine Oathkeepers sit in the Compact under the First Oath. Ship-owners and iron-masters are the rich; flensers and charcoal-burners the poor.
+- **Clothing and appearance:** Oiled wool and sealskin, sea-boots, tattooed hands. Rank is worn as rings of walrus ivory on the right thumb.
+- **Food and drink:** Whale meat and blubber, seal, cod and herring, barley bread, cabbages from walled gardens, and a bitter barley beer. A whale's tongue goes to the harpooner.
+- **Architecture:** Long turf-roofed timber halls and whalebone gates; stone oil vaults; terraced towns climbing the fjord walls.
+- **Music, art, and stories:** Work songs for every task at sea; carved whale-tooth; the **Oath Rolls**, every oath ever sworn in a city, read aloud each winter. Stories of the Long Water — the sea to the south that never ends — and of ships that sailed into it.
+- **Coming-of-age, marriage, and death customs:** At fifteen a child swears their first oath to a crew or a guild and is tattooed. Marriage is an oath sworn on the strand before both crews. The dead are taken to Gravewater and sunk in its fjord, weighted with iron.
+- **Holidays and festivals:** **First Whale**, when a city's first whale of the year is landed; **the Long Night**, midwinter, when the Oath Rolls are read; **Oath Day**, the founding.
+- **Greetings, manners, and insults:** Hands shown open in greeting so the tattoos can be read. The insult is *rollstruck* — oathless.
+- **Customs that shape choices:** No Ninefold person can take back an oath, so they swear few and keep them past all sense, and a city will go to war rather than see its Oathkeeper forsworn.
+- **Connected entries:** [[07 > The Ninefold Compact]], [[06 > The Oath]]
+
+### Glass-Walking `[CANON]`
+- **Who practices it:** The Seamwalkers of the Seam crossings [[05 > Seamwalkers]]
+- **Values and taboos:** Tend what the glass gives. Never take a leaving from a living titan. Never leave the glass for long — Seamwalkers grow sick and listless away from ichor.
+- **Social structure:** Kin-groups led by the eldest midwife, who may be thirty. Children are raised by the whole camp; most never know which woman bore them.
+- **Clothing and appearance:** Bare-armed even in cold, to feel the Seams; glass patches in their skin polished and shown.
+- **Food and drink:** Whatever the Wakefolk give them in return for guiding, and the milk of titan calves.
+- **Architecture:** Hide domes on titan bone round the seeps.
+- **Music, art, and stories:** Humming in tune with the glass. They have no written stories; they keep the names of every titan born at their crossing.
+- **Coming-of-age, marriage, and death customs:** Grown at ten, when a child first walks the glass alone at night. They do not marry. The dead are buried standing in the glass, facing the seeps.
+- **Holidays and festivals:** Each titan's birth.
+- **Greetings, manners, and insults:** Touch palm to palm to feel the other's warmth.
+- **Customs that shape choices:** A Seamwalker will risk their life for a newborn titan before a person.
+- **Connected entries:** [[07 > The Glass Midwives]]
+
+### The Walking Faith `[CANON]`
+- **Followers:** The Wakefolk, and many coast villages
+- **Gods / powers / concepts worshipped:** The titans themselves, each clan its own, as the **Walking Gods**: the land made flesh, eating the world and giving it back as meadow. Behind them **the Kneeling Mother**, the Seam field that bears them.
+- **Core beliefs:** Everything walks a circuit — the sun, the seasons, a life — and comes back. The dead walk with their titan. When a titan dies, the clan must eat of it, or its circuit dies with it.
+- **Holy places and texts:** The Kneeling Fields; the Circuit Songs.
+- **Clergy and structure:** None apart from the Walkers who lead the clans, and the Seamwalkers, who are thought holy and are feared for it.
+- **Rites and practices:** Offerings of goat milk poured into a titan's footprint; the cheek-cut at coming-of-age; the death-walk under the titan; the feast of a dead titan, which may last years.
+- **Heresies and rivals:** A few clans have begun to say the titans are only beasts grown sick. The Ninefold call the whole faith dung-worship.
+- **Real effect on the world (if any):** None from any being: the titans are animals, and the faith's power is only what it makes people do. It does keep the clans from hunting titans, which is why the titans have never learned to fear people.
+
+### The Oath `[CANON]`
+- **Followers:** The Ninefold folk
+- **Gods / powers / concepts worshipped:** No gods are worshipped; oaths are sworn before **the Cold**, which the Ninefold think of as a watching emptiness in the north that remembers every promise. They know of four powers above the world by other names — the Mouth (Dread), the Blossom (Merci), the Eye (Luxna) and the Dice (Vail) — and keep away from all of them.
+- **Core beliefs:** The world holds together because promises hold. Whoever breaks an oath lets the cold in. Shiver's scream is the Cold reminding people what they swore.
+- **Holy places and texts:** The Oath Hall in Whalesrest; the Oath Rolls of each city; the Oath Stone at Oathstone.
+- **Clergy and structure:** The **Roll-keepers** of each city, who keep the Oath Rolls and witness every oath.
+- **Rites and practices:** Oaths sworn with a hand on iron and a hand on the sea; the reading of the Rolls on the Long Night; striking an oath-breaker from the Roll.
+- **Heresies and rivals:** The Answerers, who say the Cold should be fed, not just obeyed [[07 > The Answerers]].
+- **Real effect on the world (if any):** None. The Cold is not a being, and no being answers oaths — though Shiver's scream is real, and Dread enjoys the fear it feeds.
+
+### Wake-speech `[CANON]`
+- **Speakers:** The Wakefolk; spoken as a trade tongue on the Ninefold Coast
+- **Written form / script:** None; knots on beaded cords keep counts and circuits.
+- **Sound and feel:** Long vowels and soft clusters, sung more than spoken, with a falling tune at the end of every sentence like a titan's rumble.
+- **Sample words and phrases:** *ai-lou* (grandmother; also the clan's titan), *tauma* (wake, the track behind a titan), *seo* (grass), *rauni* (glass), *ou-ren* (one who walks ahead — an insult), *Kenna tauma?* ("Whose wake?").
+- **Naming conventions:** A given name and the name of one's titan: Ailou of the Grandmother. Children are named after a place on the circuit where they were born.
+- **Related languages:** Distantly related to the Seamwalkers' humming speech, which has almost no words.
+- **Grammar and dictionary:** Not yet written up.
+
+### Oathtongue `[CANON]`
+- **Speakers:** The Ninefold folk and the coast villages
+- **Written form / script:** Cut runes, written in straight strokes so they can be carved in whalebone and iron; the Oath Rolls are kept in them.
+- **Sound and feel:** Hard and clipped, full of *k*, *v* and *r*; every sentence ends on a stressed syllable.
+- **Sample words and phrases:** *eskar* (oath), *hval* (whale), *dravn* (iron), *Vost ar kel* ("I stand on it" — a promise), *rollstruck* (oathless, struck from the Roll).
+- **Naming conventions:** Given name and the name of one's crew or guild, which can change once in a life: Torvek Halune, Imra Vost.
+- **Related languages:** Six or seven related tongues along the southern coast.
+- **Grammar and dictionary:** Not yet written up.

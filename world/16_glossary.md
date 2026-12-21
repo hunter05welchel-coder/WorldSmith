@@ -14,12 +14,15 @@
 - **A Letter to the Board of Lastlight** — term — Business letter — 19 — _also heard as: —_
 - **A Note Under Tomas Reed's Door** — term — Note in pencil on the back of a broker's receipt — 19 — _also heard as: —_
 - **The Age of Crowns** — event/era — The founding of Varrow, the Swallowing of Old Varrow, the Tide Wars, the War of Ash, the Cold Law — 12 — _also heard as: —_
+- **Ailou of the Grandmother** — person/being — Walker of the Clan of the Grandmother — 08 — _also heard as: —_
 - **Aldric Varrow III** — person/being — King of Varrow — 08 — _also heard as: —_
 - **Ama the Quiet Hand** — person/being — Head of the Gate-keepers, the guild sworn to guard the yoke caves, 63 — 08 — _also heard as: —_
 - **Ambrose Fell** — person/being — Master of the King's Listeners, Varrow's spies, and a licensed Mirage-worker  — 08 — _also heard as: —_
 - **The Ancients** — person/being — Deities of unfathomable purpose who created the world . The Observer made them, Hush first (Hunter,… — 08 — _also heard as: —_
 - **Ancients, the** — out-of-world label — Hunter's name for the gods; never used in-world — 01 — _also heard as: —_
 - **Anselm the Unlucky** — person/being — The first recorded Hazard master — 08 — _also heard as: —_
+- **The Answerers** — faction — Cult — 07 — _also heard as: —_
+- **The Antlered Quiet** — person/being — Titan — a crownelk — 08 — _also heard as: —_
 - **The Anvil** — realm/concept — Star pattern. A square of four stars with a faint fifth in the middle, high on spring evenings — 02 — _also heard as: —_
 - **Arc** — person/being — Being of lightning, attraction, and light; holds up the push and pull between charges — lightning,… — 08 — _also heard as: —_
 - **Arc's Storms** — region/feature — — — 03 — _also heard as: —_
@@ -43,11 +46,14 @@
 - **The Barrens Track** — region/feature — Trail — 03 — _also heard as: —_
 - **Being** — concept — the in-world word for the gods Hunter calls the Ancients — 08 — _also heard as: —_
 - **Bertram Aske** — person/being — Lord Chancellor of Varrow and head of the royal council, 74. If the crown has no living child, the… — 08 — _also heard as: —_
+- **The Black Taiga** — region/feature — Forest — 03 — _also heard as: —_
 - **The Black Tongue** — item/material — Relic — a living liquid — 11 — _also heard as: —_
+- **The Black Winter** — event/era — 1297 AV — 12 — _also heard as: —_
 - **Blackstep** — place — Ashkin ore-working and forge town — 04 — _also heard as: —_
 - **Blight** — person/being — Being of sickness and small life; holds up the tiny living things — germs, molds, and rot — that break the… — 08 — _also heard as: —_
 - **Blightmarch** — region/feature — The far north of the far side, from about 30° north to 81° north, round longitude 180° — 03 — _also heard as: —_
 - **Blindfish** — creature/plant — Cave fish — wild — 09 — _also heard as: —_
+- **Bloodberries** — creature/plant — Plant — shrub — 09 — _also heard as: —_
 - **Bloodbirch** — creature/plant — Plant — a birch tree; wild, and planted around the woodcutters' villages for its sap — 09 — _also heard as: —_
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
 - **Blossom Moths** — creature/plant — Small dusk-flying insect; wild — 09 — _also heard as: —_
@@ -82,13 +88,17 @@
 - **Corin Kessel** — person/being — Heir of House Kessel and owner of most of Varrow's engine foundries; wants the throne — 08 — _also heard as: —_
 - **Corra Brine** — person/being — A clan-speaker of the Tide Courts, 41, who wants to be the next Tide-Queen — 08 — _also heard as: —_
 - **Corwin Lott** — person/being — A Dicecaster and master of Hazard, 39, who sells luck at the Crossroads of Seven Ruins — 08 — _also heard as: —_
+- **The Crossing War** — event/era — About 1040–1059 AV — 12 — _also heard as: —_
 - **The Crossroads of Seven Ruins** — place — Ruined crossroads shrine — 04 — _also heard as: —_
 - **The Crown** — realm/concept — Star pattern. A small broken circle — 02 — _also heard as: —_
 - **The Crown Sea** — region/feature — Frozen ocean — 03 — _also heard as: —_
+- **The Crown Winds** — region/feature — Weather — katabatic gales — 03 — _also heard as: —_
+- **Crownelk** — creature/plant — Titan — grown from elk. Can't be domesticated or ridden — 09 — _also heard as: —_
 
 ## D
 - **Dace Mallory** — person/being — Chair of the Relic Brokers' board, and the only founding member still alive  — 08 — _also heard as: —_
 - **Dark Drakes** — creature/plant — Dragon — a blind cave dragon (our stories' cave wyrms, but it hunts by sound). Wild; can't be domesticated… — 09 — _also heard as: —_
+- **The Death of Grandmother's Mother** — event/era — About 1222 AV — 12 — _also heard as: —_
 - **The Debt Roll** — power/magic/invention — Makes one unlikely thing happen right now — a missed shot, a held rope — 10 — _also heard as: —_
 - **The Deep Clans** — faction — Underground clan alliance — 07 — _also heard as: —_
 - **The Deep Roads** — region/feature — Tunnel network — 03 — _also heard as: —_
@@ -112,6 +122,7 @@
 - **The Drownlands** — region/feature — Ossland's west coast and the islands off it — 03 — _also heard as: —_
 - **Drowse** — person/being — Leviathan — 08 — _also heard as: —_
 - **Drusa Tidebreaker** — person/being — War-queen of the fleet, 44 — she leads the Ash Concord's marines, about 3,000 of them, aboard its ships  — 08 — _also heard as: —_
+- **Dung-larks** — creature/plant — Bird; wild — 09 — _also heard as: —_
 
 ## E
 - **Ebb** — person/being — Being of time, memory, and endings; holds up the flow of time — 08 — _also heard as: —_
@@ -130,8 +141,11 @@
 - **The Fifth Seat** — faction — Heretic society — 07 — _also heard as: —_
 - **The Firelock** — power/magic/invention — A black-powder gun fired by a spark — 10 — _also heard as: —_
 - **The First Engine** — event/era — 12 Ember, 1290 AV — 12 — _also heard as: —_
+- **The First Oath** — event/era — About 489 AV — 12 — _also heard as: —_
 - **Flicker** — person/being — Leviathan — 08 — _also heard as: —_
 - **Floatstone** — item/material — A pale, porous, glassy rock that pushes up against the pull while it's hot. The hotter it is, the harder… — 11 — _also heard as: —_
+- **The Following Clans** — faction — Nomad clans (about four hundred) — 07 — _also heard as: —_
+- **The Following Law** — government — Clan custom on the Wake Steppe, kept in the Circuit Songs and settled at the Great Gathering — 13 — _also heard as: —_
 - **Forge Roaches** — creature/plant — Small heat-tolerant insect; wild — 09 — _also heard as: —_
 - **Fork** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Founding of the Lantern College** — event/era — 600 AV — 12 — _also heard as: —_
@@ -143,12 +157,20 @@
 - **The Gallows** — realm/concept — Star pattern. A tall post with a crossbeam, setting in the west at dusk as the year ends — 02 — _also heard as: —_
 - **The Gallows Field** — place — Battlefield shrine — 04 — _also heard as: —_
 - **Garrick Hale** — person/being — Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn  — 08 — _also heard as: —_
+- **The Glass Midwives** — faction — Order of Seamwalkers — 07 — _also heard as: —_
+- **Glass-ticks** — creature/plant — Parasite — 09 — _also heard as: —_
+- **Glass-Walking** — culture/religion/language — The Seamwalkers of the Seam crossings — 06 — _also heard as: —_
 - **Glassback** — creature/plant — Cave-dwelling arthropod; wild. Too small and skittish to tame or ride — 09 — _also heard as: —_
+- **Glasslung** — creature/plant — Ichor-glass dust settling in the lungs, which harden, crystallise and stop. Unknown in the known lands — 09 — _also heard as: —_
+- **Glassmoss** — creature/plant — Plant — moss — 09 — _also heard as: —_
 - **Grafting** — power/magic/invention — Regrows lost flesh — even a finger — by growing it out of the patient's own body — 10 — _also heard as: —_
+- **Grandmother Is Dying** — situation — Old Grandmother, the hillback the Clan of the Grandmother has followed for a hundred years, is in the last… — 14 — _also heard as: —_
 - **Grask** — person/being — Barrens Basilisk — 08 — _also heard as: Grasp_
 - **Gravecap** — creature/plant — Fungus — a mushroom; wild, and impossible to grow on purpose — 09 — _also heard as: —_
+- **The Great Melt** — event/era — Summer 1105 AV — 12 — _also heard as: —_
 - **The Great Wide** — region/feature — Ocean — 03 — _also heard as: —_
 - **Greenmantle** — region/feature — East of the known lands beyond the Endless Water, from about 23° south to 61° north, longitude 31° to 132° — 03 — _also heard as: —_
+- **The Grey Hunger** — person/being — Titan — a ruinbear — 08 — _also heard as: —_
 - **Grey Plover** — person/being — Eldest of a Hollowborn family that camps at the edge of the Warm Barrens, 41 — old for a Hollowborn — 08 — _also heard as: —_
 - **The Grey Sea** — region/feature — Ocean — 03 — _also heard as: —_
 - **Greybacks** — creature/plant — Draft oxen — domesticated; they pull plows and carts and aren't ridden — 09 — _also heard as: —_
@@ -164,6 +186,7 @@
 - **Gullet Squid** — creature/plant — Deep-water cephalopod; wild — 09 — _also heard as: —_
 
 ## H
+- **Hadde Marrun** — person/being — Harpooner on the *Patience* — 08 — _also heard as: —_
 - **Hadrik Sorn** — person/being — Ashkin ore inspector at Blackstep — 08 — _also heard as: —_
 - **Halla Varn** — person/being — A Seventusk woman, 39, who keeps one of Frosthold's shared smokehouses and records the portion of its… — 08 — _also heard as: —_
 - **Haven** — person/being — Leviathan — 08 — _also heard as: —_
@@ -177,6 +200,7 @@
 - **Hessa Lark** — person/being — The newest member of the Relic Brokers' board, 33, seated this season after the last one died — 08 — _also heard as: —_
 - **Highroost Bats** — creature/plant — Small flying mammal; wild — 09 — _also heard as: —_
 - **Hild Seventusk** — person/being — A clan-chief of the Pale, 50, who wants to sell whale oil to Varrow for grain — 08 — _also heard as: —_
+- **Hillbacks** — creature/plant — Titan — a grazer grown from musk-ox-like steppe cattle . Can't be domesticated or ridden — 09 — _also heard as: —_
 - **Hogt'eg** — person/being — Ashhound — 08 — _also heard as: Hog teg, Hogtag, Smoke_
 - **The Hollow Sea** — region/feature — Sea — 03 — _also heard as: —_
 - **The Hollow Sea Gales** — region/feature — — — 03 — _also heard as: —_
@@ -184,6 +208,7 @@
 - **Hollowborn** — people — Human lineage changed by generations of living near ichor — 05 — _also heard as: —_
 - **Hollowborn Culture** — culture/religion/language — Hollowborn families — 06 — _also heard as: —_
 - **The Hook** — realm/concept — Star pattern. A curved line low over the southern sea on summer nights, with a red star at its bend — 02 — _also heard as: —_
+- **Hookfast** — place — City — one of the Ninefold — 04 — _also heard as: —_
 - **The Hot Wells** — place — Natural reactor ground — 04 — _also heard as: —_
 - **House Kessel** — faction — Noble house — 07 — _also heard as: —_
 - **House Varrow** — faction — Royal house — 07 — _also heard as: —_
@@ -196,16 +221,21 @@
 - **Husks** — creature/plant — Raised dead — can't be domesticated or ridden; they obey only whoever raised them — 09 — _also heard as: —_
 
 ## I
+- **Icemouth** — place — City — one of the Ninefold — 04 — _also heard as: —_
 - **Icewyrms** — creature/plant — Dragon — a sea-going dragon of the ice (our stories' frost dragons, but closer to a seal with a dragon's… — 09 — _also heard as: —_
 - **Ichor** — realm/concept — The leftover power of the beings' making. Like the beings, it sits outside physics — the only substance in… — 02 — _also heard as: Icor, Iker_
 - **Ilse Harrow** — person/being — This winter's captain at Rimegate, 34, holding the gate with half a garrison — 08 — _also heard as: —_
 - **Imara Salt** — person/being — Tide-Queen of the Tide Courts this year, a Tidekin who can hold her breath for eleven minutes — 08 — _also heard as: —_
+- **Imra Vost** — person/being — Oathkeeper of Hookfast — 08 — _also heard as: —_
 - **Ione Varga** — person/being — A lecturer at the Lantern College and the hidden head of the Ember School. She wrote most of *The Ember… — 08 — _also heard as: —_
 - **The Ironguard** — faction — Royal army — 07 — _also heard as: —_
+- **Ironpine** — creature/plant — Plant — conifer — 09 — _also heard as: —_
+- **Ithe** — person/being — Eldest of the Glass Midwives — 08 — _also heard as: —_
 - **Iven Dorr** — person/being — An Ashkin man, 22, who copies cargo tallies and checks harbor seals before loads begin the climb toward… — 08 — _also heard as: —_
 - **Iven Moss** — person/being — Human path-keeper and timber tallyman at Mossbridge — 08 — _also heard as: —_
 
 ## K
+- **Kaldra Ivrun** — person/being — Oathkeeper of Whalesrest and First Oath of the Ninefold Compact — 08 — _also heard as: —_
 - **Kara Dorr** — person/being — An Ashkin woman, 36, who handles the tamed ashhounds kept in the pens below Kretmouth's Cave Gate. She is… — 08 — _also heard as: —_
 - **Karrow Deep** — place — Underground city — 04 — _also heard as: —_
 - **Kida** — person/being — Ashhound — 08 — _also heard as: —_
@@ -215,6 +245,7 @@
 - **Kingdom of Varrow** — faction — Kingdom — 07 — _also heard as: —_
 - **Kith** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Kithwater** — region/feature — Ocean — 03 — _also heard as: —_
+- **The Kneeling Fields** — region/feature — Seam crossing (ichor field) — 03 — _also heard as: —_
 - **Kretmouth** — place — Mining and guard town — 04 — _also heard as: —_
 
 ## L
@@ -227,7 +258,10 @@
 - **Leviathans** — creature/plant — The beings' companions, one for each being — seventeen in all (what our stories call leviathans, but not… — 09 — _also heard as: —_
 - **Lira Shoal** — person/being — A raiser of the Warm Hand, 29 — 08 — _also heard as: —_
 - **Lode** — person/being — Leviathan — 08 — _also heard as: —_
+- **The Lode Scar** — region/feature — Rift — 03 — _also heard as: —_
 - **The Long Dark** — event/era — The first peoples, the first worship, the Tidekin and Ashkin finding their homes — 12 — _also heard as: —_
+- **The Long Following** — event/era — Steppe hunters learn to live by following titans; the Circuit Songs; the first Seamwalkers on the Kneeling… — 12 — _also heard as: —_
+- **The Long Melt** — region/feature — River — 03 — _also heard as: —_
 - **The Long Road** — realm/concept — The galaxy band. The galaxy: a long, pale band of countless faint stars with a dark rift of dust along it,… — 02 — _also heard as: —_
 - **The Long White** — region/feature — The south pole, from about 63° south — 03 — _also heard as: —_
 - **Longsun** — region/feature — West of the known lands across the Stormsea, from about 16° south to 63° north, longitude −135° to −74° — 03 — _also heard as: —_
@@ -239,6 +273,7 @@
 ## M
 - **Magic** — power/magic/invention — Real magic that works through real-world physics (energy, matter, probability) and could exist in our… — 10 — _also heard as: —_
 - **Magic from the Ancients** — power/magic/invention — Magic granted to a mortal by a being — 10 — _also heard as: —_
+- **Magic in the Walking Country** — power/magic/invention — The same Draw the known lands know , under other names and other customs — 10 — _also heard as: —_
 - **Mags Tolle** — person/being — Owner of the Drowned Bell tavern — 08 — _also heard as: —_
 - **The Making** — event/era — The Creation — 12 — _also heard as: —_
 - **Mara Venn** — person/being — Human miller and keeper of Millcross's public grain measure — 08 — _also heard as: —_
@@ -246,7 +281,10 @@
 - **Marsh Seals** — creature/plant — Semi-aquatic marine mammal; wild — 09 — _also heard as: —_
 - **Marsh Tusks** — creature/plant — Stocky omnivorous hoofed mammal; wild and locally managed — 09 — _also heard as: —_
 - **Maw** — person/being — Being of weight, falling, and hunger; holds up gravity — the pull of every piece of matter on every other — 08 — _also heard as: —_
+- **The Melt** — region/feature — Weather — the summer thaw floods — 03 — _also heard as: —_
 - **Merci** — person/being — Being of forgiveness, love, and hope — 08 — _also heard as: Mercy_
+- **Midwife Camp** — place — Settlement at a Seam crossing — 04 — _also heard as: —_
+- **The Midwinter Calf** — situation — A titan-calf was born on the Kneeling Fields in midwinter, when no calf has ever been born. The Glass… — 14 — _also heard as: —_
 - **Millcross** — place — River village and milling settlement — 04 — _also heard as: —_
 - **Mirage** — power/magic/invention — Works on perception: illusions, turning unseen, false sounds and feelings — and seeing through other… — 10 — _also heard as: —_
 - **Mirewyrms** — creature/plant — Dragon — a two-legged swamp serpent (our stories' lindworm, but it lives like a crocodile). Wild; can't be… — 09 — _also heard as: —_
@@ -262,22 +300,37 @@
 - **The Net** — realm/concept — Star pattern. A tight knot of faint stars — 02 — _also heard as: —_
 - **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
 - **Nine Carts** — place — Mobile Hollowborn family camp — 04 — _also heard as: —_
+- **The Nine Cities of the Ninefold** — place — League of cities (a list) — 04 — _also heard as: —_
+- **The Ninefold Coast** — region/feature — Fjord coast — 03 — _also heard as: —_
+- **The Ninefold Compact** — faction — League of nine cities — 07 — _also heard as: —_
+- **Ninefold Craft** — power/magic/invention — The Walking Country's technology: the most advanced on the continent, still well behind the known lands'… — 10 — _also heard as: —_
+- **Ninefold Folk** — people — Human — 05 — _also heard as: —_
+- **Ninefold Ways** — culture/religion/language — The Ninefold folk of the southern coast — 06 — _also heard as: —_
+- **The Ninth Oath Broken** — situation — Hookfast has been taking whales on Whalesrest's grounds for two years and burning the carcasses at sea .… — 14 — _also heard as: —_
 - **Noll Ferrow** — person/being — Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits — 08 — _also heard as: —_
 - **Noondark** — region/feature — The far side of the world, south of the equator, from about 3° south to 66° south, longitude about −169°… — 03 — _also heard as: —_
 - **The North Road** — region/feature — Road — 03 — _also heard as: —_
 
 ## O
+- **The Oath** — culture/religion/language — The Ninefold folk — 06 — _also heard as: —_
+- **The Oath Years** — event/era — The First Oath; the wars with Hookfast; the Great Melt of 1105 AV — 12 — _also heard as: —_
 - **Oath-Law** — government — — — 13 — _also heard as: —_
+- **Oathstone** — place — City — one of the Ninefold — 04 — _also heard as: —_
+- **Oathtongue** — culture/religion/language — The Ninefold folk and the coast villages — 06 — _also heard as: —_
 - **The Observer** — person/being — The origin of the beings; the out-of-world identity of the world's Observer — 08 — _also heard as: —_
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
 - **The Old Elk** — realm/concept — Star pattern. High overhead on winter nights — 02 — _also heard as: —_
+- **Old Grandmother** — person/being — Titan — a hillback — 08 — _also heard as: —_
 - **The Old Sea** — region/feature — Ocean — 03 — _also heard as: —_
 - **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
+- **The Opening of the Lode Scar** — event/era — About 1082 AV — 12 — _also heard as: —_
 - **Oren Vass** — person/being — First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth… — 08 — _also heard as: —_
 - **Orlen Thace** — person/being — Head of the Lantern College and inventor of the Thace Engine — 08 — _also heard as: —_
 - **Orm Blackwater** — person/being — A clan-chief of the Pale, 45, who takes Pall raiders south on purpose — 08 — _also heard as: —_
 - **Orra Cinderhand** — person/being — War-queen of the slopes, 46 — she leads the Ash Concord's soldiers on land, about 6,000 of them, who hold… — 08 — _also heard as: —_
 - **Orsa Varn** — person/being — Halla's mother, 66, a former smokehouse worker who now keeps the household's bone tallies and teaches… — 08 — _also heard as: —_
+- **Oskel Dravn** — person/being — Ironmaster and Oathkeeper of Oathstone — 08 — _also heard as: —_
+- **Ouren** — person/being — Ailou's son; leader of the clan's young riders — 08 — _also heard as: —_
 
 ## P
 - **The Pale** — region/feature — The far north of Ossland — 03 — _also heard as: —_
@@ -290,6 +343,8 @@
 - **Pall** — power/magic/invention — Necromancy. Raises and drives the dead, binds remains together, and draws the last strength out of the dying — 10 — _also heard as: —_
 - **The Pass Storms** — region/feature — — — 03 — _also heard as: —_
 - **Peer** — person/being — Leviathan — 08 — _also heard as: —_
+- **Peer-scales** — item/material — Material — a leaving — 11 — _also heard as: —_
+- **Peerfall** — place — Shrine-town — 04 — _also heard as: —_
 - **Pell Grubb** — person/being — Body-snatcher who sells warm corpses to the Warm Hand — 08 — _also heard as: —_
 - **The Pilgrims' Way** — region/feature — Road — 03 — _also heard as: —_
 - **Princess Maren Varrow** — person/being — The king's only heir, 19, a gifted Tether caster who bonds with her guards — 08 — _also heard as: —_
@@ -305,6 +360,7 @@
 - **The Reef Sea** — region/feature — Ocean — 03 — _also heard as: —_
 - **Relic Brokers of Lastlight** — faction — Trading company — 07 — _also heard as: —_
 - **Relics of the Ancients** — item/material — Ungodly tools and special relics from the gods — 11 — _also heard as: —_
+- **The Ribcage** — place — Town inside the skeleton of a dead titan — 04 — _also heard as: —_
 - **The Rime Freeze** — region/feature — — — 03 — _also heard as: —_
 - **Rime Shoalfish** — creature/plant — Cold-water schooling fish; wild — 09 — _also heard as: —_
 - **The Rime Wall** — region/feature — Ridge — 03 — _also heard as: —_
@@ -315,6 +371,7 @@
 - **The Ring Ocean** — region/feature — Ocean — 03 — _also heard as: —_
 - **Rovan Dorr** — person/being — An Ashkin man, 61, a former sulfur-works laborer who now repairs household vent grilles and stone flues… — 08 — _also heard as: —_
 - **Rowan Lamplighter** — person/being — A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern… — 08 — _also heard as: —_
+- **Ruinbears** — creature/plant — Titan — a predator grown from bears. Can't be domesticated or ridden — 09 — _also heard as: —_
 - **Ruk the Hollow-Eyed** — person/being — A forge-master of the Ash Concord, 51, and the loudest voice for war with Varrow — 08 — _also heard as: —_
 - **Runa Kett** — person/being — Pale station keeper responsible for Whale's Rest and its winter shelters — 08 — _also heard as: —_
 - **Rush** — person/being — Leviathan — 08 — _also heard as: —_
@@ -325,15 +382,21 @@
 - **Saltmere** — place — City on stilts; seat of the Tide Courts — 04 — _also heard as: —_
 - **The Saltmere Flood** — event/era — The Widow's Night, 1009 AV — 12 — _also heard as: —_
 - **Saltreed** — creature/plant — Reed — wild, and farmed in the Drownlands' marshes — 09 — _also heard as: —_
+- **The Scale-falls** — region/feature — Weather — something falls from a clear sky — 03 — _also heard as: —_
+- **The Scaleseekers** — faction — Order of watchers — 07 — _also heard as: —_
 - **The Scorch Line** — region/feature — Landmark — 03 — _also heard as: —_
+- **The Screaming Ice** — region/feature — Frozen coast — 03 — _also heard as: —_
 - **Seam Kestrels** — creature/plant — Small cliff- and sink-country bird; wild — 09 — _also heard as: —_
 - **Seam Moths** — creature/plant — Insect — wild — 09 — _also heard as: —_
 - **Seamrot** — creature/plant — Sickness from too long near ichor or the Hot Wells: hair falls out, gums bleed, and the skin blisters and… — 09 — _also heard as: —_
 - **The Seams** — region/feature — Lines of ichor — 03 — _also heard as: —_
 - **Seamstone** — item/material — Rock soaked in ichor; faintly warm, and it hums when a relic is near — 11 — _also heard as: —_
+- **Seamwalkers** — people — Human lineage changed by generations of living on the Seam crossings — 05 — _also heard as: —_
 - **Sefa Kessel** — person/being — Corin Kessel's younger sister, 38, next in line for House Kessel — 08 — _also heard as: —_
 - **Shale** — person/being — Clan-mother of the Deepfolk who live in the Sink's western walls, 60 — 08 — _also heard as: —_
 - **Shiver** — person/being — Leviathan — 08 — _also heard as: —_
+- **Shiver Comes South** — situation — Shiver's scream has been felt through the ice further south than anyone remembers — off Bell Harbour, and… — 14 — _also heard as: —_
+- **Shiverfright** — creature/plant — A sickness of terror. The sufferer is seized, at night and then by day, by fits of silent screaming —… — 09 — _also heard as: —_
 - **The Shrine of Five Seats** — place — Ruined shrine — 04 — _also heard as: —_
 - **The Silent Stair** — place — Monastery — 04 — _also heard as: —_
 - **The Sink** — region/feature — East-central Ossland — 03 — _also heard as: —_
@@ -345,6 +408,7 @@
 - **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
 - **The Skill Ladder in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
 - **Sleepwold** — region/feature — South of the known lands across the Mist Sea and the Endless Water, from about 15° south to 62° south,… — 03 — _also heard as: —_
+- **Snow bears** — creature/plant — Bear; wild — 09 — _also heard as: —_
 - **Soot Rats** — creature/plant — Small mammal; wild commensal rodent — 09 — _also heard as: —_
 - **Sootwings** — creature/plant — Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither). Wild;… — 09 — _also heard as: —_
 - **The Southern Embers** — region/feature — Volcanic island chain — 03 — _also heard as: —_
@@ -368,6 +432,7 @@
 - **The Swallowing of Old Varrow** — event/era — The night of 9 Deepcold, 412 AV — 12 — _also heard as: —_
 
 ## T
+- **Taima Seo** — person/being — Listener of the Clan of the Grandmother — 08 — _also heard as: —_
 - **Talla Reed** — person/being — Tidekin boatwright and keeper of Reedwake's shared landing — 08 — _also heard as: —_
 - **Tallow** — person/being — Sink Crawler — 08 — _also heard as: —_
 - **The Teeth** — region/feature — Volcanic island chain — 03 — _also heard as: —_
@@ -386,11 +451,15 @@
 - **Tidekin** — people — Human lineage adapted to the sea — 05 — _also heard as: —_
 - **Tidekin Culture** — culture/religion/language — The Tidekin of the Drownlands — 06 — _also heard as: —_
 - **Tidespeak** — culture/religion/language — The Tidekin — 06 — _also heard as: —_
+- **Titanglass** — item/material — Material — a leaving — 11 — _also heard as: —_
 - **Titans** — creature/plant — Titan — giant wild land beasts (our stories' titans, but beasts, not gods or giants). Wild; can't be… — 09 — _also heard as: —_
 - **Tithe** — power/magic/invention — Moves pain, wounds, and sickness from one body to another. Its casters are called tithers — 10 — _also heard as: Tide_
 - **Tither** — person — a caster of Tithe — 10 — _also heard as: —_
 - **The Tithers' Guild** — faction — Guild of tithers — 07 — _also heard as: —_
 - **Tomas Reed** — person/being — Relic broker in Lastlight and Sable Wren's only friend there — 08 — _also heard as: —_
+- **Torvek Halune** — person/being — Whaling captain of the ship *Patience*, out of Whalesrest — 08 — _also heard as: —_
+- **Trade in the Walking Country** — government — — — 13 — _also heard as: —_
+- **The Two Empty Years** — situation — No Peer-scale has fallen at Peerfall for two years — the longest gap in the Scaleseekers' four centuries .… — 14 — _also heard as: —_
 
 ## U
 - **Understone Mites** — creature/plant — Minute cave arthropod; wild — 09 — _also heard as: —_
@@ -414,7 +483,14 @@
 
 ## W
 - **Wailers** — creature/plant — Ambush fish — wild; can't be tamed or ridden — 09 — _also heard as: —_
+- **The Wake Steppe** — region/feature — Grazed steppe and tundra — 03 — _also heard as: —_
+- **Wake-goats** — creature/plant — Domestic goat; ridden by children, milked and shorn — 09 — _also heard as: —_
+- **Wake-grass** — creature/plant — Plant — tall grass — 09 — _also heard as: —_
+- **Wake-speech** — culture/religion/language — The Wakefolk; spoken as a trade tongue on the Ninefold Coast — 06 — _also heard as: —_
+- **Wakefolk** — people — Human — 05 — _also heard as: —_
+- **Wakefolk Ways** — culture/religion/language — The Wakefolk clans of the Wake Steppe — 06 — _also heard as: —_
 - **The Walking Country** — region/feature — The whole far north, from about 50° north to the pole and round much of the world (longitude −131° to… — 03 — _also heard as: —_
+- **The Walking Faith** — culture/religion/language — The Wakefolk, and many coast villages — 06 — _also heard as: —_
 - **The War of Ash** — event/era — 1104 – 1131 AV — 12 — _also heard as: —_
 - **The Ward Ledger of Saltmere** — term — Hospital record — 19 — _also heard as: —_
 - **Warden's Hook** — item/material — Polearm — 11 — _also heard as: —_
@@ -426,11 +502,14 @@
 - **Warm Raising** — power/magic/invention — Raises a freshly dead body as a husk that obeys simple commands — 10 — _also heard as: —_
 - **Warmcrack Skink** — creature/plant — Small native lizard; wild — 09 — _also heard as: —_
 - **The Weeping Grove** — place — Sacred grove — 04 — _also heard as: —_
+- **Wenna Thole** — person/being — Keeper of the Count of the Scaleseekers ; 52, Wakefolk-born, raised at Peerfall — 08 — _also heard as: —_
 - **The Western Deep** — region/feature — Ocean — 03 — _also heard as: —_
 - **Whale's Rest** — place — Pale coastal station and winter shelter — 04 — _also heard as: —_
+- **Whalesrest** — place — City — first of the Ninefold — 04 — _also heard as: —_
 - **What a Body Can Pay** — power/magic/invention — — — 10 — _also heard as: —_
 - **What Common Casts Cost** — power/magic/invention — — — 10 — _also heard as: —_
 - **Where the Leviathans Are** — situation — Ten of the seventeen leviathans have been placed in the world — 14 — _also heard as: —_
+- **The White Crown** — region/feature — Ice cap — 03 — _also heard as: —_
 - **Who Casts** — power/magic/invention — — — 10 — _also heard as: —_
 - **Widow's Lace** — creature/plant — Flower — wild; it can't be grown — 09 — _also heard as: —_
 - **The Widow's Tides** — region/feature — Tidal event — 03 — _also heard as: —_
@@ -441,3 +520,4 @@
 ## Y
 - **The Yokebloom** — item/material — Relic — a living plant, and the paste made from it, called yoke — 11 — _also heard as: —_
 - **Yore** — person/being — Leviathan — 08 — _also heard as: —_
+- **Ysse the Unflinching** — person/being — Leader of the Answerers ; 47, Ninefold-born, deaf in her left ear and grey on that side of her head — 08 — _also heard as: —_

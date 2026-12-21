@@ -511,3 +511,101 @@ _Alliances, rivalries, wars, treaties between factions._
 - **Ledger School vs. Ember School** — the College's internal feud.
 - **The Deep Clans vs. the Relic Brokers** — fighting over the Sink's walls.
 - **The Cold Accord** — every crown except the Pale Holds has signed it.
+
+## The Walking Country
+_Beyond the known lands; unknown to them._
+
+### The Ninefold Compact `[CANON]`
+- **Type:** League of nine cities
+- **Goals:** Keep the peace among the nine; share the whaling grounds by oath; keep the iron and oil flowing; keep Shiver to the north.
+- **Leader(s):** The First Oath, Kaldra Ivrun of Whalesrest [[08 > Kaldra Ivrun]]
+- **Structure / ranks:** The nine Oathkeepers, one per city, sitting in the Oath Hall under the First Oath (always Whalesrest's Oathkeeper). Under them the crews, guilds and Roll-keepers.
+- **Headquarters:** The Oath Hall in Whalesrest [[04 > Whalesrest]]
+- **Territory / reach:** The Ninefold Coast and the lower Long Melt.
+- **Membership and who can join:** The nine cities. A tenth has never been admitted.
+- **Symbol / colors / motto:** Nine iron rings linked in a circle; black and sea-grey. *Vost ar kel* — "I stand on it."
+- **Resources and strength:** About 600 whaling boats and 40 large ships; the only iron on the continent; whale oil sold as far as the Teeth; city militias of about 30,000.
+- **In numbers:** About 1.9 million people under the Compact.
+- **Allies:** The Following Clans, by trade.
+- **Enemies:** None open; Hookfast from within.
+- **Standing with others:** The Following Clans: friendly (+1) · the Glass Midwives: wary (−1) · the Answerers: hostile (−2) in public, and paid in secret · the Scaleseekers: wary (−1)
+- **History:** Sworn about 489 AV by nine whaling clans who had nearly burned each other out. Has held for over eight hundred years through two wars with Hookfast and the Great Melt of 1105 AV.
+- **Secrets:** The First Oath's bargain under the Oath Hall: a child sent to the Answerers each winter, for Shiver to keep north [[04 > Whalesrest]].
+- **Current state:** Strained by Hookfast's poaching and Oathstone's failing iron [[14 > The Ninth Oath Broken]].
+- **Connected entries:** [[13 > The Ninefold Compact (government)]], [[06 > The Oath]]
+
+### The Following Clans `[CANON]`
+- **Type:** Nomad clans (about four hundred)
+- **Goals:** Follow their titans; keep their circuits; trade glass for iron.
+- **Leader(s):** Each clan's Walker. No one leads them all; the Great Gathering settles feuds.
+- **Structure / ranks:** Clans, each named for its titan; within them hearths; the Walker over all. The largest clans: **the Clan of the Grandmother**, **the Antler Clan** (following the Antlered Quiet), **the Clan of the Long Shadow**, and **the Clan of the Ribcage**, which stayed to harvest its dead titan.
+- **Headquarters:** None; the Great Gathering meets at the edge of the Kneeling Fields every seven years.
+- **Territory / reach:** The Wake Steppe [[03 > The Wake Steppe]]
+- **Membership and who can join:** Born, married in, or adopted after a titan rite.
+- **Symbol / colors / motto:** Each clan its titan's mark. *Kenna tauma?* — "Whose wake?"
+- **Resources and strength:** Goat herds, glass, and the titans themselves, which no one dares come near. Every clan can field hundreds of riders on steppe ponies.
+- **In numbers:** About 14 million people.
+- **Allies:** The Glass Midwives
+- **Enemies:** Each other, over circuits that cross.
+- **Standing with others:** The Ninefold Compact: friendly (+1), grudgingly · the Glass Midwives: allied (+2) · the Answerers: hostile (−2)
+- **History:** As old as the titans' circuits. The worst war in memory was the **Crossing War** about 1040 AV, when two clans' titans' circuits came to cross and the clans fought for nineteen years.
+- **Secrets:** Some clans have begun leading their titans — driving them with fire to richer grass — which breaks everything the Walking Faith teaches.
+- **Current state:** Clans gathering round the dying Grandmother [[14 > Grandmother Is Dying]].
+- **Connected entries:** [[06 > Wakefolk Ways]], [[13 > The Following Law]]
+
+### The Glass Midwives `[CANON]`
+- **Type:** Order of Seamwalkers
+- **Goals:** Tend the newborn titans through their first years, until they are big enough to walk the steppe; keep the crossings; guide the clans to their titans.
+- **Leader(s):** Ithe, the eldest midwife [[08 > Ithe]]
+- **Structure / ranks:** Midwives (grown women and men alike), apprentices, and the dying, who stay on the glass to the end.
+- **Headquarters:** Midwife Camp on the Kneeling Fields [[04 > Midwife Camp]]
+- **Territory / reach:** The Seam crossings of the Wake Steppe.
+- **Membership and who can join:** Seamwalkers, and the rare Wakefolk child the glass "calls" — one who doesn't sicken as fast as others.
+- **Symbol / colors / motto:** A kneeling calf in glass. "What the glass gives, we keep."
+- **Resources and strength:** Knowledge no one else has, and the titans' trust; nearly no wealth.
+- **In numbers:** About 2,000 midwives
+- **Allies:** The Following Clans
+- **Enemies:** None open.
+- **Standing with others:** The Following Clans: allied (+2) · the Ninefold Compact: wary (−1) · the Scaleseekers: friendly (+1)
+- **History:** Older than anyone's memory.
+- **Secrets:** They choose which beasts become titans, by leading them onto the glass — and they have led bears.
+- **Current state:** Watching over the Midwinter Calf [[14 > The Midwinter Calf]].
+- **Connected entries:** [[03 > The Kneeling Fields]], [[05 > Seamwalkers]]
+
+### The Answerers `[CANON]`
+- **Type:** Cult
+- **Goals:** To feed the Cold, so that Shiver keeps to the north; to learn to hear the scream without breaking.
+- **Leader(s):** Ysse the Unflinching [[08 > Ysse the Unflinching]]
+- **Structure / ranks:** The Unflinching (those who have heard the scream close and lived), the Listening, and the Given — children handed over by the Ninefold each winter.
+- **Headquarters:** A hall cut into the ice cliffs past Bell Harbour.
+- **Territory / reach:** The Screaming Ice and the north coast; agents in every Ninefold city.
+- **Membership and who can join:** Anyone who walks north alone to the Screaming Ice and comes back.
+- **Symbol / colors / motto:** An open mouth with no tongue. "Answer, don't run."
+- **Resources and strength:** Fear, and the Compact's secret payments.
+- **In numbers:** About 300
+- **Allies:** The Ninefold Compact, secretly
+- **Enemies:** The Following Clans; anyone who learns what happens to the Given.
+- **Standing with others:** The Ninefold Compact: secretly allied (+2) · the Following Clans: hostile (−2)
+- **History:** Since before the Compact. They were there when the nine clans first swore.
+- **Secrets:** The Given are walked out onto the Screaming Ice at midwinter and left to hear the scream until they stop screaming back. Shiver has never once kept north because of it; Dread enjoys the fear, nothing more [[08 > Dread]].
+- **Current state:** Uneasy: Shiver has been felt further south this winter than ever [[14 > Shiver Comes South]].
+- **Connected entries:** [[03 > The Screaming Ice]], [[06 > The Oath]]
+
+### The Scaleseekers `[CANON]`
+- **Type:** Order of watchers
+- **Goals:** To find every scale that falls; to learn what drops them; to be the one who sees it.
+- **Leader(s):** Wenna Thole, Keeper of the Count [[08 > Wenna Thole]]
+- **Structure / ranks:** Watchers, Finders (who have found a scale) and the Keeper of the Count.
+- **Headquarters:** Peerfall [[04 > Peerfall]]
+- **Territory / reach:** The steppe skies; agents who buy scales across the continent.
+- **Membership and who can join:** Anyone who will spend their life looking up.
+- **Symbol / colors / motto:** A white scale on blue. "Something is looking."
+- **Resources and strength:** A hoard of about 1,100 scales — the most valuable leavings in the Walking Country — and the wealth that buying and selling them brings.
+- **In numbers:** About 1,500
+- **Allies:** The Glass Midwives
+- **Enemies:** Thieves; the Ninefold, who want the scales for their iron.
+- **Standing with others:** The Glass Midwives: friendly (+1) · the Ninefold Compact: wary (−1)
+- **History:** Founded about four hundred years ago by the girl a scale fell to.
+- **Secrets:** Wenna Thole has been selling scales to Oathstone and recording them as never found.
+- **Current state:** No scale has fallen in two years; the order is frightened.
+- **Connected entries:** [[03 > The Scale-falls]], [[11 > Peer-scales]]

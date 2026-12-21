@@ -865,6 +865,152 @@ _Every living thing that isn't a person: animals, monsters, dragons, plants, and
 - **Legends and folklore:** None recorded.
 - **Connected entries:** [[09 > Barrens Basilisks]], [[09 > Vent Lizards]], [[03 > The Warm Barrens]].
 
+## The Walking Country: Beasts and Plants
+_Beyond the known lands; unknown to them._
+
+### Hillbacks `[CANON]`
+- **Type:** Titan — a grazer grown from musk-ox-like steppe cattle [[09 > Titans]]. Can't be domesticated or ridden.
+- **Appearance and size:** Shaggy, humped, horned beasts 80 to 160 metres at the shoulder, so long-lived that wake-grass, moss and even small trees grow in their hair. Hides crusted with ichor-glass; joints glowing where the bone shows.
+- **Habitat:** The Wake Steppe [[03 > The Wake Steppe]]
+- **Numbers and range:** About 220 in the Walking Country, each walking a fixed circuit of 2,000 to 6,000 km that takes years to complete.
+- **Diet and behavior:** Graze grass, moss and scrub, about four thousand tonnes a day each. Slow, placid and almost blind; they turn their backs to the Crown Winds and stand still for days in storms.
+- **Abilities / weaknesses:** Ichor bears their weight [[11 > Leavings]]; nothing but a ruinbear can hurt one. All die of Seamrot in the end, over centuries.
+- **Danger level:** Extreme if you're underfoot; otherwise gentle.
+- **Intelligence:** Animal; they know their clan's smell.
+- **Uses (hunting, taming, materials):** Never hunted. Followed. Their shed glass, hair and in the end their bones are the Walking Country's greatest wealth.
+- **Legends and folklore:** The Walking Gods of the Wakefolk [[06 > The Walking Faith]].
+- **Connected entries:** [[08 > Old Grandmother]], [[07 > The Following Clans]]
+
+### Crownelk `[CANON]`
+- **Type:** Titan — grown from elk. Can't be domesticated or ridden.
+- **Appearance and size:** Elk 120 to 300 metres tall at the antler tips; the antlers are ichor-glass, shed each spring and regrown, and ring in the wind.
+- **Habitat:** The eastern Wake Steppe and the edge of the Black Taiga
+- **Numbers and range:** About 60
+- **Diet and behavior:** Browse and graze; bulls fight in autumn, and the clash of glass antlers is heard a hundred kilometres away.
+- **Abilities / weaknesses:** Faster than hillbacks; easily startled.
+- **Danger level:** Extreme in the rut.
+- **Intelligence:** Animal
+- **Uses (hunting, taming, materials):** Their shed antlers are the finest titanglass [[11 > Titanglass]].
+- **Legends and folklore:** The ringing of their antlers is said to be the dead calling their clans home.
+- **Connected entries:** [[08 > The Antlered Quiet]]
+
+### Ruinbears `[CANON]`
+- **Type:** Titan — a predator grown from bears. Can't be domesticated or ridden.
+- **Appearance and size:** Bears 60 to 100 metres long, their fur fallen out in patches over glass-armoured hide, their teeth glowing like the joints of other titans.
+- **Habitat:** Anywhere titans graze
+- **Numbers and range:** Fewer than ten in the Walking Country.
+- **Diet and behavior:** They hunt other titans — the old, the sick, the newborn — and eat them alive over days. In lean years they eat whole camps.
+- **Abilities / weaknesses:** Fast, cunning, and armoured; only another titan can stop one.
+- **Danger level:** Beyond measure
+- **Intelligence:** Animal, but cunning
+- **Uses (hunting, taming, materials):** None.
+- **Legends and folklore:** Wakefolk say a ruinbear is a titan that ate a person once and liked it. The truth is worse: the Glass Midwives made every one of them [[07 > The Glass Midwives]].
+- **Connected entries:** [[08 > The Grey Hunger]]
+
+### Wake-goats `[CANON]`
+- **Type:** Domestic goat; ridden by children, milked and shorn.
+- **Appearance and size:** Small, long-haired, black or red-brown, with spiralled horns.
+- **Habitat:** The Wake Steppe, with the clans
+- **Numbers and range:** About 90 million
+- **Diet and behavior:** Graze the fresh wake-grass that springs up behind a titan; follow the titan by smell even without a herder.
+- **Abilities / weaknesses:** Hardy in cold; die quickly in wet.
+- **Danger level:** None
+- **Intelligence:** Animal; cleverer than sheep
+- **Uses (hunting, taming, materials):** Milk, blood, meat, hair for felt, horn and hide. The Wakefolk's whole living.
+- **Legends and folklore:** A goat that strays from the wake is an omen of a death in the clan.
+- **Connected entries:** [[05 > Wakefolk]]
+
+### Glass-ticks `[CANON]`
+- **Type:** Parasite
+- **Appearance and size:** Ticks the size of a fist, their backs glassy with ichor, living in titans' hair.
+- **Habitat:** On titans
+- **Numbers and range:** Millions on every titan.
+- **Diet and behavior:** Drink titan blood, which is thick with ichor. Drop off in autumn and burrow into the dung-hills.
+- **Abilities / weaknesses:** Fall off by the thousand when a titan shakes; a fallen glass-tick will bite anything warm.
+- **Danger level:** Low; their bites fester and carry Seamrot.
+- **Intelligence:** None
+- **Uses (hunting, taming, materials):** Their glassy backs are ground for the cheapest leaving-dust.
+- **Legends and folklore:** —
+- **Connected entries:** [[09 > Seamrot]]
+
+### Snow bears `[CANON]`
+- **Type:** Bear; wild
+- **Appearance and size:** White-coated bears about three metres long.
+- **Habitat:** The Black Taiga and the coast
+- **Numbers and range:** Common
+- **Diet and behavior:** Seal, fish, berries, carrion; follow titan circuits to scavenge.
+- **Abilities / weaknesses:** Strong swimmers.
+- **Danger level:** High
+- **Intelligence:** Animal
+- **Uses (hunting, taming, materials):** Fur and fat.
+- **Legends and folklore:** Every ruinbear was once a snow bear.
+- **Connected entries:** [[09 > Ruinbears]]
+
+### Dung-larks `[CANON]`
+- **Type:** Bird; wild
+- **Appearance and size:** Brown larks, hand-sized, in flocks of thousands.
+- **Habitat:** The Wake Steppe, on dung-hills
+- **Numbers and range:** Uncountable
+- **Diet and behavior:** Eat the beetles and seeds of the dung-hills; their song fills the steppe in spring.
+- **Abilities / weaknesses:** —
+- **Danger level:** None
+- **Intelligence:** Animal
+- **Uses (hunting, taming, materials):** Netted and eaten.
+- **Legends and folklore:** When the larks go silent, a ruinbear is near.
+- **Connected entries:** —
+
+### Wake-grass `[CANON]`
+- **Type:** Plant — tall grass
+- **Appearance and size:** Head-high golden grass with heavy seed-heads.
+- **Habitat:** The titans' dung-hills [[03 > The Wake Steppe]]
+- **Numbers and range:** Wherever titans have passed
+- **Diet and behavior:** Springs up within a year of a dung heap and grows for about ten years before the steppe takes it back.
+- **Abilities / weaknesses:** Needs dung; dies out without titans.
+- **Danger level:** None
+- **Intelligence:** —
+- **Uses (hunting, taming, materials):** The Wakefolk harvest its seed for porridge and flat bread and graze their goats on it.
+- **Legends and folklore:** "The titan eats the world and gives back bread."
+- **Connected entries:** [[08 > Old Grandmother]]
+
+### Glassmoss `[CANON]`
+- **Type:** Plant — moss
+- **Appearance and size:** A pale moss that grows on titan hide and bone, threaded with glassy filaments.
+- **Habitat:** On living and dead titans
+- **Numbers and range:** Common
+- **Diet and behavior:** Feeds on the ichor in titan hide.
+- **Abilities / weaknesses:** Glows faintly at night.
+- **Danger level:** Low; handling it for long gives Seamrot.
+- **Intelligence:** —
+- **Uses (hunting, taming, materials):** Burned in lamps; packed into wounds by the Wakefolk, which helps them close and slowly poisons them.
+- **Legends and folklore:** —
+- **Connected entries:** [[04 > The Ribcage]]
+
+### Ironpine `[CANON]`
+- **Type:** Plant — conifer
+- **Appearance and size:** Black-barked pine up to 40 metres, its wood so dense it barely floats.
+- **Habitat:** The Black Taiga [[03 > The Black Taiga]]
+- **Numbers and range:** Common
+- **Diet and behavior:** —
+- **Abilities / weaknesses:** Burns hot and slow; Oathstone's furnaces run on its charcoal.
+- **Danger level:** None
+- **Intelligence:** —
+- **Uses (hunting, taming, materials):** Ship keels, harpoon shafts, charcoal.
+- **Legends and folklore:** —
+- **Connected entries:** [[04 > Oathstone]]
+
+### Bloodberries `[CANON]`
+- **Type:** Plant — shrub
+- **Appearance and size:** Low thorny shrub with dark red berries.
+- **Habitat:** The taiga and the steppe's edges
+- **Numbers and range:** Common
+- **Diet and behavior:** Fruits in late summer.
+- **Abilities / weaknesses:** —
+- **Danger level:** None
+- **Intelligence:** —
+- **Uses (hunting, taming, materials):** Eaten dried through winter; keeps off scurvy; the juice dyes felt red.
+- **Legends and folklore:** —
+- **Connected entries:** —
+
 ## Ecosystems and Food Chains
 - **Greyroot:** Birches and cherries above; the Mycel under everything, eating whatever dies.
 - **The Sink:** Fog, lichen, blind insects, Sink crawlers, Seam moths, Sink hydras near the Seams, and whatever falls in.
@@ -1168,3 +1314,22 @@ These observations are reliable within the experience that produced them. They c
 - **Cause and spread:** Poison, salt, fire, or cutting the threads off from the rest of the network; the dead part stays dead, and the rest of the network goes on.
 - **Connected entries:** [[09 > The Mycel]], [[09 > Choir-walkers]], [[24 > Disease and Pathology Atlas]]
 
+### Glasslung `[CANON]`
+- **What it is:** Ichor-glass dust settling in the lungs, which harden, crystallise and stop. Unknown in the known lands.
+- **Where:** The Walking Country — the Ribcage and every titan boneyard, the Silt Bars at Icemouth, the Kneeling Fields [[04 > The Ribcage]]
+- **How deadly:** Fatal once breathing is short; slow.
+- **How it spreads:** It doesn't pass between people. It comes from breathing glass dust while cutting titan bone, grinding glass or digging the glass fields.
+- **How fast:** A cough after a season of work; death in three to ten years.
+- **Cure:** None. A Quicken caster can grow new lung for a time, at a terrible cost.
+- **What people believe:** That the dead titan is taking its due. Traders say a wet cloth over the mouth is enough; it isn't.
+- **Connected entries:** [[24 > Disease and Pathology Atlas]], [[11 > Titanglass]]
+
+### Shiverfright `[CANON]`
+- **What it is:** A sickness of terror. The sufferer is seized, at night and then by day, by fits of silent screaming — mouth wide, no sound — and in the end can't stop. Unknown in the known lands.
+- **Where:** The north coast of the Walking Country, Bell Harbour, and among those who have heard Shiver's scream close [[03 > The Screaming Ice]]
+- **How deadly:** Rarely kills directly; the fits leave people unable to eat or sleep, and many walk into the sea.
+- **How it spreads:** Not from person to person. It comes from hearing Shiver's scream close, or for long.
+- **How fast:** Fits begin days or weeks after the scream.
+- **Cure:** None known. Vigil casters can quiet a sufferer for a night.
+- **What people believe:** The Answerers say it is the Cold claiming its own and that the strong can learn to answer it. Most coast folk say it's catching and drive sufferers out.
+- **Connected entries:** [[08 > Shiver]], [[07 > The Answerers]], [[24 > Disease and Pathology Atlas]]

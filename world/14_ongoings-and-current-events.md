@@ -91,6 +91,51 @@ _Entry template:_
 - **Current state:** Held still in the Stillness. Seven haven't been placed yet: Shiver, Gulf, Mute, and Fathom live in the deep; Lode is in the rock; Peer is never seen; Flicker is never the same shape twice.
 - **Last updated:** 9 Longdark, 1312 AV
 
+### Grandmother Is Dying `[CANON]`
+- **Started:** Autumn 1312 AV
+- **What is happening:** Old Grandmother, the hillback the Clan of the Grandmother has followed for a hundred years, is in the last stage of Seamrot: her hind legs are turning to glass and she lies down for days at a time [[08 > Old Grandmother]]. Ailou means to lead the clan to the Kneeling Fields to find a new titan; her son Ouren has already sold the bones to a Whalesrest merchant; and the Grey Hunger, a ruinbear, is moving toward the dying titan from the east.
+- **Who is involved:** Ailou of the Grandmother, Ouren, Taima Seo, the Clan of the Grandmother, the Grey Hunger, Whalesrest merchants [[07 > The Following Clans]]
+- **Where:** The northern Wake Steppe [[03 > The Wake Steppe]]
+- **Stakes:** A clan of about 30,000 people and the richest carcass in a century; whether the clan stays and grows rich and sick like the Ribcage, or follows on; whether the ruinbear eats Grandmother alive first.
+- **Current state:** Taima Seo gives Grandmother about a season. The ruinbear is perhaps two months away.
+- **Last updated:** 9 Longdark, 1312 AV
+
+### The Ninth Oath Broken `[CANON]`
+- **Started:** Seedfall 1312 AV, when a Whalesrest crew found a burned whale carcass on its own grounds
+- **What is happening:** Hookfast has been taking whales on Whalesrest's grounds for two years and burning the carcasses at sea [[04 > Hookfast]]. Kaldra Ivrun has called the nine Oathkeepers to the Oath Hall at the Long Night to judge Hookfast. Imra Vost will not stand forsworn in front of her city; Oskel Dravn is selling harpoons to both.
+- **Who is involved:** Kaldra Ivrun, Imra Vost, Oskel Dravn, the nine Oathkeepers [[07 > The Ninefold Compact]]
+- **Where:** Whalesrest and Hookfast
+- **Stakes:** The Compact's first war in two hundred years, or Hookfast's leaving it.
+- **Current state:** Oathkeepers travelling to Whalesrest for the Long Night.
+- **Last updated:** 9 Longdark, 1312 AV
+
+### Shiver Comes South `[CANON]`
+- **Started:** Ashfall 1312 AV
+- **What is happening:** Shiver's scream has been felt through the ice further south than anyone remembers — off Bell Harbour, and once, faintly, in Whalesrest's fjord [[08 > Shiver]]. Animals are fleeing south along the coast; Shiverfright has broken out in Bell Harbour [[09 > Shiverfright]]. The Answerers say the Cold is hungry; Torvek Halune is fitting the *Patience* to sail north in winter to hunt it.
+- **Who is involved:** The Answerers, Torvek Halune, Hadde Marrun, Bell Harbour, Kaldra Ivrun [[07 > The Answerers]]
+- **Where:** The north and east of the Ninefold Coast [[03 > The Screaming Ice]]
+- **Stakes:** Lives in Bell Harbour; whether the Compact gives the Answerers more children; whether anyone learns what becomes of the Given.
+- **Current state:** Bell Harbour's bell rang four times last month.
+- **Last updated:** 9 Longdark, 1312 AV
+
+### The Midwinter Calf `[CANON]`
+- **Started:** Deepcold 1311 AV
+- **What is happening:** A titan-calf was born on the Kneeling Fields in midwinter, when no calf has ever been born. The Glass Midwives call it a sign; the clans are arguing over which of them it will lead. Ithe knows what no one else does: it is a bear cub she led onto the glass herself, and it is growing into a ruinbear [[08 > Ithe]].
+- **Who is involved:** Ithe and the Glass Midwives; every clan that hopes to follow it [[07 > The Glass Midwives]]
+- **Where:** Midwife Camp, the Kneeling Fields [[04 > Midwife Camp]]
+- **Stakes:** A ruinbear raised by the people who made it; the trust between the midwives and the clans.
+- **Current state:** About the size of a house, and gentle — so far.
+- **Last updated:** 9 Longdark, 1312 AV
+
+### The Two Empty Years `[CANON]`
+- **Started:** 1310 AV
+- **What is happening:** No Peer-scale has fallen at Peerfall for two years — the longest gap in the Scaleseekers' four centuries [[07 > The Scaleseekers]]. Wenna Thole has kept the order calm while selling its hoard to Oathstone. No one in the Walking Country knows that Peer has been flying over other lands, keeping just ahead of Fork [[08 > Fork]].
+- **Who is involved:** Wenna Thole, the Scaleseekers, Oskel Dravn
+- **Where:** Peerfall [[04 > Peerfall]]
+- **Stakes:** The order's faith; the scale-steel in Oathstone's furnaces.
+- **Current state:** The Watching Field is swept every morning.
+- **Last updated:** 9 Longdark, 1312 AV
+
 ## The Present Day Beneath the Headlines
 
 _This section describes the practical condition of the world at the same frozen moment: 9 Longdark, 1312 AV, midday. These are concurrent pressures, not a sequence of new events. No outcome below has occurred merely because its consequences are foreseeable._

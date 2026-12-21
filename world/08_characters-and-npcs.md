@@ -1169,6 +1169,305 @@ Grey Plover's family has nineteen people and three carts. Their maps are not sim
 
 She raised Sable after Seamrot killed Sable's parents. Their bond is not a simple parent-child arrangement now that Sable is an adult. Grey Plover wants her safe, but Sable's work takes her into the Sink and toward the very dangers Grey Plover has spent a lifetime avoiding. She is considering the Lantern College's guiding work because it may provide coin for the family, while fearing that the expedition will treat Hollowborn knowledge as expendable equipment.
 
+## The Walking Country
+_People beyond the known lands. None of them knows the known lands exist._
+
+### Kaldra Ivrun `[CANON]`
+- **Also known as:** The First Oath, the Old Rope
+- **Role / title:** Oathkeeper of Whalesrest and First Oath of the Ninefold Compact
+- **People / species:** Ninefold folk [[05 > Ninefold Folk]]
+- **Age and birth date:** 58; born 14 Thaw, 1254 AV
+- **Appearance:** Tall, grey, weathered, with a rope scar round her left wrist from the boat she was dragged under at twenty. Wears nine ivory thumb-rings, one for each city.
+- **Personality:** Patient, dry, hard to surprise; believes the Compact is the only thing standing between the coast and a hundred years of burning boats.
+- **Voice / speech habits:** Speaks quietly so people lean in; ends every decision with "Vost ar kel."
+- **Home / where found:** The Oath Hall, Whalesrest [[04 > Whalesrest]]
+- **Faction(s):** The Ninefold Compact [[07 > The Ninefold Compact]]
+- **Skills and abilities:** A whaler's daughter who was a harpooner before she was a politician; knows every crew and every grudge on the coast.
+- **Goals and motivations:** To hold the Compact together through Hookfast's poaching and the failing iron, and to hand it on whole.
+- **Fears and weaknesses:** That the bargain under the Oath Hall will come out; that it was never needed.
+- **Family and relationships:** Widowed; a daughter who captains a Whalesrest ship and does not speak to her.
+- **Allies:** Oskel Dravn (she thinks); the Roll-keepers.
+- **Enemies:** Imra Vost.
+- **Backstory:** Chosen First Oath at 49 after the last one died at sea. On her first Long Night as First Oath she was taken to the room under the Oath Hall and shown the bargain, and that winter she sent her first child north.
+- **Secrets:** She has sent nine children to the Answerers. She has begun to doubt the bargain does anything.
+- **Current situation:** Calling the Oathkeepers to the Oath Hall to judge Hookfast [[14 > The Ninth Oath Broken]].
+- **Alive / dead / unknown:** Alive
+- **Connected entries:** [[07 > The Answerers]], [[13 > The Ninefold Compact (government)]]
+- **Drives:** To keep the Compact whole; to bring Hookfast to heel without a war; to learn whether the bargain works without anyone finding out she asked; to make peace with her daughter before she dies.
+- **Temper:** Bold 6 · Ambitious 6 · Honest 4 · Kind 5 · Devout 7 · Loyal 9 · Rash 3
+- **Bonds:** Imra Vost: hostile (−2) · Oskel Dravn: friendly (+1) — she doesn't know he's lying to her · Ysse the Unflinching: wary (−1), but she pays her · Torvek Halune: friendly (+1) · Hadde Marrun: neutral (0)
+- **Magic:** None
+- **Health:** Strong for her age; aching joints from forty winters of cold.
+- **Means:** The Compact's treasury and Whalesrest's fleet.
+- **Knows:** The bargain under the Oath Hall; every Oath Roll on the coast by heart; that Hookfast is poaching, though not how much.
+- **Speaks:** Oathtongue, Wake-speech
+
+### Imra Vost `[CANON]`
+- **Also known as:** The Hook
+- **Role / title:** Oathkeeper of Hookfast
+- **People / species:** Ninefold folk [[05 > Ninefold Folk]]
+- **Age and birth date:** 44; born 2 Ember, 1268 AV
+- **Appearance:** Short, broad and fast, black-haired with a white streak, three fingers missing from her left hand to a harpoon line.
+- **Personality:** Fearless, proud and quick to anger; thinks the Compact is Whalesrest's chain on everyone else.
+- **Voice / speech habits:** Loud; swears by the Cold; laughs at funerals.
+- **Home / where found:** Hookfast [[04 > Hookfast]]
+- **Faction(s):** Hookfast; the Ninefold Compact, unwillingly
+- **Skills and abilities:** The best whaler on the coast; a born leader of crews.
+- **Goals and motivations:** To make Hookfast first among the nine, or free of them.
+- **Fears and weaknesses:** Being forsworn in front of her city; her temper.
+- **Family and relationships:** Five children, all at sea.
+- **Allies:** Oskel Dravn, who sells her harpoons.
+- **Enemies:** Kaldra Ivrun.
+- **Backstory:** Took three whales in one day at nineteen and was Oathkeeper by thirty-five.
+- **Secrets:** Her crews have taken about forty whales from Whalesrest's grounds in two years and burned them at sea.
+- **Current situation:** Summoned to the Oath Hall to answer for the poaching.
+- **Alive / dead / unknown:** Alive
+- **Connected entries:** [[14 > The Ninth Oath Broken]]
+- **Drives:** To win Hookfast the northern grounds; to never stand forsworn; to break Whalesrest's hold on the Compact; to keep her crews fed.
+- **Temper:** Bold 9 · Ambitious 9 · Honest 3 · Kind 2 · Devout 3 · Loyal 6 · Rash 7
+- **Bonds:** Kaldra Ivrun: hostile (−2) · Oskel Dravn: friendly (+1) · Torvek Halune: close (+2) — she sailed under him once
+- **Magic:** None
+- **Health:** Strong; a bad knee.
+- **Means:** Hookfast's crews and forges; about 140 boats.
+- **Knows:** Where the whales really are this year.
+- **Speaks:** Oathtongue
+
+### Torvek Halune `[CANON]`
+- **Also known as:** Grey Torvek
+- **Role / title:** Whaling captain of the ship *Patience*, out of Whalesrest
+- **People / species:** Ninefold folk [[05 > Ninefold Folk]]
+- **Age and birth date:** 51; born 27 Rot, 1261 AV
+- **Appearance:** Big, stooped, his hair gone white in a night eleven years ago. Carries his brother's jawbone on a cord round his neck.
+- **Personality:** Brave past reason, honest, haunted; has made killing Shiver the only thing left that matters.
+- **Voice / speech habits:** Barely speaks; when he does, it's about the north.
+- **Home / where found:** Aboard the *Patience*, Whalesrest harbour
+- **Faction(s):** Whalesrest crews
+- **Skills and abilities:** A great sailor and ice-pilot; has gone further north than anyone living and come back.
+- **Goals and motivations:** To find Shiver and kill it.
+- **Fears and weaknesses:** Sleep, which brings back the scream.
+- **Family and relationships:** His brother and his whole crew died on the Screaming Ice in 1301 AV; he was found on the ice, alone, holding his brother's head.
+- **Allies:** Hadde Marrun; Imra Vost, who would give him boats.
+- **Enemies:** The Answerers, whom he blames.
+- **Backstory:** Once Kaldra Ivrun's best captain. Since 1301 AV he has gone north every summer and found nothing.
+- **Secrets:** He has heard Shiver's scream every night since 1301 AV.
+- **Current situation:** Fitting the *Patience* with Oathstone's heaviest harpoons for a winter voyage north — which no one has ever made.
+- **Alive / dead / unknown:** Alive
+- **Connected entries:** [[08 > Shiver]], [[14 > Shiver Comes South]]
+- **Drives:** To hunt Shiver; to learn what happened to his brother's body; to make the Answerers pay.
+- **Temper:** Bold 10 · Ambitious 3 · Honest 8 · Kind 3 · Devout 1 · Loyal 6 · Rash 9
+- **Bonds:** Hadde Marrun: close (+2) · Imra Vost: close (+2) · Kaldra Ivrun: friendly (+1) · Ysse the Unflinching: hostile (−2)
+- **Magic:** None
+- **Health:** Worn out; sleeps two hours a night.
+- **Means:** His ship and a crew of desperate men.
+- **Knows:** The ice further north than anyone.
+- **Speaks:** Oathtongue, some Wake-speech
+
+### Hadde Marrun `[CANON]`
+- **Also known as:** —
+- **Role / title:** Harpooner on the *Patience*
+- **People / species:** Ninefold folk [[05 > Ninefold Folk]]
+- **Age and birth date:** 19; born 8 Bloom, 1293 AV
+- **Appearance:** Lanky, red-haired, freckled, with a nosebleed scar under one nostril from casting.
+- **Personality:** Brave, curious, kind and stubborn; believes the people in charge mean well until shown otherwise.
+- **Voice / speech habits:** Talks fast and asks questions no one wants to answer.
+- **Home / where found:** Whalesrest, aboard the *Patience*
+- **Faction(s):** Whalesrest crews
+- **Skills and abilities:** A Heave caster who woke the power on her own at fourteen, when a whale line caught her brother; she throws harpoons further than any arm could. Untrained: she draws from her own body.
+- **Goals and motivations:** To find out what happened to her little sister, given to "the north" three winters ago.
+- **Fears and weaknesses:** Her own magic, which leaves her bleeding and faint.
+- **Family and relationships:** Parents in the flensing yards; a sister, Lenne, Given to the Answerers in 1309 AV.
+- **Allies:** Torvek Halune.
+- **Enemies:** None yet.
+- **Backstory:** Her family was told Lenne went to serve in Bell Harbour.
+- **Secrets:** She found Lenne's name in a Bell Harbour Roll-keeper's book, listed as "Given".
+- **Current situation:** Sailing north with Torvek, hoping to reach the Answerers' hall.
+- **Alive / dead / unknown:** Alive
+- **Connected entries:** [[07 > The Answerers]]
+- **Drives:** To find Lenne; to learn to cast without bleeding; to be the best harpooner on the coast.
+- **Temper:** Bold 8 · Ambitious 6 · Honest 8 · Kind 7 · Devout 4 · Loyal 8 · Rash 6
+- **Bonds:** Torvek Halune: close (+2) · Kaldra Ivrun: neutral (0) · Ysse the Unflinching: hostile (−2), though she doesn't yet know the name
+- **Magic:** Heave, self-woken, untrained — draws from her own body
+- **Health:** Thin; nosebleeds after every throw.
+- **Means:** Her share of the catch.
+- **Knows:** That her sister was Given.
+- **Speaks:** Oathtongue
+
+### Oskel Dravn `[CANON]`
+- **Also known as:** The Ironmaster
+- **Role / title:** Ironmaster and Oathkeeper of Oathstone
+- **People / species:** Ninefold folk [[05 > Ninefold Folk]]
+- **Age and birth date:** 63; born 19 Frostwake, 1249 AV
+- **Appearance:** Heavy, bald, scorched forearms, soot in every line of his face.
+- **Personality:** Careful, greedy and frightened; a good smith and a bad liar who lies anyway.
+- **Voice / speech habits:** Talks in weights and prices.
+- **Home / where found:** The Nine Furnaces, Oathstone [[04 > Oathstone]]
+- **Faction(s):** Oathstone; the Ninefold Compact
+- **Skills and abilities:** A Temper caster of middling skill who keeps the furnaces hotter than charcoal alone can; the best iron-master on the coast.
+- **Goals and motivations:** To keep Oathstone's iron flowing — and his fortune — after the bog-iron runs out.
+- **Fears and weaknesses:** Being found out; poverty.
+- **Family and relationships:** Two sons who run the charcoal camps.
+- **Allies:** Imra Vost, who pays; Wenna Thole, who sells.
+- **Enemies:** None open.
+- **Backstory:** Took over the furnaces from his father at thirty.
+- **Secrets:** The bog-iron will be gone in about four years. He has been buying Peer-scales from Wenna Thole to temper into "scale-steel", which holds an edge nothing else can — and telling the Compact the iron is fine.
+- **Current situation:** Forging harpoons for Hookfast and for Torvek's winter voyage.
+- **Alive / dead / unknown:** Alive
+- **Connected entries:** [[11 > Peer-scales]]
+- **Drives:** To find iron or something better before Oathstone fails; to stay rich; to keep his secrets.
+- **Temper:** Bold 4 · Ambitious 8 · Honest 2 · Kind 4 · Devout 2 · Loyal 3 · Rash 2
+- **Bonds:** Kaldra Ivrun: friendly (+1), falsely · Imra Vost: friendly (+1) · Wenna Thole: friendly (+1)
+- **Magic:** Temper, trained, middling
+- **Health:** Burn-scarred lungs; coughs black.
+- **Means:** The furnaces; a hoard of 60 Peer-scales.
+- **Knows:** How much iron is left.
+- **Speaks:** Oathtongue
+
+### Ailou of the Grandmother `[CANON]`
+- **Also known as:** The Walker
+- **Role / title:** Walker of the Clan of the Grandmother
+- **People / species:** Wakefolk [[05 > Wakefolk]]
+- **Age and birth date:** 61; born on the Turning of 1251 AV, at the Ford of Nine Stones (Wakefolk don't count days)
+- **Appearance:** Small, bent, eyes almost lost in wind-creases; forty-two glass beads in her braids, one for every circuit.
+- **Personality:** Calm, devout, stubborn and loving; thinks in seasons and generations.
+- **Voice / speech habits:** Sings her answers in Circuit Song phrases.
+- **Home / where found:** The Clan of the Grandmother's camp, beside Old Grandmother
+- **Faction(s):** The Following Clans [[07 > The Following Clans]]
+- **Skills and abilities:** Knows the Grandmother's whole circuit and every Circuit Song; reads titans and weather better than anyone alive.
+- **Goals and motivations:** To see Old Grandmother to a good death, and her clan through it.
+- **Fears and weaknesses:** That her clan will become another Ribcage, rich and dying.
+- **Family and relationships:** Her son Ouren; six grandchildren.
+- **Allies:** Taima Seo; Ithe.
+- **Enemies:** None, though Ouren may become one.
+- **Backstory:** Walker for twenty-two years; led the clan through the Black Winter of 1297 AV.
+- **Secrets:** She has decided the clan will not stay to harvest Grandmother but will find a new titan at the Kneeling Fields — and has told no one.
+- **Current situation:** Keeping vigil as Grandmother fails [[14 > Grandmother Is Dying]].
+- **Alive / dead / unknown:** Alive
+- **Connected entries:** [[08 > Old Grandmother]]
+- **Drives:** To give Grandmother a good death; to keep the clan following; to stop Ouren leading it into the Ribcage's life; to pass on the circuit.
+- **Temper:** Bold 6 · Ambitious 3 · Honest 8 · Kind 6 · Devout 9 · Loyal 10 · Rash 2
+- **Bonds:** Old Grandmother: devoted (+3) · Ouren: close (+2), and afraid for him · Taima Seo: close (+2) · Ithe: friendly (+1)
+- **Magic:** None
+- **Health:** Failing eyes; early Seamrot in her hands.
+- **Means:** The clan's herds and glass.
+- **Knows:** The Grandmother's circuit; where the old titan-calves were born.
+- **Speaks:** Wake-speech
+
+### Ouren `[CANON]`
+- **Also known as:** Ouren Goes-Ahead (a mockery he has taken as his name)
+- **Role / title:** Ailou's son; leader of the clan's young riders
+- **People / species:** Wakefolk [[05 > Wakefolk]]
+- **Age and birth date:** 34; born in the Black Winter of 1278 AV
+- **Appearance:** Tall for a Wakefolk man, hard-faced, a double cheek-scar from a second, self-given titan rite.
+- **Personality:** Ambitious, restless and clever; loves his clan and thinks the old ways will kill it.
+- **Voice / speech habits:** Speaks Oathtongue on purpose in front of elders.
+- **Home / where found:** The Clan of the Grandmother
+- **Faction(s):** The Following Clans
+- **Skills and abilities:** A fine rider and trader; has been to Whalesrest three times.
+- **Goals and motivations:** To harvest Grandmother and make the clan rich, then settle — or to drive a living titan where the grass is best.
+- **Fears and weaknesses:** Being nothing, like his mother's mother, who died in a ditch on the circuit.
+- **Family and relationships:** Ailou's only living child; married into the Antler Clan and widowed.
+- **Allies:** Traders at the Ribcage; Ninefold merchants.
+- **Enemies:** The clan's elders.
+- **Backstory:** Ran away to the coast at sixteen and came back at twenty with iron.
+- **Secrets:** He has already sold rights to Grandmother's bones to a Whalesrest merchant.
+- **Current situation:** Waiting for his mother to fail before Grandmother does.
+- **Alive / dead / unknown:** Alive
+- **Connected entries:** [[04 > The Ribcage]]
+- **Drives:** To make his clan rich; to break the Following Law where it starves people; to win the clan from his mother; to keep the sale secret until it's too late to undo.
+- **Temper:** Bold 7 · Ambitious 8 · Honest 4 · Kind 4 · Devout 2 · Loyal 4 · Rash 6
+- **Bonds:** Ailou of the Grandmother: close (+2), and resentful · Taima Seo: wary (−1) · Kaldra Ivrun: neutral (0)
+- **Magic:** None
+- **Health:** Good.
+- **Means:** A band of thirty young riders who back him.
+- **Knows:** What titan bone sells for in Whalesrest.
+- **Speaks:** Wake-speech, Oathtongue
+
+### Taima Seo `[CANON]`
+- **Also known as:** The Long Listener
+- **Role / title:** Listener of the Clan of the Grandmother
+- **People / species:** Wakefolk [[05 > Wakefolk]]
+- **Age and birth date:** 27; born at the Grass Lakes (Seo) in 1285 AV
+- **Appearance:** Slight, very still, eyes often half shut; hair cropped short, as listeners wear it.
+- **Personality:** Gentle, honest and patient; she hears more than she says.
+- **Voice / speech habits:** Long silences, then exact words.
+- **Home / where found:** The Clan of the Grandmother
+- **Faction(s):** The Following Clans
+- **Skills and abilities:** A gifted Vigil caster — the Wakefolk call it **the Long Listening** — who quiets herself until she can feel the titans' slow minds and glimpse the circuit ahead [[10 > Magic in the Walking Country]].
+- **Goals and motivations:** To ease Grandmother's death; to keep the clan from tearing itself apart.
+- **Fears and weaknesses:** Each listening takes a little of her wanting with it; she cares less every year about anything but the titans.
+- **Family and relationships:** No living family; raised by Ailou.
+- **Allies:** Ailou of the Grandmother; Ithe.
+- **Enemies:** None.
+- **Backstory:** Woke to Vigil at nine in a whiteout, sitting still against Grandmother's foot until the storm passed.
+- **Secrets:** In her last listening she felt something enormous and patient under the steppe, turning — and it frightened her more than Shiver does.
+- **Current situation:** Listening to Grandmother die.
+- **Alive / dead / unknown:** Alive
+- **Connected entries:** [[08 > Old Grandmother]], [[08 > Lode]]
+- **Drives:** To ease Grandmother's death; to keep Ailou and Ouren from breaking the clan; to understand the thing under the steppe.
+- **Temper:** Bold 3 · Ambitious 2 · Honest 9 · Kind 8 · Devout 7 · Loyal 8 · Rash 1
+- **Bonds:** Ailou of the Grandmother: close (+2) · Old Grandmother: devoted (+3) · Ouren: wary (−1) · Ithe: friendly (+1)
+- **Magic:** Vigil, skilled
+- **Health:** Thin; wants little, eats little.
+- **Means:** None of her own.
+- **Knows:** How long Grandmother has left — about a season.
+- **Speaks:** Wake-speech
+
+### Ithe `[CANON]`
+- **Also known as:** Eldest
+- **Role / title:** Eldest of the Glass Midwives
+- **People / species:** Seamwalker [[05 > Seamwalkers]]
+- **Age and birth date:** 31; born at Midwife Camp in 1281 AV
+- **Appearance:** Black-eyed, blue-veined, hands long with the extra joints; glass patches spread up both arms and across her throat, so she speaks in a rasp.
+- **Personality:** Kind, fierce and certain; she has buried everyone she grew up with.
+- **Voice / speech habits:** Hums when she's thinking.
+- **Home / where found:** Midwife Camp, the Kneeling Fields [[04 > Midwife Camp]]
+- **Faction(s):** The Glass Midwives [[07 > The Glass Midwives]]
+- **Skills and abilities:** A master Quicken caster who draws from the ichor seeps rather than her own body, and can mend a titan-calf's broken leg in a night.
+- **Goals and motivations:** To raise the Midwinter Calf; to train a successor before the glass takes her.
+- **Fears and weaknesses:** Her Seamrot, which has reached her throat.
+- **Family and relationships:** None she knows of.
+- **Allies:** Ailou; Taima Seo; the Scaleseekers.
+- **Enemies:** None.
+- **Backstory:** Eldest since twenty-four.
+- **Secrets:** The Midwinter Calf is a bear cub she led onto the glass herself.
+- **Current situation:** Nursing the Midwinter Calf [[14 > The Midwinter Calf]].
+- **Alive / dead / unknown:** Alive
+- **Connected entries:** [[03 > The Kneeling Fields]]
+- **Drives:** To raise the calf; to train a successor; to keep the crossings safe from Ninefold glass-diggers.
+- **Temper:** Bold 7 · Ambitious 2 · Honest 6 · Kind 7 · Devout 8 · Loyal 9 · Rash 3
+- **Bonds:** Ailou of the Grandmother: friendly (+1) · Taima Seo: friendly (+1) · Wenna Thole: friendly (+1)
+- **Magic:** Quicken, master — draws from the Seams
+- **Health:** Seamrot, late; perhaps two years left.
+- **Means:** The camp's stores.
+- **Knows:** Which beasts will turn; every titan born at the Kneeling Fields for a hundred years.
+- **Speaks:** Wake-speech, the Seamwalkers' humming speech
+
+### Ysse the Unflinching `[CANON]`
+- **Who they are:** Leader of the Answerers [[07 > The Answerers]]; 47, Ninefold-born, deaf in her left ear and grey on that side of her head.
+- **Where:** The Answerers' ice hall past Bell Harbour
+- **Notable trait:** Completely calm; has heard Shiver's scream from a hundred paces and smiled.
+- **Drives:** To feed the Cold; to keep the Compact's secret payments coming; to find one of the Given who answers the scream back.
+- **Temper:** Bold 9 · Ambitious 5 · Honest 6 · Kind 1 · Devout 10 · Loyal 7 · Rash 2
+- **Bonds:** Kaldra Ivrun: friendly (+1) · Torvek Halune: hostile (−2) · Hadde Marrun: neutral (0)
+- **Magic:** None
+- **Health:** Hard and well; one ear dead.
+- **Means:** About 300 Answerers and the Compact's silver.
+- **Knows:** What becomes of the Given. Lenne Marrun is still alive, and does not speak.
+- **Speaks:** Oathtongue
+
+### Wenna Thole `[CANON]`
+- **Who they are:** Keeper of the Count of the Scaleseekers [[07 > The Scaleseekers]]; 52, Wakefolk-born, raised at Peerfall.
+- **Where:** The Scale House, Peerfall [[04 > Peerfall]]
+- **Notable trait:** Always looking up — except when counting money.
+- **Drives:** To keep the order going through the two empty years; to keep selling scales to Oathstone; to be the one who finally sees what drops them.
+- **Temper:** Bold 3 · Ambitious 7 · Honest 1 · Kind 3 · Devout 5 · Loyal 3 · Rash 2
+- **Bonds:** Oskel Dravn: friendly (+1) · Ithe: friendly (+1)
+- **Magic:** Mirage, trained — she hides her accounts from other eyes
+- **Health:** Well.
+- **Means:** The Scale House hoard.
+- **Knows:** The true count — about 300 fewer than the Count says.
+- **Speaks:** Wake-speech, Oathtongue
+
 ## Named Beasts
 _A creature with a name of its own — a king's yoked dragon, a beast everyone knows — is a character like any person, with a mind (Hunter, 2026-12-15) [[01 > Canon Rules]]. A beast's temper counts only what an animal has: Bold, Kind, Loyal, and Rash. A yoked beast is Loyal 10 to the one it serves and to no one else [[11 > The Yokebloom]]. The leviathans are the beings' companions, one for each being, and are Loyal 10 to it by nature (Hunter, 2026-12-15) [[09 > Leviathans]]._
 
@@ -1434,6 +1733,39 @@ _A creature with a name of its own — a king's yoked dragon, a beast everyone k
 - **Health:** Older than any of the others' first memories. Ichor carries its weight.
 - **Knows:** Everything that has ever happened in the seas it has crossed.
 - **Picture:** images/yore.jpg
+
+### Old Grandmother `[CANON]`
+- **Kind:** Titan — a hillback [[09 > Hillbacks]]
+- **Bound to / kept by:** No one; followed by the Clan of the Grandmother [[07 > The Following Clans]]
+- **Where:** The northern Wake Steppe, on the slow leg of her circuit
+- **Notable trait:** About six hundred years old and 140 metres at the shoulder, so overgrown with wake-grass and glassmoss that from a distance she looks like a hill that breathes. Her joints glow. She is dying of Seamrot.
+- **Drives:** To graze; to walk her circuit once more; to reach the Kneeling Fields to die.
+- **Temper:** Bold 3 · Kind 8 · Loyal 6 · Rash 1
+- **Bonds:** Ailou of the Grandmother: close (+2) — she knows the clan's smell · Taima Seo: close (+2)
+- **Health:** Seamrot, last stage. Her hind legs are turning to glass; she lies down for days at a time.
+- **Knows:** Her circuit, as a cow knows its field.
+
+### The Antlered Quiet `[CANON]`
+- **Kind:** Titan — a crownelk [[09 > Crownelk]]
+- **Bound to / kept by:** No one; followed by the Antler Clan
+- **Where:** The eastern Wake Steppe
+- **Notable trait:** A bull crownelk about 300 metres tall at the antler tips, which has never been heard to make a sound. Its antlers are ichor-glass and ring in the wind.
+- **Drives:** To graze; to fight any other bull it meets; to avoid ruinbears.
+- **Temper:** Bold 6 · Kind 5 · Loyal 2 · Rash 4
+- **Bonds:** The Grey Hunger: hostile (−2)
+- **Health:** In its prime; about two hundred years old.
+- **Knows:** —
+
+### The Grey Hunger `[CANON]`
+- **Kind:** Titan — a ruinbear [[09 > Ruinbears]]
+- **Bound to / kept by:** No one. No clan follows it; clans flee it.
+- **Where:** Wherever there are other titans to eat
+- **Notable trait:** A ruinbear about 90 metres long that hunts other titans, tearing them open and eating them alive over days. It has eaten three hillbacks in forty years, and the clans that followed them.
+- **Drives:** To eat; to find the weak; to keep its range.
+- **Temper:** Bold 10 · Kind 0 · Loyal 0 · Rash 8
+- **Bonds:** The Antlered Quiet: hostile (−2) · Old Grandmother: hunting (−2)
+- **Health:** Strong; scarred.
+- **Knows:** Where the old and sick titans are. It is moving toward Old Grandmother.
 
 ## Historical Figures (dead or legendary)
 

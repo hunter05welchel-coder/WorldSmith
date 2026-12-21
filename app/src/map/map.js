@@ -61,6 +61,12 @@ const CSS = `
 .wm-cap b{font:400 16px Georgia,serif;color:#efe7da}
 .wm-gl.lev i{border-color:#b9d7ff;box-shadow:0 0 12px rgba(160,200,255,.6);animation-duration:3.6s}
 .wm-gl.lev span{color:#d6e6ff}
+.wm-gp{position:absolute;left:0;top:0;z-index:2;cursor:pointer;will-change:transform;white-space:nowrap;transition:opacity .3s}
+.wm-gp.place i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#f3e2b4;box-shadow:0 0 6px rgba(0,0,0,.9)}
+.wm-gp.place span{position:absolute;left:9px;top:-8px;font:600 12px system-ui;color:#f6ead0;text-shadow:0 1px 3px #000,0 0 8px #000}
+.wm-gp.land span{position:absolute;transform:translate(-50%,-50%);font:500 15px Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,236,220,.9);text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.8)}
+.wm-gp.sea span{position:absolute;transform:translate(-50%,-50%);font:italic 400 13px Georgia,serif;letter-spacing:.12em;color:rgba(190,214,232,.85);text-shadow:0 1px 3px #000}
+.wm-gp.isles span,.wm-gp.feature span{position:absolute;transform:translate(-50%,-50%);font:italic 400 12px Georgia,serif;letter-spacing:.08em;color:rgba(235,225,205,.85);text-shadow:0 1px 3px #000,0 0 8px #000}
 .wm-cap.sea{pointer-events:auto;cursor:pointer}
 .wm-flash{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .45s ease-out}
 .wm-toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:6;background:rgba(24,20,18,.95);border:1px solid #3a302a;color:#efe7da;font:13px system-ui;padding:8px 12px;border-radius:10px;pointer-events:none;transition:opacity .4s}
@@ -729,6 +735,16 @@ function build(root, T, L, opts) {
   const glEl = document.createElement('div'); glEl.className = 'wm-gl'; glEl.innerHTML = '<i></i><span>The Known Lands</span>'; glEl.style.display = 'none'; root.appendChild(glEl);
   const cap = document.createElement('div'); cap.className = 'wm-cap'; cap.style.display = 'none';
   cap.innerHTML = '<b>Marrow</b><br>About as wide as Jupiter. Everything anyone knows is the marked corner — the rest is uncharted.'; root.appendChild(cap);
+  // --- the lands, seas and places beyond the known lands, named on the globe at their own heights; tap for the entry
+  const gPins = (opts.globePins || []).map(p => {
+    const el = document.createElement('div'); el.className = 'wm-gp ' + p.kind; el.innerHTML = (p.kind === 'place' ? '<i></i>' : '') + '<span></span>';
+    el.querySelector('span').textContent = p.name; el.style.display = 'none'; root.appendChild(el);
+    const m = { el, pin: { name: p.name, sub: p.sub, ref: p.ref } };
+    el.addEventListener('click', ev => { ev.stopPropagation(); if (dragged < 6) select(m); });
+    // the heights each kind is named at, in planet radii (whole lands from orbit, places only up close)
+    const [lo, hi] = p.kind === 'land' ? [0.12, 4.0] : p.kind === 'sea' ? [0.1, 3.0] : p.kind === 'isles' ? [0.05, 1.2] : p.kind === 'feature' ? [0.02, 0.5] : [0.003, 0.28];
+    return { el, dir: dirOf(p.lat * Math.PI / 180, p.lon * Math.PI / 180), lo, hi, shown: false };
+  });
   // --- the leviathans: where each one is, its sign on the globe, and a name to tap that flies down to it
   const DEG = Math.PI / 180;
   const levs = BEASTS.map(def => {
@@ -797,7 +813,7 @@ function build(root, T, L, opts) {
   }
   function showGlobeUI(on) {
     overlay.style.display = on ? 'none' : ''; compass.style.display = on ? 'none' : ''; cap.style.display = on ? '' : 'none';
-    glEl.style.display = on ? '' : 'none'; if (on) { select(null); closeMenu(); } else levs.forEach(b => { if (b.el) b.el.style.display = 'none'; });
+    glEl.style.display = on ? '' : 'none'; if (on) { select(null); closeMenu(); } else { levs.forEach(b => { if (b.el) b.el.style.display = 'none'; }); gPins.forEach(g => { g.el.style.display = 'none'; g.shown = false; }); }
     legend.style.display = !on && layers.borders && !selected ? '' : 'none';   // the realm key belongs to the land, not the globe
     controls.enabled = !on;
   }
@@ -1123,6 +1139,11 @@ function build(root, T, L, opts) {
       wxSound.update(dt, null, false);
       const w = root.clientWidth, h = root.clientHeight, sp = G.alt > 0.045 ? globe.project(globe.C, w, h) : null;
       if (sp) { glEl.style.display = ''; glEl.style.transform = `translate(${sp.x}px,${sp.y}px)`; glEl.style.opacity = sstep(0.045, 0.12, G.alt); } else glEl.style.display = 'none';
+      gPins.forEach(g => {
+        const lp = layers.labels && G.alt < g.hi && G.alt > g.lo ? globe.project(g.dir, w, h) : null;
+        if (lp) { g.el.style.transform = `translate(${lp.x.toFixed(1)}px,${lp.y.toFixed(1)}px)`; g.el.style.opacity = (sstep(g.hi, g.hi * 0.6, G.alt) * sstep(g.lo, g.lo * 1.6, G.alt)).toFixed(2); }
+        if (!!lp !== g.shown) { g.el.style.display = lp ? '' : 'none'; g.shown = !!lp; }
+      });
       levs.forEach(b => {
         if (!b.el) return;
         const lp = layers.labels && G.alt < 0.7 && G.alt > 0.02 ? globe.project(b.dir, w, h) : null;

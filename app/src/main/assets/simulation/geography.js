@@ -174,8 +174,11 @@
     const isMobilePlace = record => /mobile|travell?ing|nomadic|itinerant|roving/i.test(
       [record.fields.Type, record.fields.Description, record.fields.Layout].filter(Boolean).join(' ')
     );
-    const mobilePlaces = places.filter(isMobilePlace);
-    const fixedPlaces = places.filter(record => !isMobilePlace(record));
+    // places beyond the known lands are placed on the globe (a "Globe position" field), not on the known lands' map
+    const isBeyond = record => !!record.fields['Globe position'];
+    const beyondPlaces = places.filter(isBeyond);
+    const mobilePlaces = places.filter(record => !isBeyond(record) && isMobilePlace(record));
+    const fixedPlaces = places.filter(record => !isBeyond(record) && !isMobilePlace(record));
     const missingPins = regions.concat(fixedPlaces).filter(record => !record.mapPin).map(record => record.id);
     const featureGeometryRequirements = geographicFeatures.map(record => ({
       id: record.id,
@@ -201,6 +204,7 @@
       regionControl,
       featureGeometryRequirements,
       mobilePlaces: mobilePlaces.map(record => ({ id: record.id, name: record.name, reason: record.fields.Type || record.fields.Description || 'mobile entity' })),
+      beyondPlaces: beyondPlaces.map(record => ({ id: record.id, name: record.name, globePosition: record.fields['Globe position'] })),
       politicalRaster: {
         available: !!(terrain && terrain.realm && terrain.rn),
         resolution: terrain && terrain.rn || null,

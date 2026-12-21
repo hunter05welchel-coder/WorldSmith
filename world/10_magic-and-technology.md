@@ -409,3 +409,42 @@ _Entry template:_
 
 ## Where Magic and Technology Overlap
 - Temper is the bridge: tempered stillglass stores energy that engines turn into work, so magic now powers industry. This has started an engine age — a magical industrial revolution, like the one in the reference video — and a race between Varrow and the Ash Concord to control it [[14 > The Engine Race]].
+
+## The Walking Country
+_Beyond the known lands; unknown to them. The ten powers are the beings' work and the same everywhere; only the names, the teaching and the habits differ._
+
+### Magic in the Walking Country `[CANON]`
+- **What it is:** The same Draw the known lands know [[10 > Magic]], under other names and other customs.
+- **Source of the power:** The same four sources. Ichor is closer to hand here than anywhere in the known lands: the Seam crossings, shed titanglass and Peer-scales are all stores a skilled caster can draw on.
+- **Who can use it:** Anyone, as everywhere; about the same few in every hundred wake it on their own. Seamwalkers cast more cheaply and age faster for it.
+- **How it's learned:** Wakefolk listeners and coast casters teach one apprentice at a time; there is no college. Focus is taught through song and breath (Wakefolk) or through knots and counted strokes (Ninefold).
+- **How it works (rules):** Exactly as in the known lands: will nudges chance at the smallest scale, the brain amplifies it, every spell's energy comes from somewhere and goes somewhere, and every spell feeds Vail a little.
+- **Limits and costs:** The same skill ladder and the same price. On the steppe a careless caster leaves rings of frozen ground and dead grass that the titans won't graze.
+- **Forms / schools / types:**
+  - **The Long Listening** — Vigil, as the Wakefolk practise it. Listeners quiet themselves until they feel the titans' slow minds and glimpse the circuit ahead. Every clan has one. They grow still and wantless with age.
+  - **Throwing** — Heave, the Ninefold's power: harpooners who throw further than an arm can, and ice-cutters who melt channels. The most common power on the coast.
+  - **Mending** — Quicken, the Glass Midwives' craft, drawn from the seeps to mend titan-calves.
+  - **The Forge-will** — Temper, known only at Oathstone, where it keeps the furnaces hot.
+  - **Pain-trading** — Tithe. Whalers trade frostbite into seals; Ninefold law allows it into animals only.
+  - **Glamour** — Mirage, rare, distrusted, used by traders and thieves.
+  - **Rope-kin** — Tether, sworn between whaling crews so they share strength on the lines.
+  - **Rot-calling** — Wither, used to speed dung into meadow; everywhere else feared.
+  - **Luck-bending** — Hazard, which the Ninefold think an insult to the Cold.
+  - **Corpse-walking** — Pall. The Wakefolk give their dead to the titans and believe a raised body can never walk with its titan; any caster found raising the dead is left under a titan's foot.
+- **Forbidden or dangerous uses:** Pall, everywhere; drawing from a titan, which Wakefolk law punishes with death; drawing from a person, as everywhere.
+- **How society views it:** Listeners are honoured; coast casters valued and feared; Seamwalkers both.
+- **Known practitioners:** Taima Seo (Vigil), Hadde Marrun (Heave), Ithe (Quicken), Oskel Dravn (Temper), Wenna Thole (Mirage)
+- **Connected entries:** [[10 > Magic]], [[05 > Seamwalkers]]
+
+### Ninefold Craft `[CANON]`
+- **What it is:** The Walking Country's technology: the most advanced on the continent, still well behind the known lands' engines.
+- **Source of the power:** Muscle, wind, Heave casters and the heat of the Nine Furnaces.
+- **Who can use it:** The coast cities.
+- **How it's learned:** Guild apprenticeships.
+- **How it works (rules):** Bloomery iron and some steel from Oathstone; skin and plank boats; spring-throwers that cast harpoons on ropes; ice houses for storing meat; oil lamps everywhere; runes cut in bone for records. No engines, no gunpowder, no printing.
+- **Limits and costs:** Iron is scarce and getting scarcer [[04 > Oathstone]].
+- **Forms / schools / types:** Whaling, iron, rope, boatbuilding, oil-rendering.
+- **Forbidden or dangerous uses:** —
+- **How society views it:** With pride.
+- **Known practitioners:** Oskel Dravn
+- **Connected entries:** [[11 > Titanglass]]

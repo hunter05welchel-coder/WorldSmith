@@ -407,3 +407,36 @@ These unresolved arrangements are not empty spaces in the political map. They ar
 - **House Kessel's agents** — watching the king's health and buying his officers.
 - **The Ash Concord's Glassworks** — steal engine designs from the Lantern College.
 - **The Tide-Queen's secret** — her deal with the Warm Hand.
+
+## The Walking Country
+_Beyond the known lands; unknown to them._
+
+### The Ninefold Compact (government) `[CANON]`
+- **Form of rule:** A league of nine city-republics, each ruled by an Oathkeeper chosen by its crews and guilds, bound by the First Oath.
+- **Ruler and succession rules:** The First Oath is always Whalesrest's Oathkeeper, chosen for life by Whalesrest's crews and guilds; now Kaldra Ivrun [[08 > Kaldra Ivrun]]. Each city chooses its own Oathkeeper the same way.
+- **Council / court / institutions:** The Oath Hall, where the nine sit each Long Night and when called; the Roll-keepers, who witness oaths and strike oath-breakers from the Rolls; the Grounds Court, which assigns the whaling grounds city by city each spring.
+- **Laws of note:** The Ninth Oath gives each city its own whaling grounds; taking a whale on another city's grounds is oath-breaking. Oath-breakers are struck from the Roll and lose their name, their crew and the protection of every city. No city may make war on another. Tithe into people is forbidden; into animals allowed.
+- **Taxation:** Each city pays the Compact one barrel of oil in twenty; Oathstone pays in iron.
+- **Army and enforcement:** City militias (about 30,000 in all) and the crews; no standing army.
+- **Stability:** Strained: Hookfast's poaching and Oathstone's failing iron [[14 > The Ninth Oath Broken]].
+- **Foreign relations:** Trades iron for glass with the Following Clans; sells oil along the coast as far as the Teeth; pays the Answerers in secret; has never found a shore across the Long Water.
+
+### The Following Law `[CANON]`
+- **Form of rule:** Clan custom on the Wake Steppe, kept in the Circuit Songs and settled at the Great Gathering.
+- **Ruler and succession rules:** Each clan's Walker, the eldest woman who has walked the whole circuit; when she dies, the next eldest who has.
+- **Council / court / institutions:** The Great Gathering every seven years at the edge of the Kneeling Fields, where Walkers settle feuds, share crossing circuits and marry their children across clans.
+- **Laws of note:** A clan follows one titan and never leaves it. No one strikes, leads or draws from a living titan. Crossing circuits are shared by turns. A dying titan belongs to its clan, which must eat of it. The dead are given to the titan's path.
+- **Taxation:** None.
+- **Army and enforcement:** Every rider. Punishments are exile from the following (which on the steppe can mean death) or a body laid under a titan's foot.
+- **Stability:** Old and strong, and beginning to crack where clans have learned to drive their titans.
+- **Foreign relations:** Trade with the Ninefold at the Cold Market each autumn; reverence and distance toward the Seamwalkers.
+
+### Trade in the Walking Country `[CANON]`
+- **Form of rule:** —
+- **Ruler and succession rules:** —
+- **Council / court / institutions:** The Cold Market at Whalesrest each autumn; the river trade through Icemouth; the boneyard trade at the Ribcage.
+- **Laws of note:** Titanglass is weighed against iron: about one measure of glass for three of iron. Peer-scales are sold only through Peerfall — in theory.
+- **Taxation:** The Compact's one barrel in twenty.
+- **Army and enforcement:** —
+- **Stability:** Iron is running short; glass prices are falling as the Ribcage floods the market.
+- **Foreign relations:** Ninefold ships carry oil and iron east along the coast toward the Teeth and Greenmantle's northern shores, a voyage of a year there and back.

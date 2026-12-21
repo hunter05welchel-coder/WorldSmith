@@ -234,6 +234,28 @@ _Entry template:_
 - **Uses:** Tool handles, staffs, cheap tempered goods
 - **Rarity and value:** Common
 
+### Titanglass `[CANON]`
+- **Type:** Material — a leaving
+- **Appearance:** Ichor-glass grown in titans' hides, antlers, joints and bones: dark violet to smoky green, faintly warm, and ringing when struck.
+- **Powers / properties:** A store of ichor, like all leavings [[11 > Leavings]]. Skilled casters draw on it; a palm-sized piece holds about as much as a fist of the known lands' stillglass, and a crownelk's antler as much as a cartload. It never cools below the warmth of a hand.
+- **Creator and origin:** Grown by titans as the ichor in them settles out. Shed in flakes, shed antlers, and in the end the whole skeleton.
+- **History of owners:** Gathered by the Wakefolk for thousands of years; traded to the Ninefold for iron.
+- **Current location / holder:** Everywhere in the Walking Country; the Ribcage is the largest source.
+- **Weaknesses / curses / costs:** Carried against the skin, it gives Seamrot; its dust gives Glasslung [[09 > Glasslung]].
+- **Legends about it:** That each piece remembers the titan it came from.
+- **Connected entries:** [[04 > The Ribcage]], [[09 > Hillbacks]]
+
+### Peer-scales `[CANON]`
+- **Type:** Material — a leaving
+- **Appearance:** Single white scales the size of a hand, thin, slightly curved, with a faint pattern like an eye in each.
+- **Powers / properties:** The richest leaving known in the Walking Country — Peer is a leviathan, soaked through with ichor [[08 > Peer]]. Tempered into iron, a scale makes **scale-steel**, which holds an edge nothing else can and never rusts. Some who hold one say they feel watched.
+- **Creator and origin:** Shed by Peer, Luxna's leviathan, from the high air.
+- **History of owners:** Gathered by the Scaleseekers for four hundred years; about 1,100 in the Scale House, and about 300 fewer than the Count claims.
+- **Current location / holder:** Peerfall; Oathstone (about 60, secretly)
+- **Weaknesses / curses / costs:** Seamrot, if worn against the skin.
+- **Legends about it:** That whoever finds a scale still warm will see what dropped it.
+- **Connected entries:** [[03 > The Scale-falls]], [[07 > The Scaleseekers]]
+
 ## How Marrow's Materials Move Through the World
 
 _This section follows established materials from source to use. It describes dependencies and practical consequences, not new ownership claims or invented production totals._

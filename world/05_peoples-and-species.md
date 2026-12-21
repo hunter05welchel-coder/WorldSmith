@@ -152,3 +152,45 @@ The Greyroot Choir is the oldest known network and extends beneath much of the f
 - Humans, Hollowborn, Deepfolk, Tidekin, and Ashkin are all one species and have children together freely. Children often take the traits of the parent whose people lived in the harsher place.
 - A child with one Hollowborn parent is called "touched" — usually pale with black eyes, but without the extra joints.
 - The Mycel can't breed with anything. It can only grow through it.
+
+## Peoples of the Walking Country
+_Beyond the known lands; unknown to them, as they are unknown here._
+
+### Wakefolk `[CANON]`
+- **Type (race, species, ancestry, hybrid):** Human
+- **Appearance:** Broad-faced and short, built for cold, with wind-darkened skin and black or red-brown hair worn in long braids hung with titan-glass beads. Most have a band of scar across one cheek from their first titan rite.
+- **Lifespan:** About 55 years; the cold and the sickness near the Seam fields take many sooner.
+- **Abilities / weaknesses:** Can walk for days on little food and read weather and titan moods better than anyone. Many carry the early stages of Seamrot from handling leavings [[09 > Seamrot]].
+- **Homeland:** The Wake Steppe [[03 > The Wake Steppe]]
+- **Population and distribution:** About 14 million, in about four hundred clans, each following one titan or one small herd of titans round its circuit.
+- **Society in brief:** Clans named for the titan they follow, led by the eldest woman who has walked the whole circuit. They live on wake-goats, wake-grass grain and the leavings their titan sheds, and trade glass to the coast for iron.
+- **Attitude toward other peoples:** They think the Ninefold soft and greedy but need their iron. They revere the Seamwalkers and keep away from them.
+- **Origin / creation story:** They say the first clan was born in the dung of the first titan. In truth they are the descendants of steppe hunters who learned, thousands of years ago, that following a titan was the only way to live where titans graze.
+- **Famous members:** Ailou of the Grandmother, Ouren, Taima Seo
+- **Connected entries:** [[06 > Wakefolk Ways]], [[07 > The Following Clans]], [[09 > Titans]]
+
+### Ninefold Folk `[CANON]`
+- **Type (race, species, ancestry, hybrid):** Human
+- **Appearance:** Tall and heavy-set, pale-skinned and fair or grey-eyed, tattooed on the hands with the marks of their city and their ship. Whalers keep their beards; landsmen shave.
+- **Lifespan:** About 60 years
+- **Abilities / weaknesses:** Seafarers, iron-workers and keepers of oaths. Few cast; those who do are mostly Heave casters on the whaling boats.
+- **Homeland:** The Ninefold Coast [[03 > The Ninefold Coast]]
+- **Population and distribution:** About 1.9 million in the nine cities and the coast villages, and about 9 million more in farming and fishing peoples along the rest of the southern coast who speak related tongues.
+- **Society in brief:** City people bound by oath to their city and their crew. Whaling is honour; iron is wealth; breaking an oath is the one crime that can't be paid for.
+- **Attitude toward other peoples:** They trade with the Wakefolk and look down on them, and fear the Seamwalkers as cursed.
+- **Origin / creation story:** Nine clans who came along the coast in skin boats and swore not to kill each other.
+- **Famous members:** Kaldra Ivrun, Torvek Halune, Imra Vost, Oskel Dravn, Hadde Marrun
+- **Connected entries:** [[06 > Ninefold Ways]], [[07 > The Ninefold Compact]]
+
+### Seamwalkers `[CANON]`
+- **Type (race, species, ancestry, hybrid):** Human lineage changed by generations of living on the Seam crossings
+- **Appearance:** Skin pale enough for the veins to show blue-black, fully black eyes, and an extra joint in every finger — so like the Hollowborn of the known lands that, if either people ever saw the other, they would take each other for kin [[05 > Hollowborn]]. Many have glass-hard patches in their skin where ichor has settled.
+- **Lifespan:** About 35 years
+- **Abilities / weaknesses:** They feel ichor like heat and can walk the glass fields where others sicken quickly — though in the end the Seamrot takes them too. Magic costs them less, and they age fast.
+- **Homeland:** The Seam crossings of the Wake Steppe, above all the Kneeling Fields [[03 > The Kneeling Fields]]
+- **Population and distribution:** About 40,000, in small settlements at the crossings.
+- **Society in brief:** Kin-groups of midwives and guides who tend the newborn titans and lead others to leavings. Their elders are rarely past thirty.
+- **Attitude toward other peoples:** Patient with the Wakefolk, wary of the Ninefold, who have hunted them as cursed.
+- **Origin / creation story:** Their own story is that the glass chose them. In truth Brood made them, as it made the Hollowborn, and for the same delight; no mortal knows [[08 > Brood]].
+- **Famous members:** Ithe
+- **Connected entries:** [[07 > The Glass Midwives]], [[09 > Seamrot]]

@@ -70,7 +70,10 @@ void main(){
   float zoomIn = smoothstep(0.6, 0.02, uAlt);
   float cn = (fbm(d*900.0) - 0.5)*9.0 + (fbm(d*4200.0) - 0.5)*5.0*zoomIn;
   float isLand = smoothstep(95.0, 96.0, wm.r*255.0 + cn);
-  vec3 landC = texture2D(uWorld, wuv).rgb;
+  // the land's colour is read through a ragged warp, so the borders between forest, steppe and ice break into fractal
+  // edges instead of soft blurs when you come close
+  vec2 wq = vec2(fbm(d*360.0 + 2.0), fbm(d*360.0 + 7.0)) - 0.5 + (vec2(fbm(d*1500.0 + 4.0), fbm(d*1500.0 + 8.0)) - 0.5)*0.5;
+  vec3 landC = texture2D(uWorld, wuv + wq*vec2(4.0/uMW, 8.0/uMW)*(0.35 + 0.65*zoomIn)).rgb;
   // painterly grain in the land at every scale: broad mottling from orbit, field-and-forest patchwork lower down
   float g1 = fbm(d*140.0), g2 = fbm(d*620.0 + 5.0), g3 = fbm(d*2600.0 + 9.0);
   landC *= 1.0 + 0.22*(g1 - 0.5) + 0.2*(g2 - 0.5) + (0.16*(g3 - 0.5) + 0.12*(fbm(d*11000.0) - 0.5))*zoomIn;

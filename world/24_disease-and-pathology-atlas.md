@@ -9,6 +9,8 @@
 | Greywater Fever | Contaminated standing water; Associated with Blight's work | No; Waterborne only | Symptoms 3–6 days after exposure; Illness lasts 1–2 weeks | About one in three infected people die | No known ordinary cure; Quicken can heal an individual at great bodily cost |
 | Seamrot | Prolonged contact with ichor, leavings, Seam crossings, or the Hot Wells | No | Days after intense skin contact; About a year under lower-level Hot Wells exposure | Slow, progressive, usually fatal | No cure |
 | Husk-lung | Inhalation of dust from matter decayed by Wither | No | Cough after a season of exposure; Progressive lung damage over years | Rarely fatal; Never fully heals | No cure; Leaving the dust source preserves remaining lung function |
+| Glasslung (the Walking Country) | Breathing ichor-glass dust from titan bone, titanglass and the glass fields | No | Cough after a season of exposure; death in 3–10 years | Fatal once breathing is short | No cure; Quicken can regrow lung for a time at great cost; leaving the dust slows it |
+| Shiverfright (the Walking Country) | Hearing Shiver's scream close or for long | No | Fits days to weeks after the scream; worsens over months | Rarely fatal directly; many sufferers drown themselves | Vigil can quiet a sufferer for a night; no cure |
 
 ## Greywater Fever
 
@@ -264,3 +266,43 @@ Not every illness is contagious, not every parasite causes severe disease, and n
 - **Bloodbirch canker organism:** Candidate plant pathogen, not yet distinguished from environmental injury.
 - **Membrane fungus:** Candidate pathogen for one dragon lineage only; its host and biology must be proven compatible.
 
+## Glasslung
+
+**Classification:** Occupational lung disease from ichor-glass dust; found only beyond the known lands, in the Walking Country [[09 > Glasslung]].
+
+### Established epidemiology
+
+- **Transmission:** Breathing the fine dust of titanglass: cutting titan bone, grinding glass, sieving river silt, digging the glass fields. Not passed between people.
+- **Who gets it:** Boneyard workers at the Ribcage (about half the town), Icemouth's glass-sievers, Seamwalkers who live on the glass.
+- **Onset:** A dry cough after a season of steady work; breathlessness within two or three years.
+- **Fatality:** Fatal once breathing is short; death in three to ten years from the first cough.
+
+### Clinical presentation
+
+1. **Cough:** dry, worse in cold air; specks of glitter in what's coughed up.
+2. **Hardening:** the lungs stiffen; the sufferer can't climb or run; lips blue.
+3. **Glassing:** in the last stage the lungs ring faintly when the chest is struck, and the sufferer drowns in air.
+
+### Treatment
+
+None that cures. Leaving the dust slows it. A Quicken caster can regrow damaged lung, but growing lung is creation — costly, slow, and paid for by the caster or a held living thing — and the new tissue glasses again within a year if the work goes on.
+
+## Shiverfright
+
+**Classification:** A sickness of the mind and body caused by Shiver's scream; found only beyond the known lands, on the Walking Country's northern and eastern coasts [[09 > Shiverfright]].
+
+### Established epidemiology
+
+- **Transmission:** Hearing Shiver's scream close, or faintly for many nights. Not passed between people, though coast folk believe it is.
+- **Who gets it:** Whalers who go far north, the people of Bell Harbour in a bad year, and nearly all of the Answerers' Given.
+- **Onset:** Fits begin days to weeks after the scream.
+
+### Clinical presentation
+
+1. **Night fits:** the sufferer wakes with mouth wide in a silent scream and can't stop for minutes.
+2. **Day fits:** the fits come by day, at any sound like a held breath; the sufferer stops eating.
+3. **Constant fright:** the mouth won't close; sleep stops; many walk into the sea.
+
+### Treatment
+
+None known. A Vigil caster can quiet a sufferer for a night by sharing their stillness, at the cost of a little of their own wanting. Taking the sufferer far south helps some; the Answerers keep theirs on the ice.

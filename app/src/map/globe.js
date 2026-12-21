@@ -35,7 +35,7 @@ float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a*
 const planetVS = `varying vec3 vP; varying vec3 vV;
 void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`;
 const planetFS = `
-uniform sampler2D uAlb, uDep, uGlow; uniform vec3 uC, uE, uN, uSun, uSeaNear; uniform float uW, uTime, uClouds, uAlt, uBaked;
+uniform sampler2D uAlb, uDep, uGlow, uWorld, uWorldM, uKH; uniform vec3 uC, uE, uN, uSun, uSeaNear; uniform float uW, uTime, uClouds, uAlt, uBaked, uWorldOn, uMW, uRelief;
 uniform vec4 uSign[12]; uniform vec4 uSignF[12];
 uniform vec4 uMoonW, uMoonE, uMoonLW, uMoonLE; uniform float uSunR;   // where a leviathan's sign is (xyz) and what it is (w); the way it faces (xyz) and its size (w)
 varying vec3 vP; varying vec3 vV;
@@ -47,37 +47,89 @@ float sunPast(vec3 p, vec4 m){
   float cov = (1.0 - smoothstep(max(rm - uSunR, 0.0), rm + uSunR, th))*min(1.0, (rm*rm)/(uSunR*uSunR));
   return 1.0 - 0.97*cov;
 }
+// the whole of Marrow from tools/make_world.py: height (sea 0..95/255, land 96..255/255) in metres
+float worldH(vec2 uv){
+  float c = texture2D(uWorldM, uv).r*255.0;
+  return c < 95.5 ? -6500.0*(1.0 - c/95.0) : 9000.0*pow(max(c - 96.0, 0.0)/159.0, 1.0/0.6);
+}
 void main(){
   vec3 d = normalize(vP);
-  float ndl = dot(d, uSun), day = smoothstep(-0.1, 0.2, ndl);
+  float sunUp = dot(d, uSun);
   float ev = sunPast(d, uMoonW)*sunPast(d, uMoonE);
-  ndl = ndl > 0.0 ? ndl*ev : ndl; day *= ev;
-  // the uncharted world: dim and mottled — nothing here has been written yet
-  float m = fbm(d*4.0)*0.7 + fbm(d*19.0 + 3.0)*0.3;
-  vec3 unk = mix(vec3(0.030, 0.048, 0.066), vec3(0.085, 0.10, 0.11), smoothstep(0.38, 0.72, m));
+  // where this point lies on the world pictures (longitude 0 at the known lands); the seam at the far meridian is
+  // read from the copy that's continuous there, so it never shows as a line
+  float lat = asin(clamp(d.y, -1.0, 1.0)), lon = atan(d.x, d.z);
+  float u1 = lon/6.2831853 + 0.5, u2 = fract(lon/6.2831853 + 1.0) ;
+  float u = fwidth(u1) > fwidth(u2) + 1e-6 ? u2 : u1;
+  vec2 wuv = vec2(u, 0.5 + lat/3.1415927);
+  vec3 eLoc = normalize(vec3(cos(lon), 0.0, -sin(lon))), nLoc = cross(d, eLoc);
+  vec4 wm = texture2D(uWorldM, wuv);
+  float h0 = worldH(wuv);
+  // a sharp coast between the pictures' pixels: land or sea from the height picture, roughened at every scale, so a
+  // coastline stays crisp and ragged however close you come
+  float zoomIn = smoothstep(0.6, 0.02, uAlt);
+  float cn = (fbm(d*900.0) - 0.5)*9.0 + (fbm(d*4200.0) - 0.5)*5.0*zoomIn;
+  float isLand = smoothstep(95.0, 96.0, wm.r*255.0 + cn);
+  vec3 landC = texture2D(uWorld, wuv).rgb;
+  // painterly grain in the land at every scale: broad mottling from orbit, field-and-forest patchwork lower down
+  float g1 = fbm(d*140.0), g2 = fbm(d*620.0 + 5.0), g3 = fbm(d*2600.0 + 9.0);
+  landC *= 1.0 + 0.22*(g1 - 0.5) + 0.2*(g2 - 0.5) + (0.16*(g3 - 0.5) + 0.12*(fbm(d*11000.0) - 0.5))*zoomIn;
+  landC = mix(landC, landC*vec3(0.86, 1.04, 0.9), smoothstep(0.55, 0.75, g2)*0.5);   // greener hollows
+  float dep = clamp(-h0/5500.0, 0.0, 1.0);
+  vec3 seaC = vec3(0.04 + 0.12*pow(1.0 - dep, 3.0) + 0.03*(1.0 - dep), 0.13 + 0.25*pow(1.0 - dep, 3.0) + 0.05*(1.0 - dep), 0.23 + 0.26*pow(1.0 - dep, 2.5));
+  vec2 nuv = (floor(wuv*vec2(uMW, uMW*0.5)) + 0.5)/vec2(uMW, uMW*0.5);   // the kind of ground is read from the nearest pixel, never blended
+  float iceB = abs(texture2D(uWorldM, nuv).g*255.0/16.0 - 1.0) < 0.5 ? 1.0 : 0.0;
+  seaC = mix(seaC, vec3(0.84, 0.88, 0.92)*(0.92 + 0.12*fbm(d*1500.0)), iceB*(1.0 - isLand));
+  vec3 col = mix(seaC, landC, isLand);
+  // relief: the ground's slope from the height picture, so mountains stand out in live sunlight from any height
+  vec2 du = vec2(1.0/uMW, 0.0), dv = vec2(0.0, 2.0/uMW);
+  float gE = (worldH(wuv + du) - worldH(wuv - du))/(2.0*6.2831853/uMW*max(cos(lat), 0.05)*69911000.0);
+  float gN = (worldH(wuv + dv) - worldH(wuv - dv))/(2.0*3.1415927*2.0/uMW*69911000.0);
+  // fine relief up close: ridges and gullies too small for the height picture
+  // relief the height picture is too coarse to hold: hills and ridges everywhere, rougher where the land is high
+  float rough = 0.35 + 1.6*smoothstep(300.0, 3000.0, h0);
+  float e1 = 0.002, r0 = fbm(d*420.0), rE = fbm(d*420.0 + eLoc*e1), rN = fbm(d*420.0 + nLoc*e1);
+  float q0 = fbm(d*3000.0), qE = fbm(d*3000.0 + eLoc*0.0004), qN = fbm(d*3000.0 + nLoc*0.0004);
+  vec3 n = normalize(d - uRelief*isLand*(gE*eLoc + gN*nLoc) - isLand*rough*(0.5*((rE - r0)*eLoc + (rN - r0)*nLoc)/e1*0.0035 + zoomIn*0.6*((qE - q0)*eLoc + (qN - q0)*nLoc)/0.0004*0.0018));
+  float glow = wm.b*isLand*0.7;
   float cd = dot(d, uC);
   vec2 uv = cd > 0.0 ? vec2(dot(d, uE), dot(d, uN)) / cd / uW : vec2(1e3);
   float r = max(abs(uv.x), abs(uv.y));
-  vec3 sea = uBaked > 0.5 ? uSeaNear : vec3(0.05, 0.11, 0.15);
-  vec3 col = mix(unk, sea, smoothstep(4.0, 0.6, r));
-  float known = 0.0, glow = 0.0;
-  vec3 prelit = uSeaNear;   // the map's picture is already lit for this moment, so near the known lands it's shown as it is
+  // round the known lands, the open sea shades into the colour of the 3D map's own sea
+  col = mix(col, uBaked > 0.5 ? uSeaNear : col, smoothstep(7.0, 0.6, length(uv))*(1.0 - isLand));
+  float known = 0.0, water = 1.0 - isLand;
   if (r < 0.5) {
     vec2 mp = vec2(0.5 + uv.x, 0.5 - uv.y);
     float dep = texture2D(uDep, mp).r;
     vec3 kc;
     if (uBaked > 0.5) {
-      prelit = mix(texture2D(uAlb, vec2(mp.x, 1.0 - mp.y)).rgb, uSeaNear, smoothstep(0.455, 0.5, r));
-      // the known lands exactly as the 3D map paints them right now (season, snow, ice, rivers), seen from straight above
+      // the known lands as the 3D map paints them right now (season, snow, ice, rivers), lit here like everything else
       kc = mix(texture2D(uAlb, vec2(mp.x, 1.0 - mp.y)).rgb, uSeaNear, smoothstep(0.455, 0.5, r));
     } else {
-      vec3 water = mix(mix(vec3(0.20, 0.31, 0.32), sea, smoothstep(0.0, 0.5, dep)), sea, smoothstep(0.3, 0.5, r));
-      kc = mix(texture2D(uAlb, mp).rgb, water, smoothstep(0.0, 0.006, dep));
+      vec3 wcol = mix(mix(vec3(0.20, 0.31, 0.32), uSeaNear, smoothstep(0.0, 0.5, dep)), uSeaNear, smoothstep(0.3, 0.5, r));
+      kc = mix(texture2D(uAlb, mp).rgb, wcol, smoothstep(0.0, 0.006, dep));
     }
     known = smoothstep(0.5, 0.47, r);
     col = mix(col, kc, known);
-    glow = texture2D(uGlow, mp).r * known;
+    glow = mix(glow, texture2D(uGlow, mp).r, known);
+    // the known lands' own heights for their relief
+    float px = 1.5/512.0;
+    float kh = texture2D(uKH, mp).r, khE = texture2D(uKH, mp + vec2(px, 0.0)).r - texture2D(uKH, mp - vec2(px, 0.0)).r, khN = texture2D(uKH, mp - vec2(0.0, px)).r - texture2D(uKH, mp + vec2(0.0, px)).r;
+    float kLand = step(1.0, kh);
+    vec3 kn = normalize(d - 0.0*kLand*(khE*uE + khN*uN)/(2.0*px*uW*69911000.0));   // the map's own colours already carry its relief
+    n = normalize(mix(n, kn, known));
+    water = mix(water, 1.0 - kLand, known);
   }
+  if (uWorldOn < 0.5) { col = mix(vec3(0.04, 0.06, 0.08), col, known); n = mix(d, n, known); }
+  // lit the way the 3D map lights its land: level ground in daylight is evenly bright whatever the sun's height (as
+  // the eye adapts), slopes facing the sun brighter and slopes away darker, the day going down at the terminator
+  float rawN = dot(n, uSun);
+  float ndl = smoothstep(-0.12, 0.25, sunUp)*(0.55 + 0.45*clamp(rawN/max(sunUp, 0.25), 0.0, 1.5))*smoothstep(-0.05, 0.05, sunUp);
+  float day = smoothstep(-0.1, 0.2, sunUp);
+  ndl = ndl > 0.0 ? ndl*ev : ndl; day *= ev;
+  // sunlight glinting off open water
+  vec3 vdir = normalize(cameraPosition - vP);
+  float glint = pow(max(dot(reflect(-uSun, d), vdir), 0.0), 120.0)*water*day*0.55;
   // the signs of the leviathans out in the uncharted world (kinds: 1 petals, 2 storm, 3 steam, 4 mist, 5 grey water, 6 wake, 7 reef)
   float storm = 0.0, flick = 0.0, steam = 0.0, hot = 0.0, mist = 0.0, foam = 0.0;
   vec3 stainCol = vec3(0.0); float stain = 0.0;
@@ -129,13 +181,10 @@ void main(){
   col = mix(col, vec3(0.85, 0.90, 0.95), foam*0.8);
   float nightSign = max(foam, stain)*(1.0 - day);
   // the night side: lit faintly by the moons and stars, so the world is dark there but never quite black
-  vec3 lit = col*(vec3(0.08, 0.10, 0.16)*(1.0 - day) + 0.035 + 1.15*max(ndl, 0.0)) + col*vec3(0.30, 0.10, 0.03)*smoothstep(0.22, 0.0, abs(ndl));
+  vec3 lit = col*(vec3(0.08, 0.10, 0.16)*(1.0 - day) + 0.035 + 1.0*max(ndl, 0.0)) + col*vec3(0.30, 0.10, 0.03)*smoothstep(0.22, 0.0, abs(sunUp)) + vec3(1.0, 0.95, 0.85)*glint;
   // moonlight on the night side, the same as the map gets: the Widow's blue-white light over the half of the world it
   // stands above, the Ember's faint red
   lit += col*(vec3(0.20, 0.23, 0.32)*uMoonLW.w*max(dot(d, uMoonLW.xyz), 0.0) + vec3(0.08, 0.03, 0.02)*uMoonLE.w*max(dot(d, uMoonLE.xyz), 0.0))*(1.0 - day);
-  float pre = uBaked*smoothstep(3.5, 0.5, r);
-  lit = mix(lit, prelit, pre);
-  glow *= 1.0 - pre;
   // weather over the whole world, thinner over the known lands and gone when you're down near the map
   float cl = fbm(d*13.0 + vec3(uTime*0.004, 0.0, uTime*0.002)) * 0.75 + fbm(d*41.0 - vec3(0.0, uTime*0.003, 0.0)) * 0.25;
   float cloud = smoothstep(0.54, 0.72, cl) * uClouds * mix(0.8, 0.15, smoothstep(3.0, 0.4, r)) * smoothstep(0.02, 0.14, uAlt);
@@ -148,7 +197,7 @@ void main(){
   lit = mix(lit, vec3(0.80, 0.78, 0.88)*(0.03 + 1.0*max(ndl, 0.0)), clamp(mist, 0.0, 1.0)*0.75);
   lit += vec3(1.0, 0.40, 0.10)*hot*(1.0 - day)*1.2;
   lit += vec3(0.10, 0.12, 0.17)*nightSign*0.9;
-  lit += vec3(1.0, 0.35, 0.08)*glow*(1.0 - day)*1.4;            // the Ashward's lava, seen from space at night
+  lit += vec3(1.0, 0.35, 0.08)*glow*(1.0 - day)*1.4;            // lava (the Ashward's, and volcanoes the world over), seen from space at night
   float rim = pow(1.0 - max(dot(normalize(cameraPosition - vP), d), 0.0), 5.0);
   lit = mix(lit, vec3(0.30, 0.48, 0.85)*(0.15 + 0.85*day), rim*0.45*smoothstep(-0.3, 0.3, ndl));
   gl_FragColor = vec4(lit, 1.0);
@@ -175,7 +224,18 @@ export function makeGlobe(renderer, tex, pins) {
     uSun: { value: sun }, uW: { value: W }, uTime: { value: 0 }, uClouds: { value: 1 }, uAlt: { value: 1 }, uBaked: { value: 0 }, uSeaNear: { value: new THREE.Color(0.05, 0.11, 0.15) },
     uSign: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uSignF: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) },
     uMoonW: { value: new THREE.Vector4(0, 0, 99, 0.5) }, uMoonE: { value: new THREE.Vector4(0, 0, 99, 0.05) }, uSunR: { value: SKY.sunRadius },
-    uMoonLW: { value: new THREE.Vector4() }, uMoonLE: { value: new THREE.Vector4() } };
+    uMoonLW: { value: new THREE.Vector4() }, uMoonLE: { value: new THREE.Vector4() },
+    uWorld: { value: null }, uWorldM: { value: null }, uKH: { value: tex.heights }, uWorldOn: { value: 0 }, uMW: { value: 2048 }, uRelief: { value: 7.0 } };
+  // the whole world's pictures, loaded once (they're large); until then the uncharted world is plain dark sea
+  const loadWorld = () => {
+    const WM = window.WORLD_MAP, ld = new THREE.TextureLoader();
+    ld.load(WM.colour, t => { t.colorSpace = THREE.NoColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; pu.uWorld.value = t; if (pu.uWorldM.value) pu.uWorldOn.value = 1; });
+    ld.load(WM.meta, t => { t.wrapS = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; pu.uWorldM.value = t; pu.uMW.value = WM.mw; if (pu.uWorld.value) pu.uWorldOn.value = 1; });
+  };
+  if (typeof window !== 'undefined') {
+    if (window.WORLD_MAP) loadWorld();
+    else { const iv = setInterval(() => { if (window.WORLD_MAP) { clearInterval(iv); loadWorld(); } }, 400); }
+  }
   const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), new THREE.ShaderMaterial({ vertexShader: planetVS, fragmentShader: planetFS, uniforms: pu }));
   scene.add(planet);
   const atmo = new THREE.Mesh(new THREE.SphereGeometry(1 + 150 / PLANET_KM, 160, 80), new THREE.ShaderMaterial({ vertexShader: atmoVS, fragmentShader: atmoFS,
@@ -227,7 +287,7 @@ export function makeGlobe(renderer, tex, pins) {
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   scene.add(lights);
 
-  const G = { lat: LAT0, lon: LON0, alt: 2.6, roll: 0, anim: null };
+  const G = { lat: LAT0, lon: LON0, alt: 2.6, roll: 0, tilt: 0.6, anim: null };
   const tmp = new THREE.Vector3();
 
   function setSky(t, abs) {   // the same sky as over the map, from sky.js: the sun with the season, the moons on their orbits
@@ -244,14 +304,17 @@ export function makeGlobe(renderer, tex, pins) {
     starL.setRot([ax([1, 0, 0]), ax([0, 1, 0]), ax([0, 0, 1])]);
     if (!galMade) { bgU.uGal.value = galaxyTexture(); galMade = true; }
   }
+  // the camera looks at a point on the ground from `alt` planet radii away, tipped back by `tilt` the way the 3D map's
+  // camera is, so the hand-over between them is one continuous view; the tilt eases off as you climb toward orbit
+  const tiltAt = () => G.tilt * Math.max(0, Math.min(1, 1 - (G.alt - ALT_HAND) / (0.14 - ALT_HAND)));
   function place() {
-    const d = dirOf(G.lat, G.lon);
-    camera.position.copy(d).multiplyScalar(1 + G.alt);
-    const up = northOf(G.lat, G.lon).applyAxisAngle(d, G.roll);
-    camera.up.copy(up); camera.lookAt(0, 0, 0);
+    const d = dirOf(G.lat, G.lon), f = northOf(G.lat, G.lon).applyAxisAngle(d, G.roll), t = tiltAt();
+    camera.position.copy(d).addScaledVector(d, G.alt * Math.cos(t)).addScaledVector(f, -G.alt * Math.sin(t));
+    camera.up.copy(f).multiplyScalar(Math.cos(t)).addScaledVector(d, Math.sin(t));
+    camera.lookAt(d);
   }
   return {
-    G, scene, camera, C,
+    G, scene, camera, C, tiltAt,
     resize(w, h) { camera.aspect = w / h; camera.updateProjectionMatrix(); lights.material.uniforms.uPx.value = renderer.getPixelRatio(); },
     update(dt, t, day, cloudsOn) {
       pu.uTime.value += dt; pu.uAlt.value = G.alt; pu.uClouds.value = cloudsOn ? 1 : 0;

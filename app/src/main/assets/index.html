@@ -958,6 +958,7 @@ function vMap(placePath, placeName, focusName) {
   $('#view').innerHTML = '<div id="map3d"><div class="wm-msg">Loading the map…</div></div>';
   const want = NAV.cur;
   loadScript('map/terrain.js').then(() => loadScript('map.bundle.js')).then(() => {
+    loadScript('map/world.js').catch(() => {});   // the whole world's pictures for the globe, after the map is up
     try { S.geographyAtlas = WorldSimulationGeography.build(S.docs, World, window.MARROW_TERRAIN || null); } catch (e) { S.simulationError = String(e && e.message || e); }
     const el = $('#map3d'); if (!el || NAV.cur !== want) return;
     el.innerHTML = '';

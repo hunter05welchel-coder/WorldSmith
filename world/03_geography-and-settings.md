@@ -5,7 +5,7 @@
 ## World Map Summary
 - **Landmasses / continents:** Ossland, the great northern continent; the Ashward, a volcanic island chain to the south; and the Drownlands, a sinking archipelago and marsh coast along Ossland's west side.
 - **Oceans and seas:** The Hollow Sea between Ossland and the Ashward; the Western Deep beyond the Drownlands; the Rimewater, a frozen sea at the top of the known world.
-- **Overall layout (which is north of which):** Ossland fills the north, with the Pale at its frozen top and the Spine running down its middle. The Drownlands crumble off its west coast. The Ashward lies south across the Hollow Sea. The Sink is in east-central Ossland, and the Warm Barrens lie east of it. All of it is one small corner of an enormous world; past the seas around it, the world is uncharted [[02 > The Size of Marrow]]. Reach keeps every one of those seas stretched so they never end [[03 > The Western Deep]].
+- **Overall layout (which is north of which):** Ossland fills the north, with the Pale at its frozen top and the Spine running down its middle. The Drownlands crumble off its west coast. The Ashward lies south across the Hollow Sea. The Sink is in east-central Ossland, and the Warm Barrens lie east of it. All of it is one small corner of an enormous world; past the seas around it, the world is uncharted [[02 > The Size of Marrow]]. What lies past them — seven continents, a polar ice continent and six great island chains, unknown to everyone here — is set out under [[03 > Beyond the Known Lands]]. Reach keeps every one of those seas stretched so they never end [[03 > The Western Deep]].
 
 ## Regions
 _Entry template:_
@@ -484,3 +484,301 @@ The consequences depend on what the route carries. Losing a road used by pilgrim
 - The Drownland border moves every year as the coast sinks, and Varrow and the Tide Courts argue over who owns what's left.
 - The Sink is claimed by both Varrow and the Deep Clans and held by neither.
 - The Warm Barrens are a no-man's-land where Varrow sends its exiles.
+
+## Beyond the Known Lands
+
+_The rest of Marrow, as it truly is. **No one in the known lands knows any of it exists**, and none of its peoples know the known lands exist: Reach keeps every sea round the known lands stretched, from both sides [[02 > The Size of Marrow]]. Claude laid it out on 2026-12-21 (Hunter: keep the known lands together, fill the rest of the globe with as much detail as the known lands, or more). Positions are latitude and longitude on the globe, with longitude 0 through the known lands. Areas are compared with all of Earth's land (about 149 million km²)._
+
+### The Whole World at a Glance
+- **Land and sea:** About three tenths of Marrow is land — some 18 billion km², about 124 times all of Earth's land. The known lands (about a million km²) are less than a ten-thousandth of it.
+- **Seven continents, one polar ice continent, and six great island chains.** Each continent is bigger than all of Earth's land many times over. Going round from the known lands: the Walking Country across the whole far north; Longsun to the west and the Stormward beyond it; Greenmantle to the east; Sleepwold to the south; and on the far side of the world, Noondark and Blightmarch. The Long White buries the south pole in ice.
+- **The far side:** The continents near longitude 180° — Noondark, Blightmarch and the Stormward's west — lie where a dark Widow stands at noon, so the Widow blots out the sun there for hours at a time [[02 > The sky in numbers]].
+- **The known lands' sea:** The known lands lie alone in open ocean at about 40° north. From outside, that whole stretch of sea is **the Endless Water**: ships that sail into it sail forever [[03 > The Endless Water]].
+- **Wind belts:** Marrow is eleven times Earth's width and turns once in 26 hours, so its winds break into about nine belts in each hemisphere instead of Earth's three. From the equator to the poles the land passes through a rain belt and a dry belt about every ten degrees: rain near 0°, 20°, 40°, 60° and 80°, drought near 10°, 30°, 50° and 70° [[03 > The Wind Belts]].
+- **Dry hearts:** On continents this size, much of the interior lies thousands of kilometres from any sea, and rain doesn't reach it. Every continent has deserts or dry steppe at its heart larger than all of Earth's deserts together; life crowds the coasts, the inland seas, the great lakes and the rivers.
+- **Titans and Seams:** About forty great Seam crossings lie in the uncharted interiors, fields of ichor-glass where titans are born [[09 > Titans]], [[03 > The Seams]].
+- **People:** About 900 million people live beyond the known lands — over a hundred times the known lands' 7.6 million, but thinly spread: the uncharted world is mostly wild, and titans, monsters and leviathans keep it so. They are humans and human lineages changed by where they live, like the known lands' peoples, and at least one is not human at all.
+- **Map data:** `tools/world-layout.json` (made by `tools/make_world.py`) holds each continent's extent and climates. The globe draws all of it.
+
+### The Wind Belts `[CANON]`
+- **Type:** Climate pattern of the whole world
+- **Spatial form:** Bands of latitude round the whole planet
+- **Where:** Everywhere
+- **Details:** A world this wide, turning this fast, breaks its winds into about nine belts a hemisphere. Between neighbouring belts the air rises (bringing rain) or sinks (bringing drought), so rain belts lie near 0°, 20°, 40°, 60° and 80° of latitude and dry belts near 10°, 30°, 50° and 70°, north and south alike. The winds blow from the east in one belt and the west in the next. The known lands sit in the rain belt near 40° north, which is part of why they are so green. Ships crossing the belts meet calms and storms at every boundary.
+- **Significance:** Why every continent has stripes of forest and desert, and why sailors of the uncharted seas speak of "the turns" — the bands where the wind changes side.
+
+## The Continents
+
+### The Walking Country `[CANON]`
+- **Location on the map:** The whole far north, from about 50° north to the pole and round much of the world (longitude −131° to 134°); its southern coasts reach about 27° north in places. North of the Rimewater, though no one from the Pale has ever crossed the ice to it.
+- **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
+- **Size:** About 2.8 billion km² (nineteen times Earth's land), most of it under ice.
+- **Terrain:** A polar ice cap, the **White Crown**, covers three quarters of it. South of the ice lie endless tundra and cold steppe, then dark taiga along the southern shores, broken by ice-sheet highlands, inland seas and fjord coasts.
+- **Climate:** Polar and subpolar. Winters are long and black; summers are short and bright. Inland it is too cold and dry for snow to pile up except on the heights.
+- **Weather through the year:** Blizzards off the White Crown in winter; a brief green summer when the tundra floods with meltwater and insects. Sea ice locks the northern coasts most of the year.
+- **Notable landmarks:** The White Crown; the titan grazing grounds round the northern Seam crossings, where the land is cropped like a lawn for a thousand kilometres; the ice cities of the Ninefold on the southern coast.
+- **Who lives here:** The Wakefolk, clans who follow the titan herds and live on the meadows that grow in their wake; the Ninefold, nine oath-bound ice-harbour cities of whalers and sealers; and the Seamwalkers, black-eyed people changed by the Seam fields.
+- **Population:** About 25 million — the emptiest of the continents.
+- **Who controls it:** No one holds it. The Ninefold rule their coast; the Wakefolk clans claim nothing but the right to follow.
+- **Resources:** Titan dung meadows, shed ichor-glass and titan bone (leavings), whale oil, seal, furs, amber, iron.
+- **Food and trade:** Meat, fish, whale, seal, berries, and the grain of the dung meadows. The Ninefold trade oil and furs south across the Grey Sea and the Stormsea.
+- **Dangers:** Cold, titans, Shiver in the seas to the north, Seamrot round the crossings.
+- **Neighbors:** The Crown Sea to the north; the Rimewater, Reach-stretched, between it and the known lands; Longsun and Blightmarch to the south and far side.
+- **Known to the known lands:** No. The Pale clans' tales of mountains that walk beyond the Rimewater are about its titans, though no one alive has seen them.
+- **Connected entries:** [[09 > Titans]], [[08 > Shiver]], [[03 > The Crown Sea]]
+
+### Longsun `[CANON]`
+- **Location on the map:** West of the known lands across the Stormsea, from about 16° south to 63° north, longitude −135° to −74°.
+- **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
+- **Size:** About 2.6 billion km² (eighteen times Earth's land).
+- **Terrain:** A heart of desert and dry steppe so vast that whole peoples live and die without seeing its edge — cold deserts in the north, sand and salt in the south — ringed by green coasts, great inland seas, and the longest rivers on Marrow, which rise in wet mountain ranges and cross thousands of kilometres of desert to the sea.
+- **Climate:** Every belt from equatorial rain to cold steppe. The green bands lie near 0°, 20° and 40° north; the dry bands near 10° and 30° spread right across it.
+- **Weather through the year:** Dust storms that cross the interior for weeks; the river floods that come down from the mountains in early summer; Fork's storms off the east coast [[08 > Fork]].
+- **Notable landmarks:** The river valleys and their flood-cities; the great salt flats of the southern desert; the storm coast facing the Stormsea.
+- **Who lives here:** The river kingdoms of the long valleys, the caravan peoples of the deep desert, and the storm-coast towns that watch for Fork.
+- **Population:** About 210 million, nearly all along the rivers, the inland seas and the coasts.
+- **Who controls it:** Many powers; the river kingdoms are the greatest.
+- **Resources:** River grain, salt, glass, copper, gold, dates and desert fruit, horses and camel-kin.
+- **Food and trade:** The rivers feed it; caravans carry salt and metal across the desert between them.
+- **Dangers:** Drought, dust storms, flood years, Fork's storms, the things that live in the deep desert.
+- **Neighbors:** The Stormward to the south-west (they share a coast), the Walking Country to the north, the Stormsea and the Endless Water to the east.
+- **Known to the known lands:** No.
+- **Connected entries:** [[03 > The Stormsea]], [[03 > The Stormward]]
+
+### The Stormward `[CANON]`
+- **Location on the map:** South-west of Longsun, from about 8° south to 36° north, longitude −153° to −115°, joined to Longsun by a broad neck of land.
+- **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
+- **Size:** About 1.2 billion km² (eight times Earth's land).
+- **Terrain:** Rainforest along the equator, savanna and dry scrub to the north, and a hot desert where the dry belt crosses it. Its west coast faces the Great Wide.
+- **Climate:** Tropical. The equatorial rain belt drenches its south; the belt near 10° north is a long dry season of scrub and grass.
+- **Weather through the year:** Wet and dry seasons; the great storms of the Great Wide strike its west coast, and Rush's currents bring warm water and fog [[08 > Rush]].
+- **Notable landmarks:** Rainforest so tall the canopy is its own country; the savanna where the herds cross; the storm coast on the Great Wide.
+- **Who lives here:** Canopy peoples who live in the treetops; savanna herders; sea peoples of the west coast who ride Rush's currents far out over the Great Wide.
+- **Population:** About 120 million.
+- **Who controls it:** Many peoples; no single power.
+- **Resources:** Timber, resins, spices, dyes, ivory and horn, pearls.
+- **Food and trade:** Forest fruit, roots, fish, game; savanna cattle and grain.
+- **Dangers:** Fevers, forest monsters, the storms, Rush's waves.
+- **Neighbors:** Longsun to the north-east, the Great Wide to the west, Noondark across the sea to the south.
+- **Known to the known lands:** No.
+- **Connected entries:** [[03 > Longsun]], [[03 > The Great Wide]]
+
+### Greenmantle `[CANON]`
+- **Location on the map:** East of the known lands beyond the Endless Water, from about 23° south to 61° north, longitude 31° to 132°.
+- **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
+- **Size:** About 2.6 billion km² (eighteen times Earth's land).
+- **Terrain:** A forest belt near 40° north like the known lands' own, but thousands of kilometres deep; taiga to the north; grassland and steppe in the dry belts; a desert heart; tropical forest and savanna in the far south where it reaches past the equator.
+- **Climate:** Temperate in its heartland, with every other belt to its north and south.
+- **Weather through the year:** Four seasons much like the known lands'; hard steppe winters; monsoon-like rains along its southern coasts off the Blossom Sea.
+- **Notable landmarks:** The great forest belt; the grass seas of the dry belts; the Cinder Chain off its southern coast.
+- **Who lives here:** Many kingdoms of the forest belt, herding peoples of the grass, and coast towns on the Blossom Sea and the Reef Sea.
+- **Population:** About 280 million — the most crowded continent.
+- **Who controls it:** Many kingdoms, often at war.
+- **Resources:** Timber, iron, silver, furs, horses, grain, silk-moth thread.
+- **Food and trade:** Grain and livestock; timber and furs from the north; the coast towns trade on the Blossom Sea.
+- **Dangers:** War, steppe winters, the forest's beasts, the Thousand Isles' reef-things off its south-east.
+- **Neighbors:** The Endless Water to the west, the Grey Sea to the north-east, the Blossom Sea and the Reef Sea to the south.
+- **Known to the known lands:** No.
+- **Connected entries:** [[03 > The Blossom Sea]], [[03 > The Reef Sea]]
+
+### Sleepwold `[CANON]`
+- **Location on the map:** South of the known lands across the Mist Sea and the Endless Water, from about 15° south to 62° south, longitude −92° to 28°.
+- **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
+- **Size:** About 2.4 billion km² (sixteen times Earth's land).
+- **Terrain:** Cold temperate and subpolar: taiga, tundra, cold steppe and desert, with high mountain ranges and many inland seas. Its northern coast is milder, facing the Mist Sea.
+- **Climate:** Mostly cool to cold; rain belts near 20° and 40° south bring forest; the belt near 30° south is dry steppe.
+- **Weather through the year:** Long winters in the south; mild, misty summers on the north coast, where Drowse's dream-mist sometimes drifts ashore [[08 > Drowse]].
+- **Notable landmarks:** The mist coast; the high ranges of the south; the inland seas.
+- **Who lives here:** Peoples of the mist coast whose lives turn on dreams, mountain clans, and herders of the steppe.
+- **Population:** About 90 million.
+- **Who controls it:** Many peoples; the mist-coast cities are the oldest powers.
+- **Resources:** Wool, furs, tin, silver, timber, amber, and sleeping-moss.
+- **Food and trade:** Fish, sheep, barley, roots.
+- **Dangers:** Drowse's mist (sleepers who never wake), cold, mountain beasts.
+- **Neighbors:** The Mist Sea to the north, the Kithwater to the west, the Blossom Sea to the east, the Ring Ocean to the south.
+- **Known to the known lands:** No.
+- **Connected entries:** [[03 > The Mist Sea]], [[08 > Drowse]]
+
+### Noondark `[CANON]`
+- **Location on the map:** The far side of the world, south of the equator, from about 3° south to 66° south, longitude about −169° to −117°.
+- **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
+- **Size:** About 1.6 billion km² (eleven times Earth's land).
+- **Terrain:** Great mountain ranges, high steppe and cold desert, with savanna and forest on its northern coasts and tundra in the far south.
+- **Climate:** Tropical in the north, cold in the south, dry in the middle.
+- **Weather through the year:** Seasons like the rest of the south; and, unique to the far side, the **Widow's Days**: when a dark Widow crosses the sun at noon, the day goes black for hours [[02 > The sky in numbers]].
+- **Notable landmarks:** The high ranges; the plateaus where the Widow's Days are watched; the Southern Embers off its south coast.
+- **Who lives here:** Peoples whose whole reckoning turns on the Widow's Days, and the mountain and plateau peoples who serve them.
+- **Population:** About 110 million.
+- **Who controls it:** Several kingdoms that count their years by the Widow's Days.
+- **Resources:** Silver, obsidian, high-steppe wool, potatoes and grain of the heights.
+- **Food and trade:** Highland crops and herds; fish on the coasts.
+- **Dangers:** The heights, the cold, the panic of the Widow's Days, the volcanoes of the Southern Embers.
+- **Neighbors:** The Great Wide to the north, the Kithwater to the east, the Ring Ocean to the south.
+- **Known to the known lands:** No.
+- **Connected entries:** [[03 > The Southern Embers]], [[03 > The Kithwater]]
+
+### Blightmarch `[CANON]`
+- **Location on the map:** The far north of the far side, from about 30° north to 81° north, round longitude 180°.
+- **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
+- **Size:** About 2.5 billion km² (seventeen times Earth's land), much of it ice and tundra.
+- **Terrain:** Tundra and ice in the north, cold desert and steppe in the middle, grassland and fen along its southern coasts, where Fester's grey water washes in.
+- **Climate:** Cold, dry inland; damp and grey on the south coast.
+- **Weather through the year:** Long winters; foggy summers on the southern coast.
+- **Notable landmarks:** The grey southern shore where Fester's drift comes in [[08 > Fester]]; the fungus forests of the coast; the northern ice.
+- **Who lives here:** Coast peoples hardened against plague and rot, steppe herders, and a fungal network that is not human.
+- **Population:** About 40 million.
+- **Who controls it:** No single power.
+- **Resources:** Fungus crops, peat, furs, amber, iron.
+- **Food and trade:** Fish, fungus, reindeer-kin, barley.
+- **Dangers:** Plague and rot off the Grey Sea, cold, the fungal network.
+- **Neighbors:** The Grey Sea to the south-west, the Great Wide to the south, the Walking Country to the north and west.
+- **Known to the known lands:** No.
+- **Connected entries:** [[03 > The Grey Sea]], [[08 > Fester]]
+
+### The Long White `[CANON]`
+- **Location on the map:** The south pole, from about 63° south.
+- **Spatial form:** A continent on the globe, far outside the 3D map's frame; its shape and climates are in `tools/world-layout.json`. No 3D map yet.
+- **Size:** About 1.7 billion km², all under ice up to three kilometres thick.
+- **Terrain:** An ice sheet over a buried highland. Nunataks — mountain peaks — break through near its coasts.
+- **Climate:** Polar; the coldest place on Marrow.
+- **Weather through the year:** Half a year of night and half a year of low sun; winds that never stop pouring off the ice.
+- **Notable landmarks:** The ice cliffs of its coast; peaks through the ice.
+- **Who lives here:** No one.
+- **Population:** None.
+- **Who controls it:** No one.
+- **Resources:** Unknown — no one has dug through the ice.
+- **Food and trade:** None.
+- **Dangers:** Cold, wind, crevasses.
+- **Neighbors:** The Ring Ocean all round it.
+- **Known to the known lands:** No.
+- **Connected entries:** [[03 > The Ring Ocean]]
+
+## The Island Chains
+
+### The Brandwake Isles `[CANON]`
+- **Type:** Volcanic island chain
+- **Spatial form:** A long curving chain of islands, about 23° to 43° south, longitude 52° to 93°
+- **Where:** The Steaming Sea, south-east of Sleepwold and south of Greenmantle
+- **Details:** About 128 million km² of islands — almost as much land as all of Earth's — every one raised by Brand, Kiln's leviathan, where it rested [[08 > Brand]]. The newest still steam where the sea boils over Brand's back; the oldest are green and peopled. Volcanic cones and black lava fields stand over forests and terraced slopes.
+- **Significance:** The youngest land on Marrow, still growing. Its peoples know exactly where new land comes from.
+
+### The Thousand Isles `[CANON]`
+- **Type:** Volcanic island chain and reefs
+- **Spatial form:** A broad scatter of islands across the equator, about 14° south to 14° north, longitude 116° to 135°
+- **Where:** East of Greenmantle, between the Reef Sea and the Great Wide
+- **Details:** Thousands of islands, from rock stacks to islands the size of countries, with smoking cones and rainforest. The reefs among them move: Clutch, Brood's leviathan, crusts the shallows with its young, and reefs build and die in a lifetime [[08 > Clutch]].
+- **Significance:** The strangest sea life on Marrow begins here.
+
+### The Teeth `[CANON]`
+- **Type:** Volcanic island chain
+- **Spatial form:** A chain of jagged islands, about 40° to 52° north, longitude 113° to 142°
+- **Where:** North-east of Greenmantle, along the edge of the Grey Sea
+- **Details:** Black volcanic peaks rising sheer from cold water, snow on their summits, hot springs at their feet.
+- **Significance:** The stepping stones between Greenmantle and Blightmarch.
+
+### The Stormkeys `[CANON]`
+- **Type:** Volcanic island chain
+- **Spatial form:** A chain of islands, about 19° south to 3° north, longitude −71° to −60°
+- **Where:** The southern Stormsea, between Longsun and Sleepwold
+- **Details:** Steep green islands under Fork's storms. Every one has its storm shelters cut into the rock.
+- **Significance:** The only land in the Stormsea.
+
+### The Southern Embers `[CANON]`
+- **Type:** Volcanic island chain
+- **Spatial form:** A chain of islands, about 48° to 58° south, longitude −169° to −117°
+- **Where:** South of Noondark, in the Ring Ocean
+- **Details:** Cold volcanic islands, glacier-capped and smoking, with fumaroles that keep pockets of green alive in the snow.
+- **Significance:** The southernmost peopled land on Marrow.
+
+### The Cinder Chain `[CANON]`
+- **Type:** Volcanic island chain
+- **Spatial form:** A chain of islands, about 10° south to 1° south, longitude 68° to 101°
+- **Where:** Off Greenmantle's southern coast, in the Blossom Sea
+- **Details:** Tropical volcanic islands, rainforest up to the cones.
+- **Significance:** Spice and sulphur.
+
+## The Oceans
+
+### The Endless Water `[CANON]`
+- **Type:** Ocean (Reach-stretched)
+- **Spatial form:** The whole sea round the known lands, about 25° south to 55° north, longitude about −74° to 45°
+- **Where:** Between Longsun, Greenmantle, Sleepwold and the Walking Country
+- **Details:** The other side of the known lands' Western Deep, Rimewater and Hollow Sea. Ships from any of the continents that sail into it sail forever: the horizon never changes and no shore ever comes nearer, exactly as the known lands' sailors find on their side [[03 > The Western Deep]]. No one knows anything lies at its heart. Span, Reach's leviathan, walks its edges [[08 > Span]].
+- **Significance:** The reason no one out here has ever found the known lands, and the known lands have never found them.
+
+### The Stormsea `[CANON]`
+- **Type:** Ocean
+- **Spatial form:** About 5° to 30° north, longitude −75° to −40°
+- **Where:** Off Longsun's east coast, at the western edge of the Endless Water
+- **Details:** The stormiest sea on Marrow. Fork, Arc's leviathan, rides the great storms that turn over it [[08 > Fork]].
+- **Significance:** Longsun's storm coast faces it.
+
+### The Mist Sea `[CANON]`
+- **Type:** Ocean
+- **Spatial form:** About 10° south to 8° north, longitude −35° to −10°
+- **Where:** North of Sleepwold, at the southern edge of the Endless Water
+- **Details:** A calm equatorial sea where Drowse, Lull's leviathan, floats asleep. Dream-mist lies on the water for hundreds of kilometres [[08 > Drowse]].
+- **Significance:** Ships that cross it carry no one who sleeps.
+
+### The Blossom Sea `[CANON]`
+- **Type:** Ocean
+- **Spatial form:** About 30° south to 5° north, longitude 15° to 65°
+- **Where:** Between Sleepwold, Greenmantle and the Brandwake Isles
+- **Details:** Warm southern sea where Haven, Merci's leviathan, drifts; its petals lie on the water in slicks a thousand kilometres long, and wounded sea creatures heal in its shadow [[08 > Haven]].
+- **Significance:** Greenmantle's southern coast and the Cinder Chain trade across it.
+
+### The Steaming Sea `[CANON]`
+- **Type:** Ocean
+- **Spatial form:** About 45° to 25° south, longitude 55° to 95°
+- **Where:** Round the Brandwake Isles
+- **Details:** Where Brand rests the sea boils, and new islands rise [[08 > Brand]].
+- **Significance:** The Brandwake Isles.
+
+### The Reef Sea `[CANON]`
+- **Type:** Ocean
+- **Spatial form:** About 5° south to 15° north, longitude 100° to 120°
+- **Where:** Between Greenmantle and the Thousand Isles
+- **Details:** Shallow, turquoise, crowded with reefs that move as Clutch passes [[08 > Clutch]].
+- **Significance:** The richest fishing on Marrow, and the strangest.
+
+### The Grey Sea `[CANON]`
+- **Type:** Ocean
+- **Spatial form:** About 20° to 40° north, longitude 130° to 155°
+- **Where:** Between Greenmantle, the Teeth and Blightmarch
+- **Details:** Fester, Blight's leviathan, feeds on the sea's dead here; the water goes grey and the fish come up dead in plagues [[08 > Fester]].
+- **Significance:** Blightmarch's southern shore takes its drift.
+
+### The Great Wide `[CANON]`
+- **Type:** Ocean
+- **Spatial form:** The broad ocean of the far side, about 10° south to 30° north, longitude 135° east round to −165°
+- **Where:** Between the Stormward, Noondark, the Thousand Isles and Blightmarch
+- **Details:** The widest open water on Marrow. Rush, Surge's leviathan, drives its currents [[08 > Rush]]; Mute glides in its black deeps [[08 > Mute]]; Gulf feeds in its trenches [[08 > Gulf]].
+- **Significance:** The far side's highway, for those who dare it.
+
+### The Kithwater `[CANON]`
+- **Type:** Ocean
+- **Spatial form:** About 30° to 55° south, longitude −115° to −92°
+- **Where:** Between Noondark and Sleepwold
+- **Details:** Cold open sea where Kith, Kin's leviathan, swims with its calves [[08 > Kith]].
+- **Significance:** Whalers of both coasts leave whales alone here.
+
+### The Old Sea `[CANON]`
+- **Type:** Ocean
+- **Spatial form:** About 62° to 48° south, longitude 140° to 165°
+- **Where:** North of the Long White on the far side
+- **Details:** Slow cold currents where Yore, Ebb's leviathan, swims, sometimes backward; near it clocks and seasons misbehave [[08 > Yore]].
+- **Significance:** A sea sailors would rather not mention.
+
+### The Crown Sea `[CANON]`
+- **Type:** Frozen ocean
+- **Spatial form:** Round the north pole, wherever the White Crown's ice meets the sea
+- **Where:** North of the Walking Country and Blightmarch
+- **Details:** Pack ice year-round; the lightless trenches where Shiver hunts [[08 > Shiver]].
+- **Significance:** The Rimewater is its stretched southern arm on the known lands' side.
+
+### The Ring Ocean `[CANON]`
+- **Type:** Ocean
+- **Spatial form:** All round the Long White, about 50° to 65° south
+- **Where:** The far south
+- **Details:** Cold, wild, westerly gales; icebergs off the Long White.
+- **Significance:** Sleepwold, Noondark and the Southern Embers face it.

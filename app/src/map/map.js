@@ -156,7 +156,7 @@ function globeTextures(L) {
   const at = (k, x, y) => sample(P[k], n, x, y) / 255;
   const C = { grass: [0.40, 0.48, 0.24], forest: [0.15, 0.25, 0.14], farm: [0.56, 0.52, 0.30], rock: [0.45, 0.42, 0.38], marsh: [0.30, 0.34, 0.20],
     sand: [0.78, 0.70, 0.52], volcanic: [0.13, 0.11, 0.10], barrens: [0.72, 0.45, 0.22], tundra: [0.60, 0.61, 0.55], ice: [0.90, 0.93, 0.97], urban: [0.50, 0.36, 0.30] };
-  const depth = new Uint8Array(n * n), glow = new Uint8Array(n * n);
+  const depth = new Uint8Array(n * n), glow = new Uint8Array(n * n), heights = new Uint16Array(n * n);
   const hn = L.n, H = (x, y) => sample(L.h, hn, x, y), metresPerPixel = MAP_KM * 1000 / n;
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const i = y * n + x, h = H(x, y);
@@ -175,12 +175,14 @@ function globeTextures(L) {
     }
     px[i * 4] = Math.min(255, c[0] * 255); px[i * 4 + 1] = Math.min(255, c[1] * 255); px[i * 4 + 2] = Math.min(255, c[2] * 255); px[i * 4 + 3] = 255;
     depth[i] = Math.max(0, Math.min(255, Math.round(-h / 2000 * 255)));
+    heights[i] = THREE.DataUtils.toHalfFloat(Math.max(0, h));   // metres, for the globe's relief
     glow[i] = Math.round(sample(P[MASKS.indexOf('glow')], n, x, y));
   }
   g.putImageData(id, 0, 0);
   const albedo = new THREE.CanvasTexture(cv); albedo.colorSpace = THREE.NoColorSpace; albedo.flipY = false; albedo.anisotropy = 4;
   const dt = (d) => { const t = new THREE.DataTexture(d, n, n, THREE.RedFormat, THREE.UnsignedByteType); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
-  return { albedo, depth: dt(depth), glow: dt(glow) };
+  const ht = new THREE.DataTexture(heights, n, n, THREE.RedFormat, THREE.HalfFloatType); ht.magFilter = ht.minFilter = THREE.LinearFilter; ht.needsUpdate = true;
+  return { albedo, depth: dt(depth), glow: dt(glow), heights: ht };
 }
 
 /* ---------------------------------------------------------------- the map */
@@ -667,7 +669,8 @@ function build(root, T, L, opts) {
     const hit = aDir.y < -0.002 ? land.hit(aRay) : null;
     const alt = Math.max(0.05, camera.position.y - groundAt(camera.position.x / S + 0.5, camera.position.z / S + 0.5));
     let d = hit ? hit.distanceTo(camera.position) : Math.max(2, alt * 3);   // looking at the sky: aim a little way ahead
-    d = Math.min(controls.maxDistance * 0.95, Math.max(controls.minDistance * 1.001, d));
+    d = Math.min(controls.maxDistance, Math.max(controls.minDistance * 1.001, d));
+    if (cur > 600) return;   // from high up the look point stays where it is, so zooming out reaches the globe
     if (Math.abs(d - cur) > 1e-4 * cur) controls.target.copy(camera.position).addScaledVector(aDir, d);
   }
   const PV = new THREE.Vector3();
@@ -762,6 +765,9 @@ function build(root, T, L, opts) {
     keys.forEach(k => { keep[k] = U[k].value.clone(); });
     const keepFog = U.uFogDensity.value, keepNight = U.uNight.value, lu = land.uniforms, keepLava = lu.uLava.value, keepLights = lu.uLights.value;
     U.uFogDensity.value = 0;
+    // a plain light from straight above: the globe lights these colours itself, live, with the land's real relief
+    U.uSunDir.value.set(0, 1, 0); U.uSunCol.value.setRGB(1.0, 0.98, 0.94); U.uAmbSky.value.setRGB(0.3, 0.3, 0.3); U.uAmbGround.value.setRGB(0.26, 0.26, 0.26);
+    U.uMoonCol.value.setRGB(0, 0, 0); U.uNight.value = 0; lu.uLava.value = 0; lu.uLights.value = 0;
     const vis = scene.children.map(o => o.visible); scene.children.forEach(o => { o.visible = o === land.mesh; });
     land.update(bakeCam, 4);
     renderer.setRenderTarget(bakeRT); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, bakeCam);
@@ -778,7 +784,7 @@ function build(root, T, L, opts) {
     globe.setBaked(bakeRT.texture, seaC);
   }
   // a cross-fade instead of a cut: the last frame of where you were fades out over the new view
-  const fadeCv = document.createElement('canvas'); fadeCv.className = 'wm-fade'; fadeCv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .55s ease;z-index:1'; root.appendChild(fadeCv);
+  const fadeCv = document.createElement('canvas'); fadeCv.className = 'wm-fade'; fadeCv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .18s ease;z-index:1'; root.appendChild(fadeCv);
   function crossFade(drawLast) {
     const cv = renderer.domElement;
     try {
@@ -808,7 +814,7 @@ function build(root, T, L, opts) {
     const t = controls.target, ll = latLonOf(mapToDir(t.x / S + 0.5, t.z / S + 0.5));
     bakeGlobe();
     crossFade(() => drawMap());
-    G.lat = ll.lat; G.lon = ll.lon; G.alt = Math.max(ALT_HAND, camera.position.distanceTo(t) / PLANET_KM); G.roll = -controls.getAzimuthalAngle(); G.anim = null;
+    G.lat = ll.lat; G.lon = ll.lon; G.alt = Math.max(ALT_HAND, camera.position.distanceTo(t) / PLANET_KM); G.roll = -controls.getAzimuthalAngle(); G.tilt = controls.getPolarAngle(); G.anim = null;
     mode = 'globe'; outAcc = 0; showGlobeUI(true);
     if (alt) G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: G.lat, lon: G.lon, alt }, t: 0, dur: 1.6 };
   }
@@ -817,25 +823,25 @@ function build(root, T, L, opts) {
     if (x == null) { const m = dirToMap(dirOf(G.lat, G.lon)); x = Math.min(0.9, Math.max(0.1, m.x)); y = Math.min(0.9, Math.max(0.1, m.y)); }
     if (mode === 'sea') { seaCtl.enabled = false; seaFly = null; seaCap.style.display = 'none'; crossFade(() => renderer.render(seaW.scene, seaCam)); }
     else if (mode === 'globe') crossFade(() => globe.render());
-    const roll = mode === 'globe' ? G.roll : 0;
+    const roll = mode === 'globe' ? G.roll : 0, tilt = mode === 'globe' ? Math.max(0.05, globe.tiltAt()) : 0.05;
     mode = 'map'; G.anim = null; showGlobeUI(false); applyTime();
     controls.target.copy(toWorld(x, y, 0));
-    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(controls.maxDistance * 0.96, 0.05, -roll));
+    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(controls.maxDistance * 0.96, tilt, -roll));
     controls.update();
   }
   function globeZoom(f) {
     if (G.anim) return;
-    if (f < 1) {   // zooming in steers toward the known lands, or a leviathan if its sign is nearer — nothing else is charted
+    if (f < 1) {   // zooming in near the known lands or a leviathan steers onto it; anywhere else you come straight down on the uncharted world
       const here = dirOf(G.lat, G.lon); let tl = LAT0, tn = LON0, best = here.angleTo(globe.C);
       levs.forEach(b => { if (b.def.sea) { const a = here.angleTo(b.dir); if (a < best) { best = a; tl = b.lat; tn = b.lon; } } });
-      const k = Math.min(1, (1 - f) * 2.4 * sstep(1.0, 0.05, G.alt));
+      const k = Math.min(1, (1 - f) * 2.4 * sstep(1.0, 0.05, G.alt) * sstep(0.22, 0.06, best));
       G.lat += (tl - G.lat) * k; G.lon += wrapAng(tn - G.lon) * k;
     }
     G.alt = Math.min(ALT_MAX, Math.max(ALT_HAND, G.alt * f));
     if (G.alt <= ALT_HAND * 1.001) {
       const here = dirOf(G.lat, G.lon), lb = levs.find(b => b.def.sea && here.angleTo(b.dir) < 0.012);
       if (lb) toSea(lb);
-      else if (here.angleTo(globe.C) < GW * 0.45) toMap(); else toast('Uncharted — nothing has been written here yet.');
+      else if (here.angleTo(globe.C) < GW * 0.45) toMap(); else toast('No 3D map of this land yet — the lands beyond are being mapped one at a time.');
     }
   }
   function flyDown() {
@@ -1138,7 +1144,7 @@ function build(root, T, L, opts) {
     if (keys['-'] || keys.f) { if (camera.position.distanceTo(controls.target) >= controls.maxDistance * 0.985) { outT += dt; if (outT > 0.4) { outT = 0; toGlobe(); } } else zoomBy(1 + dt * 1.5); }
     if (!opts.placing) {   // high up you look down at the map; low down you can tip your head up to see the clouds overhead
       const altU = camera.position.y - groundAt(camera.position.x / S + 0.5, camera.position.z / S + 0.5);
-      controls.maxPolarAngle = 1.45 + 0.4 * sstep(5, 1.5, altU) - 1.05 * sstep(650, 1120, camera.position.distanceTo(controls.target));
+      controls.maxPolarAngle = 1.45 + 0.4 * sstep(5, 1.5, altU) - 0.85 * sstep(650, 1120, camera.position.distanceTo(controls.target));
     }
 
     if (fly) {

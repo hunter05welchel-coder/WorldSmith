@@ -46,13 +46,16 @@
 - **The Black Tongue** — item/material — Relic — a living liquid — 11 — _also heard as: —_
 - **Blackstep** — place — Ashkin ore-working and forge town — 04 — _also heard as: —_
 - **Blight** — person/being — Being of sickness and small life; holds up the tiny living things — germs, molds, and rot — that break the… — 08 — _also heard as: —_
+- **Blightmarch** — region/feature — The far north of the far side, from about 30° north to 81° north, round longitude 180° — 03 — _also heard as: —_
 - **Blindfish** — creature/plant — Cave fish — wild — 09 — _also heard as: —_
 - **Bloodbirch** — creature/plant — Plant — a birch tree; wild, and planted around the woodcutters' villages for its sap — 09 — _also heard as: —_
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
 - **Blossom Moths** — creature/plant — Small dusk-flying insect; wild — 09 — _also heard as: —_
+- **The Blossom Sea** — region/feature — Ocean — 03 — _also heard as: —_
 - **The Blossom Sisters** — faction — Healing order of Merci — 07 — _also heard as: —_
 - **The Boat** — realm/concept — Star pattern. A hull of stars led by the brightest star the known lands see — 02 — _also heard as: —_
 - **Brand** — person/being — Leviathan — 08 — _also heard as: —_
+- **The Brandwake Isles** — region/feature — Volcanic island chain — 03 — _also heard as: —_
 - **The Broker Row Price Board** — term — Public notice, painted, with prices chalked fresh each morning — 19 — _also heard as: —_
 - **Broker Rule in Lastlight** — government — — — 13 — _also heard as: —_
 - **Brood** — person/being — Being of birth, change, and mutation; holds up the slow change of one thing into another — the force by… — 08 — _also heard as: —_
@@ -64,6 +67,7 @@
 - **Choir-walkers** — creature/plant — Corpses moved by the Mycel — can't be domesticated or ridden — 09 — _also heard as: —_
 - **The Chosen of Lastlight** — situation — Word is spreading that a Hollowborn guide in Lastlight was chosen by a being — 14 — _also heard as: —_
 - **Cinder Beetles** — creature/plant — Warmth-associated beetle; wild insect — 09 — _also heard as: —_
+- **The Cinder Chain** — region/feature — Volcanic island chain — 03 — _also heard as: —_
 - **Cinderhaven** — place — City; capital of the Ash Concord — 04 — _also heard as: —_
 - **Cliff Wyverns** — creature/plant — Dragon — a two-legged flier (our stories' wyvern, but lighter, and it has no fire). Wild; can be tamed… — 09 — _also heard as: —_
 - **Clutch** — person/being — Leviathan — 08 — _also heard as: —_
@@ -80,6 +84,7 @@
 - **Corwin Lott** — person/being — A Dicecaster and master of Hazard, 39, who sells luck at the Crossroads of Seven Ruins — 08 — _also heard as: —_
 - **The Crossroads of Seven Ruins** — place — Ruined crossroads shrine — 04 — _also heard as: —_
 - **The Crown** — realm/concept — Star pattern. A small broken circle — 02 — _also heard as: —_
+- **The Crown Sea** — region/feature — Frozen ocean — 03 — _also heard as: —_
 
 ## D
 - **Dace Mallory** — person/being — Chair of the Relic Brokers' board, and the only founding member still alive  — 08 — _also heard as: —_
@@ -115,6 +120,7 @@
 - **The Eldest Still** — person/being — Head of the Quiet — whoever has gone deepest into the Vigil and come back. The current one gave up her… — 08 — _also heard as: —_
 - **The Ember Answer** — term — Pamphlet, printed with no name on it — 19 — _also heard as: —_
 - **Ember Moss** — creature/plant — Moss — wild; gathered by the Ashkin — 09 — _also heard as: —_
+- **The Endless Water** — region/feature — Ocean (Reach-stretched) — 03 — _also heard as: —_
 - **The Engine Age** — event/era — The Thace Engine, the Engine Race, the Lastlight relic rush, the Greywater Fever — 12 — _also heard as: —_
 - **The Engine Race** — situation — Varrow and the Ash Concord are racing to build more engines and to buy up all the stillglass — 14 — _also heard as: —_
 
@@ -141,7 +147,10 @@
 - **Grafting** — power/magic/invention — Regrows lost flesh — even a finger — by growing it out of the patient's own body — 10 — _also heard as: —_
 - **Grask** — person/being — Barrens Basilisk — 08 — _also heard as: Grasp_
 - **Gravecap** — creature/plant — Fungus — a mushroom; wild, and impossible to grow on purpose — 09 — _also heard as: —_
+- **The Great Wide** — region/feature — Ocean — 03 — _also heard as: —_
+- **Greenmantle** — region/feature — East of the known lands beyond the Endless Water, from about 23° south to 61° north, longitude 31° to 132° — 03 — _also heard as: —_
 - **Grey Plover** — person/being — Eldest of a Hollowborn family that camps at the edge of the Warm Barrens, 41 — old for a Hollowborn — 08 — _also heard as: —_
+- **The Grey Sea** — region/feature — Ocean — 03 — _also heard as: —_
 - **Greybacks** — creature/plant — Draft oxen — domesticated; they pull plows and carts and aren't ridden — 09 — _also heard as: —_
 - **Greyfin Seals** — creature/plant — Cold-water marine mammal; wild — 09 — _also heard as: —_
 - **Greyhallow** — place — Capital city — 04 — _also heard as: —_
@@ -205,6 +214,7 @@
 - **The King's Road** — region/feature — Road — 03 — _also heard as: —_
 - **Kingdom of Varrow** — faction — Kingdom — 07 — _also heard as: —_
 - **Kith** — person/being — Leviathan — 08 — _also heard as: —_
+- **The Kithwater** — region/feature — Ocean — 03 — _also heard as: —_
 - **Kretmouth** — place — Mining and guard town — 04 — _also heard as: —_
 
 ## L
@@ -219,6 +229,8 @@
 - **Lode** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Long Dark** — event/era — The first peoples, the first worship, the Tidekin and Ashkin finding their homes — 12 — _also heard as: —_
 - **The Long Road** — realm/concept — The galaxy band. The galaxy: a long, pale band of countless faint stars with a dark rift of dust along it,… — 02 — _also heard as: —_
+- **The Long White** — region/feature — The south pole, from about 63° south — 03 — _also heard as: —_
+- **Longsun** — region/feature — West of the known lands across the Stormsea, from about 16° south to 63° north, longitude −135° to −74° — 03 — _also heard as: —_
 - **Lull** — person/being — Being of sleep and dreams; holds up the Dreaming, where minds go when bodies sleep, and the reason every… — 08 — _also heard as: Lol_
 - **Lullweed** — creature/plant — Plant — a herb; wild, and grown in herb gardens — 09 — _also heard as: —_
 - **Luxna** — person/being — Being of curiosity, pride, and wonder — 08 — _also heard as: Lux na, Luxnah_
@@ -239,6 +251,7 @@
 - **Mirage** — power/magic/invention — Works on perception: illusions, turning unseen, false sounds and feelings — and seeing through other… — 10 — _also heard as: —_
 - **Mirewyrms** — creature/plant — Dragon — a two-legged swamp serpent (our stories' lindworm, but it lives like a crocodile). Wild; can't be… — 09 — _also heard as: —_
 - **Mirren Cole** — person/being — The necromancer kept alive in the Coldhouse's Ice Cells since 1272 AV. A raiser feels whatever their husk… — 08 — _also heard as: —_
+- **The Mist Sea** — region/feature — Ocean — 03 — _also heard as: —_
 - **Mossbridge** — place — Forest-edge village and timber station — 04 — _also heard as: —_
 - **Mother Cindral** — person/being — Leader of the Warm Hand — 08 — _also heard as: —_
 - **Mute** — person/being — Leviathan — 08 — _also heard as: —_
@@ -250,6 +263,7 @@
 - **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
 - **Nine Carts** — place — Mobile Hollowborn family camp — 04 — _also heard as: —_
 - **Noll Ferrow** — person/being — Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits — 08 — _also heard as: —_
+- **Noondark** — region/feature — The far side of the world, south of the equator, from about 3° south to 66° south, longitude about −169°… — 03 — _also heard as: —_
 - **The North Road** — region/feature — Road — 03 — _also heard as: —_
 
 ## O
@@ -257,6 +271,7 @@
 - **The Observer** — person/being — The origin of the beings; the out-of-world identity of the world's Observer — 08 — _also heard as: —_
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
 - **The Old Elk** — realm/concept — Star pattern. High overhead on winter nights — 02 — _also heard as: —_
+- **The Old Sea** — region/feature — Ocean — 03 — _also heard as: —_
 - **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
 - **Oren Vass** — person/being — First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth… — 08 — _also heard as: —_
 - **Orlen Thace** — person/being — Head of the Lantern College and inventor of the Thace Engine — 08 — _also heard as: —_
@@ -287,6 +302,7 @@
 ## R
 - **Reach** — person/being — Being of distance, space, and separation; holds up space itself — 08 — _also heard as: —_
 - **Reedwake** — place — Outer boat-cluster and fish-smoking settlement — 04 — _also heard as: —_
+- **The Reef Sea** — region/feature — Ocean — 03 — _also heard as: —_
 - **Relic Brokers of Lastlight** — faction — Trading company — 07 — _also heard as: —_
 - **Relics of the Ancients** — item/material — Ungodly tools and special relics from the gods — 11 — _also heard as: —_
 - **The Rime Freeze** — region/feature — — — 03 — _also heard as: —_
@@ -296,6 +312,7 @@
 - **The Rimewater** — region/feature — Frozen sea — 03 — _also heard as: —_
 - **Rimewater Glassfloat** — creature/plant — Microscopic planktonic photosynthetic organism; free-floating marine life — 09 — _also heard as: —_
 - **Rimewhales** — creature/plant — Whale — wild; can't be tamed or ridden — 09 — _also heard as: —_
+- **The Ring Ocean** — region/feature — Ocean — 03 — _also heard as: —_
 - **Rovan Dorr** — person/being — An Ashkin man, 61, a former sulfur-works laborer who now repairs household vent grilles and stone flues… — 08 — _also heard as: —_
 - **Rowan Lamplighter** — person/being — A lamplighter's daughter who began teaching Heave to Greyhallow's lamplighters and founded the Lantern… — 08 — _also heard as: —_
 - **Ruk the Hollow-Eyed** — person/being — A forge-master of the Ash Concord, 51, and the loudest voice for war with Varrow — 08 — _also heard as: —_
@@ -327,17 +344,23 @@
 - **Sister Ysolde** — person/being — Head of the Blossom Sisters' fever hospital in Saltmere; a Quicken healer — 08 — _also heard as: —_
 - **The Size of Marrow** — realm/concept — Marrow is about as wide as Jupiter: roughly 140,000 km across, eleven times Earth's width, with more than… — 02 — _also heard as: —_
 - **The Skill Ladder in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
+- **Sleepwold** — region/feature — South of the known lands across the Mist Sea and the Endless Water, from about 15° south to 62° south,… — 03 — _also heard as: —_
 - **Soot Rats** — creature/plant — Small mammal; wild commensal rodent — 09 — _also heard as: —_
 - **Sootwings** — creature/plant — Dragon — small chimney dragons (our stories' fire salamanders and hearth dragons, but neither). Wild;… — 09 — _also heard as: —_
+- **The Southern Embers** — region/feature — Volcanic island chain — 03 — _also heard as: —_
 - **Span** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Spine** — region/feature — A mountain range running north to south down the middle of Ossland — 03 — _also heard as: —_
 - **Spore-speech** — culture/religion/language — The Mycel — 06 — _also heard as: —_
 - **The Spring Floods** — region/feature — — — 03 — _also heard as: —_
 - **The Starheart** — item/material — Relic — a smith's hammer — 11 — _also heard as: —_
+- **The Steaming Sea** — region/feature — Ocean — 03 — _also heard as: —_
 - **Stillglass** — item/material — A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if… — 11 — _also heard as: —_
 - **Stillglass and Engines in Numbers** — power/magic/invention — — — 10 — _also heard as: —_
 - **Stoneveil Fungus** — creature/plant — Cave fungus; wild decomposer — 09 — _also heard as: —_
 - **Stormdrakes** — creature/plant — Dragon — a legless, four-winged sky serpent (our stories' winged serpents and long sky dragons, but… — 09 — _also heard as: —_
+- **The Stormkeys** — region/feature — Volcanic island chain — 03 — _also heard as: —_
+- **The Stormsea** — region/feature — Ocean — 03 — _also heard as: —_
+- **The Stormward** — region/feature — South-west of Longsun, from about 8° south to 36° north, longitude −153° to −115°, joined to Longsun by a… — 03 — _also heard as: —_
 - **Strata** — person/being — Being of stone, burial, and deep time; holds up the slow making of rock — layer on layer, pressure turning… — 08 — _also heard as: Strada_
 - **Suni Varn** — person/being — Halla and Eirik's daughter, 15, learning smokehouse work and the repair of small bone fittings. She has… — 08 — _also heard as: —_
 - **Sunken Varrow** — place — Swallowed city — 04 — _also heard as: —_
@@ -347,6 +370,7 @@
 ## T
 - **Talla Reed** — person/being — Tidekin boatwright and keeper of Reedwake's shared landing — 08 — _also heard as: —_
 - **Tallow** — person/being — Sink Crawler — 08 — _also heard as: —_
+- **The Teeth** — region/feature — Volcanic island chain — 03 — _also heard as: —_
 - **Temper** — power/magic/invention — Puts will and energy into objects — enchanted tools and armor, and stores of energy others can draw on… — 10 — _also heard as: —_
 - **Teshka the Unbent** — person/being — Speaker of the nine forge-masters of the Ash Concord and master of the Glassworks, where the stolen Thace… — 08 — _also heard as: —_
 - **Testimony of the Faceless** — term — Spoken testimony, written down by a Fifth Seat cell — 19 — _also heard as: —_
@@ -354,6 +378,7 @@
 - **The Thace Engine** — power/magic/invention — Turns energy stored in tempered stillglass into steady motion — the first engine that runs on magic… — 10 — _also heard as: —_
 - **Third Bell** — place — Deepfolk hold and tunnel junction — 04 — _also heard as: —_
 - **The Thirteenth Stone** — term — Children's skipping rhyme — 19 — _also heard as: —_
+- **The Thousand Isles** — region/feature — Volcanic island chain and reefs — 03 — _also heard as: —_
 - **The Tide Courts** — faction — Elected council of sea clans — 07 — _also heard as: —_
 - **Tide Law** — government — — — 13 — _also heard as: —_
 - **The Tide Wars** — event/era — 902 – 915 AV — 12 — _also heard as: —_
@@ -389,6 +414,7 @@
 
 ## W
 - **Wailers** — creature/plant — Ambush fish — wild; can't be tamed or ridden — 09 — _also heard as: —_
+- **The Walking Country** — region/feature — The whole far north, from about 50° north to the pole and round much of the world (longitude −131° to… — 03 — _also heard as: —_
 - **The War of Ash** — event/era — 1104 – 1131 AV — 12 — _also heard as: —_
 - **The Ward Ledger of Saltmere** — term — Hospital record — 19 — _also heard as: —_
 - **Warden's Hook** — item/material — Polearm — 11 — _also heard as: —_
@@ -408,6 +434,7 @@
 - **Who Casts** — power/magic/invention — — — 10 — _also heard as: —_
 - **Widow's Lace** — creature/plant — Flower — wild; it can't be grown — 09 — _also heard as: —_
 - **The Widow's Tides** — region/feature — Tidal event — 03 — _also heard as: —_
+- **The Wind Belts** — region/feature — Climate pattern of the whole world — 03 — _also heard as: —_
 - **Wither** — power/magic/invention — Speeds decay: rusts metal, rots flesh, crumbles stone, spoils food, ages anything it touches — 10 — _also heard as: —_
 - **Worship of the Ancients** — culture/religion/language — Some people; not everyone worships. Dread's followers are soldiers, executioners, and the chronically ill;… — 06 — _also heard as: —_
 

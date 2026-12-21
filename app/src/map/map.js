@@ -9,8 +9,12 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM, MAP_KM, MAP_FRAME_KM } from './globe.js';
 import { BEASTS, placeOf, loadBeast, face, makeSea } from './beasts.js';
 import { makeMind, makeDriver } from './life.js';
+import { makeWeather } from './weather.js';
+import { makeSkyWeather } from './weather-render.js';
+import { wxUniforms } from './weather-glsl.js';
+import { makeWeatherSound, SOUND_CREDITS } from './weather-sound.js';
 import { readLand, MASKS } from './data.js';
-import { makeLand, seasonColours, S, UNIT, REALM_COLOURS, REALM_NAMES } from './land.js';
+import { makeLand, seasonColours, S, UNIT, EX, REALM_COLOURS, REALM_NAMES } from './land.js';
 import { skyAt, seasonAt, dateText, dateOf, stillnessAbs, SEASON_PREVIEW, DAY_HOURS } from './calendar.js';
 
 const CSS = `
@@ -261,6 +265,7 @@ function build(root, T, L, opts) {
     uAmbGround: { value: new THREE.Color() }, uMoonDir: { value: new THREE.Vector3(0, 1, 0) }, uMoonCol: { value: new THREE.Color(0, 0, 0) },
     uFogCol: { value: new THREE.Color() }, uHazeCol: { value: new THREE.Color() }, uFogDensity: { value: 0.0008 }, uTime: { value: 0 }, uNight: { value: 0 },
   };
+  Object.assign(U, wxUniforms());
   const land = makeLand(renderer, L, T, U, lowPower);
   scene.add(land.ocean); scene.add(land.mesh);
   const toWorld = (x, y, metres) => new THREE.Vector3((x - 0.5) * S, Math.max(0, metres) * UNIT, (y - 0.5) * S);
@@ -272,40 +277,15 @@ function build(root, T, L, opts) {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(1000, 48, 24), new THREE.ShaderMaterial({ vertexShader: skyVS, fragmentShader: skyFS, uniforms: skyU, side: THREE.BackSide, depthWrite: false }));
   sky.renderOrder = -1; sky.frustumCulled = false; scene.add(sky);
 
-  // --- clouds (to be replaced by the weather layer)
-  const cloudTex = [0, 1, 2].map(k => canvasTex(256, 128, (g, w, h) => {
-    const r = rnd(31 + k);
-    for (let i = 0; i < 26; i++) { const x = w * (0.18 + r() * 0.64), y = h * (0.35 + r() * 0.35), rad = 18 + r() * 40;
-      const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(0.6, 'rgba(255,255,255,.22)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = gr; g.fillRect(0, 0, w, h); }
-  }));
-  const clouds = new THREE.Group(); scene.add(clouds);
-  { const r = rnd(99);
-    for (let i = 0; i < 34; i++) {
-      const m = new THREE.SpriteMaterial({ map: cloudTex[i % 3], transparent: true, depthWrite: false, opacity: 0.5, fog: false });
-      const sp = new THREE.Sprite(m); const sc = 50 + r() * 110;
-      sp.scale.set(sc, sc * 0.42, 1); sp.position.set((r() - 0.5) * 1300, 22 + r() * 12, (r() - 0.5) * 1300);
-      sp.userData.base = 0.26 + r() * 0.28; clouds.add(sp);
-    } }
-
-  // --- fog in the Sink and mist over the Drownlands
-  const fogTex = canvasTex(256, 256, (g, w, h) => {
-    const r = rnd(5);
-    for (let i = 0; i < 60; i++) { const a = r() * Math.PI * 2, d = r() * w * 0.32, x = w / 2 + Math.cos(a) * d, y = h / 2 + Math.sin(a) * d, rad = 20 + r() * 50;
-      const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, 'rgba(255,255,255,.28)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
-  });
-  const mists = new THREE.Group(); scene.add(mists);
-  const sinkC = toWorld(T.sink[0], T.sink[1], 0), sinkR = T.sink[2] * S;
-  [[0.25, 1.15, 0.05], [0.55, 0.95, -0.035], [0.85, 0.8, 0.025]].forEach(([y, k, spin]) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(sinkR * 2.1 * k, sinkR * 2.1 * k).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ map: fogTex, transparent: true, depthWrite: false, opacity: 0.32, color: 0xc9ccd0 }));
-    m.position.set(sinkC.x, y + groundAt(T.sink[0], T.sink[1]), sinkC.z); m.userData.spin = spin; mists.add(m);
-  });
-  T.drownlands.forEach(([x, y], i) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(90, 60).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ map: fogTex, transparent: true, depthWrite: false, opacity: 0.3, color: 0xdfe3dc }));
-    const p = toWorld(x, y, 0); m.position.set(p.x, 0.12, p.z); m.userData.spin = 0.01 * (i % 2 ? 1 : -1); m.userData.drift = i; mists.add(m);
-  });
+  // --- the weather: worked out from the hour and season the map shows, drawn at true cloud heights (weather.js)
+  const weather = makeWeather({ realm: L.realm, rn: L.rn, sink: T.sink, pins: opts.pins || [] });
+  const sky2 = makeSkyWeather(scene, U, { lowPower, groundAt });
+  const sinkInfo = { x: T.sink[0], y: T.sink[1], r: T.sink[2], floor: groundAt(T.sink[0], T.sink[1]) / UNIT };
+  let wst = null, wstAbs = -1;
+  const wxBase = { fog: new THREE.Color(), amb: new THREE.Color(), sun: new THREE.Color(), top: new THREE.Color(), haze: new THREE.Color() };
+  let wxNow = null;
+  const wxSound = makeWeatherSound();
+  root.addEventListener('pointerdown', () => { if (layers.sound) wxSound.unlock(); }, true);
 
   // --- volcano smoke and Hot Wells steam
   const plumes = [];
@@ -560,7 +540,7 @@ function build(root, T, L, opts) {
   if (opts.placing) { const banner = document.createElement('div'); banner.className = 'wm-banner'; banner.textContent = 'Tap the map where ' + opts.placing + ' is.'; root.appendChild(banner); }
   let menu = null;
   const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
-  const layers = { clouds: true, labels: true, routes: true, borders: false, goods: false };
+  const layers = { clouds: true, labels: true, routes: true, borders: false, goods: false, sound: true };
 
   // time: the world's own moment (the Stillness until time starts), or a preview of another hour and season
   const clock = { mode: 'live', hour: 'day', season: 'summer' };
@@ -579,6 +559,7 @@ function build(root, T, L, opts) {
     return best;
   }
   function currentAbs() {
+    if (clock.fixed != null) return clock.fixed;   // a set moment (tests and filming)
     if (clock.mode === 'live') return worldAbs();
     const doy = SEASON_PREVIEW[clock.season];
     const off = mode === 'sea' && seaB ? seaB.lon / DEG / 360 : 0;   // at sea, the hour you pick is the local hour there
@@ -616,8 +597,8 @@ function build(root, T, L, opts) {
       if (menu) return closeMenu();
       menu = document.createElement('div'); menu.className = 'wm-menu';
       const row = (k, t) => `<button data-l="${k}">${layers[k] ? '☑' : '☐'} ${t}</button>`;
-      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('borders', 'Political regions (approx.)') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and fog');
-      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; legend.style.display = layers.borders && !selected ? '' : 'none'; closeMenu(); });
+      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('borders', 'Political regions (approx.)') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and weather') + row('sound', 'Weather sounds') + `<div class="note" style="font-size:10.5px;opacity:.65;padding:6px 10px 2px;max-width:230px;line-height:1.3">${SOUND_CREDITS}</div>`;
+      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; if (l.dataset.l === 'sound') wxSound.setEnabled(layers.sound); legend.style.display = layers.borders && !selected ? '' : 'none'; closeMenu(); });
       root.appendChild(menu);
     }
     if (a === 'list') {
@@ -916,8 +897,10 @@ function build(root, T, L, opts) {
     lu.uField0.value.setRGB(...sc.f0); lu.uField1.value.setRGB(...sc.f1); lu.uField2.value.setRGB(...sc.f2);
     lu.uSnowLine.value = se.snowLine; lu.uLowSnow.value = se.lowSnow; lu.uPaleSnow.value = se.paleSnow; lu.uFlood.value = se.flood; lu.uPackIce.value = se.packIce; lu.uAsh.value = se.ash;
     lu.uLava.value = 0.55 + 0.75 * night; lu.uLights.value = sstep(0.35, 0.8, night);
-    const cc = cmix([0.30, 0.31, 0.38], [1, 0.98, 0.95], dayness); const dc = cmix(cc.toArray(), [1.0, 0.68, 0.52], dusk * 0.7);
-    clouds.children.forEach(c => c.material.color.copy(dc));
+    // the weather for this hour and season (recomputed when the time moves on more than a few minutes)
+    if (!wst || Math.abs(abs - wstAbs) > 0.004) { wst = weather.state(abs); wstAbs = abs; sky2.set(wst); }
+    lu.uFloodSpill.value = se.flood * (wst.flood ? 1.0 : 0.4);
+    wxBase.fog.copy(U.uFogCol.value); wxBase.amb.copy(U.uAmbSky.value); wxBase.sun.copy(U.uSunCol.value); wxBase.top.copy(skyU.uTop.value); wxBase.haze.copy(U.uHazeCol.value);
     const parts = [];
     if (clock.mode === 'preview') parts.push('Preview', SEASONS.find(s => s[0] === clock.season)[1], HOURS.find(h => h[0] === clock.hour)[1]);
     else parts.push(dateText(abs) + (opts.worldTime ? '' : ' · the Stillness'));
@@ -939,7 +922,7 @@ function build(root, T, L, opts) {
   }
   function stopRender() {
     if (raf) cancelAnimationFrame(raf);
-    raf = 0;
+    raf = 0; wxSound.suspend();
   }
   function startRender() {
     if (!alive || manuallyPaused || contextLost || !pageVisible || !inView || raf) return;
@@ -998,6 +981,7 @@ function build(root, T, L, opts) {
       seaCam.near = Math.max(0.004, Math.min(sd * 0.03, seaCam.position.y * 0.6)); seaCam.far = 90000; seaCam.updateProjectionMatrix();
       U.uFogDensity.value = seaB.def.storm ? 0.014 : 0.35 / (sd + 400);
       seaW.update(dt, U.uTime.value, seaCam, renderer.domElement.height);
+      wxSound.update(dt, null, false);
       if (seaB.def.storm) U.uAmbSky.value.copy(seaBase).multiplyScalar(1 + seaW.flash * 1.4);
       if (seaB.def.drift && opts.worldTime && clock.mode === 'live') timeEl.textContent = dateText(abs + 0.025 * Math.sin(U.uTime.value * 0.37) + 0.008 * Math.sin(U.uTime.value * 1.9)) + ' · the clocks drift here';
       renderer.render(seaW.scene, seaCam);
@@ -1010,6 +994,7 @@ function build(root, T, L, opts) {
       if (keys['+'] || keys['='] || keys.r) globeZoom(1 - dt * 1.4); if (keys['-'] || keys.f) globeZoom(1 + dt * 1.4);
       const frac = abs - Math.floor(abs);
       globe.update(dt, frac, abs, layers.clouds);
+      wxSound.update(dt, null, false);
       const w = root.clientWidth, h = root.clientHeight, sp = G.alt > 0.045 ? globe.project(globe.C, w, h) : null;
       if (sp) { glEl.style.display = ''; glEl.style.transform = `translate(${sp.x}px,${sp.y}px)`; glEl.style.opacity = sstep(0.045, 0.12, G.alt); } else glEl.style.display = 'none';
       levs.forEach(b => {
@@ -1084,16 +1069,30 @@ function build(root, T, L, opts) {
     U.uFogDensity.value = 0.55 / (dist + 600);
     sky.position.copy(camera.position);
 
-    // clouds drift and wrap; thin out when the camera is among them
-    clouds.visible = layers.clouds; routes.visible = true; routes.children.forEach(r => { r.visible = r.renderOrder === 1 || layers.routes; });
-    clouds.children.forEach(c => {
-      c.position.x += dt * 1.2; c.position.z += dt * 0.5;
-      if (c.position.x > 650) c.position.x -= 1300; if (c.position.z > 650) c.position.z -= 1300;
-      const dc = camera.position.distanceTo(c.position);
-      c.material.opacity = c.userData.base * sstep(30, 140, dc) * (0.35 + 0.65 * sstep(120, 600, dist));
-    });
-    mists.visible = layers.clouds;
-    mists.children.forEach(m => { m.rotation.y += m.userData.spin * dt; m.material.color.setScalar(0.35 + 0.6 * (1 - U.uNight.value)); if (m.userData.drift !== undefined) m.position.x += Math.sin(U.uTime.value * 0.05 + m.userData.drift) * dt * 0.5; });
+    routes.visible = true; routes.children.forEach(r => { r.visible = r.renderOrder === 1 || layers.routes; });
+    // the weather round the camera: decks over the land, rain and snow when you're low, fog you fly into, lightning
+    wxNow = sky2.update(dt, camera, controls.target, { on: layers.clouds, weather, time: U.uTime.value, pxHigh: renderer.domElement.height, sink: sinkInfo,
+      groundY: gc - 0.15, whiteout: wst ? wst.events.whiteout * sstep(0.34, 0.22, controls.target.z / S + 0.5) : 0,
+      onThunder: (x, z) => wxSound.thunder(Math.hypot(x - camera.position.x, z - camera.position.z, Math.max(0, camera.position.y) / EX)) });
+    wxSound.update(dt, wxNow, layers.clouds && mode === 'map');
+    if (wxNow) {
+      // under a grey sky the light goes flat and grey; in fog the world closes in; lightning lights everything for a moment
+      const og = wxNow.overcast * 0.85, lum = c => c.r * 0.3 + c.g * 0.55 + c.b * 0.15;
+      const grey = (c, k) => { const l = lum(c); c.r += (l - c.r) * k; c.g += (l - c.g) * k; c.b += (l - c.b) * k; return c; };
+      U.uSunCol.value.copy(wxBase.sun).multiplyScalar(1 - 0.55 * og);
+      U.uAmbSky.value.copy(wxBase.amb).multiplyScalar(1 - 0.12 * og).addScalar(wxNow.flash * 0.25);
+      U.uFogCol.value.copy(grey(wxBase.fog.clone(), og * 0.7)).multiplyScalar(1 - 0.18 * og);
+      skyU.uTop.value.copy(grey(wxBase.top.clone(), og * 0.8)).lerp(U.uFogCol.value, og * 0.6);
+      U.uHazeCol.value.copy(grey(wxBase.haze.clone(), og * 0.7));
+      if (wxNow.fogIn > 0.01) {
+        const fc = new THREE.Color().copy(wxBase.amb).multiplyScalar(0.9).add(new THREE.Color().copy(wxBase.sun).multiplyScalar(0.45));
+        fc.lerp(new THREE.Color(0.86, 0.89, 0.94).multiplyScalar(0.35 + 0.65 * Math.min(1, lum(wxBase.sun) * 1.4 + 0.2)), Math.min(1, wxNow.white));   // a whiteout: ground and sky one white
+        U.uFogCol.value.lerp(fc, wxNow.fogIn * 0.85); U.uHazeCol.value.lerp(fc, wxNow.fogIn * 0.85); skyU.uTop.value.lerp(fc, wxNow.fogIn);
+        U.uFogDensity.value += (0.9 - U.uFogDensity.value) * wxNow.fogIn;
+      }
+    } else {
+      U.uSunCol.value.copy(wxBase.sun); U.uAmbSky.value.copy(wxBase.amb); U.uFogCol.value.copy(wxBase.fog); skyU.uTop.value.copy(wxBase.top); U.uHazeCol.value.copy(wxBase.haze);
+    }
     plumes.forEach(pl => {
       const p = pl.pts.geometry.attributes.position, a = pl.pts.geometry.attributes.aAge;
       for (let i = 0; i < a.count; i++) {
@@ -1197,6 +1196,7 @@ function build(root, T, L, opts) {
     mode() { return mode; },
     view() { if (mode === 'globe') return { globe: { lat: G.lat, lon: G.lon, alt: G.alt } }; const t = controls.target; return { x: t.x / S + 0.5, y: t.z / S + 0.5, dist: camera.position.distanceTo(t), az: controls.getAzimuthalAngle(), polar: controls.getPolarAngle() }; },
     renderOnce(t) { const d = typeof t === 'number' ? Math.min(0.1, t) * 1000 : 16; last = performance.now() - d; step(performance.now()); if (typeof t === 'number') { perf.t = 0; perf.n = 0; } },   // t: seconds to advance (tests and filming)
+    setMoment(abs) { clock.fixed = abs; applyTime(); },   // tests and filming: show one exact moment
     setPreview(hour, season) { clock.mode = hour ? 'preview' : 'live'; if (hour) clock.hour = hour; if (season) clock.season = season; applyTime(); if (mode === 'globe') bakeGlobe(); },
     look(x, y, dist, polar, az) { controls.target.copy(toWorld(x, y, land.heightAt(x, y))); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar == null ? 0.7 : polar, az || 0)); controls.update(); },
     debug(v) { land.uniforms.uDebug.value = v; },
@@ -1204,7 +1204,7 @@ function build(root, T, L, opts) {
     seaView(dist, polar, az) { seaFly = null; seaCam.position.copy(seaCtl.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, az)); seaCtl.update(); },
     seaReady() { return !!(seaW && seaW.beast); },
     seaAct(name) { if (seaW && seaW.mind) seaW.mind.act(name); return seaW && seaW.mind ? seaW.mind.now() : null; },
-    _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs }; },
+    _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs, wxSound, sky2, weather, wst: () => wst, wxNow: () => wxNow }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders && !selected ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     setSpatialState(nextState) { syncSpatialState(nextState); },
     stats() { return { routes: routes.children.length, spatialFeatures: spatialObjects.size, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
@@ -1212,6 +1212,7 @@ function build(root, T, L, opts) {
     resume() { manuallyPaused = false; startRender(); },
     unmount() {
       alive = false; gone = true; stopRender();
+      try { sky2.dispose(); wxSound.dispose(); } catch (e) { }
       if (spanTimer) clearTimeout(spanTimer);
       if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
       if (visibilityObserver) visibilityObserver.disconnect();

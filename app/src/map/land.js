@@ -3,6 +3,7 @@
    hand-painted film frame — warm light, cool shadows, brushwork — and changing with the seasons.
    1 world unit = 1 km; heights are real metres, raised a little (EX) so the mountains read from far away. */
 import * as THREE from 'three';
+import { WX_GLSL } from './weather-glsl.js';
 
 export const S = 1000;             // the map is 1,000 km across
 export const EX = 2.6;             // heights are shown 2.6× real
@@ -141,6 +142,7 @@ uniform vec4 uGrey; uniform float uDebug;
 uniform sampler2D uRealm; uniform vec2 uRealmTexel; uniform float uBorders; uniform vec3 uRealmCol[8];
 varying vec2 vUv; varying vec3 vW;
 ${'$'}{SKY}
+${'$'}{WX}
 ${'$'}{WATER}
 ${HEIGHT_GLSL}
 float Hm(vec2 p){ return texture2D(uH, p).r; }      // the whole-map heights, mipmapped for distance
@@ -303,6 +305,7 @@ void main(){
   col *= 0.9 + 0.2*brush;   // brushwork over everything
   // light: cast shadows from the hills, darker hollows and brighter ridges
   float sh = sunShadow(uv, max(hc, 0.0)*uUnit);
+  sh *= wxShadow(vW, uUnit);                                  // the clouds' shadows
   float ao = clamp(1.0 - lap*0.9, 0.55, 1.15);
   // shading only: gentle hills are lit as if a little steeper, the way relief maps and terrain renderers bring out
   // low relief, so rolling country reads even under a high sun; steep ground is lit as it is
@@ -316,6 +319,15 @@ void main(){
   float frozen = smoothstep(800.0, 300.0, uSnowLine)*0.6;
   vec3 rcol = mix(seaColour(2.5, vW, 0.4, 0.0), vec3(0.85, 0.9, 0.95)*mix(uAmbSky, uSunCol, 0.5), frozen);
   c = mix(c, rcol, rv);
+  // the Spring Floods: the Vell spills over the low, flat fields beside it — brown water, worst in a bad year [[03 > The Spring Floods]]
+  float nearRiver = max(texture2D(uM3, uv, 4.5).r*2.2, texture2D(uM3, uv, 6.0).r*3.5);
+  float spill = uFloodSpill*smoothstep(0.035, 0.18, nearRiver)*smoothstep(0.05, 0.015, slope)*(1.0 - rv)*step(0.5, hc)*smoothstep(0.3, 0.55, wash*0.7 + wash2*0.3 + 0.15);
+  c = mix(c, mix(rcol, vec3(0.40, 0.34, 0.25)*mix(uAmbSky, uSunCol, 0.5)*1.4, 0.55), spill*0.85);
+  // the Widow's Tides: the sea comes up over the Drownland flats when the moons line up [[03 > The Widow's Tides]]
+  float flats = 1.0 + 6.0*marsh*smoothstep(0.04, 0.01, slope)*smoothstep(1.8, 3.6, uTide);   // on the Widow's Night the marsh flats go under, and far
+  float tideW = (1.0 - step(0.5, abs(realmAt(uv) - 4.0)))*smoothstep(uTide*flats, uTide*flats - 0.6, hc)*step(-0.2, hc);
+  c = mix(c, seaColour(0.6 + max(uTide - hc, 0.0), vW, 0.6, 0.6), tideW*0.9);
+  c *= 1.0 - 0.12*wxB(vW.xz).r*uWxOn;                         // rain-dark ground
 
   // the sea, with a beach of shallow water over the sand
   float cw = fwidth(hc)*0.8 + 0.4;
@@ -368,15 +380,17 @@ void main(){
 const oceanVS = `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`;
 const oceanFS = `uniform float uPackIce; varying vec3 vW;
 ${'$'}{SKY}
+${'$'}{WX}
 ${'$'}{WATER}
 void main(){
   vec2 uv = vW.xz/${S.toFixed(1)} + 0.5;
   vec3 c = seaColour(2400.0, vW, 1.0, 0.0);
+  c *= 0.6 + 0.4*wxShadow(vW, 0.0026);
   float wash = texture2D(uNoise, uv*5.0).r;
   gl_FragColor = vec4(shoulder(haze(c, vW)), 1.0);
 }`;
 
-const fill = (src) => src.split('${SKY}').join(SKY_GLSL).split('${WATER}').join(WATER_GLSL);
+const fill = (src) => src.split('${SKY}').join(SKY_GLSL).split('${WATER}').join(WATER_GLSL).split('${WX}').join(WX_GLSL);
 
 /* ---------------------------------------------------------------- textures */
 function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; }

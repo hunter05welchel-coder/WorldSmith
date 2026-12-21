@@ -195,79 +195,57 @@ _One line per event, oldest first._
 
 ## Historical Continuity and Consequence Ledger
 
-**Purpose:** Connect dated events to the conditions they leave behind. This section is a source-grounded reference model, not an additional layer of canon. It records consequences already stated elsewhere and identifies where the record stops. It must not be used to invent missing rulers, migrations, treaties, laws, or casualty figures.
+**Purpose:** What each great event of Marrow's past left behind — in borders, people, trade, law, ruins and memory.
 
-### How to read the historical record
-
-A historical event is not complete merely because its date and outcome are known. For each major event, later development should trace the consequences that remain active:
-
-- **Political:** changes to recognized authority, borders, claims, succession, alliances, and legitimacy.
-- **Demographic:** deaths, displacement, refuge, migration, family separation, and changes in the distribution of peoples. Record numbers only where a source supports them.
-- **Economic:** changes to production, access to resources, routes, prices, labor, taxation, debt, and who controls exchange.
-- **Institutional and legal:** new offices, laws, enforcement duties, exemptions, and institutions that gained or lost authority.
-- **Material:** ruins, rebuilt districts, altered waterways, fortifications, roads, mines, memorials, and other physical evidence.
-- **Cultural and remembered:** songs, commemorations, taboos, names, school teaching, religious interpretations, and deliberate silences.
-- **Ecological and supernatural:** lasting changes to land, water, disease, living systems, Seams, relics, and other forces where the source establishes them.
-
-Keep three layers separate: what objectively happened; what surviving records say happened; and what people in a particular place or culture believe happened. A disputed explanation does not make the underlying event uncertain if the event itself is established.
-
-### Established consequence chains
+### How the past shapes the present
 
 #### The Founding of Varrow and the Varric Reckoning
 
-- **Established event:** Varric united the Heartland tribes and was crowned at Old Varrow on 1 Frostwake, year 0. The crowning became the beginning of the Varric Reckoning.
-- **Established consequences:** The calendar's year numbering is anchored to this crowning. The Long Dark ends and the Age of Crowns begins.
-- **What this means for later history:** Dates in the Varric Reckoning are a political and cultural inheritance as well as a method of counting time. Other peoples may use the calendar while retaining local names, holidays, and dating traditions, as already allowed by the calendar rules.
-- **Not established:** The exact boundaries of Varric's authority beyond the united Heartland tribes; whether every people accepted the new reckoning immediately; the names and fate of the tribes; and the precise process by which the calendar spread.
+- **What happened:** Varric united the Heartland tribes and was crowned at Old Varrow on 1 Frostwake, year 0. The crowning became the beginning of the Varric Reckoning.
+- **What followed:** The calendar's year numbering is anchored to this crowning. The Long Dark ends and the Age of Crowns begins.
+- **What it left behind:** Dates in the Varric Reckoning are a political and cultural inheritance as well as a method of counting time. Other peoples may use the calendar while retaining local names, holidays, and dating traditions, as already allowed by the calendar rules.
 
 #### The Swallowing of Old Varrow, 412 AV
 
-- **Established event:** About 60,000 people lived in Old Varrow when the ground collapsed beneath the city on 9 Deepcold, 412 AV. The basin continued collapsing for years and became the Sink. Maw caused the collapse deliberately, but mortals do not know this.
-- **Established consequences:** The capital moved to Greyhallow. The Sink became feared, then later became a site of relic seeking. The Bare Crown was lost with Old Varrow.
-- **What this means for later history:** The capital's relocation is a lasting break in political geography. Greyhallow's authority is not simply an unchanged continuation of the old capital's physical seat. The Sink carries several historical layers at once: a destroyed city, a dangerous landscape, a contested territory, and a source of relics. Its present value does not erase the loss that created it.
-- **Not established:** How many inhabitants escaped; where survivors settled; whether the crown's institutions, archives, treasury, or noble houses survived; the precise sequence by which Greyhallow became the replacement capital; and how much of Old Varrow remains physically accessible.
+- **What happened:** About 60,000 people lived in Old Varrow when the ground collapsed beneath the city on 9 Deepcold, 412 AV. The basin continued collapsing for years and became the Sink. Maw caused the collapse deliberately, but mortals do not know this.
+- **What followed:** The capital moved to Greyhallow. The Sink became feared, then later became a site of relic seeking. The Bare Crown was lost with Old Varrow.
+- **What it left behind:** The capital's relocation is a lasting break in political geography. Greyhallow's authority is not simply an unchanged continuation of the old capital's physical seat. The Sink carries several historical layers at once: a destroyed city, a dangerous landscape, a contested territory, and a source of relics. Its present value does not erase the loss that created it.
 
 #### The Founding of the Lantern College, 600 AV
 
-- **Established event:** Rowan Lamplighter began teaching Heave to the city's lamplighters after they repeatedly died from drawing on their own bodies. She recorded the cost of each spell, and the rented school grew into the Lantern College.
-- **Established consequences:** Written records became another way to teach magic alongside apprenticeship. New students preserve the lamp-lighting custom using Rowan's pole.
-- **What this means for later history:** The College's authority is rooted in a practical safety problem and a record-keeping tradition, not merely royal patronage or abstract scholarship. The later Ledger–Ember division inherits an institution whose founding purpose was to understand and reduce the cost of casting.
-- **Not established:** The College's original curriculum beyond Heave, when it gained formal royal status, who funded it before or after its founding, how widely its records circulated, and how much of the population became literate as a result. Do not equate the College's written teaching with universal literacy.
+- **What happened:** Rowan Lamplighter began teaching Heave to the city's lamplighters after they repeatedly died from drawing on their own bodies. She recorded the cost of each spell, and the rented school grew into the Lantern College.
+- **What followed:** Written records became another way to teach magic alongside apprenticeship. New students preserve the lamp-lighting custom using Rowan's pole.
+- **What it left behind:** The College's authority is rooted in a practical safety problem and a record-keeping tradition, not merely royal patronage or abstract scholarship. The later Ledger–Ember division inherits an institution whose founding purpose was to understand and reduce the cost of casting.
 
 #### The Tide Wars and Saltmere Pact, 902–915 AV
 
-- **Established event:** Varrow made three campaigns into the Drownlands seeking salt and the coast. Tidekin boat clans withdrew across the flats and used the Widow's Tide against the invading companies. The Saltmere Pact of 915 AV recognized the Tide Courts.
-- **Established consequences:** The Tide Courts gained recognition through the settlement. Varrow continued to claim the coast. Tidekin memory calls the conflict the Drowning of the Iron; Varrow calls it the Salt Wars and does not teach it.
-- **What this means for later history:** The two powers do not share a neutral account of the conflict. Their competing names preserve different moral interpretations, and the unresolved coastal claim remains a live political issue rather than a settled historical footnote. Salt is both a commodity and a source of sovereignty and military pressure.
-- **Not established:** The Pact's full text, exact boundary, inspection or enforcement arrangements, reparations, prisoner exchange, or whether the recognition was diplomatic, territorial, or both in every disputed area. These must not be supplied by inference.
+- **What happened:** Varrow made three campaigns into the Drownlands seeking salt and the coast. Tidekin boat clans withdrew across the flats and used the Widow's Tide against the invading companies. The Saltmere Pact of 915 AV recognized the Tide Courts.
+- **What followed:** The Tide Courts gained recognition through the settlement. Varrow continued to claim the coast. Tidekin memory calls the conflict the Drowning of the Iron; Varrow calls it the Salt Wars and does not teach it.
+- **What it left behind:** The two powers do not share a neutral account of the conflict. Their competing names preserve different moral interpretations, and the unresolved coastal claim remains a live political issue rather than a settled historical footnote. Salt is both a commodity and a source of sovereignty and military pressure.
 
 #### The Saltmere Flood, 1009 AV
 
-- **Established event:** On the Widow's Night in 1009 AV, an exceptional Widow's Tide broke over the old stone town's sea wall and did not recede. Saltmere was rebuilt on stilts above the drowned streets. Undertow caused the coast to be pulled inward, though inhabitants attribute the flood to the moons.
-- **Established consequences:** The old settlement remains beneath the stilt city. Tidekin building practice changed toward elevated construction. Divers searching the drowned town and the Gullet recovered the Black Tongue; nine divers died in the effort.
-- **What this means for later history:** Saltmere is not a wholly new settlement on untouched ground. Its current streets, foundations, salvage rights, and local memory sit above a submerged predecessor. The flood also connects a regional environmental catastrophe to the relic histories that later shape the present.
-- **Not established:** The exact rate or distance of coastal change, the engineering specifications of the original sea wall, the number of people displaced or killed, and whether every Tidekin settlement adopted the same construction method at once. The statement that Tidekin build on stilts everywhere is established; a uniform design is not.
+- **What happened:** On the Widow's Night in 1009 AV, an exceptional Widow's Tide broke over the old stone town's sea wall and did not recede. Saltmere was rebuilt on stilts above the drowned streets. Undertow caused the coast to be pulled inward, though inhabitants attribute the flood to the moons.
+- **What followed:** The old settlement remains beneath the stilt city. Tidekin building practice changed toward elevated construction. Divers searching the drowned town and the Gullet recovered the Black Tongue; nine divers died in the effort.
+- **What it left behind:** Saltmere is not a wholly new settlement on untouched ground. Its current streets, foundations, salvage rights, and local memory sit above a submerged predecessor. The flood also connects a regional environmental catastrophe to the relic histories that later shape the present.
 
 #### The War of Ash, 1104–1131 AV, and the Cold Law, 1135 AV
 
-- **Established event:** The Ashward invaded Varrow with Wither battalions. The conflict ended after Varrow's victory at the Siege of Vellmouth and Queen Oriel's death. More than 200,000 died. The Treaty of Cinders banned Wither in war. Refugees entered Deepfolk tunnels and increased the Deep Clans. Pall casters had raised war dead in their thousands; the husk plagues that followed led to the Cold Law and the Wardens of the Cold in 1135 AV.
-- **Established consequences:** The two realms retain bitterness. The Treaty of Cinders restricts Wither in war. The Cold Accord prohibits Pall, requires corpses to be cooled, and establishes the Wardens. The Cold Rites become widespread in signatory realms. Pall continues underground.
-- **What this means for later history:** These are connected but distinct legal settlements. The Treaty of Cinders addresses Wither in war; the Cold Accord addresses Pall and the handling of the dead. The four-year interval between the war's end and the Cold Law should remain visible in the chronology rather than being compressed into one event. The refugee movement is a lasting demographic and political component of Deep Clan history, not evidence that Deepfolk themselves originated underground at that time.
-- **Not established:** The full text and signatories of the Treaty of Cinders; the exact number, routes, and settlement locations of refugees; the number of husks or plague victims; and the detailed enforcement arrangements in every realm. The Pale Holds' exemption from the Cold Accord is established and must be preserved.
+- **What happened:** The Ashward invaded Varrow with Wither battalions. The conflict ended after Varrow's victory at the Siege of Vellmouth and Queen Oriel's death. More than 200,000 died. The Treaty of Cinders banned Wither in war. Refugees entered Deepfolk tunnels and increased the Deep Clans. Pall casters had raised war dead in their thousands; the husk plagues that followed led to the Cold Law and the Wardens of the Cold in 1135 AV.
+- **What followed:** The two realms retain bitterness. The Treaty of Cinders restricts Wither in war. The Cold Accord prohibits Pall, requires corpses to be cooled, and establishes the Wardens. The Cold Rites become widespread in signatory realms. Pall continues underground.
+- **What it left behind:** These are connected but distinct legal settlements. The Treaty of Cinders addresses Wither in war; the Cold Accord addresses Pall and the handling of the dead. The four-year interval between the war's end and the Cold Law should remain visible in the chronology rather than being compressed into one event. The refugee movement is a lasting demographic and political component of Deep Clan history, not evidence that Deepfolk themselves originated underground at that time.
 
 #### The First Thace Engine and the Engine Age, 1290 AV onward
 
-- **Established event:** On 12 Ember, 1290 AV, Orlen Thace's first engine ran for a full day on tempered stillglass, after twenty years of work funded by King Aldric Varrow III. The Engine Age begins. The Ash Concord launched its first engine ship in 1309 AV.
-- **Established consequences:** Varrow and the Ash Concord compete to build engines and secure stillglass. Stillglass prices have tripled by 1312 AV; Varrow's treasury is nearly empty. The Ash Concord is building a copy of the Thace Engine from stolen drawings.
-- **What this means for later history:** The Engine Age is not simply the invention of a machine. It changes the strategic value of stillglass, creates pressure on state finances, gives industrial capacity military and maritime consequences, and intensifies existing rivalries. Its benefits and risks are distributed unevenly.
-- **Not established:** The number of engines in operation, their output, reliability, fuel and maintenance requirements beyond established stillglass use, the number of workers employed, or the precise degree to which engines have changed ordinary household life. Do not assume universal industrialization from the existence of the first engine.
+- **What happened:** On 12 Ember, 1290 AV, Orlen Thace's first engine ran for a full day on tempered stillglass, after twenty years of work funded by King Aldric Varrow III. The Engine Age begins. The Ash Concord launched its first engine ship in 1309 AV.
+- **What followed:** Varrow and the Ash Concord compete to build engines and secure stillglass. Stillglass prices have tripled by 1312 AV; Varrow's treasury is nearly empty. The Ash Concord is building a copy of the Thace Engine from stolen drawings.
+- **What it left behind:** The Engine Age is not simply the invention of a machine. It changes the strategic value of stillglass, creates pressure on state finances, gives industrial capacity military and maritime consequences, and intensifies existing rivalries. Its benefits and risks are distributed unevenly.
 
 #### The present crises, 1311–1312 AV
 
 - **Established events:** The new Seam opened in the Sink in 1311 AV and exposed leavings; the Lastlight Relic Rush followed. Greywater Fever returned in Ashfall 1311 AV after its earlier outbreak in 1270 AV. Rumors that Sable Wren was chosen by Luxna began in Highsun 1312 AV. The Engine Race continues.
-- **Established consequences:** Relic hunters and the Deep Clans are in conflict over excavation into Deepfolk walls. Saltmere is quarantined; the Wardens cannot cool the dead quickly enough, and the Warm Hand is raising husks. The fever is moving up the Vell toward Greyhallow. Varrow's treasury and the stillglass market are under pressure.
-- **What this means for later history:** These crises are simultaneous and can compound one another. The fever threatens labor, transport, public order, and the Engine Age's industrial center; the relic rush draws people and resources into the Sink while worsening the Deep Clans' territorial conflict; the chosen-one rumors create political and religious pressure around a person whose identity is not yet publicly confirmed.
-- **Not established:** The eventual outcome of any active crisis. The Stillness remains at 9 Longdark, 1312 AV; no future consequence should be written as an event that has already happened.
+- **What followed:** Relic hunters and the Deep Clans are in conflict over excavation into Deepfolk walls. Saltmere is quarantined; the Wardens cannot cool the dead quickly enough, and the Warm Hand is raising husks. The fever is moving up the Vell toward Greyhallow. Varrow's treasury and the stillglass market are under pressure.
+- **What it left behind:** These crises are simultaneous and can compound one another. The fever threatens labor, transport, public order, and the Engine Age's industrial center; the relic rush draws people and resources into the Sink while worsening the Deep Clans' territorial conflict; the chosen-one rumors create political and religious pressure around a person whose identity is not yet publicly confirmed.
 
 ### The past as it survives in ordinary life
 

@@ -1,3 +1,9 @@
+# 25 — living-systems-model
+
+> **Out of world — not canon.** Research notes, audit methods and planning text that ChatGPT wrote inside the world files in December 2026. Moved here on 2026-12-21 so the world files read as Marrow itself (Hunter's OK). Nothing here is shown in Worldsmith. Kept whole, never deleted.
+
+<!-- moved from world/25_living-systems-atlas.md -->
+
 # 25 — Living Systems Atlas
 
 **Purpose:** Describe how Marrow functions between major story events: how households obtain food and heat, how settlements move goods and information, how institutions provide services, and how environmental pressures shape ordinary decisions.
@@ -703,3 +709,4 @@ The known lands are not eight independent backdrops. Their established exchanges
 - The Warm Barrens depend on smuggling and trade with Lastlight.
 
 A disruption in one region can therefore travel through several others. The effects should be traced through actual routes, goods, institutions, and decisions rather than represented by a generic world-wide shortage.
+

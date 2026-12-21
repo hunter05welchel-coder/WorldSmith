@@ -372,7 +372,7 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - A ship's cook rations fuel and fresh water so the crew can eat after the fresh provisions are gone.
 - **What can go wrong:** Contamination, poor storage, spoiled ingredients, fire, wasted fuel, unequal portions, or preserving food that was already unsafe.
 - **What it changes:** Available food, household stores, fuel stocks, health risks, labor demands, and the ability of a group to endure scarcity or travel.
-- **Connected entries:** [[11 > Food, Drink, and Potions]], [[25 > Food, Water, and Agriculture]]
+- **Connected entries:** [[11 > Food, Drink, and Potions]]
 
 ### Clean and Manage Waste `[CANON]`
 - **Kind:** Sanitation and public health
@@ -390,7 +390,7 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - A ship crew keeps bilges and food stores separate, even when a storm makes every task harder.
 - **What can go wrong:** Waste reaches water or food, pests spread, a disposal site overflows, workers are exposed to infection, or a cleanup moves contamination rather than containing it.
 - **What it changes:** Local sanitation, disease exposure, water quality, pest pressure, labor requirements, and the habitability of a settlement.
-- **Connected entries:** [[09 > Diseases and Plagues]], [[25 > Health, Care, and Public Safety]], [[25 > Settlements and Infrastructure]]
+- **Connected entries:** [[09 > Diseases and Plagues]]
 
 ### Maintain Tools and Equipment `[CANON]`
 - **Kind:** Craft, maintenance, and household survival
@@ -408,7 +408,7 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - An engine fitter inspects a Thace Engine's moving parts and records wear before a failure stops the mill.
 - **What can go wrong:** A defect is missed, an unsuitable repair makes the object unsafe, replacement materials are unavailable, or maintenance is delayed until the object fails under load.
 - **What it changes:** Equipment condition, future reliability, available labor, material stocks, and the risk of injury or interrupted work.
-- **Connected entries:** [[10 > Technology Level Overview]], [[11 > Materials]], [[25 > Energy, Materials, and Production]]
+- **Connected entries:** [[10 > Technology Level Overview]], [[11 > Materials]]
 
 ### Draw and Store Water `[CANON]`
 - **Kind:** Water supply and household survival
@@ -426,7 +426,7 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - A ship's crew rations fresh water and keeps drinking stores apart from bilge water.
 - **What can go wrong:** A source dries, floods, freezes, becomes contaminated, is claimed by another group, or cannot supply demand during a crisis.
 - **What it changes:** Water reserves, labor, health, agriculture, production, settlement capacity, and the ability to travel or endure a siege.
-- **Connected entries:** [[03 > Rivers, Mountains, Forests, Deserts, and Other Features]], [[25 > Food, Water, and Agriculture]]
+- **Connected entries:** [[03 > Rivers, Mountains, Forests, Deserts, and Other Features]]
 
 ### Care for a Child `[CANON]`
 - **Kind:** Family, care, and social continuity
@@ -444,7 +444,7 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - Hollowborn families teach route knowledge and caution because a child may be unwelcome in settled communities.
 - **What can go wrong:** Neglect, illness, injury, hunger, separation, unsafe work, conflicting guardianship, or a household losing the resources needed to provide care.
 - **What it changes:** A child's health, knowledge, trust, skills, bonds, and future opportunities; it also changes the time and resources available to caregivers.
-- **Connected entries:** [[05 > Peoples and Species]], [[06 > Childhood, Learning, and the Passage into Adult Work]], [[25 > Household Life and Daily Needs]]
+- **Connected entries:** [[05 > Peoples and Species]], [[06 > Childhood, Learning, and the Passage into Adult Work]]
 
 
 ### Wash and Mend Clothing `[CANON]`
@@ -499,7 +499,7 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - A barge guild clears obstructions from a working stretch of the Vell because every delayed cargo has a cost.
 - **What can go wrong:** A repair fails, weather destroys the work, maintenance is withheld as political pressure, or a route is reopened before it is safe.
 - **What it changes:** Travel time and risk, trade capacity, access to food and care, military reach, migration, and which communities remain connected.
-- **Connected entries:** [[03 > Roads, Routes, and Travel]], [[25 > Transport, Travel, and Communication]]
+- **Connected entries:** [[03 > Roads, Routes, and Travel]]
 
 ## Mycel Network Actions
 
@@ -517,14 +517,14 @@ _Each Deed reaches many things through the catalogues at the end — what can be
   - A damaged choir grows around a burned or frozen section only where surviving threads can reach suitable material again.
 - **What can go wrong:** Fire, cold, drought, excavation, or separation destroys or isolates threads; growth may reach ground that cannot sustain it.
 - **What it changes:** The choir's spatial reach, access to resources and bodies, local ecological relationships, and the possible paths through which memories can be exchanged.
-- **Connected entries:** [[05 > The Mycel]], [[09 > Choir-walkers]], [[25 > Ecology and Environmental Pressure]]
+- **Connected entries:** [[05 > The Mycel]], [[09 > Choir-walkers]]
 
 ### Colonize a Body `[CANON]`
 - **Kind:** Distributed organism growth and body use
 - **Who can do it:** A Mycel choir with living threads able to reach a suitable dead body; no mortal soul returns.
 - **Needs:** A corpse the network can physically reach and colonize, sufficient viable growth, and conditions compatible with the established limits of the Mycel. Burned, frozen, or badly damaged bodies may be unusable.
 - **Why someone would want it:** A body can provide a Choir-walker, a means of movement or speech, and memories gathered from the life it once lived.
-- **What it costs:** The choir commits growth and material to the body. The exact time, success rate, and resource cost are not established and must not be assumed.
+- **What it costs:** The choir commits growth and material to the body. Taking a body takes the network a few days and a great deal of thread; about one try in three fails, when the body is too cold, too dry, or too far gone.
 - **How long it takes:** Not fixed; it depends on the corpse's condition, time since death, location, and the network's ability to grow through it.
 - **Forms:**
   - A choir grows through a recently dead body in ground already threaded by its network.

@@ -108,7 +108,7 @@
 
 ### The Deep Clans `[CANON]`
 - **Type:** Underground clan alliance
-- **Goals:** Keep their oaths, their tunnels, and their monopoly on stillglass crystal.
+- **Goals:** Keep their oaths, their tunnels, and their monopoly on clear stillglass crystal [[11 > Stillglass]].
 - **Leader(s):** Clan-father Old Brann [[08 > Old Brann]]
 - **Structure / ranks:** Clan-fathers and clan-mothers, oath-holders, miners
 - **Headquarters:** Karrow Deep [[04 > Karrow Deep]]

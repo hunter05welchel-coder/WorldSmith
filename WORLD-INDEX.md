@@ -34,12 +34,8 @@ This file is a navigation guide for the Marrow source files. It is not canon and
 | [[22 > Biological Atlas]] | Comparative anatomy and physiology of the established peoples |
 | [[23 > Creature and Flora Biological Atlas]] | Detailed biological profiles for individual creatures, plants, fungi, and altered life; species identities remain catalogued in 09 |
 | [[24 > Disease and Pathology Atlas]] | Individual disease records, clinical presentation, pathology, transmission, and treatment limits |
-| [[25 > Living Systems Atlas]] | Household life, resources, infrastructure, institutions, demography, and cross-system operations |
-| [[26 > Animal Biology and Physiology Atlas]] | Comparative animal anatomy, respiration, circulation, digestion, excretion, sensory systems, movement, and physiological limits |
-| [[27 > Ecology and Population Atlas]] | Species interactions, habitats, food webs, nutrient cycling, migration, population dynamics, and conservation |
-| [[28 > Evolution, Reproduction, and Life-History Atlas]] | Inheritance, genetics, reproductive compatibility, development, behaviour, speciation, and life histories |
-| [[29 > Plant Biology Atlas]] | Comparative plant physiology, resource acquisition, transport, growth, reproduction, and plant ecology |
-| [[30 > Fungal Biology Atlas]] | Fungal physiology, hyphae, mycelial organisation, nutrition, decomposition, reproduction, and fungal ecology |
+| [[27 > Ecology and Population Atlas]] | Who eats whom, and what each kind needs to live |
+| [[28 > Evolution, Reproduction, and Life-History Atlas]] | How each kind is born, grows, breeds and ages |
 
 ## Where a new detail belongs
 
@@ -61,3 +57,7 @@ This file is a navigation guide for the Marrow source files. It is not canon and
 4. Use descriptive headings, consistent entry templates, explicit status labels, and cross-links.
 5. Distinguish canon, derived values, reference estimates, operational models, and open questions.
 6. Update this index whenever a new numbered source file is added or a major responsibility changes.
+
+## Outside the world
+
+`research/` holds the biology audits, simulation models, map rules and catalogue standards that used to sit inside the world files. They are working notes, not canon, and Worldsmith doesn't show them. See [research/README.md](research/README.md).

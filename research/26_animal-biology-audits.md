@@ -1,3 +1,9 @@
+# 26 — animal-biology-audits
+
+> **Out of world — not canon.** Research notes, audit methods and planning text that ChatGPT wrote inside the world files in December 2026. Moved here on 2026-12-21 so the world files read as Marrow itself (Hunter's OK). Nothing here is shown in Worldsmith. Kept whole, never deleted.
+
+<!-- moved from world/26_animal-biology-and-physiology-atlas.md -->
+
 # 26 — Animal Biology and Physiology Atlas
 
 **Purpose:** Comparative physiology, anatomy, functional biology, and measurement standards for Marrow's animal and other non-human life. Disease-specific clinical descriptions remain in [[24 > Disease and Pathology Atlas]].
@@ -3273,3 +3279,4 @@ Do not use magic as a vague explanation for unlimited speed, strength, flight, o
 Record body plan, force-generating tissues, support structures, movement modes, gaits, speed, acceleration, endurance, terrain, energy use, sensory control, fatigue, and injury recovery where known.
 
 **Governing principle:** Movement is a mechanical and energetic process. Identify how force is generated, transmitted, controlled, and sustained, and distinguish exceptional capability from sustainable everyday performance.
+

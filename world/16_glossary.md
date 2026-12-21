@@ -72,7 +72,6 @@
 - **Coldcall** — power/magic/invention — Pulls the heat out of a body or object until it frosts over. The Wardens' standard way of making a corpse… — 10 — _also heard as: —_
 - **Coldcrows** — creature/plant — Bird — wild; can be tamed like any crow — 09 — _also heard as: —_
 - **The Coldhouse** — place — Fortress — 04 — _also heard as: —_
-- **Comparative Peoples Chart** — biological atlas — Comparative biological reference for the five human lineages and the distinct Mycel, with recorded facts… — 22 — _also heard as: —_
 - **Concord Law** — government — — — 13 — _also heard as: —_
 - **Corin Kessel** — person/being — Heir of House Kessel and owner of most of Varrow's engine foundries; wants the throne — 08 — _also heard as: —_
 - **Corra Brine** — person/being — A clan-speaker of the Tide Courts, 41, who wants to be the next Tide-Queen — 08 — _also heard as: —_
@@ -93,7 +92,6 @@
 - **The Dicecasters** — faction — Wandering followers of Vail — 07 — _also heard as: —_
 - **The Digger's Last Pages** — term — Journal pages — 19 — _also heard as: —_
 - **Discovery and Invention** — power/magic/invention — — — 10 — _also heard as: —_
-- **Disease and Pathology Atlas** — pathology — Clinical reference for Greywater Fever, Seamrot, Husk-lung, and twenty additional confirmed diseases and… — 24 — _also heard as: —_
 - **Dragons** — creature/plant — A family of creatures, every kind cousin to every other — Brood's oldest work . All are wild; a few can be… — 09 — _also heard as: —_
 - **The Draw** — concept — what people call magic in-world — 10 — _also heard as: —_
 - **Dread** — person/being — Being of fear, pain, and suffering — 08 — _also heard as: —_
@@ -135,7 +133,7 @@
 ## G
 - **The Gallows Field** — place — Battlefield shrine — 04 — _also heard as: —_
 - **Garrick Hale** — person/being — Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn  — 08 — _also heard as: —_
-- **Glassback** — creature/plant — Cave-dwelling arthropod; wild. Domestication and riding status are not established — 09 — _also heard as: —_
+- **Glassback** — creature/plant — Cave-dwelling arthropod; wild. Too small and skittish to tame or ride — 09 — _also heard as: —_
 - **Grafting** — power/magic/invention — Regrows lost flesh — even a finger — by growing it out of the patient's own body — 10 — _also heard as: —_
 - **Grask** — person/being — Barrens Basilisk — 08 — _also heard as: Grasp_
 - **Gravecap** — creature/plant — Fungus — a mushroom; wild, and impossible to grow on purpose — 09 — _also heard as: —_

@@ -1,3 +1,9 @@
+# 29 — plant-biology-audit
+
+> **Out of world — not canon.** Research notes, audit methods and planning text that ChatGPT wrote inside the world files in December 2026. Moved here on 2026-12-21 so the world files read as Marrow itself (Hunter's OK). Nothing here is shown in Worldsmith. Kept whole, never deleted.
+
+<!-- moved from world/29_plant-biology-atlas.md -->
+
 # 29 — Plant Biology Atlas
 
 **Purpose:** Dedicated reference for plant-like life, including resource acquisition, photosynthesis where established, transport, growth, reproduction, defence, and ecological function. Individual plant identities and recorded traits remain in [[23 > Dragon Family Reference]].
@@ -139,3 +145,4 @@ The following species records are maintained in [[23 > Creature and Flora Biolog
 - **Widow's Lace:** rare tidal-flat flower, Widow's Tide flowering, focus-sharpening root, and inability to cultivate.
 
 **Evidence boundary:** Do not fill the unknowns in these species records by applying a general plant model. A mechanism described in this atlas becomes a fact about a named species only when that species' own evidence supports it.
+

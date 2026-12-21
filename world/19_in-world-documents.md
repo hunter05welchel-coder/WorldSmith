@@ -312,7 +312,7 @@
   
   The order is for clearance, not reconstruction. The ward has no timber allocation for a new cover this month.
 - **What it gets wrong or hides:** The order is one municipal work record, not proof that every street has a funded drainage crew. It shows how maintenance depends on access, materials, and cooperation between property holders. The clerk records a blocked drain as a local defect, not as part of a wider pattern of infrastructure strain.
-- **Connected entries:** [[04 > Greyhallow]], [[06 > The Work That Keeps a Community Alive]], [[25 > Settlements and Infrastructure]]
+- **Connected entries:** [[04 > Greyhallow]], [[06 > The Work That Keeps a Community Alive]]
 
 ### Vellmouth: Bilge Water Inspection Notice [CANON]
 - **Type:** Harbor health notice
@@ -326,7 +326,7 @@
   
   Vessels with foul or stagnant bilges may be held until the harbor master is satisfied.
 - **What it gets wrong or hides:** The notice recognizes stagnant bilge water as a nuisance and orders its removal, but it does not identify contaminated standing water as the route of Greywater Fever. Its emphasis on fevered passengers and dead bodies reflects the prevailing mistaken explanation. The instruction may reduce exposure in some circumstances while leaving other reservoirs unrecognized.
-- **Connected entries:** [[09 > Greywater Fever]], [[14 > The Greywater Fever]], [[04 > Vellmouth]], [[25 > Water systems]]
+- **Connected entries:** [[09 > Greywater Fever]], [[14 > The Greywater Fever]], [[04 > Vellmouth]]
 
 ### Frosthold: Winter Store Count [CANON]
 - **Type:** Household and clan store inventory

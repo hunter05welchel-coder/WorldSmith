@@ -105,7 +105,7 @@
 
 ## How the Cultures Work in Ordinary Life
 
-The entries below expand established cultures into lived societies. These details are canon development: they describe how existing customs, environments, institutions, and laws operate in daily life. They do not replace the established summaries above.
+How each culture lives day to day: its households, work, food, and the laws and customs that shape them.
 
 ### Varric households, work, and public life
 

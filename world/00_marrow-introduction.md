@@ -1,6 +1,6 @@
 # 00 — Marrow: A World Introduction
 
-**Purpose:** A spoiler-light introduction for someone encountering Marrow for the first time. This is an editorial guide, not an additional canon authority.
+**Purpose:** A spoiler-light introduction for someone encountering Marrow for the first time.
 
 ## The Marrow pitch
 
@@ -74,7 +74,7 @@ Marrow is not a story that happens only when someone is watching. It is a world 
 
 ## Further Reading
 
-- [[01 > World Overview]] — the authoritative premise and canon boundaries.
+- [[01 > World Overview]] — what Marrow is, and the rules it never breaks.
 - [[02 > Cosmology and Physical Laws]] — creation, physics, the beings, and the realms.
 - [[03 > Geography and Settings]] — the known lands and the wider world.
 - [[05 > Peoples and Species]] — the peoples who inhabit Marrow.

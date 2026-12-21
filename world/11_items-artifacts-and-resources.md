@@ -199,7 +199,7 @@ _Entry template:_
 
 ### Stillglass `[CANON]`
 - **Properties:** A clear, perfectly ordered crystal that holds a tempering better than anything else. Cracks explosively if overcharged. The best of it grows near the Seams and holds a trace of ichor, so engines return slightly more than the sums allow — no one has worked out why [[19 > On the Cost of Things]].
-- **Where found:** Crystal veins under the Spine and in the Ashward
+- **Where found:** Crystal veins under the Spine, where the clear crystal grows — every vein held by the Deep Clans, and the best of it near the Seams that run under the mountains; and in the Ashward, whose crystal is cloudy and flawed, the lesser grade the Ash Concord sells [[07 > The Deep Clans]], [[07 > The Ash Concord]]
 - **Uses:** Powering Thace Engines; storing energy for masters to draw from
 - **Rarity and value:** Rare and getting more expensive by the month
 
@@ -244,7 +244,7 @@ Stillglass begins as rare crystal in veins beneath the Spine and in the Ashward.
 
 The Lantern College's work gives Varrow an advantage in design and established practice. The Ash Concord's Glassworks gives Cinderhaven the capacity to copy and adapt the Thace Engine. House Kessel's foundries and banks give Corin influence over the financing and industrial scale of the race. The Deep Clans control important routes and claim authority over stillglass trade. These powers do not control the same part of the chain, which is why none can simply dictate the market.
 
-The existing records contain a genuine tension: Deep Clan claims describe a monopoly over stillglass, while deposits are also recorded in the Ashward and the Ash Concord is a major producer and exporter. This remains unresolved. Raw extraction rights, finished crystal, access to transport, and commercial control may be different things, but no reconciliation is established yet. Until that is clarified, no faction should be described as having an uncontested monopoly over every stage.
+Both the Spine and the Ashward hold stillglass, but not the same stillglass. The Spine's deep veins give the clear crystal — the best of it carries the trace of ichor that returns more than it takes — and the Deep Clans hold every one of those veins. The Ashward's crystal is cloudy and flawed, and the Ash Concord sells it by the cartload. So when the Deep Clans speak of a monopoly they mean the clear crystal the best engines need, and that much is true; the Concord's trade is in the lesser grade.
 
 The tripling of prices is not only a cost to kings. It reaches smiths who need crystal for repairs, shipyards waiting on engine parts, workers whose wages depend on foundry orders, and settlements whose fuel or transport contracts are tied to the engine economy. A failed batch can idle a workshop. A cracked component can destroy equipment and injure the people closest to it. The value of good stillglass includes the failures it prevents.
 

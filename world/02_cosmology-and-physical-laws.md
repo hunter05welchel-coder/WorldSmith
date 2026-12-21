@@ -147,17 +147,6 @@ A being's gift is categorically different. The being chooses the recipient, the 
 
 The established Leviathan gifting decisions are recorded separately. They have not been silently merged with the general rule for gifts from beings; the relationship between those decisions and older source wording remains an explicit consistency question in [[15 > Open Questions]].
 
-### Causal discipline
-
-When describing an event, distinguish what physically happened from what caused it and what people believe caused it. A storm may have ordinary meteorological features and still be one of Arc's storms. A clock may drift near strong ichor without time itself becoming ordinary local folklore. A corpse may move through Pall or Mycel growth without the dead person returning. The visible result is not enough to identify the mechanism.
-
-The world should preserve three separate records wherever evidence allows:
-- **The event:** what changed in the physical world.
-- **The cause:** the actual process, power, action, or combination that produced the change.
-- **The account:** what witnesses, scholars, rulers, and later historians believe happened.
-
-This distinction lets Marrow have objective underlying rules while allowing its inhabitants to disagree, misunderstand, conceal, or discover them.
-
 ## Weather and Elemental Forces
 - Weather works as in our world. Storms come from Arc and Surge's work, though no one knows it.
 - Each region keeps its own year of weather — the Drownland storm season, the Ash Season, the Pale whiteouts, the spring floods of the Vell. From day to day, weather is chance within that pattern, and about one year in five runs harder than usual somewhere [[03 > Bad Years]].
@@ -203,7 +192,7 @@ These distinctions also matter to records, testimony, and grief. A voice reprodu
 
 The Ancients are not mortal people. When an Ancient is killed, its essence eventually reforms its original body. Its powers disappear while the body is absent and return only when it reforms. This is an established property of Ancient existence, not a loophole in the Quiet and not a rule that applies to mortal souls [[08 > The Ancients]].
 
-Masters of the Vigil who never return are recorded as having gone into the Quiet whole, without dying first. This is an established exceptional outcome. Its exact mechanism is not defined here, and it must not be generalized into a method by which ordinary mortals can enter the Quiet and return.
+Masters of the Vigil who never return are recorded as having gone into the Quiet whole, without dying first. It is the only way anyone has ever entered the Quiet alive, and none of them has ever come back.
 
 ### Consequences for the living
 

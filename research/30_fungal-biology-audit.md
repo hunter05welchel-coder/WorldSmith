@@ -1,3 +1,9 @@
+# 30 — fungal-biology-audit
+
+> **Out of world — not canon.** Research notes, audit methods and planning text that ChatGPT wrote inside the world files in December 2026. Moved here on 2026-12-21 so the world files read as Marrow itself (Hunter's OK). Nothing here is shown in Worldsmith. Kept whole, never deleted.
+
+<!-- moved from world/30_fungal-biology-atlas.md -->
+
 # 30 — Fungal Biology Atlas
 
 **Purpose:** Dedicated reference for fungi and fungus-like life, including mycelial organisation, nutrition, decomposition, reproduction, symbiosis, parasitism, and ecological function. Individual fungal identities and recorded traits remain in [[23 > Dragon Family Reference]].
@@ -154,3 +160,4 @@ Individual fungal organism records are maintained in [[23 > Creature and Flora B
 **Related animated form:** Choir-walkers are colonized corpses moved by Mycel threads, not a separate fungal species and not returned people. Their body condition, movement, voice, limits, and one-way Quiet distinction are recorded separately in [[23 > Creature and Flora Biological Atlas]].
 
 **Evidence boundary:** Do not generalize one fungus's substrate, enzymes, spores, toxicity, reproductive system, or network behaviour to another. In particular, Gravecap's unresolved role must remain unresolved; no toxin mechanism, spore infection route into living hosts, or corpse-control function is established beyond the Mycel's documented colonization of suitable dead bodies.
+

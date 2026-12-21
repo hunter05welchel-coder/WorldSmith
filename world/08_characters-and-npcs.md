@@ -724,7 +724,7 @@
 - **Drives:** Keep the mill operating, protect the village's reserve, and prevent powerful buyers from hiding shortages behind false measures.
 - **Temper:** Exacting, patient until someone alters a record.
 - **Bonds:** Her mill crew and the households that depend on the public granary.
-- **Magic:** None known.
+- **Magic:** None.
 - **Health:** Sound, with chronic pain in one wrist from years at the mill.
 - **Means:** Holds the mill charter jointly with two relatives; has little liquid wealth.
 - **Knows:** Grain quality, flood damage, local debts, and which deliveries have failed. She does not know the true cause of Greywater Fever.
@@ -737,7 +737,7 @@
 - **Drives:** Keep timber crews within agreed cutting grounds and preserve safe paths for the village.
 - **Temper:** Quiet, observant, stubborn about boundaries.
 - **Bonds:** Timber crews, the village reeve, and the Blossom Sister who visits the settlement.
-- **Magic:** None known.
+- **Magic:** None.
 - **Health:** Healthy; damp-weather joint stiffness.
 - **Means:** A modest house, tools, and a share of the village's timber tally fee.
 - **Knows:** The southern forest paths and the customary limits of cutting. He knows a choir is present beyond one path but cannot speak for it.
@@ -750,7 +750,7 @@
 - **Drives:** Keep the landing usable, preserve access to fishing grounds, and stop quarantine from turning neighboring boat-clans into permanent enemies.
 - **Temper:** Practical, blunt, generous with labor but not with promises.
 - **Bonds:** Reedwake's boat households and the Saltmere channel pilots.
-- **Magic:** None known.
+- **Magic:** None.
 - **Health:** Healthy; old shoulder injury limits heavy lifting.
 - **Means:** Owns a small boatyard and shares its tools with the cluster.
 - **Knows:** Local channels, moorings, boat condition, and the origin of visiting crews. She cannot identify an infected boat by sight.
@@ -763,7 +763,7 @@
 - **Drives:** Keep workers alive, protect the integrity of the town's output, and prevent the engine race from making inspection meaningless.
 - **Temper:** Severe, disciplined, not easily intimidated by rank.
 - **Bonds:** The inspection crew and several forge households who depend on safe work; reports disputed loads to Teshka the Unbent through the Concord's inspection chain.
-- **Magic:** None known.
+- **Magic:** None.
 - **Health:** Early respiratory damage from years near ore and vent work.
 - **Means:** A guild wage and a small family home; no ownership stake in the ore trade.
 - **Knows:** Ore handling, vent hazards, and the official load records. He suspects merchants falsify origin papers but has not proved who.
@@ -776,7 +776,7 @@
 - **Drives:** Keep the junction open without allowing speed or profit to outrank structural safety.
 - **Temper:** Deliberate, dry, difficult to rush.
 - **Bonds:** The gate-clan, lift crews, and traders who pass through the guest ring; sends structural and traffic reports to Old Brann's council.
-- **Magic:** None known.
+- **Magic:** None.
 - **Health:** Healthy; reduced hearing in the left ear from a past machinery failure.
 - **Means:** A clan room, maintenance tools, and a share of the gate-keeper's stores.
 - **Knows:** Lift condition, tunnel traffic, repair obligations, and the local oath record. The older sealed branch remains poorly understood.
@@ -789,7 +789,7 @@
 - **Drives:** Keep the shelters supplied and uphold guest-right even when the station's own stores are low.
 - **Temper:** Reserved, fair, unyielding when a store count is falsified.
 - **Bonds:** The local whaling crews, two neighboring clans, and travelers who have used the shelters; reports winter stores to Asta Ninewinters before the Moot.
-- **Magic:** None known.
+- **Magic:** None.
 - **Health:** Sound; old frost damage in two fingers.
 - **Means:** Holds no private claim to the station; her authority comes from the clans' shared trust.
 - **Knows:** Coastal shelter routes, winter stores, whaling schedules, and the risks of the Rime Freeze.

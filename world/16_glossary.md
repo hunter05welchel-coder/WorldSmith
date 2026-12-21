@@ -20,6 +20,7 @@
 - **The Ancients** — person/being — Deities of unfathomable purpose who created the world . The Observer made them, Hush first (Hunter,… — 08 — _also heard as: —_
 - **Ancients, the** — out-of-world label — Hunter's name for the gods; never used in-world — 01 — _also heard as: —_
 - **Anselm the Unlucky** — person/being — The first recorded Hazard master — 08 — _also heard as: —_
+- **The Anvil** — realm/concept — Star pattern. A square of four stars with a faint fifth in the middle, high on spring evenings — 02 — _also heard as: —_
 - **Arc** — person/being — Being of lightning, attraction, and light; holds up the push and pull between charges — lightning,… — 08 — _also heard as: —_
 - **Arc's Storms** — region/feature — — — 03 — _also heard as: —_
 - **The Ash Concord** — faction — Council of forge-states — 07 — _also heard as: —_
@@ -50,6 +51,7 @@
 - **Bloodbirch Wood** — item/material — Holds a tempering better than other woods — 11 — _also heard as: —_
 - **Blossom Moths** — creature/plant — Small dusk-flying insect; wild — 09 — _also heard as: —_
 - **The Blossom Sisters** — faction — Healing order of Merci — 07 — _also heard as: —_
+- **The Boat** — realm/concept — Star pattern. A hull of stars led by the brightest star the known lands see — 02 — _also heard as: —_
 - **Brand** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Broker Row Price Board** — term — Public notice, painted, with prices chalked fresh each morning — 19 — _also heard as: —_
 - **Broker Rule in Lastlight** — government — — — 13 — _also heard as: —_
@@ -77,6 +79,7 @@
 - **Corra Brine** — person/being — A clan-speaker of the Tide Courts, 41, who wants to be the next Tide-Queen — 08 — _also heard as: —_
 - **Corwin Lott** — person/being — A Dicecaster and master of Hazard, 39, who sells luck at the Crossroads of Seven Ruins — 08 — _also heard as: —_
 - **The Crossroads of Seven Ruins** — place — Ruined crossroads shrine — 04 — _also heard as: —_
+- **The Crown** — realm/concept — Star pattern. A small broken circle — 02 — _also heard as: —_
 
 ## D
 - **Dace Mallory** — person/being — Chair of the Relic Brokers' board, and the only founding member still alive  — 08 — _also heard as: —_
@@ -131,6 +134,7 @@
 - **Frosthold** — place — Fortress-town — 04 — _also heard as: —_
 
 ## G
+- **The Gallows** — realm/concept — Star pattern. A tall post with a crossbeam, setting in the west at dusk as the year ends — 02 — _also heard as: —_
 - **The Gallows Field** — place — Battlefield shrine — 04 — _also heard as: —_
 - **Garrick Hale** — person/being — Lord Marshal of the Ironguard, 58, a Heave caster who has held the fever line on the Vell all autumn  — 08 — _also heard as: —_
 - **Glassback** — creature/plant — Cave-dwelling arthropod; wild. Too small and skittish to tame or ride — 09 — _also heard as: —_
@@ -170,6 +174,7 @@
 - **The Hollow Sea Lane** — region/feature — Sea route — 03 — _also heard as: —_
 - **Hollowborn** — people — Human lineage changed by generations of living near ichor — 05 — _also heard as: —_
 - **Hollowborn Culture** — culture/religion/language — Hollowborn families — 06 — _also heard as: —_
+- **The Hook** — realm/concept — Star pattern. A curved line low over the southern sea on summer nights, with a red star at its bend — 02 — _also heard as: —_
 - **The Hot Wells** — place — Natural reactor ground — 04 — _also heard as: —_
 - **House Kessel** — faction — Noble house — 07 — _also heard as: —_
 - **House Varrow** — faction — Royal house — 07 — _also heard as: —_
@@ -203,6 +208,7 @@
 - **Kretmouth** — place — Mining and guard town — 04 — _also heard as: —_
 
 ## L
+- **The Lantern** — realm/concept — Star pattern. Five stars in a ring round the north pole, with a sixth below; it never sets — 02 — _also heard as: —_
 - **Lantern College** — faction — School and guild of magic — 07 — _also heard as: —_
 - **Lastlight** — place — Boomtown — 04 — _also heard as: —_
 - **The Lastlight Relic Rush** — situation — A collapse exposed a new Seam in the Sink's walls full of leavings, and thousands have come to dig.… — 14 — _also heard as: —_
@@ -212,6 +218,7 @@
 - **Lira Shoal** — person/being — A raiser of the Warm Hand, 29 — 08 — _also heard as: —_
 - **Lode** — person/being — Leviathan — 08 — _also heard as: —_
 - **The Long Dark** — event/era — The first peoples, the first worship, the Tidekin and Ashkin finding their homes — 12 — _also heard as: —_
+- **The Long Road** — realm/concept — The galaxy band. The galaxy: a long, pale band of countless faint stars with a dark rift of dust along it,… — 02 — _also heard as: —_
 - **Lull** — person/being — Being of sleep and dreams; holds up the Dreaming, where minds go when bodies sleep, and the reason every… — 08 — _also heard as: Lol_
 - **Lullweed** — creature/plant — Plant — a herb; wild, and grown in herb gardens — 09 — _also heard as: —_
 - **Luxna** — person/being — Being of curiosity, pride, and wonder — 08 — _also heard as: Lux na, Luxnah_
@@ -239,6 +246,7 @@
 
 ## N
 - **Neris Vale** — person/being — Hollowborn route-keeper and keeper of Nine Carts' shared crossing record — 08 — _also heard as: —_
+- **The Net** — realm/concept — Star pattern. A tight knot of faint stars — 02 — _also heard as: —_
 - **The Night the City Fell** — term — Ballad — 19 — _also heard as: —_
 - **Nine Carts** — place — Mobile Hollowborn family camp — 04 — _also heard as: —_
 - **Noll Ferrow** — person/being — Warden-Captain of the Coldhouse, 47, who runs it while Hesper is in the pits — 08 — _also heard as: —_
@@ -248,6 +256,7 @@
 - **Oath-Law** — government — — — 13 — _also heard as: —_
 - **The Observer** — person/being — The origin of the beings; the out-of-world identity of the world's Observer — 08 — _also heard as: —_
 - **Old Brann** — person/being — Clan-father of Karrow Deep, the eldest of the Deep Clans — and secretly the bearer of the Heartstone Key,… — 08 — _also heard as: —_
+- **The Old Elk** — realm/concept — Star pattern. High overhead on winter nights — 02 — _also heard as: —_
 - **On the Cost of Things** — term — Lecture, printed for students — 19 — _also heard as: —_
 - **Oren Vass** — person/being — First Penitent of the Held Breath — a former headsman who took up the closed mouth after his hundredth… — 08 — _also heard as: —_
 - **Orlen Thace** — person/being — Head of the Lantern College and inventor of the Thace Engine — 08 — _also heard as: —_

@@ -2,6 +2,8 @@
    known world — the 3D map, about 940 km across — is a speck on it. Zooming in on the globe hands off to the
    detailed map; zooming out of the map hands back. Everything past the known lands is uncharted and drawn as such. */
 import * as THREE from 'three';
+import { celestial, SKY, moonShadow } from './sky.js';
+import { makeStarLayer, galaxyTexture } from './sky-render.js';
 
 export const PLANET_KM = 69911;           // radius, km
 export const MAP_KM = 940;                 // known-world patch width, km
@@ -34,12 +36,22 @@ const planetVS = `varying vec3 vP; varying vec3 vV;
 void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`;
 const planetFS = `
 uniform sampler2D uAlb, uDep, uGlow; uniform vec3 uC, uE, uN, uSun, uSeaNear; uniform float uW, uTime, uClouds, uAlt, uBaked;
-uniform vec4 uSign[12]; uniform vec4 uSignF[12];   // where a leviathan's sign is (xyz) and what it is (w); the way it faces (xyz) and its size (w)
+uniform vec4 uSign[12]; uniform vec4 uSignF[12];
+uniform vec4 uMoonW, uMoonE, uMoonLW, uMoonLE; uniform float uSunR;   // where a leviathan's sign is (xyz) and what it is (w); the way it faces (xyz) and its size (w)
 varying vec3 vP; varying vec3 vV;
 ${NOISE}
+// how much of the sun a point on Marrow sees past a moon (a moon's shadow crossing the world in an eclipse)
+float sunPast(vec3 p, vec4 m){
+  vec3 to = m.xyz - p; float dm = length(to), rm = asin(clamp(m.w/dm, 0.0, 1.0));
+  float th = acos(clamp(dot(to/dm, uSun), -1.0, 1.0));
+  float cov = (1.0 - smoothstep(max(rm - uSunR, 0.0), rm + uSunR, th))*min(1.0, (rm*rm)/(uSunR*uSunR));
+  return 1.0 - 0.97*cov;
+}
 void main(){
   vec3 d = normalize(vP);
   float ndl = dot(d, uSun), day = smoothstep(-0.1, 0.2, ndl);
+  float ev = sunPast(d, uMoonW)*sunPast(d, uMoonE);
+  ndl = ndl > 0.0 ? ndl*ev : ndl; day *= ev;
   // the uncharted world: dim and mottled — nothing here has been written yet
   float m = fbm(d*4.0)*0.7 + fbm(d*19.0 + 3.0)*0.3;
   vec3 unk = mix(vec3(0.030, 0.048, 0.066), vec3(0.085, 0.10, 0.11), smoothstep(0.38, 0.72, m));
@@ -118,6 +130,9 @@ void main(){
   float nightSign = max(foam, stain)*(1.0 - day);
   // the night side: lit faintly by the moons and stars, so the world is dark there but never quite black
   vec3 lit = col*(vec3(0.08, 0.10, 0.16)*(1.0 - day) + 0.035 + 1.15*max(ndl, 0.0)) + col*vec3(0.30, 0.10, 0.03)*smoothstep(0.22, 0.0, abs(ndl));
+  // moonlight on the night side, the same as the map gets: the Widow's blue-white light over the half of the world it
+  // stands above, the Ember's faint red
+  lit += col*(vec3(0.20, 0.23, 0.32)*uMoonLW.w*max(dot(d, uMoonLW.xyz), 0.0) + vec3(0.08, 0.03, 0.02)*uMoonLE.w*max(dot(d, uMoonLE.xyz), 0.0))*(1.0 - day);
   float pre = uBaked*smoothstep(3.5, 0.5, r);
   lit = mix(lit, prelit, pre);
   glow *= 1.0 - pre;
@@ -141,10 +156,11 @@ void main(){
 const atmoVS = `varying vec3 vN; varying vec3 vV; varying vec3 vW;
 void main(){ vW = normalize(position); vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`;
 const atmoFS = `uniform vec3 uSun; varying vec3 vN; varying vec3 vV; varying vec3 vW;
-void main(){ float f = 1.0 - max(dot(normalize(vN), normalize(vV)), 0.0); float a = pow(f, 3.0);
-  float s = dot(vW, uSun), lit = smoothstep(-0.3, 0.3, s);
-  vec3 c = mix(vec3(0.28, 0.48, 0.9), vec3(1.0, 0.55, 0.3), smoothstep(0.35, 0.0, s)*lit);
-  gl_FragColor = vec4(c*a*lit*1.3, 1.0); }`;
+void main(){ float cs = max(dot(normalize(vN), normalize(vV)), 0.0);
+  float path = min(1.0/max(cs, 0.033), 30.0)/30.0;                 // the light of the air, brightest edge-on along the limb
+  float s = dot(vW, uSun), lit = smoothstep(-0.12, 0.18, s);
+  vec3 c = mix(vec3(0.30, 0.52, 1.0), vec3(1.0, 0.50, 0.22), smoothstep(0.22, 0.0, s)*lit);
+  gl_FragColor = vec4(c*pow(path, 1.4)*lit*1.6, 1.0); }`;
 const lightsVS = `uniform vec3 uSun; uniform float uVis, uPx; varying float vA;
 void main(){ vA = smoothstep(0.05, -0.15, dot(normalize(position), uSun))*uVis; vec4 mv = modelViewMatrix*vec4(position,1.0); gl_PointSize = 3.0*uPx; gl_Position = projectionMatrix*mv; }`;
 const lightsFS = `varying float vA; void main(){ vec2 q = gl_PointCoord - 0.5; float a = smoothstep(0.5, 0.1, length(q))*vA; if (a < 0.01) discard; gl_FragColor = vec4(vec3(1.0, 0.72, 0.38)*a, 1.0); }`;
@@ -157,24 +173,51 @@ export function makeGlobe(renderer, tex, pins) {
   const albT = tex.albedo;
   const pu = { uAlb: { value: albT }, uDep: { value: tex.depth }, uGlow: { value: tex.glow }, uC: { value: C }, uE: { value: E }, uN: { value: N },
     uSun: { value: sun }, uW: { value: W }, uTime: { value: 0 }, uClouds: { value: 1 }, uAlt: { value: 1 }, uBaked: { value: 0 }, uSeaNear: { value: new THREE.Color(0.05, 0.11, 0.15) },
-    uSign: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uSignF: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) } };
+    uSign: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uSignF: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) },
+    uMoonW: { value: new THREE.Vector4(0, 0, 99, 0.5) }, uMoonE: { value: new THREE.Vector4(0, 0, 99, 0.05) }, uSunR: { value: SKY.sunRadius },
+    uMoonLW: { value: new THREE.Vector4() }, uMoonLE: { value: new THREE.Vector4() } };
   const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), new THREE.ShaderMaterial({ vertexShader: planetVS, fragmentShader: planetFS, uniforms: pu }));
   scene.add(planet);
-  const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.03, 128, 64), new THREE.ShaderMaterial({ vertexShader: atmoVS, fragmentShader: atmoFS,
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(1 + 150 / PLANET_KM, 160, 80), new THREE.ShaderMaterial({ vertexShader: atmoVS, fragmentShader: atmoFS,
     uniforms: { uSun: { value: sun } }, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
   scene.add(atmo);
 
-  // the sun's light for the moons, and the moons themselves (not to scale)
-  const dl = new THREE.DirectionalLight(0xffffff, 2.2); scene.add(dl); scene.add(new THREE.AmbientLight(0xffffff, 0.04));
-  const widow = new THREE.Mesh(new THREE.SphereGeometry(0.3, 48, 24), new THREE.MeshLambertMaterial({ color: 0xd9d6cc })); scene.add(widow);
-  const ember = new THREE.Mesh(new THREE.SphereGeometry(0.1, 32, 16), new THREE.MeshLambertMaterial({ color: 0xb8553a })); scene.add(ember);
+  // the moons, to scale and where they really are (canon: 02 > The sky in numbers): lit by the sun, dark in Marrow's
+  // shadow, their night sides faintly lit by Marrowshine
+  const moonMat = (albedo, seed) => new THREE.ShaderMaterial({ uniforms: { uSun: { value: sun }, uAlb: { value: new THREE.Color(...albedo) }, uSeed: { value: seed } },
+    vertexShader: `varying vec3 vN; varying vec3 vW; void main(){ vN = normalize(position); vec4 w = modelMatrix*vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `uniform vec3 uSun, uAlb; uniform float uSeed; varying vec3 vN; varying vec3 vW;
+      float h3(vec3 p){ p = fract(p*0.3183099 + 0.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+      float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
+        return mix(mix(mix(h3(i), h3(i+vec3(1,0,0)), f.x), mix(h3(i+vec3(0,1,0)), h3(i+vec3(1,1,0)), f.x), f.y), mix(mix(h3(i+vec3(0,0,1)), h3(i+vec3(1,0,1)), f.x), mix(h3(i+vec3(0,1,1)), h3(i+vec3(1,1,1)), f.x), f.y), f.z); }
+      void main(){
+        vec3 n = normalize(vN);
+        vec3 tex = uAlb*(0.78 + 0.22*n3(n*5.0 + uSeed) - 0.18*smoothstep(0.55, 0.7, n3(n*2.2 + uSeed*3.0)) + 0.08*n3(n*19.0 + uSeed));
+        // in Marrow's shadow? (does the line from here toward the sun pass through the planet at the origin)
+        float b = dot(vW, uSun), c = dot(vW, vW) - 1.0, dd = b*b - c;
+        float shadow = (b < 0.0 && dd > 0.0) ? smoothstep(0.0, 0.25, dd) : 0.0;
+        vec3 lit = tex*max(dot(n, uSun), 0.0)*mix(vec3(1.0), vec3(0.5, 0.16, 0.07)*0.12, shadow);
+        float mshine = max(dot(n, -normalize(vW)), 0.0)*0.03*smoothstep(-0.2, 0.6, -dot(normalize(vW), uSun));
+        gl_FragColor = vec4(lit*1.25 + tex*mshine, 1.0);
+      }` });
+  const widow = new THREE.Mesh(new THREE.SphereGeometry(SKY.widow.radius, 64, 32), moonMat([0.86, 0.86, 0.84], 1)); scene.add(widow);
+  const ember = new THREE.Mesh(new THREE.SphereGeometry(SKY.ember.radius, 32, 16), moonMat([0.82, 0.40, 0.27], 7)); scene.add(ember);
+  const dl = { position: new THREE.Vector3() };
 
-  // stars
-  const sg = new THREE.BufferGeometry(), sp = [], sc = [];
-  let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 2600; i++) { const v = new THREE.Vector3(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1).normalize().multiplyScalar(150); sp.push(v.x, v.y, v.z); const b = 0.25 + r() ** 3 * 0.9; sc.push(b, b, b * (0.9 + r() * 0.2)); }
-  sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3));
-  scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, depthWrite: false })));
+  // the stars and the galaxy, the same catalogue and band as over the map, turned with the world
+  const starL = makeStarLayer({ dist: 300 }); starL.u.uDip.value = 3; starL.u.uExt.value = 0; starL.u.uLimit.value = 5.8;
+  scene.add(starL.points);
+  const bgU = { uGal: { value: null }, uRot: starL.u.uRot, uSun: { value: sun }, uSunR: { value: SKY.sunRadius } };
+  const backdrop = new THREE.Mesh(new THREE.SphereGeometry(350, 48, 24), new THREE.ShaderMaterial({ uniforms: bgU, side: THREE.BackSide, depthWrite: false,
+    vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); vec4 p = projectionMatrix*modelViewMatrix*vec4(position, 1.0); gl_Position = p.xyww; }`,
+    fragmentShader: `uniform sampler2D uGal; uniform mat3 uRot; uniform vec3 uSun; uniform float uSunR; varying vec3 vD;
+      void main(){ vec3 d = normalize(vD); vec3 q = d*uRot;
+        vec3 c = texture2D(uGal, vec2(atan(q.y, q.x)/6.2831853 + 0.5, asin(clamp(q.z, -1.0, 1.0))/3.14159265 + 0.5)).rgb*0.11;
+        float rs = acos(clamp(dot(d, uSun), -1.0, 1.0))/uSunR;
+        c += vec3(1.0, 0.97, 0.92)*(smoothstep(1.0, 0.92, rs)*8.0 + exp(-rs*0.25)*0.06);
+        gl_FragColor = vec4(vec3(1.0) - exp(-c), 1.0); }` }));
+  backdrop.renderOrder = -2; backdrop.frustumCulled = false; scene.add(backdrop);
+  let galMade = false;
 
   // the lights of the known places at night
   const lg = new THREE.BufferGeometry(), lp = [];
@@ -187,13 +230,19 @@ export function makeGlobe(renderer, tex, pins) {
   const G = { lat: LAT0, lon: LON0, alt: 2.6, roll: 0, anim: null };
   const tmp = new THREE.Vector3();
 
-  function setSky(t, day) {   // same clock as the map: noon over the known lands at t = 0.5
-    const lonS = LON0 - (t - 0.5) * Math.PI * 2, lat = 8 * Math.PI / 180;
-    dirOf(lat, lonS, sun);
+  function setSky(t, abs) {   // the same sky as over the map, from sky.js: the sun with the season, the moons on their orbits
+    const c = celestial(abs);
+    sun.set(...c.sunFixed).normalize();
     dl.position.copy(sun).multiplyScalar(10);
-    const at = (phase, dist, incl) => dirOf(incl, LON0 - (t + phase - 0.5) * Math.PI * 2, new THREE.Vector3()).multiplyScalar(dist);
-    widow.position.copy(at(0.5 + day / 29.5, 4.6, 0.09));
-    ember.position.copy(at(0.42 + day / 9, 2.7, -0.05));
+    widow.position.set(...c.widow.fixed); ember.position.set(...c.ember.fixed);
+    pu.uMoonW.value.set(...c.widow.fixed, SKY.widow.radius); pu.uMoonE.value.set(...c.ember.fixed, SKY.ember.radius);
+    const lightOf = (m, r, ph) => (1 - Math.cos(2 * Math.PI * ph)) / 2 * (1 - 0.95 * moonShadow(m.fixed, r, [sun.x, sun.y, sun.z]));
+    const nW = Math.hypot(...c.widow.fixed), nE = Math.hypot(...c.ember.fixed);
+    pu.uMoonLW.value.set(c.widow.fixed[0] / nW, c.widow.fixed[1] / nW, c.widow.fixed[2] / nW, lightOf(c.widow, SKY.widow.radius, c.widowPhase));
+    pu.uMoonLE.value.set(c.ember.fixed[0] / nE, c.ember.fixed[1] / nE, c.ember.fixed[2] / nE, lightOf(c.ember, SKY.ember.radius, c.emberPhase));
+    const ax = q => { const ra = Math.atan2(q[1], q[0]), r = Math.hypot(q[0], q[1]), lon = ra - c.gst; return [r * Math.sin(lon), q[2], r * Math.cos(lon)]; };
+    starL.setRot([ax([1, 0, 0]), ax([0, 1, 0]), ax([0, 0, 1])]);
+    if (!galMade) { bgU.uGal.value = galaxyTexture(); galMade = true; }
   }
   function place() {
     const d = dirOf(G.lat, G.lon);
@@ -214,6 +263,7 @@ export function makeGlobe(renderer, tex, pins) {
         if (a.t >= 1) { G.anim = null; if (a.done) a.done(); }
       }
       setSky(t, day);
+      starL.u.uTime.value = pu.uTime.value; starL.u.uPx.value = renderer.getPixelRatio();
       lights.material.uniforms.uVis.value = Math.min(1, 0.4 / G.alt) * (G.alt < 0.03 ? G.alt / 0.03 : 1);
       place();
       renderer.render(scene, camera);

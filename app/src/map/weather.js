@@ -4,7 +4,7 @@
    Storm Season, the Barrens Cloudbursts, the Spring Floods and the Widow's Tides. Nothing here is random at run
    time: the same hour of the same day always has the same weather, and it moves on as time does.
    This file is plain logic (no drawing), so it can be tested in Node. */
-import { dateOf, dayOfYear, YEAR_DAYS, DAY_HOURS, widowPhase, emberPhase } from './calendar.js';
+import { dateOf, dayOfYear, YEAR_DAYS, DAY_HOURS, widowPhase, emberPhase, widowNightOf } from './calendar.js';
 
 export const WX_N = 64;                   // the weather field is 64 × 64 cells over the 1,000 km map (about 16 km a cell)
 // regions, as in the realm raster: 0 Warm Barrens · 1 Heartlands · 2 Pale · 3 Spine · 4 Drownlands · 5 Ashward ·
@@ -168,7 +168,8 @@ export function makeWeather({ realm, rn, sink, pins }) {
     // the sea floods whole villages — higher every year; and twice a day the tide comes and goes
     const wp = widowPhase(abs), ep = emberPhase(abs);
     const spring = (1 + Math.cos(4 * Math.PI * (wp - 0.5))) / 2;
-    const widowNight = Math.exp(-Math.pow((wp - 0.5) / 0.035, 2)) * Math.exp(-Math.pow((ep - 0.5) / 0.08, 2));
+    // (canon, 02 and 12: both moons full or dark on the same night, lined up with the sun: once every 144 days)
+    const widowNight = widowNightOf(abs);
     const semi = 0.5 + 0.5 * Math.cos(2 * Math.PI * 2 * (abs * (1 - 1 / 32) - 0.3));   // two tides a lunar day, each day a little later
     const tide = (0.3 + 1.1 * spring + (3.2 + 0.03 * Math.max(0, d.year - 1300)) * widowNight) * (0.35 + 0.65 * semi);   // metres over the usual high water
     const floodBad = floodYear && floodYear.bad ? 1 : 0;

@@ -4,7 +4,7 @@
    run time: one moment always shows the same travellers in the same places, so the map can be read like a record.
    Positions are in map space (0..1 across the 1,000 km map); travellers on a route also carry the route and how
    far along it they are, so the map can set them exactly on the road it draws. */
-import { YEAR_DAYS, absDay, dayOfYear, dateOf, widowPhase, emberPhase } from './calendar.js';
+import { YEAR_DAYS, absDay, dayOfYear, dateOf, widowPhase, emberPhase, widowNightOf } from './calendar.js';
 import { eventsNear } from './weather.js';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -31,7 +31,7 @@ const MTinv = m => { const k = Math.floor(m / 0.5 + 1e-9), r = m - k * 0.5; retu
 export const isDay = t => { const f = t - Math.floor(t); return f > 0.25 && f < 0.75; };
 const month = abs => dateOf(abs).month;
 const doyOf = abs => dateOf(abs).doy;
-export const widowNight = abs => Math.exp(-Math.pow((widowPhase(abs) - 0.5) / 0.035, 2)) * Math.exp(-Math.pow((emberPhase(abs) - 0.5) / 0.08, 2));
+export const widowNight = widowNightOf;
 const eventAt = (kind, t) => eventsNear(t).find(e => e.kind === kind && t >= e.start && t < e.start + e.len) || null;
 // a hard winter (about one in five) shuts the Ice Gate from Ashfall to Bloom and sends Pale raiders over the Rime Wall (03 > The Rime Freeze)
 export const hardWinter = y => y !== 1312 && hash(y * 53 + 5, 91) < 0.2;   // 1312's gate is still open on 9 Longdark (14), so it isn't hard

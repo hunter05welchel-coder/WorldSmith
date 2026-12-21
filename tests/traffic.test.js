@@ -59,7 +59,7 @@ function check(condition, message) { assert.ok(condition, message); checks++; }
     const mid = storm.start + storm.len / 2, waiting = on(T.at(mid), "The King's Road").filter(t => t.state === 'wait');
     check(waiting.length > 0 && waiting.every(t => /pass storm/.test(t.note)), 'travellers wait out a pass storm in the pass huts');
   }
-  check(widowNight(absDay(1312, 11, 16) + 0.5) > 0.9, "the Widow's Night falls on 16 Deepcold 1312");
+  check(widowNight(absDay(1312, 11, 16) + 0.96) > 0.9 && widowNight(absDay(1312, 11, 16) + 0.5) < widowNight(absDay(1312, 11, 16) + 0.96), "the Widow's Night falls on the night of 16 Deepcold 1312, both moons full at midnight");
 
   // fast enough to run every frame in a time-lapse
   let t0 = Date.now(); for (let i = 0; i < 100; i++) T.at(still + i * 0.0006);

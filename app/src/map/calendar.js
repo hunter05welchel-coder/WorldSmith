@@ -22,11 +22,16 @@ export function dateText(abs) {
 }
 export const stillnessAbs = () => absDay(STILLNESS.year, STILLNESS.month, STILLNESS.day) + STILLNESS.hour / DAY_HOURS;
 
-// moon phases: 0 = dark, 0.5 = full. Both full on the night of 16 Deepcold 1312 AV (the Widow's Night).
-const TIDE_NIGHT = absDay(1312, 11, 16) + 0.5;
+// moon phases: 0 = dark, 0.5 = full. Both full at midnight on the night of 16 Deepcold 1312 AV (the Widow's Night); with whole-day cycles every full moon falls at midnight and every new moon at noon
+const TIDE_NIGHT = absDay(1312, 11, 16) + 1.0;   // midnight at the end of 16 Deepcold: both moons full high in the sky
 const frac = v => v - Math.floor(v);
 export const widowPhase = abs => frac(0.5 + (abs - TIDE_NIGHT) / 32);
 export const emberPhase = abs => frac(0.5 + (abs - TIDE_NIGHT) / 9);
+// the Widow's Night (canon, 02 and 12): both moons full or dark on the same night, lined up with the sun, once every
+// 144 days (the Widow is full or dark every 16, the Ember every 4.5: they meet at the same midnight every 144). 1 at
+// that midnight, fading over the night either side; 0 on every other night, even when the two come close but a
+// half-day apart
+export const widowNightOf = abs => { const k = Math.round((abs - TIDE_NIGHT) / 144); return Math.exp(-Math.pow((abs - TIDE_NIGHT - 144 * k) / 0.6, 2)); };
 
 // a direction in the sky, in map space: x east, y up, z south
 function skyDir(hourAngle, dec, out, lat = LAT) {

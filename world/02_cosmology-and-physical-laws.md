@@ -91,7 +91,9 @@ The next Widow's Night in the present calendar falls on 16 Deepcold, 1312 AV [[1
 
 ### Eclipses, stars, and measurement
 
-When the Widow passes over the Ember, the moons appear to meet in an eclipse. The common saying is that **the Widow swallows the Ember**. Some traditions treat the sight as an omen that the ground will open. That interpretation belongs to belief and folklore; it is not a physical law that every eclipse causes a collapse.
+~~When the Widow passes over the Ember, the moons appear to meet in an eclipse.~~ `[RETIRED 2026-12-21]` — the moons' real order is set out in [[02 > The sky in numbers]]: the Ember, with the shorter circuit, is the nearer moon, so it is the Ember that crosses the face of the Widow. The sight is the same from the ground — the small red disc inside the great pale one — and so is the saying.
+
+When the two moons meet in the sky, the small red Ember crosses the face of the great pale Widow. The common saying is that **the Widow swallows the Ember**. Some traditions treat the sight as an omen that the ground will open. That interpretation belongs to belief and folklore; it is not a physical law that every eclipse causes a collapse.
 
 The stars are distant suns of the same general kind as Marrow's own. Scholars of the Ledger School are beginning to measure them. This work is still developing: observation and calculation are possible, but the known world's astronomical knowledge is not complete.
 
@@ -105,7 +107,82 @@ In 1289 AV, a Ledger scholar compared noon shadows in Greyhallow and Cinderhaven
 - A prediction is not a guarantee of local conditions. A known moon phase does not reveal the exact storm, flood damage, current, or human decision that will coincide with it.
 - The sky is shared, but its meaning is not. Navigators, scholars, rulers, farmers, and religious communities may use the same observation for different purposes and draw different conclusions.
 
-No additional planets, moons, orbital periods, constellations, or celestial laws are established by this entry. Add them only when they are deliberately developed and reconciled with the existing sky, calendar, and world map.
+~~No additional planets, moons, orbital periods, constellations, or celestial laws are established by this entry.~~ `[RETIRED 2026-12-21]` — the sky's sizes, orbits, eclipses and star patterns were developed for the map's sky and reconciled with the calendar and the 3D map; they follow below. Anything further still waits until it is deliberately developed.
+
+### The sky in numbers
+
+Worked out for the map's sky so that it is the same sky from the ground, from high above the clouds and from orbit, and agrees with the calendar. Distances are given in Marrow's own radius (about 69,900 km).
+
+- **The sun:** about half a degree across, as in our sky. At the known lands (about 40° north), the noon sun stands about 73° high at midsummer and about 27° at midwinter.
+- **The Widow:** about 2° across — four times the width of our Moon, sixteen times its face. A great world of its own — its radius a little over half Marrow's (about 37,500 km; 75,000 km across) — about 31 radii away (about 2.15 million km). Its path is tilted 14° to the sun's, and the two points where it crosses the sun's path creep slowly round, a full turn in about 6,800 days (about 17½ years).
+- **The Ember:** about the size of the sun in the sky (a little under half a degree). A small, dark, rust-red moon about 8,400 km across, about 14 radii away (about 960,000 km). Its path is tilted 12°, turning a full circle in about 2,100 days (about 5½ years). Its nine-day circuit means it is the **nearer moon**: it passes in front of the Widow, never behind.
+- **Full moons fall at midnight.** Both cycles are whole days (32 and 9), and both moons were full at midnight on the Widow's Night of 1312, so every full moon of either stands highest at midnight over the known lands, every dark Widow sits beside the sun at midnight on the far side of the world, and every dark Ember falls at noon.
+- **Marrowshine:** the night side of each moon is faintly lit by sunlight thrown back from Marrow's day side, brightest when the moon is new. A thin crescent shows the whole disc dimly.
+- **Marrow's shadow:** Marrow is so large that its shadow reaches far past both moons. The Ember passes through it often — about nine times a year, in seasons of a few months, each time turning a dull coal red for several hours. The Widow passes through it about once a year, its edge or its whole face darkening to the same red.
+- **The moons across the sun:** the Ember, being about the sun's size, can cover it whole when it passes high overhead and leaves a thin ring of fire when it passes lower; from the known lands this happens only now and then (less than once a year), always at noon. The Widow can blot out the sun for hours, but a dark Widow always stands over the far side of the world, so no one in the known lands has seen it happen.
+- **The Ember across the Widow:** a handful of times in twenty years, the Ember crosses the Widow's face — "the Widow swallows the Ember."
+- **Twilight is short.** Because the world is so large, its shadow climbs through the air quickly after sunset: from sunset to full dark takes only about a quarter of an hour, at any season.
+- **No pole star.** No bright star marks the north pole. North is found as the middle of the Lantern [[02 > Star patterns]].
+- **The galaxy:** a long, pale band of countless faint stars, with a dark rift of dust along it — the Long Road [[02 > The Long Road]].
+
+#### What the sky holds next (from the known lands)
+
+- **Late on 12 Longdark 1312, about 24:00 (two hours before midnight):** the Ember darkens in Marrow's shadow — the first sky sign after the Stillness. It darkens again on 21 and 30 Longdark.
+- **3 Deepcold 1312, about 12:40:** the Ember clips the edge of the sun — a small bite, easy to miss without a smoked glass.
+- **The night of 16 Deepcold 1312:** the Widow's Night. Both moons full, high in the south at midnight; no eclipse.
+- **13 Ember 1313, around 01:00:** the Widow's lower face darkens to red in Marrow's shadow, about two-fifths of the way across.
+- **The night of 28 Greening 1313:** the next Widow's Night, 144 days on — the Widow dark this time, the Ember full.
+
+### Star patterns
+
+The same stars are seen everywhere in the known lands; each people names and reads them its own way. Varric names first. On the map: ☰ › Star patterns and names.
+
+#### The Lantern `[CANON]`
+- **Kind:** Star pattern. Five stars in a ring round the north pole, with a sixth below; it never sets.
+- **Other names:** Tidespeak **Tota o na Sowol**; Ashtongue **Etin Karr**
+- **What is told:** No star marks the pole itself: sailors, Hollowborn guides and Pale herders find north as the middle of the Lantern.
+
+#### The Old Elk `[CANON]`
+- **Kind:** Star pattern. High overhead on winter nights.
+- **Other names:** Pale-speech **the Old Elk** (the Varric name is borrowed from the Pale clans)
+- **What is told:** The Pale clans say the Old Elk leads the herds through the dark months; when it stands lowest, the thaw is near.
+
+#### The Anvil `[CANON]`
+- **Kind:** Star pattern. A square of four stars with a faint fifth in the middle, high on spring evenings.
+- **Other names:** Ashtongue **Kemkak**; Tidespeak **Tuyuti**
+- **What is told:** Ashkin smiths say the Great Forge sets it on the sky each spring.
+
+#### The Net `[CANON]`
+- **Kind:** Star pattern. A tight knot of faint stars.
+- **Other names:** Tidespeak **Sonola**; Ashtongue **Skegrash**
+- **What is told:** Tidekin children are tested by how many of its stars they can count; seven is good eyes.
+
+#### The Hook `[CANON]`
+- **Kind:** Star pattern. A curved line low over the southern sea on summer nights, with a red star at its bend.
+- **Other names:** Tidespeak **Nemuhi**
+- **What is told:** Fishers set their longlines when it rises at dusk.
+
+#### The Crown `[CANON]`
+- **Kind:** Star pattern. A small broken circle.
+- **Other names:** Ashtongue **Tubra**
+- **What is told:** Varric kings take their oath when it stands overhead; the Ashkin say it is a crown no one has won.
+
+#### The Gallows `[CANON]`
+- **Kind:** Star pattern. A tall post with a crossbeam, setting in the west at dusk as the year ends.
+- **Other names:** —
+- **What is told:** Pilgrims on the way to the Gallows Field walk under it at the Dead Days.
+
+#### The Boat `[CANON]`
+- **Kind:** Star pattern. A hull of stars led by the brightest star the known lands see.
+- **Other names:** Tidespeak **Uwi**
+- **What is told:** Tidekin boat clans each claim one of its stars as their own.
+
+#### The Long Road `[CANON]`
+- **Kind:** The galaxy band. The galaxy: a long, pale band of countless faint stars with a dark rift of dust along it, arching across the sky on clear, moonless nights.
+- **Other names:** Tidespeak **Amara o na Wote**; Ashtongue **Nurrin Ush**; the Pale clans' **Herd's Track**
+- **What is told:** —
+
+Each night's sky turns about the pole once a day, as ours does; the patterns rise about four minutes earlier each night and drift through the seasons over the 388-day year.
 
 ## Time
 - **Length of a day / year:** A day is 26 hours; a year is 388 days.

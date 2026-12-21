@@ -17,7 +17,11 @@ uniform float uLayer, uFrac, uAlpha, uDeck;
 varying vec3 vW; varying vec2 vQ;
 ${SKY_GLSL}
 ${WX_GLSL}
+uniform sampler2D uSceneDepth; uniform float uUseDepth, uCheap; uniform vec2 uCloudRes;
+// drawn at low resolution, the clouds test themselves against the land's depth, so mountains still stand in front of them
+bool hidden(){ return uUseDepth > 0.5 && gl_FragCoord.z > texture2D(uSceneDepth, gl_FragCoord.xy/uCloudRes).r; }
 void main(){
+  if (hidden()) discard;
   vec2 xz = vW.xz; vec4 a = wxA(xz), b = wxB(xz);
   vec2 shear = normalize(uWxOff + vec2(0.001))*uFrac*(uLayer > 2.5 ? 7.0 : 2.2);   // higher up, the cloud leans downwind
   // nothing of this layer here: stop before the costly part (most of the sky, most of the time)
@@ -50,7 +54,7 @@ void main(){
   float al = smoothstep(0.0, uLayer > 2.5 ? 0.18 : 0.14, d)*uAlpha*uDeck*(uLayer > 1.5 && uLayer < 2.5 ? 0.7 : 1.0);   // cirrus stays a veil
   if (al < 0.004) discard;
   // painted light: a warm lit side towards the sun, cool blue-violet in the folds and underneath, a silver rim
-  float e = wxShape(xz - uSunDir.xz*4.0, uLayer > 2.5 ? 14.0 : 30.0, uLayer > 2.5 ? 0.71 : 0.0, px);
+  float e = uCheap > 0.5 ? n - 0.05 : wxShape(xz - uSunDir.xz*4.0, uLayer > 2.5 ? 14.0 : 30.0, uLayer > 2.5 ? 0.71 : 0.0, px);   // weak phones skip the second look toward the sun
   float sunSide = clamp((n - e)*7.0 + 0.5, 0.0, 1.0);
   float day = smoothstep(-0.1, 0.25, uSunDir.y);
   float body = smoothstep(-0.02, 0.22, d);                            // deep in a cloud is bright; thin edges and folds are in shade
@@ -83,7 +87,11 @@ const fogFS = `
 uniform float uAlpha, uFloor, uTop; varying vec3 vW; varying vec2 vQ;
 ${SKY_GLSL}
 ${WX_GLSL}
+uniform sampler2D uSceneDepth; uniform float uUseDepth, uCheap; uniform vec2 uCloudRes;
+// drawn at low resolution, the clouds test themselves against the land's depth, so mountains still stand in front of them
+bool hidden(){ return uUseDepth > 0.5 && gl_FragCoord.z > texture2D(uSceneDepth, gl_FragCoord.xy/uCloudRes).r; }
 void main(){
+  if (hidden()) discard;
   vec2 xz = vW.xz; float f = wxB(xz).b;
   float n = wxShape(xz*1.6 + vec2(uTime*0.05, 0.0), 12.0, 0.53, length(fwidth(xz)));
   float al = smoothstep(0.25, 0.6, f*(0.65 + 0.55*n))*uAlpha;
@@ -126,7 +134,7 @@ export function makeSkyWeather(scene, U, { lowPower = false, groundAt } = {}) {
   function shell(layer, metres, frac, alpha) {
     const m = new THREE.ShaderMaterial({ vertexShader: shellVS, fragmentShader: shellFS, transparent: true, depthWrite: false,
       uniforms: Object.assign({ uLayer: { value: layer }, uFrac: { value: frac }, uAlpha: { value: alpha }, uH: { value: metres * UNIT }, uDeck: deck }, U) });
-    const mesh = new THREE.Mesh(quad, m); mesh.frustumCulled = false; mesh.userData = { layer, h: metres * UNIT, alpha, frac }; group.add(mesh); shells.push(mesh);
+    const mesh = new THREE.Mesh(quad, m); mesh.frustumCulled = false; mesh.layers.set(1); mesh.userData = { layer, h: metres * UNIT, alpha, frac }; group.add(mesh); shells.push(mesh);
   }
   const nLow = lowPower ? 3 : 6, nTower = lowPower ? 5 : 14;
   for (let i = 0; i < nLow; i++) { const f = i / (nLow - 1); shell(0, CLOUD_M.lowBase + f * (CLOUD_M.lowTop - CLOUD_M.lowBase), f, (lowPower ? 0.62 : 0.45)); }
@@ -139,7 +147,7 @@ export function makeSkyWeather(scene, U, { lowPower = false, groundAt } = {}) {
   function fogSheet(metres, alpha) {
     const m = new THREE.ShaderMaterial({ vertexShader: shellVS, fragmentShader: fogFS, transparent: true, depthWrite: false,
       uniforms: Object.assign({ uAlpha: { value: alpha }, uFloor: { value: 0 }, uTop: { value: 0 }, uH: { value: metres * UNIT } }, U) });
-    const mesh = new THREE.Mesh(quad, m); mesh.frustumCulled = false; group.add(mesh); fogs.push(mesh); return mesh;
+    const mesh = new THREE.Mesh(quad, m); mesh.frustumCulled = false; mesh.layers.set(1); group.add(mesh); fogs.push(mesh); return mesh;
   }
   const seaFog = fogSheet(90, 0.75);
   let sinkFog = null;
@@ -162,7 +170,7 @@ export function makeSkyWeather(scene, U, { lowPower = false, groundAt } = {}) {
   // denser so the clouds look the same, and less rain and snow
   let quality = 0;
   function setQuality(q) {
-    quality = q; const light = q >= 2;
+    quality = q; const light = q >= 2; U.uCheap.value = q >= 2 ? 1 : 0;
     const keep = (list, n) => { const out = new Set(); for (let i = 0; i < n; i++) out.add(Math.round(i * (list.length - 1) / (n - 1))); return out; };
     [[0, 3, 0.62], [3, 5, 0.8]].forEach(([layer, n, a]) => {
       const list = shells.filter(s => s.userData.layer === layer), k = keep(list, Math.min(n, list.length));
@@ -255,4 +263,57 @@ export function makeSkyWeather(scene, U, { lowPower = false, groundAt } = {}) {
     },
   };
   return api;
+}
+
+/* ---------------------------------------------------------------- the cloud pass
+   Clouds and fog are the heaviest thing the map draws: a dozen layered sheets, each running the cloud shader across
+   the screen. On a strong device they draw at full resolution straight over the scene. On a phone the scene draws
+   into a texture with its depth, the clouds draw into a much smaller texture (testing against that depth, so peaks
+   still rise through and stand in front of them), and the two are laid together on screen. */
+const compVS = `varying vec2 vUv; void main(){ vUv = position.xy*0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+const compFS = `uniform sampler2D tScene, tCloud; varying vec2 vUv;
+void main(){ vec4 s = texture2D(tScene, vUv), c = texture2D(tCloud, vUv); gl_FragColor = vec4(s.rgb*(1.0 - c.a) + c.rgb, 1.0); }`;
+export function makeCloudPass(renderer, U) {
+  let mainRT = null, cloudRT = null;
+  const size = new THREE.Vector2(), clear = new THREE.Color();
+  const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+  const comp = new THREE.Mesh(tri, new THREE.ShaderMaterial({ vertexShader: compVS, fragmentShader: compFS, depthTest: false, depthWrite: false,
+    uniforms: { tScene: { value: null }, tCloud: { value: null } } }));
+  comp.frustumCulled = false;
+  const compScene = new THREE.Scene(); compScene.add(comp); const compCam = new THREE.Camera();
+  function targets(w, h, cw, ch) {
+    if (!mainRT || mainRT.width !== w || mainRT.height !== h) {
+      if (mainRT) { mainRT.depthTexture.dispose(); mainRT.dispose(); }
+      mainRT = new THREE.WebGLRenderTarget(w, h, { depthBuffer: true, stencilBuffer: false });
+      mainRT.depthTexture = new THREE.DepthTexture(w, h);
+    }
+    if (!cloudRT || cloudRT.width !== cw || cloudRT.height !== ch) {
+      if (cloudRT) cloudRT.dispose();
+      cloudRT = new THREE.WebGLRenderTarget(cw, ch, { depthBuffer: false, stencilBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    }
+  }
+  // scale: 1 draws the clouds at full resolution; less than 1 draws them at that fraction of it
+  function render(scene, camera, scale = 1) {
+    if (scale >= 1) {
+      renderer.render(scene, camera);
+      const auto = renderer.autoClear; renderer.autoClear = false; camera.layers.set(1); U.uUseDepth.value = 0;
+      renderer.render(scene, camera);
+      camera.layers.set(0); renderer.autoClear = auto;
+      return;
+    }
+    renderer.getDrawingBufferSize(size);
+    const w = Math.max(1, Math.floor(size.x)), h = Math.max(1, Math.floor(size.y)), cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+    targets(w, h, cw, ch);
+    renderer.setRenderTarget(mainRT); renderer.render(scene, camera);
+    renderer.getClearColor(clear); const alpha = renderer.getClearAlpha();
+    U.uSceneDepth.value = mainRT.depthTexture; U.uUseDepth.value = 1; U.uCloudRes.value.set(cw, ch);
+    camera.layers.set(1); renderer.setClearColor(0x000000, 0);
+    renderer.setRenderTarget(cloudRT); renderer.clear(); renderer.render(scene, camera);
+    camera.layers.set(0); renderer.setClearColor(clear, alpha); U.uUseDepth.value = 0;
+    renderer.setRenderTarget(null);
+    comp.material.uniforms.tScene.value = mainRT.texture; comp.material.uniforms.tCloud.value = cloudRT.texture;
+    renderer.render(compScene, compCam);
+  }
+  function dispose() { if (mainRT) { mainRT.depthTexture.dispose(); mainRT.dispose(); } if (cloudRT) cloudRT.dispose(); tri.dispose(); comp.material.dispose(); }
+  return { render, dispose };
 }

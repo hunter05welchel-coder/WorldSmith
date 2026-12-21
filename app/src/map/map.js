@@ -5,6 +5,7 @@
    Map coordinates are 0..1 west→east (x) and north→south (y); entries store them ×100 as "Map pin: x, y". */
 import * as THREE from 'three';
 import { makeTraffic } from './traffic.js';
+import { makeCloudPass } from './weather-render.js';
 import { makeTrafficRender } from './traffic-render.js';
 import { rebaseOrbitCamera, panScaleForDistance, keyboardPanSpeed } from './camera-motion.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -523,7 +524,7 @@ function build(root, T, L, opts) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.screenSpacePanning = false;
   controls.minDistance = 0.7; controls.maxDistance = 1150;   // down to low flight, about half a kilometre over the hills controls.maxPolarAngle = 1.32; controls.minPolarAngle = 0.08;
-  controls.rotateSpeed = 0.55; controls.zoomSpeed = 1.1; controls.panSpeed = 0.9;
+  controls.rotateSpeed = 0.55; controls.zoomSpeed = 1.5; controls.panSpeed = 0.9;   // a pinch covers more ground: the map runs from 1,000 km across to under a kilometre
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
   const start = opts.view && opts.view.x != null ? opts.view : { x: 0.5, y: 0.5, dist: 900, az: 0, polar: 0.62 };
@@ -586,7 +587,7 @@ function build(root, T, L, opts) {
       if (mode === 'globe') globeZoom(a === 'in' ? 0.6 : 1.7);
       else if (mode === 'sea') { seaFly = null; if (a === 'out' && atMax()) toGlobe(0.3); else seaZoom(a === 'in' ? 0.7 : 1.4); }
       else if (a === 'out' && camera.position.distanceTo(controls.target) >= controls.maxDistance * 0.985) toGlobe(0.3);
-      else zoomBy(a === 'in' ? 0.7 : 1.4);
+      else zoomBy(a === 'in' ? 0.5 : 2);
     }
     if (a === 'globe') { if (mode === 'globe') flyDown(); else toGlobe(2.6); }
     if (a === 'time') {
@@ -674,6 +675,14 @@ function build(root, T, L, opts) {
     const r = renderer.domElement.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
+    // a double tap dives in three times closer, toward the spot you tapped
+    const nowT = performance.now();
+    if (!opts.placing && lastTap && nowT - lastTap.t < 330 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40) {
+      lastTap = null; const hit2 = land.hit(ray.ray);
+      if (hit2) { following = null; flyTo(hit2, Math.max(controls.minDistance, camera.position.distanceTo(controls.target) / 3)); }
+      return;
+    }
+    lastTap = { t: nowT, x: e.clientX, y: e.clientY };
     if (layers.traffic && placedNow.length && !opts.placing) {
       const tp = pickTraveller(e.clientX - r.left, e.clientY - r.top, r.width, r.height);
       if (tp) { selectTraveller(tp); return; }
@@ -682,6 +691,7 @@ function build(root, T, L, opts) {
     if (opts.placing && hit && opts.onPlace) { opts.onPlace(+(hit.x / S + 0.5).toFixed(4), +(hit.z / S + 0.5).toFixed(4)); return; }
     select(null);
   });
+  let lastTap = null;
   const PV = new THREE.Vector3();
   function pickTraveller(sx, sy, w, h) {   // the traveller nearest a tap, within a finger's width
     let best = null, bd = 28;
@@ -797,7 +807,7 @@ function build(root, T, L, opts) {
     }
     const t = controls.target, ll = latLonOf(mapToDir(t.x / S + 0.5, t.z / S + 0.5));
     bakeGlobe();
-    crossFade(() => renderer.render(scene, camera));
+    crossFade(() => drawMap());
     G.lat = ll.lat; G.lon = ll.lon; G.alt = Math.max(ALT_HAND, camera.position.distanceTo(t) / PLANET_KM); G.roll = -controls.getAzimuthalAngle(); G.anim = null;
     mode = 'globe'; outAcc = 0; showGlobeUI(true);
     if (alt) G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: G.lat, lon: G.lon, alt }, t: 0, dur: 1.6 };
@@ -996,6 +1006,13 @@ function build(root, T, L, opts) {
     gov.t = 0; gov.n = 0;
   }
   applyTier(qMode === 'smooth' ? 2 : 0);
+
+  // the map's picture: clouds at full resolution on a strong device, at half or less on a phone (see makeCloudPass)
+  const cloudPass = makeCloudPass(renderer, U);
+  function drawMap() {
+    const scale = qMode === 'detailed' ? 1 : tier >= 3 ? 0.34 : tier >= 2 ? 0.42 : tier >= 1 || lowPower ? 0.5 : 1;
+    cloudPass.render(scene, camera, scale);
+  }
 
   // --- battery: when nothing is moving and no one is touching the map, draw about 15 frames a second instead of 60
   let lastInput = performance.now(), lastStep = 0, idleNow = false;
@@ -1216,7 +1233,7 @@ function build(root, T, L, opts) {
     land.uniforms.uBorders.value += ((layers.borders ? 1 : 0) - land.uniforms.uBorders.value) * Math.min(1, dt * 5);
     land.update(camera);
     if (span) { span.drv.begin(); span.mind.update(dt, { night: U.uNight.value > 0.5 }, span.drv.P); span.drv.end(dt, U.uTime.value); }   // Span wades on, as it chooses
-    renderer.render(scene, camera);
+    drawMap();
 
     // markers follow their spots on the ground; names come in as you get closer, and the more important name wins a collision
     const w = root.clientWidth, h = root.clientHeight, boxes = [];
@@ -1319,7 +1336,7 @@ function build(root, T, L, opts) {
     resume() { manuallyPaused = false; startRender(); },
     unmount() {
       alive = false; gone = true; stopRender();
-      try { sky2.dispose(); wxSound.dispose(); trafR.dispose(); } catch (e) { }
+      try { sky2.dispose(); wxSound.dispose(); trafR.dispose(); cloudPass.dispose(); } catch (e) { }
       if (spanTimer) clearTimeout(spanTimer);
       if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
       if (visibilityObserver) visibilityObserver.disconnect();

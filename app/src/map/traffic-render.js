@@ -185,13 +185,14 @@ export function makeTrafficRender({ scene, U, groundAt, toWorld, landU = {}, low
   let quality = 0;
   function update(list, camera, target, opts) {
     const dist = camera.position.distanceTo(target), H = opts.pxHigh || 800, wpp = dist * 2 * Math.tan(camera.fov * Math.PI / 360) / H;
-    fade.value = Math.min(1, Math.max(0, (900 - dist) / 300));
+    fade.value = Math.min(1, Math.max(0, (130 - dist) / 40));   // from high up the travellers are too small to see, so they go
     group.visible = opts.on && fade.value > 0.01;
     Object.values(meshes).forEach(m => { m.count = 0; });
     placed.length = 0;
     if (!group.visible) { gGeo.setDrawRange(0, 0); sGeo.setDrawRange(0, 0); return placed; }
     px.value = H * 0.6; kmPx.value = Math.max(0.002, wpp * 3);
-    const k = Math.max(1, (lowPower ? 22 : 26) * wpp / 0.010), time = opts.time || 0, abs = opts.abs || 0, night = U.uNight.value;
+    // readable up close, never more than 8x true size, so they shrink as you climb
+    const k = Math.min(8, Math.max(1, (lowPower ? 22 : 26) * wpp / 0.010)), time = opts.time || 0, abs = opts.abs || 0, night = U.uNight.value;
     let ng = 0, ns = 0;
     const put = (kind, x, y, z, yaw, tint, roll = 0, pitch = 0, ground = 0) => {
       const m = meshes[kind]; if (!m || m.count >= m.userData.cap) return;

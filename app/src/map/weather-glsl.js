@@ -41,6 +41,8 @@ export function wxUniforms() {
   return {
     uWxA: { value: null }, uWxB: { value: null }, uWxNoise: { value: null }, uWxOff: { value: new THREE.Vector2() }, uWxOn: { value: 1 },
     uWxFlash: { value: new THREE.Vector4(0, 0, 1, 0) }, uTide: { value: 0 }, uFloodSpill: { value: 0 },
+    // the cloud pass: the scene's depth when clouds draw at low resolution, and a cheaper cloud light on weak phones
+    uSceneDepth: { value: null }, uUseDepth: { value: 0 }, uCloudRes: { value: new THREE.Vector2(1, 1) }, uCheap: { value: 0 },
   };
 }
 

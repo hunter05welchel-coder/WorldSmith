@@ -700,7 +700,7 @@ _Places beyond the known lands; no one there knows the known lands exist, and no
 ### Whalesrest `[CANON]`
 - **Type:** City — first of the Ninefold
 - **Region:** The Ninefold Coast [[03 > The Ninefold Coast]]
-- **Globe position:** About 54.3° north, 6° east
+- **Globe position:** About 53.971° north, 6.43° east
 - **Description:** The oldest and largest of the nine cities, at the head of a deep fjord, where the First Oath of the Ninefold was sworn. Its harbour never freezes.
 - **Notable buildings / districts:** **The Oath Hall**, roofed with the ribs of the first whale ever taken in the fjord; **the Flensing Strand**, a kilometre of slipways where whales are cut up; **the Oil Vaults** cut into the cliff; **the Rope Walk**; the **Cold Market**, where Wakefolk trade titanglass for iron each autumn.
 - **Layout:** Terraces climbing both sides of the fjord, joined by rope bridges; the poor live lowest, nearest the stink of the strand.
@@ -716,7 +716,7 @@ _Places beyond the known lands; no one there knows the known lands exist, and no
 ### Icemouth `[CANON]`
 - **Type:** City — one of the Ninefold
 - **Region:** The Ninefold Coast, at the mouth of the Long Melt [[03 > The Long Melt]]
-- **Globe position:** About 55.2° north, 18° east
+- **Globe position:** About 53.953° north, 6.751° east
 - **Description:** The river city, where the Long Melt meets the sea. Everything going inland goes through Icemouth: iron, salt, oil and boats up the river in summer, sledges up the ice in winter.
 - **Notable buildings / districts:** **The Silt Bars**, where glass-sievers pan the river for ichor-glass chips; **the Breaking Tower**, from which the Melt's first crack is watched for and announced; the sledge yards.
 - **Layout:** A walled town on a bar between two river channels, rebuilt after every bad flood.
@@ -732,7 +732,7 @@ _Places beyond the known lands; no one there knows the known lands exist, and no
 ### Hookfast `[CANON]`
 - **Type:** City — one of the Ninefold
 - **Region:** The Ninefold Coast
-- **Globe position:** About 56.4° north, 2° west
+- **Globe position:** About 53.833° north, 6.111° east
 - **Description:** The whalers' city. Hookfast's crews go farthest north and take the most whales, and Hookfast has never forgiven Whalesrest for being first.
 - **Notable buildings / districts:** **The Hook**, a breakwater shaped like a harpoon barb; **the Widows' Stair**, where the wives of lost crews keep watch; the harpoon forges.
 - **Layout:** A single long street along a rocky shore, docks below, forges above.
@@ -748,7 +748,7 @@ _Places beyond the known lands; no one there knows the known lands exist, and no
 ### Oathstone `[CANON]`
 - **Type:** City — one of the Ninefold
 - **Region:** The Ninefold Coast, inland at the edge of the Black Taiga [[03 > The Black Taiga]]
-- **Globe position:** About 55.9° north, 12° east
+- **Globe position:** About 54.106° north, 6.668° east
 - **Description:** The only Ninefold city not on the sea: the iron town, built over bog-iron pits and fed by the taiga's charcoal.
 - **Notable buildings / districts:** **The Nine Furnaces**, kept burning since the founding; **the Oath Stone**, a standing stone each new Oathkeeper must touch; the charcoal camps.
 - **Layout:** Furnaces in the middle, slag hills round them, houses in the lee.
@@ -764,7 +764,7 @@ _Places beyond the known lands; no one there knows the known lands exist, and no
 ### The Nine Cities of the Ninefold `[CANON]`
 - **Type:** League of cities (a list)
 - **Region:** The Ninefold Coast
-- **Globe position:** About 55° north, 10° east (the nine lie along the coast from about 4° west to 24° east)
+- **Globe position:** About 54.0° north, 6.5° east (the nine lie along about 800 km of coast, west to east: Firnhold 53.808° N 5.917° E, Hookfast, Gravewater 53.896° N 6.264° E, Whalesrest, Lanternreach 53.852° N 6.461° E, Saltjaw 53.928° N 6.597° E, Icemouth and Bell Harbour 53.981° N 7.016° E, with Oathstone inland)
 - **Description:** In order of the Oath: **Whalesrest**, **Hookfast**, **Icemouth**, **Oathstone**, **Saltjaw** (salt pans and a seal colony), **Firnhold** (a glacier town at the west end), **Bell Harbour** (named for the iron bell rung when Shiver is felt), **Lanternreach** (lighthouse town on the outermost skerry) and **Gravewater** (the smallest, where the Compact's dead are sunk).
 - **Notable buildings / districts:** —
 - **Layout:** —

@@ -893,7 +893,9 @@ function vWeb() {
 }
 
 /* ---------- the 3D map ---------- */
-let MAP = null, MAPVIEW = null, MAP_PRESENTATION = null;
+let MAP = null, MAPVIEW = null, MAP_PRESENTATION = null, MAPREGION = null;
+// the regions beyond the known lands that have their own full-detail 3D map (tools/make_region.py)
+const MAP_REGIONS = [{ id: 'ninefold', name: 'The Ninefold Coast', lat0: 54.0, lon0: 6.5 }];
 function loadScript(src) {
   return new Promise((res, rej) => {
     const had = document.querySelector(`script[data-src="${src}"]`);
@@ -936,6 +938,21 @@ function mapPins() {
     return { name: e.name, kind, type, x: e.mapPin.x / 100, y: e.mapPin.y / 100, entityId: e.id, ref: { path: e.sourcePath, name: e.name, entityId: e.id }, sub: sub.slice(0, 110), scaleSummary, structureSummary, res };
   });
 }
+function regionPins(R) {   // canon places inside a region's 3D map, placed from their "Globe position"
+  // (not the region itself, nor a list of places: those have no one spot inside the region's own map)
+  return globePins().filter(p => (p.kind === 'place' || p.kind === 'feature') && p.name !== R.name && !/\(a list\)/.test(p.sub)).map(p => ({
+    name: p.name, kind: p.kind === 'place' ? 'place' : 'feature', type: '', sub: p.sub, ref: p.ref, entityId: p.ref.entityId,
+    ...regionXY(R, p.lat, p.lon),
+  })).filter(p => p.x > 0.01 && p.x < 0.99 && p.y > 0.01 && p.y < 0.99);
+}
+function regionXY(R, lat, lon) {   // a point on the globe in a region's 3D map, as the globe itself frames it (globe.js frameAt)
+  const r = Math.PI / 180, la0 = R.lat0 * r, lo0 = R.lon0 * r, la = lat * r, lo = lon * r, FW = 1000 / 69911;
+  const d = [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
+  const C = [Math.cos(la0) * Math.sin(lo0), Math.sin(la0), Math.cos(la0) * Math.cos(lo0)], E = [Math.cos(lo0), 0, -Math.sin(lo0)];
+  const N = [-Math.sin(la0) * Math.sin(lo0), Math.cos(la0), -Math.sin(la0) * Math.cos(lo0)];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cd = dot(d, C);
+  return { x: 0.5 + dot(d, E) / cd / FW, y: 0.5 - dot(d, N) / cd / FW };
+}
 function globePins() {   // places, lands and seas beyond the known lands, by their "Globe position"
   const entities = S.stillnessSnapshot ? S.stillnessSnapshot.entities : [];
   const out = [];
@@ -973,32 +990,55 @@ function vMap(placePath, placeName, focusName) {
   document.body.classList.add('fullmap');
   $('#view').innerHTML = '<div id="map3d"><div class="wm-msg">Loading the map…</div></div>';
   const want = NAV.cur;
+  if (placeName) MAPREGION = null;
   loadScript('map/terrain.js').then(() => loadScript('map.bundle.js')).then(() => {
     loadScript('map/world.js').catch(() => {});   // the whole world's pictures for the globe, after the map is up
+    MAP_REGIONS.forEach(r => loadScript('map/regions/' + r.id + '/terrain.js').catch(() => {}));   // regions' patches on the globe
     try { S.geographyAtlas = WorldSimulationGeography.build(S.docs, World, window.MARROW_TERRAIN || null); } catch (e) { S.simulationError = String(e && e.message || e); }
     const el = $('#map3d'); if (!el || NAV.cur !== want) return;
     el.innerHTML = '';
-    MAP = WorldMap.mount(el, {
-      pins: mapPins(), routes: mapRoutes(), globePins: globePins(), spatialState: S.spatialState, view: MAPVIEW, placing: placeName || null,
-      onReady: mapApi => {
-        if (MAP !== mapApi || !S.lifecycleController) return;
-        try {
-          if (MAP_PRESENTATION) MAP_PRESENTATION.dispose();
-          MAP_PRESENTATION = S.lifecycleController.connectMap(mapApi);
-          MAP_PRESENTATION.publish(); // Stillness and paused saves are intentionally rejected by the bridge.
-        } catch (error) { S.lifecycleError = String(error && error.message || error); }
-      },
-      onOpen: ref => { const d = doc(ref.path); if (d) go(entryHref(d, { name: ref.name })); },
-      sectionRef: (num, name) => { const d = S.docs.find(x => x.path.split('/').pop().startsWith(num + '_') && !x.path.includes('reference/')); return d ? { path: d.path, name } : null; },
-      portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
-      beastRef: name => { const d = S.docs.find(x => x.num === '08'); return d && World.entries(d).some(e => e.name === name) ? { path: d.path, name } : null; },
-      onPlace: (x, y) => {
-        change({ type: 'field', path: placePath, entry: placeName, label: 'Map pin', value: (x * 100).toFixed(1) + ', ' + (y * 100).toFixed(1) }, `pinned ${placeName} on the map`, true);
-        back(); toast('Pinned', 'Undo', undo);
-      },
-    });
-    if (focusName) setTimeout(() => { if (MAP) MAP.flyTo(focusName); }, 250);
+    mountMap(el, placePath, placeName, focusName);
   }).catch(() => { const el = $('#map3d'); if (el) el.innerHTML = '<div class="wm-msg">The map couldn\'t load.</div>'; });
+}
+function mountMap(el, placePath, placeName, focusName) {
+  const R = MAPREGION ? MAP_REGIONS.find(r => r.id === MAPREGION) : null;
+  MAP = WorldMap.mount(el, {
+    region: R ? R.id : null, regions: MAP_REGIONS,
+    pins: R ? regionPins(R) : mapPins(), routes: R ? [] : mapRoutes(), globePins: globePins(), spatialState: S.spatialState, view: MAPVIEW, placing: placeName || null,
+    onReady: mapApi => {
+      if (MAP !== mapApi || !S.lifecycleController || R) return;
+      try {
+        if (MAP_PRESENTATION) MAP_PRESENTATION.dispose();
+        MAP_PRESENTATION = S.lifecycleController.connectMap(mapApi);
+        MAP_PRESENTATION.publish(); // Stillness and paused saves are intentionally rejected by the bridge.
+      } catch (error) { S.lifecycleError = String(error && error.message || error); }
+    },
+    // flying down into another map: the region (or the known lands) opens in this one's place, the view carried over
+    onRegion: (id, view) => {
+      const host = $('#map3d'); if (!host) return;
+      try { if (MAP && MAP.renderOnce) MAP.renderOnce(); } catch (e) { }   // draw a fresh frame so it can be copied before it's cleared
+      const old = host.querySelector('canvas'), cover = document.createElement('img');
+      try { if (old) { cover.src = old.toDataURL('image/jpeg', 0.85); cover.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:9;pointer-events:none;transition:opacity .5s'; } } catch (e) { }
+      const go2 = () => {
+        if (MAP) { if (MAP_PRESENTATION) { try { MAP_PRESENTATION.dispose(); } catch (e) { } MAP_PRESENTATION = null; } MAP.unmount(); MAP = null; }
+        host.innerHTML = ''; if (cover.src) host.appendChild(cover);
+        MAPREGION = id; MAPVIEW = view;
+        mountMap(host, null, null, null);
+        const wait = () => { if (MAP && MAP.ready && MAP.ready()) setTimeout(() => { cover.style.opacity = 0; setTimeout(() => cover.remove(), 600); }, 350); else setTimeout(wait, 120); };
+        wait();
+      };
+      if (id) loadScript('map/regions/' + id + '/terrain.js').then(go2).catch(() => toast('That map couldn\'t load.')); else go2();
+    },
+    onOpen: ref => { const d = doc(ref.path); if (d) go(entryHref(d, { name: ref.name })); },
+    sectionRef: (num, name) => { const d = S.docs.find(x => x.path.split('/').pop().startsWith(num + '_') && !x.path.includes('reference/')); return d ? { path: d.path, name } : null; },
+    portrait: ref => { const d = doc(ref.path), e = d && World.entries(d).find(x => x.name === ref.name); return e ? pictureUrl(e, d) : null; },
+    beastRef: name => { const d = S.docs.find(x => x.num === '08'); return d && World.entries(d).some(e => e.name === name) ? { path: d.path, name } : null; },
+    onPlace: (x, y) => {
+      change({ type: 'field', path: placePath, entry: placeName, label: 'Map pin', value: (x * 100).toFixed(1) + ', ' + (y * 100).toFixed(1) }, `pinned ${placeName} on the map`, true);
+      back(); toast('Pinned', 'Undo', undo);
+    },
+  });
+  if (focusName) setTimeout(() => { if (MAP) MAP.flyTo(focusName); }, 250);
 }
 
 /* ---------- the whole world as one book (save as PDF) ---------- */

@@ -862,8 +862,8 @@ _The features of the Walking Country, beyond the known lands. Unknown to everyon
 
 ### The Ninefold Coast `[CANON]`
 - **Type:** Fjord coast
-- **Spatial form:** A long coast of deep fjords, skerries and sea cliffs along the Walking Country's southern shore, facing the Endless Water.
-- **Globe position:** About 55° north, 4° east
+- **Spatial form:** A coast of deep winding fjords, skerries and sea cliffs along the Walking Country's southern shore, facing the Endless Water; the stretch the Ninefold hold is about 800 km long, with a high coastal range behind it (snow and small glaciers on the peaks, a glacier country at the west end round Firnhold) and the Black Taiga beyond. The Long Melt reaches the sea through it at Icemouth. It has its own full 3D map.
+- **Globe position:** About 54° north, 6.5° east
 - **Where:** The south of the Walking Country
 - **Details:** Warmer than anywhere else in the country: the sea stays open most winters. The nine cities of the Ninefold sit at the heads of its fjords [[07 > The Ninefold Compact]]. Bowhead whales pass along it each summer on their way to the ice edge.
 - **Significance:** The only settled coast; home of whaling, iron and trade.

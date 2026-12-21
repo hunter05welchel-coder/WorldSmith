@@ -21,6 +21,13 @@ export const dirOf = (lat, lon, v = new THREE.Vector3()) => v.set(Math.cos(lat) 
 const northOf = (lat, lon) => new THREE.Vector3(-Math.sin(lat) * Math.sin(lon), Math.cos(lat), -Math.sin(lat) * Math.cos(lon));
 const C = dirOf(LAT0, LON0), E = new THREE.Vector3(Math.cos(LON0), 0, -Math.sin(LON0)), N = northOf(LAT0, LON0);
 export const mapToDir = (x, y) => C.clone().addScaledVector(E, (x - 0.5) * FRAME_W).addScaledVector(N, -(y - 0.5) * FRAME_W).normalize();
+// the frame of any 1,000 km map on the globe (the known lands' or a region's beyond them), centred at lat, lon (radians)
+export function frameAt(lat, lon) {
+  const c = dirOf(lat, lon), e = new THREE.Vector3(Math.cos(lon), 0, -Math.sin(lon)), n = northOf(lat, lon);
+  return { C: c, E: e, N: n, lat, lon,
+    toDir: (x, y) => c.clone().addScaledVector(e, (x - 0.5) * FRAME_W).addScaledVector(n, -(y - 0.5) * FRAME_W).normalize(),
+    toMap: d => { const cd = d.dot(c); return { x: 0.5 + d.dot(e) / cd / FRAME_W, y: 0.5 - d.dot(n) / cd / FRAME_W, front: cd > 0 }; } };
+}
 export function dirToMap(d) { const cd = d.dot(C); return { x: 0.5 + d.dot(E) / cd / FRAME_W, y: 0.5 - d.dot(N) / cd / FRAME_W, front: cd > 0 }; }
 export const latLonOf = d => ({ lat: Math.asin(clamp(d.y, -1, 1)), lon: Math.atan2(d.x, d.z) });
 export const wrapAng = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -32,10 +39,40 @@ float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
              mix(mix(h3(i+vec3(0,0,1)), h3(i+vec3(1,0,1)), f.x), mix(h3(i+vec3(0,1,1)), h3(i+vec3(1,1,1)), f.x), f.y), f.z); }
 float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a*n3(p); p = p*2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; } return s; }`;
 
+// one 1,000 km map's patch on the globe: the known lands (no suffix) or a region beyond them ('2')
+const PATCH = s => {
+  const first = s === '', R = first ? 'r' : 'r2';
+  return `
+  float cd${s} = dot(d, uC${s});
+  vec2 uv${s} = cd${s} > 0.0 ? vec2(dot(d, uE${s}), dot(d, uN${s})) / cd${s} / uW : vec2(1e3);
+  ${first ? 'float ' : ''}${R} = max(abs(uv${s}.x), abs(uv${s}.y));
+  // round the map, the open sea shades into the colour of the 3D map's own sea
+  col = mix(col, uBaked${s} > 0.5 ? uSeaNear${s} : col, smoothstep(7.0, 0.6, length(uv${s}))*(1.0 - isLand));
+  ${first ? 'float known = 0.0, water = 1.0 - isLand;' : ''}
+  if (${R} < 0.5) {
+    float rr = ${R};
+    vec2 mp = vec2(0.5 + uv${s}.x, 0.5 - uv${s}.y);
+    float dep = texture2D(uDep${s}, mp).r;
+    vec3 kc;
+    // the map as the 3D map paints it right now (season, snow, ice, rivers), lit here like everything else
+    if (uBaked${s} > 0.5) kc = mix(texture2D(uAlb${s}, vec2(mp.x, 1.0 - mp.y)).rgb, uSeaNear${s}, smoothstep(0.455, 0.5, rr));
+    else { ${first ? `vec3 wcol = mix(mix(vec3(0.20, 0.31, 0.32), uSeaNear, smoothstep(0.0, 0.5, dep)), uSeaNear, smoothstep(0.3, 0.5, rr));`
+      // a region's sea in the globe's own sea colours, by its own depths (its depth picture holds 0..2000 m, the globe's 0..5500 m)
+      : `float dw = dep*0.364; vec3 wcol = vec3(0.04 + 0.12*pow(1.0 - dw, 3.0) + 0.03*(1.0 - dw), 0.13 + 0.25*pow(1.0 - dw, 3.0) + 0.05*(1.0 - dw), 0.23 + 0.26*pow(1.0 - dw, 2.5));`}
+      kc = mix(texture2D(uAlb${s}, mp).rgb, wcol, smoothstep(0.0, 0.006, dep)); }
+    float kw = smoothstep(0.5, ${first ? '0.47' : '0.41'}, rr);   // a region on a continent shades into the globe's own land over its outer edge
+    col = mix(col, kc, kw);
+    glow = mix(glow, texture2D(uGlow${s}, mp).r, kw);
+    float kLand = step(1.0, texture2D(uKH${s}, mp).r);
+    n = normalize(mix(n, d, kw));                // the map's own colours already carry its relief
+    water = mix(water, 1.0 - kLand, kw);
+    ${first ? 'known' : 'known2'} = kw;
+  }`;
+};
 const planetVS = `varying vec3 vP; varying vec3 vV;
 void main(){ vP = position; vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`;
 const planetFS = `
-uniform sampler2D uAlb, uDep, uGlow, uWorld, uWorldM, uKH; uniform vec3 uC, uE, uN, uSun, uSeaNear; uniform float uW, uTime, uClouds, uAlt, uBaked, uWorldOn, uMW, uRelief;
+uniform sampler2D uAlb, uDep, uGlow, uWorld, uWorldM, uKH, uAlb2, uDep2, uGlow2, uKH2; uniform vec3 uC2, uE2, uN2, uSeaNear2; uniform float uBaked2, uOn2; uniform vec3 uC, uE, uN, uSun, uSeaNear; uniform float uW, uTime, uClouds, uAlt, uBaked, uWorldOn, uMW, uRelief;
 uniform vec4 uSign[12]; uniform vec4 uSignF[12];
 uniform vec4 uMoonW, uMoonE, uMoonLW, uMoonLE; uniform float uSunR;   // where a leviathan's sign is (xyz) and what it is (w); the way it faces (xyz) and its size (w)
 varying vec3 vP; varying vec3 vV;
@@ -95,34 +132,12 @@ void main(){
   float q0 = fbm(d*3000.0), qE = fbm(d*3000.0 + eLoc*0.0004), qN = fbm(d*3000.0 + nLoc*0.0004);
   vec3 n = normalize(d - uRelief*isLand*(gE*eLoc + gN*nLoc) - isLand*rough*(0.5*((rE - r0)*eLoc + (rN - r0)*nLoc)/e1*0.0035 + zoomIn*0.6*((qE - q0)*eLoc + (qN - q0)*nLoc)/0.0004*0.0018));
   float glow = wm.b*isLand*0.7;
-  float cd = dot(d, uC);
-  vec2 uv = cd > 0.0 ? vec2(dot(d, uE), dot(d, uN)) / cd / uW : vec2(1e3);
-  float r = max(abs(uv.x), abs(uv.y));
-  // round the known lands, the open sea shades into the colour of the 3D map's own sea
-  col = mix(col, uBaked > 0.5 ? uSeaNear : col, smoothstep(7.0, 0.6, length(uv))*(1.0 - isLand));
-  float known = 0.0, water = 1.0 - isLand;
-  if (r < 0.5) {
-    vec2 mp = vec2(0.5 + uv.x, 0.5 - uv.y);
-    float dep = texture2D(uDep, mp).r;
-    vec3 kc;
-    if (uBaked > 0.5) {
-      // the known lands as the 3D map paints them right now (season, snow, ice, rivers), lit here like everything else
-      kc = mix(texture2D(uAlb, vec2(mp.x, 1.0 - mp.y)).rgb, uSeaNear, smoothstep(0.455, 0.5, r));
-    } else {
-      vec3 wcol = mix(mix(vec3(0.20, 0.31, 0.32), uSeaNear, smoothstep(0.0, 0.5, dep)), uSeaNear, smoothstep(0.3, 0.5, r));
-      kc = mix(texture2D(uAlb, mp).rgb, wcol, smoothstep(0.0, 0.006, dep));
-    }
-    known = smoothstep(0.5, 0.47, r);
-    col = mix(col, kc, known);
-    glow = mix(glow, texture2D(uGlow, mp).r, known);
-    // the known lands' own heights for their relief
-    float px = 1.5/512.0;
-    float kh = texture2D(uKH, mp).r, khE = texture2D(uKH, mp + vec2(px, 0.0)).r - texture2D(uKH, mp - vec2(px, 0.0)).r, khN = texture2D(uKH, mp - vec2(0.0, px)).r - texture2D(uKH, mp + vec2(0.0, px)).r;
-    float kLand = step(1.0, kh);
-    vec3 kn = normalize(d - 0.0*kLand*(khE*uE + khN*uN)/(2.0*px*uW*69911000.0));   // the map's own colours already carry its relief
-    n = normalize(mix(n, kn, known));
-    water = mix(water, 1.0 - kLand, known);
+${PATCH('')}
+  float known2 = 0.0, r2 = 1e3;
+  if (uOn2 > 0.5) {
+${PATCH('2')}
   }
+  known = max(known, known2); r = min(r, r2);
   if (uWorldOn < 0.5) { col = mix(vec3(0.04, 0.06, 0.08), col, known); n = mix(d, n, known); }
   // lit the way the 3D map lights its land: level ground in daylight is evenly bright whatever the sun's height (as
   // the eye adapts), slopes facing the sun brighter and slopes away darker, the day going down at the terminator
@@ -228,6 +243,8 @@ export function makeGlobe(renderer, tex, pins) {
     uSign: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uSignF: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) },
     uMoonW: { value: new THREE.Vector4(0, 0, 99, 0.5) }, uMoonE: { value: new THREE.Vector4(0, 0, 99, 0.05) }, uSunR: { value: SKY.sunRadius },
     uMoonLW: { value: new THREE.Vector4() }, uMoonLE: { value: new THREE.Vector4() },
+    uC2: { value: new THREE.Vector3(0, 0, -1) }, uE2: { value: new THREE.Vector3(1, 0, 0) }, uN2: { value: new THREE.Vector3(0, 1, 0) },
+    uAlb2: { value: tex.albedo }, uDep2: { value: tex.depth }, uGlow2: { value: tex.glow }, uKH2: { value: tex.heights }, uSeaNear2: { value: new THREE.Color(0.05, 0.11, 0.15) }, uBaked2: { value: 0 }, uOn2: { value: 0 },
     uWorld: { value: null }, uWorldM: { value: null }, uKH: { value: tex.heights }, uWorldOn: { value: 0 }, uMW: { value: 2048 }, uRelief: { value: 7.0 } };
   // the whole world's pictures, loaded once (they're large); until then the uncharted world is plain dark sea
   const loadWorld = () => {
@@ -345,7 +362,11 @@ export function makeGlobe(renderer, tex, pins) {
     },
     sunDir: sun,
     // paint the known lands with a picture of the 3D map (a render target, whose first row is the south edge) and the sea colour round it
-    setBaked(tex, sea) { pu.uAlb.value = tex; pu.uBaked.value = 1; pu.uSeaNear.value.copy(sea); },
+    setBaked(tex, sea, k = 0) { if (k) { pu.uAlb2.value = tex; pu.uBaked2.value = 1; pu.uSeaNear2.value.copy(sea); } else { pu.uAlb.value = tex; pu.uBaked.value = 1; pu.uSeaNear.value.copy(sea); } },
+    // a second map's patch (a region beyond the known lands): its frame and its pictures from its terrain
+    setPatch2(f, t) { pu.uC2.value.copy(f.C); pu.uE2.value.copy(f.E); pu.uN2.value.copy(f.N); pu.uAlb2.value = t.albedo; pu.uDep2.value = t.depth; pu.uGlow2.value = t.glow; pu.uKH2.value = t.heights; pu.uOn2.value = 1; },
+    // the known lands' patch from its terrain pictures (when the 3D map open is a region's, not the known lands')
+    setPatch0(t) { pu.uAlb.value = t.albedo; pu.uDep.value = t.depth; pu.uGlow.value = t.glow; pu.uKH.value = t.heights; pu.uBaked.value = 0; },
     // the leviathans' signs: [{ dir, kind, fwd, k }]
     setSigns(list) {
       const K = { petals: 1, storm: 2, steam: 3, mist: 4, grey: 5, wake: 6, reef: 7 };

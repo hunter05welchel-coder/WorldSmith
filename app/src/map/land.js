@@ -551,7 +551,7 @@ function makeStream(renderer, meta, uni) {
     const i = k % NT, j = (k / NT) | 0;
     return new Promise((res, rej) => {
       waiting.set(k, res);
-      const sc = document.createElement('script'); sc.src = `map/tiles/t_${i}_${j}.js`; sc.async = true;
+      const sc = document.createElement('script'); sc.src = `${meta.region ? 'map/regions/' + meta.region + '/tiles/' : 'map/tiles/'}t_${i}_${j}.js`; sc.async = true;
       sc.onload = () => sc.remove(); sc.onerror = () => { sc.remove(); waiting.delete(k); rej(new Error('tile ' + k)); };
       document.head.appendChild(sc);
     });

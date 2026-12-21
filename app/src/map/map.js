@@ -9,7 +9,7 @@ import { makeCloudPass } from './weather-render.js';
 import { makeTrafficRender } from './traffic-render.js';
 import { rebaseOrbitCamera, panScaleForDistance, keyboardPanSpeed } from './camera-motion.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { makeGlobe, mapToDir, dirToMap, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM, MAP_KM, MAP_FRAME_KM } from './globe.js';
+import { makeGlobe, frameAt, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM, MAP_KM, MAP_FRAME_KM } from './globe.js';
 import { BEASTS, placeOf, loadBeast, face, makeSea } from './beasts.js';
 import { makeMind, makeDriver } from './life.js';
 import { makeWeather } from './weather.js';
@@ -194,7 +194,8 @@ function globeTextures(L) {
 /* ---------------------------------------------------------------- the map */
 export function mount(el, opts) {
   opts = opts || {};
-  const T = window.MARROW_TERRAIN;
+  // the known lands' map, or a region beyond them (opts.region: its terrain is in window.MARROW_REGIONS)
+  const T = opts.region ? (window.MARROW_REGIONS || {})[opts.region] : window.MARROW_TERRAIN;
   if (!T || T.v !== 2) { el.innerHTML = '<div class="wm-msg">The map data didn\'t load.</div>'; return { unmount() {} }; }
   if (!document.getElementById('wm-css')) { const st = document.createElement('style'); st.id = 'wm-css'; st.textContent = CSS; document.head.appendChild(st); }
   const root = document.createElement('div'); root.className = 'wm'; el.appendChild(root);
@@ -228,6 +229,13 @@ export function mount(el, opts) {
 }
 
 function build(root, T, L, opts) {
+  // which map this is: the known lands (RG null) or a region beyond them, and where it sits on the globe
+  const RG = T.region ? { id: T.region, name: T.name, lat0: T.lat0, lon0: T.lon0 } : null;
+  const FK = frameAt(LAT0, LON0), FR = RG ? frameAt(RG.lat0 * Math.PI / 180, RG.lon0 * Math.PI / 180) : FK;
+  const mapToDir = (x, y) => FR.toDir(x, y), dirToMap = d => FR.toMap(d);
+  // every map that can be flown down into: the known lands and the regions that have one
+  const TARGETS = [{ id: null, name: 'The Known Lands', f: FK }].concat((opts.regions || []).map(r => ({ id: r.id, name: r.name, f: frameAt(r.lat0 * Math.PI / 180, r.lon0 * Math.PI / 180) })));
+  const HERE = TARGETS.find(t => t.id === (RG ? RG.id : null)) || TARGETS[0];
   const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
     (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
     (window.matchMedia && window.matchMedia('(max-width: 700px)').matches &&
@@ -369,6 +377,8 @@ function build(root, T, L, opts) {
     });
   });
   (T.seas || []).forEach(([name, x, y]) => pins.push({ name, kind: 'sea', x, y }));
+  // in a region's map, its towns that have no canon entry of their own still get their names
+  if (RG) (T.towns || []).forEach(([name, x, y]) => { if (!pins.some(p => p.name === name)) pins.push({ name, kind: 'place', type: 'town', x, y, sub: 'One of the Nine Cities of the Ninefold' }); });
   (T.labels || []).forEach(([name, x, y]) => pins.push({ name, kind: 'feature', x, y }));
   const pinPos = (pin) => toWorld(pin.x, pin.y, land.heightAt(pin.x, pin.y)).add(new THREE.Vector3(0, pin.kind === 'region' ? 2.5 : 0.15, 0));
   // Mutable simulation geometry is kept separate from canon-authored map pins.
@@ -527,12 +537,13 @@ function build(root, T, L, opts) {
   if (opts.placing) { const banner = document.createElement('div'); banner.className = 'wm-banner'; banner.textContent = 'Tap the map where ' + opts.placing + ' is.'; root.appendChild(banner); }
   let menu = null;
   const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
-  const layers = { clouds: true, labels: true, routes: true, borders: false, goods: false, sound: true, traffic: true, patterns: false };
+  const layers = { clouds: true, labels: true, routes: true, borders: false, goods: false, sound: true, traffic: !RG, patterns: false };
 
   // time: the world's own moment (the Stillness until time starts), or a preview of another hour and season
   const clock = { mode: 'live', hour: 'day', season: 'summer' };
   const HOURS = [['dawn', 'Dawn'], ['day', 'Day'], ['dusk', 'Dusk'], ['night', 'Night']];
   const SEASONS = [['spring', 'Spring'], ['summer', 'Summer'], ['autumn', 'Autumn'], ['winter', 'Winter']];
+  if (opts.view && opts.view.clock) Object.assign(clock, opts.view.clock);
   function worldAbs() { return opts.worldTime ? opts.worldTime() : stillnessAbs(); }
   function hourFor(doy, which) {   // the time of day, as a fraction, for a named part of the day in that season
     if (which === 'day') return 0.5;
@@ -591,7 +602,7 @@ function build(root, T, L, opts) {
       if (menu) return closeMenu();
       menu = document.createElement('div'); menu.className = 'wm-menu';
       const row = (k, t) => `<button data-l="${k}">${layers[k] ? '☑' : '☐'} ${t}</button>`;
-      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('traffic', 'Travellers, herds and patrols') + row('patterns', 'Star patterns and names') + row('borders', 'Political regions (approx.)') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and weather') + row('sound', 'Weather sounds') + `<div class="h">Quality</div><div class="chips">${[['auto', 'Auto'], ['smooth', 'Smooth'], ['detailed', 'Detailed']].map(([k, t]) => `<button data-q="${k}" class="${qMode === k ? 'on' : ''}">${t}</button>`).join('')}</div><div class="note">${qMode === 'detailed' ? 'Everything drawn, however slow.' : qMode === 'smooth' ? 'Kept light so it never stutters.' : 'Smooth first: never under 30 frames a second, 60 when it can.'} Now about ${Math.round(Math.min(60, gov.fps))} a second.</div>` + `<div class="note" style="font-size:10.5px;opacity:.65;padding:6px 10px 2px;max-width:230px;line-height:1.3">${SOUND_CREDITS}</div>`;
+      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + (RG ? '' : row('traffic', 'Travellers, herds and patrols')) + row('patterns', 'Star patterns and names') + (RG ? '' : row('borders', 'Political regions (approx.)') + row('goods', 'Goods and resources')) + row('clouds', 'Clouds and weather') + row('sound', 'Weather sounds') + `<div class="h">Quality</div><div class="chips">${[['auto', 'Auto'], ['smooth', 'Smooth'], ['detailed', 'Detailed']].map(([k, t]) => `<button data-q="${k}" class="${qMode === k ? 'on' : ''}">${t}</button>`).join('')}</div><div class="note">${qMode === 'detailed' ? 'Everything drawn, however slow.' : qMode === 'smooth' ? 'Kept light so it never stutters.' : 'Smooth first: never under 30 frames a second, 60 when it can.'} Now about ${Math.round(Math.min(60, gov.fps))} a second.</div>` + `<div class="note" style="font-size:10.5px;opacity:.65;padding:6px 10px 2px;max-width:230px;line-height:1.3">${SOUND_CREDITS}</div>`;
       menu.addEventListener('click', e2 => { const qb = e2.target.closest('[data-q]'); if (qb) { e2.stopPropagation(); setQualityMode(qb.dataset.q); closeMenu(); return; } const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; if (l.dataset.l === 'sound') wxSound.setEnabled(layers.sound); legend.style.display = layers.borders && !selected ? '' : 'none'; closeMenu(); });
       root.appendChild(menu);
     }
@@ -729,7 +740,22 @@ function build(root, T, L, opts) {
   if (ro) ro.observe(root); else window.addEventListener('resize', resize);
 
   // --- the globe: zoom out past the map and Marrow turns into a planet the known lands are a speck on
-  globe = makeGlobe(renderer, globeTextures(L), pins);
+  const ownTex = globeTextures(L);
+  globe = makeGlobe(renderer, ownTex, pins);
+  if (RG) {
+    globe.setPatch2(FR, ownTex);
+    const empty = () => { const t = new THREE.DataTexture(new Uint8Array([10, 30, 50, 255]), 1, 1); t.needsUpdate = true; const z = new THREE.DataTexture(new Uint8Array([255]), 1, 1, THREE.RedFormat); z.needsUpdate = true; const g0 = new THREE.DataTexture(new Uint8Array([0]), 1, 1, THREE.RedFormat); g0.needsUpdate = true; return { albedo: t, depth: z, glow: g0, heights: g0 }; };
+    globe.setPatch0(empty());
+    if (window.MARROW_TERRAIN) readLand(window.MARROW_TERRAIN).then(KL => { if (globe) globe.setPatch0(globeTextures(KL)); }).catch(() => {});
+  } else {
+    // a region's patch on the known lands' globe, once its terrain has loaded
+    const want = (opts.regions || [])[0];
+    if (want) {
+      let tries = 0;
+      const look = () => { const RT = (window.MARROW_REGIONS || {})[want.id]; if (RT) readLand(RT).then(RL => { if (globe) globe.setPatch2(frameAt(want.lat0 * Math.PI / 180, want.lon0 * Math.PI / 180), globeTextures(RL)); }).catch(() => {}); else if (++tries < 120) setTimeout(look, 500); };
+      look();
+    }
+  }
   const G = globe.G;
   let mode = 'map', outAcc = 0, outT = 0;
   const glEl = document.createElement('div'); glEl.className = 'wm-gl'; glEl.innerHTML = '<i></i><span>The Known Lands</span>'; glEl.style.display = 'none'; root.appendChild(glEl);
@@ -797,7 +823,7 @@ function build(root, T, L, opts) {
     scene.children.forEach((o, i) => { o.visible = vis[i]; });
     keys.forEach(k => U[k].value.copy(keep[k])); U.uFogDensity.value = keepFog; U.uNight.value = keepNight; lu.uLava.value = keepLava; lu.uLights.value = keepLights;
     const seaC = ns ? new THREE.Color(sea[0] / ns / 255, sea[1] / ns / 255, sea[2] / ns / 255) : new THREE.Color(0.03, 0.10, 0.18);
-    globe.setBaked(bakeRT.texture, seaC);
+    globe.setBaked(bakeRT.texture, seaC, RG ? 1 : 0);
   }
   // a cross-fade instead of a cut: the last frame of where you were fades out over the new view
   const fadeCv = document.createElement('canvas'); fadeCv.className = 'wm-fade'; fadeCv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .18s ease;z-index:1'; root.appendChild(fadeCv);
@@ -813,7 +839,7 @@ function build(root, T, L, opts) {
   }
   function showGlobeUI(on) {
     overlay.style.display = on ? 'none' : ''; compass.style.display = on ? 'none' : ''; cap.style.display = on ? '' : 'none';
-    glEl.style.display = on ? '' : 'none'; if (on) { select(null); closeMenu(); } else { levs.forEach(b => { if (b.el) b.el.style.display = 'none'; }); gPins.forEach(g => { g.el.style.display = 'none'; g.shown = false; }); }
+    glEl.style.display = on ? '' : 'none'; if (!on) rgEls.forEach(r => { r.el.style.display = 'none'; }); if (on) { select(null); closeMenu(); } else { levs.forEach(b => { if (b.el) b.el.style.display = 'none'; }); gPins.forEach(g => { g.el.style.display = 'none'; g.shown = false; }); }
     legend.style.display = !on && layers.borders && !selected ? '' : 'none';   // the realm key belongs to the land, not the globe
     controls.enabled = !on;
   }
@@ -848,7 +874,8 @@ function build(root, T, L, opts) {
   function globeZoom(f) {
     if (G.anim) return;
     if (f < 1) {   // zooming in near the known lands or a leviathan steers onto it; anywhere else you come straight down on the uncharted world
-      const here = dirOf(G.lat, G.lon); let tl = LAT0, tn = LON0, best = here.angleTo(globe.C);
+      const here = dirOf(G.lat, G.lon); let tl = LAT0, tn = LON0, best = Infinity;
+      TARGETS.forEach(t => { const a = here.angleTo(t.f.C); if (a < best) { best = a; tl = t.f.lat; tn = t.f.lon; } });
       levs.forEach(b => { if (b.def.sea) { const a = here.angleTo(b.dir); if (a < best) { best = a; tl = b.lat; tn = b.lon; } } });
       const k = Math.min(1, (1 - f) * 2.4 * sstep(1.0, 0.05, G.alt) * sstep(0.22, 0.06, best));
       G.lat += (tl - G.lat) * k; G.lon += wrapAng(tn - G.lon) * k;
@@ -857,14 +884,25 @@ function build(root, T, L, opts) {
     if (G.alt <= ALT_HAND * 1.001) {
       const here = dirOf(G.lat, G.lon), lb = levs.find(b => b.def.sea && here.angleTo(b.dir) < 0.012);
       if (lb) toSea(lb);
-      else if (here.angleTo(globe.C) < GW * 0.45) toMap(); else toast('No 3D map of this land yet — the lands beyond are being mapped one at a time.');
+      else { const t = TARGETS.find(q => here.angleTo(q.f.C) < GW * 0.45); if (t) enter(t); else toast('No 3D map of this land yet — the lands beyond are being mapped one at a time.'); }
     }
   }
-  function flyDown() {
-    if (mode !== 'globe') return;
-    G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: LAT0, lon: LON0, alt: ALT_HAND }, t: 0, dur: Math.min(3, 1.2 + Math.log(G.alt / ALT_HAND) * 0.3), done: () => toMap(0.5, 0.5) };
+  // into a map: this one, or another map's (which the app opens in this one's place, carrying the view across)
+  function enter(t, x, y) {
+    if (t === HERE) { toMap(x, y); return; }
+    if (typeof opts.onRegion === 'function') opts.onRegion(t.id, { globe: { lat: G.lat, lon: G.lon, alt: G.alt, roll: G.roll, tilt: globe.tiltAt() }, enter: true, clock: { mode: clock.mode, hour: clock.hour, season: clock.season, fixed: clock.fixed } });   // the same moment carries into the other map
   }
-  glEl.addEventListener('click', ev => { ev.stopPropagation(); if (dragged < 6) flyDown(); });
+  function flyDown(t = HERE) {
+    if (mode !== 'globe') return;
+    G.anim = { from: { lat: G.lat, lon: G.lon, alt: G.alt }, to: { lat: t.f.lat, lon: t.f.lon, alt: ALT_HAND }, t: 0, dur: Math.min(3, 1.2 + Math.log(G.alt / ALT_HAND) * 0.3), done: () => enter(t, 0.5, 0.5) };
+  }
+  glEl.addEventListener('click', ev => { ev.stopPropagation(); if (dragged < 6) flyDown(TARGETS[0]); });
+  // each region's name on the globe, like the known lands': tap to fly down into its 3D map
+  const rgEls = TARGETS.slice(1).map(t => {
+    const el = document.createElement('div'); el.className = 'wm-gl'; el.innerHTML = '<i></i><span></span>'; el.querySelector('span').textContent = t.name; el.style.display = 'none'; root.appendChild(el);
+    el.addEventListener('click', ev => { ev.stopPropagation(); if (dragged < 6) flyDown(t); });
+    return { el, t };
+  });
 
   // --- the open sea round a leviathan: fly down on its sign and you're there, at true size
   let seaW = null, seaB = null, seaCam = null, seaCtl = null, seaFly = null;
@@ -941,7 +979,7 @@ function build(root, T, L, opts) {
     abs = currentAbs();
     placeBeasts();
     const here = mode === 'sea' && seaB ? seaB : null;
-    const sk = here ? skyAt(abs, here.lat / DEG, here.lon / DEG) : skyAt(abs), sun = v3(sk.sun), widow = v3(sk.widow), ember = v3(sk.ember);
+    const sk = here ? skyAt(abs, here.lat / DEG, here.lon / DEG) : RG ? skyAt(abs, RG.lat0, RG.lon0) : skyAt(abs), sun = v3(sk.sun), widow = v3(sk.widow), ember = v3(sk.ember);
     dayNo = abs;
     const dayness = sstep(-0.12, 0.2, sun.y), dusk = sstep(0.32, 0.02, Math.abs(sun.y)) * sstep(-0.2, 0.05, sun.y), night = 1 - dayness;
     U.uSunDir.value.copy(sun);
@@ -978,7 +1016,7 @@ function build(root, T, L, opts) {
     const se = seasonAt(sk.doy), sc = seasonColours(se), lu = land.uniforms;
     lu.uGrass.value.setRGB(...sc.grass); lu.uLeaf.value.setRGB(...sc.leaf);
     lu.uField0.value.setRGB(...sc.f0); lu.uField1.value.setRGB(...sc.f1); lu.uField2.value.setRGB(...sc.f2);
-    lu.uSnowLine.value = se.snowLine; lu.uLowSnow.value = se.lowSnow; lu.uPaleSnow.value = se.paleSnow; lu.uFlood.value = se.flood; lu.uPackIce.value = se.packIce; lu.uAsh.value = se.ash;
+    lu.uSnowLine.value = se.snowLine - (RG ? 900 : 0); lu.uLowSnow.value = RG ? Math.max(se.lowSnow, se.paleSnow * 0.8) : se.lowSnow; lu.uPaleSnow.value = se.paleSnow; lu.uFlood.value = se.flood; lu.uPackIce.value = se.packIce; lu.uAsh.value = se.ash;
     lu.uLava.value = 0.55 + 0.75 * night; lu.uLights.value = sstep(0.35, 0.8, night);
     // the weather for this hour and season (recomputed when the time moves on more than a few minutes)
     if (!wst || Math.abs(abs - wstAbs) > 0.004 && (!clock.lapse || performance.now() - wstT > 240)) { wst = weather.state(abs); wstAbs = abs; wstT = performance.now(); sky2.set(wst); }
@@ -987,7 +1025,7 @@ function build(root, T, L, opts) {
     const parts = [];
     if (clock.lapse) parts.push(dateText(abs) + ' · time-lapse');
     else if (clock.mode === 'preview') parts.push('Preview', SEASONS.find(s => s[0] === clock.season)[1], HOURS.find(h => h[0] === clock.hour)[1]);
-    else parts.push(dateText(abs) + (opts.worldTime ? '' : ' · the Stillness'));
+    else parts.push(RG ? dateText(abs + RG.lon0 / 360) + ' · ' + RG.name : dateText(abs) + (opts.worldTime ? '' : ' · the Stillness'));
     if (night > 0.5 && wv > 0.5) parts.push(wLit > 0.9 ? 'the Widow is full' : wLit < 0.1 ? 'the Widow is dark' : 'the Widow is up');
     if (night > 0.5 && ev > 0.5 && eLit > 0.15) parts.push('the Ember too');
     timeEl.textContent = parts.join(' · ');
@@ -1136,9 +1174,11 @@ function build(root, T, L, opts) {
       if (keys['+'] || keys['='] || keys.r) globeZoom(1 - dt * 1.4); if (keys['-'] || keys.f) globeZoom(1 + dt * 1.4);
       const frac = abs - Math.floor(abs);
       globe.update(dt, frac, abs, layers.clouds);
+      if (mode !== 'globe') return;   // a fly-down finished inside that update and handed over to a map: leave its names hidden
       wxSound.update(dt, null, false);
       const w = root.clientWidth, h = root.clientHeight, sp = G.alt > 0.045 ? globe.project(globe.C, w, h) : null;
       if (sp) { glEl.style.display = ''; glEl.style.transform = `translate(${sp.x}px,${sp.y}px)`; glEl.style.opacity = sstep(0.045, 0.12, G.alt); } else glEl.style.display = 'none';
+      rgEls.forEach(r => { const q = G.alt > 0.045 ? globe.project(r.t.f.C, w, h) : null; if (q) { r.el.style.display = ''; r.el.style.transform = `translate(${q.x}px,${q.y}px)`; r.el.style.opacity = sstep(0.045, 0.12, G.alt); } else r.el.style.display = 'none'; });
       gPins.forEach(g => {
         const lp = layers.labels && G.alt < g.hi && G.alt > g.lo ? globe.project(g.dir, w, h) : null;
         if (lp) { g.el.style.transform = `translate(${lp.x.toFixed(1)}px,${lp.y.toFixed(1)}px)`; g.el.style.opacity = (sstep(g.hi, g.hi * 0.6, G.alt) * sstep(g.lo, g.lo * 1.6, G.alt)).toFixed(2); }
@@ -1318,7 +1358,7 @@ function build(root, T, L, opts) {
     });
   }
   applyTime();
-  if (opts.view && opts.view.globe && !opts.placing) { toGlobe(); Object.assign(G, opts.view.globe); flash.style.opacity = 0; fadeCv.style.opacity = 0; }
+  if (opts.view && opts.view.globe && !opts.placing) { toGlobe(); Object.assign(G, opts.view.globe); flash.style.opacity = 0; fadeCv.style.opacity = 0; if (opts.view.enter) flyDown(HERE); }
   startRender();
   // --- the finer land is requested only when the camera approaches the surface
   let hdRequested = false, hdRetryAt = 0;
@@ -1328,15 +1368,16 @@ function build(root, T, L, opts) {
     loadHD();
   }
   function loadHD() {
-    if (window.MARROW_TERRAIN_HD) return useHD();
+    const hdData = () => RG ? (window.MARROW_REGIONS_HD || {})[RG.id] : window.MARROW_TERRAIN_HD;
+    if (hdData()) return useHD();
     const script = document.createElement('script');
-    script.src = 'map/terrain-hd.js';
+    script.src = RG ? 'map/regions/' + RG.id + '/terrain-hd.js' : 'map/terrain-hd.js';
     script.onload = useHD;
     script.onerror = () => { hdRequested = false; hdRetryAt = Date.now() + 5000; };
     document.head.appendChild(script);
     function useHD() {
-      if (!alive || !window.MARROW_TERRAIN_HD) return;
-      readLand(window.MARROW_TERRAIN_HD).then(H => {
+      if (!alive || !hdData()) return;
+      readLand(hdData()).then(H => {
         if (!alive) return;
         land.setData(H);
         if (mode === 'globe') bakeGlobe();

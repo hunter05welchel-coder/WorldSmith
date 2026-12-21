@@ -716,6 +716,7 @@ export function makeLand(renderer, land, meta, U, lowPower = false) {
   const mat = new THREE.ShaderMaterial({ vertexShader: landVS, fragmentShader: fill(landFS), uniforms: uni });
   const geo = tileGeometry();
   const MAXT = lowPower ? 420 : 900, tiles = new Float32Array(MAXT * 3);
+  let split = SPLIT;   // the quality governor can draw fewer, larger tiles
   const tileAttr = new THREE.InstancedBufferAttribute(tiles, 3); tileAttr.setUsage(THREE.DynamicDrawUsage);
   geo.setAttribute('aTile', tileAttr); geo.instanceCount = 0;
   const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false;
@@ -769,7 +770,7 @@ export function makeLand(renderer, land, meta, U, lowPower = false) {
     const x0 = (i * size - 0.5) * S, z0 = (j * size - 0.5) * S, w = size * S;
     box.min.set(x0, mm[l].lo[k] - w * 0.03, z0); box.max.set(x0 + w, mm[l].hi[k] + 0.01, z0 + w);
     if (!frustum.intersectsBox(box)) return;
-    if (l < LMAX && box.distanceToPoint(cam) < SPLIT * w) {
+    if (l < LMAX && box.distanceToPoint(cam) < split * w) {
       visit(l + 1, 2 * i, 2 * j, cam); visit(l + 1, 2 * i + 1, 2 * j, cam); visit(l + 1, 2 * i, 2 * j + 1, cam); visit(l + 1, 2 * i + 1, 2 * j + 1, cam);
       return;
     }
@@ -809,7 +810,9 @@ export function makeLand(renderer, land, meta, U, lowPower = false) {
     return null;
   }
 
-  return { mesh, ocean, uniforms: uni, update, setData, heightAt, groundY, hit, requestMaterials, get data() { return L; },
+  // the quality governor: fewer, larger tiles and fewer shadow samples on a struggling phone
+  function setDetail({ split: s, shadowSteps } = {}) { if (s) { split = s; uni.uSplit.value = s; } if (shadowSteps) uni.uShadowSteps.value = shadowSteps; }
+  return { mesh, ocean, uniforms: uni, update, setData, setDetail, heightAt, groundY, hit, requestMaterials, get data() { return L; },
     stream: stream && stream.stats, dispose() { disposed = true; if (stream) stream.dispose(); uni.uMat.value.dispose(); [uni.uH.value, uni.uM1.value, uni.uM2.value, uni.uM3.value, uni.uRealm.value, noise, cells].forEach(t => t && t.dispose()); geo.dispose(); og.dispose(); mat.dispose(); ocean.material.dispose(); } };
 }
 

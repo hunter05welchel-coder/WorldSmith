@@ -182,6 +182,7 @@ export function makeTrafficRender({ scene, U, groundAt, toWorld, landU = {}, low
   const placed = [];   // each party's centre this frame, for taps and following
   const hashF = (s, k) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h = Math.imul(h ^ k, 2246822519); return ((h >>> 0) % 10000) / 10000; };
 
+  let quality = 0;
   function update(list, camera, target, opts) {
     const dist = camera.position.distanceTo(target), H = opts.pxHigh || 800, wpp = dist * 2 * Math.tan(camera.fov * Math.PI / 360) / H;
     fade.value = Math.min(1, Math.max(0, (900 - dist) / 300));
@@ -201,7 +202,7 @@ export function makeTrafficRender({ scene, U, groundAt, toWorld, landU = {}, low
     const glow = (x, y, z, size, c) => { if (ng >= NG) return; gPos.set([x, y, z], ng * 3); gSize[ng] = size; gCol.set(c, ng * 3); ng++; };
     for (const t of list) {
       const kind = KIND[t.kind]; if (!kind) continue;
-      const water = WATER.has(kind), sp = SPACING[kind] * k * (REL[kind] || 1) / 1000, n = Math.max(1, Math.min(t.n || 1, kind === 'walker' ? 40 : 30));
+      const water = WATER.has(kind), sp = SPACING[kind] * k * (REL[kind] || 1) / 1000, n = Math.max(1, Math.ceil(Math.min(t.n || 1, kind === 'walker' ? 40 : 30) * (quality >= 3 && t.n > 6 ? 0.5 : 1)));   // lightest setting: big bands draw half their people
       const seedTint = t.banner ? BANNERS[t.banner] : t.cold ? [0.72, 0.86, 0.96] : null;
       const bob = t.moving ? Math.abs(Math.sin(abs * 26 * 60 * 1.7 + hashF(t.id, 1) * 6)) * 0.12 * k / 1000 : 0;
       let cx, cz, dx, dz, path = t.route && paths[t.route];
@@ -253,5 +254,5 @@ export function makeTrafficRender({ scene, U, groundAt, toWorld, landU = {}, low
   function dispose() { scene.remove(group); Object.values(meshes).forEach(m => { m.geometry.dispose(); m.material.dispose(); }); gGeo.dispose(); sGeo.dispose(); glows.material.dispose(); smoke.material.dispose(); }
   // where a traveller is drawn (for the camera to look at it)
   function worldOf(t) { const path = t.route && paths[t.route]; if (!path) { const w = toWorld(t.x, t.y, 0); return [w.x, w.z]; } const a = along(path, distOf(path, t.f)); return [a.x, a.z]; }
-  return { update, setPaths, dispose, group, placed, worldOf };
+  return { update, setPaths, dispose, group, placed, worldOf, setQuality(q) { quality = q; } };
 }

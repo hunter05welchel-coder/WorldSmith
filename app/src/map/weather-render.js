@@ -126,7 +126,7 @@ export function makeSkyWeather(scene, U, { lowPower = false, groundAt } = {}) {
   function shell(layer, metres, frac, alpha) {
     const m = new THREE.ShaderMaterial({ vertexShader: shellVS, fragmentShader: shellFS, transparent: true, depthWrite: false,
       uniforms: Object.assign({ uLayer: { value: layer }, uFrac: { value: frac }, uAlpha: { value: alpha }, uH: { value: metres * UNIT }, uDeck: deck }, U) });
-    const mesh = new THREE.Mesh(quad, m); mesh.frustumCulled = false; mesh.userData = { layer, h: metres * UNIT }; group.add(mesh); shells.push(mesh);
+    const mesh = new THREE.Mesh(quad, m); mesh.frustumCulled = false; mesh.userData = { layer, h: metres * UNIT, alpha, frac }; group.add(mesh); shells.push(mesh);
   }
   const nLow = lowPower ? 3 : 6, nTower = lowPower ? 5 : 14;
   for (let i = 0; i < nLow; i++) { const f = i / (nLow - 1); shell(0, CLOUD_M.lowBase + f * (CLOUD_M.lowTop - CLOUD_M.lowBase), f, (lowPower ? 0.62 : 0.45)); }
@@ -158,6 +158,20 @@ export function makeSkyWeather(scene, U, { lowPower = false, groundAt } = {}) {
   const snow = new THREE.Points(sg, new THREE.ShaderMaterial({ vertexShader: precipVS, fragmentShader: snowFS, transparent: true, depthWrite: false, uniforms: Object.assign(pu(), { uKind: { value: 1 } }) }));
   snow.frustumCulled = false; group.add(snow);
 
+  // the quality governor: on a struggling phone draw half the low decks and a third of the tower slices, each a little
+  // denser so the clouds look the same, and less rain and snow
+  let quality = 0;
+  function setQuality(q) {
+    quality = q; const light = q >= 2;
+    const keep = (list, n) => { const out = new Set(); for (let i = 0; i < n; i++) out.add(Math.round(i * (list.length - 1) / (n - 1))); return out; };
+    [[0, 3, 0.62], [3, 5, 0.8]].forEach(([layer, n, a]) => {
+      const list = shells.filter(s => s.userData.layer === layer), k = keep(list, Math.min(n, list.length));
+      list.forEach((s, i) => { s.visible = !light || k.has(i); s.material.uniforms.uAlpha.value = light && list.length > n ? a : s.userData.alpha; });
+    });
+    shells.filter(s => s.userData.layer === 1).forEach((s, i) => { s.visible = !light || i === 0; });
+    rain.geometry.setDrawRange(0, (light ? Math.min(NR, 1400) : NR) * 2); snow.geometry.setDrawRange(0, light ? Math.min(NS, 1200) : NS);
+  }
+
   // lightning: a jagged bolt from the cloud base to the ground, gone in a third of a second
   const bolts = [], boltMat = new THREE.LineBasicMaterial({ color: 0xe8e4ff, transparent: true, depthWrite: false });
   function strike(x, z, onThunder) {
@@ -174,6 +188,7 @@ export function makeSkyWeather(scene, U, { lowPower = false, groundAt } = {}) {
     group,
     /* new weather: fill the textures from a weather state */
     _parts: () => ({ shells, fogs, group }),
+    setQuality, get quality() { return quality; },
     set(state) {
       st = state;
       tA.image.data.set(state.A); tA.needsUpdate = true; tB.image.data.set(state.B); tB.needsUpdate = true;

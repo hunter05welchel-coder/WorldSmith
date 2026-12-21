@@ -614,8 +614,8 @@ function build(root, T, L, opts) {
       if (menu) return closeMenu();
       menu = document.createElement('div'); menu.className = 'wm-menu';
       const row = (k, t) => `<button data-l="${k}">${layers[k] ? '☑' : '☐'} ${t}</button>`;
-      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('traffic', 'Travellers, herds and patrols') + row('borders', 'Political regions (approx.)') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and weather') + row('sound', 'Weather sounds') + `<div class="note" style="font-size:10.5px;opacity:.65;padding:6px 10px 2px;max-width:230px;line-height:1.3">${SOUND_CREDITS}</div>`;
-      menu.addEventListener('click', e2 => { const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; if (l.dataset.l === 'sound') wxSound.setEnabled(layers.sound); legend.style.display = layers.borders && !selected ? '' : 'none'; closeMenu(); });
+      menu.innerHTML = '<div class="h">Show</div>' + row('labels', 'Names') + row('routes', 'Roads and sea lanes') + row('traffic', 'Travellers, herds and patrols') + row('borders', 'Political regions (approx.)') + row('goods', 'Goods and resources') + row('clouds', 'Clouds and weather') + row('sound', 'Weather sounds') + `<div class="h">Quality</div><div class="chips">${[['auto', 'Auto'], ['smooth', 'Smooth'], ['detailed', 'Detailed']].map(([k, t]) => `<button data-q="${k}" class="${qMode === k ? 'on' : ''}">${t}</button>`).join('')}</div><div class="note">${qMode === 'detailed' ? 'Everything drawn, however slow.' : qMode === 'smooth' ? 'Kept light so it never stutters.' : 'Smooth first: never under 30 frames a second, 60 when it can.'} Now about ${Math.round(Math.min(60, gov.fps))} a second.</div>` + `<div class="note" style="font-size:10.5px;opacity:.65;padding:6px 10px 2px;max-width:230px;line-height:1.3">${SOUND_CREDITS}</div>`;
+      menu.addEventListener('click', e2 => { const qb = e2.target.closest('[data-q]'); if (qb) { e2.stopPropagation(); setQualityMode(qb.dataset.q); closeMenu(); return; } const l = e2.target.closest('[data-l]'); if (!l) return; layers[l.dataset.l] = !layers[l.dataset.l]; if (l.dataset.l === 'sound') wxSound.setEnabled(layers.sound); legend.style.display = layers.borders && !selected ? '' : 'none'; closeMenu(); });
       root.appendChild(menu);
     }
     if (a === 'list') {
@@ -961,11 +961,65 @@ function build(root, T, L, opts) {
   let last = performance.now(), raf = 0, alive = true, gone = false, timeTick = 0, bakeTick = 0;
   let manuallyPaused = false, contextLost = false, pageVisible = !document.hidden, inView = true;
   const perf = { t: 0, n: 0, max: maxDpr };
+
+  // --- quality. Auto aims for 60 frames a second and never lets the map drop under 30: when frames run long it
+  // lightens at once (fewer pixels, fewer and larger terrain tiles, fewer shadow samples, half the cloud slices),
+  // and when there's room for a while it tries one step richer. Smooth never goes richer than the light setting;
+  // Detailed always draws everything.
+  const TIERS = [[maxDpr, 2.6, 7], [Math.min(maxDpr, 1.1), 2.3, 5], [0.9, 2.0, 4], [0.72, 1.7, 3]].map(([pr, split, shadow], i) =>
+    ({ pr, split, shadow: Math.min(shadow, lowPower ? 4 : 7) }));
+  let qMode = 'auto'; try { qMode = localStorage.getItem('marrow-map-quality') || 'auto'; } catch (e) { }
+  if (!['auto', 'smooth', 'detailed'].includes(qMode)) qMode = 'auto';
+  let tier = 0;
+  const gov = { t: 0, n: 0, fastT: 0, coolUntil: 0, cool: 20000, fps: 60 };
+  function applyTier(t) {
+    tier = Math.max(0, Math.min(3, t)); const q = TIERS[tier];
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q.pr)); resize();
+    land.setDetail({ split: q.split, shadowSteps: q.shadow }); sky2.setQuality(tier); trafR.setQuality(tier);
+  }
+  function setQualityMode(m) {
+    qMode = m; try { localStorage.setItem('marrow-map-quality', m); } catch (e) { }
+    gov.t = gov.n = gov.fastT = 0; gov.cool = 20000; gov.coolUntil = 0;
+    applyTier(m === 'detailed' ? 0 : m === 'smooth' ? Math.max(tier, 2) : tier);
+  }
+  function governQuality(dt) {
+    if (qMode === 'detailed') return;
+    gov.t += dt; gov.n++;
+    if (gov.t < 1.5) return;
+    const avg = gov.t / gov.n, nowMs = performance.now(), floor = qMode === 'smooth' ? 2 : 0;
+    gov.fps = 1 / avg;
+    if (avg > 1 / 34 && tier < 3) {   // under about 34 frames a second: lighten straight away, and wait longer each time before trying richer again
+      applyTier(tier + 1); gov.coolUntil = nowMs + gov.cool; gov.cool = Math.min(300000, gov.cool * 2); gov.fastT = 0;
+    } else if (avg < 1 / 56 && tier > floor) {   // a steady 60 for a while: try one step richer
+      gov.fastT += gov.t; if (gov.fastT > 4 && nowMs > gov.coolUntil) { applyTier(tier - 1); gov.fastT = 0; }
+    } else gov.fastT = 0;
+    gov.t = 0; gov.n = 0;
+  }
+  applyTier(qMode === 'smooth' ? 2 : 0);
+
+  // --- battery: when nothing is moving and no one is touching the map, draw about 15 frames a second instead of 60
+  let lastInput = performance.now(), lastStep = 0, idleNow = false;
+  const camPrev = new THREE.Vector3(), tgtPrev = new THREE.Vector3();
+  const poke = () => { lastInput = performance.now(); };
+  ['pointerdown', 'pointermove', 'wheel', 'touchstart'].forEach(ev => root.addEventListener(ev, poke, { passive: true }));
+  window.addEventListener('keydown', poke);
+  controls.addEventListener('change', poke);
+  function busy(now) {
+    if (mode !== 'map') return true;   // the sea and the globe have living things to watch
+    if (now - lastInput < 2500 || fly || turnTo != null || following || clock.lapse) return true;
+    if (land.stream && land.stream.requests > land.stream.loaded) return true;   // tiles still arriving
+    if (camera.position.distanceToSquared(camPrev) > 1e-10 || controls.target.distanceToSquared(tgtPrev) > 1e-10) return true;
+    return false;
+  }
   function frame(now) {
     raf = 0;
     if (!alive || manuallyPaused || contextLost || !pageVisible || !inView) return;
     raf = requestAnimationFrame(frame);
+    idleNow = !busy(now);
+    if (idleNow && now - lastStep < 66) return;
+    lastStep = now;
     step(now);
+    camPrev.copy(camera.position); tgtPrev.copy(controls.target);
   }
   function stopRender() {
     if (raf) cancelAnimationFrame(raf);
@@ -1000,17 +1054,12 @@ function build(root, T, L, opts) {
   if (visibilityObserver) visibilityObserver.observe(root);
   renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
   renderer.domElement.addEventListener('webglcontextrestored', onContextRestored, false);
-  function step(now) {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  function step(now, manual) {
+    const raw = Math.min(1, (now - last) / 1000), dt = Math.min(0.1, raw); last = now;
     U.uTime.value += dt;
-    // keep it smooth on slower phones: render fewer pixels when frames run long, more when there's room
+    // keep it smooth on slower phones (not counted while idling, or for test and filming frames)
     perf.t += dt; perf.n++;
-    if (perf.t > 2) {
-      const avg = perf.t / perf.n, pr = renderer.getPixelRatio();
-      if (avg > 1 / 26 && pr > 0.75) { renderer.setPixelRatio(Math.max(0.75, pr - 0.25)); resize(); }
-      else if (avg < 1 / 52 && pr < perf.max) { renderer.setPixelRatio(Math.min(perf.max, pr + 0.25)); resize(); }
-      perf.t = 0; perf.n = 0;
-    }
+    if (!manual && !idleNow) governQuality(raw);   // the real time between frames, so a slow phone is seen as slow
     if (clock.lapse) { clock.lapse.abs += Math.min(dt, 0.1) * clock.lapse.rate / 26; lapseTick += dt; if (lapseTick > 0.05) { lapseTick = 0; applyTime(); } }
     timeTick += dt; if (timeTick > 1) { timeTick = 0; if (clock.mode === 'live' && opts.worldTime) { applyTime(); if (mode === 'globe' && ++bakeTick >= 20) { bakeTick = 0; bakeGlobe(); } } }
 
@@ -1253,7 +1302,7 @@ function build(root, T, L, opts) {
     globe(alt, lat, lon) { if (mode !== 'globe') toGlobe(); G.anim = null; if (alt) G.alt = alt; if (lat != null) G.lat = lat; if (lon != null) G.lon = lon; },
     mode() { return mode; },
     view() { if (mode === 'globe') return { globe: { lat: G.lat, lon: G.lon, alt: G.alt } }; const t = controls.target; return { x: t.x / S + 0.5, y: t.z / S + 0.5, dist: camera.position.distanceTo(t), az: controls.getAzimuthalAngle(), polar: controls.getPolarAngle() }; },
-    renderOnce(t) { const d = typeof t === 'number' ? Math.min(0.1, t) * 1000 : 16; last = performance.now() - d; step(performance.now()); if (typeof t === 'number') { perf.t = 0; perf.n = 0; } },   // t: seconds to advance (tests and filming)
+    renderOnce(t) { const d = typeof t === 'number' ? Math.min(0.1, t) * 1000 : 16; last = performance.now() - d; step(performance.now(), true); if (typeof t === 'number') { perf.t = 0; perf.n = 0; } },   // t: seconds to advance (tests and filming)
     setMoment(abs) { clock.fixed = abs; applyTime(); },   // tests and filming: show one exact moment
     setPreview(hour, season) { clock.mode = hour ? 'preview' : 'live'; if (hour) clock.hour = hour; if (season) clock.season = season; applyTime(); if (mode === 'globe') bakeGlobe(); },
     look(x, y, dist, polar, az) { controls.target.copy(toWorld(x, y, land.heightAt(x, y))); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar == null ? 0.7 : polar, az || 0)); controls.update(); },
@@ -1262,7 +1311,7 @@ function build(root, T, L, opts) {
     seaView(dist, polar, az) { seaFly = null; seaCam.position.copy(seaCtl.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, az)); seaCtl.update(); },
     seaReady() { return !!(seaW && seaW.beast); },
     seaAct(name) { if (seaW && seaW.mind) seaW.mind.act(name); return seaW && seaW.mind ? seaW.mind.now() : null; },
-    _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs, wxSound, sky2, weather, wst: () => wst, wxNow: () => wxNow, traffic, trafR, travellers: () => trafList, placed: () => placedNow, selectTraveller, following: () => following }; },
+    _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs, wxSound, sky2, weather, wst: () => wst, wxNow: () => wxNow, traffic, trafR, travellers: () => trafList, placed: () => placedNow, selectTraveller, following: () => following, quality: () => ({ mode: qMode, tier, fps: gov.fps, idle: idleNow, pr: renderer.getPixelRatio() }), setQualityMode }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders && !selected ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     setSpatialState(nextState) { syncSpatialState(nextState); },
     stats() { return { routes: routes.children.length, spatialFeatures: spatialObjects.size, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },

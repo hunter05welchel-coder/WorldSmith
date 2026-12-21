@@ -1140,7 +1140,10 @@ function build(root, T, L, opts) {
     if (keys.q || keys.e) { const ang = (keys.q ? 1 : -1) * dt * 1.2; const off = camera.position.clone().sub(controls.target); off.applyAxisAngle(new THREE.Vector3(0, 1, 0), ang); camera.position.copy(controls.target).add(off); }
     if (keys['+'] || keys['='] || keys.r) zoomBy(1 - dt * 1.5);
     if (keys['-'] || keys.f) { if (camera.position.distanceTo(controls.target) >= controls.maxDistance * 0.985) { outT += dt; if (outT > 0.4) { outT = 0; toGlobe(); } } else zoomBy(1 + dt * 1.5); }
-    if (!opts.placing) controls.maxPolarAngle = 1.45 - 1.05 * sstep(650, 1120, camera.position.distanceTo(controls.target));
+    if (!opts.placing) {   // high up you look down at the map; low down you can tip your head up to see the clouds overhead
+      const altU = camera.position.y - groundAt(camera.position.x / S + 0.5, camera.position.z / S + 0.5);
+      controls.maxPolarAngle = 1.45 + 0.4 * sstep(5, 1.5, altU) - 1.05 * sstep(650, 1120, camera.position.distanceTo(controls.target));
+    }
 
     if (fly) {
       fly.t = Math.min(1, fly.t + dt / 1.2); const k = fly.t < 0.5 ? 4 * fly.t ** 3 : 1 - (-2 * fly.t + 2) ** 3 / 2;
@@ -1341,7 +1344,7 @@ function build(root, T, L, opts) {
     seaView(dist, polar, az) { seaFly = null; seaCam.position.copy(seaCtl.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, az)); seaCtl.update(); },
     seaReady() { return !!(seaW && seaW.beast); },
     seaAct(name) { if (seaW && seaW.mind) seaW.mind.act(name); return seaW && seaW.mind ? seaW.mind.now() : null; },
-    _inner() { return { scene, routes, renderer, camera, controls, seaW, seaCam, seaCtl, THREE, globe, levs, wxSound, sky2, weather, wst: () => wst, wxNow: () => wxNow, traffic, trafR, travellers: () => trafList, placed: () => placedNow, selectTraveller, following: () => following, quality: () => ({ mode: qMode, tier, fps: gov.fps, idle: idleNow, pr: renderer.getPixelRatio() }), setQualityMode }; },
+    _inner() { return { scene, routes, renderer, camera, controls, seaW, seaCam, seaCtl, THREE, globe, levs, wxSound, sky2, weather, wst: () => wst, wxNow: () => wxNow, traffic, trafR, travellers: () => trafList, placed: () => placedNow, selectTraveller, following: () => following, cloudPass, quality: () => ({ mode: qMode, tier, fps: gov.fps, idle: idleNow, pr: renderer.getPixelRatio() }), setQualityMode }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders && !selected ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     setSpatialState(nextState) { syncSpatialState(nextState); },
     stats() { return { routes: routes.children.length, spatialFeatures: spatialObjects.size, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },

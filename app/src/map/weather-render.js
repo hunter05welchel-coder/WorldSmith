@@ -78,7 +78,10 @@ void main(){
   col += vec3(0.75, 0.8, 1.0)*uWxFlash.w*smoothstep(uWxFlash.z, 0.0, distance(xz, uWxFlash.xy))*(1.0 - 0.5*uFrac);
   // fly through a deck and it opens round you instead of going blank
   float dc = distance(vW, cameraPosition);
-  al *= smoothstep(0.4, 2.6, dc)*smoothstep(1.0, 0.75, max(abs(vQ.x), abs(vQ.y)));   // and the deck never shows an edge
+  // only the cloud right round you opens up: under or over a deck you still see it overhead or below, it just
+  // thins where you're flying through it
+  float dv = abs(cameraPosition.y - vW.y);
+  al *= max(smoothstep(0.03, 0.3, dv), smoothstep(0.4, 2.6, dc))*smoothstep(1.0, 0.75, max(abs(vQ.x), abs(vQ.y)));   // and the deck never shows an edge
   gl_FragColor = vec4(haze(col, vW), al);
 }`;
 
@@ -99,7 +102,8 @@ void main(){
   float day = smoothstep(-0.1, 0.25, uSunDir.y);
   vec3 col = mix(uAmbSky*0.9 + uAmbGround*0.2, uSunCol*0.85 + uAmbSky*0.6, (0.55 + 0.45*n)*day) + uMoonCol*0.5;
   float dc = distance(vW, cameraPosition);
-  al *= smoothstep(0.15, 1.6, dc)*smoothstep(1.0, 0.75, max(abs(vQ.x), abs(vQ.y)));
+  float dv = abs(cameraPosition.y - vW.y);
+  al *= max(smoothstep(0.02, 0.15, dv), smoothstep(0.15, 1.6, dc))*smoothstep(1.0, 0.75, max(abs(vQ.x), abs(vQ.y)));
   gl_FragColor = vec4(haze(col, vW), al);
 }`;
 
@@ -132,7 +136,7 @@ export function makeSkyWeather(scene, U, { lowPower = false, groundAt } = {}) {
   const quad = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
   const shells = [], deck = { value: 1 };
   function shell(layer, metres, frac, alpha) {
-    const m = new THREE.ShaderMaterial({ vertexShader: shellVS, fragmentShader: shellFS, transparent: true, depthWrite: false,
+    const m = new THREE.ShaderMaterial({ vertexShader: shellVS, fragmentShader: shellFS, transparent: true, depthWrite: false, side: THREE.DoubleSide,   // seen from underneath too
       uniforms: Object.assign({ uLayer: { value: layer }, uFrac: { value: frac }, uAlpha: { value: alpha }, uH: { value: metres * UNIT }, uDeck: deck }, U) });
     const mesh = new THREE.Mesh(quad, m); mesh.frustumCulled = false; mesh.layers.set(1); mesh.userData = { layer, h: metres * UNIT, alpha, frac }; group.add(mesh); shells.push(mesh);
   }
@@ -145,7 +149,7 @@ export function makeSkyWeather(scene, U, { lowPower = false, groundAt } = {}) {
   // fog sheets: the Sink's floor fog sits a few hundred metres deep; sea and valley fog lies low everywhere else
   const fogs = [];
   function fogSheet(metres, alpha) {
-    const m = new THREE.ShaderMaterial({ vertexShader: shellVS, fragmentShader: fogFS, transparent: true, depthWrite: false,
+    const m = new THREE.ShaderMaterial({ vertexShader: shellVS, fragmentShader: fogFS, transparent: true, depthWrite: false, side: THREE.DoubleSide,
       uniforms: Object.assign({ uAlpha: { value: alpha }, uFloor: { value: 0 }, uTop: { value: 0 }, uH: { value: metres * UNIT } }, U) });
     const mesh = new THREE.Mesh(quad, m); mesh.frustumCulled = false; mesh.layers.set(1); group.add(mesh); fogs.push(mesh); return mesh;
   }
@@ -315,5 +319,5 @@ export function makeCloudPass(renderer, U) {
     renderer.render(compScene, compCam);
   }
   function dispose() { if (mainRT) { mainRT.depthTexture.dispose(); mainRT.dispose(); } if (cloudRT) cloudRT.dispose(); tri.dispose(); comp.material.dispose(); }
-  return { render, dispose };
+  return { render, dispose, _targets: () => ({ mainRT, cloudRT }) };
 }

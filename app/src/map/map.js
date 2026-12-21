@@ -523,7 +523,7 @@ function build(root, T, L, opts) {
   // --- camera
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.screenSpacePanning = false;
-  controls.minDistance = 0.7; controls.maxDistance = 1150;   // down to low flight, about half a kilometre over the hills controls.maxPolarAngle = 1.32; controls.minPolarAngle = 0.08;
+  controls.minDistance = 0.45; controls.maxDistance = 1150;   // down to low flight, about half a kilometre over the hills controls.maxPolarAngle = 1.32; controls.minPolarAngle = 0.08;
   controls.rotateSpeed = 0.55; controls.zoomSpeed = 1.5; controls.panSpeed = 0.9;   // a pinch covers more ground: the map runs from 1,000 km across to under a kilometre
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
@@ -692,6 +692,16 @@ function build(root, T, L, opts) {
     select(null);
   });
   let lastTap = null;
+  const aRay = new THREE.Ray(), aDir = new THREE.Vector3();
+  function anchorTarget() {   // put the look point where the view meets the land or sea straight ahead
+    aDir.copy(controls.target).sub(camera.position); const cur = aDir.length(); if (cur < 1e-6) return; aDir.divideScalar(cur);
+    aRay.set(camera.position, aDir);
+    const hit = aDir.y < -0.002 ? land.hit(aRay) : null;
+    const alt = Math.max(0.05, camera.position.y - groundAt(camera.position.x / S + 0.5, camera.position.z / S + 0.5));
+    let d = hit ? hit.distanceTo(camera.position) : Math.max(2, alt * 3);   // looking at the sky: aim a little way ahead
+    d = Math.min(controls.maxDistance * 0.95, Math.max(controls.minDistance * 1.001, d));
+    if (Math.abs(d - cur) > 1e-4 * cur) controls.target.copy(camera.position).addScaledVector(aDir, d);
+  }
   const PV = new THREE.Vector3();
   function pickTraveller(sx, sy, w, h) {   // the traveller nearest a tap, within a finger's width
     let best = null, bd = 28;
@@ -1143,6 +1153,9 @@ function build(root, T, L, opts) {
       const st = diff * Math.min(1, dt * 6); const off = camera.position.clone().sub(controls.target); off.applyAxisAngle(new THREE.Vector3(0, 1, 0), st); camera.position.copy(controls.target).add(off);
       if (Math.abs(diff) < 0.002) turnTo = null;
     }
+    // zooming heads for the land you're looking at: the free-look camera can turn its look point off the ground (into
+    // the sky, or far ahead), and a pinch only ever closes in on that point, by less and less, so keep it on the land
+    if (!fly && turnTo === null && !following) anchorTarget();
     // OrbitControls computes a conventional orbit around its target. Rebase
     // that result into a game-style free-look camera: retain the camera's world
     // position during rotation, while carrying actual pan translation with it.
@@ -1328,7 +1341,7 @@ function build(root, T, L, opts) {
     seaView(dist, polar, az) { seaFly = null; seaCam.position.copy(seaCtl.target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, az)); seaCtl.update(); },
     seaReady() { return !!(seaW && seaW.beast); },
     seaAct(name) { if (seaW && seaW.mind) seaW.mind.act(name); return seaW && seaW.mind ? seaW.mind.now() : null; },
-    _inner() { return { scene, routes, renderer, camera, seaW, seaCam, seaCtl, THREE, globe, levs, wxSound, sky2, weather, wst: () => wst, wxNow: () => wxNow, traffic, trafR, travellers: () => trafList, placed: () => placedNow, selectTraveller, following: () => following, quality: () => ({ mode: qMode, tier, fps: gov.fps, idle: idleNow, pr: renderer.getPixelRatio() }), setQualityMode }; },
+    _inner() { return { scene, routes, renderer, camera, controls, seaW, seaCam, seaCtl, THREE, globe, levs, wxSound, sky2, weather, wst: () => wst, wxNow: () => wxNow, traffic, trafR, travellers: () => trafList, placed: () => placedNow, selectTraveller, following: () => following, quality: () => ({ mode: qMode, tier, fps: gov.fps, idle: idleNow, pr: renderer.getPixelRatio() }), setQualityMode }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders && !selected ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     setSpatialState(nextState) { syncSpatialState(nextState); },
     stats() { return { routes: routes.children.length, spatialFeatures: spatialObjects.size, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },

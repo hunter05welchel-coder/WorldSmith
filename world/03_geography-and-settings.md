@@ -189,7 +189,7 @@ _Entry template:_
 - **Type:** Lines of ichor
 - **Spatial form:** A subsurface network of connected lines and junctions. It is not a surface road or automatically visible on the ordinary terrain layer.
 - **Where:** Across all the lands, thickest in the Warm Barrens and under the Sink
-- **Details:** Invisible lines where the beings' leftover power runs, like veins under the world. Hollowborn can feel them; Seam moths follow them.
+- **Details:** Invisible lines where the beings' leftover power runs, like veins under the world. Hollowborn can feel them; Seam moths follow them. Only on the glass of the Kneeling Fields, where seven of them cross, do they show: the glass is cracked along them, and the cracks glow [[03 > The Kneeling Fields]].
 - **Significance:** Leavings — and, rarely, true relics — are found where Seams cross
 - **Map pin:** 77.0, 42.0
 
@@ -842,6 +842,7 @@ _The features of the Walking Country, beyond the known lands. Unknown to everyon
 - **Globe position:** About 60° north, 28° east
 - **Where:** The heart of the Wake Steppe, about 60° north, 28° east
 - **Details:** The greatest Seam crossing in the Walking Country and the cradle of its titans. The ground is glass the colour of a bruise, warm underfoot even in winter, and it hums. Ordinary beasts that graze here too long — an elk, a musk-ox, a bear — begin to grow past all reason and never stop, and in time walk off as titans [[09 > Titans]]. Young titans are born here as ordinary calves that kneel to drink at the glass seeps; the Wakefolk say the land itself is kneeling. Those who stay sicken with Seamrot [[09 > Seamrot]].
+- **Look:** The glass is dark violet to smoky green, mottled like a bruise and smooth enough to mirror the sky. The seven Seams show across it as glowing cracks, jagged fissures of pale violet light running in from the steppe and tangling at the crossing, with fine crazing in the glass beside them — the one place the Seams can be seen [[03 > The Seams]]. By day the cracks show faintly; at night they burn, and the whole plain glows a little with them, never steadily: it is as if the glass were charging and losing charge at the same time, light gathering in one stretch while it drains from the next, running in toward the crossing and out from it at once (Hunter, 2026-12-21). Calves kneel at the Seeps; beasts half-grown graze the glass; grown titans graze the steppe round its edge.
 - **Significance:** Where the Glass Midwives live and every Wakefolk clan's titan was born [[07 > The Glass Midwives]].
 
 ### The Long Melt `[CANON]`

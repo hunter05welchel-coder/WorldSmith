@@ -364,7 +364,7 @@ export function makeGlobe(renderer, tex, pins) {
     // paint the known lands with a picture of the 3D map (a render target, whose first row is the south edge) and the sea colour round it
     setBaked(tex, sea, k = 0) { if (k) { pu.uAlb2.value = tex; pu.uBaked2.value = 1; pu.uSeaNear2.value.copy(sea); } else { pu.uAlb.value = tex; pu.uBaked.value = 1; pu.uSeaNear.value.copy(sea); } },
     // a second map's patch (a region beyond the known lands): its frame and its pictures from its terrain
-    setPatch2(f, t) { pu.uC2.value.copy(f.C); pu.uE2.value.copy(f.E); pu.uN2.value.copy(f.N); pu.uAlb2.value = t.albedo; pu.uDep2.value = t.depth; pu.uGlow2.value = t.glow; pu.uKH2.value = t.heights; pu.uOn2.value = 1; },
+    setPatch2(f, t) { pu.uC2.value.copy(f.C); pu.uE2.value.copy(f.E); pu.uN2.value.copy(f.N); pu.uAlb2.value = t.albedo; pu.uDep2.value = t.depth; pu.uGlow2.value = t.glow; pu.uKH2.value = t.heights; pu.uOn2.value = 1; pu.uBaked2.value = 0; },
     // the known lands' patch from its terrain pictures (when the 3D map open is a region's, not the known lands')
     setPatch0(t) { pu.uAlb.value = t.albedo; pu.uDep.value = t.depth; pu.uGlow.value = t.glow; pu.uKH.value = t.heights; pu.uBaked.value = 0; },
     // the leviathans' signs: [{ dir, kind, fwd, k }]

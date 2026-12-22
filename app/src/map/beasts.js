@@ -62,10 +62,13 @@ const beastVS = `
 attribute vec4 aRigA, aRigB, aRigC;
 uniform float uTime, uRig, uKind, uPhase, uSwim, uWaveK, uLimb, uLimbPhase, uHead, uHeadUp, uBreath, uShiver, uCoil, uLen;
 uniform vec4 uLegs;
+uniform float uStride, uKneel, uLegH;   // a titan's walk: stride (model units), how far it kneels, its leg length
+varying float vJoint;
 uniform float uMotion, uAmp, uFlex, uSpeed; uniform vec3 uAxis, uMid;     // the simple sway, for a body with no rig
 varying vec2 vUv; varying vec3 vN; varying vec3 vW;
 void main(){
   vec3 p = position;
+  vJoint = 0.0;
   if (uRig > 0.5) {
     float t = aRigA.x, L = aRigA.y, lat = aRigA.z*2.0 - 1.0, s = aRigA.w;
     vec3 S = aRigB.xyz, U = aRigC.xyz;
@@ -78,6 +81,20 @@ void main(){
       p += U*(uCoil*sin(uPhase*0.5 - t*4.0)*uLen*0.25);
       // fins, flippers, tentacles and calves move on their own beat, most at their tips
       p += U*(uLimb*L*sin(uLimbPhase + t*2.5 + lat*0.8)*uLen*0.10);
+    } else if (uKind > 4.5) {
+      // a titan walking on four legs: each foot slides back along the ground while it bears the weight, then lifts and
+      // swings forward (the legs a quarter-step apart, the way big beasts walk); kneeling folds the legs up under it
+      float id = floor(aRigB.w*127.0 + 0.5);
+      if (id > 0.5) {
+        float ph = fract(id < 1.5 ? uLegs.x : id < 2.5 ? uLegs.y : id < 3.5 ? uLegs.z : uLegs.w);
+        float sw = 0.32;
+        float fz = ph < sw ? -1.0 + 2.0*smoothstep(0.0, 1.0, ph/sw) : 1.0 - 2.0*(ph - sw)/(1.0 - sw);
+        float fy = ph < sw ? sin(ph/sw*3.1416) : 0.0;
+        p.z += fz*s*uStride; p.y += fy*s*s*uStride*0.7;
+        p.y += uKneel*s*uLegH*0.92;
+        p.z += uKneel*s*uLegH*0.35*(mod(id, 2.0) < 0.5 ? -1.0 : 1.0);    // hind legs tuck forward, fore legs back
+        vJoint = exp(-pow((s - 0.5)/0.1, 2.0));                         // the knees, where the bone shows
+      }
     } else if (uKind < 3.5) {
       // standing: each leg lifts and swings forward in turn
       float id = floor(aRigB.w*127.0 + 0.5);
@@ -110,8 +127,8 @@ void main(){
   gl_Position = projectionMatrix*viewMatrix*w;
 }`;
 const beastFS = `
-uniform sampler2D uMap; uniform float uFlash, uSea, uGlow, uGlowPulse;
-varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+uniform sampler2D uMap; uniform float uFlash, uSea, uGlow, uGlowPulse, uJoint;
+varying vec2 vUv; varying vec3 vN; varying vec3 vW; varying float vJoint;
 ${SKY_GLSL}
 void main(){
   if (uSea > 0.5 && vW.y < -0.004) discard;          // under the water line (the sea is drawn over it)
@@ -125,6 +142,7 @@ void main(){
   c += alb*uFlash*1.6 + vec3(0.55, 0.42, 1.0)*uFlash*rim*1.2;   // lightning, from inside and around
   float hot = clamp(smoothstep(0.55, 0.9, alb.r - alb.b*0.6)*uGlow*(1.0 + 0.7*uGlowPulse), 0.0, 1.0);   // Brand's slag glows by its own heat, more when it stirs
   c = mix(c, alb*1.25 + vec3(0.25, 0.08, 0.0), hot);
+  c += vec3(0.62, 0.36, 1.0)*vJoint*uJoint;           // a titan's joints glow faintly where the bone shows [[09 > Titans]]
   gl_FragColor = vec4(shoulder(haze(c, vW)), 1.0);
 }`;
 
@@ -179,9 +197,10 @@ export function loadBeast(def, U) {
           uAmp: { value: (def.amp || (def.motion === 'swim' ? 0.10 : def.motion === 'coil' ? 0.05 : 0.015)) * half }, uFlex: { value: def.flex || 1 },
           uAxis: { value: axis.clone().divideScalar(half) }, uMid: { value: gb.getCenter(new THREE.Vector3()) },
           uFlash: { value: 0 }, uGlow: { value: def.glow || 0 }, uGlowPulse: { value: 0 }, uSpeed: { value: def.speed || 1 }, uSea: { value: def.y < def.size / 2 ? 1 : 0 },
-          uRig: { value: rigged ? 1 : 0 }, uKind: { value: B.kind || 0 }, uWaveK: { value: B.waveK || 0.5 }, uLen: { value: Math.max(gs.x, gs.y, gs.z) / 2 },
+          uRig: { value: rigged ? 1 : 0 }, uKind: { value: def.kind != null ? def.kind : (B.kind || 0) }, uWaveK: { value: B.waveK || 0.5 }, uLen: { value: Math.max(gs.x, gs.y, gs.z) / 2 },
           uPhase: { value: 0 }, uSwim: { value: 0 }, uLimb: { value: 0 }, uLimbPhase: { value: 0 }, uHead: { value: 0 }, uHeadUp: { value: 0 },
-          uBreath: { value: 0 }, uShiver: { value: 0 }, uCoil: { value: 0 }, uLegs: { value: new THREE.Vector4() } }, U) });
+          uBreath: { value: 0 }, uShiver: { value: 0 }, uCoil: { value: 0 }, uLegs: { value: new THREE.Vector4() },
+          uStride: { value: 0 }, uKneel: { value: 0 }, uLegH: { value: 0 }, uJoint: { value: 0 } }, U) });
       o.material = m; mats.push(m); o.frustumCulled = false;
     });
     src.position.sub(centre);

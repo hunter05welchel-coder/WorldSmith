@@ -895,7 +895,7 @@ function vWeb() {
 /* ---------- the 3D map ---------- */
 let MAP = null, MAPVIEW = null, MAP_PRESENTATION = null, MAPREGION = null;
 // the regions beyond the known lands that have their own full-detail 3D map (tools/make_region.py)
-const MAP_REGIONS = [{ id: 'ninefold', name: 'The Ninefold Coast', lat0: 54.0, lon0: 6.5 }];
+const MAP_REGIONS = [{ id: 'ninefold', name: 'The Ninefold Coast', lat0: 54.0, lon0: 6.5 }, { id: 'kneeling', name: 'The Kneeling Fields', lat0: 60.0, lon0: 28.0 }];
 function loadScript(src) {
   return new Promise((res, rej) => {
     const had = document.querySelector(`script[data-src="${src}"]`);

@@ -18,6 +18,8 @@ from skimage.morphology import skeletonize
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'src', 'main', 'assets', 'map', 'beasts')
 STANDING = {'span'}
+# the titans walk on four legs (the Kneeling Fields): where each one's legs end and its body starts, as a share of its height
+WALKERS = {'hillback': 0.30, 'crownelk': 0.30, 'ruinbear': 0.30}
 # which way each model's head lies (model coordinates; Rodin puts most heads toward +z)
 HEAD = {'fork': (0, 1.0, 0.35), 'clutch': (0, 0.2, 1.0)}
 
@@ -154,6 +156,33 @@ def rig_stander(name, v, f):
     return dict(t=t, L=(hgt < body).astype(float) * s, lat=np.zeros(len(v)), s=s, S=S, U=U, leg=leg_id, spine=np.zeros((2, 3)))
 
 
+def rig_walker(name, v, f):
+    """A titan on four legs, head toward +z: every vertex below the belly belongs to the nearest of four legs (found by
+    clustering the low part of the mesh seen from above), numbered for a walking gait in the lateral sequence —
+    1 left hind, 2 left fore, 3 right hind, 4 right fore — with how far down the leg it is (0 hip, 1 foot)."""
+    lo, hi = v.min(0), v.max(0)
+    hgt = (v[:, 1] - lo[1]) / (hi[1] - lo[1])
+    body = WALKERS[name]
+    low = hgt < body
+    q = v[low][:, [0, 2]]
+    xc, zc = np.median(q[:, 0]), np.median(q[:, 1])
+    cen = np.array([[q[(q[:, 0] < xc) & (q[:, 1] < zc)].mean(0)], [q[(q[:, 0] < xc) & (q[:, 1] >= zc)].mean(0)],
+                    [q[(q[:, 0] >= xc) & (q[:, 1] < zc)].mean(0)], [q[(q[:, 0] >= xc) & (q[:, 1] >= zc)].mean(0)]])[:, 0]
+    for _ in range(12):   # k-means, from the four quarters (x < 0 is the beast's left when it faces +z... either side works)
+        lab = np.argmin(((q[:, None, :] - cen[None]) ** 2).sum(-1), 1)
+        cen = np.array([q[lab == k].mean(0) if (lab == k).any() else cen[k] for k in range(4)])
+    # number them: hind (smaller z) before fore, left (larger x when facing +z) before right
+    order = sorted(range(4), key=lambda k: (-cen[k, 0] > -np.median(cen[:, 0]), cen[k, 1] > np.median(cen[:, 1])))
+    ids = np.zeros(4, int)
+    for rank, k in enumerate(order): ids[k] = rank + 1
+    leg = np.zeros(len(v)); leg[low] = ids[lab]
+    s = np.where(low, 1 - hgt / body, 0.0)
+    t = (v[:, 2] - lo[2]) / (hi[2] - lo[2])
+    S = np.tile([1.0, 0, 0], (len(v), 1)); U = np.tile([0, 1.0, 0], (len(v), 1))
+    print('  leg centres (x, z):', np.round(cen, 3).tolist(), 'ids', ids.tolist())
+    return dict(t=t, L=s, lat=np.zeros(len(v)), s=s, S=S, U=U, leg=leg, spine=np.zeros((2, 3)))
+
+
 def pack(r):
     u8 = lambda a: np.clip(np.round(a * 255), 0, 255).astype(np.uint8)
     s8 = lambda a: np.clip(np.round(a * 127), -127, 127).astype(np.int8)
@@ -167,7 +196,7 @@ def pack(r):
 def main(names):
     for name in names:
         v, f = load(name)
-        r = rig_stander(name, v, f) if name in STANDING else rig_swimmer(name, v, f)
+        r = rig_walker(name, v, f) if name in WALKERS else rig_stander(name, v, f) if name in STANDING else rig_swimmer(name, v, f)
         data = pack(r)
         open(os.path.join(DIR, name + '.rig.js'), 'w').write('(window.MARROW_RIGS=window.MARROW_RIGS||{})["%s"]=%s;\n' % (name, json.dumps(data, separators=(',', ':'))))
         print(name, len(v), 'vertices; limbs', round(float((r['L'] > 0.5).mean()) * 100), '%', 'rig', round(os.path.getsize(os.path.join(DIR, name + '.rig.js')) / 1024), 'KB', flush=True)

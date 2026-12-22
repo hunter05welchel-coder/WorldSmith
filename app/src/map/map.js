@@ -12,6 +12,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { makeGlobe, frameAt, dirOf, northOf2, latLonOf, wrapAng, W as GW, LAT0, LON0, ALT_HAND, ALT_MAX, PLANET_KM, MAP_KM, MAP_FRAME_KM } from './globe.js';
 import { BEASTS, placeOf, loadBeast, face, makeSea } from './beasts.js';
 import { makeMind, makeDriver } from './life.js';
+import { makeTitans } from './titans.js';
 import { makeWeather } from './weather.js';
 import { makeSkyWeather } from './weather-render.js';
 import { wxUniforms } from './weather-glsl.js';
@@ -23,6 +24,7 @@ import { skyAt } from './sky.js';
 import { makeSkyDome } from './sky-render.js';
 
 const CSS = `
+.wm-ti{position:absolute;pointer-events:auto;cursor:pointer;transform:translate(-4px,-4px)}.wm-ti i{display:block;width:8px;height:8px;border-radius:50%;background:#b991ff;box-shadow:0 0 8px #9a6bff}.wm-ti span{position:absolute;left:12px;top:-5px;white-space:nowrap;font:italic 600 11.5px Georgia,serif;color:#e6dbff;text-shadow:0 1px 3px #000,0 0 8px #000}
 .wm{position:absolute;inset:0;overflow:hidden;background:#0a0908;touch-action:none;user-select:none;-webkit-user-select:none}
 .wm canvas{display:block;width:100%;height:100%}
 .wm-mk{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
@@ -145,7 +147,8 @@ const smokeFS = `uniform vec3 uCol; uniform float uOpacity; varying float vA;
 void main(){ vec2 p = gl_PointCoord*2.0-1.0; float r = dot(p,p); if(r>1.0) discard; float a = (1.0-r)*(1.0-r)*sin(vA*3.14159)*uOpacity; gl_FragColor = vec4(uCol, a); }`;
 
 /* ---------------------------------------------------------------- the painted map for the globe */
-function globeTextures(L) {
+function globeTextures(L, T) {
+  const glassy = !!(T && T.ichor);   // a Seam crossing: its 'volcanic' layer is ichor-glass, and its cracks don't glow like lava from orbit
   const n = L.sn, P = L.planes, cv = document.createElement('canvas'); cv.width = cv.height = n;
   const g = cv.getContext('2d'), id = g.createImageData(n, n), px = id.data;
   const margin = (1 - MAP_KM / MAP_FRAME_KM) / 2;
@@ -161,7 +164,7 @@ function globeTextures(L) {
   };
   const at = (k, x, y) => sample(P[k], n, x, y) / 255;
   const C = { grass: [0.40, 0.48, 0.24], forest: [0.15, 0.25, 0.14], farm: [0.56, 0.52, 0.30], rock: [0.45, 0.42, 0.38], marsh: [0.30, 0.34, 0.20],
-    sand: [0.78, 0.70, 0.52], volcanic: [0.13, 0.11, 0.10], barrens: [0.72, 0.45, 0.22], tundra: [0.60, 0.61, 0.55], ice: [0.90, 0.93, 0.97], urban: [0.50, 0.36, 0.30] };
+    sand: [0.78, 0.70, 0.52], volcanic: glassy ? [0.17, 0.10, 0.23] : [0.13, 0.11, 0.10], barrens: [0.72, 0.45, 0.22], tundra: [0.52, 0.53, 0.44], water: [0.17, 0.30, 0.36], ice: [0.90, 0.93, 0.97], urban: [0.50, 0.36, 0.30] };
   const depth = new Uint8Array(n * n), glow = new Uint8Array(n * n), heights = new Uint16Array(n * n);
   const hn = L.n, H = (x, y) => sample(L.h, hn, x, y), metresPerPixel = MAP_KM * 1000 / n;
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
@@ -172,7 +175,7 @@ function globeTextures(L) {
       c = [0.17 + (0.03 - 0.17) * k, 0.50 + (0.10 - 0.50) * k, 0.50 + (0.17 - 0.50) * k];
     } else {
       c = C.grass.slice();
-      for (const name of ['farm', 'forest', 'marsh', 'sand', 'barrens', 'tundra', 'volcanic', 'rock', 'urban', 'ice']) {
+      for (const name of ['farm', 'forest', 'marsh', 'sand', 'barrens', 'tundra', 'volcanic', 'rock', 'urban', 'ice', 'water']) {   // the globe's own palette, so a region's edge meets it
         const w = at(MASKS.indexOf(name), x, y); if (w > 0) c = c.map((v, j) => v + (C[name][j] - v) * w);
       }
       if (h > 3000) c = c.map((v, j) => v + (0.92 - v) * Math.min(1, (h - 3000) / 800));
@@ -182,7 +185,7 @@ function globeTextures(L) {
     px[i * 4] = Math.min(255, c[0] * 255); px[i * 4 + 1] = Math.min(255, c[1] * 255); px[i * 4 + 2] = Math.min(255, c[2] * 255); px[i * 4 + 3] = 255;
     depth[i] = Math.max(0, Math.min(255, Math.round(-h / 2000 * 255)));
     heights[i] = THREE.DataUtils.toHalfFloat(Math.max(0, h));   // metres, for the globe's relief
-    glow[i] = Math.round(sample(P[MASKS.indexOf('glow')], n, x, y));
+    glow[i] = glassy ? 0 : Math.round(sample(P[MASKS.indexOf('glow')], n, x, y));
   }
   g.putImageData(id, 0, 0);
   const albedo = new THREE.CanvasTexture(cv); albedo.colorSpace = THREE.NoColorSpace; albedo.flipY = false; albedo.anisotropy = 4;
@@ -255,6 +258,11 @@ function build(root, T, L, opts) {
   };
   Object.assign(U, wxUniforms());
   const land = makeLand(renderer, L, T, U, lowPower);
+  land.uniforms.uKnown.value = RG ? 0 : 1;           // the known lands' own bands (the Ashward, the Rime Freeze) only there
+  if (T.ichor) {                                     // a Seam crossing: its glass, and the seven Seams cracked into it
+    land.uniforms.uIchor.value = 1; land.uniforms.uIchorC.value.set(T.ichor.c[0], T.ichor.c[1]);
+    T.ichor.seams.forEach((sm, i) => { if (i < 7) land.uniforms.uSeams.value[i].set(sm[0], sm[1], sm[2]); });
+  }
   scene.add(land.ocean); scene.add(land.mesh);
   const toWorld = (x, y, metres) => new THREE.Vector3((x - 0.5) * S, Math.max(0, metres) * UNIT, (y - 0.5) * S);
   const groundAt = (x, y) => land.groundY(x, y);
@@ -740,24 +748,42 @@ function build(root, T, L, opts) {
   if (ro) ro.observe(root); else window.addEventListener('resize', resize);
 
   // --- the globe: zoom out past the map and Marrow turns into a planet the known lands are a speck on
-  const ownTex = globeTextures(L);
+  const ownTex = globeTextures(L, T);
   globe = makeGlobe(renderer, ownTex, pins);
   if (RG) {
-    globe.setPatch2(FR, ownTex);
     const empty = () => { const t = new THREE.DataTexture(new Uint8Array([10, 30, 50, 255]), 1, 1); t.needsUpdate = true; const z = new THREE.DataTexture(new Uint8Array([255]), 1, 1, THREE.RedFormat); z.needsUpdate = true; const g0 = new THREE.DataTexture(new Uint8Array([0]), 1, 1, THREE.RedFormat); g0.needsUpdate = true; return { albedo: t, depth: z, glow: g0, heights: g0 }; };
     globe.setPatch0(empty());
     if (window.MARROW_TERRAIN) readLand(window.MARROW_TERRAIN).then(KL => { if (globe) globe.setPatch0(globeTextures(KL)); }).catch(() => {});
-  } else {
-    // a region's patch on the known lands' globe, once its terrain has loaded
-    const want = (opts.regions || [])[0];
-    if (want) {
-      let tries = 0;
-      const look = () => { const RT = (window.MARROW_REGIONS || {})[want.id]; if (RT) readLand(RT).then(RL => { if (globe) globe.setPatch2(frameAt(want.lat0 * Math.PI / 180, want.lon0 * Math.PI / 180), globeTextures(RL)); }).catch(() => {}); else if (++tries < 120) setTimeout(look, 500); };
-      look();
-    }
   }
+  // regions on the globe: the one nearest the view is drawn in full (the globe holds one at a time), this map's own
+  // region from its baked picture; the patch moves to another region as you turn the globe toward it
+  const REGS = (opts.regions || []).slice();
+  if (RG && !REGS.some(r => r.id === RG.id)) REGS.push(RG);
+  const regTex = {};
+  let patchOn = null;
+  function regionTex(r) {
+    if (!regTex[r.id]) regTex[r.id] = new Promise((res, rej) => {
+      let tries = 0;
+      const look = () => { const RT = (window.MARROW_REGIONS || {})[r.id]; if (RT) readLand(RT).then(RL => res(globeTextures(RL, RT))).catch(rej); else if (++tries < 120) setTimeout(look, 500); else rej(new Error('no region')); };
+      look();
+    });
+    return regTex[r.id];
+  }
+  function showRegionPatch(r) {
+    if (!r || patchOn === r.id) return;
+    patchOn = r.id;
+    if (RG && r.id === RG.id) { globe.setPatch2(FR, ownTex); if (mode === 'globe') bakeGlobe(); return; }
+    regionTex(r).then(t => { if (globe && patchOn === r.id) globe.setPatch2(frameAt(r.lat0 * Math.PI / 180, r.lon0 * Math.PI / 180), t); }).catch(() => { if (patchOn === r.id) patchOn = null; });
+  }
+  function nearestRegion() {
+    let best = null, bd = -2;
+    REGS.forEach(r => { const a = r.lat0 * Math.PI / 180, b = r.lon0 * Math.PI / 180, c = Math.sin(a) * Math.sin(G.lat) + Math.cos(a) * Math.cos(G.lat) * Math.cos(b - G.lon); if (c > bd) { bd = c; best = r; } });
+    return best;
+  }
+  let patchCheck = 0;
   const G = globe.G;
   let mode = 'map', outAcc = 0, outT = 0;
+  showRegionPatch(RG || nearestRegion());
   const glEl = document.createElement('div'); glEl.className = 'wm-gl'; glEl.innerHTML = '<i></i><span>The Known Lands</span>'; glEl.style.display = 'none'; root.appendChild(glEl);
   const cap = document.createElement('div'); cap.className = 'wm-cap'; cap.style.display = 'none';
   cap.innerHTML = '<b>Marrow</b><br>About as wide as Jupiter. Everything anyone knows is the marked corner — the rest is uncharted.'; root.appendChild(cap);
@@ -823,7 +849,7 @@ function build(root, T, L, opts) {
     scene.children.forEach((o, i) => { o.visible = vis[i]; });
     keys.forEach(k => U[k].value.copy(keep[k])); U.uFogDensity.value = keepFog; U.uNight.value = keepNight; lu.uLava.value = keepLava; lu.uLights.value = keepLights;
     const seaC = ns ? new THREE.Color(sea[0] / ns / 255, sea[1] / ns / 255, sea[2] / ns / 255) : new THREE.Color(0.03, 0.10, 0.18);
-    globe.setBaked(bakeRT.texture, seaC, RG ? 1 : 0);
+    if (!RG) globe.setBaked(bakeRT.texture, seaC, 0); else if (patchOn === RG.id) globe.setBaked(bakeRT.texture, seaC, 1);
   }
   // a cross-fade instead of a cut: the last frame of where you were fades out over the new view
   const fadeCv = document.createElement('canvas'); fadeCv.className = 'wm-fade'; fadeCv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .18s ease;z-index:1'; root.appendChild(fadeCv);
@@ -1175,6 +1201,7 @@ function build(root, T, L, opts) {
       const frac = abs - Math.floor(abs);
       globe.update(dt, frac, abs, layers.clouds);
       if (mode !== 'globe') return;   // a fly-down finished inside that update and handed over to a map: leave its names hidden
+      if ((patchCheck += dt) > 0.4) { patchCheck = 0; showRegionPatch(nearestRegion()); }
       wxSound.update(dt, null, false);
       const w = root.clientWidth, h = root.clientHeight, sp = G.alt > 0.045 ? globe.project(globe.C, w, h) : null;
       if (sp) { glEl.style.display = ''; glEl.style.transform = `translate(${sp.x}px,${sp.y}px)`; glEl.style.opacity = sstep(0.045, 0.12, G.alt); } else glEl.style.display = 'none';
@@ -1316,6 +1343,7 @@ function build(root, T, L, opts) {
     land.uniforms.uBorders.value += ((layers.borders ? 1 : 0) - land.uniforms.uBorders.value) * Math.min(1, dt * 5);
     land.update(camera);
     if (span) { span.drv.begin(); span.mind.update(dt, { night: U.uNight.value > 0.5 }, span.drv.P); span.drv.end(dt, U.uTime.value); }   // Span wades on, as it chooses
+    if (titans) titans.update(dt, currentAbs(), U.uTime.value, U.uNight.value, { camera, w: root.clientWidth, h: root.clientHeight });
     drawMap();
 
     // markers follow their spots on the ground; names come in as you get closer, and the more important name wins a collision
@@ -1387,7 +1415,7 @@ function build(root, T, L, opts) {
     }
   }
   // Span, wading the edge of the Western Deep — on the far western horizon from the known lands, at its true size
-  const spanDef = BEASTS.find(d => d.mapX != null);
+  const spanDef = RG ? null : BEASTS.find(d => d.mapX != null);
   let span = null;
   const spanTimer = spanDef ? setTimeout(() => {
     if (!alive || gone) return;
@@ -1397,6 +1425,10 @@ function build(root, T, L, opts) {
       span = { g, mind: makeMind(spanDef), drv: makeDriver(g, spanDef) };
     }).catch(() => {});
   }, 900) : 0;
+  // titans, in a region that has them (the Kneeling Fields), at true size [[09 > Titans]]; their names find them
+  if (RG && T.ichor) controls.minDistance = 0.1;   // down among the titans: a calf is only house-sized
+  const titans = RG ? makeTitans({ region: RG.id, ichor: T.ichor, scene, U, toWorld, groundAt, S,
+    onPick: Object.assign(o => { following = null; flyTo(o.g.position.clone(), Math.max(controls.minDistance, o.d.size * 8)); }, { root }) }) : null;
 
   return {
     flyTo(name) { const m = marks.find(x => x.pin.name === name); if (m) { if (mode !== 'map') toMap(m.pin.x, m.pin.y); select(m); flyTo(m.w, 90); } },
@@ -1415,11 +1447,11 @@ function build(root, T, L, opts) {
     _inner() { return { scene, routes, renderer, camera, controls, seaW, seaCam, seaCtl, THREE, globe, levs, wxSound, sky2, weather, wst: () => wst, wxNow: () => wxNow, traffic, trafR, skyR, skyNow: () => skyNow, moonNow: () => moonNow, travellers: () => trafList, placed: () => placedNow, selectTraveller, following: () => following, cloudPass, quality: () => ({ mode: qMode, tier, fps: gov.fps, idle: idleNow, pr: renderer.getPixelRatio() }), setQualityMode }; },
     setLayer(k, on) { layers[k] = on; legend.style.display = layers.borders && !selected ? '' : 'none'; if (k === 'borders') land.uniforms.uBorders.value = on ? 1 : 0; },
     setSpatialState(nextState) { syncSpatialState(nextState); },
-    stats() { return { routes: routes.children.length, spatialFeatures: spatialObjects.size, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
+    stats() { return { routes: routes.children.length, spatialFeatures: spatialObjects.size, rverts: routes.children.reduce((a, r) => a + r.geometry.attributes.position.count, 0), tiles: land.mesh.geometry.instanceCount, stream: land.stream ? { ...land.stream } : null, titans: titans ? titans.info() : null, patch: patchOn, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     pause() { manuallyPaused = true; stopRender(); },
     resume() { manuallyPaused = false; startRender(); },
     unmount() {
-      alive = false; gone = true; stopRender();
+      alive = false; gone = true; stopRender(); if (titans) titans.dispose();
       try { sky2.dispose(); wxSound.dispose(); trafR.dispose(); cloudPass.dispose(); } catch (e) { }
       if (spanTimer) clearTimeout(spanTimer);
       if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);

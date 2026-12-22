@@ -22,6 +22,7 @@ export const HEIGHT_GLSL = `
 uniform sampler2D uPages, uPageTab;
 uniform vec4 uTileInfo;            // tiles per side, samples per tile, border, atlas size in texels
 uniform float uFineOn, uFullN;
+uniform float uIchor;               // a region with a Seam crossing: its 'volcanic' layer is smooth ichor-glass
 float Hc(vec2 p){ return textureLod(uH, p, 0.0).r; }
 float Hf(vec2 p, out float w){
   vec2 t = clamp(p, 0.0, 0.99999)*uTileInfo.x, ti = floor(t);
@@ -34,7 +35,7 @@ float Hf(vec2 p, out float w){
 }
 // how rough the ground is at a finer scale than the data: rock and badlands most, farmland less, marsh and water none
 float roughAt(vec4 m1, vec4 m2, vec4 m3){
-  return (0.75 + 2.2*m1.b + 1.3*m2.b + 0.8*m2.g + 0.35*m1.r - 0.35*m1.g + 0.3*m2.a)*(1.0 - m1.a)*(1.0 - m3.r)*(1.0 - 0.6*m3.a);
+  return (0.75 + 2.2*m1.b + 1.3*m2.b + 0.8*m2.g + 0.35*m1.r - 0.35*m1.g + 0.3*m2.a)*(1.0 - m1.a)*(1.0 - m3.r)*(1.0 - 0.6*m3.a)*(1.0 - uIchor*smoothstep(0.1, 0.5, m2.g));   // glass is smooth
 }
 // relief finer than the data, in metres; px is the ground size (km) of one pixel or vertex here
 float Hd(vec2 p, float px, float rough){
@@ -139,6 +140,7 @@ uniform vec2 uTexel; uniform float uUnit, uS, uShadowSteps;
 uniform vec3 uGrass, uLeaf, uField0, uField1, uField2;
 uniform float uSnowLine, uLowSnow, uPaleSnow, uFlood, uPackIce, uLava, uLights, uFields, uAsh;
 uniform vec4 uGrey; uniform float uDebug;
+uniform float uKnown; uniform vec2 uIchorC; uniform vec3 uSeams[7];   // the known lands (1) or a region; a region's Seam crossing
 uniform sampler2D uRealm; uniform vec2 uRealmTexel; uniform float uBorders; uniform vec3 uRealmCol[8];
 varying vec2 vUv; varying vec3 vW;
 ${'$'}{SKY}
@@ -164,6 +166,24 @@ vec4 matRock(float l, vec3 wp, vec3 n, float sz){
 // layers meet along their painted heights: the higher-standing paint shows through first
 float hmix(float a, float hNew, float hOld){ return clamp(a + (hNew - hOld)*a*(1.0 - a)*2.6, 0.0, 1.0); }
 vec3 tint(vec3 want, int l, float k){ return mix(vec3(1.0), clamp(want/max(uMatAvg[l], vec3(0.02)), 0.3, 2.6), k); }
+// the Seams' cracks in the glass of a Seam crossing (the Kneeling Fields): a jagged fissure along each of seven
+// lines, drawn sharp at any distance and never thinner than a pixel (fainter instead, so it doesn't shimmer);
+// halo: how close to a crack this is (km scale), for the glow bleeding into the glass beside it
+float seamCrack(vec2 uv, float pxKm, out float halo) {
+  float c = 0.0; halo = 0.0;
+  for (int k = 0; k < 7; k++) {
+    vec3 sm = uSeams[k]; vec2 d = vec2(cos(sm.z), sin(sm.z)), q = uv - sm.xy;
+    float along = dot(q, d), dist = -q.x*d.y + q.y*d.x;
+    float j = (texture2D(uNoise, vec2(along*9.0, sm.z*0.37)).r - 0.5)*0.0024 + (texture2D(uNoise, vec2(along*40.0, sm.z*0.53 + 0.3)).r - 0.5)*0.0008
+            + (texture2D(uNoise, vec2(along*160.0, sm.z*0.71 + 0.6)).g - 0.5)*0.00025;
+    float dk = abs(dist + j)*1000.0;
+    float w = 0.10 + 0.12*texture2D(uNoise, vec2(along*25.0, sm.z*0.2)).b;
+    float we = max(w, pxKm*1.2);
+    c = max(c, smoothstep(we, 0.0, dk)*(w/we));
+    halo = max(halo, exp(-dk/1.6));
+  }
+  return c;
+}
 float Hx(vec2 p, float fine, float px, float rough){
   float h = Hm(p);
   if (fine > 0.0) { float w; float hf = Hf(p, w); h = mix(h, hf, w*fine); }
@@ -205,6 +225,7 @@ void main(){
   float slope = 1.0 - n.y;
   float forest = m1.r, farm = m1.g, rock = m1.b, marsh = m1.a, sand = m2.r, volc = m2.g, barren = m2.b, tundra = m2.a;
   float river = m3.r, glow = m3.g, ice = m3.b, urban = m3.a;
+  float glass = volc*uIchor; volc -= glass;           // in a region with a Seam crossing, that layer is ichor-glass, not basalt
   // rivers are thinner than a texel in places: take the strongest of a few nearby samples so they don't break into dashes
   vec2 rt = max(fw, uTexel*0.6);
   river = max(river, max(max(texture2D(uM3, uv + vec2(rt.x, 0.0)).r, texture2D(uM3, uv - vec2(rt.x, 0.0)).r), max(texture2D(uM3, uv + vec2(0.0, rt.y)).r, texture2D(uM3, uv - vec2(0.0, rt.y)).r))*0.9);
@@ -254,17 +275,22 @@ void main(){
   vec3 basalt = mix(vec3(0.075, 0.07, 0.072), vec3(0.20, 0.18, 0.165), smoothstep(0.3, 0.85, wash2*0.6 + fine*0.4));
   basalt = mix(basalt, vec3(0.34, 0.13, 0.07), smoothstep(0.25, 0.9, glow*2.0)*0.6);
   col = mix(col, basalt*(0.85 + 0.3*brush), volc);
+  // ichor-glass: dark violet to smoky green, the colour of a bruise, yellowing in places, smooth as poured glass [[11 > Titanglass]]
+  vec3 glassC = mix(vec3(0.13, 0.07, 0.19), vec3(0.14, 0.18, 0.12), smoothstep(0.32, 0.78, wash*0.65 + wash2*0.35));
+  glassC = mix(glassC, vec3(0.30, 0.26, 0.11), smoothstep(0.80, 0.96, wash2)*0.35);
+  glassC = mix(glassC, vec3(0.22, 0.11, 0.31), smoothstep(0.62, 0.92, fine)*0.25);
+  col = mix(col, glassC, glass);
   // bare rock on steep ground and high peaks, banded like painted strata
   vec3 rockC = mix(vec3(0.40, 0.37, 0.35), vec3(0.52, 0.47, 0.41), 0.5 + 0.5*sin(hc*0.025 + wash*9.0));
   rockC = mix(rockC, basalt*1.3, volc);
-  float rk = clamp(rock + smoothstep(0.55, 0.78, slope*1.6 + 0.2*brush)*(1.0 - 0.75*forest), 0.0, 1.0);   // forest holds steep ground; only near-cliffs go bare
+  float rk = clamp(rock + smoothstep(0.55, 0.78, slope*1.6 + 0.2*brush)*(1.0 - 0.75*forest), 0.0, 1.0)*(1.0 - glass);   // forest holds steep ground; only near-cliffs go bare
   col = mix(col, rockC*(0.85 + 0.3*brush), rk);
   // towns: a warm jumble of roofs
   vec3 roofs = mix(vec3(0.47, 0.30, 0.24), vec3(0.58, 0.56, 0.52), step(0.55, fine));
   col = mix(col, roofs*(0.8 + 0.4*can.r), urban*0.9);
   // snow and ice: the snow line moves with the season; the Pale has its own winter
   float snowN = wash*420.0 + brush*160.0;
-  float warm = clamp(volc + barren + smoothstep(0.74, 0.80, uv.y), 0.0, 1.0);   // the Ashward and the Barrens rarely see snow
+  float warm = clamp(volc + barren + glass*2.0 + uKnown*smoothstep(0.74, 0.80, uv.y), 0.0, 1.0);   // the Ashward and the Barrens rarely see snow; the glass is warm underfoot
   float snowLine = uSnowLine + 2200.0*warm;
   float snow = smoothstep(snowLine - 140.0, snowLine + 160.0, hc + snowN - 200.0) * (1.0 - smoothstep(0.55, 0.85, slope*1.7));
   snow = max(snow, tundra*uPaleSnow*smoothstep(0.2, 0.5, wash*0.6 + uPaleSnow*0.6));
@@ -272,7 +298,7 @@ void main(){
   snow = max(snow, ice);
   col = mix(col, mix(vec3(0.80, 0.84, 0.90), vec3(0.88, 0.90, 0.93), fine), clamp(snow, 0.0, 1.0)*(1.0 - glow));
   // the ash season: the rain brings the volcanoes' ash down over the Ashward like a grey snow
-  float ashfall = uAsh*smoothstep(0.76, 0.81, uv.y)*(1.0 - glow)*smoothstep(0.3, 0.55, fine*0.4 + wash2*0.3 + 0.3*uAsh)*smoothstep(0.16, 0.04, slope);   // it settles on the gentle ground; steep gully walls stay black
+  float ashfall = uAsh*uKnown*smoothstep(0.76, 0.81, uv.y)*(1.0 - glow)*smoothstep(0.3, 0.55, fine*0.4 + wash2*0.3 + 0.3*uAsh)*smoothstep(0.16, 0.04, slope);   // it settles on the gentle ground; steep gully walls stay black
   col = mix(col, vec3(0.42, 0.41, 0.40)*(0.85 + 0.3*fine), ashfall*0.8);
 
   // up close, hand-painted materials take over from the broad colours (terrain splatting, as real games do): the same
@@ -299,6 +325,7 @@ void main(){
     float sn = clamp(snow, 0.0, 1.0)*(1.0 - glow);
     if (sn > 0.01) { t = matRock(6.0, vW, n, 0.12); a = hmix(sn, t.a + 0.2, th); tc = mix(tc, t.rgb, a); }
     tc = mix(tc, tc*vec3(0.78, 0.77, 0.76), ashfall*0.6);
+    tc = mix(tc, col, glass);                               // glass stays smooth up close
     col = mix(col, tc, close);
   }
 
@@ -313,6 +340,10 @@ void main(){
   ns = mix(ns, n, smoothstep(0.10, 0.35, slope));
   vec3 c = paint(col, ns, sh, ao);
   c *= 1.0 + clamp(-lap, 0.0, 0.6)*0.25*smoothstep(-0.05, 0.3, uSunDir.y);
+  if (glass > 0.01) {   // glass shines: the sun's glint, and the sky mirrored at a low angle
+    vec3 vd = normalize(cameraPosition - vW), hv = normalize(uSunDir + vd);
+    c += glass*(uSunCol*pow(max(dot(n, hv), 0.0), 120.0)*1.6*sh*smoothstep(-0.02, 0.1, uSunDir.y) + uAmbSky*pow(1.0 - max(dot(n, vd), 0.0), 4.0)*0.4);
+  }
 
   // rivers (wider in the spring floods)
   float rv = smoothstep(0.45 - uFlood*0.3, 0.7 - uFlood*0.3, river)*(1.0 - 0.9*clamp(snow, 0.0, 1.0));
@@ -339,7 +370,7 @@ void main(){
     sc = mix(sc, bed, smoothstep(9.0, 0.0, d)*0.45);
     // the Rime Freeze: pack ice spreads out from the north shore over the shallows, past sight of land, with a ragged
     // edge that follows the sea floor — not a sheet to the horizon [[03 > The Rime Freeze]]
-    float north = smoothstep(0.30, 0.08, uv.y)*smoothstep(0.0, 0.03, uv.y + (wash - 0.5)*0.02)*smoothstep(0.0, 0.03, min(uv.x, 1.0 - uv.x) + (wash2 - 0.5)*0.02);
+    float north = uKnown*smoothstep(0.30, 0.08, uv.y)*smoothstep(0.0, 0.03, uv.y + (wash - 0.5)*0.02)*smoothstep(0.0, 0.03, min(uv.x, 1.0 - uv.x) + (wash2 - 0.5)*0.02);
     float reach = uPackIce*1000.0*north + (texture2D(uNoise, uv*1.3 + 0.37).g - 0.5)*1100.0 + (wash - 0.5)*420.0 + (wash2 - 0.5)*180.0;   // big lobes and bays, then ragged edges
     float iceEdge = north > 0.001 ? (reach - d)/8000.0 : -1.0;
     float pack = smoothstep(0.0, 0.012, iceEdge);
@@ -351,7 +382,23 @@ void main(){
   }
   // lava and hot ground glow, brighter at night; town lights after dark
   float flick = 0.8 + 0.2*sin(uTime*5.0 + vW.x*1.7)*sin(uTime*2.3 + vW.z*1.3);
-  c += vec3(1.0, 0.33, 0.06)*glow*uLava*flick*(0.7 + 1.2*(0.6 + 0.4*brush));
+  if (uIchor > 0.5) {
+    // the Seams glow in their cracks, and the glass with them, as if charging and losing charge at once (Hunter):
+    // light runs in along the cracks toward the crossing while it drains out from it, so one stretch brightens as the
+    // next dims. Pale violet, going green-white where it's strongest; seen by day, bright by night [[03 > The Kneeling Fields]]
+    float halo, cr = seamCrack(uv, kmpp, halo)*smoothstep(0.2, 0.6, glass);
+    float net = smoothstep(0.07, 0.0, texture2D(uCells, vW.xz*0.9).g)*smoothstep(0.35, 0.05, kmpp)*halo*0.55*glass;   // fine crazing beside the cracks
+    float rr = length(uv - uIchorC)*1000.0, ph = (wash - 0.5)*5.0 + (wash2 - 0.5)*2.0;
+    float inW = 0.5 + 0.5*sin(uTime*0.9 + rr*0.11 + ph), outW = 0.5 + 0.5*sin(uTime*0.6 - rr*0.07 + ph*0.6 + 2.1);
+    float charge = clamp(0.65*(inW + outW) - 0.35, 0.0, 1.0);
+    float night = clamp((uLava - 0.55)/0.75, 0.0, 1.0);
+    vec3 vi = vec3(0.62, 0.36, 1.0), ich = mix(vi, vec3(0.82, 1.0, 0.86), charge*charge);
+    c += ich*max(cr, net*charge)*(0.25 + 1.4*charge)*(0.45 + 1.1*night);
+    c += vi*halo*glass*charge*(0.04 + 0.14*night);
+    c += vec3(0.40, 0.22, 0.68)*glass*(0.015 + 0.09*charge)*night;
+  } else {
+    c += vec3(1.0, 0.33, 0.06)*glow*uLava*flick*(0.7 + 1.2*(0.6 + 0.4*brush));
+  }
   // realm borders: each realm inks its own side of the line in its colours; claimed-but-unheld ground is hatched
   if (uBorders > 0.0) {
     vec2 wob = (texture2D(uNoise, uv*37.0).rg - 0.5)*uRealmTexel*3.0;
@@ -697,6 +744,7 @@ export function makeLand(renderer, land, meta, U, lowPower = false) {
     uField0: { value: new THREE.Color() }, uField1: { value: new THREE.Color() }, uField2: { value: new THREE.Color() },
     uSnowLine: { value: 3000 }, uAsh: { value: 0 }, uLowSnow: { value: 0 }, uPaleSnow: { value: 0 }, uFlood: { value: 0 }, uPackIce: { value: 0 }, uFields: { value: 2 },
     uLava: { value: 1 }, uLights: { value: 0 }, uDebug: { value: 0 },
+    uKnown: { value: 1 }, uIchor: { value: 0 }, uIchorC: { value: new THREE.Vector2(0.5, 0.5) }, uSeams: { value: [0, 1, 2, 3, 4, 5, 6].map(() => new THREE.Vector3(9, 9, 0)) },
     uRealm: { value: null }, uRealmTexel: { value: new THREE.Vector2(1 / 1024, 1 / 1024) }, uBorders: { value: 0 },
     uRealmCol: { value: REALM_COLOURS.map(c => new THREE.Color(...c)) }, uGrey: { value: new THREE.Vector4(...(meta.greyroot || [0, 0, 0, 0])) },
     uSplit: { value: SPLIT }, uG: { value: G },

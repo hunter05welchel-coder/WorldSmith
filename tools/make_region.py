@@ -7,6 +7,9 @@ Regions:
   ninefold — the Ninefold Coast of the Walking Country round Whalesrest, centred about 54.0° N, 6.5° E: a fjord
              coast of whaling cities facing the Endless Water, coastal mountains with glaciers, the Black Taiga
              behind them, Oathstone on its bog plain, the Long Melt coming down from the tundra to Icemouth.
+  kneeling — the Kneeling Fields on the Wake Steppe, centred 60° N, 28° E: a plain of fused ichor-glass about 300 km
+             across where seven Seams cross, cracked along them (the cracks glow), Midwife Camp in a ring round the
+             Seeps at the crossing, and the open steppe all round: long swells, old moraines, slow rivers, countless lakes.
 
 Map coordinates as in the known lands: x west (0) to east (1), y north (0) to south (1). The map sits on the globe
 exactly as globe.js frameAt projects it (a flat 1,000 km frame touching the planet at lat0, lon0); latlon() converts,
@@ -39,6 +42,12 @@ R = {
         glacier_x=0.20,                                # the glacier country at the west end, round Firnhold
         seas=[['The Endless Water', 0.42, 0.90]],
         labels=[['The Black Taiga', 0.46, 0.27], ['The Long Melt', 0.762, 0.16]],
+    ),
+    'kneeling': dict(
+        name='The Kneeling Fields', lat0=60.0, lon0=28.0, kind='kneeling',
+        glass_r=0.150,          # the plain of fused glass, about 300 km across (03 > The Kneeling Fields)
+        camp=(0.5, 0.5),        # Midwife Camp, a ring round the Seeps where the Seams cross (04 > Midwife Camp)
+        seas=[], labels=[['The Kneeling Fields', 0.5, 0.415], ['The Wake Steppe', 0.20, 0.16]],
     ),
 }[REGION]
 OUT = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'map', 'regions', REGION)
@@ -102,6 +111,122 @@ def fjord_path(cx, cy, mouth_y, seed):
         ang = r.uniform(0.5, 1.3) * (1 if r.random() < 0.5 else -1); al = r.uniform(0.25, 0.5) * L
         arms.append([(bx, by), (bx + math.sin(ang) * al * 0.55, by - math.cos(ang) * al * 0.5), (bx + math.sin(ang) * al, by - math.cos(ang) * al)])
     return pts, arms
+
+def seam_lines():
+    """The seven Seams that cross at the Kneeling Fields: lines through the crossing, each a little off its middle,
+    so they tangle rather than meet at one point. (px, py, angle) in map coordinates."""
+    r = np.random.default_rng(1312); cx, cy = R['camp']; out = []
+    for k in range(7):
+        a = k * math.pi / 7 + r.uniform(-0.13, 0.13); off = r.uniform(-0.011, 0.011)
+        out.append((cx - math.sin(a) * off, cy + math.cos(a) * off, a))
+    return out
+
+def seam_dist(x, y, sl):
+    """Distance (map units) to a Seam's line, roughened so it runs jagged like a crack."""
+    px, py, a = sl; dx, dy = math.cos(a), math.sin(a)
+    along = (x - px) * dx + (y - py) * dy
+    d = np.abs(-(x - px) * dy + (y - py) * dx)
+    return np.abs(d + 0.0012 * nz(along * 90, a * 7, 3, 70) + 0.0004 * nz(along * 400, a * 9, 2, 71)), along
+
+def build_kneeling(n):
+    x, y = mt.grid(n)
+    cx, cy = R['camp']
+    # the Wake Steppe: a high open plain of long swells and old moraine ridges, falling gently to the south-west
+    swell = 70 * fbm(x * 3, y * 3, 5, 1) + 40 * fbm(x * 9, y * 9, 4, 2)
+    mor = ridged(x * 13 + 0.4 * fbm(x * 4, y * 4, 3, 3), y * 5 + 0.3 * fbm(x * 4 + 2, y * 4, 3, 9), 4, 4)
+    h = 160 + swell + 45 * mor * sstep(0.42, 0.68, fbm(x * 5, y * 5, 3, 5)) + 10 * nz(x * 60, y * 60, 3, 6)
+    h = h + 70 * (1 - y) + 30 * x
+    # thermokarst: countless shallow hollows, which fill as lakes
+    qx = x + 0.012 * fbm(x * 30, y * 30, 4, 17) + 0.004 * fbm(x * 90, y * 90, 3, 18); qy = y + 0.012 * fbm(x * 30 + 5, y * 30, 4, 19) + 0.004 * fbm(x * 90 + 5, y * 90, 3, 20)
+    h = h - sstep(0.62, 0.72, fbm(qx * 55, qy * 55, 5, 7)) * 5 - sstep(0.66, 0.76, fbm(qx * 20, qy * 20, 5, 8)) * 8
+    # the glass: a lobed sheet of fused ichor-glass, nearly dead flat, a little proud of the steppe, flow-fronts at its edge
+    wx = x + 0.05 * nz(x * 4, y * 4, 4, 11) + 0.015 * nz(x * 16, y * 16, 3, 12)
+    wy = y + 0.05 * nz(x * 4 + 3, y * 4, 4, 13) + 0.015 * nz(x * 16 + 3, y * 16, 3, 14)
+    rg = np.hypot(wx - cx, wy - cy) / R['glass_r']
+    glass = sstep(1.0, 0.95, rg)
+    import cv2
+    sm = cv2.GaussianBlur(h.astype(np.float32), (0, 0), n * 0.03)
+    level = sm + 4 + 14 * np.clip(1 - rg ** 2, 0, 1) + 2 * fbm(x * 8, y * 8, 3, 15) + 0.4 * nz(x * 220, y * 220, 2, 16)   # a low dome: water runs off it
+    h = h * (1 - glass) + level * glass + 3 * np.exp(-((rg - 0.975) / 0.02) ** 2)
+    # the Seams, cracked into the glass: a narrow fissure along each, a few metres down
+    seams = seam_lines(); crack = np.zeros_like(h)
+    for sl in seams:
+        d, _ = seam_dist(x, y, sl)
+        crack = np.maximum(crack, np.exp(-(d / 0.0005) ** 2))
+    h = h - 5 * crack * glass
+    # the Seeps: warm glass-water welling up in pools at the crossing, Midwife Camp ringed round them
+    r = np.random.default_rng(5); seeps = [(cx, cy)] + [(cx + r.uniform(-0.0028, 0.0028), cy + r.uniform(-0.0028, 0.0028)) for _ in range(6)]
+    seep = np.zeros_like(h)
+    for sx, sy in seeps: seep = np.maximum(seep, np.exp(-((x - sx) ** 2 + (y - sy) ** 2) / (0.00045 ** 2)))
+    h = h - 3 * seep
+    hard = (np.clip(0.4 + 0.5 * fbm(x * 9, y * 9, 4, 28), 0.15, 1.0) * (1 - glass) + glass).astype(np.float32)
+    m = dict(glass=glass.astype(np.float32), crack=crack.astype(np.float32), seep=seep.astype(np.float32), rg=rg.astype(np.float32))
+    return x, y, h.astype(np.float32), hard, m, seams, seeps
+
+def paint_kneeling(x, y, h, m, water):
+    n = h.shape[0]; km = 1000.0 / n
+    gy, gx = np.gradient(h, km * 1000)
+    slope = np.degrees(np.arctan(np.hypot(gx, gy)))
+    glass = sstep(0.4, 0.7, m['glass']); open_ = 1 - glass
+    # the steppe is tundra and wake-grass; titan dung meadows go lush, greenest where the titans crowd round the glass
+    meadow = np.clip(sstep(0.55, 0.70, fbm(x * 12, y * 12, 4, 40)) * 0.7 + sstep(1.7, 1.05, m['rg']) * 0.55, 0, 1)
+    tundra = (0.85 - 0.65 * meadow) * open_ * (0.85 + 0.3 * fbm(x * 40, y * 40, 3, 41))
+    import cv2
+    near = np.clip(cv2.GaussianBlur(water.astype(np.float32), (0, 0), max(1.0, n / 1400)) * 2.5, 0, 1)   # round the lakes, not square
+    marsh = np.clip(near * 0.7 * sstep(4, 1.5, slope) + sstep(0.66, 0.74, fbm(x * 30, y * 30, 3, 42)) * 0.5 * sstep(3, 1, slope), 0, 1) * open_ * (1 - water)
+    rock = sstep(14, 24, slope) * open_
+    sand = sstep(0.05, 0.4, np.clip(cv2.GaussianBlur(water.astype(np.float32), (0, 0), max(0.7, n / 4000)) * 2.0, 0, 1) - water) * 0.35 * open_
+    cx, cy = R['camp']
+    rc = np.hypot(x - cx, y - cy) * 1000                       # km from the crossing
+    urban = sstep(2.6, 1.9, rc) * sstep(0.6, 1.1, rc) * (1 - m['seep']) * 0.85   # hide domes in a ring round the Seeps
+    glow = np.clip(m['crack'] * glass, 0, 1)
+    z = np.zeros_like(h)
+    t1 = np.stack([z, z, rock, marsh], -1)
+    t2 = np.stack([sand, glass, z, tundra], -1)
+    t3 = np.stack([np.maximum(water, m['seep'] * glass), glow, z, urban], -1)
+    return [np.clip(a, 0, 1).astype(np.float32) for a in (t1, t2, t3)]
+
+def main_kneeling():
+    import gc, cv2
+    print('building', R['name'], flush=True)
+    x, y, h0, hard, m, seams, seeps = build_kneeling(NM)
+    mt.DROPS = NM * NM // 3
+    print('eroding at', NM, flush=True)
+    h1, flow = mt.erode(h0, hard, NM); del flow
+    h1 = np.where(m['glass'] > 0.5, h0, h1)                       # glass doesn't wear
+    k = N // NM
+    h = upsample(h1, k); del h1, h0, hard
+    m = {kk: upsample(v, k, 1) for kk, v in m.items()}
+    x, y = mt.grid(N)
+    h = (h + (4 * nz(x * 160, y * 160, 3, 83) + 2 * nz(x * 420, y * 420, 2, 84)) * (1 - m['glass'])).astype(np.float32)
+    # the cracks again at full detail
+    crack = np.zeros_like(h)
+    for sl in seams:
+        d, _ = seam_dist(x, y, sl); crack = np.maximum(crack, np.exp(-(d / 0.0005) ** 2))
+    m['crack'] = crack.astype(np.float32); h = h - 3 * crack * m['glass']
+    gc.collect()
+    print('rivers and lakes', flush=True)
+    acc, filled = mt.trace_rivers(h + (3 * nz(x * 120, y * 120, 4, 80)).astype(np.float32))
+    area = acc * (1000.0 / N) ** 2; del acc
+    water = sstep(900, 3000, area) * (0.6 + 0.4 * sstep(3000, 30000, area))
+    lakes = sstep(1.2, 3.0, filled) * (1 - m['glass'])
+    water = np.clip(np.maximum(water * sstep(3.0, 1.0, filled), lakes), 0, 1).astype(np.float32); del area, filled
+    h = np.where(water > 0.5, h - 2 * water, h).astype(np.float32)
+    ts = paint_kneeling(x, y, h, m, water)
+    realm = np.full(h.shape, 2, np.uint8)
+    meta = dict(size_km=1000, region=REGION, name=R['name'], lat0=R['lat0'], lon0=R['lon0'], volcanoes=[], sink=[9, 9, 0.0001], gullet=[9, 9],
+                hotWells=[9, 9], drownlands=[], seas=R['seas'], labels=R['labels'], towns=[['Midwife Camp', R['camp'][0], R['camp'][1], 1.8]],
+                greyroot=[0, 0, 0, 0], rivers=[],
+                ichor=dict(c=list(R['camp']), r=R['glass_r'], seams=[[round(a, 5), round(b, 5), round(c, 5)] for a, b, c in seams],
+                           seeps=[[round(a, 5), round(b, 5)] for a, b in seeps]))
+    write(h, ts, meta, realm)
+    k2 = max(1, N // 1024); hh = mt.shrink(h, k2); t1, t2, t3 = [mt.shrink(t, k2) for t in ts]
+    col = np.zeros(hh.shape + (3,), np.float32); col[:] = (110, 128, 84)
+    for c, rgb in ((t2[..., 3], (140, 142, 118)), (t1[..., 3], (80, 92, 64)), (t1[..., 2], (120, 112, 104)), (t2[..., 0], (190, 180, 150)), (t2[..., 1], (60, 34, 80)), (t3[..., 0], (40, 90, 140)), (t3[..., 1], (200, 160, 255)), (t3[..., 3], (160, 70, 50))):
+        col = col * (1 - c[..., None]) + np.array(rgb) * c[..., None]
+    gy, gx = np.gradient(hh); col *= np.clip(1 + (-gx + gy) * 0.02, 0.5, 1.5)[..., None]
+    cv2.imwrite('/tmp/region_preview.jpg', np.clip(col, 0, 255).astype(np.uint8)[..., ::-1])
+    print('done')
 
 def MELT_LINE(cities):
     """The Long Melt's course across the map, from the tundra edge to the sea past Icemouth."""
@@ -252,6 +377,7 @@ def write(h, ts, meta, realm):
 if __name__ == '__main__':
     import gc
     import landscape as ls
+    if R.get('kind') == 'kneeling': main_kneeling(); sys.exit()
     print('building', R['name'], flush=True)
     sd = coast_km(NM)
     x, y, h0, hard, m, cities = build(NM, sd)
